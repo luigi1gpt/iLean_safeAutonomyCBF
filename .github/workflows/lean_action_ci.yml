@@ -17,27 +17,96 @@ jobs:
     runs-on: ubuntu-24.04
     env:
       CBF_HISTORY_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+      # Both projects use the same dependency checkouts and targeted cache below.
+      MATHLIB_NO_CACHE_ON_UPDATE: '1'
+    defaults:
+      run:
+        shell: bash
 
     steps:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
-      - uses: leanprover/lean-action@v1
+      - name: Free unused SDKs on the disposable GitHub runner
+        if: runner.environment == 'github-hosted'
+        run: |
+          bash .github/scripts/disk-usage.sh "Checkout"
+          sudo rm -rf -- /usr/local/lib/android/sdk /usr/share/dotnet /usr/local/.ghcup /opt/ghc
+          bash .github/scripts/disk-usage.sh "After cleanup"
+      - name: Install the pinned Lean toolchain
+        uses: leanprover/lean-action@v1
+        with:
+          auto-config: 'false'
+          use-github-cache: 'false'
+          use-mathlib-cache: 'false'
+      - name: Collect Mathlib imports from all tracked Lean files
+        id: imports
+        run: |
+          bash .github/scripts/disk-usage.sh "Lean toolchain"
+          roots="$RUNNER_TEMP/mathlib-roots"
+          git ls-files -z -- '*.lean' | xargs -0 lean --deps-json -- |
+            jq -r '.imports[] | if (.errors | length) > 0 then error(.errors | tostring)
+                   else .result.imports[].module end |
+                   select(. == "Mathlib" or startswith("Mathlib."))' |
+            LC_ALL=C sort -u > "$roots"
+          # An unqualified cache get would fetch all of Mathlib.
+          test -s "$roots" || { echo "::error::No Mathlib imports found"; exit 1; }
+          echo "Direct Mathlib imports: $(wc -l < "$roots")"
+          echo "digest=$(sha256sum "$roots" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      # Cache only compressed dependencies. Never restore project build outputs.
+      - name: Restore Mathlib archives
+        id: mathlib
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5
+        with:
+          path: ${{ runner.temp }}/mathlib-cache/*.ltar
+          key: mathlib-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-${{ steps.imports.outputs.digest }}
+      - name: Fetch and unpack only the imported modules and their dependencies
+        env:
+          MATHLIB_CACHE_DIR: ${{ runner.temp }}/mathlib-cache
+        run: |
+          bash .github/scripts/disk-usage.sh "Archive restore"
+          mapfile -t roots < "$RUNNER_TEMP/mathlib-roots"
+          lake --no-cache exe cache get "${roots[@]}"
+          bash .github/scripts/disk-usage.sh "Dependencies unpacked"
+      - name: Build the library
+        run: |
+          lake --no-cache build
+          bash .github/scripts/disk-usage.sh "Library"
       - name: Check the README roadmap against the book checklist
         run: lean --run scripts/Roadmap.lean --check
       - name: Audit axioms, exported declarations, theorem index and ID history
-        run: lake test
+        run: |
+          lake --no-cache test
+          bash .github/scripts/disk-usage.sh "Tests and audit"
       - name: Build and replay the independent downstream project
-        env:
-          MATHLIB_NO_CACHE_ON_UPDATE: '1'
         run: |
           lake -d integration/Downstream --keep-toolchain --no-cache --update build
           lake -d integration/Downstream --no-cache env leanchecker --verbose Tank
+          bash .github/scripts/disk-usage.sh "Downstream"
       - name: Replay library, examples and tests in the Lean kernel
         run: |
           lake env leanchecker --verbose ILeanSafeAutonomyCBF
           lake env leanchecker --verbose Examples
           lake env leanchecker --verbose Tests
+      - name: Save validated archives for future branches and pull requests
+        if: github.event_name == 'push' && github.ref_type == 'branch' && github.ref_name == github.event.repository.default_branch && steps.mathlib.outputs.cache-hit != 'true'
+        uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25 # v5
+        with:
+          path: ${{ runner.temp }}/mathlib-cache/*.ltar
+          key: ${{ steps.mathlib.outputs.cache-primary-key }}
       - name: Deploy API documentation when GitHub Pages is enabled
         if: github.event_name == 'push' && github.event.repository.has_pages && github.ref_name == github.event.repository.default_branch && github.ref_type == 'branch'
         uses: leanprover-community/docgen-action@v1
+      - name: Report disk use even if verification failed
+        if: always()
+        run: |
+          df -h .
+          if [[ -f .github/scripts/disk-usage.sh ]]; then
+            bash .github/scripts/disk-usage.sh "Final"
+            {
+              echo "### Lean CI disk use (MiB)"
+              echo "| Stage | Free space | Elan | Archives | Packages | Build | Downstream |"
+              echo "|:---|---:|---:|---:|---:|---:|---:|"
+              cat "$RUNNER_TEMP/lean-disk.md"
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
