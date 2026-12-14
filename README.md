@@ -48,6 +48,8 @@
 
 **按照原书的理论顺序推进研究，按照数学知识的依赖关系组织代码。**
 
+新增或修订公共定理时，请参阅[定理入库流程与验收标准](docs/TheoremAdmission.md)。文档以定理 2.1 为例，列出十项验收标准、Lean 调用示例、验证命令和入库记录模板。
+
 1. **保留原书与代码的对应关系**，将定义、公式和定理编号关联到具体的 Lean 声明。对原文的解释、补充假设和推广分别说明，便于读者核对。
 2. **分离通用引理与具体应用**。例如，[正则边界判据](ILeanSafeAutonomyCBF/Invariance/RegularBoundary.lean) 中的 `forwardInvariant_of_boundary` 给出前向不变性的充分条件，[定理 2.1 的证明](ILeanSafeAutonomyCBF/CBF/ForwardInvariance.lean) 再说明 CBF 条件如何满足该判据。
 3. **显式写出数学假设**，逐项核对定义域、量词、正则性和解的存在区间，区分可行输入的存在性、实际控制律的选择与闭环解的存在性。
