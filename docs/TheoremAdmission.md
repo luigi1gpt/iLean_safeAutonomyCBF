@@ -4,19 +4,21 @@
 
 **入库以一条可独立调用的 Lean 声明为单位。** 同一条原书定理可以对应多个版本。每个版本都要说明证明了什么、依赖什么假设、如何导入和检验。只有满足下列十项标准的版本，才可作为已验收的公共成果供后续研究引用。
 
-[入库流程](#process) · [十项标准](#criteria) · [定理 2.1 实例](#example) · [验证命令](#verify) · [记录模板](#record)
+[定理索引](TheoremIndex.md) · [入库流程](#process) · [十项标准](#criteria) · [定理 2.1 实例](#example) · [验证命令](#verify) · [记录模板](#record)
 
 <a id="process"></a>
 
 ## 一、入库流程
 
 1. **定位来源，写出待证命题。** 记录书名、章节、编号、页码或论文出处。原创结果注明研究问题和提出的命题。先用数学语言写清对象、假设与结论，保留原始表述和项目修订之间的对应关系。
-2. **审查假设，检验边界情形。** 逐项核对定义域、量词顺序、初值、时间区间、正则性和解的存在性。若有歧义，分别写出不同解读。若某个版本被反例否定，记录失败的具体推断，再明确可证版本增加了什么条件。
+2. **审查假设，检验边界情形。** 逐项核对定义域、量词顺序、初值、时间区间、正则性和解的存在性。若有歧义，分别写出不同解读，并在[假设与反例记录](Assumptions.md)中关联相应声明。若某个版本被反例否定，记录失败的具体推断，再明确可证版本增加了什么条件。
 3. **分析依赖，确定模块。** 先查 Mathlib 和本库，按[模块依赖清单](Architecture.md#modules)放置声明。将可独立复用的数学结论提取到适当的基础模块。仅服务于当前证明的技术引理可用 `private theorem`。用数学含义命名，原书编号写入注释和索引。
 4. **形式化并证明。** 在 `SafeAutonomyCBF` 或其子命名空间中写出 Lean 类型，逐项对照数学命题后再完成证明。将额外前提显式写入声明，避免通过全局公理引入未经证明的结论。
-5. **验证并公开。** 构建目标模块，检查声明类型、证明和公理依赖。用 `public theorem` 或 `public section` 公开声明。若已有公开导入路径，无须逐条登记。新增核心模块时，通过适当的 `public import` 路径接入[总入口](../ILeanSafeAutonomyCBF.lean)。按设计独立使用的专题模块注明直接导入路径。
-6. **从调用方测试。** 在库目录外通过预定入口调用定理，实际提供所需假设。加入正例，必要时补充边界例和反例。测试中的反例可以证明某种弱化无效。若它本身需要跨模块复用，再按同一标准将其公开。
-7. **登记、复核并维护。** 本地验证通过后，更新[原书清单](BookMap.md#update)中的对应验收项，刷新 README，并让持续集成运行相关检查。若后续修改使证明失效或改变适用范围，同步修订测试和记录，失效项恢复为未完成。
+5. **验证并公开。** 构建目标模块，检查声明类型、证明和公理依赖。用 `public theorem` 或 `public section` 公开声明。已有公开导入路径的声明可沿用该路径。新增核心模块时，通过适当的 `public import` 路径接入[总入口](../ILeanSafeAutonomyCBF.lean)。按设计独立使用的专题模块注明直接导入路径。
+6. **从调用方测试。** 在 `Tests/` 中通过预定入口调用定理，实际提供所需假设。可复用的示例放在 `Examples/`，必要时补充边界例和反例。测试中的反例可以证明某种弱化无效。若它本身需要跨模块复用，再按同一标准将其公开。
+7. **登记、复核并维护。** 按[索引维护规则](TheoremIndex.md#maintenance)为主库每条公开且具名的定理或引理登记一个稳定编号。同步假设记录和使用说明。涉及原书路线的成果还要更新[原书清单](BookMap.md#update)与 README。完成[本地验证](#verify)后核对验证状态，再由持续集成复查。
+
+新增声明分配新号。修订、改名或移动时保留原编号，核对声明全名和源码行链接。删除时移除现行条目并记录去向，原编号不再使用。若证明失效或适用范围改变，同步修订测试和记录，失效项恢复为未完成。
 
 <a id="criteria"></a>
 
@@ -29,11 +31,11 @@
 | 3 | 模块归属 | 文件按数学职责组织，依赖方向符合架构，未引入循环导入或重复定义。 |
 | 4 | 形式化证明 | 目标模块构建成功，相关声明通过 Lean 内核检查和库声明重放。 |
 | 5 | 证明完整性 | 证明及其依赖中没有 `sorry`、`admit` 等占位证明，公理查询结果中没有 `sorryAx`。 |
-| 6 | 公理审查 | 已核查 `#print axioms` 的输出。额外依赖均有来源和说明，未以自设公理替代待证结论。 |
+| 6 | 公理审查 | `lake test` 检查传递依赖，仅允许 `propext`、`Classical.choice`、`Quot.sound`。新增公理或经其他声明引入的额外公理都会使检查失败。 |
 | 7 | 可复用性 | 独立文件通过约定入口导入，能用公开名称或点记号调用，并得到预期类型的结论。 |
 | 8 | 回归测试 | 有适当的应用实例。涉及量词歧义、退化情形或假设弱化时，有针对性的检验或反例。 |
-| 9 | 文档登记 | 记录了声明名、源码链接、适用范围和验证证据。涉及原书路线的任务已同步清单与 README。 |
-| 10 | 持续集成 | 构建、相关测试、内核重放和进度检查均通过。新增独立测试已纳入 [CI 工作流](../.github/workflows/lean_action_ci.yml)。 |
+| 9 | 文档登记 | [定理索引](TheoremIndex.md)中每条公开具名定理或引理有唯一编号。中英名称、来源、假设、结论、Lean 声明全名、源码行链接、适用限制和验证状态均已复核。涉及原书路线的任务已同步清单与 README。 |
+| 10 | 持续集成 | 构建、相关测试、索引核对、内核重放和进度检查均通过。本地与 [CI 工作流](../.github/workflows/lean_action_ci.yml) 都通过 `lake test` 发现并执行新增测试。 |
 
 **判定范围。** 只证明了补充条件下的命题时，按该条件版本登记。若原始命题仍待证明，单列未完成项。反例应注明它否定的具体命题。手算结果、数值仿真和证明草稿可以记录为研究进展，不能据此勾选已证明。
 
@@ -42,6 +44,8 @@
 ## 三、实例 · 定理 2.1 的前向不变性
 
 **来源。** Xiao、Cassandras、Belta 著 *Safe Autonomy with Control Barrier Functions: Theory and Applications*，§2.3，印刷第 13 页，PDF 第 30 页。对应[路线第 4 项](BookMap.md#step-4)。
+
+这条原书定理对应两个可独立调用的声明。索引分别登记[反馈版 CBF-001](TheoremIndex.md#cbf-001)和[时间输入版 CBF-002](TheoremIndex.md#cbf-002)。前者允许反馈随状态变化，后者采用与状态无关的时间输入，要求信号在非负半轴上 Lipschitz 连续。两者都要核对实际输入在每个非负时刻和每个安全状态上的约束。
 
 ### 1. 明确待证版本
 
@@ -90,50 +94,55 @@ example (hb : S.IsCBFWith b α) (hk : LocallyLipschitz k)
   hb.forwardInvariant hk hsel
 ```
 
-`#check` 显示声明类型，`#print` 用于查看声明和证明，`#print axioms` 列出传递依赖的公理。本例两个版本的公理依赖均为 `propext`、`Classical.choice` 和 `Quot.sound`。复核其他定理时应读取各自的查询结果。
+`#check` 显示声明类型，`#print` 用于查看声明和证明，`#print axioms` 列出传递依赖的公理。本例两个版本的公理依赖均为 `propext`、`Classical.choice` 和 `Quot.sound`。可用同样的命令定位单个声明的依赖。项目用 `lake test` 自动检查所有相关声明。
 
 ### 4. 用正例和反例核对量词
 
-[第 2 章测试](../Tests/Chapter2.lean) 取 $\dot x=u$、$b(x)=x$、$\alpha(s)=s$。反馈 $u=-x$ 与时间输入 $u=0$ 分别检验两个版本。
+[单积分器示例](../Examples/SingleIntegrator.lean)取 $\dot x=u$、$b(x)=x$、$\alpha(s)=s$。反馈 $u=-x$ 和时间输入 $u=0$ 分别由 `neg_feedback_safe` 和 `zero_input_safe` 检验。
 
-同一文件中的 `path_only_counterexample` 取 $u(t)=-2t$、$x(t)=-t^2$。只检查这条轨迹尚安全的时刻，实际只检查了 $t=0$，而 $x(1)=-1$。反例否定的是把“所有安全状态”弱化为“这条轨迹尚安全的时刻”的推断。它保留在测试目录中，未通过总入口导出。
+[第 2 章测试](../Tests/Chapter2.lean)中的 `path_only_counterexample` 取 $u(t)=-2t$、$x(t)=-t^2$。只检查这条轨迹尚安全的时刻，实际只检查了 $t=0$，而 $x(1)=-1$。反例否定的是把“所有安全状态”弱化为“这条轨迹尚安全的时刻”的推断。它保留在测试目录中，未通过总入口导出。
 
 <a id="verify"></a>
 
 ## 四、验证命令与检查范围
 
-在仓库根目录使用项目锁定的 Lean 与 Mathlib 版本。下面列出当前库的本地验证命令。对于单独导入的新模块，另用 `lake build` 加模块全名显式构建，并运行相应测试。
+在仓库根目录使用项目锁定的 Lean 与 Mathlib 版本，执行以下检查。
 
 ```powershell
 lake build
-lake env lean -DwarningAsError=true Tests/Chapter2.lean
-lake env lean -DwarningAsError=true Tests/PublicAPI.lean
-lake env lean -DwarningAsError=true Tests/Foundations.lean
+lake test
 lake env leanchecker --verbose ILeanSafeAutonomyCBF
-```
-
-- [Chapter2](../Tests/Chapter2.lean) 检验具体应用、反例和关键公理依赖。[PublicAPI](../Tests/PublicAPI.lean) 仅导入总入口，检验通用调用。[Foundations](../Tests/Foundations.lean) 直接导入基础模块，检验区间解和标量估计。
-- `leanchecker` 通过内核重放库声明。仍须人工对照原命题与 Lean 类型，阅读公理清单。打印公理依赖的命令本身不会拒绝额外公理。
-
-涉及路线进度变更时，先在 [BookMap.md](BookMap.md#update) 的相应验收项中写明声明名、源码链接和必要的假设说明，再执行以下命令。
-
-```powershell
-lean --run scripts/Roadmap.lean
+lake env leanchecker --verbose Examples
+lake env leanchecker --verbose Tests
 lean --run scripts/Roadmap.lean --check
 ```
 
-第一条命令刷新 [README 进度表](../README.md#形式化路线)，第二条只读检查同步状态。[进度脚本](../scripts/Roadmap.lean) 检查清单结构和已勾选项的 Lean 文件路径。声明是否确实存在、能否按预期使用，需由 Lean 调用测试确认。
+1. **构建与调用。** `lake build` 构建主库。`lake test` 确保主库已构建，并按 [Lake 配置](../lakefile.toml)递归编译 `Examples/` 和 `Tests/` 下的 Lean 模块。这两处的编译警告均视为错误。新增示例与测试可放在子目录，无须在 CI 逐个列出文件。
+2. **公理依赖。** `lake test` 随后运行[公理检查程序](../scripts/CheckAxioms.lean)，对总入口、主库各模块、示例与测试的声明逐一调用 `Lean.collectAxioms`，包括私有声明。发现 `sorryAx` 或其他未获准的公理时，程序报告模块、声明与公理名，并以失败状态退出。
+3. **索引核对。** `lake test` 自动检查主库公开具名定理和引理与[定理索引](TheoremIndex.md)中的声明是否一一对应、编号是否唯一、源码行链接是否指向相应声明。名称翻译、来源、量词、假设、结论和适用限制需人工对照原文、[假设记录](Assumptions.md)与 Lean 类型复核。
+4. **内核重放。** 三条 `leanchecker` 命令按模块名前缀分别重放主库、示例和测试的编译结果。若删除或移动过文件，可按[本地验证说明](../README.md#本地验证)清理本项目的旧编译产物后重新构建。
+5. **路线同步。** 最后一条命令检查 [README 进度表](../README.md#形式化路线)与[原书清单](BookMap.md#update)的一致性。进度变更时，先在清单写明声明名、源码链接与必要的假设说明，运行 `lean --run scripts/Roadmap.lean` 刷新表格，再运行带 `--check` 的命令。[进度脚本](../scripts/Roadmap.lean)核对清单结构与已勾选项的 Lean 文件路径，声明类型和调用方式由 Lean 测试检验。
+
+检查程序的 `unsafe def main` 用于加载模块及 Lean 的公理依赖缓存。主库、示例与测试均不导入该程序。公理审查核对证明依赖，内核重放检验声明本身。
+
+| 验收问题 | 检查位置 |
+| --- | --- |
+| 总入口能否按预期调用公共定理？ | [PublicAPI](../Tests/PublicAPI.lean) 和 [Intersection](../Tests/Intersection.lean) |
+| 基础模块能否单独复用？ | [Foundations](../Tests/Foundations.lean) 检验区间解与标量估计。 |
+| 同一闭环解能否同时满足安全性和指数界？ | [Chapter2](../Tests/Chapter2.lean) 调用[单积分器](../Examples/SingleIntegrator.lean)和[组合证明](../Examples/SafeAndConvergent.lean)，并用两个反例说明定理 2.1、2.2 的假设不能按相应方式弱化。 |
+| 多项约束的前提能否进一步放宽？ | [只在交集检查输入](../Tests/Counterexamples/Intersection.lean)和[有界输入下的松弛条件](../Tests/Counterexamples/BoundedCLF.lean)各有独立反例。 |
 
 <a id="record"></a>
 
 ## 五、入库记录模板
 
-可将下表用于变更说明或研究记录。同一原书定理有多个版本时，分别写清各自的假设与证据。已有源码注释和清单能说明的内容可直接引用链接。
+按[索引维护规则](TheoremIndex.md#maintenance)登记后，可将下表用于变更说明或研究记录。每个版本引用自己的索引条目，分别说明假设与验证证据。
 
 | 记录项 | 填写内容 |
 | --- | --- |
+| 索引条目 | 稳定编号、中文名称、英文名称和条目链接。 |
 | 来源与版本 | 文献、编号和页码，或原创问题。注明原命题、条件版本或推广。 |
 | 数学命题 | 研究对象、量词、时间域、假设、结论和未覆盖的情形。 |
-| 公开接口 | Lean 声明全名、源码链接、导入路径及必要的前置引理。 |
-| 验证证据 | 调用示例、正例、必要的反例、公理查询结果和内核重放结果。 |
+| 公开接口 | Lean 声明全名、源码行链接、导入路径及必要的前置引理。 |
+| 验证状态与证据 | 当前状态、调用示例、正例、必要的反例、`lake test` 和内核重放结果。 |
 | 进度与复核 | 对应清单项、CI 结果、尚未解决的问题及适用限制。 |

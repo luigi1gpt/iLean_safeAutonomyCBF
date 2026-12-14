@@ -6,15 +6,18 @@
 
 ## 目前可以使用哪些成果
 
+先在[定理索引](TheoremIndex.md)按问题选取合适的版本，复制条目中的完整 Lean 声明名，用 `#check` 查看类型。例如，[CBF-001](TheoremIndex.md#cbf-001) 需要对所有安全状态验证实际反馈，[CLF-004](TheoremIndex.md#clf-004) 只要求沿给定解在整个时间半轴验证实际输入。
+
 | 研究问题 | 可用的结果或后续工作 |
 | --- | --- |
 | 给定反馈能否保持安全集？ | [定理 2.1 的形式化版本](../ILeanSafeAutonomyCBF/CBF/ForwardInvariance.lean)支持状态反馈和时间输入。需验证所选输入满足安全约束以及相应的正则性。 |
+| 同一个闭环能保持多个安全集的交集吗？ | [交集定理](../ILeanSafeAutonomyCBF/Invariance/Intersection.lean)要求同一向量场分别保持每个集合，支持二元交集与任意指标族。 |
 | 能否得到衰减速率和收敛性？ | [定理 2.2 的形式化版本](../ILeanSafeAutonomyCBF/CLF/ExponentialStability.lean)给出函数值与状态范数的指数界。[稳定性模块](../ILeanSafeAutonomyCBF/Stability/Exponential.lean)给出收敛推论。 |
 | 每个安全初值都有全局安全解吗？ | 对已有解的安全结论，配合[前向完备性](../ILeanSafeAutonomyCBF/Dynamics/Trajectory.lean)，可用 [`IsForwardInvariant.exists_safe_solution`](../ILeanSafeAutonomyCBF/Invariance/Basic.lean) 得到存在性。 |
 | 二次规划（QP）是否始终可行，采样间是否安全？ | [路线 7](BookMap.md#step-7) 研究联合约束和分段执行，[路线 9](BookMap.md#step-9) 研究递归可行性。这些保证尚待形式化。 |
 | 能否直接验证 HOCBF 或 AdaCBF？ | 一般高阶与自适应定理仍在[路线 8](BookMap.md#step-8) 和[路线 10](BookMap.md#step-10)中。现阶段可以复用已有基础定义与引理。 |
 
-最新验收状态见 [README 进度表](../README.md#形式化路线)。下文用一个完整例子说明怎样把安全性、稳定性和解的存在性用于同一条闭环轨迹。
+最新验收状态见 [README 进度表](../README.md#形式化路线)，各个版本的量词、解的存在性和适用限制见[假设与反例记录](Assumptions.md)。下文用一个完整例子说明怎样把安全性、稳定性和解的存在性用于同一条闭环轨迹。
 
 <a id="reuse"></a>
 
@@ -43,6 +46,8 @@ open SafeAutonomyCBF
 
 此时 `hb.forwardInvariant hk hs` 就给出闭环安全集的前向不变性。调用者可以直接使用这个结论，无须重复正则边界判据的证明。若只需要这一分支，可以单独导入 `ILeanSafeAutonomyCBF.CBF.ForwardInvariance`。
 
+对于多个安全集，若 `hA` 和 `hB` 分别证明 `IsForwardInvariant F A` 与 `IsForwardInvariant F B`，则 `hA.inter hB` 给出 `IsForwardInvariant F (A ∩ B)`。对一族集合，若 `h : ∀ i, IsForwardInvariant F (C i)`，可用 `IsForwardInvariant.iInter h`。具体调用见[交集测试](../Tests/Intersection.lean)。若仅在交集上检查所有 CBF 输入条件，[反例](../Tests/Counterexamples/Intersection.lean)表明交集仍可能失去前向不变性。
+
 <a id="research"></a>
 
 ## 二、组合已有结果，证明新定理
@@ -51,53 +56,17 @@ open SafeAutonomyCBF
 
 下面给出一组充分条件。除第一节的三个前提外，`hV` 给出 CLF 及其常数，`hd` 要求同一反馈在每个非负时刻、每个状态满足对应的下降约束，`hc` 提供闭环前向完备性，`hz` 指明初值安全。
 
-注意 `hs` 和 `hd` 使用同一个控制律 `k`。分别找到一个安全控制器和一个稳定控制器，仍需证明有一个控制器能同时满足两类约束。若 QP 用正松弛量放宽了 CLF 约束，还要核查实际输入能否满足这里要求的无松弛下降条件。
+注意 `hs` 和 `hd` 使用同一个控制律 `k`。分别找到一个安全控制器和一个稳定控制器，仍需证明有一个控制器能同时满足两类约束。若 QP 用正松弛量放宽了 CLF 约束，还要核查实际输入能否满足这里要求的无松弛下降条件。参见[有界输入反例](../Tests/Counterexamples/BoundedCLF.lean)。
 
-将下面的完整代码单独保存为 `UsageExample.lean` 即可验证。这里的 `UsageExample.safe_and_convergent` 是调用方在示例中定义的定理，主库只需提供它所调用的公共声明。
-
-```lean
-import ILeanSafeAutonomyCBF
-
-open SafeAutonomyCBF
-
-namespace UsageExample
-
-variable {E U : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-  [NormedAddCommGroup U] [NormedSpace ℝ U]
-  {S : ControlAffineSystem E U} {k : ℝ × E → U}
-  {b V : E → ℝ} {α : ℝ → ℝ} {c₁ c₂ c₃ : ℝ}
-
-theorem safe_and_convergent
-    (hb : S.IsCBFWith b α) (hk : LocallyLipschitz k)
-    (hs : ∀ t ≥ 0, ∀ y ∈ safeSet b, k (t, y) ∈ S.safeInputs b α y)
-    (hV : S.IsCLFWith V c₁ c₂ c₃)
-    (hd : ∀ t ≥ 0, ∀ y, k (t, y) ∈ S.clfInputs V c₃ y)
-    (hc : IsForwardComplete (S.closedLoop k))
-    {z : E} (hz : z ∈ safeSet b) :
-    ∃ x, IsSolution (S.closedLoop k) x ∧ x 0 = z ∧
-      (∀ t ≥ 0, x t ∈ safeSet b ∧
-        ‖x t‖ ≤ Real.sqrt (c₂ / c₁) * Real.exp (-(c₃ / 2) * t) * ‖z‖) ∧
-      Filter.Tendsto x Filter.atTop (nhds 0) := by
-  have safe := hb.forwardInvariant hk hs
-  have stable := hV.exponentiallyStable (k := k) (t₀ := 0) hd
-  obtain ⟨x, hx, h0, bound, limit⟩ := stable.exists_convergent_solution hc z
-  have hx0 : x 0 ∈ safeSet b := by rwa [h0]
-  exact ⟨x, hx, h0, fun t ht ↦ ⟨safe x hx hx0 t ht, bound t ht⟩, limit⟩
-
-#print axioms safe_and_convergent
-
-end UsageExample
-```
-
-在该文件所在的 Lake 项目根目录运行以下命令。
+完整证明见 [Examples/SafeAndConvergent.lean](../Examples/SafeAndConvergent.lean) 中的 `UsageExample.safe_and_convergent`。该文件只导入主库总入口。`import ILeanSafeAutonomyCBF` 提供基础定理，组合定理保留在示例中。在本仓库根目录构建主库后，可单独检查此文件。
 
 ```powershell
-lake env lean -DwarningAsError=true UsageExample.lean
+lake env lean -DwarningAsError=true Examples/SafeAndConvergent.lean
 ```
 
 证明的关键是**把两条定理应用到同一条解上**。先用 `stable.exists_convergent_solution hc z` 取得全局解 $x$、指数界和收敛性。再用 `safe x hx hx0 t ht` 证明这条解在每个非负时刻都安全。若只分别证明存在一条安全解和一条收敛解，在尚未证明解唯一时，就不能断言两者是同一条解。
 
-研究新控制方法时，可以沿用这种分解方式。先列出能直接调用的结论，再集中证明新增的条件。例如研究高阶约束时，若原始障碍函数在边界上满足 $L_g b=0$，就需要另行处理相对阶、递推初值和最高阶输入条件。具备独立复用价值的新成果可按[定理入库流程与验收标准](TheoremAdmission.md)纳入公共库。
+研究新控制方法时，可以沿用这种分解方式。先列出能直接调用的结论，再集中证明新增的条件。例如研究高阶约束时，若原始障碍函数在边界上满足 $L_g b=0$，就需要另行处理相对阶、递推初值和最高阶输入条件。具备独立复用价值的新成果可按[定理入库流程与验收标准](TheoremAdmission.md)纳入公共库，并在[索引](TheoremIndex.md#maintenance)中登记。
 
 <a id="controller"></a>
 
@@ -109,16 +78,16 @@ $$
 b(x)=x,\qquad \alpha(s)=s,\qquad V(x)=x^2,\qquad u=-x.
 $$
 
-在 [Tests/Chapter2.lean](../Tests/Chapter2.lean) 中，以下事实分别对应通用证明的各项前提。
+[Examples/SingleIntegrator.lean](../Examples/SingleIntegrator.lean) 在 `Examples.SingleIntegrator` 命名空间中定义系统和函数，并给出以下证明。
 
-| 检验内容 | 本例的计算或证明 | 测试中的依据 |
+| 检验内容 | 本例的计算或证明 | 示例中的声明 |
 | --- | --- | --- |
-| CBF 与实际输入 | $u+x=0$，在安全集边界也成立。反馈为线性函数，满足所需正则性。 | `barrier`、`value` 和反馈安全性示例 |
+| CBF 与实际输入 | $u+x=0$，在安全集边界也成立。反馈为线性函数，满足所需正则性。 | `barrier`、`value`、`neg_safe_input`、`neg_feedback_safe` |
 | CLF 与实际输入 | 取 $(c_1,c_2,c_3)=(1,1,2)$，有 $2xu+2x^2=0$。 | `quadratic_clf`、`neg_clf_input` |
 | 全局解 | 对任意初值 $z$，显式解为 $x(t)=e^{-t}z$。 | `neg_feedback_complete` |
 | 指数界 | 增益 $\sqrt{c_2/c_1}=1$，衰减率 $c_3/2=1$。 | `neg_feedback_stable` |
 
-代入第二节的结论，对任意 $z\ge 0$，存在一条满足 $x(0)=z$ 的全局闭环解，同时满足
+[Tests/Chapter2.lean](../Tests/Chapter2.lean) 导入两个示例模块，在 `integrator_safe_and_convergent` 中用上述证明调用第二节的组合定理。对任意 $z\ge 0$，存在一条满足 $x(0)=z$ 的全局闭环解，同时满足
 
 $$
 \forall t\ge 0,\quad x(t)\ge 0,\qquad
@@ -126,13 +95,9 @@ $$
 \lim_{t\to\infty}x(t)=0.
 $$
 
-**换一个控制器会怎样？** 保持模型、$b$ 和 $V$ 不变，改用 $u=0$。安全集依然前向不变，但从 $z=1$ 出发的解始终为 1。此时 $2xu+2x^2=2>0$，无法提供 `hd`。这说明验证实际控制输入是连接设计与定理的关键一步。
+**换一个控制器会怎样？** 保持模型、$b$ 和 $V$ 不变，改用 $u=0$。安全集依然前向不变，但从 $z=1$ 出发的解始终为 1。此时 $2xu+2x^2=2>0$，无法提供 `hd`。`zero_input_safe` 证明了安全性，测试中的 `inf_only_counterexample` 证明对这条解找不到任何一组正增益和正衰减率使指数界成立。
 
-在本库根目录运行以下命令，复核仓库中的实例和反例。测试文件内的 `integrator`、`barrier` 等名称仅用于该文件。第二节的独立示例可以直接使用公共库，无须导入测试文件。
-
-```powershell
-lake env lean -DwarningAsError=true Tests/Chapter2.lean
-```
+在本仓库根目录运行 `lake test` 可以一次复核示例、调用测试和反例。它会构建主库，递归编译 `Examples/` 和 `Tests/`，将这两个目录的警告视为错误，并检查三组模块中所有声明的传递公理依赖。若要在仓库内的其他测试中复用这些结果，可按需导入 `Examples.SingleIntegrator` 和 `Examples.SafeAndConvergent`。主库不导入示例或测试。
 
 <a id="paper"></a>
 
@@ -146,7 +111,7 @@ lake env lean -DwarningAsError=true Tests/Chapter2.lean
 | Lean 项目 | 声明全名、源码位置、依赖库提交号、工具链、依赖清单、验证命令与公理依赖。 |
 | 仿真与实验 | 模型参数、输入限幅、采样周期、初值、求解器设置、失败处理和复现实验所需的数据。 |
 
-例如，若 Lean 只证明了“给定可行且满足正则性的反馈，闭环安全”，论文应单独交代反馈如何构造、可行性如何保持。复核时先用 `#check` 对照论文与 Lean 命题，再运行构建、测试和内核重放，阅读 `#print axioms` 的结果。具体步骤见[验证命令与检查范围](TheoremAdmission.md#verify)。
+例如，若 Lean 只证明了“给定可行且满足正则性的反馈，闭环安全”，论文应单独交代反馈如何构造、可行性如何保持。复核时先用 `#check` 对照论文与 Lean 命题，再运行构建、`lake test` 和内核重放。需要列出特定声明的公理依赖时，可用 `#print axioms`。具体步骤见[验证命令与检查范围](TheoremAdmission.md#verify)。
 
 <a id="engineering"></a>
 
@@ -175,7 +140,7 @@ Lean 检查形式化模型下的数学推断。MATLAB、Simulink 或 Python 可�
 | [Lean 总入口](../ILeanSafeAutonomyCBF.lean) | `ILeanSafeAutonomyCBF` |
 | 公共声明的命名空间 | `SafeAutonomyCBF` |
 
-以下配置以[提交 d4d8abd](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/d4d8abdc3a6e63b328bdbd6a04954eaae95c2ca6)为可复现示例。该版本使用 [Lean 工具链](../lean-toolchain) `leanprover/lean4:v4.37.0-rc2` 和对应版本的 Mathlib。将以下依赖添加到**下游项目**的 `lakefile.toml` 中。
+以下配置以[提交 d4d8abd](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/d4d8abdc3a6e63b328bdbd6a04954eaae95c2ca6)为可复现示例。该版本使用 [Lean 工具链](../lean-toolchain) `leanprover/lean4:v4.37.0-rc2` 和对应版本的 Mathlib。该历史提交提供第二节组合证明所用的公共定理，尚未包含交集定理、独立示例目录和本仓库当前的测试入口。使用新增结果时，请选用包含这些结果的提交，或按下文设置本地路径。将以下依赖添加到**下游项目**的 `lakefile.toml` 中。
 
 ```toml
 [[require]]
@@ -191,7 +156,9 @@ lake update iLean_safeAutonomyCBF
 lake build ILeanSafeAutonomyCBF
 ```
 
-随后在下游项目运行第二节示例。若下游项目也直接依赖 Mathlib，应先核对双方的工具链和依赖版本。论文归档时固定所用仓库的提交号，保存 `lean-toolchain` 和 `lake-manifest.json`。本地路径适合联调，复现实验时还需提供该路径对应的确切源码版本。
+要用上述固定版本复核第二节的组合证明，将本仓库的 [SafeAndConvergent.lean](../Examples/SafeAndConvergent.lean) 复制到下游项目根目录，运行 `lake env lean -DwarningAsError=true SafeAndConvergent.lean`。该示例只依赖公共声明，无须复制测试文件。
+
+若下游项目也直接依赖 Mathlib，应先核对双方的工具链和依赖版本。论文归档时固定所用仓库的提交号，保存 `lean-toolchain` 和 `lake-manifest.json`。本地路径适合联调，复现实验时还需提供该路径对应的确切源码版本。
 
 <a id="vision"></a>
 

@@ -2,3 +2,4 @@ module
 
 public import ILeanSafeAutonomyCBF.CBF.ForwardInvariance
 public import ILeanSafeAutonomyCBF.CLF.ExponentialStability
+public import ILeanSafeAutonomyCBF.Invariance.Intersection

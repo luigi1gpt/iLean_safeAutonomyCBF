@@ -4,7 +4,9 @@
 
 本项目以《Safe Autonomy with Control Barrier Functions》为理论主线，以 Lean 4 为形式化语言与证明验证工具，以 Mathlib 为数学基础库，逐步建立一个**独立、可复用、可扩展、经过机器验证的控制障碍函数（CBF）理论库**，为安全控制理论的研究、验证与创新提供可靠的数学基础。
 
-参阅[理论库的使用方式与最终定位](docs/LibraryUsage.md)，了解如何调用已有定理、组合安全性与收敛性证明、验证控制器，以及在独立研究项目中复用本库。
+**[查找定理](docs/TheoremIndex.md)** · [查看原书进度](docs/BookMap.md) · [核对假设与反例](docs/Assumptions.md) · [学习如何调用](docs/LibraryUsage.md) · [提交新定理](docs/TheoremAdmission.md)
+
+定理索引按研究问题组织，可按中英文名称、稳定编号或 Lean 声明名检索。常用入口包括[定理 2.1 的状态反馈版](docs/TheoremIndex.md#cbf-001)、[定理 2.2 的状态反馈版](docs/TheoremIndex.md#clf-001)和[交集不变性](docs/TheoremIndex.md#inv-002)。
 
 ## 形式化路线
 
@@ -34,7 +36,7 @@
 
 <!-- roadmap:end -->
 
-定理 2.1、2.2 的证明均明确了实际控制输入的选择条件。[两个反例](Tests/Chapter2.lean) 分别说明只检查一条轨迹尚安全的时刻、只验证下确界条件会遗漏什么。
+定理 2.1、2.2 的证明均明确了实际控制输入的选择条件。[数学假设与反例清单](docs/Assumptions.md)逐项列出定义 2.1–2.4 的约定、两条定理的适用范围和四个反例。交集定理与新增反例属于基础库补充，不计入第 2.5 节的进度。
 
 点击表中的理论内容可查看原书页码、Lean 证据和未完成的任务。[更新进度](docs/BookMap.md#update) · [按数学依赖组织的七阶段架构](docs/Architecture.md#migration)
 
@@ -50,7 +52,7 @@
 
 **按照原书的理论顺序推进研究，按照数学知识的依赖关系组织代码。**
 
-新增或修订公共定理时，请参阅[定理入库流程与验收标准](docs/TheoremAdmission.md)。文档以定理 2.1 为例，列出十项验收标准、Lean 调用示例、验证命令和入库记录模板。
+新增或修订公共定理时，按[定理入库流程与验收标准](docs/TheoremAdmission.md)完成证明、测试和文档登记。在同一次变更中[更新定理索引](docs/TheoremIndex.md#maintenance)，每个可独立调用的版本都有自己的稳定编号。
 
 1. **保留原书与代码的对应关系**，将定义、公式和定理编号关联到具体的 Lean 声明。对原文的解释、补充假设和推广分别说明，便于读者核对。
 2. **分离通用引理与具体应用**。例如，[正则边界判据](ILeanSafeAutonomyCBF/Invariance/RegularBoundary.lean) 中的 `forwardInvariant_of_boundary` 给出前向不变性的充分条件，[定理 2.1 的证明](ILeanSafeAutonomyCBF/CBF/ForwardInvariance.lean) 再说明 CBF 条件如何满足该判据。
@@ -60,13 +62,14 @@
 
 ## 理论库结构
 
-[完整架构设计方案](docs/Architecture.md) 说明了模块依赖和七阶段路线。第一阶段已将以上成果拆为 13 个专题模块。下方的“原书与代码对应”表链接到当前实现，后续阶段列出的文件属于研究计划。
+[完整架构设计方案](docs/Architecture.md)说明模块依赖和七阶段路线。主库现有 14 个专题模块。[有限区间不变性](docs/Architecture.md#interval)、[松弛 CLF 和非零目标跟踪](docs/Architecture.md#relaxed)仍处于设计阶段。
 
-使用 `import ILeanSafeAutonomyCBF` 即可访问全部公开声明，命名空间为 `SafeAutonomyCBF`。[总入口](ILeanSafeAutonomyCBF.lean) 直接公开导入以下两个模块。只用到其中一条证明路线时，选择对应的一行即可。
+使用 `import ILeanSafeAutonomyCBF` 即可访问主库的全部公开声明，命名空间为 `SafeAutonomyCBF`。[总入口](ILeanSafeAutonomyCBF.lean)直接公开导入以下三个模块，也可按需单独导入。
 
 ```lean
 import ILeanSafeAutonomyCBF.CBF.ForwardInvariance
 import ILeanSafeAutonomyCBF.CLF.ExponentialStability
+import ILeanSafeAutonomyCBF.Invariance.Intersection
 ```
 
 **旧代码迁移**　库根目录下的六个转发模块已删除。若原来直接导入 `ILeanSafeAutonomyCBF` 下的 `Basic`、`ClosedLoop`、`Invariance`、`CLF`、`Theorem21` 或 `Theorem22`，可将这些导入合并为 `import ILeanSafeAutonomyCBF`。原有定义和定理的名称、类型和调用方式保持不变。
@@ -77,16 +80,29 @@ Lean 与 Mathlib 均为 `v4.37.0-rc2`。首次配置时可运行 `lake exe cache
 
 ```powershell
 lake build
-lake env lean -DwarningAsError=true Tests/Chapter2.lean
-lake env lean -DwarningAsError=true Tests/PublicAPI.lean
-lake env lean -DwarningAsError=true Tests/Foundations.lean
+lake test
 lake env leanchecker --verbose ILeanSafeAutonomyCBF
+lake env leanchecker --verbose Examples
+lake env leanchecker --verbose Tests
 lean --run scripts/Roadmap.lean --check
 ```
 
-构建主库后，[Chapter2.lean](Tests/Chapter2.lean) 验证一维例子和两个反例，[PublicAPI.lean](Tests/PublicAPI.lean) 仅导入总入口，检查定义等价性和通用定理的调用方式，[Foundations.lean](Tests/Foundations.lean) 单独检验区间解和标量指数估计。测试将警告视为错误，关键证明通过 `#print axioms` 列出公理依赖。`leanchecker` 让 Lean 内核重放项目库的声明。最后一条命令检查本页与进度清单是否一致。
+`lake build` 构建主库。日常验证可直接运行 **`lake test`**。它会构建主库，递归编译 `Examples/` 和 `Tests/` 下的 Lean 文件，并将示例和测试中的警告视为错误。[公理检查程序](scripts/CheckAxioms.lean)逐项检查总入口、主库、示例和测试中的声明，包含私有声明。传递依赖中只允许 `propext`、`Classical.choice`、`Quot.sound`，遇到 `sorryAx` 或额外公理会报告来源并失败。
+
+`lake test` 还会将主库公开具名定理与[定理索引](docs/TheoremIndex.md)逐条比对。漏登、重复编号、重复或失效的声明、错误的源码行链接都会使检查失败。数学含义和适用限制仍须人工复核。
+
+随后三条 `leanchecker` 命令让 Lean 内核分别重放主库、示例与测试。最后一条命令核对本页与进度清单。[持续集成](.github/workflows/lean_action_ci.yml)使用同一套检查。
 
 如果本地曾构建过旧版，可在上述命令前运行 `lake clean iLean_safeAutonomyCBF`，清理本项目残留的编译产物，保留 Mathlib 的构建缓存。
+
+### 示例和回归测试
+
+| 想核对的内容 | 可运行的文件 |
+| --- | --- |
+| 同一条闭环解是否安全且收敛 | [单积分器](Examples/SingleIntegrator.lean)给出具体证明，[组合示例](Examples/SafeAndConvergent.lean)给出通用推导，[第 2 章测试](Tests/Chapter2.lean)将两者结合并保留定理 2.1、2.2 的两个反例。 |
+| 公开接口和基础估计能否独立调用 | [公共接口](Tests/PublicAPI.lean)只导入主库总入口，[基础引理](Tests/Foundations.lean)检查区间解和标量指数估计。 |
+| 同一向量场如何保持多个集合的交集 | [交集调用测试](Tests/Intersection.lean)覆盖二元交集、任意指标族和空族。[交集反例](Tests/Counterexamples/Intersection.lean)说明只在交集上检查输入的局限。 |
+| 放宽下降要求后，原约束是否仍可满足 | [有界输入反例](Tests/Counterexamples/BoundedCLF.lean)证明一个状态处的最小残差为 4，严格要求残差非正时没有允许输入。 |
 
 ## 原书与代码对应
 
@@ -97,6 +113,7 @@ lean --run scripts/Roadmap.lean --check
 | 闭环向量场的局部 Lipschitz 性 | `locallyLipschitz_closedLoop` | [Dynamics/ClosedLoop](ILeanSafeAutonomyCBF/Dynamics/ClosedLoop.lean) |
 | 解与前向完备性 | `IsSolutionOn`、`IsSolutionFrom`、`IsSolution`、`IsForwardComplete` | [Dynamics/Trajectory](ILeanSafeAutonomyCBF/Dynamics/Trajectory.lean) |
 | 定义 2.2、式 (2.12) | `IsForwardInvariant`、`safeSet` | [Invariance/Basic](ILeanSafeAutonomyCBF/Invariance/Basic.lean) |
+| 定义 2.2 的推论（项目补充） | `IsForwardInvariant.inter`、`IsForwardInvariant.iInter` | [Invariance/Intersection](ILeanSafeAutonomyCBF/Invariance/Intersection.lean) |
 | 式 (2.13)、(2.16) 的 Lie 导数 | `lieF`、`lieG` | [Dynamics/LieDerivative](ILeanSafeAutonomyCBF/Dynamics/LieDerivative.lean) |
 | 定义 2.3 | `cbfValue`、`safeInputs`、`IsCBFWith`、`IsCBF` | [CBF/Basic](ILeanSafeAutonomyCBF/CBF/Basic.lean) |
 | 正则边界上的前向不变性 | `SafeAutonomyCBF.forwardInvariant_of_boundary` | [Invariance/RegularBoundary](ILeanSafeAutonomyCBF/Invariance/RegularBoundary.lean) |
@@ -136,9 +153,9 @@ $$
 
 ### 为什么要对每个安全状态检查控制律
 
-[Chapter2.lean](Tests/Chapter2.lean) 取 $\dot x=u$、$b(x)=x$、$\alpha(r)=r$，安全条件为 $u+x\ge0$。反馈 $k(t,x)=-x$ 和时间输入 $u(t)=0$ 都满足定理。
+[单积分器示例](Examples/SingleIntegrator.lean)取 $\dot x=u$、$b(x)=x$、$\alpha(r)=r$，安全条件为 $u+x\ge0$。反馈 $k(t,x)=-x$ 和时间输入 $u(t)=0$ 都满足定理。
 
-同一文件的 `path_only_counterexample` 取 $u(t)=-2t$ 和 $x(t)=-t^2$。沿这条轨迹，只有 $t=0$ 时状态安全，此时不等式成立，但 $x(1)=-1$。因此只检查一条轨迹尚未越界的那些时刻，无法推出前向不变性。
+[`path_only_counterexample`](Tests/Chapter2.lean) 取 $u(t)=-2t$ 和 $x(t)=-t^2$。沿这条轨迹，只有 $t=0$ 时状态安全，此时不等式成立，但 $x(1)=-1$。因此只检查一条轨迹尚未越界的那些时刻，无法推出前向不变性。
 
 ## 定义 2.4 与定理 2.2
 
@@ -171,10 +188,10 @@ $$
 
 ### 单积分器检验
 
-[Tests/Chapter2.lean](Tests/Chapter2.lean) 验证 $\dot x=u$、$U=\mathbb R$、$V(x)=x^2$ 和 $(c_1,c_2,c_3)=(1,1,2)$。实际约束为 $2xu+2x^2\le 0$。
+[单积分器示例](Examples/SingleIntegrator.lean)验证 $\dot x=u$、$U=\mathbb R$、$V(x)=x^2$ 和 $(c_1,c_2,c_3)=(1,1,2)$。实际约束为 $2xu+2x^2\le 0$。
 
 * `neg_feedback_stable` 取反馈 $u=-x$，得到增益 1、衰减率 1。`neg_feedback_complete` 用显式解 $x(t)=e^{-t}x(0)$ 验证前向完备性。
-* `inf_only_counterexample` 取 Lipschitz 输入 $u=0$ 和常值解 $x(t)=1$。定义中的下确界条件处处成立，但此时实际约束左端等于 2。对任意 $M,r>0$，取 $t=M/r$，假设的指数界将推出 $1\le M e^{-M}<1$。这说明仅凭下确界条件无法保证任意允许输入都稳定系统。
+* [`inf_only_counterexample`](Tests/Chapter2.lean) 取 Lipschitz 输入 $u=0$ 和常值解 $x(t)=1$。定义中的下确界条件处处成立，但此时实际约束左端等于 2。对任意 $M,r>0$，取 $t=M/r$，假设的指数界将推出 $1\le M e^{-M}<1$。这说明仅凭下确界条件无法保证任意允许输入都稳定系统。
 
 ## GitHub configuration
 

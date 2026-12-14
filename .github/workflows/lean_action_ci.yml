@@ -20,11 +20,11 @@ jobs:
       - uses: leanprover/lean-action@v1
       - name: Check the README roadmap against the book checklist
         run: lean --run scripts/Roadmap.lean --check
-      - name: Check Chapter 2, the public API and foundational estimates
+      - name: Build examples and tests, audit axioms and check the theorem index
+        run: lake test
+      - name: Replay library, examples and tests in the Lean kernel
         run: |
-          lake env lean -DwarningAsError=true Tests/Chapter2.lean
-          lake env lean -DwarningAsError=true Tests/PublicAPI.lean
-          lake env lean -DwarningAsError=true Tests/Foundations.lean
-      - name: Replay library declarations in the Lean kernel
-        run: lake env leanchecker --verbose ILeanSafeAutonomyCBF
+          lake env leanchecker --verbose ILeanSafeAutonomyCBF
+          lake env leanchecker --verbose Examples
+          lake env leanchecker --verbose Tests
       - uses: leanprover-community/docgen-action@v1

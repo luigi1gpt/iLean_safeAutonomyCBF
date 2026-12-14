@@ -23,7 +23,3 @@ example {a b c d : ℝ} (hb : 0 ≤ b) (h : a ^ 2 ≤ Real.exp (-c * d) * b ^ 2)
     a ≤ Real.exp (-(c / 2) * d) * b := by
   simpa using exp_bound_of_sq_bound (a := a) (c₃ := c) (d := d) hb
     zero_lt_one zero_lt_one (by simpa using h)
-
-#print axioms IsSolutionOn.mono
-#print axioms exp_bound_of_deriv
-#print axioms exp_bound_of_sq_bound

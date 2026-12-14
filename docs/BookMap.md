@@ -2,11 +2,20 @@
 
 [返回进度总表](../README.md#形式化路线) · [第 2 章](#step-1) · [第 3 章](#step-8) · [可行性与学习](#step-9) · [自适应与事件触发](#step-10) · [最优控制与应用](#step-12) · [更新方法](#update)
 
-先完成第 2、3 章的核心理论，让一阶和高阶安全性证明都能单独复用。之后研究如何在输入受限、采样和模型不确定时保持安全，再把结果用于交通和机器人。
+按研究问题查找已证明的结果，请打开[定理索引](TheoremIndex.md)。本清单按原书推进，先完成第 2、3 章的核心理论，让一阶和高阶安全性证明都能单独复用。之后研究如何在输入受限、采样和模型不确定时保持安全，再把结果用于交通和机器人。
 
 - **怎么读**　路线号按原书主题排列。架构阶段按[数学依赖](Architecture.md#modules)划分，一个架构阶段可以包含多项路线。第 5 章单列为 9a，以保持自适应与事件触发的编号。第 1 章的建模工作分别归入 7 和 12。
 - **怎么计数**　每个复选框代表一项可核查的成果。全部勾选才算完成该行。定义、定理、整章的工作量不同，阶段数不折算为全书完成百分比。标为“项目检验”的例子由本项目设计。
 - **怎么定位**　依据 Xiao、Cassandras、Belta 的 *Safe Autonomy with Control Barrier Functions: Theory and Applications*。本地参考文件为 `ref/1234978-3-031-27576-0.pdf`，共 228 页，封面计第 1 页。PDF 不随仓库分发。
+
+## 第 2 章的基础库补充
+
+下列结果服务于已完成的定义和定理，不增加路线项，也不计入第 2.5 节。具体条件与反例见[数学假设清单](Assumptions.md)。
+
+* [组合示例](../Examples/SafeAndConvergent.lean)在同一解上证明安全与收敛。[单积分器](../Examples/SingleIntegrator.lean)给出具体系统，[第 2 章测试](../Tests/Chapter2.lean)核对两者的组合。
+* [交集定理](../ILeanSafeAutonomyCBF/Invariance/Intersection.lean)适用于同一闭环下分别前向不变的集合。[调用测试](../Tests/Intersection.lean)覆盖二元交集和指标族。[交集反例](../Tests/Counterexamples/Intersection.lean)排除了只在交集上检查输入的弱化。
+* [有界输入反例](../Tests/Counterexamples/BoundedCLF.lean)给出一个能满足放宽后的不等式、却无法满足指定下降条件的状态。
+* [有限区间不变性](Architecture.md#interval)和[松弛 CLF 与目标跟踪](Architecture.md#relaxed)目前只有设计。
 
 ## 第 2 章 · 基础安全性、稳定性与优化
 
@@ -43,6 +52,8 @@
 
 架构阶段 1 · §2.3 · 印刷第 13 页 · PDF 第 30 页
 
+查阅[反馈版 CBF-001](TheoremIndex.md#cbf-001)、[时间输入版 CBF-002](TheoremIndex.md#cbf-002)或[边界判据 CBF-003](TheoremIndex.md#cbf-003)。
+
 - [x] 证明[正则边界判据](../ILeanSafeAutonomyCBF/Invariance/RegularBoundary.lean)以及[闭环向量场的局部 Lipschitz 性](../ILeanSafeAutonomyCBF/Dynamics/ClosedLoop.lean)。
 - [x] 证明 [`IsCBFWith.forwardInvariant` 和 `forwardInvariant_input`](../ILeanSafeAutonomyCBF/CBF/ForwardInvariance.lean)。要求实际输入在每个非负时刻、每个安全状态上满足约束，分别明确反馈和时间输入的正则性。
 - [x] 用 [`path_only_counterexample`](../Tests/Chapter2.lean) 验证量词限制。取 $u(t)=-2t$、$x(t)=-t^2$，仅在这条轨迹尚安全时检查约束，仍会越界。
@@ -54,7 +65,7 @@
 架构阶段 1 · §2.4 · 印刷第 13 页 · PDF 第 30 页
 
 - [x] 定义 [`IsCLFWith`、`IsCLF` 和 `clfInputs`](../ILeanSafeAutonomyCBF/CLF/Basic.lean)，区分二次界、式 (2.16) 的下确界和实际下降约束。
-- [x] 在 [`quadratic_clf`](../Tests/Chapter2.lean) 中验证单积分器的 $V(x)=x^2$ 及参数 $(1,1,2)$。
+- [x] 在 [`quadratic_clf`](../Examples/SingleIntegrator.lean) 中验证单积分器的 $V(x)=x^2$ 及参数 $(1,1,2)$。
 
 <a id="step-6"></a>
 
@@ -62,9 +73,11 @@
 
 架构阶段 1 · §2.4 · 印刷第 14 页 · PDF 第 31 页
 
+查阅[反馈版 CLF-001](TheoremIndex.md#clf-001)、[时间输入版 CLF-002](TheoremIndex.md#clf-002)或[单条轨迹估计 CLF-003](TheoremIndex.md#clf-003)。
+
 - [x] 从[标量指数估计](../ILeanSafeAutonomyCBF/Foundations/ExponentialBound.lean)推出 [`value_le_exp` 和 `norm_le_exp`](../ILeanSafeAutonomyCBF/CLF/ExponentialStability.lean)，实际输入沿给定解满足同一衰减率下的下降约束。
 - [x] 证明反馈版与时间输入版的[统一指数界](../ILeanSafeAutonomyCBF/CLF/ExponentialStability.lean)，以及[零解保持、收敛和附加完备性下的存在性](../ILeanSafeAutonomyCBF/Stability/Exponential.lean)。
-- [x] 用 [`neg_feedback_stable` 和 `inf_only_counterexample`](../Tests/Chapter2.lean) 对照 $u=-x$ 与 $u=0$。后者允许非零常值解，说明下确界条件不能替代实际输入的下降条件。
+- [x] 用 [`neg_feedback_stable`](../Examples/SingleIntegrator.lean) 和 [`inf_only_counterexample`](../Tests/Chapter2.lean) 对照 $u=-x$ 与 $u=0$。后者允许非零常值解，说明下确界条件不能替代实际输入的下降条件。
 
 <a id="step-7"></a>
 
@@ -179,8 +192,8 @@
 
 ## 如何更新进度
 
-1. 完成一项时，在同一次修改中将对应的 `- [ ]` 改为 `- [x]`，写明声明名，链接到包含它的 Lean 源码或测试。证明若需强化假设，写清适用范围。只有手算、仿真或含占位证明时保留空框。
-2. 按 [README 的本地验证步骤](../README.md#本地验证) 构建库、运行相关测试并检查公理依赖。新增测试同时加入 CI。若证明失效，恢复相应空框并记录原因。
+1. 完成一项时，在同一次修改中将对应的 `- [ ]` 改为 `- [x]`，写明声明名，链接到包含它的 Lean 源码或测试。涉及主库公开定理或引理时，同步[登记或更新索引](TheoremIndex.md#maintenance)。证明若需强化假设，写清适用范围。只有手算、仿真或含占位证明时保留空框。
+2. 按 [README 的本地验证步骤](../README.md#本地验证)构建库、运行测试、检查公理依赖并重放声明。新增测试和示例放入 `Tests/` 或 `Examples/`，本地和 CI 的 `lake test` 会递归发现它们。若证明失效，恢复相应空框并记录原因。
 3. 在仓库根目录运行以下命令刷新总表，再用只读模式检查。提交时将清单和 README 一起纳入。
 
 ```powershell

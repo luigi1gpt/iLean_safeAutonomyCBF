@@ -6,7 +6,7 @@ import ILeanSafeAutonomyCBF
 # Public API checks through the library root
 
 These examples use the public API with arbitrary state and input spaces.
-The concrete integrator examples and counterexamples remain in Chapter2.lean.
+Chapter2 tests the certificates from Examples.SingleIntegrator on a concrete system.
 -/
 
 open Set SafeAutonomyCBF

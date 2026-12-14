@@ -2,6 +2,7 @@ name = "iLean_safeAutonomyCBF"
 version = "0.1.0"
 keywords = ["math"]
 defaultTargets = ["ILeanSafeAutonomyCBF"]
+testDriver = "checkAxioms"
 
 [leanOptions]
 pp.unicode.fun = true # pretty-prints `fun a ↦ b`
@@ -16,3 +17,17 @@ rev = "v4.37.0-rc2"
 
 [[lean_lib]]
 name = "ILeanSafeAutonomyCBF"
+globs = ["ILeanSafeAutonomyCBF.*"]
+
+[[lean_lib]]
+name = "Checks"
+roots = ["Tests", "Examples"]
+globs = ["Tests.+", "Examples.+"]
+# Test-only modules deliberately keep their local examples private.
+leanOptions = { warningAsError = true, weak.linter.style.header = false, weak.linter.privateModule = false }
+
+[[lean_exe]]
+name = "checkAxioms"
+root = "scripts.CheckAxioms"
+needs = ["ILeanSafeAutonomyCBF", "Checks"]
+supportInterpreter = true
