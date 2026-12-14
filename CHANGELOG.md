@@ -1,5 +1,10 @@
 # 版本记录
 
+## 未发布
+
+- 开始第 2.5 节。新增[仿射约束](ILeanSafeAutonomyCBF/Constraints/Affine.lean)、[公共输入集与联合可行性](ILeanSafeAutonomyCBF/Constraints/JointFeasibility.lean)，登记 `CON-001` 至 `CON-004`。
+- 证明联合可行推出分别可行，构造[两条仿射约束的反例](Tests/Counterexamples/JointFeasibility.lean)否定逆命题。结论限于固定时刻和状态，未涉及 QP 最优解或递归可行性。
+
 ## v0.1.0 · 2026-12-15
 
 首个基础理论库版本。Lean 4 与 Mathlib 均锁定在 `v4.37.0-rc2`。使用 `import ILeanSafeAutonomyCBF` 访问公开结果。

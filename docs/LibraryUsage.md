@@ -14,7 +14,8 @@
 | 同一个闭环能保持多个安全集的交集吗？ | [交集定理](../ILeanSafeAutonomyCBF/Invariance/Intersection.lean)要求同一向量场分别保持每个集合，支持二元交集与任意指标族。 |
 | 能否得到衰减速率和收敛性？ | [定理 2.2 的形式化版本](../ILeanSafeAutonomyCBF/CLF/ExponentialStability.lean)给出函数值与状态范数的指数界。[稳定性模块](../ILeanSafeAutonomyCBF/Stability/Exponential.lean)给出收敛推论。 |
 | 每个安全初值都有全局安全解吗？ | 对已有解的安全结论，配合[前向完备性](../ILeanSafeAutonomyCBF/Dynamics/Trajectory.lean)，可用 [`IsForwardInvariant.exists_safe_solution`](../ILeanSafeAutonomyCBF/Invariance/Basic.lean) 得到存在性。 |
-| 二次规划（QP）是否始终可行，采样间是否安全？ | [路线 7](BookMap.md#step-7) 研究联合约束和分段执行，[路线 9](BookMap.md#step-9) 研究递归可行性。这些保证尚待形式化。 |
+| 各条约束分别可行，是否就有共同输入？ | [点态联合可行性](#joint)给出共同输入判据并证明单向推论。[两行反例](../Tests/Counterexamples/JointFeasibility.lean)否定逆命题。 |
+| 二次规划（QP）是否始终可行，采样间是否安全？ | [路线 7](BookMap.md#step-7) 的 QP 与分段执行、[路线 9](BookMap.md#step-9) 的递归可行性尚待形式化。 |
 | 能否直接验证 HOCBF 或 AdaCBF？ | 一般高阶与自适应定理仍在[路线 8](BookMap.md#step-8) 和[路线 10](BookMap.md#step-10)中。现阶段可以复用已有基础定义与引理。 |
 
 最新验收状态见 [README 进度表](../README.md#形式化路线)，各个版本的量词、解的存在性和适用限制见[假设与反例记录](Assumptions.md)。下文用一个完整例子说明怎样把安全性、稳定性和解的存在性用于同一条闭环轨迹。
@@ -47,6 +48,32 @@ open SafeAutonomyCBF
 此时 `hb.forwardInvariant hk hs` 就给出闭环安全集的前向不变性。调用者可以直接使用这个结论，无须重复正则边界判据的证明。若只需要这一分支，可以单独导入 `ILeanSafeAutonomyCBF.CBF.ForwardInvariance`。
 
 对于多个安全集，若 `hA` 和 `hB` 分别证明 `IsForwardInvariant F A` 与 `IsForwardInvariant F B`，则 `hA.inter hB` 给出 `IsForwardInvariant F (A ∩ B)`。对一族集合，若 `h : ∀ i, IsForwardInvariant F (C i)`，可用 `IsForwardInvariant.iInter h`。具体调用见[交集测试](../Tests/Intersection.lean)。若仅在交集上检查所有 CBF 输入条件，[反例](../Tests/Counterexamples/Intersection.lean)表明交集仍可能失去前向不变性。
+
+<a id="joint"></a>
+
+### 在固定时刻查找共同输入
+
+本小节使用 [第 2.5 节的开发版接口](TheoremIndex.md#con-001)。使用本地工作区或包含这些声明的提交，已发布的 `v0.1.0` 尚无这些接口。
+
+若 $D$ 是允许输入集，$C_i$ 是各条约束允许的输入集，给出一个 $u$ 及其满足全部约束的证明即可建立联合可行性。反过来可以提取同一个输入，供后续证明使用。
+
+```lean
+import ILeanSafeAutonomyCBF
+
+open SafeAutonomyCBF
+
+variable {U : Type*} {ι : Sort*} {D : Set U} {C : ι → Set U}
+
+example {u : U} (hu : u ∈ D) (hall : ∀ i, u ∈ C i) :
+    IsJointlyFeasible D C :=
+  isJointlyFeasible_iff.mpr ⟨u, hu, hall⟩
+
+example (h : IsJointlyFeasible D C) : ∃ u ∈ D, ∀ i, u ∈ C i := by
+  obtain ⟨u, hu, hall⟩ := isJointlyFeasible_iff.mp h
+  exact ⟨u, hu, hall⟩
+```
+
+需要分别可行时，使用 `h.individually`。若输入条件以 `AffineConstraint` 给出，使用 [CON-004](TheoremIndex.md#con-004) 将目标展开为对同一 $u$ 的一族标量不等式。[调用测试](../Tests/JointFeasibility.lean)验证了此用法。[冲突反例](Assumptions.md#joint)说明不能把每行单独找到的输入直接当作共同输入。
 
 <a id="research"></a>
 

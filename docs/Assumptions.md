@@ -70,6 +70,33 @@
 
 有限区间不变性、带松弛量的估计与非零目标跟踪仍属[架构设计](Architecture.md)。这里的反例仅用已有实际输入谓词和标量不等式，不涉及第 2.5 节的优化问题。
 
+<a id="joint"></a>
+
+## 第 2.5 节 · 同一输入与联合可行性
+
+原书第 2.5.2 节（印刷第 17 页，PDF 第 34 页）讨论 CBF 约束与控制输入界之间的冲突。这里从该问题抽取一个一般的点态定义。[联合可行性](../ILeanSafeAutonomyCBF/Constraints/JointFeasibility.lean)固定时刻和状态，设 $D$ 为允许输入集，$C_i$ 为满足第 $i$ 条约束的输入集。约束族可以为空，也不要求每个 $C_i$ 都是半空间。
+
+| 条件 | Lean 定义 | 数学含义 |
+| --- | --- | --- |
+| 公共输入集 | `jointInputs D C` | $D\cap\bigcap_i C_i$ |
+| 分别可行 | `IsIndividuallyFeasible D C` | $\forall i,\ \exists u_i\in D,\ u_i\in C_i$ |
+| 联合可行 | `IsJointlyFeasible D C` | 公共输入集非空，等价于 $\exists u\in D,\ \forall i,\ u\in C_i$ |
+
+联合可行时，将同一个 $u$ 交给每条约束，就得到分别可行，见 [CON-003](TheoremIndex.md#con-003)。分别可行允许根据 $i$ 选取不同的 $u_i$，下面检验这个差别。
+
+**反例五**　[两条仿射约束各自可行却没有共同输入](../Tests/Counterexamples/JointFeasibility.lean)是项目构造的例子。取 $D=[-1,1]$。用 `Bool` 的两个取值标记两条约束。[仿射行](../ILeanSafeAutonomyCBF/Constraints/Affine.lean)采用 $L(u)\le b$ 的统一方向。
+
+| 指标 | 约束 | 在 $D$ 中可取的输入 | 见证 |
+| --- | --- | --- | --- |
+| `false` | $-u\le-1$，即 $u\ge1$ | $\{1\}$ | $1$ |
+| `true` | $u\le0$ | $[-1,0]$ | $0$ |
+
+由两行的见证可知分别可行。若存在共同输入，就有 $1\le u\le0$，由传递性推出 $1\le0$，矛盾。`separate_not_joint` 证明上述合取，`not_converse` 据此否定对任意两条实仿射约束都能从分别可行推出联合可行的说法。
+
+[边界测试](../Tests/JointFeasibility.lean)中，若把第二条改为 $u\le1$，公共输入集变成 $\{1\}$。空约束族的公共输入集恰为 $D$，所以当 $D$ 也为空时，分别可行真空成立，联合可行仍为假。反例五使用两条实际约束和非空闭区间，不依赖这种退化情形。
+
+这里的两条都是硬约束。原书式 (2.20) 和 (2.21) 允许 CLF 行使用松弛变量，不能直接用本例断言这些优化问题无解。点态共同输入的存在也不能保证闭环正则性、最优解存在性、下一时刻仍可行或采样间安全。
+
 ## 更新规则
 
 新增或修改定理时，记录原书位置或项目来源、Lean 声明、假设变化、解的时间域、结论与已知反例。同步更新[定理索引](TheoremIndex.md#maintenance)、相关[验收清单](BookMap.md)和可运行测试。按[本地验证](../README.md#本地验证)检查代码、索引及公理依赖，另行人工核对数学含义。

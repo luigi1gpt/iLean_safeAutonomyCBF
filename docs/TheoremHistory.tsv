@@ -22,3 +22,7 @@ v0.1.0	FND-001	add	SafeAutonomyCBF.IsExtendedClassK.restrict	1145949050978304072
 v0.1.0	FND-002	add	SafeAutonomyCBF.IsClassK.mapsTo	11398306913826141735	K 类函数在定义域内非负
 v0.1.0	FND-003	add	SafeAutonomyCBF.exp_bound_of_deriv	233695677940911395	标量微分不等式的指数上界
 v0.1.0	FND-004	add	SafeAutonomyCBF.exp_bound_of_sq_bound	6722994493240480134	从二次界得到半速率指数上界
+v0.2.0-dev	CON-001	add	SafeAutonomyCBF.mem_jointInputs	7632582588349263385	公共输入集的成员判据
+v0.2.0-dev	CON-002	add	SafeAutonomyCBF.isJointlyFeasible_iff	12588677197781310001	联合可行的共同输入判据
+v0.2.0-dev	CON-003	add	SafeAutonomyCBF.IsJointlyFeasible.individually	10824756539385593256	联合可行推出各条约束分别可行
+v0.2.0-dev	CON-004	add	SafeAutonomyCBF.isJointlyFeasible_affine_iff	10194257894518478459	仿射约束族的联合可行判据
