@@ -1,0 +1,33 @@
+# Lake 下载的依赖、配置缓存和构建产物
+# 保留 lake-manifest.json、lakefile.toml 和 lean-toolchain 以复现构建
+/.lake/
+
+# 在源码目录中单独编译 Lean 文件时生成的产物
+*.olean
+*.olean.*
+*.ilean
+*.ilean.hash
+*.ir
+*.ir.sig
+*.ir.hash
+*.ir.sig.hash
+
+# 参考文献 PDF 仅供本地阅读，output/pdf/ 中的项目报告仍可提交
+/ref/**/*.pdf
+
+# 本机编辑器设置、交换文件与备份
+/.vscode/settings.json
+/.idea/
+*.swp
+*.swo
+*~
+
+# 临时文件和运行日志
+/tmp/
+*.tmp
+*.log
+
+# 操作系统生成的目录文件
+.DS_Store
+Thumbs.db
+Desktop.ini

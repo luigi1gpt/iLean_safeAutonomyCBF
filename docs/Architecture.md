@@ -1,0 +1,409 @@
+# CBF 理论库的数学依赖与 Lean 4 文件组织方案
+
+**架构与实施进度 · 2026-12-15**　`iLean_safeAutonomyCBF` 已完成第一阶段的模块拆分。[第五节](#migration)列出定义 2.1–2.4、定理 2.1–2.2 的形式化版本及相关引理所在的 13 个模块。[附录](#modules)另列出后续六个阶段规划的 49 个模块。
+
+**核心决策**　以 Xiao、Cassandras、Belta 的 *Safe Autonomy with Control Barrier Functions: Theory and Applications* 为阅读主线。Lean 代码按证明实际需要的定义与引理拆分。保留库入口 `ILeanSafeAutonomyCBF` 和命名空间 `SafeAutonomyCBF`。研究人员应当可以只使用高阶不变性证明，无须引入二次规划、机器学习或交通模型。
+
+- [一、全书与理论库](#book)
+- [二、依赖图与分支](#layers)
+- [三、关键数学接口与检验例](#contracts)
+- [四、目标目录](#layout)
+- [五、迁移与实施路线](#migration)
+- [附录、逐文件依赖清单](#modules)
+
+<a id="book"></a>
+
+## 一、全书与理论库
+
+依据项目中的 `ref/1234978-3-031-27576-0.pdf`，共 228 页。下表按文件中的实际顺序计数，封面算第 1 页。前置材料在 PDF 第 1–18 页，参考文献在第 219–224 页，索引在第 225–228 页。**不同章节的印刷页与 PDF 页偏移不同**，下表用阅读器页码定位。前言第 9–12 页给出原书路线，特别说明第 8 章可以直接接在第 2、3 章之后。
+
+| 章 | PDF 页 | 要提取的数学对象与命题 | 在理论库中的位置 |
+|---|---:|---|---|
+| 1 自主性与安全 | 19–23 | 式 (1.1)–(1.5) 的区间代价、终端代价、硬约束、软约束与多主体状态 | `Dynamics`、`OptimalControl/Problem`，允许指定时刻与全区间两种约束 |
+| 2 控制障碍函数 | 24–35 | 式 (2.6) 的边界判据，定义 2.1–2.4，定理 2.1–2.2，式 (2.20)–(2.21) 的逐点优化 | `Invariance`、`CBF`、`CLF`、`Synthesis`、`SampledData`。§2.5 是一节，章内最后一个编号定义为 2.4 |
+| 3 高阶控制障碍函数 | 36–46 | 定义 3.1–3.5、定理 3.1–3.3。相对阶、时变交集、HOBF、HOCBF、多输入和积分型扩展 | `Dynamics/RelativeDegree`、`HOCBF`、`Dynamics/Augmentation`。保留式 (3.21) 中把非仿射输入变为状态的入口 |
+| 4 可行性保证 | 47–68 | 定义 4.1–4.3、引理 4.1、定理 4.1–4.5、推论 4.1。罚权、输入盒、可行裕度和候选函数 | `Constraints` 处理几何，`Feasibility` 处理跨时间的保持。ACC 用作检验例 |
+| 5 学习与可行性 | 69–88 | §5.1 的在线 SP1 与离线 SP2、首次激活指标和 FGO。§5.2 的分类区域、定义 5.1–5.2、定理 5.1 | `Learning/ParameterSearch` 与 `Learning/CertifiedRegion` 分支独立。定义 5.2 的通用概念移入 `Feasibility/Invariant` |
+| 6 自适应 CBF | 89–110 | 定义 6.1–6.2，定理 6.1、6.4 的不变性，定理 6.2–6.3 的严格正性、等价性与可行性 | `Adaptive/PACBF` 与 `Adaptive/RACBF` 并列。自适应 QP 和更强的可行性主张单列 |
+| 7 未知动力学下的事件触发 | 111–124 | 假设 7.1、式 (7.16)、(7.18)、(7.29)、(7.31) 和定理 7.1–7.2。误差界、触发、模型重置及多智能体扩展 | `Robust`、`SampledData`、`EventDriven`。模型自适应与第 6 章的增益自适应应分开 |
+| 8 分层最优控制 | 125–136 | 自由终止时间、参考规划、软跟踪、硬安全、OCBF、扰动和定义 8.1 的正阶 | `OptimalControl`、`Synthesis/OCBF`、`Recovery`。越界后的恢复与始终安全各有命题 |
+| 9 交通网络 | 137–188 | §9.1 汇流、§9.2 环岛、§9.3 多车道无信号交叉口。跟车、冲突车选择、排序、条件切换和终端约束 | `Applications/Traffic` 组合参考规划与实时控制。交通事件更新和第 7 章的误差触发有不同前提 |
+| 10 机器人 | 189–218 | §10.1 地面机器人，§10.2 定义 10.1–10.4、定理 10.1 与算法 5，§10.3 四旋翼 | `Specifications/TORQ`、`Geometry/DiskCover` 独立于控制器。三个机器人场景按需组合不同分支 |
+
+文献与案例的作用不同。原书所引 [42]、[71]、[72]、[77]、[78]、[79]、[80] 可作为后续核对原始命题的线索。本次依据为书内正文和项目源代码，未对所引论文另作独立复核。仿真曲线、训练精度和控制器运行时间作为案例记录保存，数学命题仍需在对应假设下证明。
+
+<a id="layers"></a>
+
+## 二、依赖图与分支
+
+保留参考图的层次感。将仿射约束放在基础层旁边，优化与不变性分别发展，最后由控制器构造模块连接。**箭头从提供结论的模块指向使用结论的模块**。例如 `A → B` 表示 `B` 可以导入 `A`。图中只画主要依赖，文件级关系见附录。图的上下位置表示依赖方向，不能当成章节先后。
+
+```mermaid
+flowchart BT
+  M["Mathlib"]
+  F["标量分析<br/>K 类、比较、指数界"]
+  D["动力系统<br/>轨迹、全导数、相对阶、增广"]
+  X["约束几何<br/>仿射行、输入盒、公共输入"]
+  B["正则边界与前向不变性"]
+  Z["一阶 CBF"]
+  L["CLF 与指数稳定"]
+  H["HOBF 与 HOCBF"]
+  I["积分型与自适应扩展"]
+  P["QP 与最优控制问题"]
+  S["分段执行与区间安全"]
+  V["可行域保持与后继可行"]
+  A["CBF-QP、HOCBF-QP 与 OCBF"]
+  E["误差界与事件触发安全"]
+  W["参数学习与区域证书"]
+  T["规则优先级与覆盖几何"]
+  Y["按场景组合的交通与机器人应用"]
+  M --> F
+  M --> D
+  M --> X
+  M --> T
+  D --> B
+  F --> Z
+  B --> Z
+  D --> L
+  F --> L
+  F --> H
+  D --> H
+  H --> I
+  D --> I
+  X --> P
+  D --> P
+  D --> S
+  X --> V
+  H --> V
+  S --> V
+  P --> A
+  Z --> A
+  L --> A
+  H --> A
+  S --> A
+  H --> E
+  S --> E
+  X --> E
+  V --> W
+  A --> W
+  A --> Y
+  H --> Y
+  W --> Y
+  T --> Y
+```
+
+上图是多条路线的合并。例如，图中“CBF-QP、HOCBF-QP 与 OCBF”一支包括多种构造，具体的 `CBFQP` 可以独立于高阶定理使用。第 6、7 章的理论可以分别用 ACC 验证，不要求第 9、10 章的每个场景都使用它们。
+
+### 两张参考图如何落地
+
+1. **保留基础控制的两条证明路线**。一阶 CBF 证明调用正则边界判据，CLF 证明调用标量指数估计。二者共享动力系统、Lie 导数和轨迹，彼此不导入。
+2. **把定义和证明按对象拆开**。普通的标量分析归入 `Foundations`。现有 `S.lieF`、`S.lieG` 的类型依赖 `ControlAffineSystem`，因此放在 `Dynamics/LieDerivative`。将来若提取与系统无关的方向导数，只把那个通用版本放到底层。
+3. **区分不变性判据与其控制应用**。`Invariance/RegularBoundary` 只声称当前证明覆盖的充分条件。若将来形式化切锥版本或充要性，再设 `Invariance/Nagumo` 并证明与正则水平集版本的关系。
+4. **拆开优化与可行性**。输入盒与半空间的交集无需控制理论。最优解的存在和性质属于优化。沿轨迹保持可行、一步后仍可行属于控制问题。`Synthesis` 只负责把具体约束、控制选择和执行前提连起来。
+5. **按用途组织案例**。短小的模型及回归例放在 `Examples` 和 `Tests`。跨模块的完整场景放入 `Applications`。理论内核不导入这些目录。新理论按真实使用者拆分，避免预建空模块。
+
+<a id="contracts"></a>
+
+## 三、关键数学接口与检验例
+
+### 1. 先定义解，再证明解的性质
+
+- 用 `IsSolutionOn` 表达给定时间区间内的解。保留 `IsSolutionFrom F x t₀` 与 `IsSolution F x`，维持以零为起点时已有的定义等价。有限闭区间端点取区间内的单侧导数。
+- 将安全和稳定统一表述为对**已有解**的条件命题。要推出“每个初值存在一条全局安全解”，再加入 `IsForwardComplete` 或相应的存在性定理。对时变集合显式写出 $x(t_0)\in C(t_0)$ 和 $x(t)\in C(t)$。
+- 采样控制允许在更新时刻跳变。每段使用该段的向量场和端点约定，要求真实状态在拼接点相容。切换约束族时另证新约束的初始条件。若控制保持到终点，则最后一段直接覆盖剩余区间。
+- 现有系统保留固定闭输入集 `S.inputs`。时变或状态相关限制增加一个外部集合族 $U(t,x)$，统一取与 `S.inputs` 的交。若将来加入时变动力学，优先从一般的 $F(t,x)$ 解出发，给自治系统提供特例，避免扩大旧定义的字段。
+
+### 2. 一阶安全、稳定与控制器选择
+
+对给定状态单独定义输入集合，再证明某个控制器的值落在集合中。现有 `safeInputs`、`clfInputs` 正好是这一接口的起点。保留 `IsCBFWith` 和 `IsCLFWith` 的固定见证。跨定理复用时不能悄悄改变 $\alpha$ 或 $c_3$。
+
+| 命题 | 还要证明什么 |
+|---|---|
+| 上确界非负或下确界非正 | 极值是否可取，或者直接给出满足不等式的输入。闭集本身不保证最值存在 |
+| 每一条约束各自可行 | 同一个输入是否满足所有硬约束。例子为 $u\ge 1$ 与 $u\le 0$，二者单独可行，合取无解 |
+| 对每个状态存在可行输入 | 被使用的控制律是否实际选中可行输入，以及是否满足所用闭环定理的正则性 |
+| 控制律满足安全条件 | 所需的解是否存在并覆盖目标时域，所给初值是否落在定理规定的集合中 |
+| 求得一个可行点 | 目标值是否最小、是否有最小点、选择是否唯一及其参数依赖性分别处理 |
+
+定理 2.1 现有证明用 $L_gb\ne0$ 推出边界上有一个使 $Db$ 增大的方向，再验证闭环在零水平集向内或相切。只在某条轨迹尚安全时检查约束会遭遇 `path_only_counterexample`。定理 2.2 沿给定解在整个区间检查实际下降条件，单有下确界条件会遭遇 `inf_only_counterexample`。两个反例是不同量词错误的回归测试。
+
+### 3. 高阶不变性的公共证明
+
+沿轨迹取 $y_i(t)=\psi_i(t,x(t))$。在 $m\ge1$ 时，定义
+
+$$
+\psi_0=b,\qquad
+y_i=\dot y_{i-1}+\alpha_i(y_{i-1}),\qquad
+C_i(t)=\{x\mid\psi_{i-1}(t,x)\ge0\},\quad 1\le i\le m .
+$$
+
+**先证标量引理，再接动力系统**。对每个 $0\le i<m$ 要求 $y_i(t_0)\ge0$。从 $y_m\ge0$ 开始，依次推出 $y_{m-1},\ldots,y_0$ 非负。沿给定解获得各层安全之后，再对适用的全部解量化，得到交集前向不变性。不能只凭 $b(t_0,x_0)\ge0$ 推出高阶初始条件。
+
+首个可实施的充分条件版本可要求递推不等式沿整段给定解有效，且增益在实际值域上有符号保持的延拓，即 $s<0$ 时 $\alpha_i(s)\le0$。于是 $y_{i-1}<0$ 的任意区间上都有 $\dot y_{i-1}\ge0$，与从非负初值进入该区间矛盾。若仅在交集内给出最高阶条件，如定义 3.2 的写法，则需另证交集边界的局部保持或引入适当的正则性与延拓条件。**把这两项工作分列**。普通 K 类函数在非负区间的性质不能自动用于负值。
+
+- **定理 3.1** 需将无控制系统的 HOBF 条件接到上述标量结论。低层递推无需假设存在控制通道。
+- **定理 3.2** 需在明确的区域内证明低阶输入项消失，末级才出现仿射控制项。再将实际控制 $u(t)\in K_{\rm hocbf}(x(t),t)$ 转为最高阶不等式。若 $L_g b=0$，不能把原始 $b$ 直接交给定理 2.1。
+- **定理 3.3** 在增广系统上证明联合状态安全，同时控制辅助输入上下界，最后将轨迹与约束投影回原系统。不同输入的相对阶由保留通道索引的函数表示，避免相同阶数合并后丢失通道信息。
+
+#### 为什么把公式展开单列
+
+定义沿解的全导数时保留 $\partial_t h+D_xh\,F(t,x)$。递推是核心定义，原书的闭式展开作为待证等式逐阶检验。以双积分器 $\dot q=v,\ \dot v=u$ 和 $b(t,q,v)=(1+t)q$ 为例，
+
+$$
+\dot b=q+(1+t)v,\qquad \ddot b=2v+(1+t)u .
+$$
+
+按 PDF 第 38 页式 (3.6) 对 $L_f$ 只取空间 Lie 导数的说明，$L_f^2b+\partial_t^2b+L_gL_fb\,u$ 只有 $(1+t)u$，混合项 $2v$ 需另计。取 $\alpha_1=\alpha_2=\mathrm{id}$，$t=0,\ q=1,\ v=-2,\ u=1$。此时 $b=1,\ \psi_1=0$，式 (3.6) 方括号内的值为 $0$，直接递推得到 $\psi_2=-4$。这里比较的是**两种计算式在同一点的值**，不据此断言完整不变性定理为假。建议先处理自治式 (3.8)，再证明含时展开适用的条件。该例为本稿的手算检验，尚未用 Lean 核验。
+
+### 4. 优化、可行性与分段执行
+
+用 $K(t,x)$ 表示全部硬约束允许的公共输入集。若决策变量还包括松弛量或辅助输入，要说明投影和量词。设 $D(t)=\{x\mid K(t,x)\ne\varnothing\}$。由此可以分别提出四个可检查的命题。
+
+1. **点态可行**要求 $x\in D(t)$。对盒约束与单条仿射行，可按每个系数的符号选择对应端点。多行需要共同可行点。
+2. **可行域保持**要求沿指定闭环，初始属于 $D(t_0)$ 的解在后续仍属于 $D(t)$。若只证明了一个内近似集合的不变性，初值也限于该内近似。
+3. **递归可行**要求在明确的控制选择与后继关系下，由 $x_k\in D(t_k)$ 推出 $x_{k+1}\in D(t_{k+1})$。扰动、后继不唯一和求解器多解时，分别说明是对某个还是对所有允许的选择成立。
+4. **采样间安全**要求每个保持区间内原安全约束都成立，再拼接区间。还须说明更新时刻覆盖整个时间域，例如排除有限时间内无限次触发。
+
+**可直接加入测试的例子**　$\dot x=u,\ b(x)=x,\ \alpha(s)=s$，初值 $x(0)=1$。取 $u=-1$ 保持两秒，采样时 $u+x=0$，但 $x(2)=-1$。若输入集是 $[-1,1]$，下一采样点仍可取 $u=1$ 使仿射行成立，却已经越界。由此可见，单看两端的 QP 可行性会漏掉区间内的失效。这个例子也尚未形式化。
+
+### 5. 第 4–10 章的复用条件
+
+| 方向 | 可共享的结果 | 接入前独立核查的条件 |
+|---|---|---|
+| 第 4 章可行性 | 盒约束极值、仿射行、可行域不变性 | 罚权为零与正罚权分开，零倍 K 类函数不再严格递增。原 OCP 初始可行与强化后的 CBF 行初始可行分开 |
+| 第 5 章学习 | 定理 3.2、可行域内近似 | 对分类器接受的区域证明其包含于真实联合可行域，核对高阶初值与同一个控制器。有限样本准确率不能替代定理 5.1 的全域前提 |
+| 第 6 章自适应 | 非负标量递推、增广与投影 | PACBF 允许 $p_i=0$ 时证明带权比较。RACBF 同时维持 $b-r\ge0$ 和 $r\ge0$。严格正性、必要性和每步 QP 可行性分别核验 |
+| 第 7 章事件触发 | 误差界、分段解、定理 3.2 | 真实系统相对阶、触发前的误差界、重置、时间覆盖各有前提。避免在证明安全前假设整段已经安全 |
+| 第 8 章 OCBF | 参考输入与在线 QP、跟踪误差 | 计入参考信号的时间导数。软 CLF 下降式保留松弛项。逐点 QP 最优不蕴含原轨迹全局最优。有限时间恢复需要定量增长界 |
+| 第 9 章交通 | 跟车间距、冲突搜索、规划与执行 | $b=x_p-x_i-\varphi v_i-\delta$ 对自车输入的系数为 $-\varphi$。$\varphi=0$ 时检查二阶初值，若前车也加速，应显式处理其加速度。更换冲突对象后重新验证初始条件 |
+| 第 10 章机器人 | TORQ、覆盖几何、HOCBF、软跟踪 | 定理 10.1 只需覆盖与圆盘对间距，等号允许相切。算法 5 的找到可行轨迹与定义 10.4 的不存在更优轨迹要分开。式 (10.40) 印为 $(z-y_o)^2$，与球心 $(x_o,y_o,z_o)$ 的记号不一致，应保留对照并核定模型 |
+
+<a id="layout"></a>
+
+## 四、目标目录
+
+下图包括已实现的文件和长期规划。花括号列出同一目录下的文件，省略的文件后缀均为 `.lean`。后续模块在有实际声明、可编译且有测试时再创建。
+
+```text
+iLean_safeAutonomyCBF/
+├─ ILeanSafeAutonomyCBF.lean             # 库总入口，直接导出 CBF 和 CLF 两条分支
+├─ ILeanSafeAutonomyCBF/
+│  ├─ Foundations/{ClassK, ExponentialBound, Comparison}
+│  ├─ Dynamics/
+│  │  ├─ {ControlAffine, ClosedLoop, Trajectory}
+│  │  ├─ {LieDerivative, TotalDerivative, RelativeDegree}
+│  │  └─ Augmentation
+│  ├─ Invariance/{Basic, RegularBoundary, TimeVarying}
+│  ├─ Stability/Exponential
+│  ├─ CBF/{Basic, ForwardInvariance, Reciprocal}
+│  ├─ CLF/{Basic, ExponentialStability, Relaxed}
+│  ├─ HOCBF/
+│  │  ├─ {Chain, HOBF, Basic}
+│  │  └─ {ForwardInvariance, Expansion, Integral}
+│  ├─ Constraints/{Affine, JointFeasibility, BoxSupport}
+│  ├─ Optimization/QuadraticProgram
+│  ├─ Feasibility/{Invariant, Recursive, Penalty, Barrier}
+│  ├─ SampledData/{Schedule, IntervalSafety}
+│  ├─ Adaptive/{PACBF, RACBF}
+│  ├─ Robust/Bounds
+│  ├─ EventDriven/{Trigger, Coverage, Safety}
+│  ├─ OptimalControl/{Problem, Reference}
+│  ├─ Synthesis/
+│  │  ├─ {CBFQP, FeedbackSafety, HOCBFQP}
+│  │  ├─ {HeldSafety, AdaptiveQP, AdaptiveFeasibility}
+│  │  └─ OCBF
+│  ├─ Recovery/PositiveDegree
+│  ├─ Learning/{ParameterSearch, CertifiedRegion}
+│  ├─ Specifications/TORQ
+│  ├─ Geometry/DiskCover
+│  ├─ Applications/Traffic/{Headway, Coordination, Scenarios}
+│  └─ Applications/Robotics/{GroundRobot, RuleDriving, Quadrotor}
+├─ Examples/
+│  ├─ SingleIntegrator.lean
+│  ├─ DoubleIntegrator.lean
+│  └─ AdaptiveCruiseControl.lean
+├─ Tests/
+│  ├─ Chapter2.lean                     # 单积分器、两条定理的应用与两个反例
+│  ├─ PublicAPI.lean                    # 仅从总入口检验公开声明
+│  ├─ Foundations.lean                  # 直接导入轨迹与指数估计模块
+│  ├─ HighOrder.lean                    # 二阶、时变与多输入测试
+│  ├─ Feasibility.lean                  # 约束冲突、采样失效
+│  └─ Counterexamples/                  # 复用价值明确时再独立拆分
+├─ docs/
+│  ├─ Architecture.md                   # 模块职责与导入方向
+│  ├─ BookMap.md                        # 章节、原式、Lean 声明与证明状态
+│  └─ Assumptions.md                    # 假设差异、反例与适用域
+├─ ref/                                 # 原始文献
+├─ output/                              # 保留已有报告
+├─ .github/workflows/
+├─ README.md
+├─ lakefile.toml
+├─ lake-manifest.json
+└─ lean-toolchain
+```
+
+### 导入规则
+
+- 使用 `import ILeanSafeAutonomyCBF` 即可访问两条分支的公开声明。[总入口](../ILeanSafeAutonomyCBF.lean)通过 `public import` 直接导出 `ILeanSafeAutonomyCBF.CBF.ForwardInvariance` 和 `ILeanSafeAutonomyCBF.CLF.ExponentialStability`。只需一条分支时，可直接导入相应模块。
+- 原有六个转发文件已删除。依赖旧路径的代码可统一改用总入口，或根据[第五节](#migration)按需导入。公开声明的命名空间和点记号保持不变。库内模块只导入所需的下层模块，避免循环依赖。
+- `Applications` 允许按场景单独导入，避免由公共入口统一导出。`Examples` 与 `Tests` 保持在库目录之外，按脚本独立检查。若案例要跨文件复用模型，将模型下沉到有明确第二位使用者的独立模块，并为案例增设相应构建目标。
+- 原书编号留在文档注释和 `BookMap.md`。每行建议记录原书编号、PDF 页、形式化声明、假设变化、证明状态、例子及反例。算法、仿真观察、原文命题、修订命题分别记录。
+
+<a id="migration"></a>
+
+## 五、迁移与实施路线
+
+### 现有声明的归属
+
+下表链接到第一阶段的源文件。导入时在模块名前加 `ILeanSafeAutonomyCBF.`，例如 `import ILeanSafeAutonomyCBF.Dynamics.Trajectory`。声明名省略公共命名空间 `SafeAutonomyCBF` 和适用时的 `ControlAffineSystem` 前缀。
+
+| 模块 | 数学内容 | 公开声明 |
+|---|---|---|
+| [`Foundations.ClassK`](../ILeanSafeAutonomyCBF/Foundations/ClassK.lean) | K 类与扩展 K 类函数 | `ClassKOn`、`IsClassK`、`IsExtendedClassK`、`IsExtendedClassK.restrict`、`IsClassK.mapsTo` |
+| [`Foundations.ExponentialBound`](../ILeanSafeAutonomyCBF/Foundations/ExponentialBound.lean) | 标量指数估计及二次界推论 | `exp_bound_of_deriv`、`exp_bound_of_sq_bound` |
+| [`Dynamics.ControlAffine`](../ILeanSafeAutonomyCBF/Dynamics/ControlAffine.lean) | 控制仿射系统与闭环向量场 | `ControlAffineSystem`、`closedLoop` |
+| [`Dynamics.ClosedLoop`](../ILeanSafeAutonomyCBF/Dynamics/ClosedLoop.lean) | 闭环局部 Lipschitz 性 | `locallyLipschitz_closedLoop` |
+| [`Dynamics.Trajectory`](../ILeanSafeAutonomyCBF/Dynamics/Trajectory.lean) | 时间域上的解、限制与前向完备性 | `IsSolutionOn`、`IsSolutionOn.mono`、`IsSolutionFrom`、`IsSolution`、`IsSolution.fromTime`、`IsForwardComplete` |
+| [`Dynamics.LieDerivative`](../ILeanSafeAutonomyCBF/Dynamics/LieDerivative.lean) | 两条分支共用的 Lie 导数 | `lieF`、`lieG` |
+| [`Invariance.Basic`](../ILeanSafeAutonomyCBF/Invariance/Basic.lean) | 安全集、前向不变性及安全解存在性 | `safeSet`、`IsForwardInvariant`、`IsForwardInvariant.exists_safe_solution` |
+| [`Invariance.RegularBoundary`](../ILeanSafeAutonomyCBF/Invariance/RegularBoundary.lean) | 正则边界判据 | `forwardInvariant_of_boundary` |
+| [`Stability.Exponential`](../ILeanSafeAutonomyCBF/Stability/Exponential.lean) | 指数稳定性、零解、收敛与存在性 | `IsExponentiallyStableFrom` 及其 `eq_zero`、`tendsto_zero`、`exists_convergent_solution` |
+| [`CBF.Basic`](../ILeanSafeAutonomyCBF/CBF/Basic.lean) | 障碍函数、值域与安全输入集 | `IsClassKFor`、`IsClassKFor.zero`、`cbfValue`、`safeInputs`、`IsCBFWith`、`IsCBF` |
+| [`CBF.ForwardInvariance`](../ILeanSafeAutonomyCBF/CBF/ForwardInvariance.lean) | 定理 2.1 的边界判据、反馈版与时间信号版 | `IsCBFWith.inwardDirection`、`IsCBF.forwardInvariant_of_boundary`、`IsCBFWith.forwardInvariant`、`IsCBFWith.forwardInvariant_input` |
+| [`CLF.Basic`](../ILeanSafeAutonomyCBF/CLF/Basic.lean) | 控制 Lyapunov 函数与下降输入集 | `clfValue`、`clfInputs`、`IsCLFWith`、`IsCLF` |
+| [`CLF.ExponentialStability`](../ILeanSafeAutonomyCBF/CLF/ExponentialStability.lean) | 定理 2.2 的轨迹估计、反馈版与时间信号版 | `IsCLFWith` 的 `value_le_exp`、`norm_le_exp`、`exponentiallyStable`、`exponentiallyStable_input` |
+
+### 七个阶段与验收信号
+
+| 阶段 | 研究内容 | 最小可验收成果 |
+|---|---|---|
+| 1 模块拆分 | 分离数学基础、解、正则边界、CBF 与 CLF | 总入口导出原有声明且类型保持不变。原有第 2 章测试与两个反例无须修改即可运行。基础引理可独立使用 |
+| 2 补齐 §2.5 | 一个输入同时满足硬约束，软 CLF 松弛，定义保持区间 | 从式 (2.21) 的可行决策推出所选输入满足 CBF 行和输入界。用两秒保持的单积分器例子阻止把点态结论误用为全程安全 |
+| 3 第 3 章 | 标量递推、HOBF、相对阶、HOCBF、增广与投影 | 先证线性增益的二阶双积分器，再推广到一般阶。验证一阶特例的条件、时变混合项、多控制通道和 ACC |
+| 4 第 4–5 章 | 联合可行性、可行域不变性、后继保持、学习区域 | 用输入盒、相互冲突的两行、已知内近似分别测试。写明定理 5.1 使用的分类正确性假设 |
+| 5 第 6–7 章 | 参数与松弛自适应、误差界和事件触发 | 验证辅助变量非负与联合输入。事件触发独立提供区间安全和时间覆盖条件，两支可分开实现 |
+| 6 第 8 章 | 分层规划、跟踪与越界恢复 | 给定参考轨迹，证明适用的硬约束结论及含松弛项的跟踪估计。单列恢复时间界。其研究可在阶段 3 后提前开展 |
+| 7 第 9–10 章 | 组合应用和独立的规则、几何引理 | 先做跟车约束切换与圆盘相切边界，再扩展到真实场景。清楚标记证明、条件性命题及仿真观察 |
+
+### 每次迁移的验证
+
+- [Chapter2.lean](../Tests/Chapter2.lean) 用单积分器检验定理的应用，并保留 `path_only_counterexample` 和 `inf_only_counterexample` 两个反例。
+- [PublicAPI.lean](../Tests/PublicAPI.lean) 仅导入总入口，以七个例子检验公开接口，包括 `IsSolutionFrom F x 0` 与 `IsSolution F x` 的定义等价性、闭环局部 Lipschitz 性和两条证明分支。
+- [Foundations.lean](../Tests/Foundations.lean) 仅导入轨迹与指数估计模块，检验解的区间限制和两个标量估计，避免基础层依赖 CBF 或 CLF。
+
+保持项目当前锁定的 Lean 与 Mathlib 版本。按现有 README 的方式运行下列命令。专题模块若尚未被总入口导入，另用 `lake build ILeanSafeAutonomyCBF.模块名` 显式构建，测试与案例逐个运行。持续集成中显式加入这些检查，避免只验证总入口。
+
+```powershell
+lake build
+lake env lean -DwarningAsError=true Tests/Chapter2.lean
+lake env lean -DwarningAsError=true Tests/PublicAPI.lean
+lake env lean -DwarningAsError=true Tests/Foundations.lean
+lake env leanchecker --verbose ILeanSafeAutonomyCBF
+```
+
+对关键声明执行 `#print axioms`，核对是否引入 `sorryAx` 或项目自设的未证明公理。另行审查形式化命题的定义域、量词、输入选择、正则性和存在性。机器检查覆盖写下的声明，原文与声明的对应需要读者和研究者核对。
+
+<a id="modules"></a>
+
+## 附录　逐文件依赖清单
+
+下表按拓扑顺序列出 **62 个模块和 106 条直接依赖**，不计 Mathlib、总入口、案例和测试。第 1 组对应当前 13 个模块及其 14 条直接依赖，第 2–7 组是后续规划。每行的右侧依赖均在该行之前出现。路径均省略库前缀和 `.lean`。标为“仅 Mathlib”的模块不依赖其他项目内模块。后续模块的导入将随具体证明调整。
+
+已对这份清单检查路径唯一性、悬空引用、模块环路、顶层目录环路与阶段倒置。另检查了 37 项禁止的传递依赖，例如高阶不变性不依赖一阶定理 2.1 或 QP，第 8 章的 OCBF 不以第 4–7 章的专门定理为前提。检查对象为设计清单，未编译设想中的新模块。
+
+### 1　基础声明和既有定理
+
+| 目标文件 | 职责 | 项目内直接依赖 |
+|---|---|---|
+| `Foundations/ClassK` | 区间、单调性、零点与 Lipschitz 条件 | 仅 Mathlib |
+| `Foundations/ExponentialBound` | 积分因子与二次界到范数界的推导 | 仅 Mathlib |
+| `Dynamics/ControlAffine` | 系统、固定输入集与闭环向量场的定义 | 仅 Mathlib |
+| `Dynamics/ClosedLoop` | 连续线性映射求值及局部 Lipschitz 性 | 仅 Mathlib |
+| `Dynamics/Trajectory` | 区间解、半轴解、初始时刻、前向完备性 | 仅 Mathlib |
+| `Dynamics/LieDerivative` | 沿漂移场与控制方向求导 | `Dynamics/ControlAffine` |
+| `Invariance/Basic` | 安全集、给定解上的安全与所有解的不变性 | `Dynamics/Trajectory` |
+| `Invariance/RegularBoundary` | 零水平集上存在正方向且速度向内或相切的充分条件 | `Invariance/Basic` |
+| `Stability/Exponential` | 统一增益和速率、原点保持、收敛与存在性推论 | `Dynamics/Trajectory` |
+| `CBF/Basic` | 固定见证、上确界与实际安全输入集 | `Foundations/ClassK`、`Invariance/Basic`、`Dynamics/LieDerivative` |
+| `CBF/ForwardInvariance` | 控制选择和边界正则性推出闭环安全 | `CBF/Basic`、`Dynamics/ClosedLoop`、`Invariance/RegularBoundary` |
+| `CLF/Basic` | 二次界、下确界与实际下降输入集 | `Dynamics/LieDerivative` |
+| `CLF/ExponentialStability` | 单轨迹估计与对所有解的统一结论 | `CLF/Basic`、`Stability/Exponential`、`Foundations/ExponentialBound` |
+
+### 2　优化与分段执行的接口
+
+| 目标文件 | 职责 | 项目内直接依赖 |
+|---|---|---|
+| `Constraints/Affine` | 仿射半空间、输入盒与松弛后的约束 | 仅 Mathlib |
+| `Constraints/JointFeasibility` | 同一输入满足整个约束族及其投影 | `Constraints/Affine` |
+| `Optimization/QuadraticProgram` | 区分可行点、极小点、解存在及唯一性 | `Constraints/JointFeasibility` |
+| `OptimalControl/Problem` | 代价、可行轨迹、终端条件与自由终止时间 | `Dynamics/Trajectory` |
+| `Synthesis/CBFQP` | 将可行决策投影到硬安全输入与软下降约束 | `Optimization/QuadraticProgram`、`CBF/Basic`、`CLF/Basic` |
+| `Synthesis/FeedbackSafety` | 合格并具正则性的反馈选择推出安全 | `Synthesis/CBFQP`、`CBF/ForwardInvariance` |
+| `CLF/Relaxed` | 含松弛项的估计与零松弛特例 | `CLF/Basic`、`Foundations/ExponentialBound`、`Dynamics/Trajectory` |
+| `SampledData/Schedule` | 采样时刻、零阶保持、分段解和覆盖条件 | `Dynamics/Trajectory` |
+| `SampledData/IntervalSafety` | 分段解端点衔接和区间安全拼接 | `SampledData/Schedule`、`Invariance/Basic` |
+
+### 3　高阶递推和相关扩展
+
+| 目标文件 | 职责 | 项目内直接依赖 |
+|---|---|---|
+| `Foundations/Comparison` | 在明确的定义域及比较假设下保持非负 | `Foundations/ClassK` |
+| `Dynamics/TotalDerivative` | 时间偏导、状态导数与链式法则 | `Dynamics/LieDerivative`、`Dynamics/Trajectory` |
+| `Dynamics/RelativeDegree` | 指定区域内低阶项消失、首个非零输入项与分通道阶数 | `Dynamics/TotalDerivative` |
+| `Dynamics/Augmentation` | 联合解到原系统解的投影 | `Dynamics/ControlAffine`、`Dynamics/Trajectory` |
+| `Invariance/TimeVarying` | 时变安全集、有限交与初始时刻 | `Invariance/Basic` |
+| `HOCBF/Chain` | 从最高阶条件逐级推出各层非负 | `Foundations/Comparison` |
+| `HOCBF/HOBF` | 把递推条件落实到给定向量场的解上 | `HOCBF/Chain`、`Invariance/TimeVarying` |
+| `HOCBF/Basic` | 递推到末级仿射式，区分上确界与实际输入集 | `Dynamics/RelativeDegree`、`Invariance/TimeVarying`、`Foundations/ClassK` |
+| `HOCBF/ForwardInvariance` | 实际控制满足最高阶条件后得到交集不变性 | `HOCBF/Basic`、`HOCBF/HOBF` |
+| `HOCBF/Expansion` | 分别校验自治展开、含时混合项与一阶特例 | `HOCBF/Basic`、`CBF/Basic` |
+| `HOCBF/Integral` | 多输入增广、辅助输入界与原系统投影 | `HOCBF/ForwardInvariance`、`Dynamics/Augmentation` |
+| `Synthesis/HOCBFQP` | 高阶硬约束与软目标的联合可行决策 | `HOCBF/Basic`、`Optimization/QuadraticProgram`、`CLF/Basic` |
+| `Synthesis/HeldSafety` | 从保持期间的连续证书连接高阶安全与分段执行 | `SampledData/IntervalSafety`、`HOCBF/ForwardInvariance`、`Synthesis/HOCBFQP` |
+| `CBF/Reciprocal` | 在正值域证明变换并记录边界限制 | `CBF/Basic` |
+
+### 4　可行性与学习
+
+| 目标文件 | 职责 | 项目内直接依赖 |
+|---|---|---|
+| `Constraints/BoxSupport` | 按系数符号选择端点、单行可行裕度 | `Constraints/Affine` |
+| `Feasibility/Invariant` | 证明可行域或其内近似沿给定闭环保持 | `Constraints/JointFeasibility`、`Invariance/Basic` |
+| `Feasibility/Recursive` | 后继状态仍可行的单步条件与归纳 | `SampledData/Schedule`、`Constraints/JointFeasibility` |
+| `Feasibility/Penalty` | 区分零权代数极限与正的 K 类权重 | `Constraints/BoxSupport`、`HOCBF/Basic` |
+| `Feasibility/Barrier` | 可行裕度、候选函数与共同控制 | `Feasibility/Invariant`、`Constraints/BoxSupport`、`HOCBF/ForwardInvariance` |
+| `Learning/ParameterSearch` | 首次激活指标、在线评估与离线 FGO 的接口 | `Synthesis/HOCBFQP`、`SampledData/Schedule` |
+| `Learning/CertifiedRegion` | 分类区域包含关系与共享控制下的可行性保持 | `Feasibility/Invariant`、`HOCBF/ForwardInvariance` |
+
+### 5　自适应和事件触发
+
+| 目标文件 | 职责 | 项目内直接依赖 |
+|---|---|---|
+| `Adaptive/PACBF` | 辅助增益非负与带时变权重的比较 | `Dynamics/Augmentation`、`HOCBF/ForwardInvariance` |
+| `Adaptive/RACBF` | 分别保持余量和下界非负 | `Dynamics/Augmentation`、`HOCBF/ForwardInvariance` |
+| `Synthesis/AdaptiveQP` | 组织辅助决策变量、原输入与时变输入界 | `Adaptive/PACBF`、`Adaptive/RACBF`、`Optimization/QuadraticProgram`、`CLF/Relaxed` |
+| `Synthesis/AdaptiveFeasibility` | 严格正性、参数存在及逐步可行性的额外前提 | `Adaptive/PACBF`、`Feasibility/Recursive`、`Optimization/QuadraticProgram` |
+| `Robust/Bounds` | 误差集合与按输入符号给出的保守仿射界 | `Constraints/Affine` |
+| `EventDriven/Trigger` | 模型误差、导数界、重置和触发时刻 | `SampledData/Schedule`、`Robust/Bounds` |
+| `EventDriven/Coverage` | 排除有限时间聚积或处理永久保持 | `EventDriven/Trigger` |
+| `EventDriven/Safety` | 在时间覆盖前提下由误差界给出实际轨迹的区间证书 | `EventDriven/Trigger`、`SampledData/IntervalSafety`、`HOCBF/ForwardInvariance` |
+
+### 6　分层最优控制与恢复
+
+| 目标文件 | 职责 | 项目内直接依赖 |
+|---|---|---|
+| `OptimalControl/Reference` | 候选轨迹、必要条件、可行性与最优性分离 | `OptimalControl/Problem` |
+| `Synthesis/OCBF` | 参考信号导数、跟踪误差和在线安全约束 | `OptimalControl/Reference`、`CLF/Relaxed`、`Synthesis/HOCBFQP`、`SampledData/Schedule` |
+| `Recovery/PositiveDegree` | 正阶与带定量增长条件的有限时间恢复 | `HOCBF/Chain`、`Dynamics/Trajectory` |
+
+### 7　应用和独立专题
+
+| 目标文件 | 职责 | 项目内直接依赖 |
+|---|---|---|
+| `Applications/Traffic/Headway` | 沿车道双积分器与两种间距的相对阶 | `Dynamics/RelativeDegree` |
+| `Applications/Traffic/Coordination` | 车辆队列、前车、冲突车与事件重排 | 仅 Mathlib |
+| `Applications/Traffic/Scenarios` | 汇流、环岛、交叉口的组合与切换条件 | `Applications/Traffic/Headway`、`Applications/Traffic/Coordination`、`Synthesis/OCBF`、`SampledData/IntervalSafety` |
+| `Specifications/TORQ` | 规则、等价类全序、违反分数和轨迹比较 | 仅 Mathlib |
+| `Geometry/DiskCover` | 覆盖与成对间距推出无内部重叠，允许相切 | 仅 Mathlib |
+| `Applications/Robotics/GroundRobot` | 地面运动模型、障碍物与参数验证 | `Learning/ParameterSearch`、`HOCBF/ForwardInvariance` |
+| `Applications/Robotics/RuleDriving` | 规则松弛顺序、硬约束及轨迹评价 | `Specifications/TORQ`、`Geometry/DiskCover`、`Synthesis/HOCBFQP`、`CLF/Relaxed` |
+| `Applications/Robotics/Quadrotor` | 模型域、相对阶、障碍物坐标与安全结论 | `Synthesis/HOCBFQP`、`HOCBF/ForwardInvariance` |

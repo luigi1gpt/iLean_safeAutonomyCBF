@@ -1,0 +1,162 @@
+# iLean_safeAutonomyCBF
+
+## 项目定位
+
+本项目以《Safe Autonomy with Control Barrier Functions》为理论主线，以 Lean 4 为形式化语言与证明验证工具，以 Mathlib 为数学基础库，逐步建立一个**独立、可复用、可扩展、经过机器验证的控制障碍函数（CBF）理论库**，为安全控制理论的研究、验证与创新提供可靠的数学基础。
+
+## 长期研究目标
+
+- **建立统一的数学基础**，围绕 K 类函数、控制仿射系统、Lie 导数、微分不等式和前向不变性，提炼可供不同安全控制问题复用的定义与引理。
+- **发展安全性与稳定性理论**，系统证明控制障碍函数（CBF）与控制 Lyapunov 函数（CLF）的核心定理，研究同一控制律同时满足安全约束与稳定性要求的条件。
+- **拓展高阶与自适应控制障碍函数理论**，研究高阶控制障碍函数（HOCBF）的递推约束与初始条件，以及自适应控制障碍函数（AdaCBF）中参数演化对安全性的影响。
+- **研究控制约束的可行性保证**，在输入受限、多项约束并存时，分别刻画当前状态下可行控制的存在条件，以及闭环系统演化过程中保持可行的条件。
+- **支持独立研究**，将其他文献中的结果和原创成果纳入同一理论体系，积累经过机器验证的例子与反例，明确各类定理的适用范围。
+
+## 具体实施原则
+
+**按照原书的理论顺序推进研究，按照数学知识的依赖关系组织代码。**
+
+1. **保留原书与代码的对应关系**，将定义、公式和定理编号关联到具体的 Lean 声明。对原文的解释、补充假设和推广分别说明，便于读者核对。
+2. **分离通用引理与具体应用**。例如，[正则边界判据](ILeanSafeAutonomyCBF/Invariance/RegularBoundary.lean) 中的 `forwardInvariant_of_boundary` 给出前向不变性的充分条件，[定理 2.1 的证明](ILeanSafeAutonomyCBF/CBF/ForwardInvariance.lean) 再说明 CBF 条件如何满足该判据。
+3. **显式写出数学假设**，逐项核对定义域、量词、正则性和解的存在区间，区分可行输入的存在性、实际控制律的选择与闭环解的存在性。
+4. **复用定理前逐项验证其前提**。例如，若高阶约束在边界上满足 $L_g b=0$，就不能直接套用要求 $L_g b\ne 0$ 的定理 2.1。使用递推构造的辅助函数时，还须证明在给定初始条件下，辅助约束如何保证原安全约束始终成立。
+5. **结合机器验证与数学审查**，用 Lean 4 内核检查证明，审查证明依赖，并核对形式化命题是否准确表达预期的数学结论。用反例说明放宽假设后结论为何可能失效，将典型例子和反例纳入回归测试。
+
+## 当前进展
+
+目前已将 Xiao 等人所著[《Safe Autonomy with Control Barrier Functions》](ref/1234978-3-031-27576-0.pdf)第 2.3 和 2.4 节中的定义 2.1–2.4 形式化，并在明确实际控制输入的选择条件后，证明了定理 2.1 和 2.2 的相应版本。
+
+| 原书内容 | 印刷页 | PDF 页 |
+| --- | --- | --- |
+| 定义 2.1–2.3 | 11 | 28 |
+| 定理 2.1、定义 2.4 | 13 | 30 |
+| 定理 2.2 | 14 | 31 |
+
+## 理论库结构
+
+[完整架构设计方案](docs/Architecture.md) 说明了模块依赖和七阶段路线。第一阶段已将以上成果拆为 13 个专题模块。下方的“原书与代码对应”表链接到当前实现，后续阶段列出的文件属于研究计划。
+
+使用 `import ILeanSafeAutonomyCBF` 即可访问全部公开声明，命名空间为 `SafeAutonomyCBF`。[总入口](ILeanSafeAutonomyCBF.lean) 直接公开导入以下两个模块。只用到其中一条证明路线时，选择对应的一行即可。
+
+```lean
+import ILeanSafeAutonomyCBF.CBF.ForwardInvariance
+import ILeanSafeAutonomyCBF.CLF.ExponentialStability
+```
+
+**旧代码迁移**　库根目录下的六个转发模块已删除。若原来直接导入 `ILeanSafeAutonomyCBF` 下的 `Basic`、`ClosedLoop`、`Invariance`、`CLF`、`Theorem21` 或 `Theorem22`，可将这些导入合并为 `import ILeanSafeAutonomyCBF`。原有定义和定理的名称、类型和调用方式保持不变。
+
+## 本地验证
+
+Lean 与 Mathlib 均为 `v4.37.0-rc2`。首次配置时可运行 `lake exe cache get` 获取预编译依赖。在项目根目录运行以下命令。
+
+```powershell
+lake build
+lake env lean -DwarningAsError=true Tests/Chapter2.lean
+lake env lean -DwarningAsError=true Tests/PublicAPI.lean
+lake env lean -DwarningAsError=true Tests/Foundations.lean
+lake env leanchecker --verbose ILeanSafeAutonomyCBF
+```
+
+构建主库后，[Chapter2.lean](Tests/Chapter2.lean) 验证一维例子和两个反例，[PublicAPI.lean](Tests/PublicAPI.lean) 仅导入总入口，检查定义等价性和通用定理的调用方式，[Foundations.lean](Tests/Foundations.lean) 单独检验区间解和标量指数估计。测试将警告视为错误，关键证明通过 `#print axioms` 列出公理依赖。最后一条命令让 Lean 内核重放项目库的声明。
+
+如果本地曾构建过旧版，可在上述命令前运行 `lake clean iLean_safeAutonomyCBF`，清理本项目残留的编译产物，保留 Mathlib 的构建缓存。
+
+## 原书与代码对应
+
+| 原书 | Lean 声明 | 文件 |
+| --- | --- | --- |
+| 定义 2.1 | `IsClassK`、`IsExtendedClassK` | [Foundations/ClassK](ILeanSafeAutonomyCBF/Foundations/ClassK.lean) |
+| 式 (2.11) | `ControlAffineSystem`、`closedLoop` | [Dynamics/ControlAffine](ILeanSafeAutonomyCBF/Dynamics/ControlAffine.lean) |
+| 闭环向量场的局部 Lipschitz 性 | `locallyLipschitz_closedLoop` | [Dynamics/ClosedLoop](ILeanSafeAutonomyCBF/Dynamics/ClosedLoop.lean) |
+| 解与前向完备性 | `IsSolutionOn`、`IsSolutionFrom`、`IsSolution`、`IsForwardComplete` | [Dynamics/Trajectory](ILeanSafeAutonomyCBF/Dynamics/Trajectory.lean) |
+| 定义 2.2、式 (2.12) | `IsForwardInvariant`、`safeSet` | [Invariance/Basic](ILeanSafeAutonomyCBF/Invariance/Basic.lean) |
+| 式 (2.13)、(2.16) 的 Lie 导数 | `lieF`、`lieG` | [Dynamics/LieDerivative](ILeanSafeAutonomyCBF/Dynamics/LieDerivative.lean) |
+| 定义 2.3 | `cbfValue`、`safeInputs`、`IsCBFWith`、`IsCBF` | [CBF/Basic](ILeanSafeAutonomyCBF/CBF/Basic.lean) |
+| 正则边界上的前向不变性 | `SafeAutonomyCBF.forwardInvariant_of_boundary` | [Invariance/RegularBoundary](ILeanSafeAutonomyCBF/Invariance/RegularBoundary.lean) |
+| 定理 2.1 | `IsCBFWith.forwardInvariant`、`IsCBFWith.forwardInvariant_input` | [CBF/ForwardInvariance](ILeanSafeAutonomyCBF/CBF/ForwardInvariance.lean) |
+| 式 (2.16)、定义 2.4 | `clfValue`、`clfInputs`、`IsCLFWith`、`IsCLF` | [CLF/Basic](ILeanSafeAutonomyCBF/CLF/Basic.lean) |
+| 标量指数估计 | `exp_bound_of_deriv`、`exp_bound_of_sq_bound` | [Foundations/ExponentialBound](ILeanSafeAutonomyCBF/Foundations/ExponentialBound.lean) |
+| 指数稳定性与收敛 | `IsExponentiallyStableFrom`、`tendsto_zero` | [Stability/Exponential](ILeanSafeAutonomyCBF/Stability/Exponential.lean) |
+| 定理 2.2 | `IsCLFWith.exponentiallyStable`、`IsCLFWith.exponentiallyStable_input` | [CLF/ExponentialStability](ILeanSafeAutonomyCBF/CLF/ExponentialStability.lean) |
+
+### 定义中的约定
+
+* 定义 2.1 用实函数和区间上的谓词表示。普通 K 类函数在 $[0,a)$ 上 Lipschitz、严格递增且满足 $\alpha(0)=0$，非负值域由 `IsClassK.mapsTo` 推出。扩展 K 类按原文第二句在 $[-b,a)$ 上要求严格递增和零点归一化。`IsExtendedClassK.restrict` 说明加上 Lipschitz 条件后可限制为普通 K 类。为容纳无界的安全函数值，`IsClassKFor` 也接受定义在整个非负半轴上的 K 类函数。
+* 状态空间和输入空间取实赋范空间，包含书中的有限维欧氏空间。系统写作 $\dot x=f(x)+g(x)u$，其中 $g(x)$ 是连续线性映射。输入集闭，$f,g$ 局部 Lipschitz。安全性针对 $C=\{x\mid b(x)\ge 0\}$，其他状态约束需另行编码。
+* `IsSolutionOn F x T` 用 `HasDerivWithinAt` 在时间域 $T$ 内表达微分方程。`IsSolutionOn.mono` 将解限制到更小的时间域。`IsSolution` 取 $T=[0,\infty)$，在零点只要求右导数。定义 2.2 量化所有这样的解。书中假设的全局解存在性由 `IsForwardComplete` 单独表达。给出这项假设后，`IsForwardInvariant.exists_safe_solution` 对每个安全初值给出全局安全解。
+* `S.IsCBF b` 表示存在 $\alpha$ 使 `S.IsCBFWith b α` 成立。后者包含 $b\in C^1$、K 类条件、式 (2.13) 和 $b(x)=0\Rightarrow L_gb(x)\ne0$。上确界取在扩展实数 `EReal` 中，允许无界输入集，也避免将空集的上确界误算为零。
+
+## 定理 2.1 的假设和证明
+
+式 (2.13) 对所有允许输入取上确界。定理使用实际选择的控制量，要求对每个 $t\ge0$ 和每个 $x\in C$ 都有
+
+$$
+k(t,x)\in U,\qquad L_f b(x)+L_g b(x)k(t,x)+\alpha(b(x))\ge0.
+$$
+
+这正是 `k (t, x) ∈ S.safeInputs b α x`。反馈版本要求 $k$ 对时间和状态联合局部 Lipschitz。时间输入版本取 $k(t,x)=u(t)$，只要求 $u$ 在非负半轴上 Lipschitz。证明以给定的控制器及其逐点不等式为前提，没有从上确界推断最大值可取或安全控制器存在。
+
+1. 记闭环向量场为 $F(t,x)$。当 $b(z)=0$ 时，利用 $\alpha(0)=0$ 得 $Db(z)F(t,z)\ge0$。由 $L_g b(z)\ne0$ 可选方向 $v$ 使 $Db(z)v>0$。
+2. 对边界时刻 $a$，令 $y_\varepsilon(t)=x(t)+\varepsilon(t-a)v$。设 $L$ 为 $F$ 的局部 Lipschitz 常数。在 $b(y_\varepsilon(t))=0$ 处，记 $D=Db(y_\varepsilon(t))$，则
+
+   $$
+   \frac{d}{dt}b(y_\varepsilon(t))
+   \ge \varepsilon\bigl(Dv-\lVert D\rVert L|t-a|\lVert v\rVert\bigr).
+   $$
+
+   由 $Db$ 连续，可取一个对所有充分小的正 $\varepsilon$ 都有效的右侧时间区间，使括号严格为正。
+3. 用 Mathlib 的严格边界比较引理证明扰动轨迹在该区间内安全。令 $\varepsilon\downarrow0$ 得原轨迹局部安全，再用闭区间上的连续归纳法推广到任意 $[0,T]$。整个证明只在零水平集使用向内条件，允许边界切向运动。
+
+### 为什么要对每个安全状态检查控制律
+
+[Chapter2.lean](Tests/Chapter2.lean) 取 $\dot x=u$、$b(x)=x$、$\alpha(r)=r$，安全条件为 $u+x\ge0$。反馈 $k(t,x)=-x$ 和时间输入 $u(t)=0$ 都满足定理。
+
+同一文件的 `path_only_counterexample` 取 $u(t)=-2t$ 和 $x(t)=-t^2$。沿这条轨迹，只有 $t=0$ 时状态安全，此时不等式成立，但 $x(1)=-1$。因此只检查一条轨迹尚未越界的那些时刻，无法推出前向不变性。
+
+## 定义 2.4 与定理 2.2
+
+### 控制 Lyapunov 函数与控制器的选择
+
+`S.IsCLF V` 表示存在正实数 $c_1,c_2,c_3$ 使 `S.IsCLFWith V c₁ c₂ c₃` 成立。后者要求 $V\in C^1$，并对每个状态 $z$ 满足
+
+$$
+c_1\|z\|^2\le V(z)\le c_2\|z\|^2,\qquad
+\inf_{w\in U}\bigl[L_fV(z)+L_gV(z)w+c_3V(z)\bigr]\le 0.
+$$
+
+下确界取在 `EReal` 中，允许输入集无界，也不预设下确界能取到。用 `S.clfValue V c₃ z u` 表示方括号内的值。定理 2.2 中“控制器满足式 (2.16)”按实际选择理解，即 $u\in U$ 且这个值非正，对应 `u ∈ S.clfInputs V c₃ z`。必须沿用定义中的同一个 $c_3$。
+
+### 指数估计
+
+对任意初始时刻 $t_0$，`IsSolutionFrom F x t₀` 表示定义在 $[t_0,\infty)$ 上的解，在起点使用右导数。取 $t_0=0$ 时与 `IsSolution F x` 等价。`IsSolution.fromTime` 可以把已有的解限制到更晚的起点。
+
+1. `IsCLFWith.value_le_exp` 沿一条给定解使用链式法则。若实际输入对所有 $t\ge t_0$ 都满足下降约束，则 $\dot V(x(t))+c_3V(x(t))\le 0$。因此 $e^{c_3(t-t_0)}V(x(t))$ 单调不增，得到 $V(x(t))\le e^{-c_3(t-t_0)}V(x(t_0))$。
+2. `IsCLFWith.norm_le_exp` 将两侧二次界代入，再开平方，得到
+
+$$
+\|x(t)\|\le \sqrt{\frac{c_2}{c_1}}\,
+e^{-\frac{c_3}{2}(t-t_0)}\|x(t_0)\|,\qquad t\ge t_0.
+$$
+
+3. `IsCLFWith.exponentiallyStable` 要求反馈 $k(t,z)$ 在每个时刻 $t\ge t_0$ 和每个状态 $z$ 上选出合格输入。`IsCLFWith.exponentiallyStable_input` 对时间信号 $u(t)$ 要求沿每条相应解都满足该条件。两者给出同一组与初值无关的增益和衰减率。若只检查一条解，可直接对它应用前两步。与定理 2.1 的单轨迹反例不同，这里的下降约束在整个时间区间都成立。
+
+原书假设控制器 Lipschitz 连续。上述估计针对已给出的解，无须再用控制器的正则性，因此也适用于书中的 Lipschitz 控制器。`IsExponentiallyStableFrom` 记录增益、速率为正和所有解的范数界。`eq_zero` 证明原点保持不变，`tendsto_zero` 证明解收敛到原点。若另给出原书的前向完备性假设，`exists_convergent_solution` 从时刻零的任意初值构造存在性结论。这里没有从下确界条件推导控制器或全局解的存在性。
+
+### 单积分器检验
+
+[Tests/Chapter2.lean](Tests/Chapter2.lean) 验证 $\dot x=u$、$U=\mathbb R$、$V(x)=x^2$ 和 $(c_1,c_2,c_3)=(1,1,2)$。实际约束为 $2xu+2x^2\le 0$。
+
+* `neg_feedback_stable` 取反馈 $u=-x$，得到增益 1、衰减率 1。`neg_feedback_complete` 用显式解 $x(t)=e^{-t}x(0)$ 验证前向完备性。
+* `inf_only_counterexample` 取 Lipschitz 输入 $u=0$ 和常值解 $x(t)=1$。定义中的下确界条件处处成立，但此时实际约束左端等于 2。对任意 $M,r>0$，取 $t=M/r$，假设的指数界将推出 $1\le M e^{-M}<1$。这说明仅凭下确界条件无法保证任意允许输入都稳定系统。
+
+## GitHub configuration
+
+To set up your new GitHub repository, follow these steps:
+
+* Under your repository name, click **Settings**.
+* In the **Actions** section of the sidebar, click "General".
+* Check the box **Allow GitHub Actions to create and approve pull requests**.
+* Click the **Pages** section of the settings sidebar.
+* In the **Source** dropdown menu, select "GitHub Actions".
+
+After following the steps above, you can remove this section from the README file.
