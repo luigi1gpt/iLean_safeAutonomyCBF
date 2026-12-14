@@ -26,6 +26,10 @@ globs = ["Tests.+", "Examples.+"]
 # Test-only modules deliberately keep their local examples private.
 leanOptions = { warningAsError = true, weak.linter.style.header = false, weak.linter.privateModule = false }
 
+[[lean_lib]]
+name = "AuditSupport"
+roots = ["scripts.TheoremHistory"]
+
 [[lean_exe]]
 name = "checkAxioms"
 root = "scripts.CheckAxioms"

@@ -23,7 +23,7 @@
 
 ## 一、直接调用已有定理
 
-在本仓库根目录按[本地验证说明](../README.md#本地验证)完成构建。若在其他 Lean 项目中使用，先按[跨项目使用](#package)配置依赖。
+在本仓库根目录运行 `lake build` 即可构建主库。完整检查见[本地验证说明](../README.md#本地验证)。若在独立项目中使用，先按[跨项目使用](#package)配置 `v0.1.0` 依赖。
 
 在 Lean 文件中导入总入口，查询所需定理的类型。
 
@@ -140,25 +140,36 @@ Lean 检查形式化模型下的数学推断。MATLAB、Simulink 或 Python 可�
 | [Lean 总入口](../ILeanSafeAutonomyCBF.lean) | `ILeanSafeAutonomyCBF` |
 | 公共声明的命名空间 | `SafeAutonomyCBF` |
 
-以下配置以[提交 d4d8abd](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/d4d8abdc3a6e63b328bdbd6a04954eaae95c2ca6)为可复现示例。该版本使用 [Lean 工具链](../lean-toolchain) `leanprover/lean4:v4.37.0-rc2` 和对应版本的 Mathlib。该历史提交提供第二节组合证明所用的公共定理，尚未包含交集定理、独立示例目录和本仓库当前的测试入口。使用新增结果时，请选用包含这些结果的提交，或按下文设置本地路径。将以下依赖添加到**下游项目**的 `lakefile.toml` 中。
+### 1. 在下游项目中引用 v0.1.0
+
+本仓库为私有仓库。通过 Git 获取依赖的开发者和持续集成环境都需要仓库读取权限。`v0.1.0` 使用 [Lean 工具链](../lean-toolchain) `leanprover/lean4:v4.37.0-rc2` 和 Mathlib `v4.37.0-rc2`。请核对下游项目的工具链和直接依赖的 Mathlib 版本，再将以下配置加入下游项目的 `lakefile.toml`。
 
 ```toml
 [[require]]
 name = "iLean_safeAutonomyCBF"
 git = "https://github.com/luigi1gpt/iLean_safeAutonomyCBF.git"
-rev = "d4d8abdc3a6e63b328bdbd6a04954eaae95c2ca6"
+rev = "v0.1.0"
 ```
 
-若两个仓库位于同一个父目录，开发期间也可将上面的 `git` 和 `rev` 两行一起换成 `path = "../iLean_safeAutonomyCBF"`。在下游项目根目录解析依赖并构建本库。
+在**下游项目根目录**解析依赖并构建主库。
 
 ```powershell
 lake update iLean_safeAutonomyCBF
 lake build ILeanSafeAutonomyCBF
 ```
 
-要用上述固定版本复核第二节的组合证明，将本仓库的 [SafeAndConvergent.lean](../Examples/SafeAndConvergent.lean) 复制到下游项目根目录，运行 `lake env lean -DwarningAsError=true SafeAndConvergent.lean`。该示例只依赖公共声明，无须复制测试文件。
+在自己的 Lean 模块中写入 `import ILeanSafeAutonomyCBF`，按[第一节](#reuse)查询并调用公开定理，然后运行下游项目的 `lake build`。总入口不导出 `Examples/` 和 `Tests/` 中的声明。若要复核第二节的组合证明，可把 [SafeAndConvergent.lean](../Examples/SafeAndConvergent.lean) 复制到下游项目根目录，运行 `lake env lean -DwarningAsError=true SafeAndConvergent.lean`。
 
-若下游项目也直接依赖 Mathlib，应先核对双方的工具链和依赖版本。论文归档时固定所用仓库的提交号，保存 `lean-toolchain` 和 `lake-manifest.json`。本地路径适合联调，复现实验时还需提供该路径对应的确切源码版本。
+若两个仓库位于同一父目录，联调时可将 `git` 和 `rev` 两行一起换成 `path = "../iLean_safeAutonomyCBF"`。本地路径会使用当前工作区的源码。论文归档时请记录实际使用的提交号，保存 `lean-toolchain` 和 `lake-manifest.json`。
+
+### 2. 用独立 Lake 项目验证公共接口
+
+[下游示例](../integration/Downstream/lakefile.toml)有自己的构建目标 `Tank`，通过 `path = "../.."` 使用本地主库，并复用本仓库已下载的依赖。按 [README 的本地验证说明](../README.md#本地验证)在**本仓库根目录**运行下游检查。它验证独立项目能否使用当前源码提供的接口，不检验远端标签或 Git 访问权限。
+
+[Tank.lean](../integration/Downstream/Tank.lean) 只导入主库总入口。水箱模型为 $\dot x=-1+u$，允许输入为 $u\in[0,1]$。取 $b(x)=x$、$\alpha(s)=s$ 和恒定输入 $u=1$，安全约束化为 $-1+1+x=x\ge 0$。
+
+1. `Tank.full_inflow` 和 `Tank.barrier` 验证实际输入及 CBF 条件。`Tank.invariant` 调用 [CBF-001](TheoremIndex.md#cbf-001)，证明每条从非负水位出发的全局闭环解都保持非负。
+2. `Tank.complete` 用常值解 $x(t)=x(0)$ 证明前向完备性。`Tank.exists_nonnegative_solution` 再将两项结果合并，得到每个非负初值都存在全局非负解。该证明只考虑下界，未建模水箱容量或流量扰动。
 
 <a id="vision"></a>
 

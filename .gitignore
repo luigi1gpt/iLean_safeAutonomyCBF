@@ -2,6 +2,10 @@
 # 保留 lake-manifest.json、lakefile.toml 和 lean-toolchain 以复现构建
 /.lake/
 
+# 下游测试工程复用根项目锁定的依赖，自己的构建目录和依赖清单由 Lake 生成
+/integration/Downstream/.lake/
+/integration/Downstream/lake-manifest.json
+
 # 在源码目录中单独编译 Lean 文件时生成的产物
 *.olean
 *.olean.*

@@ -278,10 +278,12 @@ iLean_safeAutonomyCBF/
 │  ├─ HighOrder.lean                    # 二阶、时变与多输入测试
 │  ├─ Feasibility.lean                  # 约束冲突、采样失效
 │  └─ Counterexamples/{Intersection, BoundedCLF}
+├─ integration/Downstream/              # 独立 Lake 下游工程与水箱模型
 ├─ docs/
 │  ├─ Architecture.md                   # 模块职责与导入方向
 │  ├─ BookMap.md                        # 按原书组织的验收清单与 Lean 证据
 │  ├─ TheoremIndex.md                   # 主库定理的稳定编号、适用条件与源码链接
+│  ├─ TheoremHistory.tsv                # 编号、声明名与类型修订历史
 │  ├─ Assumptions.md                    # 假设差异、反例与适用域
 │  ├─ LibraryUsage.md                   # 使用方式、跨项目调用与长期定位
 │  └─ TheoremAdmission.md               # 定理入库流程与验收标准
@@ -289,8 +291,10 @@ iLean_safeAutonomyCBF/
 ├─ output/                              # 保留已有报告
 ├─ scripts/
 │  ├─ CheckAxioms.lean                  # 测试入口、传递公理审查与索引核对
+│  ├─ TheoremHistory.lean               # 编号历史重放和版本基线比对
 │  └─ Roadmap.lean                      # 从清单更新或检查 README 进度表
 ├─ .github/workflows/
+├─ CHANGELOG.md
 ├─ README.md
 ├─ lakefile.toml
 ├─ lake-manifest.json
@@ -344,11 +348,12 @@ iLean_safeAutonomyCBF/
 ### 每次迁移的验证
 
 - [单积分器](../Examples/SingleIntegrator.lean)提供模型与证书，[组合示例](../Examples/SafeAndConvergent.lean)证明同一条解的安全性与收敛性。[第 2 章测试](../Tests/Chapter2.lean)调用两个示例，并保留 `path_only_counterexample` 和 `inf_only_counterexample`。
-- [PublicAPI.lean](../Tests/PublicAPI.lean) 仅导入总入口，以七个例子检验公开接口，包括 `IsSolutionFrom F x 0` 与 `IsSolution F x` 的定义等价性、闭环局部 Lipschitz 性和两条证明分支。
+- [PublicAPI.lean](../Tests/PublicAPI.lean) 仅导入总入口，以八个例子检验公开接口，包含定理 2.2 时间输入版对任意初始时刻和每条解的量词。
+- [水箱下游工程](../integration/Downstream/Tank.lean)独立构建，按本地路径依赖主库。示例通过总入口证明有界输入下的安全性与全局解存在性。下游工程、检查程序和编号历史均在主库依赖图之外。
 - [Foundations.lean](../Tests/Foundations.lean) 仅导入轨迹与指数估计模块，检验解的区间限制和两个标量估计，避免基础层依赖 CBF 或 CLF。
 - [交集测试](../Tests/Intersection.lean)通过总入口检验二元交、一般指标族与空族。[交集反例](../Tests/Counterexamples/Intersection.lean)和[输入限幅反例](../Tests/Counterexamples/BoundedCLF.lean)检验两个容易误用的推断。它们不涉及 §2.5 的优化问题。
 
-使用项目锁定的 Lean 与 Mathlib 版本，在仓库根目录运行以下命令。`lake build` 构建主库。`lake test` 还会递归构建 `Examples` 和 `Tests`，对检查目标将警告视为错误，并执行[公理审查与索引核对](../scripts/CheckAxioms.lean)。模块迁移后保留定理编号，依照[维护规则](TheoremIndex.md#maintenance)更新声明名和源码位置。
+使用项目锁定的 Lean 与 Mathlib 版本，在仓库根目录运行以下命令。`lake build` 构建主库。`lake test` 还会递归构建 `Examples` 和 `Tests`，对检查目标将警告视为错误，并执行[公理审查与索引核对](../scripts/CheckAxioms.lean)。单独加载总入口的公开环境验证全部索引声明，再将编号、声明名与类型指纹对照[编号历史](TheoremIndex.md#history)。迁移时保留编号，完成以下检查后再运行[独立下游验证](../README.md#独立下游验证)。
 
 ```powershell
 lake build

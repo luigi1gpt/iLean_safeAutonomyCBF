@@ -13,18 +13,31 @@ permissions:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    # The optional Pages action uses a Ruby toolchain available on this image.
+    runs-on: ubuntu-24.04
+    env:
+      CBF_HISTORY_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
 
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
       - uses: leanprover/lean-action@v1
       - name: Check the README roadmap against the book checklist
         run: lean --run scripts/Roadmap.lean --check
-      - name: Build examples and tests, audit axioms and check the theorem index
+      - name: Audit axioms, exported declarations, theorem index and ID history
         run: lake test
+      - name: Build and replay the independent downstream project
+        env:
+          MATHLIB_NO_CACHE_ON_UPDATE: '1'
+        run: |
+          lake -d integration/Downstream --keep-toolchain --no-cache --update build
+          lake -d integration/Downstream --no-cache env leanchecker --verbose Tank
       - name: Replay library, examples and tests in the Lean kernel
         run: |
           lake env leanchecker --verbose ILeanSafeAutonomyCBF
           lake env leanchecker --verbose Examples
           lake env leanchecker --verbose Tests
-      - uses: leanprover-community/docgen-action@v1
+      - name: Deploy API documentation when GitHub Pages is enabled
+        if: github.event_name == 'push' && github.event.repository.has_pages && github.ref_name == github.event.repository.default_branch && github.ref_type == 'branch'
+        uses: leanprover-community/docgen-action@v1

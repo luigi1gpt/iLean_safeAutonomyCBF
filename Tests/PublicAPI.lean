@@ -44,4 +44,12 @@ example (hV : S.IsCLFWith V c₁ c₂ c₃) (hx : IsSolution (S.closedLoop k) x)
     ‖x t‖ ≤ Real.sqrt (c₂ / c₁) * Real.exp (-(c₃ / 2) * (t - t₀)) * ‖x t₀‖ :=
   hV.norm_le_exp (hx.fromTime ht₀) hsel ht
 
+-- CLF-002 requires a decrease along every solution, for any initial time.
+example {u : ℝ → U} (hV : S.IsCLFWith V c₁ c₂ c₃)
+    (hsel : ∀ x, IsSolutionFrom (S.closedLoop fun p ↦ u p.1) x t₀ →
+      ∀ s ≥ t₀, u s ∈ S.clfInputs V c₃ (x s)) :
+    IsExponentiallyStableFrom (S.closedLoop fun p ↦ u p.1) t₀
+      (Real.sqrt (c₂ / c₁)) (c₃ / 2) :=
+  hV.exponentiallyStable_input hsel
+
 end PublicAPITests

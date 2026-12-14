@@ -1,5 +1,7 @@
 # iLean_safeAutonomyCBF
 
+**[v0.1.0 基础理论库](CHANGELOG.md)** · [GitHub Release](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/releases/tag/v0.1.0) · [下游项目引用方法](docs/LibraryUsage.md#package)
+
 ## 项目定位
 
 本项目以《Safe Autonomy with Control Barrier Functions》为理论主线，以 Lean 4 为形式化语言与证明验证工具，以 Mathlib 为数学基础库，逐步建立一个**独立、可复用、可扩展、经过机器验证的控制障碍函数（CBF）理论库**，为安全控制理论的研究、验证与创新提供可靠的数学基础。
@@ -89,11 +91,32 @@ lean --run scripts/Roadmap.lean --check
 
 `lake build` 构建主库。日常验证可直接运行 **`lake test`**。它会构建主库，递归编译 `Examples/` 和 `Tests/` 下的 Lean 文件，并将示例和测试中的警告视为错误。[公理检查程序](scripts/CheckAxioms.lean)逐项检查总入口、主库、示例和测试中的声明，包含私有声明。传递依赖中只允许 `propext`、`Classical.choice`、`Quot.sound`，遇到 `sorryAx` 或额外公理会报告来源并失败。
 
-`lake test` 还会将主库公开具名定理与[定理索引](docs/TheoremIndex.md)逐条比对。漏登、重复编号、重复或失效的声明、错误的源码行链接都会使检查失败。数学含义和适用限制仍须人工复核。
+`lake test` 还会将主库公开具名定理与[定理索引](docs/TheoremIndex.md)逐条比对，在只导入总入口的独立环境中核实可见性，并重放[定理编号历史](docs/TheoremHistory.tsv)。漏登、失效链接、漏导出、旧编号重用和未登记的命题类型变化都会使检查失败。数学含义和适用限制仍须人工复核。
 
 随后三条 `leanchecker` 命令让 Lean 内核分别重放主库、示例与测试。最后一条命令核对本页与进度清单。[持续集成](.github/workflows/lean_action_ci.yml)使用同一套检查。
 
 如果本地曾构建过旧版，可在上述命令前运行 `lake clean iLean_safeAutonomyCBF`，清理本项目残留的编译产物，保留 Mathlib 的构建缓存。
+
+### 独立下游验证
+
+完成主库构建后，在仓库根目录的 PowerShell 中运行以下命令。环境变量仅在这个脚本块执行期间设置。
+
+```powershell
+& {
+    $previous = $env:MATHLIB_NO_CACHE_ON_UPDATE
+    try {
+        $env:MATHLIB_NO_CACHE_ON_UPDATE = '1'
+        lake -d integration/Downstream --keep-toolchain --no-cache --update build
+        if ($LASTEXITCODE -ne 0) { throw 'Downstream build failed' }
+        lake -d integration/Downstream --no-cache env leanchecker --verbose Tank
+        if ($LASTEXITCODE -ne 0) { throw 'Downstream replay failed' }
+    } finally {
+        $env:MATHLIB_NO_CACHE_ON_UPDATE = $previous
+    }
+}
+```
+
+[水箱工程](integration/Downstream/Tank.lean)有独立的 Lake 配置，按本地路径引入主库并复用已下载的依赖。它只导入主库总入口，证明每个非负初值都存在全局非负解。要从 Git 标签安装，请参阅[跨项目使用](docs/LibraryUsage.md#package)。
 
 ### 示例和回归测试
 
@@ -193,14 +216,6 @@ $$
 * `neg_feedback_stable` 取反馈 $u=-x$，得到增益 1、衰减率 1。`neg_feedback_complete` 用显式解 $x(t)=e^{-t}x(0)$ 验证前向完备性。
 * [`inf_only_counterexample`](Tests/Chapter2.lean) 取 Lipschitz 输入 $u=0$ 和常值解 $x(t)=1$。定义中的下确界条件处处成立，但此时实际约束左端等于 2。对任意 $M,r>0$，取 $t=M/r$，假设的指数界将推出 $1\le M e^{-M}<1$。这说明仅凭下确界条件无法保证任意允许输入都稳定系统。
 
-## GitHub configuration
+## 版本管理
 
-To set up your new GitHub repository, follow these steps:
-
-* Under your repository name, click **Settings**.
-* In the **Actions** section of the sidebar, click "General".
-* Check the box **Allow GitHub Actions to create and approve pull requests**.
-* Click the **Pages** section of the settings sidebar.
-* In the **Source** dropdown menu, select "GitHub Actions".
-
-After following the steps above, you can remove this section from the README file.
+发布时同步更新 [Lake 版本](lakefile.toml)、[版本记录](CHANGELOG.md)以及[编号历史](docs/TheoremHistory.tsv)。核对本地验证和 GitHub Actions 后，为通过验证的提交创建同名版本标签与 GitHub Release。已发布的标签保留原提交。Lean 工具链的版本号与本库的版本号分开管理。

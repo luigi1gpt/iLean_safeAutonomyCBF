@@ -1,0 +1,24 @@
+version	id	action	declaration	typeHash	reason
+v0.1.0	CBF-001	add	SafeAutonomyCBF.ControlAffineSystem.IsCBFWith.forwardInvariant	312038337628822606	状态反馈下的 CBF 前向不变性
+v0.1.0	CBF-002	add	SafeAutonomyCBF.ControlAffineSystem.IsCBFWith.forwardInvariant_input	5714261392518505694	时间输入下的 CBF 前向不变性
+v0.1.0	CBF-003	add	SafeAutonomyCBF.ControlAffineSystem.IsCBF.forwardInvariant_of_boundary	10423789943044643908	CBF 零水平集上的向内判据
+v0.1.0	CBF-004	add	SafeAutonomyCBF.ControlAffineSystem.IsCBFWith.inwardDirection	16052622876262312137	边界正则性给出障碍函数的上升方向
+v0.1.0	CBF-005	add	SafeAutonomyCBF.IsClassKFor.zero	5567186482050131948	覆盖安全值域的 K 类函数在零点取零
+v0.1.0	CLF-001	add	SafeAutonomyCBF.ControlAffineSystem.IsCLFWith.exponentiallyStable	3656019968364673927	状态反馈下的 CLF 指数稳定性
+v0.1.0	CLF-002	add	SafeAutonomyCBF.ControlAffineSystem.IsCLFWith.exponentiallyStable_input	1832683430049979384	时间输入下的 CLF 指数稳定性
+v0.1.0	CLF-003	add	SafeAutonomyCBF.ControlAffineSystem.IsCLFWith.value_le_exp	11224467617943500003	单条轨迹上的 Lyapunov 函数指数估计
+v0.1.0	CLF-004	add	SafeAutonomyCBF.ControlAffineSystem.IsCLFWith.norm_le_exp	12778865496963748959	单条轨迹上的状态范数指数估计
+v0.1.0	INV-001	add	SafeAutonomyCBF.IsForwardInvariant.exists_safe_solution	3294510700341202759	每个安全初值都存在全局安全解
+v0.1.0	INV-002	add	SafeAutonomyCBF.IsForwardInvariant.inter	1825651621655034976	两个前向不变集的交集
+v0.1.0	INV-003	add	SafeAutonomyCBF.IsForwardInvariant.iInter	11407910756845679249	任意一族前向不变集的交集
+v0.1.0	INV-004	add	SafeAutonomyCBF.forwardInvariant_of_boundary	7773518568773385709	正则零水平集上的前向不变性判据
+v0.1.0	STAB-001	add	SafeAutonomyCBF.IsExponentiallyStableFrom.eq_zero	6771592550762847817	从原点出发的解保持为零
+v0.1.0	STAB-002	add	SafeAutonomyCBF.IsExponentiallyStableFrom.tendsto_zero	5154719833359169879	指数稳定推出解收敛到原点
+v0.1.0	STAB-003	add	SafeAutonomyCBF.IsExponentiallyStableFrom.exists_convergent_solution	3036579805273208008	每个初值都存在指数收敛的全局解
+v0.1.0	DYN-001	add	SafeAutonomyCBF.locallyLipschitz_closedLoop	17071936134306407000	闭环向量场的局部 Lipschitz 性
+v0.1.0	DYN-002	add	SafeAutonomyCBF.IsSolutionOn.mono	1386005138192742694	将解限制到较小时间域
+v0.1.0	DYN-003	add	SafeAutonomyCBF.IsSolution.fromTime	8090308608241508652	从较晚时刻重新考察已有解
+v0.1.0	FND-001	add	SafeAutonomyCBF.IsExtendedClassK.restrict	11459490509783040728	扩展 K 类函数限制为普通 K 类函数
+v0.1.0	FND-002	add	SafeAutonomyCBF.IsClassK.mapsTo	11398306913826141735	K 类函数在定义域内非负
+v0.1.0	FND-003	add	SafeAutonomyCBF.exp_bound_of_deriv	233695677940911395	标量微分不等式的指数上界
+v0.1.0	FND-004	add	SafeAutonomyCBF.exp_bound_of_sq_bound	6722994493240480134	从二次界得到半速率指数上界

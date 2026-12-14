@@ -1,0 +1,15 @@
+name = "cbfDownstream"
+defaultTargets = ["Tank"]
+# Reuse the dependency checkouts locked by the parent project's manifest.
+packagesDir = "../../.lake/packages"
+
+[leanOptions]
+warningAsError = true
+relaxedAutoImplicit = false
+
+[[require]]
+name = "iLean_safeAutonomyCBF"
+path = "../.."
+
+[[lean_lib]]
+name = "Tank"

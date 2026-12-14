@@ -1,4 +1,5 @@
 import Lean
+import scripts.TheoremHistory
 
 /-! The `lake test` driver. Lake builds the libraries first. Read the same source
 directories as their globs so that stale oleans cannot enter the audit. -/
@@ -20,10 +21,10 @@ private def projectModules : IO (Array Name) := do
 private def indexFile := "docs/TheoremIndex.md"
 
 /-- Each level-three heading introduces one theorem. The other headings are for navigation. -/
-private def readIndex : IO (Std.HashMap String String) := do
+private def readIndex : IO (Std.HashMap String (String × String)) := do
   let doc := (← IO.FS.readFile indexFile).replace "\r\n" "\n"
   let mut ids : Std.HashSet String := {}
-  let mut entries : Std.HashMap String String := {}
+  let mut entries : Std.HashMap String (String × String) := {}
   for block in (doc.splitOn "\n### ").drop 1 do
     let title :: rows := block.splitOn "\n" | throw <| IO.userError "Missing index heading"
     let [id, label] := title.splitOn " · "
@@ -48,14 +49,25 @@ private def readIndex : IO (Std.HashMap String String) := do
     let [_, name, _] := row.splitOn "`"
       | throw <| IO.userError s!"{indexFile}: {id} needs a linked full declaration name"
     if entries.contains name then throw <| IO.userError s!"{indexFile}: duplicate theorem {name}"
-    entries := entries.insert name row
+    entries := entries.insert name (id, row)
   return entries
+
+/-- Reproduce a downstream module's import. The audit environment also imports
+tests and private data, so it cannot establish public visibility by itself. -/
+private def checkRoot (names : Array Name) : IO Unit := do
+  let root ← importModules #[{ module := `ILeanSafeAutonomyCBF }] {} (level := .exported)
+  let missing := names.filter (!root.contains ·)
+  unless missing.isEmpty do
+    throw <| IO.userError s!"Not exported by ILeanSafeAutonomyCBF: {missing}"
+  IO.println s!"Public API passed: {names.size} indexed declarations visible from the root."
 
 /-- Check both directions against Lean's source metadata, including declaration line numbers. -/
 private def checkIndex (modules : Array Name) : CoreM Unit := do
   let env ← getEnv
   let entries ← readIndex
   let mut remaining := entries
+  let mut names := #[]
+  let mut current : TheoremHistory.Catalog := {}
   let mut errors := #[]
   for mod in modules do
     unless (`ILeanSafeAutonomyCBF).isPrefixOf mod do continue
@@ -69,14 +81,20 @@ private def checkIndex (modules : Array Name) : CoreM Unit := do
       let path := mod.toString.replace "." "/"
       let link := s!"[`{n}`](../{path}.lean#L{ranges.selectionRange.pos.line})"
       let expected := s!"| Lean 声明 | {link} |"
-      unless remaining[n.toString]? == some expected do
+      if let some (id, row) := remaining[n.toString]? then
+        unless row == expected do errors := errors.push s!"Outdated {id}, expected: {expected}"
+        current := current.insert id ⟨n.toString, toString (hash (reprStr decl.type))⟩
+      else
         errors := errors.push s!"Missing or outdated entry, expected: {expected}"
       remaining := remaining.erase n.toString
+      names := names.push n
   for name in remaining.keys do
     errors := errors.push s!"Not a public library theorem: {name}"
   if !errors.isEmpty then
     throwError "{indexFile}:\n{String.intercalate "\n" errors.toList}"
   IO.println s!"Theorem index passed: {entries.size} public theorems and lemmas."
+  checkRoot names
+  TheoremHistory.check current
 
 private def audit (modules : Array Name) : CoreM Unit := do
   let env ← getEnv
