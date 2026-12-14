@@ -1,5 +1,7 @@
 # CBF 理论库的数学依赖与 Lean 4 文件组织方案
 
+[查看当前进度](../README.md#形式化路线) · [按原书逐项验收](BookMap.md)　本文的七个阶段按数学依赖划分。路线表按原书编号列出研究任务，每项注明所属的架构阶段。
+
 **架构与实施进度 · 2026-12-15**　`iLean_safeAutonomyCBF` 已完成第一阶段的模块拆分。[第五节](#migration)列出定义 2.1–2.4、定理 2.1–2.2 的形式化版本及相关引理所在的 13 个模块。[附录](#modules)另列出后续六个阶段规划的 49 个模块。
 
 **核心决策**　以 Xiao、Cassandras、Belta 的 *Safe Autonomy with Control Barrier Functions: Theory and Applications* 为阅读主线。Lean 代码按证明实际需要的定义与引理拆分。保留库入口 `ILeanSafeAutonomyCBF` 和命名空间 `SafeAutonomyCBF`。研究人员应当可以只使用高阶不变性证明，无须引入二次规划、机器学习或交通模型。
@@ -231,10 +233,11 @@ iLean_safeAutonomyCBF/
 │  └─ Counterexamples/                  # 复用价值明确时再独立拆分
 ├─ docs/
 │  ├─ Architecture.md                   # 模块职责与导入方向
-│  ├─ BookMap.md                        # 章节、原式、Lean 声明与证明状态
+│  ├─ BookMap.md                        # 按原书组织的验收清单与 Lean 证据
 │  └─ Assumptions.md                    # 假设差异、反例与适用域
 ├─ ref/                                 # 原始文献
 ├─ output/                              # 保留已有报告
+├─ scripts/Roadmap.lean                 # 从清单更新或检查 README 进度表
 ├─ .github/workflows/
 ├─ README.md
 ├─ lakefile.toml

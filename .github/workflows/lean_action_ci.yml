@@ -18,6 +18,8 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: leanprover/lean-action@v1
+      - name: Check the README roadmap against the book checklist
+        run: lean --run scripts/Roadmap.lean --check
       - name: Check Chapter 2, the public API and foundational estimates
         run: |
           lake env lean -DwarningAsError=true Tests/Chapter2.lean

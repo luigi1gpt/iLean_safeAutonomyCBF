@@ -4,6 +4,38 @@
 
 本项目以《Safe Autonomy with Control Barrier Functions》为理论主线，以 Lean 4 为形式化语言与证明验证工具，以 Mathlib 为数学基础库，逐步建立一个**独立、可复用、可扩展、经过机器验证的控制障碍函数（CBF）理论库**，为安全控制理论的研究、验证与创新提供可靠的数学基础。
 
+## 形式化路线
+
+<!-- roadmap:start -->
+
+**已完成 6 / 15 项**　每项对应表中一行，按验收清单计数。
+
+**下一步**　[第 7 项 · CBF–CLF–QP](docs/BookMap.md#step-7)　定义联合可行性，证明两条约束各自有解时，仍可能找不到同时满足它们的控制输入。
+
+| 阶段 | 理论内容 | 对应原书 | 当前进度 |
+| --- | --- | --- | --- |
+| 1 | [K 类与扩展 K 类函数](docs/BookMap.md#step-1) | 定义 2.1 | ✅ 已形式化 |
+| 2 | [前向不变性](docs/BookMap.md#step-2) | 定义 2.2 | ✅ 已形式化 |
+| 3 | [控制障碍函数 CBF](docs/BookMap.md#step-3) | 定义 2.3 | ✅ 已形式化 |
+| 4 | [CBF 前向不变性](docs/BookMap.md#step-4) | 定理 2.1 | ✅ 已证明 |
+| 5 | [控制 Lyapunov 函数 CLF](docs/BookMap.md#step-5) | 定义 2.4 | ✅ 已形式化 |
+| 6 | [CLF 与指数稳定性](docs/BookMap.md#step-6) | 定理 2.2 | ✅ 已证明 |
+| 7 | [CBF–CLF–QP](docs/BookMap.md#step-7) | 第 2.5 节 | ▶️ 下一步 0/5 |
+| 8 | [高阶控制障碍函数 HOCBF](docs/BookMap.md#step-8) | 第 3 章 | 待开展 0/7 |
+| 9 | [可行性保证](docs/BookMap.md#step-9) | 第 4 章 | 待开展 0/3 |
+| 9a | [学习与可行域认证](docs/BookMap.md#step-9a) | 第 5 章 | 待开展 0/2 |
+| 10 | [自适应控制障碍函数 AdaCBF](docs/BookMap.md#step-10) | 第 6 章 | 待开展 0/3 |
+| 11 | [未知动力学与事件触发](docs/BookMap.md#step-11) | 第 7 章 | 待开展 0/3 |
+| 12 | [分层最优控制与安全恢复](docs/BookMap.md#step-12) | 第 8 章 | 待开展 0/3 |
+| 13 | [交通网络与多车协调](docs/BookMap.md#step-13) | 第 9 章 | 待开展 0/2 |
+| 14 | [机器人与规则约束](docs/BookMap.md#step-14) | 第 10 章 | 待开展 0/4 |
+
+<!-- roadmap:end -->
+
+定理 2.1、2.2 的证明均明确了实际控制输入的选择条件。[两个反例](Tests/Chapter2.lean) 分别说明只检查一条轨迹尚安全的时刻、只验证下确界条件会遗漏什么。
+
+点击表中的理论内容可查看原书页码、Lean 证据和未完成的任务。[更新进度](docs/BookMap.md#update) · [按数学依赖组织的七阶段架构](docs/Architecture.md#migration)
+
 ## 长期研究目标
 
 - **建立统一的数学基础**，围绕 K 类函数、控制仿射系统、Lie 导数、微分不等式和前向不变性，提炼可供不同安全控制问题复用的定义与引理。
@@ -21,16 +53,6 @@
 3. **显式写出数学假设**，逐项核对定义域、量词、正则性和解的存在区间，区分可行输入的存在性、实际控制律的选择与闭环解的存在性。
 4. **复用定理前逐项验证其前提**。例如，若高阶约束在边界上满足 $L_g b=0$，就不能直接套用要求 $L_g b\ne 0$ 的定理 2.1。使用递推构造的辅助函数时，还须证明在给定初始条件下，辅助约束如何保证原安全约束始终成立。
 5. **结合机器验证与数学审查**，用 Lean 4 内核检查证明，审查证明依赖，并核对形式化命题是否准确表达预期的数学结论。用反例说明放宽假设后结论为何可能失效，将典型例子和反例纳入回归测试。
-
-## 当前进展
-
-目前已将 Xiao 等人所著[《Safe Autonomy with Control Barrier Functions》](ref/1234978-3-031-27576-0.pdf)第 2.3 和 2.4 节中的定义 2.1–2.4 形式化，并在明确实际控制输入的选择条件后，证明了定理 2.1 和 2.2 的相应版本。
-
-| 原书内容 | 印刷页 | PDF 页 |
-| --- | --- | --- |
-| 定义 2.1–2.3 | 11 | 28 |
-| 定理 2.1、定义 2.4 | 13 | 30 |
-| 定理 2.2 | 14 | 31 |
 
 ## 理论库结构
 
@@ -55,9 +77,10 @@ lake env lean -DwarningAsError=true Tests/Chapter2.lean
 lake env lean -DwarningAsError=true Tests/PublicAPI.lean
 lake env lean -DwarningAsError=true Tests/Foundations.lean
 lake env leanchecker --verbose ILeanSafeAutonomyCBF
+lean --run scripts/Roadmap.lean --check
 ```
 
-构建主库后，[Chapter2.lean](Tests/Chapter2.lean) 验证一维例子和两个反例，[PublicAPI.lean](Tests/PublicAPI.lean) 仅导入总入口，检查定义等价性和通用定理的调用方式，[Foundations.lean](Tests/Foundations.lean) 单独检验区间解和标量指数估计。测试将警告视为错误，关键证明通过 `#print axioms` 列出公理依赖。最后一条命令让 Lean 内核重放项目库的声明。
+构建主库后，[Chapter2.lean](Tests/Chapter2.lean) 验证一维例子和两个反例，[PublicAPI.lean](Tests/PublicAPI.lean) 仅导入总入口，检查定义等价性和通用定理的调用方式，[Foundations.lean](Tests/Foundations.lean) 单独检验区间解和标量指数估计。测试将警告视为错误，关键证明通过 `#print axioms` 列出公理依赖。`leanchecker` 让 Lean 内核重放项目库的声明。最后一条命令检查本页与进度清单是否一致。
 
 如果本地曾构建过旧版，可在上述命令前运行 `lake clean iLean_safeAutonomyCBF`，清理本项目残留的编译产物，保留 Mathlib 的构建缓存。
 
