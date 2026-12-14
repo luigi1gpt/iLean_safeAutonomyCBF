@@ -16,7 +16,7 @@
 
 **已完成 6 / 15 项**　每项对应表中一行，按验收清单计数。
 
-**下一步**　[第 7 项 · CBF–CLF–QP](docs/BookMap.md#step-7)　定义联合可行性，证明两条约束各自有解时，仍可能找不到同时满足它们的控制输入。
+**下一步**　[第 7 项 · CBF–CLF–QP](docs/BookMap.md#step-7)　形式化式 (2.17)–(2.20) 的代价、输入盒、安全约束与 CLF 松弛，区分原轨迹可行和满足 CBF 充分条件。
 
 | 阶段 | 理论内容 | 对应原书 | 当前进度 |
 | --- | --- | --- | --- |
@@ -26,7 +26,7 @@
 | 4 | [CBF 前向不变性](docs/BookMap.md#step-4) | 定理 2.1 | ✅ 已证明 |
 | 5 | [控制 Lyapunov 函数 CLF](docs/BookMap.md#step-5) | 定义 2.4 | ✅ 已形式化 |
 | 6 | [CLF 与指数稳定性](docs/BookMap.md#step-6) | 定理 2.2 | ✅ 已证明 |
-| 7 | [CBF–CLF–QP](docs/BookMap.md#step-7) | 第 2.5 节 | ▶️ 下一步 0/5 |
+| 7 | [CBF–CLF–QP](docs/BookMap.md#step-7) | 第 2.5 节 | 🟡 进行中 1/5 |
 | 8 | [高阶控制障碍函数 HOCBF](docs/BookMap.md#step-8) | 第 3 章 | 待开展 0/7 |
 | 9 | [可行性保证](docs/BookMap.md#step-9) | 第 4 章 | 待开展 0/3 |
 | 9a | [学习与可行域认证](docs/BookMap.md#step-9a) | 第 5 章 | 待开展 0/2 |
@@ -38,7 +38,7 @@
 
 <!-- roadmap:end -->
 
-定理 2.1、2.2 的证明均明确了实际控制输入的选择条件。[数学假设与反例清单](docs/Assumptions.md)逐项列出定义 2.1–2.4 的约定、两条定理的适用范围和四个反例。交集定理与新增反例属于基础库补充，不计入第 2.5 节的进度。
+定理 2.1、2.2 的证明均明确了实际控制输入的选择条件。[数学假设与反例清单](docs/Assumptions.md)收录五个反例。当前开发版已完成第 2.5 节的[点态联合可行性](docs/Assumptions.md#joint)，这部分尚未包含在已发布的 `v0.1.0` 中。
 
 点击表中的理论内容可查看原书页码、Lean 证据和未完成的任务。[更新进度](docs/BookMap.md#update) · [按数学依赖组织的七阶段架构](docs/Architecture.md#migration)
 
@@ -64,13 +64,14 @@
 
 ## 理论库结构
 
-[完整架构设计方案](docs/Architecture.md)说明模块依赖和七阶段路线。主库现有 14 个专题模块。[有限区间不变性](docs/Architecture.md#interval)、[松弛 CLF 和非零目标跟踪](docs/Architecture.md#relaxed)仍处于设计阶段。
+[完整架构设计方案](docs/Architecture.md)说明模块依赖和七阶段路线。开发版主库现有 16 个专题模块和 27 条公开定理与引理。[有限区间不变性](docs/Architecture.md#interval)、[松弛 CLF 和非零目标跟踪](docs/Architecture.md#relaxed)仍处于设计阶段。
 
-使用 `import ILeanSafeAutonomyCBF` 即可访问主库的全部公开声明，命名空间为 `SafeAutonomyCBF`。[总入口](ILeanSafeAutonomyCBF.lean)直接公开导入以下三个模块，也可按需单独导入。
+使用 `import ILeanSafeAutonomyCBF` 即可访问主库的全部公开声明，命名空间为 `SafeAutonomyCBF`。[总入口](ILeanSafeAutonomyCBF.lean)直接公开导入以下四个模块，也可按需单独导入。
 
 ```lean
 import ILeanSafeAutonomyCBF.CBF.ForwardInvariance
 import ILeanSafeAutonomyCBF.CLF.ExponentialStability
+import ILeanSafeAutonomyCBF.Constraints.JointFeasibility
 import ILeanSafeAutonomyCBF.Invariance.Intersection
 ```
 
@@ -126,6 +127,7 @@ lean --run scripts/Roadmap.lean --check
 | 公开接口和基础估计能否独立调用 | [公共接口](Tests/PublicAPI.lean)只导入主库总入口，[基础引理](Tests/Foundations.lean)检查区间解和标量指数估计。 |
 | 同一向量场如何保持多个集合的交集 | [交集调用测试](Tests/Intersection.lean)覆盖二元交集、任意指标族和空族。[交集反例](Tests/Counterexamples/Intersection.lean)说明只在交集上检查输入的局限。 |
 | 放宽下降要求后，原约束是否仍可满足 | [有界输入反例](Tests/Counterexamples/BoundedCLF.lean)证明一个状态处的最小残差为 4，严格要求残差非正时没有允许输入。 |
+| 两条约束各自可行能否推出联合可行 | [联合可行性测试](Tests/JointFeasibility.lean)核对共同输入和边界情形。[冲突反例](Tests/Counterexamples/JointFeasibility.lean)在同一允许输入集上证明逆推失效。 |
 
 ## 原书与代码对应
 
@@ -145,6 +147,8 @@ lean --run scripts/Roadmap.lean --check
 | 标量指数估计 | `exp_bound_of_deriv`、`exp_bound_of_sq_bound` | [Foundations/ExponentialBound](ILeanSafeAutonomyCBF/Foundations/ExponentialBound.lean) |
 | 指数稳定性与收敛 | `IsExponentiallyStableFrom`、`tendsto_zero` | [Stability/Exponential](ILeanSafeAutonomyCBF/Stability/Exponential.lean) |
 | 定理 2.2 | `IsCLFWith.exponentiallyStable`、`IsCLFWith.exponentiallyStable_input` | [CLF/ExponentialStability](ILeanSafeAutonomyCBF/CLF/ExponentialStability.lean) |
+| 第 2.5 节 · 仿射不等式 | `AffineConstraint`、`AffineConstraint.inputs` | [Constraints/Affine](ILeanSafeAutonomyCBF/Constraints/Affine.lean) |
+| 第 2.5.2 节 · 点态联合可行性 | `jointInputs`、`IsJointlyFeasible`、`IsIndividuallyFeasible` | [Constraints/JointFeasibility](ILeanSafeAutonomyCBF/Constraints/JointFeasibility.lean) |
 
 ### 定义中的约定
 
@@ -215,6 +219,12 @@ $$
 
 * `neg_feedback_stable` 取反馈 $u=-x$，得到增益 1、衰减率 1。`neg_feedback_complete` 用显式解 $x(t)=e^{-t}x(0)$ 验证前向完备性。
 * [`inf_only_counterexample`](Tests/Chapter2.lean) 取 Lipschitz 输入 $u=0$ 和常值解 $x(t)=1$。定义中的下确界条件处处成立，但此时实际约束左端等于 2。对任意 $M,r>0$，取 $t=M/r$，假设的指数界将推出 $1\le M e^{-M}<1$。这说明仅凭下确界条件无法保证任意允许输入都稳定系统。
+
+## 第 2.5 节 · 点态联合可行性
+
+固定时刻和状态，设 $D$ 是允许输入集，$C_i$ 是第 $i$ 条约束允许的输入集。联合可行要求 $D\cap\bigcap_i C_i$ 非空。共同输入可以逐条复用，因此[联合可行推出分别可行](docs/TheoremIndex.md#con-003)。
+
+反过来，在 $D=[-1,1]$ 中，$u=1$ 满足 $u\ge1$，$u=0$ 满足 $u\le0$。若存在共同输入，就有 $1\le u\le0$，矛盾。详见[反例证明](Tests/Counterexamples/JointFeasibility.lean)和[接口用法](docs/LibraryUsage.md#joint)。
 
 ## 版本管理
 

@@ -14,6 +14,7 @@
 | 指数稳定还有哪些推论 | [零解保持 STAB-001](#stab-001) · [趋于零 STAB-002](#stab-002) · [收敛解存在 STAB-003](#stab-003) |
 | 闭环是否正则，解的时间域能否缩小 | [局部 Lipschitz 性 DYN-001](#dyn-001) · [限制时间域 DYN-002](#dyn-002) · [较晚起点 DYN-003](#dyn-003) |
 | K 类函数和指数估计用哪些引理 | [限制定义域 FND-001](#fnd-001) · [非负性 FND-002](#fnd-002) · [积分因子 FND-003](#fnd-003) · [二次界 FND-004](#fnd-004) |
+| 第 2.5 节，能否找到同一个输入满足所有约束 | [输入判据 CON-001](#con-001) · [共同输入 CON-002](#con-002) · [与分别可行的关系 CON-003](#con-003) · [仿射约束 CON-004](#con-004) |
 
 ## 如何查询与选用
 
@@ -362,6 +363,66 @@ import ILeanSafeAutonomyCBF
 | 数学结论 | $a\le\sqrt{c_2/c_1}\,e^{-(c_3/2)d}b$。 |
 | Lean 声明 | [`SafeAutonomyCBF.exp_bound_of_sq_bound`](../ILeanSafeAutonomyCBF/Foundations/ExponentialBound.lean#L41) |
 | 适用限制 | 这里的 $a,b,d$ 是实数。用于状态估计时取两端的范数和时间差，$b\ge0$ 保证右端开方的符号正确。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+## 约束与点态联合可行性
+
+本组条目属于开发版。定义见[仿射约束](../ILeanSafeAutonomyCBF/Constraints/Affine.lean)和[联合可行性](../ILeanSafeAutonomyCBF/Constraints/JointFeasibility.lean)。[两条约束的冲突反例](../Tests/Counterexamples/JointFeasibility.lean)在回归测试中验证。
+
+<a id="con-001"></a>
+
+### CON-001 · 公共输入集的成员判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Membership in the joint input set |
+| 来源 | [原书第 2.5.2 节](BookMap.md#step-7)可行性讨论的项目引理，印刷第 17 页 |
+| 数学假设 | 给定允许输入集 $D$、任意指标族 $C_i$ 和候选输入 $u$。 |
+| 数学结论 | $u\in D\cap\bigcap_i C_i$ 当且仅当 $u\in D$ 且对所有 $i$ 都有 $u\in C_i$。 |
+| Lean 声明 | [`SafeAutonomyCBF.mem_jointInputs`](../ILeanSafeAutonomyCBF/Constraints/JointFeasibility.lean#L36) |
+| 适用限制 | 检验的是一个给定输入。即使指标族为空，仍须检查 $u\in D$。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="con-002"></a>
+
+### CON-002 · 联合可行的共同输入判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Joint feasibility as existence of a common input |
+| 来源 | [原书第 2.5.2 节](BookMap.md#step-7)可行性讨论的项目引理，印刷第 17 页 |
+| 数学假设 | 给定同一时刻、同一状态下的允许输入集 $D$ 和各条约束允许的输入集 $C_i$。 |
+| 数学结论 | 公共输入集非空当且仅当 $\exists u\in D,\ \forall i,\ u\in C_i$。 |
+| Lean 声明 | [`SafeAutonomyCBF.isJointlyFeasible_iff`](../ILeanSafeAutonomyCBF/Constraints/JointFeasibility.lean#L41) |
+| 适用限制 | 这是点态存在性。尚未给出控制器的选取方式、正则性、最优性或跨时间的可行性保证。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="con-003"></a>
+
+### CON-003 · 联合可行推出各条约束分别可行
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Joint feasibility implies individual feasibility |
+| 来源 | [原书第 2.5.2 节](BookMap.md#step-7)可行性讨论的项目引理，印刷第 17 页 |
+| 数学假设 | `IsJointlyFeasible D C` 成立。 |
+| 数学结论 | `IsIndividuallyFeasible D C` 成立。对每个指标，复用同一个共同输入即可。 |
+| Lean 声明 | [`SafeAutonomyCBF.IsJointlyFeasible.individually`](../ILeanSafeAutonomyCBF/Constraints/JointFeasibility.lean#L46) |
+| 适用限制 | 逆命题一般不成立。即使只有两条一维仿射约束且允许集为闭区间，仍可能冲突，见[反例五](Assumptions.md#joint)。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="con-004"></a>
+
+### CON-004 · 仿射约束族的联合可行判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Joint feasibility of affine inequalities |
+| 来源 | [原书第 2.5.2 节](BookMap.md#step-7)可行性讨论的项目引理，印刷第 17 页 |
+| 数学假设 | 输入属于实赋范空间，允许集为 $D$。每条仿射约束都写成 $L_i(u)\le b_i$，其中 $L_i$ 为连续线性泛函。 |
+| 数学结论 | 以各行的 `inputs` 为约束族时，联合可行当且仅当 $\exists u\in D,\ \forall i,\ L_i(u)\le b_i$。 |
+| Lean 声明 | [`SafeAutonomyCBF.isJointlyFeasible_affine_iff`](../ILeanSafeAutonomyCBF/Constraints/JointFeasibility.lean#L52) |
+| 适用限制 | 适用于固定参数的行。下界需两边同时取负号。若含共享松弛变量，必须让各行使用同一组决策变量。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
 <a id="maintenance"></a>
