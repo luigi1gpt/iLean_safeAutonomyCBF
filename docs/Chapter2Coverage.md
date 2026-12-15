@@ -82,7 +82,7 @@
 | 注 2.1 | 12 / 29 | 核心 · B | [`IsCBFWith` 与 `IsCBF`](../ILeanSafeAutonomyCBF/CBF/Basic.lean#L47) 区分给定见证与存在某个见证。仅给出候选函数 $b$ 不提供任一证书。自动寻找 $\alpha$ 和扰动鲁棒性留作扩展。 |
 | 例 2.2 | 12–13 / 29–30 | 示例 · E | 速度相关车距 $b=z-1.8v-\ell_0$ 的待验收行是 $v_p-v-1.8u+\alpha(b)\ge0$。除推导行以外，还应区分无界输入解与加入输入盒后的可行性。 |
 | 原 OCP 问题框 | 14 / 31 | 核心 · B | [`OCP.IsOptimal`](../ILeanSafeAutonomyCBF/OptimalControl/Problem.lean#L68) 给出在可积可行域内取到最小值的定义。[具体见证](../Tests/OptimalControl.lean)只说明特例，不提供一般存在性。 |
-| 注 2.2 | 15 / 32 | 背景 · F | 固定时域、运行代价只依赖控制的范数、仿射系统等限制由 [`OCP`](../ILeanSafeAutonomyCBF/OptimalControl/Problem.lean#L25) 体现。若某点 $L_gb=0$，该处一阶行不能选出控制。暂不推广到自由终止时间。 |
+| 注 2.2 | 15 / 32 | 背景 · F | 固定时域、运行代价只依赖控制的范数、仿射系统等限制由 [`OCP`](../ILeanSafeAutonomyCBF/OptimalControl/Problem.lean#L25) 体现。若 $L_g b(x)=0$，该点的[一阶 CBF 约束](../ILeanSafeAutonomyCBF/CBF/Basic.lean#L42)与输入 $u$ 无关。当 $L_f b(x)+\alpha(b(x))\ge 0$ 时，所有允许输入均满足这一约束，否则没有允许输入满足它。暂不推广到自由终止时间。 |
 | §2.5.1 的可行性推论 | 15–16 / 32–33 | 核心 · B | 假设初值安全，且对所有 $r<0$ 有 $\alpha(r)\le0$。[OCP-007](TheoremIndex.md#ocp-007) 将式 (2.20) 的可行轨迹转为原问题的同一可行轨迹。[OCP-008](TheoremIndex.md#ocp-008) 给出问题层面的蕴涵。[OCP-009](TheoremIndex.md#ocp-009) 刻画逆向所需的额外条件，即至少一条原可行轨迹满足全程 CBF 行。 |
 | 注 2.3 | 16–17 / 33–34 | 背景 · F | 对 MPC 的视野、复杂度、可行性与计算量的比较依赖问题和求解器。未验证一般性能排序、数值误差或近优界。 |
 | §2.5.2 | 17 / 34 | 核心 · B | [CON-002](TheoremIndex.md#con-002) 核对共同输入。[SD-019](TheoremIndex.md#sd-019)、[SD-020](TheoremIndex.md#sd-020) 以给定保持执行和时间覆盖为前提，另需整段行，或段首裕度与下降界。未证明下一次求解必可行。 |
