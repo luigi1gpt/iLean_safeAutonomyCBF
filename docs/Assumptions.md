@@ -68,7 +68,7 @@
 
 **反例四**　[`soft_does_not_require_hard`](../Tests/Counterexamples/BoundedCLF.lean) 将单积分器输入限制在 $[-1,1]$，仍取 $V=x^2$ 和 $c_3=2$。在 $x=2$ 有 $D(2,u)=4u+8\ge4$。$u=-1$ 满足 $u+x\ge0$ 且达到下界 4。把下降约束右端放宽到 4 可以满足该点的不等式，右端为 0 时无解。这排除了给定参数下的 `IsCLFWith`，不排除其他候选函数或参数，也不承诺长期收敛。
 
-任意起点的区间不变性、带松弛量的估计与非零目标跟踪仍属[架构设计](Architecture.md)。反例四仅用实际输入谓词和标量不等式，不涉及第 2.5 节的优化问题。
+[架构设计](Architecture.md)中的任意起点区间不变性尚待实现。[松弛 CLF 估计与常目标跟踪](#feedback)已覆盖给定有限区间的误差界和无限时域的收敛。反例四仅用实际输入谓词和标量不等式，不涉及第 2.5 节的优化问题。
 
 <a id="joint"></a>
 
@@ -261,7 +261,116 @@ $$
 * [没有最优决策](../Tests/Counterexamples/Pointwise.lean#L158)。对任意可行点，若 $-u\ge1/2$，代价至少为 $5/2$。可行点 $(-1/3,4/3)$ 的代价仅为 $19/9$。若 $-u<1/2$，取 $v=(u-1/2)/2$，则 $-1/2<v<u$。把输入改为 $v$、松弛改为 $2v+2$ 后，代价严格降低，因为消元后两点的代价差为 $(u-v)(4(u+v)+7)>0$。每个候选都能改进，尽管硬输入集紧且非空。
 * [不具备二次规划表示](../Tests/Counterexamples/Pointwise.lean#L166)。若联合目标有上述二次表示，取 $\delta=0$ 就能推出输入代价连续，继而由紧集存在定理得到最小点，与上一条矛盾。
 
-这个例子说明原书给出的严格递增条件本身不足以保证一般目标凸或取得最小值。它不影响平方代价下的结论。当前定理均固定状态，尚未由最优决策推出反馈正则性、递归可行性或采样间安全。
+这个例子说明原书给出的严格递增条件本身不足以保证一般目标凸或取得最小值。它不影响平方代价下的结论。本小节的逐点结论固定状态，尚未由最优决策推出反馈正则性、递归可行性或采样间安全。
+
+<a id="feedback"></a>
+
+## 第 2.5 节 · 可行反馈的安全性与松弛 CLF 估计
+
+以下是由式 (2.20)–(2.21) 引出的项目推论。逐点优化只比较一个状态处的代价。要判断解是否安全、是否趋向目标，还要看在各个状态实际采用的输入，以及沿同一条解的松弛量。
+
+### 从可行决策到闭环安全
+
+记 $C=\{z\mid b(z)\ge0\}$，沿用上节的 $F_z$。定义 [`D.FeasibleFeedback k δ`](../ILeanSafeAutonomyCBF/Synthesis/FeedbackSafety.lean) 为
+
+$$
+\forall t\ge 0,\quad \forall z\in C,\quad (k(t,z),\delta(t,z))\in F_z .
+$$
+
+`OptimalFeedback` 要求同一组决策在每个这样的点达到最小代价。[FB-001](TheoremIndex.md#fb-001) 从最优性提取可行性。每个状态都有唯一最优解时，仍需单独检查所选控制律的正则性。
+
+1. **安全性**。假设 $b$ 与当前的 $\alpha$ 满足 `IsCBFWith`，实际控制律 $k$ 关于时间和状态局部 Lipschitz。可行性在整个 $C$ 上给出 $k(t,z)\in U$ 和 $B_z(k(t,z))\ge0$。由定理 2.1 的反馈版本得到 [FB-002](TheoremIndex.md#fb-002)。这里不需要最优性、松弛上界或 $\delta$ 的连续性。若有多条约束，[FB-004](TheoremIndex.md#fb-004) 要求同一系统与同一控制律在各自的整个安全集上可行，松弛函数可以不同。
+2. **沿解取值**。给定一条定义在 $[0,\infty)$ 上、从 $C$ 出发的闭环解 $x$，先由前向不变性得到 $x(t)\in C$，再用 [FB-003](TheoremIndex.md#fb-003) 代入 $z=x(t)$。这一步使松弛 CLF 行对全部 $t\ge0$ 成立，避免预先假设要证明的安全性。前向不变性本身不构造全局解。若需要每个初值都有全局解，应另证 `IsForwardComplete`。
+3. **衔接两种时域**。[`RelaxedAlong`](../ILeanSafeAutonomyCBF/CLF/Relaxed.lean) 在同一时间集上记录 $V$ 一阶连续可微、$\epsilon>0$、解方程、输入合法性和实际输入的松弛 CLF 行。[OCP-012](TheoremIndex.md#ocp-012) 从式 (2.20) 的可行解得到 $[0,T]$ 上的结论。[FB-005](TheoremIndex.md#fb-005) 从上述反馈与全局解得到 $[0,\infty)$ 上的结论。关于无穷远的结论需要无穷时域。
+
+### 有限区间估计与零松弛特例
+
+写 $v(s)=V(x(s))$，反馈情形取 $d(s)=\delta(s,x(s))$。[链式法则](TheoremIndex.md#rclf-002)把实际输入的约束变成 $v'(s)+\epsilon v(s)\le d(s)$。在 $[a,t]$ 上，若 $a\le t$ 且 $d(s)\le M$，令
+
+$$
+w(s)=e^{\epsilon(s-a)}\left(v(s)-\frac M\epsilon\right).
+$$
+
+于是 $w'(s)=e^{\epsilon(s-a)}(v'(s)+\epsilon v(s)-M)\le0$。由 $w(t)\le w(a)$ 得到 [FND-006](TheoremIndex.md#fnd-006) 与 [RCLF-003](TheoremIndex.md#rclf-003) 的估计
+
+$$
+v(t)\le e^{-\epsilon(t-a)}v(a)
+       +\frac M\epsilon\left(1-e^{-\epsilon(t-a)}\right).
+$$
+
+这里使用区间内导数，允许端点和 $a=t$。标量估计中的 $M$ 可为任意实数。若 $c_1>0$ 且 $c_1\lVert x(t)-K\rVert^2\le v(t)$，把右端除以 $c_1$ 再开平方即为[误差上界](TheoremIndex.md#rclf-006)。
+
+当 $d\equiv0$，取 $M=0$。再用 $v(a)\le c_2\lVert x(a)-K\rVert^2$、$c_2>0$，得到 [RCLF-007](TheoremIndex.md#rclf-007)
+
+$$
+\lVert x(t)-K\rVert\le
+\sqrt{c_2/c_1}\,e^{-\epsilon(t-a)/2}\lVert x(a)-K\rVert .
+$$
+
+$K=0$ 时恢复定理 2.2 的增益和衰减率。[回归测试](../Tests/FeedbackSafety.lean)通过 `relaxedAlong_zero` 核对了 $V$ 和状态范数的两条估计。关键假设是实际输入满足硬 CLF 行。
+
+### 有界松弛与趋零松弛
+
+**已知上界时的误差半径**　假设在 $[a,\infty)$ 上 $d(s)\le M$、$M\ge0$，且沿解有上述二次下界。有限区间估计的右端趋向 $M/\epsilon$，所以对每个 $R>\sqrt{M/(\epsilon c_1)}$，存在一个时刻，此后误差始终不超过 $R$。[RCLF-008](TheoremIndex.md#rclf-008) 给出这条结论，[RCLF-009](TheoremIndex.md#rclf-009) 进而给出
+
+$
+\limsup_{t\to\infty}\lVert x(t)-K\rVert\le\sqrt{M/(\epsilon c_1)}.
+$
+
+这不保证有限时间进入半径恰为该界的闭球。[FB-006](TheoremIndex.md#fb-006) 将安全性与误差上极限合并，二次下界只需在安全集上成立。
+
+**松弛趋零时的收敛证明**　若 $d(t)\to0$，对任意 $\eta>0$，取足够大的 $r$ 使得 $s\ge r$ 时 $d(s)\le\eta\epsilon/2$。从 $r$ 重新应用估计，其右端趋于 $\eta/2$，故最终 $0\le v(t)<\eta$。由 [FND-007](TheoremIndex.md#fnd-007) 和[二次下界](TheoremIndex.md#rclf-010)得到 $x(t)\to K$。不需要 $d$ 连续、非负、可积或具有给定的衰减速率。
+
+**二次下界的来源**　对于项目中的正定目标二次型 $V(z)=Q(z-K)$，[OCP-011](TheoremIndex.md#ocp-011) 在有限维下利用单位球面的紧性、正定性和二次齐次性得到全局正的上下界常数，零维情形单独处理。因此 [FB-007](TheoremIndex.md#fb-007) 可以直接给出同一条解的安全性与常目标跟踪。在一般赋范空间中，可向 [`tendsto_target`](TheoremIndex.md#rclf-010) 显式提供沿解的下界。
+
+### 正例 · 松弛始终为正也能收敛到非零目标
+
+[单积分器示例](../Tests/RelaxedCLF.lean)取 $\dot x=u$、$U=[-1,1]$、$K=1$、$V(z)=(z-1)^2$、$b=1-V$、$\alpha(r)=r$、$\epsilon=3$。选择 $k(t,z)=1-z$ 与 $\delta(t,z)=V(z)$。在 $[0,2]$ 上输入合法，CBF 行左端为 $1+V(z)$，CLF 行残差恰为 $V(z)$。
+
+从 $x(0)=2$ 出发有 $x(t)=1+e^{-t}$。只用 $d(t)\le1$ 得到误差上极限至多 $1/\sqrt3$。利用更强的 $d(t)=e^{-2t}\to0$，[`safe_tracking`](../Tests/RelaxedCLF.lean) 证明解始终安全且趋于 $1$，尽管每个有限时刻的松弛量都严格为正。
+
+### 反例十三 · 松弛有界且逐点唯一最优，仍可能不收敛
+
+以下三个反例都取 $b(z)=z(1-z)$、$C=[0,1]$、$\alpha(r)=r$、$K=0$、$V(z)=z^2$、$\epsilon=2$ 和 $J(u,d)=u^2+d^2$。目标就在安全集中，松弛罚权为正。三条不收敛轨迹都从 $1$ 出发，始终安全，误差恒为 $1$，恰好达到 $M=2$、$c_1=1$ 时的上界 $\sqrt{2/(2\cdot1)}=1$。
+
+[反例十三](../Tests/Counterexamples/RelaxedCLF.lean#L200)取 $\dot x=u$、$U=[0,1]$。在 $z\in[0,1]$ 上，可行决策须满足 $d\ge 2zu+2z^2\ge2z^2$。取 $u=0$、$d=2z^2$，CBF 行为 $b(z)\ge0$，且同时使两项代价达到最小。因此它是唯一最优决策，解为 $x(t)\equiv1$。这里 $z=1$ 处没有允许输入能使 $V$ 严格下降，不能据此判断存在硬 CLF 证书时的情形。
+
+### 反例十四 · 有硬 CLF 证书，可行反馈仍可能不收敛
+
+[反例十四](../Tests/Counterexamples/RelaxedCLF.lean#L236)改为 $\dot x=-x+u$，仍有 $U=[0,1]$。输入 $u=0$ 使 $\dot V+2V=0$，给出硬 CLF 证书。若实际采用 $u=z$、$d=2z^2$，则闭环速度为零，两行约束都满足，解仍为 $x(t)\equiv1$。这一选择在初始状态的代价为 $5$，而可行决策 $(0,0)$ 的代价为 $0$，所以它不具备逐点最优性。
+
+### 反例十五 · 硬约束可同时满足，逐点唯一最优反馈却停在原地
+
+[完整 Lean 证明](../Tests/Counterexamples/OptimalRelaxation.lean)同时保留硬 CLF 与 CBF 证书、正罚权、局部 Lipschitz 的唯一最优反馈以及全局解。令 $U=[-5,5]$，定义
+
+$$
+r(z)=\max(0,\min(z,1)),\qquad q(z)=r(z)+4r(z)^3,\qquad
+f(z)=-z+q(z),\qquad \dot x=f(x)+u .
+$$
+
+截断保证所有实数 $z$ 上 $0\le q(z)\le5$，并且在安全集上 $f(z)=4z^3$。比较同一系统的两种反馈。
+
+1. **零松弛反馈**。取 $u_h=-q(z)$，得到 $\dot x=-x$。于是 $R_z(u_h)=0$ 且 $B_z(u_h)=(1-2z)(-z)+z(1-z)=z^2\ge0$。同一输入满足两条硬约束。[对应的解](../Tests/Counterexamples/OptimalRelaxation.lean#L229)为 $e^{-t}$，始终安全并趋向 $0$。
+2. **逐点最优反馈**。取 $u_*=-f(z)$、$d_*=2z^2$。在安全集上 $u_*=-4z^3\in[-5,5]$，闭环速度为零，$B_z(u_*)=b(z)\ge0$ 且 $R_z(u_*)=d_*$。对任意可行 $(u,d)$，松弛 CLF 行给出 $d-2z^2-2z(u+4z^3)\ge0$。展开代价差得到
+
+$$
+\begin{aligned}
+J(u,d)-J(u_*,d_*)
+&=(u+4z^3)^2+(d-2z^2)^2\\
+&\quad+4z^2\bigl(d-2z^2-2z(u+4z^3)\bigr)\ge0 .
+\end{aligned}
+$$
+
+等号要求两个平方项同时为零，故最优决策唯一。Lean 分别验证了[最优性](../Tests/Counterexamples/OptimalRelaxation.lean#L172)与[唯一性](../Tests/Counterexamples/OptimalRelaxation.lean#L184)。从同一初值出发，[初始代价比较](../Tests/Counterexamples/OptimalRelaxation.lean#L217)如下。
+
+| 反馈 | 初始决策 $(u,d)$ | 控制代价 | 松弛代价 | 总代价 | 解 |
+| --- | --- | ---: | ---: | ---: | --- |
+| 零松弛 | $(-5,0)$ | 25 | 0 | 25 | $e^{-t}\to0$ |
+| 逐点最优 | $(-4,2)$ | 16 | 4 | 20 | $1$ |
+
+减少控制代价节省了 $9$，超过新增的松弛代价 $4$。最优决策让状态保持不变，下一时刻面对的仍是同一个优化问题。因此[最优闭环](../Tests/Counterexamples/OptimalRelaxation.lean#L248)始终安全，跟踪误差却不会消失。该例否定了从正罚权、硬 CLF 证书和逐点最优性直接推出收敛的推断。定理 2.2 要求实际输入满足硬下降条件，本例的最优输入在 $z=1$ 时有 $\dot V+2V=2>0$，不满足这一前提。
+
+上述证明使用连续时间反馈。采样时刻可行能否保证保持区间内安全，留给[路线 7 的最后一项](BookMap.md#step-7)。
 
 ## 更新规则
 

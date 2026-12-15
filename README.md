@@ -16,7 +16,7 @@
 
 **已完成 6 / 15 项**　每项对应表中一行，按验收清单计数。
 
-**下一步**　[第 7 项 · CBF–CLF–QP](docs/BookMap.md#step-7)　将具有所需正则性的可行反馈接入定理 2.1。推导保留松弛项的 CLF 估计，并验证零松弛特例。
+**下一步**　[第 7 项 · CBF–CLF–QP](docs/BookMap.md#step-7)　形式化采样时刻、零阶保持和分段解。证明时间覆盖与各段安全可推出全程安全，完成下方的两秒保持反例。
 
 | 阶段 | 理论内容 | 对应原书 | 当前进度 |
 | --- | --- | --- | --- |
@@ -26,7 +26,7 @@
 | 4 | [CBF 前向不变性](docs/BookMap.md#step-4) | 定理 2.1 | ✅ 已证明 |
 | 5 | [控制 Lyapunov 函数 CLF](docs/BookMap.md#step-5) | 定义 2.4 | ✅ 已形式化 |
 | 6 | [CLF 与指数稳定性](docs/BookMap.md#step-6) | 定理 2.2 | ✅ 已证明 |
-| 7 | [CBF–CLF–QP](docs/BookMap.md#step-7) | 第 2.5 节 | 🟡 进行中 3/5 |
+| 7 | [CBF–CLF–QP](docs/BookMap.md#step-7) | 第 2.5 节 | 🟡 进行中 4/5 |
 | 8 | [高阶控制障碍函数 HOCBF](docs/BookMap.md#step-8) | 第 3 章 | 待开展 0/7 |
 | 9 | [可行性保证](docs/BookMap.md#step-9) | 第 4 章 | 待开展 0/3 |
 | 9a | [学习与可行域认证](docs/BookMap.md#step-9a) | 第 5 章 | 待开展 0/2 |
@@ -38,7 +38,7 @@
 
 <!-- roadmap:end -->
 
-当前开发版已完成第 2.5 节的[点态联合可行性](docs/Assumptions.md#joint)、[有限时域 OCP 和 OCP-CBF](docs/Assumptions.md#ocp)与[逐点优化及二次规划](docs/Assumptions.md#pointwise)。[数学假设清单](docs/Assumptions.md)收录十二个编号反例。第 2.5 节的接口尚未包含在已发布的 `v0.1.0` 中。
+当前开发版已完成第 2.5 节的[点态联合可行性](docs/Assumptions.md#joint)、[有限时域 OCP 和 OCP-CBF](docs/Assumptions.md#ocp)、[逐点优化及二次规划](docs/Assumptions.md#pointwise)与[可行反馈的安全性及松弛 CLF 估计](docs/Assumptions.md#feedback)。[数学假设清单](docs/Assumptions.md)收录十五个编号反例。第 2.5 节的接口尚未包含在已发布的 `v0.1.0` 中。
 
 点击表中的理论内容可查看原书页码、Lean 证据和未完成的任务。[更新进度](docs/BookMap.md#update) · [按数学依赖组织的七阶段架构](docs/Architecture.md#migration)
 
@@ -64,9 +64,9 @@
 
 ## 理论库结构
 
-[完整架构设计方案](docs/Architecture.md)说明模块依赖和七阶段路线。开发版主库现有 26 个专题模块和 71 条公开定理与引理。已证明式 (2.20) 下给定轨迹的有限时域安全性及式 (2.21) 下最优决策存在和唯一的充分条件。[任意起点的区间不变性](docs/Architecture.md#interval)、[松弛 CLF 估计与目标跟踪](docs/Architecture.md#relaxed)仍处于设计阶段。
+[完整架构设计方案](docs/Architecture.md)说明模块依赖和七阶段路线。开发版主库现有 33 个专题模块和 96 条公开定理与引理。已证明式 (2.20) 下给定轨迹的有限时域安全性、式 (2.21) 下最优决策存在和唯一的充分条件，以及连续反馈下的[松弛 CLF 估计与常目标跟踪](docs/Architecture.md#relaxed)。[任意起点的区间不变性](docs/Architecture.md#interval)仍处于设计阶段。
 
-使用 `import ILeanSafeAutonomyCBF` 即可访问主库的全部公开声明，命名空间为 `SafeAutonomyCBF`。[总入口](ILeanSafeAutonomyCBF.lean)直接公开导入以下六个模块，也可按需单独导入。
+使用 `import ILeanSafeAutonomyCBF` 即可访问主库的全部公开声明，命名空间为 `SafeAutonomyCBF`。[总入口](ILeanSafeAutonomyCBF.lean)直接公开导入以下七个模块，也可按需单独导入。
 
 ```lean
 import ILeanSafeAutonomyCBF.CBF.ForwardInvariance
@@ -75,6 +75,7 @@ import ILeanSafeAutonomyCBF.Constraints.JointFeasibility
 import ILeanSafeAutonomyCBF.Invariance.Intersection
 import ILeanSafeAutonomyCBF.OptimalControl.Feasibility
 import ILeanSafeAutonomyCBF.Synthesis.CBFQP
+import ILeanSafeAutonomyCBF.Synthesis.FeedbackTracking
 ```
 
 **旧代码迁移**　库根目录下的六个转发模块已删除。若原来直接导入 `ILeanSafeAutonomyCBF` 下的 `Basic`、`ClosedLoop`、`Invariance`、`CLF`、`Theorem21` 或 `Theorem22`，可将这些导入合并为 `import ILeanSafeAutonomyCBF`。原有定义和定理的名称、类型和调用方式保持不变。
@@ -133,6 +134,7 @@ lean --run scripts/Roadmap.lean --check
 | 有限时域代价和约束如何验证 | [分量界与仿射行](Tests/BarrierRows.lean)核对输入限制和不等式方向，[最优性测试](Tests/OptimalControl.lean)在非零目标上分别证明两个最小值。 |
 | 原 OCP 可行能否推出 OCP-CBF 可行 | [初始输入冲突](Tests/Counterexamples/OCP.lean)与[有限时间逃逸](Tests/Counterexamples/FiniteEscape.lean)给出两种失败机制。[另两个反例](Tests/Counterexamples/CBFExtension.lean)检验另一方向的假设。 |
 | 每个状态处的最优决策是否存在且唯一 | [单积分器解析解](Tests/Pointwise.lean)验证最小值与唯一性。[三个反例](Tests/Counterexamples/Pointwise.lean)展示不可行、多解和有可行点却没有最小点。 |
+| 可行反馈能否同时保证安全与跟踪 | [零松弛回归](Tests/FeedbackSafety.lean)和[非零目标跟踪](Tests/RelaxedCLF.lean)展示充分条件。[两个反例](Tests/Counterexamples/RelaxedCLF.lean)区分可行与最优，[反例十五](Tests/Counterexamples/OptimalRelaxation.lean)同时满足硬 CLF 证书和逐点唯一最优。 |
 
 ## 原书与代码对应
 
@@ -159,6 +161,9 @@ lean --run scripts/Roadmap.lean --check
 | 可行性关系（项目补充） | `Feasible.toOCP`、`IsFeasible.toOCP`、`isFeasible_iff_exists_safe_path` | [OptimalControl/Feasibility](ILeanSafeAutonomyCBF/OptimalControl/Feasibility.lean) · [Foundations/Nonnegative](ILeanSafeAutonomyCBF/Foundations/Nonnegative.lean) |
 | 式 (2.21) · 逐点优化 | `PointProblem`、`bestSlack`、`reducedCost`、`IsQuadraticProgram` | [Optimization/QuadraticProgram](ILeanSafeAutonomyCBF/Optimization/QuadraticProgram.lean) · [Optimization/QuadraticCost](ILeanSafeAutonomyCBF/Optimization/QuadraticCost.lean) |
 | 式 (2.21) · 与 CBF、CLF 的关系 | `OCP.CBFData.pointwise`、`decisionRow`、`pointwise_hasUniqueOptimum` | [Synthesis/CBFQP](ILeanSafeAutonomyCBF/Synthesis/CBFQP.lean) · [Constraints/InputGeometry](ILeanSafeAutonomyCBF/Constraints/InputGeometry.lean) |
+| 带余项的微分不等式与极限 | `relaxed_bound_of_deriv`、`tracking_limsup_le` | [Foundations/RelaxedBound](ILeanSafeAutonomyCBF/Foundations/RelaxedBound.lean) · [Foundations/TrackingBound](ILeanSafeAutonomyCBF/Foundations/TrackingBound.lean) |
+| 松弛 CLF 与常目标跟踪 | `RelaxedAlong`、`error_le_exp`、`tendsto_target` | [CLF/Relaxed](ILeanSafeAutonomyCBF/CLF/Relaxed.lean) · [CLF/Tracking](ILeanSafeAutonomyCBF/CLF/Tracking.lean) |
+| 式 (2.20)–(2.21) · 从可行性到闭环性质 | `exists_quadratic_bounds`、`FeasibleFeedback.forwardInvariant`、`safe_and_tendsto` | [OptimalControl/QuadraticBounds](ILeanSafeAutonomyCBF/OptimalControl/QuadraticBounds.lean) · [Synthesis/FeedbackSafety](ILeanSafeAutonomyCBF/Synthesis/FeedbackSafety.lean) · [Synthesis/FeedbackTracking](ILeanSafeAutonomyCBF/Synthesis/FeedbackTracking.lean) |
 
 ### 定义中的约定
 
@@ -251,6 +256,15 @@ $$
 $$
 
 当输入盒紧、问题可行且控制代价关于输入连续时，[最优决策存在](docs/TheoremIndex.md#qp-009)。若输入属于实内积空间，控制代价为 $\lVert u\rVert^2$ 且 $p_t>0$，则[最优决策唯一](docs/TheoremIndex.md#qp-010)。[调用示例](docs/LibraryUsage.md#pointwise)展示如何从定义 2.3 的证书推导这些结论。[反例十二](docs/Assumptions.md#pointwise)说明仅要求严格递增仍可能没有最小点。上述结论只针对当前状态。
+
+## 第 2.5 节 · 可行反馈的安全性与松弛 CLF 估计
+
+在整个安全集上选择可行决策 $(k(t,z),\delta(t,z))$。若具有匹配的 CBF 证书且 $k$ 局部 Lipschitz，[定理 2.1 的反馈推论](docs/TheoremIndex.md#fb-002)保证从安全初值出发的全局解始终安全。沿同一条解记 $d(t)=\delta(t,x(t))$。若 $\dot V\le -\epsilon V+d(t)$，则跟踪精度取决于实际松弛量。
+
+* 若 $d(t)\le M$、$M\ge0$，且安全集内 $V(z)\ge c_1\lVert z-K\rVert^2$、$c_1>0$，则[误差上极限](docs/TheoremIndex.md#fb-006)至多为 $\sqrt{M/(\epsilon c_1)}$。
+* 若 $d(t)\to0$，有限维下的正定目标二次型保证[状态收敛到常目标](docs/TheoremIndex.md#fb-007)，即 $x(t)\to K$。零松弛时还可得到[指数估计](docs/TheoremIndex.md#rclf-007)。
+
+[反例十五](Tests/Counterexamples/OptimalRelaxation.lean)中，从 $x(0)=1$ 出发，零松弛反馈能安全收敛到目标 $0$，但逐点唯一最优反馈使状态一直停在 $1$。两者初始代价分别为 $25$ 和 $20$。详见[证明与反例分析](docs/Assumptions.md#feedback)和[Lean 调用示例](docs/LibraryUsage.md#feedback)。这些连续时间结论尚未覆盖采样保持控制。
 
 ## 版本管理
 

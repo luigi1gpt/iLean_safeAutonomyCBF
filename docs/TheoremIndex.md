@@ -25,6 +25,12 @@
 | 式 (2.21) 中哪些决策可行 | [同一输入 QP-001](#qp-001) · [非空 QP-002](#qp-002) · [轨迹推论 QP-003](#qp-003) · [公共输入集 QP-004](#qp-004) |
 | 什么时候能得到凸可行域和 QP | [仿射行 QP-005](#qp-005) · [凸集 QP-006](#qp-006) · [二次规划 QP-007](#qp-007) |
 | 式 (2.21) 何时有唯一最优决策 | [证书与可行性 QP-008](#qp-008) · [存在性 QP-009](#qp-009) · [唯一性 QP-010](#qp-010) |
+| 松弛比较和极限需要哪些基础引理 | [闭区间 FND-006](#fnd-006) · [趋零 FND-007](#fnd-007) · [最终有界 FND-008](#fnd-008) · [上极限 FND-009](#fnd-009) · [跟踪 FND-010](#fnd-010) |
+| 沿解如何估计带松弛的 CLF | [硬约束 RCLF-001](#rclf-001) · [链式法则 RCLF-002](#rclf-002) · [函数值 RCLF-003](#rclf-003) · [零松弛 RCLF-004](#rclf-004) · [趋零 RCLF-005](#rclf-005) |
+| 非零常目标的跟踪界 | [区间误差 RCLF-006](#rclf-006) · [指数界 RCLF-007](#rclf-007) · [最终有界 RCLF-008](#rclf-008) · [上极限 RCLF-009](#rclf-009) · [渐近跟踪 RCLF-010](#rclf-010) |
+| 式 (2.20) 的二次型有哪些性质 | [非负性 OCP-010](#ocp-010) · [统一二次界 OCP-011](#ocp-011) |
+| 如何从式 (2.21) 获得反馈安全性 | [最优到可行 FB-001](#fb-001) · [不变性 FB-002](#fb-002) · [沿解 FB-003](#fb-003) · [交集 FB-004](#fb-004) |
+| 如何同时证明安全与跟踪 | [有限时域 OCP-012](#ocp-012) · [全局解 FB-005](#fb-005) · [误差上极限 FB-006](#fb-006) · [渐近收敛 FB-007](#fb-007) |
 
 ## 如何查询与选用
 
@@ -1061,6 +1067,364 @@ import ILeanSafeAutonomyCBF
 | 数学结论 | 式 (2.21) 存在唯一的全局最优决策对。 |
 | Lean 声明 | [`SafeAutonomyCBF.OCP.CBFData.pointwise_hasUniqueOptimum`](../ILeanSafeAutonomyCBF/Synthesis/CBFQP.lean#L143) |
 | 适用限制 | 这里固定状态。未证明最优反馈关于状态连续或 Lipschitz。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+## 松弛下降与常目标跟踪
+
+记 $v(t)=V(x(t))$，$c>0$ 为下降速率，$M$ 为实际松弛量的上界，$K$ 为常目标。`RelaxedAlong` 将解、允许输入和松弛 CLF 不等式放在同一时间域上。见[证明与适用边界](Assumptions.md#feedback)。
+
+<a id="fnd-006"></a>
+
+### FND-006 · 闭区间上带常数余项的指数估计
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Exponential comparison with a constant forcing term |
+| 来源 | [第 2.5 节式 (2.20)–(2.21)](BookMap.md#step-7) 的项目引理，印刷第 15–16 页 |
+| 数学假设 | $a\le t$，$c>0$，$v$ 在 $[a,t]$ 上有区间内导数，$v'+cv\le M$。 |
+| 数学结论 | $v(t)\le e^{-c(t-a)}v(a)+(M/c)(1-e^{-c(t-a)})$。 |
+| Lean 声明 | [`SafeAutonomyCBF.relaxed_bound_of_deriv`](../ILeanSafeAutonomyCBF/Foundations/RelaxedBound.lean#L24) |
+| 适用限制 | $M$ 可为任意实数。没有假定区间外存在解。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="fnd-007"></a>
+
+### FND-007 · 扰动趋零时标量函数趋零
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Vanishing forcing and scalar decay |
+| 来源 | [第 2.5 节式 (2.20)–(2.21)](BookMap.md#step-7) 的项目引理，印刷第 15–16 页 |
+| 数学假设 | 半轴上 $v\ge0$ 且有区间内导数，$v'+cv\le\delta$，$c>0$ 且 $\delta(t)\to0$。 |
+| 数学结论 | $v(t)\to0$。 |
+| Lean 声明 | [`SafeAutonomyCBF.tendsto_zero_of_relaxed_deriv`](../ILeanSafeAutonomyCBF/Foundations/RelaxedBound.lean#L50) |
+| 适用限制 | 无需松弛连续、非负或在整个半轴上一致有界。未给出指数速率。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="fnd-008"></a>
+
+### FND-008 · 跟踪误差最终进入较大的球
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Eventual tracking in enlarged balls |
+| 来源 | [第 2.5 节式 (2.20)–(2.21)](BookMap.md#step-7) 的项目引理，印刷第 15–16 页 |
+| 数学假设 | $c,c_1>0$，$M\ge0$，半轴上有 $c_1\lVert x-K\rVert^2\le v$ 和 FND-006 的估计。 |
+| 数学结论 | 每个 $R>\sqrt{M/(cc_1)}$ 都满足充分晚时 $\lVert x(t)-K\rVert\le R$。 |
+| Lean 声明 | [`SafeAutonomyCBF.tracking_eventually_le`](../ILeanSafeAutonomyCBF/Foundations/TrackingBound.lean#L27) |
+| 适用限制 | 一般不能将 $R$ 直接取作临界半径。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="fnd-009"></a>
+
+### FND-009 · 从标量上界得到误差上极限
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Tracking limsup from a scalar bound |
+| 来源 | [第 2.5 节式 (2.20)–(2.21)](BookMap.md#step-7) 的项目引理，印刷第 15–16 页 |
+| 数学假设 | $c,c_1>0$，$M\ge0$，半轴上有跟踪误差二次下界和 FND-006 的估计。 |
+| 数学结论 | $\limsup_{t\to\infty}\lVert x(t)-K\rVert\le\sqrt{M/(cc_1)}$。 |
+| Lean 声明 | [`SafeAutonomyCBF.tracking_limsup_le`](../ILeanSafeAutonomyCBF/Foundations/TrackingBound.lean#L49) |
+| 适用限制 | 实际最终有界性另见 FND-008。正半径允许误差不趋零。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="fnd-010"></a>
+
+### FND-010 · 从非负值函数趋零得到状态跟踪
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Tracking from a vanishing value function |
+| 来源 | [第 2.5 节式 (2.20)–(2.21)](BookMap.md#step-7) 的项目引理，印刷第 15–16 页 |
+| 数学假设 | 半轴上 $c_1\lVert x(t)-K\rVert^2\le v(t)$，$c_1>0$，$v(t)\to0$。 |
+| 数学结论 | $x(t)\to K$。 |
+| Lean 声明 | [`SafeAutonomyCBF.tracking_tendsto_of_value`](../ILeanSafeAutonomyCBF/Foundations/TrackingBound.lean#L60) |
+| 适用限制 | 只要求沿轨迹的二次下界，目标为常量。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="rclf-001"></a>
+
+### RCLF-001 · 从硬下降约束构造零松弛轨迹
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Zero-slack trajectory from hard CLF selection |
+| 来源 | [第 2.5 节式 (2.20)–(2.21)](BookMap.md#step-7) 的项目推论，印刷第 15–16 页 |
+| 数学假设 | 给定定义 2.4 的证书、时间集上的解，实际控制逐时属于相应 `clfInputs`。 |
+| 数学结论 | 得到同一解上松弛恒零的 `RelaxedAlong`。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.IsCLFWith.relaxedAlong_zero`](../ILeanSafeAutonomyCBF/CLF/Relaxed.lean#L38) |
+| 适用限制 | 只验证定义中的下确界不足以提供实际控制条件。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="rclf-002"></a>
+
+### RCLF-002 · 沿松弛轨迹计算导数
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Chain rule along a relaxed trajectory |
+| 来源 | [第 2.5 节式 (2.20)–(2.21)](BookMap.md#step-7) 的项目推论，印刷第 15–16 页 |
+| 数学假设 | 给定 `RelaxedAlong` 和时间域中的时刻。 |
+| 数学结论 | $V\circ x$ 在时间域内的导数由 $L_fV+L_gV\,k$ 给出。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.RelaxedAlong.hasDerivWithinAt`](../ILeanSafeAutonomyCBF/CLF/Relaxed.lean#L47) |
+| 适用限制 | 端点只断言相对时间域的导数。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="rclf-003"></a>
+
+### RCLF-003 · 有界松弛下的函数值估计
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Value estimate under bounded slack |
+| 来源 | [第 2.5 节式 (2.20)–(2.21)](BookMap.md#step-7) 的项目推论，印刷第 15–16 页 |
+| 数学假设 | 给定 `RelaxedAlong`，$[a,t]$ 包含于其时间域且 $\delta(s)\le M$。 |
+| 数学结论 | $V(x(t))\le e^{-c(t-a)}V(x(a))+(M/c)(1-e^{-c(t-a)})$。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.RelaxedAlong.value_le`](../ILeanSafeAutonomyCBF/CLF/Relaxed.lean#L55) |
+| 适用限制 | 仅用沿解的松弛上界，未假定整个状态空间存在硬 CLF 证书。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="rclf-004"></a>
+
+### RCLF-004 · 零松弛时的函数值指数界
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Exponential decay at zero slack |
+| 来源 | [第 2.5 节式 (2.20)–(2.21)](BookMap.md#step-7) 的项目推论，印刷第 15–16 页 |
+| 数学假设 | 给定零松弛的 `RelaxedAlong`，$a\le t$ 且 $[a,t]$ 在时间域内。 |
+| 数学结论 | $V(x(t))\le e^{-c(t-a)}V(x(a))$。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.RelaxedAlong.value_le_exp`](../ILeanSafeAutonomyCBF/CLF/Relaxed.lean#L64) |
+| 适用限制 | 仅沿给定解。要得到状态范数界还要用二次比较。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="rclf-005"></a>
+
+### RCLF-005 · 松弛趋零时的函数值收敛
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Value convergence with vanishing slack |
+| 来源 | [第 2.5 节式 (2.20)–(2.21)](BookMap.md#step-7) 的项目推论，印刷第 15–16 页 |
+| 数学假设 | `RelaxedAlong` 在整个半轴成立，沿解 $V\ge0$ 且实际松弛趋零。 |
+| 数学结论 | $V(x(t))\to0$。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.RelaxedAlong.tendsto_value_zero`](../ILeanSafeAutonomyCBF/CLF/Relaxed.lean#L69) |
+| 适用限制 | 未假设松弛按指数衰减，未推出统一衰减率。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="rclf-006"></a>
+
+### RCLF-006 · 任意闭区间上的跟踪误差估计
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Finite-interval tracking error bound |
+| 来源 | [第 2.5 节式 (2.20)–(2.21)](BookMap.md#step-7) 的项目推论，印刷第 15–16 页 |
+| 数学假设 | RCLF-003 的假设，另有 $c_1>0$ 且终点 $c_1\lVert x(t)-K\rVert^2\le V(x(t))$。 |
+| 数学结论 | 误差至多为 RCLF-003 的上界除以 $c_1$ 后的平方根。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.RelaxedAlong.error_le`](../ILeanSafeAutonomyCBF/CLF/Tracking.lean#L27) |
+| 适用限制 | 只涉及这段已有解，不保证解能继续延拓。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="rclf-007"></a>
+
+### RCLF-007 · 零松弛的跟踪误差指数界
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Exponential tracking with zero slack |
+| 来源 | [第 2.5 节式 (2.20)–(2.21)](BookMap.md#step-7) 的项目推论，印刷第 15–16 页 |
+| 数学假设 | RCLF-004 的假设，初始和终止时刻分别有系数 $c_2,c_1>0$ 的误差二次上、下界。 |
+| 数学结论 | $\lVert x(t)-K\rVert\le\sqrt{c_2/c_1}e^{-c(t-a)/2}\lVert x(a)-K\rVert$。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.RelaxedAlong.error_le_exp`](../ILeanSafeAutonomyCBF/CLF/Tracking.lean#L34) |
+| 适用限制 | $K=0$ 时恢复定理 2.2 的单解估计。全局稳定仍须量化相应解。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="rclf-008"></a>
+
+### RCLF-008 · 有界松弛下的最终有界性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Ultimate boundedness with relaxed CLF descent |
+| 来源 | [第 2.5 节式 (2.20)–(2.21)](BookMap.md#step-7) 的项目推论，印刷第 15–16 页 |
+| 数学假设 | 半轴上的 `RelaxedAlong`，沿解有系数 $c_1>0$ 的误差二次下界，$\delta\le M$，$M\ge0$。 |
+| 数学结论 | 误差最终不超过任意给定的 $R>\sqrt{M/(cc_1)}$。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.RelaxedAlong.eventually_error_le`](../ILeanSafeAutonomyCBF/CLF/Tracking.lean#L42) |
+| 适用限制 | 进入时间可以依赖所选解和半径。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="rclf-009"></a>
+
+### RCLF-009 · 有界松弛下的跟踪误差上极限
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Ultimate tracking radius with bounded slack |
+| 来源 | [第 2.5 节式 (2.20)–(2.21)](BookMap.md#step-7) 的项目推论，印刷第 15–16 页 |
+| 数学假设 | 半轴上的 `RelaxedAlong`，沿解有系数 $c_1>0$ 的误差二次下界，$\delta\le M$，$M\ge0$。 |
+| 数学结论 | $\limsup_{t\to\infty}\lVert x(t)-K\rVert\le\sqrt{M/(cc_1)}$。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.RelaxedAlong.limsup_error_le`](../ILeanSafeAutonomyCBF/CLF/Tracking.lean#L50) |
+| 适用限制 | 未断言误差有极限或最终落入半径恰为该数值的球。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="rclf-010"></a>
+
+### RCLF-010 · 松弛趋零时跟踪常目标
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Tracking a fixed target under vanishing slack |
+| 来源 | [第 2.5 节式 (2.20)–(2.21)](BookMap.md#step-7) 的项目推论，印刷第 15–16 页 |
+| 数学假设 | 半轴上的 `RelaxedAlong`，沿解有系数 $c_1>0$ 的误差二次下界且 $\delta(t)\to0$。 |
+| 数学结论 | $x(t)\to K$，允许 $K\ne0$。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.RelaxedAlong.tendsto_target`](../ILeanSafeAutonomyCBF/CLF/Tracking.lean#L58) |
+| 适用限制 | 没有给出收敛速度。时变参考还需计算参考变化。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+## 从可行反馈到安全与收敛
+
+以下结果使用式 (2.20) 的目标二次型及式 (2.21) 的决策对。`FeasibleFeedback` 要求所选决策在整个安全集上可行。使用[调用示例](LibraryUsage.md#feedback)核对哪些条件必须沿实际解验证。
+
+<a id="ocp-010"></a>
+
+### OCP-010 · 目标二次型非负
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Nonnegativity of the target quadratic |
+| 来源 | [第 2.5 节式 (2.20)–(2.21)](BookMap.md#step-7) 的项目推论，印刷第 15–16 页 |
+| 数学假设 | 式 (2.20) 的 `CBFData`，连续双线性型对非零误差正定。 |
+| 数学结论 | 每个 $z$ 都有 $V(z)\ge0$。 |
+| Lean 声明 | [`SafeAutonomyCBF.OCP.CBFData.V_nonneg`](../ILeanSafeAutonomyCBF/OptimalControl/QuadraticBounds.lean#L24) |
+| 适用限制 | 适用于一般实赋范空间，单凭正定性未给出统一下界。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="ocp-011"></a>
+
+### OCP-011 · 有限维正定二次型的统一双侧界
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Uniform quadratic bounds in finite dimensions |
+| 来源 | [第 2.5 节式 (2.20)–(2.21)](BookMap.md#step-7) 的项目推论，印刷第 15–16 页 |
+| 数学假设 | `CBFData` 的状态空间为有限维实赋范空间。 |
+| 数学结论 | 存在 $c_1,c_2>0$，所有 $z$ 满足 $c_1\lVert z-K\rVert^2\le V(z)\le c_2\lVert z-K\rVert^2$。 |
+| Lean 声明 | [`SafeAutonomyCBF.OCP.CBFData.exists_quadratic_bounds`](../ILeanSafeAutonomyCBF/OptimalControl/QuadraticBounds.lean#L31) |
+| 适用限制 | 含零维情形。存在性证明没有计算数值常数。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="fb-001"></a>
+
+### FB-001 · 最优反馈推出可行反馈
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Feasibility of an optimal selector |
+| 来源 | [第 2.5 节式 (2.20)–(2.21)](BookMap.md#step-7) 的项目推论，印刷第 15–16 页 |
+| 数学假设 | 每个非负时刻、每个安全状态上都选择式 (2.21) 的最优决策。 |
+| 数学结论 | 同一对控制与松弛函数构成 `FeasibleFeedback`。 |
+| Lean 声明 | [`SafeAutonomyCBF.OCP.CBFData.OptimalFeedback.feasible`](../ILeanSafeAutonomyCBF/Synthesis/FeedbackSafety.lean#L35) |
+| 适用限制 | 没有从逐点最优性推断反馈连续性。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="fb-002"></a>
+
+### FB-002 · 可行反馈保持安全集
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Forward invariance under a feasible feedback |
+| 来源 | [第 2.5 节式 (2.20)–(2.21)](BookMap.md#step-7) 的项目推论，印刷第 15–16 页 |
+| 数学假设 | 在全安全集上选择可行决策，同一系统和增益满足定义 2.3，实际控制函数 $k$ 联合局部 Lipschitz。 |
+| 数学结论 | 闭环保持 $b\ge0$ 的安全集。 |
+| Lean 声明 | [`SafeAutonomyCBF.OCP.CBFData.FeasibleFeedback.forwardInvariant`](../ILeanSafeAutonomyCBF/Synthesis/FeedbackSafety.lean#L39) |
+| 适用限制 | 复用定理 2.1，仅对已有全局解。无需松弛量局部 Lipschitz。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="fb-003"></a>
+
+### FB-003 · 从安全集上的反馈到沿解可行性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Feasible decisions along safe-start solutions |
+| 来源 | [第 2.5 节式 (2.20)–(2.21)](BookMap.md#step-7) 的项目推论，印刷第 15–16 页 |
+| 数学假设 | FB-002 的假设，给定全局解与安全初值。 |
+| 数学结论 | 每个 $t\ge0$ 时实际决策在 $x(t)$ 处可行。 |
+| Lean 声明 | [`SafeAutonomyCBF.OCP.CBFData.FeasibleFeedback.along`](../ILeanSafeAutonomyCBF/Synthesis/FeedbackSafety.lean#L45) |
+| 适用限制 | 仅在初始时刻求解一次不能提供这些条件。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="fb-004"></a>
+
+### FB-004 · 同一可行反馈保持安全集族的交集
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Intersection safety with one feasible feedback |
+| 来源 | [第 2.5 节式 (2.20)–(2.21)](BookMap.md#step-7) 的项目推论，印刷第 15–16 页 |
+| 数学假设 | 同一系统与控制律，对每个安全集分别满足 FB-002 的假设，允许不同松弛。 |
+| 数学结论 | 所有安全集的交集前向不变。 |
+| Lean 声明 | [`SafeAutonomyCBF.OCP.CBFData.forwardInvariant_iInter_of_feasibleFeedback`](../ILeanSafeAutonomyCBF/Synthesis/FeedbackSafety.lean#L54) |
+| 适用限制 | 只在交集内验证共同反馈不够，见反例三。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="ocp-012"></a>
+
+### OCP-012 · 从有限时域问题提取松弛下降条件
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Relaxed descent from a finite-horizon path |
+| 来源 | [第 2.5 节式 (2.20)–(2.21)](BookMap.md#step-7) 的项目推论，印刷第 15–16 页 |
+| 数学假设 | 式 (2.20) 有一组可行的状态、控制与松弛轨迹。 |
+| 数学结论 | 在 $[0,T]$ 上得到相同轨迹的 `RelaxedAlong`。 |
+| Lean 声明 | [`SafeAutonomyCBF.OCP.CBFData.Feasible.relaxedAlong`](../ILeanSafeAutonomyCBF/Synthesis/FeedbackTracking.lean#L27) |
+| 适用限制 | 不能从有限时域条件推出渐近结论。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="fb-005"></a>
+
+### FB-005 · 从可行反馈提取松弛下降条件
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Relaxed descent from feasible feedback |
+| 来源 | [第 2.5 节式 (2.20)–(2.21)](BookMap.md#step-7) 的项目推论，印刷第 15–16 页 |
+| 数学假设 | FB-002 的假设以及安全初值出发的已有全局解。 |
+| 数学结论 | 得到 $[0,\infty)$ 上的 `RelaxedAlong`，松弛函数为 $t\mapsto\delta(t,x(t))$。 |
+| Lean 声明 | [`SafeAutonomyCBF.OCP.CBFData.FeasibleFeedback.relaxedAlong`](../ILeanSafeAutonomyCBF/Synthesis/FeedbackTracking.lean#L34) |
+| 适用限制 | 由安全性确保在每个时刻都能使用反馈的可行性。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="fb-006"></a>
+
+### FB-006 · 同一解上的安全性与误差上极限
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Joint safety and tracking radius |
+| 来源 | [第 2.5 节式 (2.20)–(2.21)](BookMap.md#step-7) 的项目推论，印刷第 15–16 页 |
+| 数学假设 | FB-005 的假设，安全集上有系数 $c_1>0$ 的误差二次下界，沿解 $\delta\le M$、$M\ge0$。 |
+| 数学结论 | 安全性与 $\limsup_{t\to\infty}\lVert x(t)-K\rVert\le\sqrt{M/(\epsilon c_1)}$ 同时成立。 |
+| Lean 声明 | [`SafeAutonomyCBF.OCP.CBFData.FeasibleFeedback.safe_and_limsup`](../ILeanSafeAutonomyCBF/Synthesis/FeedbackTracking.lean#L42) |
+| 适用限制 | 允许正残差，不能单凭此估计保证到达目标。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="fb-007"></a>
+
+### FB-007 · 有限维下同时保证安全与渐近跟踪
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Joint safety and convergence in finite dimensions |
+| 来源 | [第 2.5 节式 (2.20)–(2.21)](BookMap.md#step-7) 的项目推论，印刷第 15–16 页 |
+| 数学假设 | FB-005 的假设，状态有限维且沿解 $\delta(t,x(t))\to0$。 |
+| 数学结论 | 该解全程安全并收敛到 $K$，二次下界由 OCP-011 提供。 |
+| Lean 声明 | [`SafeAutonomyCBF.OCP.CBFData.FeasibleFeedback.safe_and_tendsto`](../ILeanSafeAutonomyCBF/Synthesis/FeedbackTracking.lean#L54) |
+| 适用限制 | 需要全局解和实际松弛趋零。逐点二次规划最优性不能替代这些假设。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
 <a id="maintenance"></a>
