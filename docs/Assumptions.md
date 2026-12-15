@@ -16,6 +16,10 @@
 | 定义 2.3（11 / 28） | [`S.IsCBFWith b α`](../ILeanSafeAutonomyCBF/CBF/Basic.lean) | $b\in C^1$，$C=\{x\mid b(x)\ge0\}$。K 类区间要覆盖 $b(C)$，也允许整个非负半轴。式 (2.13) 在每个安全状态成立，所有零水平点满足 $L_gb(x)\ne0$。`S.IsCBF b` 对 $\alpha$ 作存在量化。 |
 | 定义 2.4（13 / 30） | [`S.IsCLFWith V c₁ c₂ c₃`](../ILeanSafeAutonomyCBF/CLF/Basic.lean) | $V\in C^1$，三个常数严格为正，对所有状态有 $c_1\lVert x\rVert^2\le V(x)\le c_2\lVert x\rVert^2$ 和式 (2.16) 的下确界条件。目标为原点。`S.IsCLF V` 对这三个常数作存在量化。 |
 
+<a id="class-k-zero"></a>
+
+**定义 2.1 的零点条件**　一般谓词 [`ClassKOn α D`](../ILeanSafeAutonomyCBF/Foundations/ClassK.lean#L16) 在 $D$ 上检查 Lipschitz 性和严格递增性，另要求 $\alpha(0)=0$。因此，替换函数时，只要两函数在 $D\cup\{0\}$ 上相等，就能[保留同一判定](../Tests/Chapter2.lean#L111)。若 $0\notin D$，仅在 $D$ 上相等可能不够。把恒等函数在零点的值改为 $1$，两项集合内的性质仍然成立，但[零点归一化失效](../Tests/Chapter2.lean#L125)。普通 K 类使用的 $[0,a)$（$a>0$）和 [`IsClassKFor`](../ILeanSafeAutonomyCBF/CBF/Basic.lean#L24) 允许的非负半轴都包含零点。
+
 [控制仿射系统](../ILeanSafeAutonomyCBF/Dynamics/ControlAffine.lean)使用实赋范状态空间和输入空间。$f,g$ 局部 Lipschitz，$g(x)$ 为连续线性映射。`S.inputs` 是闭集，结构本身不要求非空、有界或紧。代入控制律得到 `S.closedLoop k` 时还没有证明输入属于允许集。
 
 [解的定义](../ILeanSafeAutonomyCBF/Dynamics/Trajectory.lean)使用时间域内的导数。`IsSolutionOn` 接受一般时间集，`IsSolutionFrom` 取 $[t_0,\infty)$，`IsSolution` 取 $t_0=0$，起点用右导数。`IsSolutionOn.mono` 可以限制时间域。对所有已有解的结论不保证存在解。`IsForwardComplete` 单独要求每个初值在时刻零都有全局解，不包含唯一性。

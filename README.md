@@ -14,14 +14,14 @@
 
 ## 当前任务 · 第 2 章审查整改
 
-**已验收 12 / 15 项，P1 已完成 4 / 4 项，P2 已完成 8 / 8 项。** [P2-08 工具链升级与项目发布流程](docs/Chapter2Remediation.md#p2-08)已验收。下一项是 [P3-01 公开仓库的依赖读取与写入权限说明](docs/Chapter2Remediation.md#p3-01)。第 3 章暂未启动。
+**已验收 15 / 15 项，P1 已完成 4 / 4 项，P2 已完成 8 / 8 项，P3 已完成 3 / 3 项。** 最后一项 [P3-03](docs/Chapter2Remediation.md#p3-03) 已核实 `ClassKOn` 的零点条件。下一步是复审第 2 章并核对发布条件。第 3 章暂未启动。
 
 | 等级 | 已验收 | 待处理 | 整改重点 |
 | --- | ---: | ---: | --- |
 | P0 | 0 | 0 | 未发现阻断项 |
 | [P1](docs/Chapter2Remediation.md#p1) | 4 | 0 | 原书覆盖、正则边界、状态域、分段执行与经典 OCP |
 | [P2](docs/Chapter2Remediation.md#p2) | 8 | 0 | 数学前提、调用回归与发布流程 |
-| [P3](docs/Chapter2Remediation.md#p3) | 0 | 3 | 使用说明、路线证据与注释 |
+| [P3](docs/Chapter2Remediation.md#p3) | 3 | 0 | 使用说明、路线证据与注释 |
 
 [审查整改清单](docs/Chapter2Remediation.md) · [逐式覆盖表](docs/Chapter2Coverage.md#formulas) · [整改实施原则](docs/Chapter2Remediation.md#principles) · [原始审查报告（PDF）](docs/第2章_CBF理论库只读审查报告_54b307b.pdf)
 
@@ -60,7 +60,7 @@
 
 </details>
 
-当前开发版已完成第 2.5 节全部五项验收，覆盖[点态联合可行性](docs/Assumptions.md#joint)、[有限时域 OCP 和 OCP-CBF](docs/Assumptions.md#ocp)、[逐点优化及二次规划](docs/Assumptions.md#pointwise)、[可行反馈的安全性及松弛 CLF 估计](docs/Assumptions.md#feedback)以及[采样控制与零阶保持](docs/Assumptions.md#sampled)。[数学假设清单](docs/Assumptions.md)收录三十个编号反例，最新一例说明[逐点最优决策唯一，反馈仍可能跳变](docs/Assumptions.md#jumping-feedback)。第 2.5 节的接口尚未包含在已发布的 `v0.1.0` 中。
+当前开发版已完成第 2.5 节全部五项验收，覆盖[点态联合可行性](docs/Assumptions.md#joint)、[有限时域 OCP 和 OCP-CBF](docs/Assumptions.md#ocp)、[逐点优化及二次规划](docs/Assumptions.md#pointwise)、[可行反馈的安全性及松弛 CLF 估计](docs/Assumptions.md#feedback)以及[采样控制与零阶保持](docs/Assumptions.md#sampled)。[数学假设清单](docs/Assumptions.md)收录三十个编号反例，最新一例说明[逐点最优决策唯一，反馈仍可能跳变](docs/Assumptions.md#jumping-feedback)。已发布的 `v0.1.0` 尚未包含第 2.5 节的接口。下游项目可按[公开依赖配置](docs/LibraryUsage.md#public-dependency)固定 P2 检查点，复现这些结果。
 
 点击表中的理论内容可查看原书页码、Lean 证据和未完成的任务。[更新进度](docs/BookMap.md#update) · [按数学依赖组织的七阶段架构](docs/Architecture.md#migration)
 
@@ -121,9 +121,9 @@ lean --run scripts/Roadmap.lean --check
 
 `lake build` 构建主库。日常验证可直接运行 **`lake test`**。它会构建主库，递归编译 `Examples/` 和 `Tests/` 下的 Lean 文件，并将示例和测试中的警告视为错误。[公理检查程序](scripts/CheckAxioms.lean)逐项检查总入口、主库、示例和测试中的声明，包含私有声明。传递依赖中只允许 `propext`、`Classical.choice`、`Quot.sound`，遇到 `sorryAx` 或额外公理会报告来源并失败。
 
-`lake test` 还会将主库公开具名定理与[定理索引](docs/TheoremIndex.md)逐条比对，在只导入总入口的独立环境中核实可见性，并重放[定理编号历史](docs/TheoremHistory.tsv)。漏登、失效链接、漏导出、旧编号重用和未登记的命题类型变化都会使检查失败。数学含义和适用限制仍须人工复核。
+`lake test` 还会将主库公开具名定理和引理与[定理索引](docs/TheoremIndex.md)逐条比对，核对编号锚点及“Lean 声明”栏的全名、源码文件与行号，在只导入总入口的环境中核实可见性，并重放[定理编号历史](docs/TheoremHistory.tsv)。漏登、声明链接过期、漏导出、旧编号重用和未登记的命题类型变化都会使检查失败。数学含义和适用限制仍须人工复核。
 
-随后三条 `leanchecker` 命令让 Lean 内核分别重放主库、示例与测试。最后一条命令核对本页与进度清单。[持续集成](.github/workflows/lean_action_ci.yml)使用同一套检查。
+随后三条 `leanchecker` 命令让 Lean 内核分别重放主库、示例与测试。最后一条命令核对本页路线表与清单是否同步，并检查已勾选项中的 Lean 文件路径。清单里的声明名、行号和定理编号需[另行复核](docs/BookMap.md#evidence)。[持续集成](.github/workflows/lean_action_ci.yml)使用同一套检查。
 
 如果本地曾构建过旧版，可在上述命令前运行 `lake clean iLean_safeAutonomyCBF`，清理本项目残留的编译产物，保留 Mathlib 的构建缓存。
 
@@ -204,7 +204,7 @@ lean --run scripts/Roadmap.lean --check
 
 ### 定义中的约定
 
-* 定义 2.1 用实函数和区间上的谓词表示。普通 K 类函数在 $[0,a)$ 上 Lipschitz、严格递增且满足 $\alpha(0)=0$，非负值域由 `IsClassK.mapsTo` 推出。扩展 K 类按原文第二句在 $[-b,a)$ 上要求严格递增和零点归一化。`IsExtendedClassK.restrict` 说明加上 Lipschitz 条件后可限制为普通 K 类。为容纳无界的安全函数值，`IsClassKFor` 也接受定义在整个非负半轴上的 K 类函数。
+* 定义 2.1 用实函数和区间上的谓词表示。一般集合上的 `ClassKOn` 始终要求[零点归一化](docs/Assumptions.md#class-k-zero)，即使集合不含零点。普通 K 类函数在 $[0,a)$ 上 Lipschitz、严格递增且满足 $\alpha(0)=0$，非负值域由 `IsClassK.mapsTo` 推出。扩展 K 类按原文第二句在 $[-b,a)$ 上要求严格递增和零点归一化。`IsExtendedClassK.restrict` 说明加上 Lipschitz 条件后可限制为普通 K 类。为容纳无界的安全函数值，`IsClassKFor` 也接受定义在整个非负半轴上的 K 类函数。
 * 状态空间和输入空间取实赋范空间，包含书中的有限维欧氏空间。系统写作 $\dot x=f(x)+g(x)u$，其中 $g(x)$ 是连续线性映射。输入集闭，$f,g$ 局部 Lipschitz。安全性针对 $C=\{x\mid b(x)\ge 0\}$，其他状态约束需另行编码。
 * `IsSolutionOn F x T` 用 `HasDerivWithinAt` 在时间域 $T$ 内表达微分方程。`IsSolutionOn.mono` 将解限制到更小的时间域。`IsSolution` 取 $T=[0,\infty)$，在零点只要求右导数。定义 2.2 量化所有这样的解。书中假设的全局解存在性由 `IsForwardComplete` 单独表达。给出这项假设后，`IsForwardInvariant.exists_safe_solution` 对每个安全初值给出全局安全解。
 * `S.IsCBF b` 表示存在 $\alpha$ 使 `S.IsCBFWith b α` 成立。后者包含 $b\in C^1$、K 类条件、式 (2.13) 和 $b(x)=0\Rightarrow L_gb(x)\ne0$。上确界取在扩展实数 `EReal` 中，允许无界输入集，也避免将空集的上确界误算为零。

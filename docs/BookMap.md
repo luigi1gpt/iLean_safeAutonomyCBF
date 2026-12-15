@@ -10,7 +10,7 @@
 
 ## 第 2 章的基础库补充
 
-第 2 章路线 1–7 的 19 项验收已完成。当前优先处理[第 2 章审查整改](Chapter2Remediation.md)，随后再推进路线 8。原书逐式覆盖、尚缺的证明与未纳入核心库的理由见[覆盖表](Chapter2Coverage.md#decisions)。下列补充结果不另计路线项，具体条件与反例见[数学假设清单](Assumptions.md)。
+第 2 章路线 1–7 的 19 项验收已完成。[第 2 章审查整改](Chapter2Remediation.md)的 15 项发现已全部验收。下一步是复审第 2 章并核对发布条件。原书逐式覆盖、尚缺的证明与未纳入核心库的理由见[覆盖表](Chapter2Coverage.md#decisions)。下列补充结果不另计路线项，具体条件与反例见[数学假设清单](Assumptions.md)。
 
 * [组合示例](../Examples/SafeAndConvergent.lean)在同一解上证明安全与收敛。[单积分器](../Examples/SingleIntegrator.lean)给出具体系统，[第 2 章测试](../Tests/Chapter2.lean)核对两者的组合。
 * [式 (2.6) 的正则边界判据](../ILeanSafeAutonomyCBF/Invariance/Nagumo.lean)分别给出[自治场](TheoremIndex.md#inv-016)和[时变场](TheoremIndex.md#inv-015)的充要条件。[调用测试](../Tests/Nagumo.lean)与[反例二十、二十一](Assumptions.md#nagumo)检验正则性、可解性和起始时刻。
@@ -31,7 +31,9 @@
 架构阶段 1 · §2.3 · 印刷第 11 页 · PDF 第 28 页
 
 - [x] 用 [`ClassKOn`、`IsClassK`、`IsExtendedClassK`](../ILeanSafeAutonomyCBF/Foundations/ClassK.lean) 表示区间、严格单调性和零点条件，证明非负值域及附加 Lipschitz 条件下的限制引理。
-- [x] 在[单积分器测试](../Tests/Chapter2.lean)中用恒等函数验证两类定义及限制引理。
+- [x] 用 [`id_classKOn`](../Examples/SingleIntegrator.lean#L20) 和 [`id_extended`](../Examples/SingleIntegrator.lean#L23) 验证恒等函数的普通与扩展 K 类条件。两条测试分别[直接构造](../Tests/Chapter2.lean#L18) `IsClassK id 1` 和[补上 Lipschitz 条件后调用限制引理](../Tests/Chapter2.lean#L20) `IsExtendedClassK.restrict`（[FND-001](TheoremIndex.md#fnd-001)）。
+
+**定义域说明**　[`ClassKOn`](../ILeanSafeAutonomyCBF/Foundations/ClassK.lean#L16) 对任意集合 $D$ 都要求 $\alpha(0)=0$。两函数在 $D$ 上相等时，若 $0\in D$，可直接互换。若 $0\notin D$，还要核对零点取值。见[边界测试与适用范围](Assumptions.md#class-k-zero)。
 
 <a id="step-2"></a>
 
@@ -48,7 +50,7 @@
 
 架构阶段 1 · §2.3 · 印刷第 11 页 · PDF 第 28 页
 
-- [x] 形式化[控制仿射系统与闭环](../ILeanSafeAutonomyCBF/Dynamics/ControlAffine.lean)及 [Lie 导数](../ILeanSafeAutonomyCBF/Dynamics/LieDerivative.lean)。
+- [x] 定义控制仿射系统 [`ControlAffineSystem`](../ILeanSafeAutonomyCBF/Dynamics/ControlAffine.lean#L17) 与闭环 [`ControlAffineSystem.closedLoop`](../ILeanSafeAutonomyCBF/Dynamics/ControlAffine.lean#L27)，用 [`lieF`](../ILeanSafeAutonomyCBF/Dynamics/LieDerivative.lean#L18) 和 [`lieG`](../ILeanSafeAutonomyCBF/Dynamics/LieDerivative.lean#L21) 分别表示漂移项与控制方向的 Lie 导数。
 - [x] 用 [`IsCBFWith`、`IsCBF` 和 `safeInputs`](../ILeanSafeAutonomyCBF/CBF/Basic.lean) 区分式 (2.13) 的上确界条件、边界正则性和实际安全输入。
 
 <a id="step-4"></a>
@@ -59,7 +61,7 @@
 
 查阅[反馈版 CBF-001](TheoremIndex.md#cbf-001)、[时间输入版 CBF-002](TheoremIndex.md#cbf-002)或[边界判据 CBF-003](TheoremIndex.md#cbf-003)。
 
-- [x] 证明[正则边界判据](../ILeanSafeAutonomyCBF/Invariance/RegularBoundary.lean)以及[闭环向量场的局部 Lipschitz 性](../ILeanSafeAutonomyCBF/Dynamics/ClosedLoop.lean)。
+- [x] 证明正则零水平集上的充分判据 [`forwardInvariant_of_boundary`](../ILeanSafeAutonomyCBF/Invariance/RegularBoundary.lean#L135)（[INV-004](TheoremIndex.md#inv-004)），以及闭环向量场的局部 Lipschitz 性 [`locallyLipschitz_closedLoop`](../ILeanSafeAutonomyCBF/Dynamics/ClosedLoop.lean#L16)（[DYN-001](TheoremIndex.md#dyn-001)）。
 - [x] 证明 [`IsCBFWith.forwardInvariant` 和 `forwardInvariant_input`](../ILeanSafeAutonomyCBF/CBF/ForwardInvariance.lean)。要求实际输入在每个非负时刻、每个安全状态上满足约束，分别明确反馈和时间输入的正则性。
 - [x] 用 [`path_only_counterexample`](../Tests/Chapter2.lean) 验证量词限制。取 $u(t)=-2t$、$x(t)=-t^2$，仅在这条轨迹尚安全时检查约束，仍会越界。
 
@@ -81,7 +83,7 @@
 查阅[反馈版 CLF-001](TheoremIndex.md#clf-001)、[时间输入版 CLF-002](TheoremIndex.md#clf-002)或[单条轨迹估计 CLF-003](TheoremIndex.md#clf-003)。
 
 - [x] 从[标量指数估计](../ILeanSafeAutonomyCBF/Foundations/ExponentialBound.lean)推出 [`value_le_exp` 和 `norm_le_exp`](../ILeanSafeAutonomyCBF/CLF/ExponentialStability.lean)，实际输入沿给定解满足同一衰减率下的下降约束。
-- [x] 证明反馈版与时间输入版的[统一指数界](../ILeanSafeAutonomyCBF/CLF/ExponentialStability.lean)，以及[零解保持、收敛和附加完备性下的存在性](../ILeanSafeAutonomyCBF/Stability/Exponential.lean)。
+- [x] 用反馈版 [`IsCLFWith.exponentiallyStable`](../ILeanSafeAutonomyCBF/CLF/ExponentialStability.lean#L57) 和时间输入版 [`IsCLFWith.exponentiallyStable_input`](../ILeanSafeAutonomyCBF/CLF/ExponentialStability.lean#L66) 证明统一指数界。由此推出[零解保持 STAB-001](TheoremIndex.md#stab-001)和[收敛 STAB-002](TheoremIndex.md#stab-002)，加上前向完备性后得到[全局收敛解的存在性 STAB-003](TheoremIndex.md#stab-003)。
 - [x] 用 [`neg_feedback_stable`](../Examples/SingleIntegrator.lean) 和 [`inf_only_counterexample`](../Tests/Chapter2.lean) 对照 $u=-x$ 与 $u=0$。后者允许非零常值解，说明下确界条件不能替代实际输入的下降条件。
 
 <a id="step-7"></a>
@@ -91,10 +93,10 @@
 架构阶段 2 · 印刷第 14–18 页 · PDF 第 31–35 页 · 复用 3–6
 
 - [x] 定义[仿射约束](../ILeanSafeAutonomyCBF/Constraints/Affine.lean)与[联合可行性](../ILeanSafeAutonomyCBF/Constraints/JointFeasibility.lean)，证明联合可行推出分别可行，并用 [`separate_not_joint`](../Tests/Counterexamples/JointFeasibility.lean) 证明两条约束各自有解时仍可能没有共同输入。
-- [x] 形式化式 (2.17)–(2.20) 的[原 OCP](../ILeanSafeAutonomyCBF/OptimalControl/Problem.lean)、[输入盒](../ILeanSafeAutonomyCBF/Constraints/InputBox.lean)、[两条仿射约束](../ILeanSafeAutonomyCBF/Constraints/BarrierRows.lean)与[含松弛的 OCP-CBF](../ILeanSafeAutonomyCBF/OptimalControl/CBF.lean)，证明[轨迹及问题层面的可行性关系](../ILeanSafeAutonomyCBF/OptimalControl/Feasibility.lean)。
-- [x] 形式化式 (2.21) 的[逐点决策与最优解](../ILeanSafeAutonomyCBF/Optimization/QuadraticProgram.lean)，证明可行的 $(u,\delta_r)$ 给出满足输入界、CBF 行和松弛 CLF 行的[同一个输入](../ILeanSafeAutonomyCBF/Synthesis/CBFQP.lean)。
-- [x] 将[可行反馈](../ILeanSafeAutonomyCBF/Synthesis/FeedbackSafety.lean)接入定理 2.1，证明[松弛 CLF 估计](../ILeanSafeAutonomyCBF/CLF/Relaxed.lean)、[零松弛特例与常目标跟踪](../ILeanSafeAutonomyCBF/CLF/Tracking.lean)及[同一解的安全与收敛](../ILeanSafeAutonomyCBF/Synthesis/FeedbackTracking.lean)。
-- [x] 形式化[采样时刻、零阶保持和分段解](../ILeanSafeAutonomyCBF/SampledData/Schedule.lean)，证明[时间覆盖与区间安全拼接](../ILeanSafeAutonomyCBF/SampledData/IntervalSafety.lean)和[保持期间的安全判据](../ILeanSafeAutonomyCBF/Synthesis/HeldCBF.lean)。验证[精确周期界](../Examples/SampledIntegrator.lean#L180)和[两秒保持反例](../Tests/Counterexamples/SampledData.lean#L123)。
+- [x] 形式化式 (2.17)–(2.20) 的 [`OCP`](../ILeanSafeAutonomyCBF/OptimalControl/Problem.lean#L25)、输入盒 [`InputBox`](../ILeanSafeAutonomyCBF/Constraints/InputBox.lean#L15)、两条仿射约束 [`cbfRow`](../ILeanSafeAutonomyCBF/Constraints/BarrierRows.lean#L19) 与 [`relaxedCLFRow`](../ILeanSafeAutonomyCBF/Constraints/BarrierRows.lean#L24)，以及含松弛的 [`OCP.CBFData`](../ILeanSafeAutonomyCBF/OptimalControl/CBF.lean#L26)。在初值安全且对所有 $r<0$ 有 $\alpha(r)\le0$ 的前提下，从 OCP-CBF 可行推出原 OCP 可行，分别验证[同一轨迹 OCP-007](TheoremIndex.md#ocp-007)和[问题层面的蕴涵 OCP-008](TheoremIndex.md#ocp-008)。
+- [x] 用 [`OCP.CBFData.pointwise`](../ILeanSafeAutonomyCBF/Synthesis/CBFQP.lean#L27) 表示式 (2.21)，定义 [`PointProblem.Feasible`](../ILeanSafeAutonomyCBF/Optimization/QuadraticProgram.lean#L55) 和 [`PointProblem.IsOptimal`](../ILeanSafeAutonomyCBF/Optimization/QuadraticProgram.lean#L64)。由 [`pointwise_feasible_iff`](../ILeanSafeAutonomyCBF/Synthesis/CBFQP.lean#L35)（[QP-001](TheoremIndex.md#qp-001)）证明决策 $(u,\delta_r)$ 可行当且仅当同一个 $u$ 满足输入界、CBF 行和松弛 CLF 行。
+- [x] 将 [`FeasibleFeedback`](../ILeanSafeAutonomyCBF/Synthesis/FeedbackSafety.lean#L25) 接入定理 2.1，证明[反馈安全性 FB-002](TheoremIndex.md#fb-002)、[有界松弛下的函数值估计 RCLF-003](TheoremIndex.md#rclf-003)、[零松弛指数界 RCLF-007](TheoremIndex.md#rclf-007)和[常目标跟踪 RCLF-010](TheoremIndex.md#rclf-010)。在有限维、反馈局部 Lipschitz、CBF 证书成立且沿解松弛趋零时，[`safe_and_tendsto`](../ILeanSafeAutonomyCBF/Synthesis/FeedbackTracking.lean#L54)（[FB-007](TheoremIndex.md#fb-007)）保证同一条初值安全的闭环解保持安全并收敛到目标。
+- [x] 用 [`Schedule`](../ILeanSafeAutonomyCBF/SampledData/Schedule.lean#L20)、[`Schedule.hold`](../ILeanSafeAutonomyCBF/SampledData/Schedule.lean#L88)、[`IsExecution`](../ILeanSafeAutonomyCBF/SampledData/Schedule.lean#L120) 和 [`IsHeldExecution`](../ILeanSafeAutonomyCBF/SampledData/Schedule.lean#L127) 描述采样、零阶保持、分段解及保持输入下的执行。证明[半轴覆盖判据 SD-005](TheoremIndex.md#sd-005)、[逐段安全拼接 SD-015](TheoremIndex.md#sd-015)和[整段 CBF 安全判据 SD-019](TheoremIndex.md#sd-019)。用 [`safe_period_iff`](../Examples/SampledIntegrator.lean#L180) 验证无输入限幅单积分器的统一周期界，用 [`sampled_not_safe`](../Tests/Counterexamples/SampledData.lean#L123) 验证限幅输入下的两秒保持反例。
 
 **已完成的点态检验**　原书第 2.5.2 节（印刷第 17 页，PDF 第 34 页）讨论了约束冲突。项目在 $u\in[-1,1]$ 上分别用 $u=1$ 和 $u=0$ 满足 $u\ge1$ 和 $u\le0$。共同输入会导致 $1\le0$。[反例五](Assumptions.md#joint)解释量词差异，[调用测试](../Tests/JointFeasibility.lean)覆盖共同边界点、空指标族和空输入集。
 
@@ -213,7 +215,7 @@
 
 ## 如何更新进度
 
-1. 完成一项时，在同一次修改中将对应的 `- [ ]` 改为 `- [x]`，写明声明名，链接到包含它的 Lean 源码或测试。涉及主库公开定理或引理时，同步[登记或更新索引](TheoremIndex.md#maintenance)。证明若需强化假设，写清适用范围。只有手算、仿真或含占位证明时保留空框。
+1. 完成一项时，在同一次修改中将对应的 `- [ ]` 改为 `- [x]`，写明 Lean 声明名，保留至少一个指向源码或测试的相对 `.lean` 链接，优先定位到声明所在行。匿名 `example` 标出实际测试行和所调用的具名声明。涉及主库公开定理或引理时，同步[登记或更新索引](TheoremIndex.md#maintenance)。证明若需强化假设，写清适用范围。只有手算、仿真或含占位证明时保留空框。
 2. 按 [README 的本地验证步骤](../README.md#本地验证)构建库、运行测试、检查公理依赖并重放声明。新增测试和示例放入 `Tests/` 或 `Examples/`，本地和 CI 的 `lake test` 会递归发现它们。若证明失效，恢复相应空框并记录原因。
 3. 在仓库根目录运行以下命令刷新总表，再用只读模式检查。提交时将清单和 README 一起纳入。
 
@@ -222,6 +224,14 @@ lean --run scripts/Roadmap.lean
 lean --run scripts/Roadmap.lean --check
 ```
 
-脚本只更新 README 中两条路线标记之间的内容。“下一步”取全书路线中首个未勾选任务。审查期间的实际优先顺序见[整改清单](Chapter2Remediation.md#update)，单独维护。CI 核对总表同步情况和已勾选项的源码链接。勾选由研究者依据证明与测试决定，脚本不推断数学命题与原书是否等价。
+脚本只更新 README 中两条路线标记之间的内容。“下一步”取全书路线中首个未勾选任务。审查期间的实际优先顺序见[整改清单](Chapter2Remediation.md#update)，单独维护。
+
+<a id="evidence"></a>
+
+**链接如何复核**
+
+- **路线表**　[路线脚本](../scripts/Roadmap.lean)核对阶段结构、任务计数及 README 总表。每条已勾选项至少要有一个 `../` 开头的 Lean 源码链接。脚本逐个检查识别出的 `.lean` 文件是否存在，忽略 `#L` 行号。
+- **定理索引**　[索引检查](../scripts/CheckAxioms.lean)随 `lake test` 运行，核对[定理索引](TheoremIndex.md)中主库公开具名定理和引理的编号锚点，以及“Lean 声明”栏的全名、文件和声明行号。
+- **逐项复核**　更新清单时另行打开源码链接，核对目标行的声明或测试。若引用定理编号，沿编号进入索引，再核对声明及其数学假设。两项自动检查均不验证本页的声明名、行号、编号与所述结论是否对应，也不扫描全部 Markdown 链接。
 
 新增路线时，沿用 `### 编号 · 理论内容 · 对应原书` 三级标题，在其前放置对应的 `<a id="step-编号"></a>`。每个验收项写在一行。需要说明假设或记录障碍时，在该组下方另加段落。

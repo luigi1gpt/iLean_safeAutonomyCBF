@@ -42,6 +42,12 @@
 
 - 取消工具链变更触发的自动发布，增加[手动只读预检](docs/Release.md)。按完整提交号核对库版本、变更记录、追加式定理历史及默认分支 CI，新增无写权限的离线回归。
 
+- 修订[跨项目使用说明](docs/LibraryUsage.md#public-dependency)，区分匿名 HTTPS 读取和受限写入。分别验证首发标签与 P2 检查点的下游调用，补记[GitHub 自动验证与重复标签拦截结果](docs/Chapter2Remediation.md#release-verification)。
+
+- 补齐[第 2 章路线清单的 8 项声明定位](docs/Chapter2Remediation.md#roadmap-verification)，核对具名声明、匿名测试与定理编号，并说明[路线和索引检查的覆盖范围](docs/BookMap.md#evidence)。
+
+- 修正 [`ClassKOn` 的注释](ILeanSafeAutonomyCBF/Foundations/ClassK.lean#L16)，增加[函数替换与零点边界测试](docs/Assumptions.md#class-k-zero)。原定义、公开定理和编号历史保持不变。
+
 ## v0.1.0 · 2026-12-15
 
 首个基础理论库版本。Lean 4 与 Mathlib 均锁定在 `v4.37.0-rc2`。使用 `import ILeanSafeAutonomyCBF` 访问公开结果。

@@ -12,7 +12,7 @@ open Set
 
 namespace SafeAutonomyCBF
 
-/-- Class K conditions on a given interval. Values off the interval are irrelevant. -/
+/-- Class K on `D` depends only on `D ∪ {0}`. We require `α 0 = 0` even when `0 ∉ D`. -/
 structure ClassKOn (α : ℝ → ℝ) (D : Set ℝ) : Prop where
   lipschitz : ∃ L, LipschitzOnWith L α D
   increasing : StrictMonoOn α D
