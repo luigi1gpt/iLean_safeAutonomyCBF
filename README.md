@@ -14,13 +14,13 @@
 
 ## 当前任务 · 第 2 章审查整改
 
-**已验收 8 / 15 项，P1 已完成 4 / 4 项，P2 已完成 4 / 8 项。** [P2-03 唯一最优输入与反馈连续性](docs/Chapter2Remediation.md#p2-03)已验收。P2-04 已优先完成，下一项是 [P2-05 逐点最优与全程代价比较](docs/Chapter2Remediation.md#p2-05)。第 3 章暂未启动。
+**已验收 12 / 15 项，P1 已完成 4 / 4 项，P2 已完成 8 / 8 项。** [P2-08 工具链升级与项目发布流程](docs/Chapter2Remediation.md#p2-08)已验收。下一项是 [P3-01 公开仓库的依赖读取与写入权限说明](docs/Chapter2Remediation.md#p3-01)。第 3 章暂未启动。
 
 | 等级 | 已验收 | 待处理 | 整改重点 |
 | --- | ---: | ---: | --- |
 | P0 | 0 | 0 | 未发现阻断项 |
 | [P1](docs/Chapter2Remediation.md#p1) | 4 | 0 | 原书覆盖、正则边界、状态域、分段执行与经典 OCP |
-| [P2](docs/Chapter2Remediation.md#p2) | 4 | 4 | 数学前提、调用回归与发布流程 |
+| [P2](docs/Chapter2Remediation.md#p2) | 8 | 0 | 数学前提、调用回归与发布流程 |
 | [P3](docs/Chapter2Remediation.md#p3) | 0 | 3 | 使用说明、路线证据与注释 |
 
 [审查整改清单](docs/Chapter2Remediation.md) · [逐式覆盖表](docs/Chapter2Coverage.md#formulas) · [整改实施原则](docs/Chapter2Remediation.md#principles) · [原始审查报告（PDF）](docs/第2章_CBF理论库只读审查报告_54b307b.pdf)
@@ -146,7 +146,7 @@ lean --run scripts/Roadmap.lean --check
 }
 ```
 
-[水箱工程](integration/Downstream/Tank.lean)有独立的 Lake 配置，按本地路径引入主库并复用已下载的依赖。它只导入主库总入口，证明每个非负初值都存在全局非负解。要从 Git 标签安装，请参阅[跨项目使用](docs/LibraryUsage.md#package)。
+[水箱工程](integration/Downstream/Tank.lean)有独立的 Lake 配置，按本地路径引入主库并复用已下载的依赖。它只导入主库总入口，证明恒定满流量下每个非负初值都存在全局非负解。[第 2.5 节采样用例](docs/LibraryUsage.md#tank-sampled)进一步验证逐点优化、零阶保持和采样间安全。要从 Git 标签安装，请参阅[跨项目使用](docs/LibraryUsage.md#package)。
 
 ### 示例和回归测试
 
@@ -163,7 +163,7 @@ lean --run scripts/Roadmap.lean --check
 | 原 OCP 可行能否推出 OCP-CBF 可行 | [初始输入冲突](Tests/Counterexamples/OCP.lean)与[有限时间逃逸](Tests/Counterexamples/FiniteEscape.lean)给出两种失败机制。[另两个反例](Tests/Counterexamples/CBFExtension.lean)检验另一方向的假设。 |
 | 每个状态处的最优决策是否存在且唯一 | [单积分器解析解](Tests/Pointwise.lean)验证最小值与唯一性。[三个反例](Tests/Counterexamples/Pointwise.lean)展示不可行、多解和有可行点却没有最小点。 |
 | 可行反馈能否同时保证安全与跟踪 | [零松弛回归](Tests/FeedbackSafety.lean)和[非零目标跟踪](Tests/RelaxedCLF.lean)展示充分条件。[两个反例](Tests/Counterexamples/RelaxedCLF.lean)区分可行与最优，[反例十五](Tests/Counterexamples/OptimalRelaxation.lean)同时满足硬 CLF 证书和逐点唯一最优。 |
-| 区间解如何拼接，更新之间是否会越界 | [区间与延拓](Tests/Interval.lean)、[切换、裕度与时钟](Tests/SampledData.lean)、[精确周期及两秒保持反例](Tests/Counterexamples/SampledData.lean)分别检验解的时间域、保持期间的安全条件和采样检查的局限。 |
+| 区间解如何拼接，更新之间是否会越界 | [区间与延拓](Tests/Interval.lean)、[切换、裕度与时钟](Tests/SampledData.lean)、[采样单积分器示例](Examples/SampledIntegrator.lean)与[两秒保持反例](Tests/Counterexamples/SampledData.lean)检验时间域、周期界和采样检查的局限。 |
 
 ## 原书与代码对应
 
@@ -303,7 +303,7 @@ $$
 
 [反例三十](Tests/Counterexamples/JumpingFeedback.lean#L255)中，每个状态都有唯一最优决策，但所有可行反馈都会在安全集内部跳变。此时无法直接调用 [FB-002](docs/TheoremIndex.md#fb-002)。本例代入最优反馈后得到 $\dot y=-y$，可[独立证明安全性](Tests/Counterexamples/JumpingFeedback.lean#L271)。
 
-[反例十五](Tests/Counterexamples/OptimalRelaxation.lean)中，从 $x(0)=1$ 出发，零松弛反馈能安全收敛到目标 $0$，但逐点唯一最优反馈使状态一直停在 $1$。两者初始代价分别为 $25$ 和 $20$。详见[证明与反例分析](docs/Assumptions.md#feedback)和[Lean 调用示例](docs/LibraryUsage.md#feedback)。这些跟踪结论针对连续时间反馈。
+[反例十五](Tests/Counterexamples/OptimalRelaxation.lean)中，从 $x(0)=1$ 出发，零松弛反馈能安全收敛到目标 $0$，但逐点唯一最优反馈使状态一直停在 $1$。两者在式 (2.21) 下的初始瞬时代价分别为 $25$ 和 $20$。但在 $[0,1]$ 上，[零松弛反馈的全程代价](docs/Assumptions.md#horizon-cost)在式 (2.17) 下小于 $37/6$，在式 (2.20) 下小于 $31/6$，均严格低于逐点最优反馈的 $17$ 和 $20$。详见[证明与反例分析](docs/Assumptions.md#feedback)和[Lean 调用示例](docs/LibraryUsage.md#feedback)。这些跟踪结论针对连续时间反馈。
 
 ## 第 2.5 节 · 采样控制、零阶保持与采样间安全
 
@@ -311,8 +311,8 @@ $$
 
 **如何检查一段保持期间的安全性？** 可以直接证明整段 CBF 行非负，也可以证明该行在段内最多下降 $L_n(t-t_n)$，再在采样时留出至少 $L_n(t_{n+1}-t_n)$ 的裕度。两种判据都要检查区间和障碍函数的条件。见[调用示例](docs/LibraryUsage.md#sampled)和[完整假设](docs/Assumptions.md#sampled)。
 
-对单积分器 $\dot x=u$、$U=\mathbb R$、安全集 $[0,\infty)$ 和采样反馈 $u_n=-x(t_n)$，从全部非负初值出发始终安全的[精确周期条件](Tests/Counterexamples/SampledData.lean#L160)是 $0<T\le1$。这一阈值只针对该系统和反馈。[反例十八](Tests/Counterexamples/SampledData.lean#L316)进一步说明，即便每次更新时状态安全且 CBF 行严格为正，段内仍可能越界。
+对单积分器 $\dot x=u$、$U=\mathbb R$、安全集 $[0,\infty)$ 和采样反馈 $u_n=-x(t_n)$，从全部非负初值出发始终安全的[精确周期条件](Examples/SampledIntegrator.lean#L180)是 $0<T\le1$。若初值固定为零，任意正周期下状态都恒为零。用 `import Examples.SampledIntegrator` [调用示例](docs/LibraryUsage.md#sampled-integrator)。该阈值只适用于上述模型和反馈。[反例十八](Tests/Counterexamples/SampledData.lean#L194)进一步说明，即便每次更新时状态安全且 CBF 行严格为正，段内仍可能越界。
 
 ## 版本管理
 
-发布时同步更新 [Lake 版本](lakefile.toml)、[版本记录](CHANGELOG.md)以及[编号历史](docs/TheoremHistory.tsv)。核对本地验证和 GitHub Actions 后，为通过验证的提交创建同名版本标签与 GitHub Release。已发布的标签保留原提交。Lean 工具链的版本号与本库的版本号分开管理。
+单独升级 Lean 工具链或 Mathlib 只触发常规验证，不创建项目标签或 GitHub Release。正式发布前，在默认分支上手动运行 [Project release check](.github/workflows/release-check.yml)，输入项目标签和完整提交号。预检只读，核对 [Lake 版本](lakefile.toml)、[版本记录](CHANGELOG.md)、[编号历史](docs/TheoremHistory.tsv)和该提交的推送 CI。预检通过后，维护者另行按[项目发布流程](docs/Release.md)创建标签和 Release，保留已发布标签的原提交。

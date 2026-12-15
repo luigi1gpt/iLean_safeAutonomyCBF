@@ -383,13 +383,13 @@ $$
 3. **递归可行**要求在明确的控制选择与后继关系下，由 $x_k\in\mathcal D(t_k)$ 推出 $x_{k+1}\in\mathcal D(t_{k+1})$。扰动、后继不唯一和求解器多解时，分别说明是对某个还是对所有允许的选择成立。
 4. **采样间安全**要求每个保持区间内原安全约束都成立，再拼接区间。还须说明更新时刻覆盖整个时间域，例如排除有限时间内无限次触发。
 
-**单积分器的精确周期界。** [采样回归与反例](../Tests/Counterexamples/SampledData.lean)取 $\dot x=u$、$U=\mathbb R$、$b(x)=x$、$\alpha(s)=s$ 和 $u_n=-x_n(t_n)$。若用 $z_n=x_n(t_n)$ 表示采样值，则对 $0\le s\le T$ 有
+**单积分器的精确周期界。** [可导入的采样示例](../Examples/SampledIntegrator.lean)取 $\dot x=u$、$U=\mathbb R$、$b(x)=x$、$\alpha(s)=s$ 和 $u_n=-x_n(t_n)$。若用 $z_n=x_n(t_n)$ 表示采样值，则对 $0\le s\le T$ 有
 
 $$
 x_n(t_n+s)=(1-s)z_n,\qquad z_{n+1}=(1-T)z_n.
 $$
 
-测试为每个初值构造分段执行，并用导数为零的差函数证明任意符合该反馈的执行在各段上都满足此公式。对固定的非负初值，`safe_iff` 把全程安全刻画为 $z_0=0$ 或 $T\le1$。因此 `safe_period_iff` 给出的统一条件是 $0<T\le1$。当 $T=1$ 时第一段终点达到零，此后保持为零。若 $T>1$，从 $z_0=1$ 出发就在首段终点得到 $1-T<0$。该周期界只适用于上述模型和控制律。 取 $T=1,z_0=1$，首段 $t=1/2$ 的状态为 $1/2$，保持输入为 $-1$，CBF 行等于 $-1/2$。此时系统仍然全程安全，说明系统保持安全时，整段 CBF 行也可能有负值。
+示例为每个初值构造分段执行，并用导数为零的差函数证明任意符合该反馈的执行在各段上都满足此公式。对固定的非负初值，`safe_iff` 把全程安全刻画为 $z_0=0$ 或 $T\le1$。因此 `safe_period_iff` 给出的统一条件是 $0<T\le1$。当 $T=1$ 时第一段终点达到零，此后保持为零。若 $T>1$，从 $z_0=1$ 出发就在首段终点得到 $1-T<0$。该周期界只适用于上述模型和控制律。取 $T=1,z_0=1$，首段 $t=1/2$ 的状态为 $1/2$，保持输入为 $-1$，CBF 行等于 $-1/2$。此时系统仍然全程安全，说明系统保持安全时，整段 CBF 行也可能有负值。
 
 **反例十七 · 两秒保持。** 把输入集收紧到 $[-1,1]$，令 $t_0=0$、$T=2$、$z_0=1$。采样值在 $1$ 与 $-1$ 间交替，各次更新的输入都满足 $u_n+z_n=0$，且 $u_n\in[-1,1]$。然而首段 $x_0(3/2)=-1/2$、$x_0(2)=-1$。在 $t=2$ 输入切换到 $1$ 时，状态已经越界。
 
@@ -453,6 +453,7 @@ iLean_safeAutonomyCBF/
 ├─ Examples/
 │  ├─ SingleIntegrator.lean             # 单积分器模型、证书与显式解
 │  ├─ SafeAndConvergent.lean            # 同一条解上的安全性与收敛性
+│  ├─ SampledIntegrator.lean            # 采样单积分器的执行与精确周期界
 │  ├─ DoubleIntegrator.lean
 │  └─ AdaptiveCruiseControl.lean
 ├─ Tests/
@@ -491,6 +492,7 @@ iLean_safeAutonomyCBF/
 │  ├─ TheoremHistory.tsv                # 编号、声明名与类型修订历史
 │  ├─ Assumptions.md                    # 假设差异、反例与适用域
 │  ├─ LibraryUsage.md                   # 使用方式、跨项目调用与长期定位
+│  ├─ Release.md                        # 工具链升级、项目发布与只读预检
 │  └─ TheoremAdmission.md               # 定理入库流程与验收标准
 ├─ ref/                                 # 原始文献
 ├─ output/                              # 保留已有报告
@@ -498,7 +500,9 @@ iLean_safeAutonomyCBF/
 │  ├─ CheckAxioms.lean                  # 测试入口、传递公理审查与索引核对
 │  ├─ TheoremHistory.lean               # 编号历史重放和版本基线比对
 │  └─ Roadmap.lean                      # 从清单更新或检查 README 进度表
-├─ .github/workflows/
+├─ .github/
+│  ├─ scripts/                          # 磁盘用量、发布预检与离线回归
+│  └─ workflows/                        # Lean CI、依赖更新与手动只读预检
 ├─ CHANGELOG.md
 ├─ README.md
 ├─ lakefile.toml
@@ -588,9 +592,11 @@ iLean_safeAutonomyCBF/
 
 ### 每次迁移的验证
 
+[发布预检](Release.md)在主库依赖图之外。工具链变更走常规 CI，独立的 `release-check-tests` 任务使用只读权限演练发布条件。维护者从默认分支手动运行预检，核对通过 CI 的完整提交号。此工作流不创建标签或 Release。
+
 - [单积分器](../Examples/SingleIntegrator.lean)提供模型与证书，[组合示例](../Examples/SafeAndConvergent.lean)证明同一条解的安全性与收敛性。[第 2 章测试](../Tests/Chapter2.lean)调用两个示例，并保留 `path_only_counterexample` 和 `inf_only_counterexample`。
 - [PublicAPI.lean](../Tests/PublicAPI.lean) 仅导入总入口，以八个例子检验公开接口，包含定理 2.2 时间输入版对任意初始时刻和每条解的量词。
-- [水箱下游工程](../integration/Downstream/Tank.lean)独立构建，按本地路径依赖主库。示例通过总入口证明有界输入下的安全性与全局解存在性。下游工程、检查程序和编号历史均在主库依赖图之外。
+- [水箱下游工程](../integration/Downstream/Tank.lean)独立构建，按本地路径依赖主库。示例只导入主库总入口，证明有界输入下的安全性与全局解存在性。[第 2.5 节采样用例](LibraryUsage.md#tank-sampled)复用同一模型，依次核对逐点约束、最优决策、零阶保持及显式解的分段安全。下游工程、检查程序和编号历史均在主库依赖图之外。
 - [Foundations.lean](../Tests/Foundations.lean) 仅导入轨迹与指数估计模块，检验解的区间限制和两个标量估计，避免基础层依赖 CBF 或 CLF。
 - [交集测试](../Tests/Intersection.lean)通过总入口检验二元交、一般指标族与空族。[交集反例](../Tests/Counterexamples/Intersection.lean)和[输入限幅反例](../Tests/Counterexamples/BoundedCLF.lean)检验两个容易误用的推断。它们不涉及 §2.5 的优化问题。
 - [联合可行性测试](../Tests/JointFeasibility.lean)检查空约束族、空允许集和唯一公共边界点。[冲突反例](../Tests/Counterexamples/JointFeasibility.lean)的 `separate_not_joint` 同时证明逐条可行与联合不可行，`not_converse` 由此否定逆命题。
@@ -605,13 +611,13 @@ iLean_safeAutonomyCBF/
 - [反例二十六](../Tests/Counterexamples/BarrierDistance.lean#L90)用欧氏平面验证安全集及边界距离恒为一。[反例二十七](../Tests/Counterexamples/AsymptoticEntry.lean#L65)验证误差界和紧集条件均成立却无有限进入时刻。[总入口测试](../Tests/PublicAPI.lean#L60)组合半轴衰减与紧集比较。
 - [反例二十五](../Tests/Counterexamples/ReversedInterval.lean#L63)对同一条解核对 RCLF-003 与 RCLF-006 的时间次序，包含正向区间、单点区间和反向空区间。
 - [反例十三、十四](../Tests/Counterexamples/RelaxedCLF.lean)使用 $\dot x=-ax+u$、$U=[0,1]$、安全集 $[0,1]$ 和 $V(x)=x^2$。取 $k(t,x)=ax$ 与 $\delta(t,x)=2x^2$，从 $1$ 出发的解恒为 $1$，误差达到上极限估计的半径 $1$。当 $a=0$ 时决策唯一最优，$V$ 不满足硬 CLF 条件。当 $a=1$ 时可用 $u=0$ 证明硬 CLF 条件，选用的松弛决策可行但不最优。
-- [反例十五](../Tests/Counterexamples/OptimalRelaxation.lean)在同一系统上同时验证 CBF、硬 CLF、零松弛联合可行性和松弛问题的唯一最优性。取 $r=\max(0,\min(z,1))$、$f(z)=-z+r+4r^3$、$\dot z=f(z)+u$ 和 $U=[-5,5]$。从 $z(0)=1$ 出发，零松弛反馈 $u=-r-4r^3$ 给出安全解 $e^{-t}$。若逐点最小化 $u^2+\delta^2$，则安全集 $[0,1]$ 上的唯一最优决策 $(-f(z),2z^2)$ 抵消漂移，解恒为 $1$。在初始状态，决策 $(-5,0)$ 的代价为 $25$，最优决策 $(-4,2)$ 的代价为 $20$。
+- [反例十五](../Tests/Counterexamples/OptimalRelaxation.lean)在同一系统上同时验证 CBF、硬 CLF、零松弛联合可行性和松弛问题的唯一最优性。取 $r=\max(0,\min(z,1))$、$f(z)=-z+r+4r^3$、$\dot z=f(z)+u$ 和 $U=[-5,5]$。从 $z(0)=1$ 出发，零松弛反馈 $u=-r-4r^3$ 给出安全解 $e^{-t}$。若逐点最小化 $u^2+\delta^2$，则安全集 $[0,1]$ 上的唯一最优决策 $(-f(z),2z^2)$ 抵消漂移，解恒为 $1$。在初始状态，决策 $(-5,0)$ 的代价为 $25$，最优决策 $(-4,2)$ 的代价为 $20$。同一测试还把两条解限制到 $[0,1]$，复用 [OCP-007](TheoremIndex.md#ocp-007) 和两套 `IsOptimal` 定义，证明[逐点最优反馈在两个有限时域问题中均非最优](Assumptions.md#horizon-cost)。精确求积依赖的微积分基本定理只在测试中引入。
 - [区间测试与反例十六](../Tests/Interval.lean)检验退化区间、解的限制、两段合并及延拓条件。取 $\dot x=x^2$、$C=(-\infty,1]$。全局解中包括零解，且所有从 $C$ 出发的全局解保持安全。但 $x(t)=1/(1-t)$ 在 $[0,1/2]$ 上从 $1$ 出发并到达 $2$。这条解无法延拓到整个半轴，说明只验证全局解会漏掉有限时域中的越界。
 - [分段执行测试](../Tests/Piecewise.lean)检验单段和切换速度匹配。[反例二十四](../Tests/Counterexamples/Piecewise.lean#L171)排除连续折点作为经典解，同时覆盖无效后续段。[代价测试](../Tests/PiecewiseCost.lean#L101)核对两个非零罚项的计算。
 - [状态域检验](../Tests/StateDomain.lean)复用同一单积分器的 CBF 和 CLF，验证有界区间、包含关系和初值要求。[反例二十二](../Tests/Counterexamples/StateDomain.lean#L45)检验状态越界，[反例二十三](../Tests/StateDomain.lean#L70)检验扩大初值范围的影响。
 - [正则边界测试](../Tests/Nagumo.lean)与[反例十六的补充](../Tests/Interval.lean#L93)检验起点可解性、时间域和充要条件。[反例二十](../Tests/Counterexamples/DegenerateBoundary.lean)检验退化表示，[反例二十一](../Tests/Counterexamples/InitialTime.lean)检验时变场的重启。
 - [采样执行测试与反例十九](../Tests/SampledData.lean)检验有限前缀、保持时的实际输入、切换点处的连续性与不可微性、下降界与裕度，以及时间覆盖条件。
-- [单积分器测试与反例十七、十八](../Tests/Counterexamples/SampledData.lean)验证[精确采样周期界与两秒越界](#sampled)。两个反例共用同一条轨迹，分别检验更新点的 CBF 行以及各更新点的状态安全能否保证采样间安全。
+- [采样单积分器示例](../Examples/SampledIntegrator.lean#L180)复用 `Examples.SingleIntegrator`，通过显式导入提供分段公式和统一周期界。主库总入口不导出这一模型专用结论。[回归测试与反例十七、十八](../Tests/Counterexamples/SampledData.lean)导入该示例，分别检验零初值、阈值等号、长周期越界及有界输入。两个反例共用同一条轨迹，分别检验更新点的 CBF 行以及各更新点的状态安全能否保证采样间安全。
 
 使用项目锁定的 Lean 与 Mathlib 版本，在仓库根目录运行以下命令。`lake build` 构建主库。`lake test` 还会递归构建 `Examples` 和 `Tests`，对检查目标将警告视为错误，并执行[公理审查与索引核对](../scripts/CheckAxioms.lean)。单独加载总入口的公开环境验证全部索引声明，再将编号、声明名与类型指纹对照[编号历史](TheoremIndex.md#history)。迁移时保留编号，完成以下检查后再运行[独立下游验证](../README.md#独立下游验证)。
 

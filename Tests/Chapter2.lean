@@ -98,6 +98,13 @@ theorem inf_only_counterexample :
     have hlt : M < Real.exp M := lt_of_lt_of_le (lt_add_one M) (Real.add_one_le_exp M)
     exact (not_le_of_gt ((div_lt_one (Real.exp_pos M)).mpr hlt)) (by simpa [x] using ht)
 
+/-- STAB-001. Completeness supplies the solution, stability keeps it at zero. -/
+theorem zero_initial_solution :
+    ∃ x, IsSolution (integrator.closedLoop fun p ↦ -p.2) x ∧ x 0 = 0 ∧
+      ∀ t ≥ 0, x t = 0 := by
+  obtain ⟨x, hx, h₀⟩ := neg_feedback_complete 0
+  exact ⟨x, hx, h₀, fun _ ht ↦ IsExponentiallyStableFrom.eq_zero (neg_feedback_stable 0) hx h₀ ht⟩
+
 end
 
 end Chapter2Tests

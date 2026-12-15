@@ -45,7 +45,7 @@
 | 有限段能否保证从初值到终点安全 | [活动段 SD-021](#sd-021) · [末段 SD-022](#sd-022) · [分段方程 OCP-014](#ocp-014) · [分段安全 OCP-015](#ocp-015) |
 | 拼接轨迹何时能作为经典解 | [连续性 OCP-017](#ocp-017) · [速度匹配 OCP-018](#ocp-018) · [原问题 OCP-019](#ocp-019) · [带松弛 OCP-021](#ocp-021) |
 | 如何分段计算两种有限时域代价 | [可积性 SD-023](#sd-023) · [加和 SD-024](#sd-024) · [原问题 OCP-023](#ocp-023) · [带松弛 OCP-025](#ocp-025) |
-| 怎样保证两次更新之间安全 | [整段 CBF 行 SD-019](#sd-019) · [采样裕度 SD-020](#sd-020) · [精确周期与反例](Assumptions.md#sampled) |
+| 怎样保证两次更新之间安全 | [整段 CBF 行 SD-019](#sd-019) · [采样裕度 SD-020](#sd-020) · [单积分器示例 `safe_period_iff`](../Examples/SampledIntegrator.lean#L180) · [调用及适用范围](LibraryUsage.md#sampled-integrator) · [反例](Assumptions.md#sampled) |
 
 ## 如何查询与选用
 
@@ -449,7 +449,7 @@ import ILeanSafeAutonomyCBF
 | 数学假设 | $F$ 从 $t_0$ 起满足指数稳定性估计，$x$ 是相应解且 $x(t_0)=0$。 |
 | 数学结论 | 所有 $t\ge t_0$ 都有 $x(t)=0$。 |
 | Lean 声明 | [`SafeAutonomyCBF.IsExponentiallyStableFrom.eq_zero`](../ILeanSafeAutonomyCBF/Stability/Exponential.lean#L28) |
-| 适用限制 | 只断言任何给定的零初值解保持为零，未证明这样的解存在。 |
+| 适用限制 | 只断言给定的零初值解保持为零。[单积分器测试](../Tests/Chapter2.lean#L102)另用前向完备性提供解。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
 <a id="stab-002"></a>
@@ -807,7 +807,7 @@ import ILeanSafeAutonomyCBF
 | 数学假设 | 有限指标集，标准欧氏坐标，逐分量实数上下界。 |
 | 数学结论 | `InputBox.euclidean` 的允许集紧。 |
 | Lean 声明 | [`SafeAutonomyCBF.InputBox.isCompact_euclidean`](../ILeanSafeAutonomyCBF/Constraints/InputGeometry.lean#L41) |
-| 适用限制 | 任意线性坐标可能忽略某些方向，不能对一般 `InputBox` 直接使用。 |
+| 适用限制 | 任意线性坐标可能忽略某些方向，不能对一般 `InputBox` 直接使用。见[二维退化盒测试](../Tests/Pointwise.lean#L169)。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
 ## 有限时域最优控制与可行性
@@ -955,7 +955,7 @@ import ILeanSafeAutonomyCBF
 | 数学假设 | 输入属于赋范加法群，$p$ 为实数。 |
 | 数学结论 | $(u,\delta)\mapsto\lVert u\rVert^2+p\delta^2$ 连续。 |
 | Lean 声明 | [`SafeAutonomyCBF.continuous_quadraticCost`](../ILeanSafeAutonomyCBF/Optimization/QuadraticCost.lean#L22) |
-| 适用限制 | 没有要求 $p$ 非负，也未推出凸性。 |
+| 适用限制 | 没有要求 $p$ 非负，也未推出凸性。[负权测试](../Tests/Pointwise.lean#L174)只检验连续性。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
 <a id="opt-002"></a>
@@ -1267,7 +1267,7 @@ import ILeanSafeAutonomyCBF
 | 数学假设 | 实内积输入空间，输入盒紧，当前状态问题可行，控制代价为 $\lVert u\rVert^2$，$p_t>0$。 |
 | 数学结论 | 式 (2.21) 存在唯一的全局最优决策对。 |
 | Lean 声明 | [`SafeAutonomyCBF.OCP.CBFData.pointwise_hasUniqueOptimum`](../ILeanSafeAutonomyCBF/Synthesis/CBFQP.lean#L135) |
-| 适用限制 | 只对固定状态作结论。即使每个状态的最优决策都唯一，最优反馈仍可在安全集内部跳变，见[反例三十](Assumptions.md#jumping-feedback)。 |
+| 适用限制 | 只对固定状态作结论。[反例十五](Assumptions.md#horizon-cost)表明逐点唯一最优反馈在式 (2.17) 和 (2.20) 下均可能非全程最优。[反例三十](Assumptions.md#jumping-feedback)表明最优反馈仍可在安全集内部跳变。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
 ## 松弛下降与常目标跟踪
@@ -1499,7 +1499,7 @@ import ILeanSafeAutonomyCBF
 | 数学假设 | 式 (2.20) 的 `CBFData`，连续双线性型对非零误差正定。 |
 | 数学结论 | 每个 $z$ 都有 $V(z)\ge0$。 |
 | Lean 声明 | [`SafeAutonomyCBF.OCP.CBFData.V_nonneg`](../ILeanSafeAutonomyCBF/OptimalControl/QuadraticBounds.lean#L24) |
-| 适用限制 | 适用于一般实赋范空间，单凭正定性未给出统一下界。 |
+| 适用限制 | 适用于一般实赋范空间，单凭正定性未给出统一下界。见[非零目标测试](../Tests/OptimalControl.lean#L109)。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
 <a id="ocp-011"></a>

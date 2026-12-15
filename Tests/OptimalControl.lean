@@ -105,6 +105,11 @@ example : D.Feasible x u (fun _ ↦ 2) ∧ D.cost u (fun _ ↦ 2) = 4 := by
   refine ⟨⟨hold.toAdmissible, hold.barrier, fun t ht ↦ (hold.relaxed t ht).trans zero_le_two⟩, ?_⟩
   norm_num [OCP.CBFData.cost, P, u, intervalIntegral.integral_const]
 
+/-- OCP-010. The quadratic attains its minimum at the nonzero target 1. -/
+theorem target_minimum (z : ℝ) : D.V 1 ≤ D.V z := by
+  rw [D.V_eq_zero_iff.mpr (show (1 : ℝ) = P.target from rfl)]
+  exact OCP.CBFData.V_nonneg D z
+
 end
 
 end OptimalControlTests

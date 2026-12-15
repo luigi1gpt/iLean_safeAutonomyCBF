@@ -94,7 +94,7 @@
 - [x] 形式化式 (2.17)–(2.20) 的[原 OCP](../ILeanSafeAutonomyCBF/OptimalControl/Problem.lean)、[输入盒](../ILeanSafeAutonomyCBF/Constraints/InputBox.lean)、[两条仿射约束](../ILeanSafeAutonomyCBF/Constraints/BarrierRows.lean)与[含松弛的 OCP-CBF](../ILeanSafeAutonomyCBF/OptimalControl/CBF.lean)，证明[轨迹及问题层面的可行性关系](../ILeanSafeAutonomyCBF/OptimalControl/Feasibility.lean)。
 - [x] 形式化式 (2.21) 的[逐点决策与最优解](../ILeanSafeAutonomyCBF/Optimization/QuadraticProgram.lean)，证明可行的 $(u,\delta_r)$ 给出满足输入界、CBF 行和松弛 CLF 行的[同一个输入](../ILeanSafeAutonomyCBF/Synthesis/CBFQP.lean)。
 - [x] 将[可行反馈](../ILeanSafeAutonomyCBF/Synthesis/FeedbackSafety.lean)接入定理 2.1，证明[松弛 CLF 估计](../ILeanSafeAutonomyCBF/CLF/Relaxed.lean)、[零松弛特例与常目标跟踪](../ILeanSafeAutonomyCBF/CLF/Tracking.lean)及[同一解的安全与收敛](../ILeanSafeAutonomyCBF/Synthesis/FeedbackTracking.lean)。
-- [x] 形式化[采样时刻、零阶保持和分段解](../ILeanSafeAutonomyCBF/SampledData/Schedule.lean)，证明[时间覆盖与区间安全拼接](../ILeanSafeAutonomyCBF/SampledData/IntervalSafety.lean)和[保持期间的安全判据](../ILeanSafeAutonomyCBF/Synthesis/HeldCBF.lean)。验证[精确周期界和两秒保持反例](../Tests/Counterexamples/SampledData.lean)。
+- [x] 形式化[采样时刻、零阶保持和分段解](../ILeanSafeAutonomyCBF/SampledData/Schedule.lean)，证明[时间覆盖与区间安全拼接](../ILeanSafeAutonomyCBF/SampledData/IntervalSafety.lean)和[保持期间的安全判据](../ILeanSafeAutonomyCBF/Synthesis/HeldCBF.lean)。验证[精确周期界](../Examples/SampledIntegrator.lean#L180)和[两秒保持反例](../Tests/Counterexamples/SampledData.lean#L123)。
 
 **已完成的点态检验**　原书第 2.5.2 节（印刷第 17 页，PDF 第 34 页）讨论了约束冲突。项目在 $u\in[-1,1]$ 上分别用 $u=1$ 和 $u=0$ 满足 $u\ge1$ 和 $u\le0$。共同输入会导致 $1\le0$。[反例五](Assumptions.md#joint)解释量词差异，[调用测试](../Tests/JointFeasibility.lean)覆盖共同边界点、空指标族和空输入集。
 
@@ -104,15 +104,19 @@
 
 **连续反馈检验**　[反馈回归测试](../Tests/FeedbackSafety.lean)检验安全集交集及零松弛下的定理 2.2 估计。[非零目标示例](../Tests/RelaxedCLF.lean)验证沿轨迹的松弛量趋零可推出跟踪。[反例十三至十五](Assumptions.md#feedback)说明即使存在零松弛的安全控制，逐点最优控制仍可能使误差持续存在。
 
+**逐点与全程最优性**　[反例十五](Assumptions.md#horizon-cost)在相同初值和时域下核对两条轨迹的可行性与可积性。[两组严格代价比较](../Tests/Counterexamples/OptimalRelaxation.lean#L366)证明式 (2.21) 的唯一最优反馈在式 (2.17) 和 (2.20) 下均非全程最优。
+
 **唯一性与反馈正则性**　[反例三十](Assumptions.md#jumping-feedback)使用原书式 (2.21) 的数据接口。[QP-010](TheoremIndex.md#qp-010) 在每个状态给出唯一最优决策，[FB-001](TheoremIndex.md#fb-001) 给出可行性，但[所有可行反馈都会跳变](../Tests/Counterexamples/JumpingFeedback.lean#L242)。[FB-002](TheoremIndex.md#fb-002) 要求的正则性须另证。
 
 **松弛估计的时间方向**　[函数值界](TheoremIndex.md#rclf-003)和[跟踪误差界](TheoremIndex.md#rclf-006)都须先证 $a\le t$。[正向与单点调用](../Tests/Counterexamples/ReversedInterval.lean#L45)覆盖 $a<t$ 与 $a=t$。[反例二十五](Assumptions.md#time-order)验证去掉该前提会使两条估计同时失效。
 
 **区间与采样检验**　[区间不变性](../ILeanSafeAutonomyCBF/Invariance/Interval.lean)区分有限区间与半轴解。[反例十六](../Tests/Interval.lean)检验延拓假设。[标量保号引理](../ILeanSafeAutonomyCBF/Foundations/Nonnegative.lean)已推广到任意起点，[CBF-006](TheoremIndex.md#cbf-006) 由式 (2.20) 与保持控制共同使用。[切换与时钟测试](../Tests/SampledData.lean)验证状态连续、导数可跳变、行值裕度和有限时间聚积。
 
+**独立下游验证**　[采样水箱](LibraryUsage.md#tank-sampled)只从总入口调用第 2.5 节的约束、优化与采样接口。[保持输入对应最近一次采样的最优解](../integration/Downstream/Tank.lean#L208)。首段内部的 CBF 行取负值，水位仍由[分段安全证明](../integration/Downstream/Tank.lean#L187)保证非负。
+
 **验收边界**　式 (2.21) 的逐点存在唯一性、所选控制的正则性、解的存在性和采样间安全分别核对。已完成第 2.5 节五项验收。下一采样点仍可行归入 9，具体事件触发机制的时间覆盖归入 11。
 
-**项目检验**　单积分器 $\dot x=u$ 取 $U=\mathbb R$、$b(x)=x$，周期采样并保持 $u_k=-x(t_k)$。对每个非负初值全程安全的[充要条件](../Tests/Counterexamples/SampledData.lean#L160)是 $0<T\le1$。在 $U=[-1,1]$、$x(0)=1$、$T=2$ 时，首段在 $3/2$ 秒已经越界。更换障碍函数后，还可让每个采样状态安全且每次 CBF 行严格为正，段内仍越界。见[反例十七至十九与证明范围](Assumptions.md#sampled)。
+**项目检验**　单积分器 $\dot x=u$ 取 $U=\mathbb R$、$b(x)=x$，周期采样并保持 $u_k=-x(t_k)$。对全部非负初值统一保证安全的[充要条件](../Examples/SampledIntegrator.lean#L180)是 $0<T\le1$。若只从零出发，任意正周期下[状态恒为零](../Examples/SampledIntegrator.lean#L130)。在 $U=[-1,1]$、$x(0)=1$、$T=2$ 时，首段在 $3/2$ 秒已经越界。更换障碍函数后，还可让每个采样状态安全且每次 CBF 行严格为正，段内仍越界。见[反例十七至十九与证明范围](Assumptions.md#sampled)。
 
 ## 第 3 章 · 高阶安全性
 
