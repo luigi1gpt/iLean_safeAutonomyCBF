@@ -26,6 +26,14 @@
 - 增加[有限分段 OCP 和 OCP-CBF](docs/Assumptions.md#piecewise)，保留原有经典接口。登记 `SD-021` 至 `SD-024`、`DYN-004` 和 `OCP-013` 至 `OCP-025`，涵盖有限安全、切换速度匹配、两种可积性与代价加和。
 - 新增[反例二十四](Tests/Counterexamples/Piecewise.lean#L171)，同时验证[输入跳变但速度匹配的正例](Tests/Piecewise.lean#L102)和[非零终端罚与松弛罚](Tests/PiecewiseCost.lean#L101)。[第 2 章整改](docs/Chapter2Remediation.md#p1)的四项 P1 已验收。
 
+- 修正 [RCLF-003](docs/TheoremIndex.md#rclf-003) 和 [RCLF-006](docs/TheoremIndex.md#rclf-006) 的索引，显式列出 $a\le t$，保留 Lean 声明和证明。新增[反例二十五](Tests/Counterexamples/ReversedInterval.lean#L63)及正向、单点区间调用测试。
+
+- 新增 [CBF-007 至 CBF-010](docs/Assumptions.md#violation)，验证式 (2.9)–(2.10) 的障碍违反量衰减，以及误差界或紧集条件下的距离收敛。[反例二十六](Tests/Counterexamples/BarrierDistance.lean#L90)给出距离恒为一的轨迹，[反例二十七](Tests/Counterexamples/AsymptoticEntry.lean#L65)给出距离指数趋零却从未进入的轨迹。
+
+- 新增 [CBF-011 与 CLF-005](docs/Assumptions.md#attainment)，从紧输入集上的函数证书取得满足单行约束的输入。QP-008 复用 CBF-011，原接口和紧性条件不变。新增[闭非紧反例二十八、二十九](Tests/Counterexamples/Unattained.lean)及[紧盒对照](Tests/Attainment.lean)。
+
+- 新增[反例三十](docs/Assumptions.md#jumping-feedback)。通过二维欧氏输入盒和式 (2.21) 的实际接口，证明每个状态都有唯一最优解，任何可行反馈仍会在安全集内部跳变。另证所选最优反馈下的闭环前向完备且安全。QP-010 和 FB-002 的声明保持不变。
+
 ## v0.1.0 · 2026-12-15
 
 首个基础理论库版本。Lean 4 与 Mathlib 均锁定在 `v4.37.0-rc2`。使用 `import ILeanSafeAutonomyCBF` 访问公开结果。

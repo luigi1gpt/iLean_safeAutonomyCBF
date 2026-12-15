@@ -14,7 +14,9 @@
 
 * [组合示例](../Examples/SafeAndConvergent.lean)在同一解上证明安全与收敛。[单积分器](../Examples/SingleIntegrator.lean)给出具体系统，[第 2 章测试](../Tests/Chapter2.lean)核对两者的组合。
 * [式 (2.6) 的正则边界判据](../ILeanSafeAutonomyCBF/Invariance/Nagumo.lean)分别给出[自治场](TheoremIndex.md#inv-016)和[时变场](TheoremIndex.md#inv-015)的充要条件。[调用测试](../Tests/Nagumo.lean)与[反例二十、二十一](Assumptions.md#nagumo)检验正则性、可解性和起始时刻。
+* [式 (2.9)–(2.10)](Assumptions.md#violation)从标量不等式得到[违反量的指数界](TheoremIndex.md#cbf-007)和[正衰减率下的极限](TheoremIndex.md#cbf-008)。由[误差界](TheoremIndex.md#cbf-009)或[紧集条件](TheoremIndex.md#cbf-010)可推出距离趋零。[反例二十六](Assumptions.md#violation-far)和[反例二十七](Assumptions.md#asymptotic-entry)区分违反量趋零、距离趋零和有限时间进入。
 * [式 (2.11) 的状态约束](Assumptions.md#state-domain)有两种证明路径，可由 [INV-017](TheoremIndex.md#inv-017) 传递安全集的包含关系，也可由 [INV-002](TheoremIndex.md#inv-002) 合并同一闭环的两个不变集。[有界域检验](../Tests/StateDomain.lean)和[越界反例](../Tests/Counterexamples/StateDomain.lean#L45)覆盖不同的初值要求。
+* [式 (2.13)、(2.16) 与实际输入](Assumptions.md#attainment)补充紧输入集上的 [CBF 最大值](TheoremIndex.md#cbf-011)和 [CLF 最小值](TheoremIndex.md#clf-005)。[反例二十八、二十九](../Tests/Counterexamples/Unattained.lean)和[紧盒对照](../Tests/Attainment.lean)说明闭性、确界和可行输入之间的关系。[QP-008](TheoremIndex.md#qp-008) 复用前一条定理。
 * [有限分段 OCP](Assumptions.md#piecewise)衔接式 (2.17)–(2.20) 与采样执行。已验证[有限前缀安全](TheoremIndex.md#ocp-015)、[转换为经典解的充要条件](TheoremIndex.md#ocp-018)、[两种代价](../Tests/PiecewiseCost.lean#L101)与[折点反例](../Tests/Counterexamples/Piecewise.lean#L171)。
 * [交集定理](../ILeanSafeAutonomyCBF/Invariance/Intersection.lean)适用于同一闭环下分别前向不变的集合。[调用测试](../Tests/Intersection.lean)覆盖二元交集和指标族。[交集反例](../Tests/Counterexamples/Intersection.lean)排除了只在交集上检查输入的弱化。
 * [有界输入反例](../Tests/Counterexamples/BoundedCLF.lean)给出一个能满足放宽后的不等式、却无法满足指定下降条件的状态。
@@ -101,6 +103,10 @@
 **逐点优化检验**　印刷第 16 页，PDF 第 33 页。[QP-002](TheoremIndex.md#qp-002) 给出可行性充要条件，[OPT-010](TheoremIndex.md#opt-010) 给出正权重下的最优松弛公式。[输入盒几何](../ILeanSafeAutonomyCBF/Constraints/InputGeometry.lean)与[平方代价性质](../ILeanSafeAutonomyCBF/Optimization/QuadraticCost.lean)支撑存在唯一性证明。[单积分器](../Tests/Pointwise.lean)验证唯一最优决策 $(-4/5,2/5)$。[反例十至十二](Assumptions.md#pointwise)检验硬约束冲突、零权重以及严格递增的跳跃代价。
 
 **连续反馈检验**　[反馈回归测试](../Tests/FeedbackSafety.lean)检验安全集交集及零松弛下的定理 2.2 估计。[非零目标示例](../Tests/RelaxedCLF.lean)验证沿轨迹的松弛量趋零可推出跟踪。[反例十三至十五](Assumptions.md#feedback)说明即使存在零松弛的安全控制，逐点最优控制仍可能使误差持续存在。
+
+**唯一性与反馈正则性**　[反例三十](Assumptions.md#jumping-feedback)使用原书式 (2.21) 的数据接口。[QP-010](TheoremIndex.md#qp-010) 在每个状态给出唯一最优决策，[FB-001](TheoremIndex.md#fb-001) 给出可行性，但[所有可行反馈都会跳变](../Tests/Counterexamples/JumpingFeedback.lean#L242)。[FB-002](TheoremIndex.md#fb-002) 要求的正则性须另证。
+
+**松弛估计的时间方向**　[函数值界](TheoremIndex.md#rclf-003)和[跟踪误差界](TheoremIndex.md#rclf-006)都须先证 $a\le t$。[正向与单点调用](../Tests/Counterexamples/ReversedInterval.lean#L45)覆盖 $a<t$ 与 $a=t$。[反例二十五](Assumptions.md#time-order)验证去掉该前提会使两条估计同时失效。
 
 **区间与采样检验**　[区间不变性](../ILeanSafeAutonomyCBF/Invariance/Interval.lean)区分有限区间与半轴解。[反例十六](../Tests/Interval.lean)检验延拓假设。[标量保号引理](../ILeanSafeAutonomyCBF/Foundations/Nonnegative.lean)已推广到任意起点，[CBF-006](TheoremIndex.md#cbf-006) 由式 (2.20) 与保持控制共同使用。[切换与时钟测试](../Tests/SampledData.lean)验证状态连续、导数可跳变、行值裕度和有限时间聚积。
 

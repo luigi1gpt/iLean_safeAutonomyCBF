@@ -4,7 +4,7 @@
 
 使用定理前，先对照这里的量词、输入集和解的时间域，再核对链接中的 Lean 声明。页码按[原书清单](BookMap.md)计，PDF 从封面起算。反例检验特定的弱化或推广，不能据此断言原书在所有解释下都有误。
 
-[式 (2.6) 与反例二十、二十一](#nagumo) · [式 (2.11) 的状态域与反例二十二、二十三](#state-domain) · [有限分段 OCP 与反例二十四](#piecewise)
+[式 (2.6) 与反例二十、二十一](#nagumo) · [式 (2.11) 的状态域与反例二十二、二十三](#state-domain) · [有限分段 OCP 与反例二十四](#piecewise) · [松弛估计的时间方向与反例二十五](#time-order) · [式 (2.9)–(2.10) 与反例二十六、二十七](#violation) · [输入极值与反例二十八、二十九](#attainment) · [逐点唯一性与反例三十](#jumping-feedback)
 
 ## 定义与项目约定
 
@@ -29,7 +29,7 @@
 | 函数的极值条件 | 对所有 $x\in C$，$\sup_{u\in U} B(x,u)\ge0$ | 对所有 $x$，$\inf_{u\in U} D(x,u)\le0$ |
 | 实际选出的输入 | `u ∈ S.safeInputs b α x` 要求 $u\in U$ 且 $B(x,u)\ge0$ | `u ∈ S.clfInputs V c₃ x` 要求 $u\in U$ 且同一 $c_3$ 下 $D(x,u)\le0$ |
 
-两项极值都在 `EReal` 上计算，空集的上、下确界分别为 $-\infty$ 和 $+\infty$。仅有极值条件不能认定极值可取，也不能说明给定控制器已选出符合要求的输入。
+两项极值都在 `EReal` 上计算，空集的上、下确界分别为 $-\infty$ 和 $+\infty$。仅有极值条件不能认定极值可取，也不能说明给定控制器已选出符合要求的输入。见[紧集取值定理与闭非紧反例](#attainment)。
 
 <a id="thm21"></a>
 
@@ -200,7 +200,7 @@ $$
 ### 可行性与 QP 表示
 
 1. [同一输入判据](TheoremIndex.md#qp-001)展开三个约束。只要 $u\in H_x$，就能取 $\delta=R_x(u)$。反方向直接保留 $u$。因此 [QP-002](TheoremIndex.md#qp-002) 给出 $F_x\ne\varnothing\iff H_x\ne\varnothing$。这里沿用原式的自由实值松弛，若另加松弛上界就需重新检查。
-2. [QP-008](TheoremIndex.md#qp-008) 进一步证明，若输入盒紧，$b,\alpha$ 满足定义 2.3 且当前状态安全，则必有可行决策。定义 2.3 的上确界条件排除了空输入集。$B_x$ 关于 $u$ 连续，因此在紧盒上取得最大值。这个最大值非负，相应输入即可作为见证。
+2. [QP-008](TheoremIndex.md#qp-008) 进一步证明，若输入盒紧，$b,\alpha$ 满足定义 2.3 且当前状态安全，则必有可行决策。[CBF-011](TheoremIndex.md#cbf-011) 给出取到非负最大值的安全输入，再用 [QP-002](TheoremIndex.md#qp-002) 选择松弛量。
 3. [QP-005](TheoremIndex.md#qp-005) 将两条控制约束写成 $-L_gb(x)u\le L_fb(x)+\alpha(b(x))$ 和 $L_gV(x)u-\delta\le-L_fV(x)-\epsilon V(x)$。每个输入坐标再贡献两行。对 $q$ 个坐标，`Option ι × Bool` 索引 $2q+2$ 条仿射行，取交集得到凸可行域。即使控制代价非凸，该结论仍成立。
 4. [QP-007](TheoremIndex.md#qp-007) 要求输入空间有限维、坐标指标有限，且 $u\mapsto\mathcal C(\lVert u\rVert)$ 可以表示为 $A(u,u)+\ell(u)+c$。这里 $A$ 是连续双线性型，$\ell$ 是连续线性泛函。加入 $p_t\delta^2$ 后仍为二次目标。判断二次性时应检查关于 **$u$** 的复合函数。单看标量函数 $\mathcal C$ 的次数可能遗漏范数带来的非线性。
 
@@ -227,7 +227,7 @@ aJ_x(z)+bJ_x(w)-J_x(az+bw)
 =ab\bigl(\lVert u-v\rVert^2+p_t(\delta-\eta)^2\bigr).
 $$
 
-当 $p_t>0$ 且 $z\ne w$ 时右端严格为正。若有两个不同最优决策，取其中点便能得到代价更小的可行点。结合存在性得到 [QP-010](TheoremIndex.md#qp-010)。证明直接计算两个分量的差值，避免对积空间默认范数作额外假定。
+当 $p_t>0$ 且 $z\ne w$ 时右端严格为正。若有两个不同最优决策，取其中点便能得到代价更小的可行点。结合存在性得到 [QP-010](TheoremIndex.md#qp-010)。证明直接计算两个分量的差值，避免对积空间默认范数作额外假定。固定状态下的唯一性不保证最优输入随状态连续，见[反例三十](#jumping-feedback)。
 
 ### 正例 · 单积分器的唯一最优决策
 
@@ -282,7 +282,7 @@ $$
 
 `OptimalFeedback` 要求同一组决策在每个这样的点达到最小代价。[FB-001](TheoremIndex.md#fb-001) 从最优性提取可行性。每个状态都有唯一最优解时，仍需单独检查所选控制律的正则性。
 
-1. **安全性**。假设 $b$ 与当前的 $\alpha$ 满足 `IsCBFWith`，实际控制律 $k$ 关于时间和状态局部 Lipschitz。可行性在整个 $C$ 上给出 $k(t,z)\in U$ 和 $B_z(k(t,z))\ge0$。由定理 2.1 的反馈版本得到 [FB-002](TheoremIndex.md#fb-002)。这里不需要最优性、松弛上界或 $\delta$ 的连续性。若有多条约束，[FB-004](TheoremIndex.md#fb-004) 要求同一系统与同一控制律在各自的整个安全集上可行，松弛函数可以不同。
+1. **安全性**。假设 $b$ 与当前的 $\alpha$ 满足 `IsCBFWith`，实际控制律 $k$ 关于时间和状态局部 Lipschitz。可行性在整个 $C$ 上给出 $k(t,z)\in U$ 和 $B_z(k(t,z))\ge0$。由定理 2.1 的反馈版本得到 [FB-002](TheoremIndex.md#fb-002)。这里不需要最优性、松弛上界或 $\delta$ 的连续性。实际输入的正则性需独立核实，见[反例三十](#jumping-feedback)。若有多条约束，[FB-004](TheoremIndex.md#fb-004) 要求同一系统与同一控制律在各自的整个安全集上可行，松弛函数可以不同。
 2. **沿解取值**。给定一条定义在 $[0,\infty)$ 上、从 $C$ 出发的闭环解 $x$，先由前向不变性得到 $x(t)\in C$，再用 [FB-003](TheoremIndex.md#fb-003) 代入 $z=x(t)$。这一步使松弛 CLF 行对全部 $t\ge0$ 成立，避免预先假设要证明的安全性。前向不变性本身不构造全局解。若需要每个初值都有全局解，应另证 `IsForwardComplete`。
 3. **衔接两种时域**。[`RelaxedAlong`](../ILeanSafeAutonomyCBF/CLF/Relaxed.lean) 在同一时间集上记录 $V$ 一阶连续可微、$\epsilon>0$、解方程、输入合法性和实际输入的松弛 CLF 行。[OCP-012](TheoremIndex.md#ocp-012) 从式 (2.20) 的可行解得到 $[0,T]$ 上的结论。[FB-005](TheoremIndex.md#fb-005) 从上述反馈与全局解得到 $[0,\infty)$ 上的结论。关于无穷远的结论需要无穷时域。
 
@@ -301,7 +301,7 @@ v(t)\le e^{-\epsilon(t-a)}v(a)
        +\frac M\epsilon\left(1-e^{-\epsilon(t-a)}\right).
 $$
 
-这里使用区间内导数，允许端点和 $a=t$。标量估计中的 $M$ 可为任意实数。若 $c_1>0$ 且 $c_1\lVert x(t)-K\rVert^2\le v(t)$，把右端除以 $c_1$ 再开平方即为[误差上界](TheoremIndex.md#rclf-006)。
+这里使用区间内导数，允许端点和 $a=t$。区间包含关系不能代替 $a\le t$，见[反例二十五](#time-order)。标量估计中的 $M$ 可为任意实数。若 $c_1>0$ 且 $c_1\lVert x(t)-K\rVert^2\le v(t)$，把右端除以 $c_1$ 再开平方即为[误差上界](TheoremIndex.md#rclf-006)。
 
 当 $d\equiv0$，取 $M=0$。再用 $v(a)\le c_2\lVert x(a)-K\rVert^2$、$c_2>0$，得到 [RCLF-007](TheoremIndex.md#rclf-007)
 
@@ -598,6 +598,210 @@ $$
 - 第一段的 CBF 行取值为 $1-t\ge0$。令 $q=1-t\in[0,1]$，CLF 行取值为 $q^2-2q\le0$。第二段两行分别为 $1$ 和 $0$。[两种分段可行性](../Tests/Counterexamples/Piecewise.lean#L121)均成立。取 $L(r)=r$ 和 $w=1$，[两个代价](../Tests/Counterexamples/Piecewise.lean#L192)均可积且等于 $1$。
 - [终点检验](../Tests/Counterexamples/Piecewise.lean#L138)故意在未执行的第三段填入输入 $7$ 与状态 $99$。$t=2$ 仍取第二段的 $u=0$ 和 $x=1$，没有额外的输入或衔接义务。
 - [左导数为 $-1$，右导数为 $0$](../Tests/Counterexamples/Piecewise.lean#L147)。因此对任意向量场，同一条拼接轨迹都不能成为整段经典解。即使更换输入和松弛也无济于事。[另一条轨迹](../Tests/Counterexamples/Piecewise.lean#L104)取 $x\equiv2$、$u\equiv0$、$\delta\equiv1$，证明这两个经典问题仍各自可行。
+
+<a id="time-order"></a>
+
+## 第 2.5 节补充 · 松弛 CLF 估计的时间方向
+
+### 反例二十五 · 交换起点和终点后，两条上界都可能失效
+
+[函数值界 RCLF-003](TheoremIndex.md#rclf-003) 和[跟踪误差界 RCLF-006](TheoremIndex.md#rclf-006) 都要求 $a\le t$。设解的时间域为 $I$。在 Lean 中，`Set.Icc a t` 表示满足 $a\le s\le t$ 的时刻集合。若 $a>t$，它是空集，因此 $[a,t]\subseteq I$ 和 $\forall s\in[a,t],\ \delta(s)\le M$ 都成立，不能由这两个条件推出时间次序。
+
+[沿解证明](../Tests/Counterexamples/ReversedInterval.lean#L24)采用单积分器 $\dot x=u$、反馈 $u=-x$、解 $x(s)=e^{-s}$，取 $I=[0,\infty)$、$V(z)=z^2$、$c=c_1=1$、目标 $K=0$、$\delta\equiv0$ 和 $M=0$。此时 $v(s)=e^{-2s}$，在整个半轴上都有 $v'(s)+v(s)=-e^{-2s}\le0$，且 $\lVert x(s)-K\rVert^2=v(s)$。两个时刻都属于解的时间域，松弛上界在整个半轴上也成立。
+
+取 $a=1,t=0$。[形式化计算](../Tests/Counterexamples/ReversedInterval.lean#L57)给出的函数值估计右端为 $e^{-(0-1)}e^{-2}=e^{-1}$。若删去时间次序条件，将分别得到
+
+$$
+1=v(0)\le e^{-1}<1,\qquad
+1=\lVert x(0)-K\rVert\le\sqrt{e^{-1}}<1.
+$$
+
+[反向检验](../Tests/Counterexamples/ReversedInterval.lean#L63)同时否定这两个上界。证明中积分因子给出的辅助函数随时间非增，倒换起点和终点就无法沿用原来的不等号方向。[正向和单点检验](../Tests/Counterexamples/ReversedInterval.lean#L45)直接调用两条原定理，覆盖 $a<t$ 和 $a=t$。当 $a=t$ 时，函数值界退化为等式，跟踪界由终点的二次下界给出。
+
+<a id="violation"></a>
+
+## 式 (2.9)–(2.10) · 障碍违反量、集合距离与有限时间进入
+
+原书印刷第 10 页，PDF 第 27 页。设 $C=\{z:b(z)\ge0\}$，沿给定轨迹记 $y(t)=b(x(t))$。区分三个问题。
+
+| 问题 | 数学表述 | 足够的证据 |
+| --- | --- | --- |
+| 违反量是否趋零 | $D_b(x(t))\to0$，其中 $D_b(z)=\max(0,-b(z))$ | [正衰减率和沿解不等式](TheoremIndex.md#cbf-008) |
+| 轨迹是否接近安全集 | $d(x(t),C)\to0$ | 在上一行基础上再证[误差界](TheoremIndex.md#cbf-009)或[紧集条件](TheoremIndex.md#cbf-010) |
+| 是否在有限时间进入 | $\exists T\ge a,\ x(T)\in C$ | 需要保证某个有限时刻实际达到安全阈值。单靠前两行不足，见[反例二十七](#asymptotic-entry) |
+
+### 对有符号函数使用积分因子
+
+在整个 $[a,\infty)$ 上，假设 $y$ 有域内导数且 $y'(s)+c\,y(s)\ge0$，包括 $x(s)\notin C$ 的时刻。令 $v=-y$，则 $v'+cv\le0$。[FND-003](TheoremIndex.md#fnd-003) 给出 $v(t)\le e^{-c(t-a)}v(a)$。因指数因子为正，在不等式两边取正部即可得到 [CBF-007](TheoremIndex.md#cbf-007) 的估计
+
+$$
+0\le D_b(x(t))\le e^{-c(t-a)}D_b(x(a)),\qquad t\ge a.
+$$
+
+这里 $-b$ 在安全集内可以为负，不能直接当作到集合的距离。证明不需要 $D_b\circ x$ 在过零点可微，见[穿过边界的测试](../Tests/Counterexamples/AsymptoticEntry.lean#L78)。若初值安全，右端恒为零。若初值不安全且 $c>0$，右端趋零。仅在安全集上验证输入选择的[定理 2.1](TheoremIndex.md#cbf-001)没有给出集外的微分不等式。
+
+<a id="violation-far"></a>
+
+### 反例二十六 · 违反量趋零，到安全集及其边界的距离恒为一
+
+在欧氏平面取 $\dot\xi=1,\ \dot\eta=0$，$b(\xi,\eta)=-\eta e^{-\xi}$。从 $(0,1)$ 出发的[解](../Tests/Counterexamples/BarrierDistance.lean#L35)是 $x(t)=(t,1)$。因指数因子严格为正，$C=\{\eta\le0\}$，[拓扑边界](../Tests/Counterexamples/BarrierDistance.lean#L58)为 $\{\eta=0\}$。沿解有
+
+$$
+y(t)=-e^{-t},\qquad y'(t)+y(t)=0,\qquad D_b(x(t))=e^{-t}\longrightarrow0.
+$$
+
+任取 $z=(\xi,\eta)\in C$，欧氏距离至少为 $1-\eta\ge1$。点 $(t,0)$ 同时属于 $C$ 和 $\partial C$，到它的距离恰为 $1$。由[两个距离等式](../Tests/Counterexamples/BarrierDistance.lean#L80)得到
+
+$$
+d(x(t),C)=d(x(t),\partial C)=1.
+$$
+
+[Lean 证明](../Tests/Counterexamples/BarrierDistance.lean#L90)验证了光滑性、解、导数、违反量极限及两个距离均不趋零。轨迹沿水平方向远去，竖直偏差保持不变，定义函数中的因子 $e^{-\xi}$ 却不断减小。这个例子排除了由线性衰减直接推出集合吸引的推断。它从集外出发，与安全初值的前向不变性相容。
+
+### 两种足以推出距离趋零的附加条件
+
+1. **沿轨迹的统一误差界。** 假设 $C$ 非空。给定一个在零点连续且 $\omega(0)=0$ 的固定函数。若对所有充分大的 $t$ 都有 $d(x(t),C)\le\omega(D_b(x(t)))$，由夹逼得到距离趋零。例如 $m\,d(x(t),C)\le D_b(x(t))$ 且 $m>0$ 时可取 $\omega(r)=r/m$。若该界自 $a$ 起成立，距离上界为 $e^{-c(t-a)}D_b(x(a))/m$。仅由 $b$ 为 $L$-Lipschitz 得到的 $D_b(z)\le Ld(z,C)$ 方向相反。[CBF-009](TheoremIndex.md#cbf-009) 使用实值 `Metric.infDist`，Mathlib 约定其对空集为零，几何解释须单独核对非空性。
+2. **轨迹最终留在紧集内。** 假设存在紧集 $K$，对所有充分大的 $t$ 有 $x(t)\in K$，且 $b$ 在 $K$ 上连续。$D_b$ 在 $K$ 取得最小值，该值只能为零，因此 $K\cap C$ 非空。对任意 $\epsilon>0$，$K$ 内满足 $d(z,C)\ge\epsilon$ 的点构成紧集。若非空，则其上 $D_b$ 的最小值严格为正，与轨迹上违反量趋零合用可知轨迹最终避开该集。若为空，距离界已成立。[CBF-010](TheoremIndex.md#cbf-010) 同时证明了安全点存在和距离趋零，未给出统一速率。
+
+两条结论控制到 $C$ 的距离。若轨迹进入内部，距离可以为零而到边界的距离为正。若想在单个时刻从距离为零反推成员关系，还需集合闭且非空，例如 $b$ 连续且 $C$ 非空。
+
+<a id="asymptotic-entry"></a>
+
+### 反例二十七 · 距离指数趋零，仍无有限进入时刻
+
+取 $\dot x=-x$、$b(z)=z$、$C=[0,\infty)$ 和 $x(0)=-1$。沿[解](../Tests/Counterexamples/AsymptoticEntry.lean#L20) $x(t)=-e^{-t}$，式 (2.9) 在 $c=1$ 时取等号，且
+
+$$
+d(x(t),C)=D_b(x(t))=e^{-t}>0\qquad(t\ge0).
+$$
+
+[误差界](../Tests/Counterexamples/AsymptoticEntry.lean#L28)可取 $\omega(r)=r$，[紧集](../Tests/Counterexamples/AsymptoticEntry.lean#L56)可取 $[-1,0]$。两个充分条件都成立，轨迹却[从未进入安全集](../Tests/Counterexamples/AsymptoticEntry.lean#L65)。紧集中的安全点 $0$ 是极限点。
+
+**有限时间条件举例（数学说明）**　若 $y(a)<0$，进入前始终有 $y'\ge\kappa>0$，且轨迹存在至 $T=a+D_b(x(a))/\kappa$，则最迟在 $T$ 进入。否则在 $[a,T]$ 上由中值定理得到 $y(T)\ge y(a)+\kappa(T-a)=0$，矛盾。此处要求区间连续和内部可微。进入后能否一直安全，还要从进入时刻验证保持条件。该时间界和原书另提的分数次幂条件不在本次机证范围内。
+
+<a id="attainment"></a>
+
+## 式 (2.13) 与 (2.16) · 极值条件何时给出实际输入
+
+定义 2.3 和定义 2.4 分别见原书印刷第 11、13 页，PDF 第 28、30 页。固定状态 $x$，将两行写成
+
+$$
+B_x(u)=L_fb(x)+L_gb(x)u+\alpha(b(x)),\qquad
+D_x(u)=L_fV(x)+L_gV(x)u+c_3 V(x).
+$$
+
+要选出安全输入，需找到 $u\in U$ 使 $B_x(u)\ge0$。要选出硬 CLF 输入，需找到 $u\in U$ 使 $D_x(u)\le0$。若上确界严格大于零或下确界严格小于零，由确界的定义，分别可找到满足严格不等式的输入。困难在于确界刚好等于零，此时必须有某个允许输入实际取到零，才能满足相应的非严格不等式。
+
+### 共同的闭非紧输入集
+
+[审查报告第 9 页](第2章_CBF理论库只读审查报告_54b307b.pdf)取
+
+$$
+U=\{(a,c)\in\mathbb R^2:a\ge0,\ c\ge0,\ ac\ge1\},
+\qquad \dot x=-x-a.
+$$
+
+三个连续不等式给出[闭性](../Tests/Counterexamples/Unattained.lean#L25)。对每个 $s>0$，[输入 $(s,1/s)$](../Tests/Counterexamples/Unattained.lean#L30) 都属于 $U$，但每个允许输入都有 $a>0$。若 $U$ 紧，连续投影 $(a,c)\mapsto a$ 将取到正的最小值 $m$。取 $s=m/2$ 即产生矛盾，故 [$U$ 非紧](../Tests/Counterexamples/Unattained.lean#L43)。这里 $s\downarrow0$ 时第二坐标趋向无穷大，输入在平面内没有相应的有限极限点。输入集的闭性与第一坐标取值范围 $(0,\infty)$ 并不矛盾。
+
+[系统定义](../Tests/Counterexamples/Unattained.lean#L49)取 $f(x)=-x$ 和常值输入映射 $g(x)(a,c)=-a$。[极限证明](../Tests/Counterexamples/Unattained.lean#L69)在扩展实数中沿 $s\downarrow0$ 证明 $ks\to0$，相当于可取见证序列 $(1/n,n)$，$n\ge1$。以下两例在同一系统上分别验证两条定义。
+
+<a id="unattained-cbf"></a>
+
+### 反例二十八 · CBF 上确界为零，安全输入集为空
+
+取 $b(x)=x$ 和 $\alpha(r)=r$，则安全集为 $C=[0,\infty)$。边界处 $L_gb=(-1,0)\ne0$。对所有 $x\in C$ 和所有允许输入，
+
+$$
+B_x(a,c)=-x-a+x=-a<0,\qquad
+\sup_{u\in U}B_x(u)=0.
+$$
+
+每个行值都小于零，给出上确界的上界。令 $a=s$ 时行值 $-s$ 趋零，给出反向界。Lean 验证了[完整的定义 2.3 证书](../Tests/Counterexamples/Unattained.lean#L87)，并证明[每个安全状态的 `safeInputs` 都是空集](../Tests/Counterexamples/Unattained.lean#L95)。这排除了从定义 2.3 直接推导安全输入存在的做法。定理 2.1 中关于实际输入的假设在本例无法满足。
+
+<a id="unattained-clf"></a>
+
+### 反例二十九 · CLF 下确界为零，负状态没有硬下降输入
+
+取 $V(x)=x^2$ 和 $(c_1,c_2,c_3)=(1,1,2)$。两条二次界都取等号。沿相同的动力学，
+
+$$
+D_x(a,c)=2x(-x-a)+2x^2=-2xa.
+$$
+
+| 状态 | 允许输入的行值 | 能否满足 $D_x\le0$ |
+| --- | --- | --- |
+| $x<0$ | 严格为正，沿 $(s,1/s)$ 趋零，下确界为零 | [没有允许输入满足](../Tests/Counterexamples/Unattained.lean#L119) |
+| $x=0$ | 恒为零 | 全部满足 |
+| $x>0$ | 严格为负 | [全部满足](../Tests/Counterexamples/Unattained.lean#L127) |
+
+因此下确界在所有状态都非正，[定义 2.4 的完整证书](../Tests/Counterexamples/Unattained.lean#L109)成立。这里固定定义中的衰减系数 $c_3=2$。[反例二](#thm22)说明给定控制器可能选错输入，本例在负状态排除了所有合格输入。负状态恰在本例的安全集之外，定义 2.4 仍须覆盖它们。
+
+### 在紧输入集上可以证明什么
+
+固定 $x$ 后，$B_x$ 和 $D_x$ 关于输入都是连续仿射函数。若 $U$ 为空，扩展实数的上确界为 $-\infty$，下确界为 $+\infty$。因此在给定安全点，CBF 证书排除了空输入集。CLF 证书在任意给定状态都排除了空输入集。再假设 $U$ 紧，由连续函数的极值定理得到
+
+- [CBF-011](TheoremIndex.md#cbf-011) 给出 $u_B\in U$，满足 $B_x(u_B)=\max_{u\in U}B_x(u)\ge0$，需要 $x\in C$。
+- [CLF-005](TheoremIndex.md#clf-005) 给出 $u_D\in U$，满足 $D_x(u_D)=\min_{u\in U}D_x(u)\le0$，允许任意 $x$。
+
+[紧盒对照](../Tests/Attainment.lean#L19)保留 $\dot x=-x-a$，将允许输入**改为**标量 $a\in[0,1]$。这改变了可行域，新增端点 $a=0$，也限制了上界。此时[安全状态的 CBF 最大值](../Tests/Attainment.lean#L56)和[负状态的 CLF 最小值](../Tests/Attainment.lean#L65)都由 $a=0$ 取得。[QP-008 的调用](../Tests/Attainment.lean#L100)还验证了式 (2.21) 在每个安全点都有可行决策。
+
+两条取值定理各自给出单个输入，不要求 $u_B=u_D$。[联合可行性](#joint)需要另外验证。[QP-008](TheoremIndex.md#qp-008) 只需一个安全输入和自由的 CLF 松弛量。逐点可行也不能直接保证存在满足正则性要求的反馈或全局解。
+
+<a id="jumping-feedback"></a>
+
+## 式 (2.21) · 逐点唯一性与反馈正则性
+
+### 反例三十 · 每个状态都有唯一最优解，反馈仍在安全集内部跳变
+
+[审查报告第 12 页](第2章_CBF理论库只读审查报告_54b307b.pdf)提出的例子检验一个具体推断。即使式 (2.21) 在每个状态都有唯一最优决策，能否直接把逐点最优输入当成 [FB-002](TheoremIndex.md#fb-002) 所要求的局部 Lipschitz 反馈？下面的例子表明，连连续性都无法保证。此例是项目对原书印刷第 16 页、PDF 第 33 页的补充检验。
+
+#### 从控制仿射系统到二次规划
+
+令状态为 $y\in\mathbb R$，输入 $u=(a,c)\in[-1,1]^2$，松弛量 $d\in\mathbb R$。取 $b(y)=y$、$\alpha(r)=r$、$V(y)=y^2$、$\epsilon=2$，目标为零。动力学为
+
+$$
+\dot y=-y-1-|y-1|+a+(y-1)c.
+$$
+
+[系统与输入盒](../Tests/Counterexamples/JumpingFeedback.lean#L24)采用 `EuclideanSpace ℝ (Fin 2)`，使 $\lVert u\rVert^2=a^2+c^2$。这一步很重要，普通乘积类型 `ℝ × ℝ` 的默认范数是最大范数。将[同一组数据](../Tests/Counterexamples/JumpingFeedback.lean#L59)代入 `D.pointwise y` 得到
+
+$$
+\begin{aligned}
+ B_y(a,c)&=\dot y+y=a+(y-1)c-1-|y-1|,\\
+ R_y(a,c)&=2y\dot y+2y^2=2yB_y(a,c),\\
+ \min_{a,c,d}\quad &a^2+c^2+d^2\\
+ \text{约束}\quad &-1\le a,c\le1,\quad B_y(a,c)\ge0,\quad R_y(a,c)\le d .
+\end{aligned}
+$$
+
+Lean 已验证[两行公式](../Tests/Counterexamples/JumpingFeedback.lean#L81)、[代价](../Tests/Counterexamples/JumpingFeedback.lean#L101)及[有限维二次规划表示](../Tests/Counterexamples/JumpingFeedback.lean#L214)，并给出[定义 2.3 的证书](../Tests/Counterexamples/JumpingFeedback.lean#L129)和[定义 2.4 的证书](../Tests/Counterexamples/JumpingFeedback.lean#L139)。在控制方向上，$L_gb=(1,y-1)$ 始终非零。
+
+#### 为什么最优输入必须跳变
+
+盒内有 $a\le1$ 和 $(y-1)c\le|y-1|$。因此 $B_y\le0$，可行性又要求 $B_y\ge0$。[两项必须同时取等](../Tests/Counterexamples/JumpingFeedback.lean#L148)，即 $a=1$ 且 $(y-1)c=|y-1|$。此时 $B_y=R_y=0$，故 $d\ge0$，最优松弛量为零。
+
+| 状态 | 可行的第二分量 $c$ | 唯一最优决策 $(a,c,d)$ | 最小代价 |
+| --- | --- | --- | --- |
+| $y<1$ | 只能取 $-1$ | $(1,-1,0)$ | $2$ |
+| $y=1$ | 任意 $c\in[-1,1]$ | $(1,0,0)$ | $1$ |
+| $y>1$ | 只能取 $1$ | $(1,1,0)$ | $2$ |
+
+[切换点之外](../Tests/Counterexamples/JumpingFeedback.lean#L161)，硬约束已唯一确定输入。[切换点上](../Tests/Counterexamples/JumpingFeedback.lean#L171)，第二分量从硬约束中消失，最小化 $c^2$ 选出 $c=0$。[显式最优解](../Tests/Counterexamples/JumpingFeedback.lean#L184)提供最优性证明。[QP-010 的调用](../Tests/Counterexamples/JumpingFeedback.lean#L198)以紧盒、逐点可行性、正罚权和平方控制代价证明整个决策对唯一。[最优解等价式](../Tests/Counterexamples/JumpingFeedback.lean#L202)将二者结合。
+
+#### 哪个假设失效，哪些结论仍成立
+
+对任意固定 $t\ge0$，任何满足 `D.FeasibleFeedback κ δ` 的控制律在安全集 $C=[0,\infty)$ 内都有
+
+$$
+\lim_{y\to1^-}\kappa(t,y)=(1,-1),\qquad
+\lim_{y\to1^+}\kappa(t,y)=(1,1).
+$$
+
+由于 $1$ 是安全集内点，两侧都只需考虑安全状态。改变 $\kappa(t,1)$ 的值、放弃最优性或增大松弛量均不能使这两个极限一致。[左右极限](../Tests/Counterexamples/JumpingFeedback.lean#L218)和[所有可行反馈的不连续性](../Tests/Counterexamples/JumpingFeedback.lean#L242)均已机证。
+
+1. [FB-001 可以调用](../Tests/Counterexamples/JumpingFeedback.lean#L211)。上表给出的最优反馈 $k$ 和零松弛确实在整个安全集上可行。
+2. [FB-002 缺少反馈正则性](../Tests/Counterexamples/JumpingFeedback.lean#L255)。CBF 证书与选择可行性均成立，实际控制律 $k$ 却不满足 `LocallyLipschitz k`。这不影响 QP-010 的固定状态结论。
+3. [闭环可以单独验证](../Tests/Counterexamples/JumpingFeedback.lean#L264)。代入最优反馈后 $B_y=0$，所以 $\dot y=-y$。虽然输入跳变，实际闭环向量场仍是线性的。由已知同一向量场的结果，[闭环前向完备且安全集前向不变](../Tests/Counterexamples/JumpingFeedback.lean#L271)。例如，任意初值的解可取 $y(t)=y(0)e^{-t}$。
 
 ## 更新规则
 

@@ -6,6 +6,8 @@
 
 | 想证明什么 | 选用哪条结果 |
 | --- | --- |
+| 上确界或下确界达标，何时能选出实际输入 | [紧集取最大值 CBF-011](#cbf-011) · [紧集取最小值 CLF-005](#clf-005) · [紧盒可行性 QP-008](#qp-008) |
+| 初值不安全时，违反量和距离会趋零吗 | [指数界 CBF-007](#cbf-007) · [违反量趋零 CBF-008](#cbf-008) · [误差界 CBF-009](#cbf-009) · [紧集条件 CBF-010](#cbf-010) |
 | 定理 2.1，闭环是否保持安全 | [状态反馈 CBF-001](#cbf-001) · [时间输入 CBF-002](#cbf-002) · [只检查零水平集 CBF-003](#cbf-003) |
 | 已有安全性，如何证明式 (2.11) 的状态约束 | [安全集包含于状态域 INV-017](#inv-017) · [同一闭环的交集 INV-002](#inv-002) · [反例](Assumptions.md#state-domain) |
 | 如何验证边界条件 | [上升方向 CBF-004](#cbf-004) · [K 类零点 CBF-005](#cbf-005) · [一般向量场 INV-004](#inv-004) |
@@ -132,6 +134,64 @@ import ILeanSafeAutonomyCBF
 | 适用限制 | 有限区间与非负半轴两种定义域均可使用。结论只涉及零点。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
+## 障碍违反量与安全集距离
+
+<a id="cbf-007"></a>
+
+### CBF-007 · 障碍违反量的指数上界
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Exponential upper bound on barrier violation |
+| 来源 | [原书第 2 章](Assumptions.md#violation)，印刷第 10 页，PDF 第 27 页，式 (2.9)–(2.10) 与 [FND-003](#fnd-003) |
+| 数学假设 | 给定 $x$ 和 $b$，在 $[a,\infty)$ 上 $b\circ x$ 有域内导数 $d(s)$，满足 $d(s)+c\,b(x(s))\ge0$，且 $a\le t$。 |
+| 数学结论 | 令 $D_b(z)=\max(0,-b(z))$，则 $D_b(x(t))\le e^{-c(t-a)}D_b(x(a))$。 |
+| Lean 声明 | [`SafeAutonomyCBF.barrierViolation_le_exp`](../ILeanSafeAutonomyCBF/CBF/Violation.lean#L30) |
+| 适用限制 | 可从不安全初值出发。$c$ 为任意实数，衰减需 $c>0$。无需对正部求导。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="cbf-008"></a>
+
+### CBF-008 · 正衰减率下的障碍违反量趋零
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Vanishing barrier violation for a positive rate |
+| 来源 | [原书第 2 章](Assumptions.md#violation)，印刷第 10 页，PDF 第 27 页，式 (2.9)–(2.10) 与 [CBF-007](#cbf-007) |
+| 数学假设 | 在整个 $[a,\infty)$ 上，$b\circ x$ 有域内导数 $d(s)$ 且 $d(s)+c\,b(x(s))\ge0$，其中 $c>0$。 |
+| 数学结论 | 当 $t\to\infty$ 时，$D_b(x(t))=\max(0,-b(x(t)))\to0$。 |
+| Lean 声明 | [`SafeAutonomyCBF.tendsto_barrierViolation`](../ILeanSafeAutonomyCBF/CBF/Violation.lean#L42) |
+| 适用限制 | 需要沿给定轨迹验证，含仍在安全集外的时刻。单独使用不保证距离趋零，见[反例二十六](Assumptions.md#violation-far)。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="cbf-009"></a>
+
+### CBF-009 · 由误差界推出安全集距离趋零
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Convergence in distance via an error bound |
+| 来源 | [原书第 2 章](Assumptions.md#violation)，印刷第 10 页，PDF 第 27 页，式 (2.10) 后关于集合吸引的讨论，项目补充比较条件 |
+| 数学假设 | 在伪度量空间中，$D_b(x(t))\to0$。$\omega$ 在 $0$ 连续且 $\omega(0)=0$。对所有充分大的 $t$，$d(x(t),C)\le\omega(D_b(x(t)))$，其中 $C=\{b\ge0\}$。 |
+| 数学结论 | 到安全集的距离 $\operatorname{infDist}(x(t),C)$ 趋零。 |
+| Lean 声明 | [`SafeAutonomyCBF.tendsto_infDist_of_errorBound`](../ILeanSafeAutonomyCBF/CBF/Violation.lean#L59) |
+| 适用限制 | 采用 Mathlib 的实值距离，空集时该量恒为零。解释为集合吸引时须另证 $C$ 非空。不推出有限时间进入，见[反例二十七](Assumptions.md#asymptotic-entry)。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="cbf-010"></a>
+
+### CBF-010 · 紧集上的违反量趋零与集合吸引
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Attraction from vanishing violation on a compact tail |
+| 来源 | [原书第 2 章](Assumptions.md#violation)，印刷第 10 页，PDF 第 27 页，式 (2.10) 后关于集合吸引的讨论，项目补充紧性条件 |
+| 数学假设 | 在伪度量空间中，$D_b(x(t))\to0$。存在紧集 $K$，使所有充分大的 $t$ 都有 $x(t)\in K$，且 $b$ 在 $K$ 上连续。 |
+| 数学结论 | 令 $C=\{b\ge0\}$，则 $K\cap C\ne\varnothing$ 且 $\operatorname{infDist}(x(t),C)\to0$。 |
+| Lean 声明 | [`SafeAutonomyCBF.tendsto_infDist_of_compact`](../ILeanSafeAutonomyCBF/CBF/Violation.lean#L71) |
+| 适用限制 | 无须给定误差界。紧集内存在安全点不代表轨迹会到达该点，也不提供收敛速率，见[紧集调用](../Tests/Counterexamples/AsymptoticEntry.lean#L56)。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
 ## 控制 Lyapunov 函数与指数稳定性
 
 <a id="clf-001"></a>
@@ -188,6 +248,36 @@ import ILeanSafeAutonomyCBF
 | 数学结论 | 对 $t\ge t_0$，$\lVert x(t)\rVert\le\sqrt{c_2/c_1}\,e^{-(c_3/2)(t-t_0)}\lVert x(t_0)\rVert$。 |
 | Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.IsCLFWith.norm_le_exp`](../ILeanSafeAutonomyCBF/CLF/ExponentialStability.lean#L47) |
 | 适用限制 | 二次界以原点为中心。不能直接当作对任意非零目标的跟踪估计。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+## 紧输入集上的极值与实际输入
+
+<a id="cbf-011"></a>
+
+### CBF-011 · 紧输入集上的 CBF 最大值与安全输入
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Attainment of the CBF maximum on a compact input set |
+| 来源 | [极值与实际输入](Assumptions.md#attainment)，原书定义 2.3、式 (2.13)，印刷第 11 页，PDF 第 28 页，项目补充紧性条件 |
+| 数学假设 | $S$ 满足 `IsCBFWith b α`，允许输入集 $U$ 紧，$x\in C=\{b\ge0\}$。 |
+| 数学结论 | 存在 $u\in U$ 使 $B_x(u)\ge0$ 且对每个 $v\in U$ 都有 $B_x(v)\le B_x(u)$，其中 $B_x$ 是式 (2.13) 的左端行值。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.IsCBFWith.exists_isMaxOn`](../ILeanSafeAutonomyCBF/Constraints/Attainment.lean#L26) |
+| 适用限制 | 给定安全点时，证书排除空输入集。仅有闭性不足，见[反例二十八](Assumptions.md#unattained-cbf)。[QP-008](#qp-008) 将结果用于紧输入盒。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="clf-005"></a>
+
+### CLF-005 · 紧输入集上的 CLF 最小值与下降输入
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Attainment of the CLF minimum on a compact input set |
+| 来源 | [极值与实际输入](Assumptions.md#attainment)，原书定义 2.4、式 (2.16)，印刷第 13 页，PDF 第 30 页，项目补充紧性条件 |
+| 数学假设 | $S$ 满足 `IsCLFWith V c₁ c₂ c₃`，允许输入集 $U$ 紧，$x$ 为任意状态。 |
+| 数学结论 | 存在 $u\in U$ 使 $D_x(u)\le0$ 且对每个 $v\in U$ 都有 $D_x(u)\le D_x(v)$，其中 $D_x$ 是式 (2.16) 使用同一 $c_3$ 的行值。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.IsCLFWith.exists_isMinOn`](../ILeanSafeAutonomyCBF/Constraints/Attainment.lean#L40) |
+| 适用限制 | 只保证该状态的硬 CLF 输入存在。与 CBF 行的联合可行性及反馈正则性须另证。一般闭集见[反例二十九](Assumptions.md#unattained-clf)。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
 ## 前向不变性与集合运算
@@ -475,7 +565,7 @@ import ILeanSafeAutonomyCBF
 | 数学假设 | 在 $[t_0,\infty)$ 上 $v$ 具有域内导数 $v'$，并处处满足 $v'(s)+c\,v(s)\le0$。 |
 | 数学结论 | 对 $t\ge t_0$，$v(t)\le e^{-c(t-t_0)}v(t_0)$。 |
 | Lean 声明 | [`SafeAutonomyCBF.exp_bound_of_deriv`](../ILeanSafeAutonomyCBF/Foundations/ExponentialBound.lean#L22) |
-| 适用限制 | 起点只需右导数。$c$ 可为任意实数，只有 $c>0$ 时指数因子才衰减。 |
+| 适用限制 | 起点只需右导数。$c$ 可为任意实数，只有 $c>0$ 时指数因子才衰减。式 (2.10) 的正部估计见 [CBF-007](#cbf-007)，距离比较另见 [CBF-009](#cbf-009) 和 [CBF-010](#cbf-010)。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
 <a id="fnd-004"></a>
@@ -1050,7 +1140,7 @@ import ILeanSafeAutonomyCBF
 | 来源 | [原书式 (2.21)](BookMap.md#step-7) 的项目推论，印刷第 16 页 |
 | 数学假设 | 固定状态 $x$ 和决策对 $(u,\delta)$。 |
 | 数学结论 | 该对可行当且仅当同一 $u$ 满足输入盒、硬 CBF 行和带 $\delta$ 的 CLF 行。 |
-| Lean 声明 | [`SafeAutonomyCBF.OCP.CBFData.pointwise_feasible_iff`](../ILeanSafeAutonomyCBF/Synthesis/CBFQP.lean#L34) |
+| Lean 声明 | [`SafeAutonomyCBF.OCP.CBFData.pointwise_feasible_iff`](../ILeanSafeAutonomyCBF/Synthesis/CBFQP.lean#L35) |
 | 适用限制 | 只检查给定状态，不保证后续可行。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
@@ -1064,7 +1154,7 @@ import ILeanSafeAutonomyCBF
 | 来源 | [原书式 (2.21)](BookMap.md#step-7) 的项目推论，印刷第 16 页 |
 | 数学假设 | 固定状态，CLF 松弛为无上界的实变量。 |
 | 数学结论 | 式 (2.21) 可行当且仅当 `safeInputs` 非空。 |
-| Lean 声明 | [`SafeAutonomyCBF.OCP.CBFData.pointwise_isFeasible_iff`](../ILeanSafeAutonomyCBF/Synthesis/CBFQP.lean#L42) |
+| Lean 声明 | [`SafeAutonomyCBF.OCP.CBFData.pointwise_isFeasible_iff`](../ILeanSafeAutonomyCBF/Synthesis/CBFQP.lean#L43) |
 | 适用限制 | 改变松弛范围或引入额外耦合后需重证。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
@@ -1078,7 +1168,7 @@ import ILeanSafeAutonomyCBF
 | 来源 | [原书式 (2.21)](BookMap.md#step-7) 的项目推论，印刷第 16 页 |
 | 数学假设 | 式 (2.20) 有给定可行三元组，$t\in[0,T]$。 |
 | 数学结论 | 在实际状态 $x(t)$ 处，$(u(t),\delta(t))$ 满足式 (2.21) 的约束。 |
-| Lean 声明 | [`SafeAutonomyCBF.OCP.CBFData.Feasible.pointwise_feasible`](../ILeanSafeAutonomyCBF/Synthesis/CBFQP.lean#L48) |
+| Lean 声明 | [`SafeAutonomyCBF.OCP.CBFData.Feasible.pointwise_feasible`](../ILeanSafeAutonomyCBF/Synthesis/CBFQP.lean#L49) |
 | 适用限制 | 未推断逐点最优，反向还需轨迹满足动力学。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
@@ -1092,7 +1182,7 @@ import ILeanSafeAutonomyCBF
 | 来源 | [原书式 (2.21)](BookMap.md#step-7) 的项目推论，印刷第 16 页 |
 | 数学假设 | 固定状态、输入和该决策自己的松弛量。 |
 | 数学结论 | 决策对可行当且仅当 $u$ 属于相应的 `barrierInputs`。 |
-| Lean 声明 | [`SafeAutonomyCBF.OCP.CBFData.pointwise_mem_iff`](../ILeanSafeAutonomyCBF/Synthesis/CBFQP.lean#L54) |
+| Lean 声明 | [`SafeAutonomyCBF.OCP.CBFData.pointwise_mem_iff`](../ILeanSafeAutonomyCBF/Synthesis/CBFQP.lean#L55) |
 | 适用限制 | 固定松弛后才能直接使用这个输入集合。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
@@ -1106,7 +1196,7 @@ import ILeanSafeAutonomyCBF
 | 来源 | [原书式 (2.21)](BookMap.md#step-7) 的项目推论，印刷第 16 页 |
 | 数学假设 | 固定状态，用 `Option ι × Bool` 索引每个输入坐标的两条界及两条控制约束。 |
 | 数学结论 | 可行集等于所有仿射行的交集。CLF 行中松弛系数为 $-1$。 |
-| Lean 声明 | [`SafeAutonomyCBF.OCP.CBFData.pointwise_feasibleSet_eq`](../ILeanSafeAutonomyCBF/Synthesis/CBFQP.lean#L74) |
+| Lean 声明 | [`SafeAutonomyCBF.OCP.CBFData.pointwise_feasibleSet_eq`](../ILeanSafeAutonomyCBF/Synthesis/CBFQP.lean#L75) |
 | 适用限制 | 当坐标指标无限时可能需要无穷多行。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
@@ -1120,7 +1210,7 @@ import ILeanSafeAutonomyCBF
 | 来源 | [原书式 (2.21)](BookMap.md#step-7) 的项目推论，印刷第 16 页 |
 | 数学假设 | 输入盒和两条控制约束在同一固定状态求值。 |
 | 数学结论 | 所有可行决策对组成凸集。 |
-| Lean 声明 | [`SafeAutonomyCBF.OCP.CBFData.pointwise_convex`](../ILeanSafeAutonomyCBF/Synthesis/CBFQP.lean#L99) |
+| Lean 声明 | [`SafeAutonomyCBF.OCP.CBFData.pointwise_convex`](../ILeanSafeAutonomyCBF/Synthesis/CBFQP.lean#L100) |
 | 适用限制 | 可行集可为空，目标函数可能非凸。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
@@ -1134,7 +1224,7 @@ import ILeanSafeAutonomyCBF
 | 来源 | [原书式 (2.21)](BookMap.md#step-7) 的项目推论，印刷第 16 页 |
 | 数学假设 | 输入空间有限维、坐标指标有限，$u\mapsto\mathcal C(\lVert u\rVert)$ 为二次目标。 |
 | 数学结论 | 式 (2.21) 具有二次目标和一组有限的完整仿射约束。 |
-| Lean 声明 | [`SafeAutonomyCBF.OCP.CBFData.pointwise_isQP`](../ILeanSafeAutonomyCBF/Synthesis/CBFQP.lean#L104) |
+| Lean 声明 | [`SafeAutonomyCBF.OCP.CBFData.pointwise_isQP`](../ILeanSafeAutonomyCBF/Synthesis/CBFQP.lean#L105) |
 | 适用限制 | 一般严格递增函数并不具备二次表示。凸性另证。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
@@ -1148,8 +1238,8 @@ import ILeanSafeAutonomyCBF
 | 来源 | [原书式 (2.21)](BookMap.md#step-7) 的项目推论，印刷第 16 页 |
 | 数学假设 | 输入盒紧，给定 $b,\alpha$ 满足定义 2.3，$x$ 属于安全集。 |
 | 数学结论 | 式 (2.21) 在 $x$ 处可行。连续的 CBF 左端在盒中取得最大值。 |
-| Lean 声明 | [`SafeAutonomyCBF.OCP.CBFData.pointwise_isFeasible_of_cbf`](../ILeanSafeAutonomyCBF/Synthesis/CBFQP.lean#L112) |
-| 适用限制 | 只提供逐点存在性，不提供正则反馈或全程解。 |
+| Lean 声明 | [`SafeAutonomyCBF.OCP.CBFData.pointwise_isFeasible_of_cbf`](../ILeanSafeAutonomyCBF/Synthesis/CBFQP.lean#L113) |
+| 适用限制 | 由 [CBF-011](#cbf-011) 取得安全输入，再由 [QP-002](#qp-002) 选取松弛量。只提供逐点存在性，不保证零松弛、正则反馈或全程解。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
 <a id="qp-009"></a>
@@ -1162,7 +1252,7 @@ import ILeanSafeAutonomyCBF
 | 来源 | [原书式 (2.21)](BookMap.md#step-7) 的项目推论，印刷第 16 页 |
 | 数学假设 | 输入盒紧，当前状态问题可行，$u\mapsto\mathcal C(\lVert u\rVert)$ 连续。 |
 | 数学结论 | 存在使式 (2.21) 的代价最小的决策对。 |
-| Lean 声明 | [`SafeAutonomyCBF.OCP.CBFData.pointwise_hasOptimum`](../ILeanSafeAutonomyCBF/Synthesis/CBFQP.lean#L129) |
+| Lean 声明 | [`SafeAutonomyCBF.OCP.CBFData.pointwise_hasOptimum`](../ILeanSafeAutonomyCBF/Synthesis/CBFQP.lean#L121) |
 | 适用限制 | 严格递增不能替代连续性，见[跳跃代价反例](Assumptions.md#pointwise)。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
@@ -1176,8 +1266,8 @@ import ILeanSafeAutonomyCBF
 | 来源 | [原书式 (2.21)](BookMap.md#step-7) 的项目推论，印刷第 16 页 |
 | 数学假设 | 实内积输入空间，输入盒紧，当前状态问题可行，控制代价为 $\lVert u\rVert^2$，$p_t>0$。 |
 | 数学结论 | 式 (2.21) 存在唯一的全局最优决策对。 |
-| Lean 声明 | [`SafeAutonomyCBF.OCP.CBFData.pointwise_hasUniqueOptimum`](../ILeanSafeAutonomyCBF/Synthesis/CBFQP.lean#L143) |
-| 适用限制 | 这里固定状态。未证明最优反馈关于状态连续或 Lipschitz。 |
+| Lean 声明 | [`SafeAutonomyCBF.OCP.CBFData.pointwise_hasUniqueOptimum`](../ILeanSafeAutonomyCBF/Synthesis/CBFQP.lean#L135) |
+| 适用限制 | 只对固定状态作结论。即使每个状态的最优决策都唯一，最优反馈仍可在安全集内部跳变，见[反例三十](Assumptions.md#jumping-feedback)。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
 ## 松弛下降与常目标跟踪
@@ -1290,10 +1380,10 @@ import ILeanSafeAutonomyCBF
 | --- | --- |
 | 英文名称 | Value estimate under bounded slack |
 | 来源 | [第 2.5 节式 (2.20)–(2.21)](BookMap.md#step-7) 的项目推论，印刷第 15–16 页 |
-| 数学假设 | 给定 `RelaxedAlong`，$[a,t]$ 包含于其时间域且 $\delta(s)\le M$。 |
+| 数学假设 | 给定时间域 $I$ 上的 `RelaxedAlong`，$a\le t$，$[a,t]\subseteq I$，并且对每个 $s\in[a,t]$ 都有 $\delta(s)\le M$。 |
 | 数学结论 | $V(x(t))\le e^{-c(t-a)}V(x(a))+(M/c)(1-e^{-c(t-a)})$。 |
 | Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.RelaxedAlong.value_le`](../ILeanSafeAutonomyCBF/CLF/Relaxed.lean#L55) |
-| 适用限制 | 仅用沿解的松弛上界，未假定整个状态空间存在硬 CLF 证书。 |
+| 适用限制 | 允许 $a=t$。若 $a>t$，`Icc a t` 为空，见[反例二十五](Assumptions.md#time-order)。只需沿解的松弛上界，无须全局硬 CLF 证书。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
 <a id="rclf-004"></a>
@@ -1332,10 +1422,10 @@ import ILeanSafeAutonomyCBF
 | --- | --- |
 | 英文名称 | Finite-interval tracking error bound |
 | 来源 | [第 2.5 节式 (2.20)–(2.21)](BookMap.md#step-7) 的项目推论，印刷第 15–16 页 |
-| 数学假设 | RCLF-003 的假设，另有 $c_1>0$ 且终点 $c_1\lVert x(t)-K\rVert^2\le V(x(t))$。 |
-| 数学结论 | 误差至多为 RCLF-003 的上界除以 $c_1$ 后的平方根。 |
+| 数学假设 | 给定时间域 $I$ 上的 `RelaxedAlong`，$a\le t$，$[a,t]\subseteq I$，对每个 $s\in[a,t]$ 都有 $\delta(s)\le M$。另有 $c_1>0$ 且终点 $c_1\lVert x(t)-K\rVert^2\le V(x(t))$。 |
+| 数学结论 | $\lVert x(t)-K\rVert\le\sqrt{(e^{-c(t-a)}V(x(a))+(M/c)(1-e^{-c(t-a)}))/c_1}$。 |
 | Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.RelaxedAlong.error_le`](../ILeanSafeAutonomyCBF/CLF/Tracking.lean#L27) |
-| 适用限制 | 只涉及这段已有解，不保证解能继续延拓。 |
+| 适用限制 | 只涉及这段已有解，不保证解能继续延拓。允许 $a=t$，不可反向使用，见[反例二十五](Assumptions.md#time-order)。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
 <a id="rclf-007"></a>
@@ -1437,7 +1527,7 @@ import ILeanSafeAutonomyCBF
 | 数学假设 | 每个非负时刻、每个安全状态上都选择式 (2.21) 的最优决策。 |
 | 数学结论 | 同一对控制与松弛函数构成 `FeasibleFeedback`。 |
 | Lean 声明 | [`SafeAutonomyCBF.OCP.CBFData.OptimalFeedback.feasible`](../ILeanSafeAutonomyCBF/Synthesis/FeedbackSafety.lean#L35) |
-| 适用限制 | 没有从逐点最优性推断反馈连续性。 |
+| 适用限制 | 只传递可行性。连续性和局部 Lipschitz 性不能由最优性推出，见[反例三十](Assumptions.md#jumping-feedback)。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
 <a id="fb-002"></a>
@@ -1451,7 +1541,7 @@ import ILeanSafeAutonomyCBF
 | 数学假设 | 在全安全集上选择可行决策，同一系统和增益满足定义 2.3，实际控制函数 $k$ 联合局部 Lipschitz。 |
 | 数学结论 | 闭环保持 $b\ge0$ 的安全集。 |
 | Lean 声明 | [`SafeAutonomyCBF.OCP.CBFData.FeasibleFeedback.forwardInvariant`](../ILeanSafeAutonomyCBF/Synthesis/FeedbackSafety.lean#L39) |
-| 适用限制 | 复用定理 2.1，仅对已有全局解。无需松弛量局部 Lipschitz。 |
+| 适用限制 | 复用定理 2.1，仅对已有全局解。无需松弛量局部 Lipschitz。[反例三十](Assumptions.md#jumping-feedback)说明 QP-010 和 FB-001 不能替代控制律的正则性假设。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
 <a id="fb-003"></a>
