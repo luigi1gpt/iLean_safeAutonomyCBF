@@ -598,7 +598,7 @@ import ILeanSafeAutonomyCBF
 
 ## 约束与点态联合可行性
 
-本组条目属于开发版。定义见[仿射约束](../ILeanSafeAutonomyCBF/Constraints/Affine.lean)和[联合可行性](../ILeanSafeAutonomyCBF/Constraints/JointFeasibility.lean)。[两条约束的冲突反例](../Tests/Counterexamples/JointFeasibility.lean)在回归测试中验证。
+本组条目自 [`v0.2.0`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/releases/tag/v0.2.0) 起提供。定义见[仿射约束](../ILeanSafeAutonomyCBF/Constraints/Affine.lean)和[联合可行性](../ILeanSafeAutonomyCBF/Constraints/JointFeasibility.lean)。[两条约束的冲突反例](../Tests/Counterexamples/JointFeasibility.lean)在回归测试中验证。
 
 <a id="con-001"></a>
 

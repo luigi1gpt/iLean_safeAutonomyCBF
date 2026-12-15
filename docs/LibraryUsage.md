@@ -31,7 +31,7 @@
 
 ## 一、直接调用已有定理
 
-在本仓库根目录运行 `lake build` 即可构建主库。完整检查见[本地验证说明](../README.md#本地验证)。若在独立项目中使用，先按[跨项目使用](#package)选择依赖版本。下列三条查询可用 `v0.1.0` 复现。第 2.5 节及后续整改新增的结果请使用 [第 2 章复审检查点](#public-dependency)。
+在本仓库根目录运行 `lake build` 即可构建主库。完整检查见[本地验证说明](../README.md#本地验证)。独立项目可按[公开依赖配置](#public-dependency)引用 `v0.2.0`，使用第 2.5 节及后续整改新增的结果。下列三条查询也适用于首发版 `v0.1.0`。
 
 在 Lean 文件中导入总入口，查询所需定理的类型。
 
@@ -160,7 +160,7 @@ example (hV : S.IsCLFWith V c₁ c₂ c₃) (hc : IsCompact S.inputs)
 
 ### 在固定时刻查找共同输入
 
-本小节使用 [第 2.5 节的开发版接口](TheoremIndex.md#con-001)。使用本地工作区或包含这些声明的提交，已发布的 `v0.1.0` 尚无这些接口。
+本小节使用 `v0.2.0` 新增的[联合可行性接口](TheoremIndex.md#con-001)。
 
 若 $D$ 是允许输入集，$C_i$ 是各条约束允许的输入集，给出一个 $u$ 及其满足全部约束的证明即可建立联合可行性。反过来可以提取同一个输入，供后续证明使用。
 
@@ -186,7 +186,7 @@ example (h : IsJointlyFeasible D C) : ∃ u ∈ D, ∀ i, u ∈ C i := by
 
 ### 从式 (2.20) 的可行轨迹恢复原问题的可行轨迹
 
-以下示例使用开发版的[最优控制模块](../ILeanSafeAutonomyCBF/OptimalControl/Feasibility.lean)，适用于本地工作区或包含该模块的提交。`v0.1.0` 中尚无此接口。标量输入盒用 `InputBox.scalar` 构造，有限维向量输入可用 `InputBox.euclidean`。
+以下示例使用 `v0.2.0` 新增的[最优控制模块](../ILeanSafeAutonomyCBF/OptimalControl/Feasibility.lean)。标量输入盒用 `InputBox.scalar` 构造，有限维向量输入可用 `InputBox.euclidean`。
 
 ```lean
 import ILeanSafeAutonomyCBF
@@ -240,7 +240,7 @@ example (h : D.PiecewiseFeasible τ N x u δ) (hm : P.MatchingVelocities τ N x 
 
 ### 在当前状态处判断式 (2.21) 是否有唯一解
 
-开发版的 `D.pointwise x` 复用有限时域问题的输入盒、控制代价、权重和 CBF、CLF 数据。单独导入 `ILeanSafeAutonomyCBF.Synthesis.CBFQP` 也可以调用下列结果。`v0.1.0` 尚未包含这一模块。
+`D.pointwise x` 复用有限时域问题的输入盒、控制代价、权重和 CBF、CLF 数据。单独导入 `ILeanSafeAutonomyCBF.Synthesis.CBFQP` 也可以调用下列结果。
 
 ```lean
 import ILeanSafeAutonomyCBF
@@ -272,7 +272,7 @@ example (hbox : IsCompact P.box.inputs) (hb : P.sys.IsCBFWith P.b D.α)
 
 ### 检验可行反馈的安全性与常目标跟踪
 
-开发版可单独导入 `ILeanSafeAutonomyCBF.Synthesis.FeedbackTracking`。下面通过总入口调用。`k` 给出实际输入，`δ` 给出松弛量。第一例从逐点最优反馈提取可行性，第二例只需要可行反馈。两例都要求控制律 `k` 关于时间和状态局部 Lipschitz。
+可单独导入 `ILeanSafeAutonomyCBF.Synthesis.FeedbackTracking`。下面通过总入口调用。`k` 给出实际输入，`δ` 给出松弛量。第一例从逐点最优反馈提取可行性，第二例只需要可行反馈。两例都要求控制律 `k` 关于时间和状态局部 Lipschitz。
 
 **怎样检查 `hk`**　先用 `h.feasible` 从最优性得到可行性，再独立核实 `LocallyLipschitz k`。有这份证明时，可像[反例十五中的安全性证明](../Tests/Counterexamples/OptimalRelaxation.lean#L256)那样使用 FB-002。若求解器在不同状态返回不同的约束组合，应检查切换点两侧的极限。仅凭 QP-010 得不到 `hk`。即使两侧极限相同，也需另证局部 Lipschitz 界。
 
@@ -310,7 +310,7 @@ example (h : D.FeasibleFeedback k δ) (hb : P.sys.IsCBFWith P.b D.α)
 
 ### 证明零阶保持控制器的采样间安全
 
-开发版的 `SafeAutonomyCBF.SampledData` 命名空间将采样时钟、实际输入和轨迹分开。以下代码验证一个周期为 $h>0$ 的标量系统。已给出每段的解、输入合法性与端点衔接 `hx`，且在段初安全的条件下，保持输入使 $\alpha(r)=r$ 的 CBF 行在整段非负。由此可以推出拼接状态始终安全。
+`SafeAutonomyCBF.SampledData` 命名空间将采样时钟、实际输入和轨迹分开。以下代码验证一个周期为 $h>0$ 的标量系统。已给出每段的解、输入合法性与端点衔接 `hx`，且在段初安全的条件下，保持输入使 $\alpha(r)=r$ 的 CBF 行在整段非负。由此可以推出拼接状态始终安全。
 
 ```lean
 import ILeanSafeAutonomyCBF
@@ -471,33 +471,28 @@ Lean 检查形式化模型下的数学推断。MATLAB、Simulink 或 Python 可�
 
 | 需要复现的内容 | 下游 `rev` | 解析后的提交 |
 | --- | --- | --- |
+| [第 2 章正式版](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/releases/tag/v0.2.0)的 155 条公开定理与引理，包括第 2.5 节及[采样水箱](#tank-sampled)所用的接口 | `"v0.2.0"` | [`b9c2037`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/b9c20371d8313f1d5cbcdbe2fb20682b1b81d377) |
 | 首发版的 23 条公开定理与引理，包括定理 2.1、2.2 和[组合证明](../Examples/SafeAndConvergent.lean)所用的结论 | `"v0.1.0"` | [`b2a4970`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/b2a4970ccb94db99be8af383ce5040413f3b1093) |
 | 第 2 章 P2 整改完成时的历史快照 | `"5f1059484325c9cfd6cbd50758763903ee080710"` | [`5f10594`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/5f1059484325c9cfd6cbd50758763903ee080710) |
-| 第 2 章复审检查点的 155 条公开定理与引理，包括第 2.5 节及[采样水箱](#tank-sampled)所用的接口 | 下方的完整提交号 | [`91edd49`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/91edd4980c509e8ee6bf5263a23c917f732d9078) |
+| [第 2 章最终复审](Chapter2Remediation.md#final-review)所用的历史快照 | `"91edd4980c509e8ee6bf5263a23c917f732d9078"` | [`91edd49`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/91edd4980c509e8ee6bf5263a23c917f732d9078) |
 
-以上提交使用相同的 [Lean 工具链](../lean-toolchain) `leanprover/lean4:v4.37.0-rc2` 和 Mathlib `v4.37.0-rc2`。先核对下游项目的工具链和直接依赖的 Mathlib 版本。引用首发版时，将以下配置加入下游项目的 `lakefile.toml`。
+以上提交使用相同的 [Lean 工具链](../lean-toolchain) `leanprover/lean4:v4.37.0-rc2` 和 Mathlib `v4.37.0-rc2`。先核对下游项目的工具链和直接依赖的 Mathlib 版本。引用 `v0.2.0` 时，将以下配置加入下游项目的 `lakefile.toml`。
 
 ```toml
 [[require]]
 name = "iLean_safeAutonomyCBF"
 git = "https://github.com/luigi1gpt/iLean_safeAutonomyCBF.git"
-rev = "v0.1.0"
+rev = "v0.2.0"
 ```
 
-复现第 2 章复审检查点时，只将上面的 `rev` 一行替换为以下内容。该提交包含本章的 Lean 成果，早于 `v0.2.0` 的版本准备。正式标签创建前，请使用完整提交号。
-
-```toml
-rev = "91edd4980c509e8ee6bf5263a23c917f732d9078"
-```
-
-在**下游项目根目录**解析依赖并构建主库。
+从首发版升级时，直接修改已有依赖的 `rev`。如需复现历史版本，改用表中相应的标签或完整提交号。然后在**下游项目根目录**解析依赖并构建主库。
 
 ```powershell
 lake update iLean_safeAutonomyCBF
 lake build ILeanSafeAutonomyCBF
 ```
 
-在下游的 `lake-manifest.json` 中找到 `iLean_safeAutonomyCBF`，核对 `type` 为 `git`、`url` 与上文相同、`rev` 为所选版本解析出的完整提交号。`v0.1.0` 是附注标签，锁定的是提交 `b2a4970ccb94db99be8af383ce5040413f3b1093`。
+在下游的 `lake-manifest.json` 中找到 `iLean_safeAutonomyCBF`，核对 `type` 为 `git`、`url` 与上文相同。`inputRev` 记录配置中指定的版本，`rev` 记录解析出的完整提交号。使用 `v0.2.0` 时，前者为 `v0.2.0`，后者为 `b9c20371d8313f1d5cbcdbe2fb20682b1b81d377`。首发标签 `v0.1.0` 对应提交 `b2a4970ccb94db99be8af383ce5040413f3b1093`。
 
 在自己的 Lean 模块中写入 `import ILeanSafeAutonomyCBF`，按[第一节](#reuse)查询并调用公开定理，然后运行下游项目的 `lake build`。总入口不导出 `Examples/` 和 `Tests/` 中的声明。若要复核第二节的组合证明，可把[首发版 SafeAndConvergent.lean](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/blob/b2a4970ccb94db99be8af383ce5040413f3b1093/Examples/SafeAndConvergent.lean) 复制到下游项目根目录，运行 `lake env lean -DwarningAsError=true SafeAndConvergent.lean`。
 
@@ -516,7 +511,7 @@ lake build ILeanSafeAutonomyCBF
 
 ### 3. 用同一水箱验证第 2.5 节的采样控制
 
-在独立项目中复现本节，请按[公开依赖配置](#public-dependency)固定第 2 章复审检查点。将[该提交的 Tank.lean](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/blob/91edd4980c509e8ee6bf5263a23c917f732d9078/integration/Downstream/Tank.lean) 复制到下游根目录，运行 `lake env lean -DwarningAsError=true Tank.lean`。首发版 `v0.1.0` 尚未包含所需的逐点优化和采样接口。
+在独立项目中复现本节，请按[公开依赖配置](#public-dependency)固定 `v0.2.0` 并构建主库。将[同一版本的 Tank.lean](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/blob/v0.2.0/integration/Downstream/Tank.lean) 复制到下游根目录，运行 `lake env lean -DwarningAsError=true Tank.lean`。首发版 `v0.1.0` 尚未包含所需的逐点优化和采样接口。
 
 [`Tank.Sampled`](../integration/Downstream/Tank.lean#L70) 仍只导入 `ILeanSafeAutonomyCBF`。设初始水位和目标均为 $1$，每隔一个时间单位重算一次式 (2.21)。取 $V(x)=(x-1)^2$、$\varepsilon=p=1$，逐点最小化 $u^2+\delta^2$。`OCP` 结构提供模型数据，这里只求解采样状态上的逐点问题。
 

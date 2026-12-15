@@ -1,6 +1,6 @@
 # iLean_safeAutonomyCBF
 
-**[候选版本 v0.2.0（尚未发布）](CHANGELOG.md)** · [已发布版本 v0.1.0](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/releases/tag/v0.1.0) · [下游项目引用方法](docs/LibraryUsage.md#package)
+**[正式版 v0.2.0](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/releases/tag/v0.2.0)** · [版本记录](CHANGELOG.md) · [下游项目引用方法](docs/LibraryUsage.md#public-dependency) · [发布验证记录](docs/Release.md#v0-2-0)
 
 ## 项目定位
 
@@ -12,11 +12,22 @@
 
 <a id="chapter2-review"></a>
 
-## 第 2 章复审与 v0.2.0 发布准备
+## 第 2 章复审与正式发布
 
 **第 2 章按既定范围通过最终复审。** 原审查的 15 / 15 项整改已验收。复审另提的注 2.2 文字建议已在[覆盖表](docs/Chapter2Coverage.md#remarks)中落实，详见[复审记录](docs/Chapter2Remediation.md#final-review)。
 
-当前工作为 `v0.2.0` 发布准备。[只读预检](docs/Release.md)须核对合并后主分支的完整提交号及对应的 CI 结果。预检通过不会创建标签或 GitHub Release。第 3 章暂未启动。
+**[v0.2.0](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/releases/tag/v0.2.0) 已于 2026 年 12 月 16 日发布。** 附注标签指向 [`b9c2037`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/b9c20371d8313f1d5cbcdbe2fb20682b1b81d377)，包含 155 条公开定理与引理、30 个编号反例。使用 Lean 和 Mathlib `v4.37.0-rc2` 的下游项目可在 `lakefile.toml` 中加入以下依赖。
+
+```toml
+[[require]]
+name = "iLean_safeAutonomyCBF"
+git = "https://github.com/luigi1gpt/iLean_safeAutonomyCBF.git"
+rev = "v0.2.0"
+```
+
+运行 `lake update iLean_safeAutonomyCBF` 和 `lake build ILeanSafeAutonomyCBF`，随后在 Lean 文件中写入 `import ILeanSafeAutonomyCBF`。详见[版本核对与水箱示例](docs/LibraryUsage.md#public-dependency)。
+
+### 审查整改结果
 
 | 等级 | 已验收 | 待处理 | 整改重点 |
 | --- | ---: | ---: | --- |
@@ -32,7 +43,7 @@
 全书路线已完成前 **7 / 15** 项，对应第 2 章的 **19 / 19** 个验收任务。原书逐式覆盖另见[范围决定](docs/Chapter2Coverage.md#decisions)。全书路线和审查整改分别计数，整改不改变既有路线编号。
 
 <details>
-<summary>展开全书路线。表内“下一步”指首个未完成的理论主题，当前仍在准备发布第 2 章成果。</summary>
+<summary>展开全书路线。表内“下一步”指首个未完成的理论主题。第 3 章暂未启动。</summary>
 
 <!-- roadmap:start -->
 
@@ -62,7 +73,7 @@
 
 </details>
 
-第 2.5 节全部五项验收已完成，覆盖[点态联合可行性](docs/Assumptions.md#joint)、[有限时域 OCP 和 OCP-CBF](docs/Assumptions.md#ocp)、[逐点优化及二次规划](docs/Assumptions.md#pointwise)、[可行反馈的安全性及松弛 CLF 估计](docs/Assumptions.md#feedback)以及[采样控制与零阶保持](docs/Assumptions.md#sampled)。[数学假设清单](docs/Assumptions.md)收录三十个编号反例，最新一例说明[逐点最优决策唯一，反馈仍可能跳变](docs/Assumptions.md#jumping-feedback)。已发布的 `v0.1.0` 尚未包含第 2.5 节的接口。下游项目可按[公开依赖配置](docs/LibraryUsage.md#public-dependency)固定第 2 章复审检查点，复现这些结果。
+第 2.5 节全部五项验收已完成，覆盖[点态联合可行性](docs/Assumptions.md#joint)、[有限时域 OCP 和 OCP-CBF](docs/Assumptions.md#ocp)、[逐点优化及二次规划](docs/Assumptions.md#pointwise)、[可行反馈的安全性及松弛 CLF 估计](docs/Assumptions.md#feedback)以及[采样控制与零阶保持](docs/Assumptions.md#sampled)。[数学假设清单](docs/Assumptions.md)收录三十个编号反例，最新一例说明[逐点最优决策唯一，反馈仍可能跳变](docs/Assumptions.md#jumping-feedback)。使用首发版 `v0.1.0` 的下游项目可按[公开依赖配置](docs/LibraryUsage.md#public-dependency)升级至 `v0.2.0`，使用第 2.5 节的接口。
 
 点击表中的理论内容可查看原书页码、Lean 证据和未完成的任务。[更新进度](docs/BookMap.md#update) · [按数学依赖组织的七阶段架构](docs/Architecture.md#migration)
 
@@ -88,7 +99,7 @@
 
 ## 理论库结构
 
-[完整架构设计方案](docs/Architecture.md)说明模块依赖和七阶段路线。开发版主库现有 45 个专题模块和 155 条公开定理与引理。式 (2.20) 的有限时域安全性与[采样执行](docs/Architecture.md#sampled)共用[任意起点的区间安全判据](docs/TheoremIndex.md#cbf-006)。式 (2.21) 的逐点最优性、[连续反馈下的跟踪](docs/Architecture.md#relaxed)和保持期间的安全性各有独立条件。
+[完整架构设计方案](docs/Architecture.md)说明模块依赖和七阶段路线。`v0.2.0` 主库收录 45 个专题模块和 155 条公开定理与引理。式 (2.20) 的有限时域安全性与[采样执行](docs/Architecture.md#sampled)共用[任意起点的区间安全判据](docs/TheoremIndex.md#cbf-006)。式 (2.21) 的逐点最优性、[连续反馈下的跟踪](docs/Architecture.md#relaxed)和保持期间的安全性各有独立条件。
 
 使用 `import ILeanSafeAutonomyCBF` 即可访问主库的全部公开声明，命名空间为 `SafeAutonomyCBF`。[总入口](ILeanSafeAutonomyCBF.lean)直接公开导入以下十一个模块，也可按需单独导入。
 

@@ -9,7 +9,24 @@
 | Lean 或 Mathlib 升级 | [Lean 工具链](../lean-toolchain)、[Lake 依赖与锁定版本](../lake-manifest.json) | 更新依赖和下游工具链，重新运行完整 CI。单独升级不会创建项目标签或 Release。 |
 | 理论库正式发布 | [Lake 项目版本](../lakefile.toml)的顶层 `version` | 准备对应的版本记录和定理历史，在默认分支同一提交上完成预检，再由维护者单独发布。 |
 
-正式项目标签采用 `vX.Y.Z`。工具链使用自己的版本号。例如，Lean `v4.37.0-rc2` 可以编译理论库 `v0.1.0`。定理历史中的 `v0.2.0-dev` 只标记开发期间的变更，不代表已发布 `v0.2.0`。
+正式项目标签采用 `vX.Y.Z`。工具链使用自己的版本号。例如，`v0.1.0` 和 `v0.2.0` 均使用 Lean 与 Mathlib `v4.37.0-rc2`。定理历史的 `v0.2.0-dev` 标记保留了开发阶段的新增记录。使用已发布的代码时，请引用正式版本标签。
+
+<a id="v0-2-0"></a>
+
+## v0.2.0 发布验证记录
+
+[第 2 章核心理论库](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/releases/tag/v0.2.0)于 2026 年 12 月 16 日（北京时间）正式发布。附注标签 `v0.2.0` 解引用到 [`b9c20371d8313f1d5cbcdbe2fb20682b1b81d377`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/b9c20371d8313f1d5cbcdbe2fb20682b1b81d377)。标签快照保留发布前的候选说明，发布后的引用方法见[使用指南](LibraryUsage.md#public-dependency)。
+
+| 核对项 | 记录 |
+| --- | --- |
+| 发布前验证 | [主分支 CI](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/49587043637) 与[只读预检](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/49588255578) 验证同一提交。 |
+| 远端标签 | 附注标签对象 `43ff23755d53bb7e9eb57a2970a574e41c6615b6` 指向上述提交。下游锁文件中的 `rev` 应为提交号。 |
+| 标签推送 | [标签 CI](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/49595778491) 核对 85 个模块、1,477 个声明及 155 条公开定理与引理，并执行 13 项发布检查测试。 |
+| 独立下游 | 新建 Lake 项目，通过匿名 HTTPS 解析 `rev = "v0.2.0"`。锁文件中的 `inputRev` 为标签名，`rev` 与上方提交号一致。 |
+
+独立下游从标签源码重新构建主库，仅复用锁定的 9 个第三方依赖的本地缓存。[三条公开定理查询](LibraryUsage.md#reuse)和[采样水箱示例](LibraryUsage.md#tank-sampled)均在将警告视为错误的设置下通过，随后使用 `leanchecker` 重放了 `Tank` 模块。仓库 CI 中的下游项目按本地路径引用主库，两种验证分别覆盖公开标签安装与工作区集成。
+
+正式标签创建后，重复以同一版本号运行发布预检会触发重复标签检查。复核已发布版本时，查看原预检记录并核对远端标签、发布页和下游锁文件。
 
 ## 准备候选版本
 
