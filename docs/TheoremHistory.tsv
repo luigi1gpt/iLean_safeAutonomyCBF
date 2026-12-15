@@ -123,3 +123,28 @@ v0.2.0-dev	SD-017	add	SafeAutonomyCBF.SampledData.IsExecution.safe_iff_of_tendst
 v0.2.0-dev	SD-018	add	SafeAutonomyCBF.SampledData.IsHeldExecution.solution_hold	9051432765038264165	实际保持信号的半开区间方程
 v0.2.0-dev	SD-019	add	SafeAutonomyCBF.SampledData.IsHeldExecution.safe_of_cbf	976975642529769016	从整段 CBF 行得到采样间安全
 v0.2.0-dev	SD-020	add	SafeAutonomyCBF.SampledData.IsHeldExecution.safe_of_margin	15834964934574620029	以采样裕度补偿保持期间的 CBF 行下降
+v0.2.0-dev	INV-011	add	SafeAutonomyCBF.IsSolutionOn.boundary_nonneg	8490697562685359780	单条安全解在起点的边界必要条件
+v0.2.0-dev	INV-012	add	SafeAutonomyCBF.IsForwardInvariantOn.boundary_nonneg	3104625995305782085	非退化闭区间左端的边界必要条件
+v0.2.0-dev	INV-013	add	SafeAutonomyCBF.IsForwardInvariantFrom.boundary_nonneg	1320055070529149533	给定起始时刻的半轴边界必要条件
+v0.2.0-dev	INV-014	add	SafeAutonomyCBF.forwardInvariantFrom_of_boundary	6537410199180244121	任意起始时刻的正则边界充分性
+v0.2.0-dev	INV-015	add	SafeAutonomyCBF.forall_forwardInvariantFrom_iff_boundary	8693843713925258437	时变场的全起始时刻边界充要条件
+v0.2.0-dev	INV-016	add	SafeAutonomyCBF.forwardInvariant_iff_boundary_autonomous	9129083915075674128	自治场的正则边界充要条件
+v0.2.0-dev	INV-017	add	SafeAutonomyCBF.IsForwardInvariant.mem_of_subset	15700903390855437034	从不变安全集到沿解的状态约束
+v0.2.0-dev	SD-021	add	SafeAutonomyCBF.SampledData.Schedule.prefixStitch_eq	17623276667622817137	有限前缀的活动段取值
+v0.2.0-dev	SD-022	add	SafeAutonomyCBF.SampledData.Schedule.prefixStitch_end	16615122936808378735	有限时域终点取最后一段
+v0.2.0-dev	SD-023	add	SafeAutonomyCBF.SampledData.Schedule.integrable_prefix_iff	13725998803318999209	有限前缀的逐段可积判据
+v0.2.0-dev	SD-024	add	SafeAutonomyCBF.SampledData.Schedule.integral_prefix_sum	14888318581747909685	有限前缀上的积分加和
+v0.2.0-dev	DYN-004	add	SafeAutonomyCBF.IsSolutionOn.union_Icc	7507314392198518134	同一向量场的相邻区间解拼接
+v0.2.0-dev	OCP-013	add	SafeAutonomyCBF.OCP.PiecewiseAdmissible.stitch_eq	9258452075503883607	拼接状态在有限闭段上与原段一致
+v0.2.0-dev	OCP-014	add	SafeAutonomyCBF.OCP.PiecewiseAdmissible.solution_stitch	4902838880755035846	有限拼接轨迹的逐段方程
+v0.2.0-dev	OCP-015	add	SafeAutonomyCBF.OCP.CBFData.PiecewiseFeasible.toOCP	16443325019138159676	从分段 OCP-CBF 推出分段 OCP 可行
+v0.2.0-dev	OCP-016	add	SafeAutonomyCBF.OCP.PiecewiseAdmissible.inputs_stitch	17692940514271724591	实际拼接输入满足输入约束
+v0.2.0-dev	OCP-017	add	SafeAutonomyCBF.OCP.PiecewiseAdmissible.continuousOn	8292418978023308874	有限分段状态在全时域连续
+v0.2.0-dev	OCP-018	add	SafeAutonomyCBF.OCP.PiecewiseAdmissible.admissible_iff	6683635128701993496	整段经典可接受性与切换速度匹配等价
+v0.2.0-dev	OCP-019	add	SafeAutonomyCBF.OCP.PiecewiseFeasible.toClassical	10427078229333297408	将分段原问题见证转为经典可行轨迹
+v0.2.0-dev	OCP-020	add	SafeAutonomyCBF.OCP.CBFData.PiecewiseFeasible.rows	12808950244716167206	实际拼接输入和松弛满足两行约束
+v0.2.0-dev	OCP-021	add	SafeAutonomyCBF.OCP.CBFData.PiecewiseFeasible.toClassical	6864689316380173951	将分段 OCP-CBF 见证转为经典可行轨迹
+v0.2.0-dev	OCP-022	add	SafeAutonomyCBF.OCP.PiecewiseAdmissible.costIntegrable_iff	12818565269312256318	原 OCP 运行代价的逐段可积判据
+v0.2.0-dev	OCP-023	add	SafeAutonomyCBF.OCP.PiecewiseAdmissible.cost_eq_sum	9278424177885021318	原 OCP 分段代价与唯一终端罚项
+v0.2.0-dev	OCP-024	add	SafeAutonomyCBF.OCP.PiecewiseAdmissible.cbfCostIntegrable_iff	10515624853215803190	OCP-CBF 组合被积函数的逐段可积判据
+v0.2.0-dev	OCP-025	add	SafeAutonomyCBF.OCP.PiecewiseAdmissible.cbfCost_eq_sum	263515684998050572	OCP-CBF 分段代价与松弛罚项

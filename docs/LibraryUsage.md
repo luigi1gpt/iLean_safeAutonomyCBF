@@ -11,6 +11,7 @@
 | 研究问题 | 可用的结果或后续工作 |
 | --- | --- |
 | 给定反馈能否保持安全集？ | [定理 2.1 的形式化版本](../ILeanSafeAutonomyCBF/CBF/ForwardInvariance.lean)支持状态反馈和时间输入。需验证所选输入满足安全约束以及相应的正则性。 |
+| 如何由安全性验证状态约束？ | [集合包含和交集的两种用法](#state-domain)适用于不同初值条件。 |
 | 同一个闭环能保持多个安全集的交集吗？ | [交集定理](../ILeanSafeAutonomyCBF/Invariance/Intersection.lean)要求同一向量场分别保持每个集合，支持二元交集与任意指标族。 |
 | 能否得到衰减速率和收敛性？ | [定理 2.2 的形式化版本](../ILeanSafeAutonomyCBF/CLF/ExponentialStability.lean)给出函数值与状态范数的指数界。[稳定性模块](../ILeanSafeAutonomyCBF/Stability/Exponential.lean)给出收敛推论。 |
 | 每个安全初值都有全局安全解吗？ | 对已有解的安全结论，配合[前向完备性](../ILeanSafeAutonomyCBF/Dynamics/Trajectory.lean)，可用 [`IsForwardInvariant.exists_safe_solution`](../ILeanSafeAutonomyCBF/Invariance/Basic.lean) 得到存在性。 |
@@ -51,6 +52,53 @@ open SafeAutonomyCBF
 此时 `hb.forwardInvariant hk hs` 就给出闭环安全集的前向不变性。调用者可以直接使用这个结论，无须重复正则边界判据的证明。若只需要这一分支，可以单独导入 `ILeanSafeAutonomyCBF.CBF.ForwardInvariance`。
 
 对于多个安全集，若 `hA` 和 `hB` 分别证明 `IsForwardInvariant F A` 与 `IsForwardInvariant F B`，则 `hA.inter hB` 给出 `IsForwardInvariant F (A ∩ B)`。对一族集合，若 `h : ∀ i, IsForwardInvariant F (C i)`，可用 `IsForwardInvariant.iInter h`。具体调用见[交集测试](../Tests/Intersection.lean)。若仅在交集上检查所有 CBF 输入条件，[反例](../Tests/Counterexamples/Intersection.lean)表明交集仍可能失去前向不变性。
+
+<a id="state-domain"></a>
+
+### 从安全集得到状态域约束
+
+设 `F := S.closedLoop k`，`C := safeSet b`。由定理 2.1 得到 `hC` 后，若已知 `C ⊆ X`，使用第一种写法。若手里有同一闭环对 `X` 的不变性证明，使用第二种写法，初值须同时属于两个集合。
+
+```lean
+import ILeanSafeAutonomyCBF
+
+open Set SafeAutonomyCBF
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {F : ℝ × E → E} {C X : Set E} {x : ℝ → E}
+
+example (hC : IsForwardInvariant F C) (hCX : C ⊆ X)
+    (hx : IsSolution F x) (h0 : x 0 ∈ C) : ∀ t ≥ 0, x t ∈ X :=
+  hC.mem_of_subset hCX hx h0
+
+example (hC : IsForwardInvariant F C) (hX : IsForwardInvariant F X)
+    (hx : IsSolution F x) (h0 : x 0 ∈ C ∩ X) : ∀ t ≥ 0, x t ∈ C ∩ X :=
+  (hC.inter hX) x hx h0
+```
+
+[有界域示例](../Tests/StateDomain.lean#L44)用实际的 CBF 和 CLF 证明两种条件。[反例二十二和二十三](Assumptions.md#state-domain)分别说明缺少集合关系和放宽初值范围的后果。若只有一条有限时域的可行轨迹，可直接使用 [`hCX (h.safe t ht)`](../Tests/StateDomain.lean#L28)。
+
+<a id="nagumo"></a>
+
+### 判断自治系统的边界条件是否等价于安全性
+
+已有从任意初值出发的全程解时，可将 `hc` 限制到零水平点，调用 [INV-016](TheoremIndex.md#inv-016)。以下例子与[回归测试](../Tests/Nagumo.lean#L12)使用同一条声明。
+
+```lean
+import ILeanSafeAutonomyCBF
+
+open SafeAutonomyCBF
+
+example {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {f : E → E} {b : E → ℝ} (hf : LocallyLipschitz f) (hb : ContDiff ℝ 1 b)
+    (hreg : ∀ z, b z = 0 → ∃ v, 0 < fderiv ℝ b z v)
+    (hc : IsForwardComplete (fun p ↦ f p.2)) :
+    IsForwardInvariant (fun p ↦ f p.2) (safeSet b) ↔
+      ∀ z, b z = 0 → 0 ≤ fderiv ℝ b z (f z) :=
+  forwardInvariant_iff_boundary_autonomous hf hb hreg (fun z _ ↦ hc z)
+```
+
+用等价式的 `.mpr` 从边界条件证明不变性，用 `.mp` 从不变性推回边界条件。若只需充分性，可直接调用 [INV-004](TheoremIndex.md#inv-004)，省去解存在的前提。对时变向量场，请先核对[起始时刻与可解性](Assumptions.md#nagumo)。
 
 <a id="joint"></a>
 
@@ -104,6 +152,33 @@ example (h : P.Feasible x u)
 第一段证明保留同一状态和输入。若手中只有 `h : D.IsFeasible`，则 `h.toOCP h₀ hα` 给出 `P.IsFeasible`。第二段从一条已知的安全轨迹出发，还需要这条轨迹的实际控制满足全程 CBF 不等式。`exists_slack_iff` 构造一个满足要求的松弛函数。
 
 若目标是证明最优性，还要验证 `CostIntegrable` 并与所有可积的可行候选比较。参见[非零目标的完整证明](../Tests/OptimalControl.lean)、[逐时提取共同输入](TheoremIndex.md#ocp-005)和[反例六至九](Assumptions.md#ocp)。
+
+<a id="piecewise"></a>
+
+### 处理有限分段轨迹和切换点
+
+对 $N+1$ 个闭段的执行，先给出 `P.PiecewiseAdmissible τ N x u` 的首末时刻、初值、内部衔接、逐段方程与输入界。再按段证明 CBF 行与松弛 CLF 行，即得到下例中的 `h`。若只需要分段安全，第一种调用就足够。若需要整段经典解，第二种调用还要验证各内部切换点的左右速度一致。
+
+```lean
+import ILeanSafeAutonomyCBF
+
+open SafeAutonomyCBF SafeAutonomyCBF.SampledData
+
+variable {E U ι : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [NormedAddCommGroup U] [NormedSpace ℝ U] {P : OCP E U ι} {D : P.CBFData}
+  {τ : Schedule} {N : ℕ} {x : ℕ → ℝ → E} {u : ℕ → ℝ → U} {δ : ℕ → ℝ → ℝ}
+
+example (h : D.PiecewiseFeasible τ N x u δ) (h₀ : 0 ≤ P.b P.initial)
+    (hα : ∀ r : ℝ, r < 0 → D.α r ≤ 0) :
+    P.PiecewiseFeasible τ N x u :=
+  h.toOCP h₀ hα
+
+example (h : D.PiecewiseFeasible τ N x u δ) (hm : P.MatchingVelocities τ N x u) :
+    D.Feasible (τ.prefixStitch N x) (τ.prefixStitch N u) (τ.prefixStitch N δ) :=
+  h.toClassical hm
+```
+
+对 `a := h.toPiecewiseAdmissible`，使用 `a.continuousOn` 取得状态连续性，用 `a.admissible_iff` 检查能否转换为经典执行。两种代价分别调用 `a.cost_eq_sum` 与 `a.cbfCost_eq_sum`，都需要各自的逐段可积证据。见[可运行示例](../Tests/PiecewiseCost.lean#L101)、[速度匹配正例](../Tests/Piecewise.lean#L102)和[折点反例](Assumptions.md#piecewise)。
 
 <a id="pointwise"></a>
 

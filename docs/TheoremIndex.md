@@ -7,7 +7,10 @@
 | 想证明什么 | 选用哪条结果 |
 | --- | --- |
 | 定理 2.1，闭环是否保持安全 | [状态反馈 CBF-001](#cbf-001) · [时间输入 CBF-002](#cbf-002) · [只检查零水平集 CBF-003](#cbf-003) |
+| 已有安全性，如何证明式 (2.11) 的状态约束 | [安全集包含于状态域 INV-017](#inv-017) · [同一闭环的交集 INV-002](#inv-002) · [反例](Assumptions.md#state-domain) |
 | 如何验证边界条件 | [上升方向 CBF-004](#cbf-004) · [K 类零点 CBF-005](#cbf-005) · [一般向量场 INV-004](#inv-004) |
+| 如何从安全性反推起点的导数符号 | [单条解 INV-011](#inv-011) · [闭区间 INV-012](#inv-012) · [半轴 INV-013](#inv-013) |
+| 式 (2.6) 在什么条件下双向成立 | [任意时刻的充分性 INV-014](#inv-014) · [时变场 INV-015](#inv-015) · [自治场 INV-016](#inv-016) |
 | 定理 2.2，能否得到统一指数界 | [状态反馈 CLF-001](#clf-001) · [时间输入 CLF-002](#clf-002) |
 | 已知一条解，如何估计衰减 | [函数值 CLF-003](#clf-003) · [状态范数 CLF-004](#clf-004) |
 | 安全解是否存在，多个安全集如何组合 | [安全解 INV-001](#inv-001) · [二元交集 INV-002](#inv-002) · [任意交集 INV-003](#inv-003) |
@@ -37,6 +40,9 @@
 | 零阶保持如何施加 | [段内 SD-006](#sd-006) · [更新点 SD-007](#sd-007) · [反馈 SD-008](#sd-008) · [保持方程 SD-018](#sd-018) |
 | 在有限段上如何拼接 | [覆盖 SD-009](#sd-009) · [安全 SD-010](#sd-010) · [端点 SD-011](#sd-011) · [分段解 SD-012](#sd-012) |
 | 如何从分段解证明连续性与全程安全 | [有限段连续 SD-013](#sd-013) · [半轴连续 SD-014](#sd-014) · [逐段传递 SD-015](#sd-015) · [区间不变性 SD-016](#sd-016) · [安全等价 SD-017](#sd-017) |
+| 有限段能否保证从初值到终点安全 | [活动段 SD-021](#sd-021) · [末段 SD-022](#sd-022) · [分段方程 OCP-014](#ocp-014) · [分段安全 OCP-015](#ocp-015) |
+| 拼接轨迹何时能作为经典解 | [连续性 OCP-017](#ocp-017) · [速度匹配 OCP-018](#ocp-018) · [原问题 OCP-019](#ocp-019) · [带松弛 OCP-021](#ocp-021) |
+| 如何分段计算两种有限时域代价 | [可积性 SD-023](#sd-023) · [加和 SD-024](#sd-024) · [原问题 OCP-023](#ocp-023) · [带松弛 OCP-025](#ocp-025) |
 | 怎样保证两次更新之间安全 | [整段 CBF 行 SD-019](#sd-019) · [采样裕度 SD-020](#sd-020) · [精确周期与反例](Assumptions.md#sampled) |
 
 ## 如何查询与选用
@@ -240,6 +246,104 @@ import ILeanSafeAutonomyCBF
 | 数学结论 | $\{z\mid b(z)\ge0\}$ 对 $F$ 前向不变。 |
 | Lean 声明 | [`SafeAutonomyCBF.forwardInvariant_of_boundary`](../ILeanSafeAutonomyCBF/Invariance/RegularBoundary.lean#L135) |
 | 适用限制 | 适用于一般向量场。若零水平点处 $Db(z)=0$，上升方向假设不成立。控制仿射系统可另查 [CBF-003](#cbf-003)。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="inv-011"></a>
+
+### INV-011 · 单条安全解在起点的边界必要条件
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Boundary necessity along a single solution |
+| 来源 | [式 (2.6)](Assumptions.md#nagumo) 的沿解必要性 |
+| 数学假设 | $x$ 是时间域 $I$ 上的解，$I$ 包含 $a$ 的右邻域及 $a$。$b$ 在 $x(a)$ 可微，$b(x(a))=0$，且解在 $a$ 右侧充分近处安全。 |
+| 数学结论 | $Db(x(a))F(a,x(a))\ge 0$。 |
+| Lean 声明 | [`SafeAutonomyCBF.IsSolutionOn.boundary_nonneg`](../ILeanSafeAutonomyCBF/Invariance/Nagumo.lean#L30) |
+| 适用限制 | 只检验该解的起点，无需正则零水平集或解的唯一性。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="inv-012"></a>
+
+### INV-012 · 非退化闭区间左端的边界必要条件
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Boundary necessity at the start of a nontrivial interval |
+| 来源 | [式 (2.6)](Assumptions.md#nagumo) 的区间推论 |
+| 数学假设 | $a<d$，安全集在 $[a,d]$ 上不变，$b$ 在零水平点 $z$ 可微，且存在从 $(a,z)$ 出发、定义在该闭区间的解。 |
+| 数学结论 | $Db(z)F(a,z)\ge 0$。 |
+| Lean 声明 | [`SafeAutonomyCBF.IsForwardInvariantOn.boundary_nonneg`](../ILeanSafeAutonomyCBF/Invariance/Nagumo.lean#L43) |
+| 适用限制 | 区间退化为单点时无法由不变性确定速度方向。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="inv-013"></a>
+
+### INV-013 · 给定起始时刻的半轴边界必要条件
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Boundary necessity for a given starting time |
+| 来源 | [式 (2.6)](Assumptions.md#nagumo) 的半轴必要性 |
+| 数学假设 | 安全集从 $a$ 起在半轴上不变，$b$ 在零水平点 $z$ 可微，且存在从 $(a,z)$ 出发的半轴解。 |
+| 数学结论 | $Db(z)F(a,z)\ge 0$。 |
+| Lean 声明 | [`SafeAutonomyCBF.IsForwardInvariantFrom.boundary_nonneg`](../ILeanSafeAutonomyCBF/Invariance/Nagumo.lean#L54) |
+| 适用限制 | 只约束时刻 $a$。其他初值有解不能代替该点有解，见[反例十六](Assumptions.md#nagumo)。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="inv-014"></a>
+
+### INV-014 · 任意起始时刻的正则边界充分性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Regular boundary sufficiency from any starting time |
+| 来源 | [式 (2.6)](Assumptions.md#nagumo) 的时间平移推广 |
+| 数学假设 | $F$ 联合局部 Lipschitz，$b\in C^1$。每个零水平点 $z$ 都存在 $v$ 使 $Db(z)v>0$，且对所有 $t\ge a$ 有 $Db(z)F(t,z)\ge0$。 |
+| 数学结论 | 安全集从 $a$ 起在半轴上前向不变。 |
+| Lean 声明 | [`SafeAutonomyCBF.forwardInvariantFrom_of_boundary`](../ILeanSafeAutonomyCBF/Invariance/Nagumo.lean#L64) |
+| 适用限制 | 平移时间后使用 [INV-004](#inv-004)，只约束已有半轴解，不保证解存在。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="inv-015"></a>
+
+### INV-015 · 时变场的全起始时刻边界充要条件
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Time-dependent boundary criterion at all starting times |
+| 来源 | [式 (2.6)](Assumptions.md#nagumo) 的时变推广 |
+| 数学假设 | $F$ 联合局部 Lipschitz，$b\in C^1$，每个零水平点有严格上升方向。对每个 $t\ge a$ 及每个零水平点 $z$，存在从 $(t,z)$ 出发的半轴解。 |
+| 数学结论 | 安全集从每个 $t\ge a$ 起都前向不变，当且仅当对每个这样的 $t$ 及零水平点 $z$ 都有 $Db(z)F(t,z)\ge0$。 |
+| Lean 声明 | [`SafeAutonomyCBF.forall_forwardInvariantFrom_iff_boundary`](../ILeanSafeAutonomyCBF/Invariance/Nagumo.lean#L87) |
+| 适用限制 | 仅固定一个初始时刻不够，见[反例二十一](Assumptions.md#nagumo)。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="inv-016"></a>
+
+### INV-016 · 自治场的正则边界充要条件
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Autonomous regular boundary criterion |
+| 来源 | [式 (2.6)](Assumptions.md#nagumo) 的自治正则版本 |
+| 数学假设 | $f$ 局部 Lipschitz，$b\in C^1$，每个零水平点 $z$ 有严格上升方向，且存在从 $(0,z)$ 出发的半轴解。 |
+| 数学结论 | 安全集对 $\dot x=f(x)$ 前向不变，当且仅当每个零水平点 $z$ 都满足 $Db(z)f(z)\ge0$。 |
+| Lean 声明 | [`SafeAutonomyCBF.forwardInvariant_iff_boundary_autonomous`](../ILeanSafeAutonomyCBF/Invariance/Nagumo.lean#L101) |
+| 适用限制 | 充分性需要此处的正则表示，见[反例二十](Assumptions.md#nagumo)。适用于单个光滑不等式。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="inv-017"></a>
+
+### INV-017 · 从不变安全集到沿解的状态约束
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | State constraint along solutions starting in an invariant subset |
+| 来源 | [式 (2.11) 和定义 2.2](Assumptions.md#state-domain) 的项目推论 |
+| 数学假设 | $C$ 对给定向量场 $F$ 前向不变，$C\subseteq X$。$x$ 为 $F$ 在 $[0,\infty)$ 上的解，且 $x(0)\in C$。 |
+| 数学结论 | 对每个 $t\ge0$，有 $x(t)\in X$。 |
+| Lean 声明 | [`SafeAutonomyCBF.IsForwardInvariant.mem_of_subset`](../ILeanSafeAutonomyCBF/Invariance/Basic.lean#L32) |
+| 适用限制 | 不要求 $X$ 闭，不给出从 $X\setminus C$ 出发的保证。若 $C$ 与 $X$ 分别对同一闭环不变，可用 [INV-002](#inv-002) 处理交集初值。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
 ## 指数稳定性的推论
@@ -1826,6 +1930,262 @@ import ILeanSafeAutonomyCBF
 | 数学结论 | 实际保持行在整段非负，故拼接状态在目标时间集内安全。 |
 | Lean 声明 | [`SafeAutonomyCBF.SampledData.IsHeldExecution.safe_of_margin`](../ILeanSafeAutonomyCBF/Synthesis/HeldCBF.lean#L40) |
 | 适用限制 | 下降界须独立证明，逐点可行性本身不给出下降界。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+## 第 2.5 节 · 有限分段执行与经典 OCP
+
+这里采用[有限前缀约定](Assumptions.md#piecewise)。末段编号为 $N$，共 $N+1$ 段，$t_i$ 是第 $i$ 个采样时刻。OCP 的首末时刻是 $0,T$。$L$、$w$ 和 $K$ 分别对应运行代价、权重和目标。分段约束与代价可积性分开检验。
+
+<a id="sd-021"></a>
+
+### SD-021 · 有限前缀的活动段取值
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Active trace on a finite prefix |
+| 来源 | [有限分段执行](Assumptions.md#piecewise)，采样执行的推论 |
+| 数学假设 | 时刻列严格递增，$i\le N$ 且 $t\in[t_i,t_{i+1})$。 |
+| 数学结论 | 拼接函数在 $t$ 的值为 $x_i(t)$，包括新段的起点。 |
+| Lean 声明 | [`SafeAutonomyCBF.SampledData.Schedule.prefixStitch_eq`](../ILeanSafeAutonomyCBF/OptimalControl/Piecewise.lean#L31) |
+| 适用限制 | 可用于状态、控制和松弛。终点见 [SD-022](#sd-022)。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="sd-022"></a>
+
+### SD-022 · 有限时域终点取最后一段
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Final trace at the horizon |
+| 来源 | [有限分段执行](Assumptions.md#piecewise)，采样执行的推论 |
+| 数学假设 | $N$ 是末段编号，时刻列严格递增。 |
+| 数学结论 | 在 $t_{N+1}$ 读取 $x_N(t_{N+1})$。 |
+| Lean 声明 | [`SafeAutonomyCBF.SampledData.Schedule.prefixStitch_end`](../ILeanSafeAutonomyCBF/OptimalControl/Piecewise.lean#L36) |
+| 适用限制 | 不读取第 $N+1$ 段的轨迹或输入，不保证时域外的行为。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="sd-023"></a>
+
+### SD-023 · 有限前缀的逐段可积判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Integrability on a finite prefix |
+| 来源 | [有限分段执行](Assumptions.md#piecewise)，采样执行的推论 |
+| 数学假设 | $g$ 为实函数，使用实数上的体积测度。 |
+| 数学结论 | $g$ 在 $[t_0,t_{N+1}]$ 可积当且仅当在每个 $[t_i,t_{i+1}]$ 可积，$i\le N$。 |
+| Lean 声明 | [`SafeAutonomyCBF.SampledData.Schedule.integrable_prefix_iff`](../ILeanSafeAutonomyCBF/SampledData/PrefixIntegral.lean#L21) |
+| 适用限制 | 同一个函数在各段上的限制。局部输入的处理见 [OCP-022](#ocp-022)。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="sd-024"></a>
+
+### SD-024 · 有限前缀上的积分加和
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Sum of integrals on a finite prefix |
+| 来源 | [有限分段执行](Assumptions.md#piecewise)，采样执行的推论 |
+| 数学假设 | 同一实函数在前 $N+1$ 段上分别可积。 |
+| 数学结论 | 全程积分等于这些段的积分之和。 |
+| Lean 声明 | [`SafeAutonomyCBF.SampledData.Schedule.integral_prefix_sum`](../ILeanSafeAutonomyCBF/SampledData/PrefixIntegral.lean#L36) |
+| 适用限制 | 仅涉及有限个积分，不含终端罚项。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="dyn-004"></a>
+
+### DYN-004 · 同一向量场的相邻区间解拼接
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Joining solutions of a common field |
+| 来源 | [有限分段执行](Assumptions.md#piecewise)，区间解的拼接引理 |
+| 数学假设 | $a\le b\le c$，同一路径对同一向量场在 $[a,b]$ 与 $[b,c]$ 上分别是解。 |
+| 数学结论 | 该路径在 $[a,c]$ 上是经典解。 |
+| Lean 声明 | [`SafeAutonomyCBF.IsSolutionOn.union_Icc`](../ILeanSafeAutonomyCBF/OptimalControl/PiecewiseClassical.lean#L21) |
+| 适用限制 | 公共端点的两侧速度须来自同一向量场。仅状态相接不够。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="ocp-013"></a>
+
+### OCP-013 · 拼接状态在有限闭段上与原段一致
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Stitched state on each closed piece |
+| 来源 | [有限分段执行](Assumptions.md#piecewise)，式 (2.17)–(2.20) 的项目扩展 |
+| 数学假设 | 分段执行满足 `PiecewiseAdmissible`，$i\le N$，$t\in[t_i,t_{i+1}]$。 |
+| 数学结论 | 拼接状态为 $x_i(t)$，包括右端点。 |
+| Lean 声明 | [`SafeAutonomyCBF.OCP.PiecewiseAdmissible.stitch_eq`](../ILeanSafeAutonomyCBF/OptimalControl/Piecewise.lean#L85) |
+| 适用限制 | 使用状态衔接，输入和松弛无需衔接。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="ocp-014"></a>
+
+### OCP-014 · 有限拼接轨迹的逐段方程
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Segment dynamics of the finite stitch |
+| 来源 | [有限分段执行](Assumptions.md#piecewise)，式 (2.17)–(2.20) 的项目扩展 |
+| 数学假设 | 分段执行满足 `PiecewiseAdmissible`，$i\le N$。 |
+| 数学结论 | 拼接状态在闭段上满足使用局部输入 $u_i$ 的方程。 |
+| Lean 声明 | [`SafeAutonomyCBF.OCP.PiecewiseAdmissible.solution_stitch`](../ILeanSafeAutonomyCBF/OptimalControl/Piecewise.lean#L96) |
+| 适用限制 | 段右端的左导数使用本段输入，不能直接替换为下一段的输入。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="ocp-015"></a>
+
+### OCP-015 · 从分段 OCP-CBF 推出分段 OCP 可行
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Piecewise safety from the barrier rows |
+| 来源 | [有限分段执行](Assumptions.md#piecewise)，式 (2.17)–(2.20) 的项目扩展 |
+| 数学假设 | 分段 OCP-CBF 可行，$b(x_0)\ge0$，对所有 $r<0$ 有 $\alpha(r)\le0$。 |
+| 数学结论 | 同一组分段状态和控制满足原问题的分段约束，全程含终点安全。 |
+| Lean 声明 | [`SafeAutonomyCBF.OCP.CBFData.PiecewiseFeasible.toOCP`](../ILeanSafeAutonomyCBF/OptimalControl/Piecewise.lean#L107) |
+| 适用限制 | 复用 [CBF-006](#cbf-006) 和 [SD-010](#sd-010)。不保证整段经典可行或代价可积。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="ocp-016"></a>
+
+### OCP-016 · 实际拼接输入满足输入约束
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Admissibility of the active control |
+| 来源 | [有限分段执行](Assumptions.md#piecewise)，式 (2.17)–(2.20) 的项目扩展 |
+| 数学假设 | 分段执行满足 `PiecewiseAdmissible`。 |
+| 数学结论 | 每个 $t\in[0,T]$ 的实际输入都属于允许集。 |
+| Lean 声明 | [`SafeAutonomyCBF.OCP.PiecewiseAdmissible.inputs_stitch`](../ILeanSafeAutonomyCBF/OptimalControl/PiecewiseClassical.lean#L73) |
+| 适用限制 | 内部切换点使用新输入，$T$ 使用末段输入。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="ocp-017"></a>
+
+### OCP-017 · 有限分段状态在全时域连续
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Continuity of the finite state trajectory |
+| 来源 | [有限分段执行](Assumptions.md#piecewise)，式 (2.17)–(2.20) 的项目扩展 |
+| 数学假设 | 分段执行满足 `PiecewiseAdmissible`。 |
+| 数学结论 | 拼接状态在 $[0,T]$ 上连续。 |
+| Lean 声明 | [`SafeAutonomyCBF.OCP.PiecewiseAdmissible.continuousOn`](../ILeanSafeAutonomyCBF/OptimalControl/PiecewiseClassical.lean#L78) |
+| 适用限制 | 不能由连续性推出可微性，见[反例二十四](Assumptions.md#piecewise)。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="ocp-018"></a>
+
+### OCP-018 · 整段经典可接受性与切换速度匹配等价
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Classical admissibility iff velocities match |
+| 来源 | [有限分段执行](Assumptions.md#piecewise)，式 (2.17)–(2.20) 的项目扩展 |
+| 数学假设 | 分段执行满足 `PiecewiseAdmissible`，固定同一拼接状态和实际控制。 |
+| 数学结论 | 满足原 `Admissible` 当且仅当每次内部切换的左右状态速度相等。 |
+| Lean 声明 | [`SafeAutonomyCBF.OCP.PiecewiseAdmissible.admissible_iff`](../ILeanSafeAutonomyCBF/OptimalControl/PiecewiseClassical.lean#L95) |
+| 适用限制 | 比较的是动力学产生的速度，两个命令本身可以不同。无内部切换时条件自动成立。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="ocp-019"></a>
+
+### OCP-019 · 将分段原问题见证转为经典可行轨迹
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Classical recovery for the original OCP |
+| 来源 | [有限分段执行](Assumptions.md#piecewise)，式 (2.17)–(2.20) 的项目扩展 |
+| 数学假设 | 分段原 OCP 可行，且每个内部切换点的速度匹配。 |
+| 数学结论 | 同一拼接状态和输入满足 `P.Feasible`。 |
+| Lean 声明 | [`SafeAutonomyCBF.OCP.PiecewiseFeasible.toClassical`](../ILeanSafeAutonomyCBF/OptimalControl/PiecewiseClassical.lean#L140) |
+| 适用限制 | 沿用分段版本的全程安全证据，不给出最优性。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="ocp-020"></a>
+
+### OCP-020 · 实际拼接输入和松弛满足两行约束
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Active barrier and relaxed decrease rows |
+| 来源 | [有限分段执行](Assumptions.md#piecewise)，式 (2.17)–(2.20) 的项目扩展 |
+| 数学假设 | 分段 OCP-CBF 可行，$t\in[0,T]$。 |
+| 数学结论 | 实际状态、输入和松弛满足该时刻的 CBF 与松弛 CLF 不等式。 |
+| Lean 声明 | [`SafeAutonomyCBF.OCP.CBFData.PiecewiseFeasible.rows`](../ILeanSafeAutonomyCBF/OptimalControl/PiecewiseClassical.lean#L147) |
+| 适用限制 | 切换点取新段的数据，两行成立不蕴含状态可微。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="ocp-021"></a>
+
+### OCP-021 · 将分段 OCP-CBF 见证转为经典可行轨迹
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Classical recovery for OCP-CBF |
+| 来源 | [有限分段执行](Assumptions.md#piecewise)，式 (2.17)–(2.20) 的项目扩展 |
+| 数学假设 | 分段 OCP-CBF 可行，且每个内部切换点的速度匹配。 |
+| 数学结论 | 拼接状态、控制与松弛满足 `D.Feasible`。 |
+| Lean 声明 | [`SafeAutonomyCBF.OCP.CBFData.PiecewiseFeasible.toClassical`](../ILeanSafeAutonomyCBF/OptimalControl/PiecewiseClassical.lean#L156) |
+| 适用限制 | 若还需原 OCP 的安全结论，须核对 [OCP-007](#ocp-007) 的附加假设。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="ocp-022"></a>
+
+### OCP-022 · 原 OCP 运行代价的逐段可积判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Piecewise integrability of the original cost |
+| 来源 | [有限分段执行](Assumptions.md#piecewise)，式 (2.17)–(2.20) 的项目扩展 |
+| 数学假设 | 分段执行满足 `PiecewiseAdmissible`，运行代价按式 (2.17) 计算。 |
+| 数学结论 | 实际控制满足 `P.CostIntegrable` 当且仅当各段的 $L(\lVert u_i(t)\rVert)$ 可积。 |
+| Lean 声明 | [`SafeAutonomyCBF.OCP.PiecewiseAdmissible.costIntegrable_iff`](../ILeanSafeAutonomyCBF/OptimalControl/PiecewiseCost.lean#L49) |
+| 适用限制 | 按实数上的体积测度积分。有限个端点的取值不影响可积性。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="ocp-023"></a>
+
+### OCP-023 · 原 OCP 分段代价与唯一终端罚项
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Original cost with one terminal penalty |
+| 来源 | [有限分段执行](Assumptions.md#piecewise)，式 (2.17)–(2.20) 的项目扩展 |
+| 数学假设 | 分段执行满足 `PiecewiseAdmissible`，各段的原运行代价可积。 |
+| 数学结论 | 实际原代价为各段运行代价积分之和加 $w\lVert x_N(T)-K\rVert^2$。 |
+| Lean 声明 | [`SafeAutonomyCBF.OCP.PiecewiseAdmissible.cost_eq_sum`](../ILeanSafeAutonomyCBF/OptimalControl/PiecewiseCost.lean#L57) |
+| 适用限制 | 没有中间时刻的终端罚项，不要求全程为经典解。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="ocp-024"></a>
+
+### OCP-024 · OCP-CBF 组合被积函数的逐段可积判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Piecewise integrability of the relaxed cost |
+| 来源 | [有限分段执行](Assumptions.md#piecewise)，式 (2.17)–(2.20) 的项目扩展 |
+| 数学假设 | 分段执行满足 `PiecewiseAdmissible`，给定分段松弛 $\delta_i$。 |
+| 数学结论 | 实际控制和松弛满足 `D.CostIntegrable` 当且仅当每段的 $L(\lVert u_i(t)\rVert)+w\delta_i(t)^2$ 可积。 |
+| Lean 声明 | [`SafeAutonomyCBF.OCP.PiecewiseAdmissible.cbfCostIntegrable_iff`](../ILeanSafeAutonomyCBF/OptimalControl/PiecewiseCost.lean#L67) |
+| 适用限制 | 直接检查组合被积函数，不用原问题的可积性代替。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="ocp-025"></a>
+
+### OCP-025 · OCP-CBF 分段代价与松弛罚项
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Relaxed cost as a sum over pieces |
+| 来源 | [有限分段执行](Assumptions.md#piecewise)，式 (2.17)–(2.20) 的项目扩展 |
+| 数学假设 | 分段执行满足 `PiecewiseAdmissible`，各段组合被积函数均可积。 |
+| 数学结论 | 实际代价为各段控制与松弛组合代价的积分之和。 |
+| Lean 声明 | [`SafeAutonomyCBF.OCP.PiecewiseAdmissible.cbfCost_eq_sum`](../ILeanSafeAutonomyCBF/OptimalControl/PiecewiseCost.lean#L77) |
+| 适用限制 | 式 (2.20) 不含终端项。两种代价的[数值测试](../Tests/PiecewiseCost.lean#L101)只计算给定见证。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
 <a id="maintenance"></a>

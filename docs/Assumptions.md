@@ -4,11 +4,14 @@
 
 使用定理前，先对照这里的量词、输入集和解的时间域，再核对链接中的 Lean 声明。页码按[原书清单](BookMap.md)计，PDF 从封面起算。反例检验特定的弱化或推广，不能据此断言原书在所有解释下都有误。
 
+[式 (2.6) 与反例二十、二十一](#nagumo) · [式 (2.11) 的状态域与反例二十二、二十三](#state-domain) · [有限分段 OCP 与反例二十四](#piecewise)
+
 ## 定义与项目约定
 
 | 原书位置（印刷页 / PDF 页） | 形式化对象 | 调用时应核对的假设 |
 | --- | --- | --- |
 | 定义 2.1（11 / 28） | [K 类函数](../ILeanSafeAutonomyCBF/Foundations/ClassK.lean) | $a>0$，普通 K 类在 $[0,a)$ 上 Lipschitz、严格递增且 $\alpha(0)=0$。非负值域是推论。扩展 K 类另取 $b>0$，在 $[-b,a)$ 上严格递增且零点归一化。调用 `IsExtendedClassK.restrict` 还须给出该区间上的 Lipschitz 界。 |
+| 式 (2.11)（11 / 28） | [状态域与安全集](#state-domain) | 外部闭状态域 $X$ 与安全集 $C$ 分别指定。可验证 $C\subseteq X$，或对同一闭环分别证明不变性。 |
 | 定义 2.2（11 / 28） | [`IsForwardInvariant F C`](../ILeanSafeAutonomyCBF/Invariance/Basic.lean) | 固定向量场 $F$。对每条定义在 $[0,\infty)$ 上的解，若 $x(0)\in C$，则所有 $t\ge0$ 都有 $x(t)\in C$。 |
 | 定义 2.3（11 / 28） | [`S.IsCBFWith b α`](../ILeanSafeAutonomyCBF/CBF/Basic.lean) | $b\in C^1$，$C=\{x\mid b(x)\ge0\}$。K 类区间要覆盖 $b(C)$，也允许整个非负半轴。式 (2.13) 在每个安全状态成立，所有零水平点满足 $L_gb(x)\ne0$。`S.IsCBF b` 对 $\alpha$ 作存在量化。 |
 | 定义 2.4（13 / 30） | [`S.IsCLFWith V c₁ c₂ c₃`](../ILeanSafeAutonomyCBF/CLF/Basic.lean) | $V\in C^1$，三个常数严格为正，对所有状态有 $c_1\lVert x\rVert^2\le V(x)\le c_2\lVert x\rVert^2$ 和式 (2.16) 的下确界条件。目标为原点。`S.IsCLF V` 对这三个常数作存在量化。 |
@@ -466,6 +469,135 @@ $$
 [`AccumulatingClock.misses_one`](../Tests/SampledData.lean#L145) 取 $t_n=1-1/(n+1)$。它从零开始严格递增，但每个 $t_{n+1}<1$，没有任何一段包含时刻 $1$。因此，哪怕所有已经执行的段都安全，也无法从这些段推出时刻 $1$ 及其后的安全性。[SD-005](TheoremIndex.md#sd-005) 明确给出了本时钟模型中覆盖整个半轴的充要条件。
 
 本节完成[路线 7](BookMap.md#step-7)的五项验收。证明以实际执行及相应的区间证据为前提，不保证任意优化器都会给出足够的采样裕度，也没有断言下一次优化必定可行。
+
+<a id="nagumo"></a>
+
+## 式 (2.6) · 正则边界上的 Nagumo 判据
+
+原书印刷第 8 页，PDF 第 25 页。记 $C=\{z\mid b(z)\ge 0\}$。项目的[正则边界判据](../ILeanSafeAutonomyCBF/Invariance/Nagumo.lean)处理单个光滑不等式描述的固定集合，采用沿已定义解的不变性。一般闭集的切锥判据不在此结果的范围内。
+
+### 怎样选用两个方向
+
+**必要性。** 设 $x$ 是从时刻 $a$ 起的解，时间域包含 $[a,a+\varepsilon)$，其中 $\varepsilon>0$。若 $b$ 在 $z=x(a)$ 可微、$b(z)=0$ 且解在起点右侧充分近处安全，则对充分小的 $h>0$ 有
+
+$$
+\frac{b(x(a+h))-b(z)}{h}\ge 0.
+$$
+
+由链式法则，取右极限得到 $Db(z)F(a,z)\ge0$。[INV-011](TheoremIndex.md#inv-011) 只用这条解，不要求上升方向、解的唯一性或局部 Lipschitz 性。
+
+从集合不变性推到某个零水平点时，还须找到穿过该点、定义在不变性所量化的时间域上的解。[INV-012](TheoremIndex.md#inv-012) 要求 $[a,d]$ 上有解且 $a<d$。[单点区间](../Tests/Nagumo.lean#L44)对任何向量场都不变，无法排除向外速度。[INV-013](TheoremIndex.md#inv-013) 要求 $[a,\infty)$ 上有解。[反例十六的补充证明](../Tests/Interval.lean#L93)取 $\dot x=x^2$ 和 $b(x)=1-x$。零解全局存在，所有半轴解都满足 $x\le1$，但 $Db(1)f(1)=-1$。从 $1$ 出发没有半轴解，所以这里不能调用 INV-013。
+
+**充分性。** 设 $F$ 对时间和状态联合局部 Lipschitz，$b\in C^1$，每个零水平点 $z$ 都有方向 $v$ 使 $Db(z)v>0$。若所有 $t\ge a$ 和所有零水平点均满足 $Db(z)F(t,z)\ge0$，则 $C$ 从 $a$ 起前向不变。[INV-014](TheoremIndex.md#inv-014) 用 $s=t-a$ 将解平移到零时刻，复用 [INV-004](TheoremIndex.md#inv-004)。推论约束所有已有的半轴解，不构造解。
+
+### 何时可以写成充要条件
+
+在上述光滑性与正则性条件下，额外的可解性仅用于必要性。两种向量场要分别选择起始时刻。
+
+| 向量场 | 所需的半轴解 | 等价结论 |
+| --- | --- | --- |
+| [自治场 INV-016](TheoremIndex.md#inv-016) | 每个零水平点 $z$ 从 $0$ 起有解。`IsForwardComplete` 足以提供这些解。 | $C$ 从 $0$ 起不变，当且仅当每个零水平点都满足 $Db(z)f(z)\ge0$。 |
+| [时变场 INV-015](TheoremIndex.md#inv-015) | 对每个 $t\ge a$ 和零水平点 $z$，有从 $(t,z)$ 出发的解。 | $C$ 从每个 $t\ge a$ 起不变，当且仅当所有这些 $(t,z)$ 都满足 $Db(z)F(t,z)\ge0$。 |
+
+[调用测试](../Tests/Nagumo.lean#L66)对 $b(x)=x$ 和常速度 $\dot x=c$ 推出 $C$ 不变当且仅当 $c\ge0$，并分别检验相切和向外两种速度。
+
+### 反例二十 · 退化表示会掩盖向外速度
+
+[`DegenerateBoundary.degenerate_boundary`](../Tests/Counterexamples/DegenerateBoundary.lean#L48) 取 $b(x)=x^3$，$\dot x=-1$。向量场局部 Lipschitz，任意初值都有全程解。唯一零水平点为 $0$，而 $Db(0)v=0$ 对每个方向都成立。因此边界导数非负，但不存在严格上升方向。从 $x(0)=0$ 出发有 $x(t)=-t$，所有 $t>0$ 都已离开 $[0,\infty)$。
+
+[同一集合的正则表示](../Tests/Counterexamples/DegenerateBoundary.lean#L32)取 $\tilde b(x)=x$，此时 $D\tilde b(0)(-1)=-1$，立即检出向外速度。这个例子说明，若去掉正则性，单靠定义函数的一阶导数符号可能无法判断安全性。它与几何切锥判据相容。
+
+### 反例二十一 · 时变场从零时刻安全仍可能无法安全重启
+
+[`InitialTimeCounterexample.zero_start_not_all_times`](../Tests/Counterexamples/InitialTime.lean#L70) 取 $b(x)=x$，$p(t)=[t(t-1)]^2$，$F(t,x)=p'(t)=2t(t-1)(2t-1)$。任意起点 $(a,z)$ 都有解 $x(t)=z+p(t)-p(a)$。当 $a=0$ 且 $z\ge0$ 时，[每条解](../Tests/Counterexamples/InitialTime.lean#L51)都满足 $x(t)=z+p(t)\ge0$。
+
+然而 $F(3/4,0)=-3/16$。若在 $a=3/4$ 时[从边界重新出发](../Tests/Counterexamples/InitialTime.lean#L65)，则 $x(1)=-9/256<0$。零时刻的安全初值在 $3/4$ 时的状态均至少为 $9/256$，没有到达这个边界点。因此，仅从零时刻的不变性不能推出时变场在所有后续时刻的边界条件。
+
+<a id="state-domain"></a>
+
+## 式 (2.11) · 状态域与安全集
+
+原书印刷第 11 页，PDF 第 28 页。$X$ 是闭状态约束集，$U$ 是闭输入约束集。式 (2.12) 另用 $b$ 定义 $C=\{z\mid b(z)\ge0\}$。给定反馈 $k$ 后，记 $F(t,z)=f(z)+g(z)k(t,z)$。实际输入属于 $U$、解存在、解保持在 $C$ 内、解保持在 $X$ 内是四个不同的命题。
+
+[系统结构](../ILeanSafeAutonomyCBF/Dynamics/ControlAffine.lean#L17)在整个赋范空间 $E$ 上给出动力学。应用将 $X$ 作为外部集合传入，并另行验证闭性。即使某条解离开 $X$，它仍可以是环境空间内的解。若预先把“始终在 $X$ 内”放进解的定义，越界轨迹会在证明之前就被排除。
+
+### 从安全性得到状态约束的两条路径
+
+| 已有条件 | 初值 | 沿同一条解的结论 |
+| --- | --- | --- |
+| $C$ 对 $F$ 前向不变，$C\subseteq X$ | $x(0)\in C$ | 先用不变性得到 $x(t)\in C$，再用包含关系得到 $x(t)\in X$。见 [INV-017](TheoremIndex.md#inv-017)。 |
+| $C$ 和 $X$ 分别对同一个 $F$ 前向不变 | $x(0)\in C\cap X$ | 将两份不变性证明用于同一条解，得到 $x(t)\in C\cap X$。见 [INV-002](TheoremIndex.md#inv-002)。 |
+
+两条路径都对已有的 $[0,\infty)$ 解和全部 $t\ge0$ 成立，集合推理本身不需要闭性。若从初值要求解存在，可另用 [INV-001](TheoremIndex.md#inv-001) 和前向完备性。若手里只有有限时域的 [OCP 可行轨迹](../Tests/StateDomain.lean#L28)，直接将 $C\subseteq X$ 应用于每个 $t\in[0,T]$ 的安全证据即可，无需假设轨迹能延拓。
+
+**有界域检验。** 取单积分器 $\dot x=u$，反馈 $u=-x$。CBF 给出 $[0,\infty)$ 不变，CLF 给出 $|x(t)|\le e^{-t}|x(0)|$，故 $[-1,1]$ 也不变。[交集证明](../Tests/StateDomain.lean#L54)得到 $[0,1]$ 不变。再由 $[0,1]\subseteq[0,2]$ 和[全程解的构造](../Tests/StateDomain.lean#L63)，每个 $z\in[0,1]$ 都有一条留在 $[0,2]$ 内的全程解。
+
+### 反例二十二 · 输入合规且保持安全集仍可越过状态上限
+
+[审查报告第 9 页](第2章_CBF理论库只读审查报告_54b307b.pdf)取 $\dot x=u$，$U=\{1\}$，$X=[0,1]$，$b(x)=x$，$\alpha(r)=r$。唯一允许的输入 $u=1$ 在每个 $x\in C=[0,\infty)$ 都满足 $1+x\ge0$。[实际输入与 CBF 证书](../Tests/Counterexamples/StateDomain.lean#L25)给出 $C$ 的前向不变性。闭环前向完备，$X$ 闭且有界。
+
+[`StateDomainCounterexample.safe_but_leaves_domain`](../Tests/Counterexamples/StateDomain.lean#L45) 证明从 $0\in C\cap X$ 出发的解为 $x(t)=t$。它在 $t=1$ 仍属于 $X$，每个 $t>1$ 都属于 $C$ 而不属于 $X$。此时 $C\not\subseteq X$，$X$ 与 $C\cap X$ 都不具备前向不变性。
+
+### 反例二十三 · 不变子集不能保证整个状态域不变
+
+[`StateDomainTest.larger_domain_not_invariant`](../Tests/StateDomain.lean#L70) 沿用有界域检验中的反馈 $u=-x$。取不变集 $C=[0,1]$，扩大到紧集 $X=[0,1]\cup\{4\}$。从 $C$ 出发的每条解都留在 $X$ 内，满足 INV-017。然而，从 $4\in X\setminus C$ 出发的解 $x(t)=4e^{-t}$ 在 $t=\log 2$ 时等于 $2\notin X$。因此不能把 INV-017 的初值条件从 $x(0)\in C$ 放宽到 $x(0)\in X$。
+
+<a id="piecewise"></a>
+
+## 第 2.5 节补充 · 有限分段执行与经典 OCP
+
+式 (2.17)–(2.20) 的[经典接口](#ocp)保持原有含义。项目补充分段接口，用于检验采样执行、输入跳变和切换点处的解。两种模型均先查约束可行性，再查目标代价是否可积。
+
+### 怎样拼接有限段
+
+取 $0=t_0<t_1<\cdots<t_{N+1}=T$，$N$ 是末段编号，$N=0$ 表示只有一段。`Schedule` 和各段数据仍以自然数索引，证明只要求编号 $0$ 至 $N$ 的执行证据。无需时钟发散，也不要求第 $N+1$ 段有解。
+
+| 对象 | 约定与检查 |
+| --- | --- |
+| [`PiecewiseAdmissible`](../ILeanSafeAutonomyCBF/OptimalControl/Piecewise.lean#L52) | 首段从指定初值出发。每段在闭区间上用自己的 $u_i(t)$ 满足动力学与输入盒。所有内部接点满足 $x_i(t_{i+1})=x_{i+1}(t_{i+1})$。允许段内输入随时间变化，零阶保持取常值。 |
+| [`prefixStitch`](TheoremIndex.md#sd-021) | 对 $t_i\le t<t_{i+1}$ 读取第 $i$ 段。内部更新立刻采用新控制和新松弛。$T$ 处取[最后一段的末值](TheoremIndex.md#sd-022)。只在 $[0,T]$ 上解释执行。 |
+| [原分段问题](../ILeanSafeAutonomyCBF/OptimalControl/Piecewise.lean#L63) | 拼接后的状态在整个闭区间满足 $b(x(t))\ge0$。 |
+| [分段 OCP-CBF](../ILeanSafeAutonomyCBF/OptimalControl/Piecewise.lean#L71) | 每个闭段用本段的状态、控制和松弛验证两行，包括右端旧值和下一段起点新值。这个条件强于仅在切换点检查新值，也强于仅检查采样时刻。 |
+
+状态衔接保证[连续性](TheoremIndex.md#ocp-017)。[实际输入](TheoremIndex.md#ocp-016)和[实际两行](TheoremIndex.md#ocp-020)在整段上按活动段读取。若初值安全且 $r<0$ 时 $\alpha(r)\le0$，[OCP-015](TheoremIndex.md#ocp-015) 先用 [CBF-006](TheoremIndex.md#cbf-006) 证明每段从安全初值出发可保安全，再用 [SD-010](TheoremIndex.md#sd-010) 传递到终点。实现将辅助轨迹的编号限制为 $\min(i,N)$，末次衔接仅用同一末值与自身相等。
+
+### 什么时候能用同一条轨迹证明经典可行性
+
+给定分段执行，记 $F_i(t,z)=f(z)+g(z)u_i(t)$，$z_i=x(t_{i+1})$。[OCP-018](TheoremIndex.md#ocp-018) 给出充要条件
+
+$$
+\operatorname{Admissible}(x,u)
+\quad\Longleftrightarrow\quad
+\forall i<N,\quad F_i(t_{i+1},z_i)=F_{i+1}(t_{i+1},z_i).
+$$
+
+必要性来自同一经典导数限制到左右两段后的唯一性。充分性利用速度相等，把旧段右端的速度换为新控制产生的速度，使各闭段都满足同一实际向量场的方程，再用 [DYN-004](TheoremIndex.md#dyn-004) 逐段合并。由此可以传递[原 OCP 约束](TheoremIndex.md#ocp-019)和 [OCP-CBF 约束](TheoremIndex.md#ocp-021)。这里只讨论给定见证，两类优化问题的最优值没有因此建立等价关系。
+
+[允许跳变的正例](../Tests/Piecewise.lean#L102)取零漂移、零输入增益。命令从 $-1$ 跳到 $1$，松弛从 $3$ 跳到 $0$，左右速度仍同为零，两种经典可行性均成立。一般地，控制差落在 $g(z_i)$ 的核中即可匹配速度。
+
+### 可积性和两种目标的加和
+
+令 $L$ 为运行代价，$w$ 为权重，$K$ 为目标。按实数体积测度，有限个切换点不会改变积分。每个目标在全程可积当且仅当相应的局部被积函数在每个执行段可积，见 [OCP-022](TheoremIndex.md#ocp-022) 和 [OCP-024](TheoremIndex.md#ocp-024)。对第二个目标直接检验含松弛罚的组合函数。可积时分别有
+
+$$
+J=\sum_{i=0}^N\int_{t_i}^{t_{i+1}} L(\lVert u_i(t)\rVert)\,dt
++w\lVert x_N(T)-K\rVert^2,
+$$
+
+$$
+J_{\mathrm{CBF}}=\sum_{i=0}^N\int_{t_i}^{t_{i+1}}
+\bigl[L(\lVert u_i(t)\rVert)+w\delta_i(t)^2\bigr]\,dt.
+$$
+
+[原代价](TheoremIndex.md#ocp-023)只在 $T$ 计一次终端罚，[松弛代价](TheoremIndex.md#ocp-025)没有终端罚。两式均无需切换速度匹配。[数值回归](../Tests/PiecewiseCost.lean#L101)取两个单位时间段，$u=(1,0)$、$\delta=(4,2)$，$L(r)=r$，$w=1$，末态为 $1$，目标为 $0$。得到 $J=1+0+1=2$ 与 $J_{\mathrm{CBF}}=(1+16)+(0+4)=21$。这两个数是给定见证的代价。
+
+### 反例二十四 · 安全、连续且可积的折点轨迹仍非经典解
+
+取 $\dot x=u$，$U=[-1,1]$，$x(0)=2$，$T=2$，$K=1$，$b(x)=x$，$\alpha(r)=r$，$V=(x-1)^2$，$\varepsilon=1$，$\delta=0$。第一段 $x=2-t$、$u=-1$，第二段 $x=1$、$u=0$。在 $t=1$ 处两段状态均为 $1$，实际输入切换为 $0$。
+
+- 第一段的 CBF 行取值为 $1-t\ge0$。令 $q=1-t\in[0,1]$，CLF 行取值为 $q^2-2q\le0$。第二段两行分别为 $1$ 和 $0$。[两种分段可行性](../Tests/Counterexamples/Piecewise.lean#L121)均成立。取 $L(r)=r$ 和 $w=1$，[两个代价](../Tests/Counterexamples/Piecewise.lean#L192)均可积且等于 $1$。
+- [终点检验](../Tests/Counterexamples/Piecewise.lean#L138)故意在未执行的第三段填入输入 $7$ 与状态 $99$。$t=2$ 仍取第二段的 $u=0$ 和 $x=1$，没有额外的输入或衔接义务。
+- [左导数为 $-1$，右导数为 $0$](../Tests/Counterexamples/Piecewise.lean#L147)。因此对任意向量场，同一条拼接轨迹都不能成为整段经典解。即使更换输入和松弛也无济于事。[另一条轨迹](../Tests/Counterexamples/Piecewise.lean#L104)取 $x\equiv2$、$u\equiv0$、$\delta\equiv1$，证明这两个经典问题仍各自可行。
 
 ## 更新规则
 

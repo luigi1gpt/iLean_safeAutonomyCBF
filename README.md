@@ -10,7 +10,27 @@
 
 定理索引按研究问题组织，可按中英文名称、稳定编号或 Lean 声明名检索。常用入口包括[定理 2.1 的状态反馈版](docs/TheoremIndex.md#cbf-001)、[定理 2.2 的状态反馈版](docs/TheoremIndex.md#clf-001)和[交集不变性](docs/TheoremIndex.md#inv-002)。
 
+<a id="chapter2-review"></a>
+
+## 当前任务 · 第 2 章审查整改
+
+**已验收 4 / 15 项，P1 已完成 4 / 4 项。** [P1-04 有限分段执行与经典 OCP](docs/Assumptions.md#piecewise)已明确切换速度、可行性和代价的关系。下一项按[审查整改顺序](docs/Chapter2Remediation.md#p2)处理 [P2-04 松弛 CLF 估计的时间前提](docs/Chapter2Remediation.md#p2-04)。第 3 章暂未启动。
+
+| 等级 | 已验收 | 待处理 | 整改重点 |
+| --- | ---: | ---: | --- |
+| P0 | 0 | 0 | 未发现阻断项 |
+| [P1](docs/Chapter2Remediation.md#p1) | 4 | 0 | 原书覆盖、正则边界、状态域、分段执行与经典 OCP |
+| [P2](docs/Chapter2Remediation.md#p2) | 0 | 8 | 数学前提、调用回归与发布流程 |
+| [P3](docs/Chapter2Remediation.md#p3) | 0 | 3 | 使用说明、路线证据与注释 |
+
+[审查整改清单](docs/Chapter2Remediation.md) · [逐式覆盖表](docs/Chapter2Coverage.md#formulas) · [整改实施原则](docs/Chapter2Remediation.md#principles) · [原始审查报告（PDF）](docs/第2章_CBF理论库只读审查报告_54b307b.pdf)
+
 ## 形式化路线
+
+全书路线已完成前 **7 / 15** 项，对应第 2 章的 **19 / 19** 个验收任务。原书逐式覆盖另见[范围决定](docs/Chapter2Coverage.md#decisions)。全书路线和审查整改分别计数，整改不改变既有路线编号。
+
+<details>
+<summary>展开全书路线。表内“下一步”指第 2 章整改和复审之后的首个未完成主题。</summary>
 
 <!-- roadmap:start -->
 
@@ -38,7 +58,9 @@
 
 <!-- roadmap:end -->
 
-当前开发版已完成第 2.5 节全部五项验收，覆盖[点态联合可行性](docs/Assumptions.md#joint)、[有限时域 OCP 和 OCP-CBF](docs/Assumptions.md#ocp)、[逐点优化及二次规划](docs/Assumptions.md#pointwise)、[可行反馈的安全性及松弛 CLF 估计](docs/Assumptions.md#feedback)以及[采样控制与零阶保持](docs/Assumptions.md#sampled)。[数学假设清单](docs/Assumptions.md)收录十九个编号反例。第 2.5 节的接口尚未包含在已发布的 `v0.1.0` 中。
+</details>
+
+当前开发版已完成第 2.5 节全部五项验收，覆盖[点态联合可行性](docs/Assumptions.md#joint)、[有限时域 OCP 和 OCP-CBF](docs/Assumptions.md#ocp)、[逐点优化及二次规划](docs/Assumptions.md#pointwise)、[可行反馈的安全性及松弛 CLF 估计](docs/Assumptions.md#feedback)以及[采样控制与零阶保持](docs/Assumptions.md#sampled)。[数学假设清单](docs/Assumptions.md)收录二十四个编号反例，最新一例检验[连续折点轨迹与经典解](docs/Assumptions.md#piecewise)。第 2.5 节的接口尚未包含在已发布的 `v0.1.0` 中。
 
 点击表中的理论内容可查看原书页码、Lean 证据和未完成的任务。[更新进度](docs/BookMap.md#update) · [按数学依赖组织的七阶段架构](docs/Architecture.md#migration)
 
@@ -64,16 +86,19 @@
 
 ## 理论库结构
 
-[完整架构设计方案](docs/Architecture.md)说明模块依赖和七阶段路线。开发版主库现有 38 个专题模块和 124 条公开定理与引理。式 (2.20) 的有限时域安全性与[采样执行](docs/Architecture.md#sampled)共用[任意起点的区间安全判据](docs/TheoremIndex.md#cbf-006)。式 (2.21) 的逐点最优性、[连续反馈下的跟踪](docs/Architecture.md#relaxed)和保持期间的安全性各有独立条件。
+[完整架构设计方案](docs/Architecture.md)说明模块依赖和七阶段路线。开发版主库现有 43 个专题模块和 149 条公开定理与引理。式 (2.20) 的有限时域安全性与[采样执行](docs/Architecture.md#sampled)共用[任意起点的区间安全判据](docs/TheoremIndex.md#cbf-006)。式 (2.21) 的逐点最优性、[连续反馈下的跟踪](docs/Architecture.md#relaxed)和保持期间的安全性各有独立条件。
 
-使用 `import ILeanSafeAutonomyCBF` 即可访问主库的全部公开声明，命名空间为 `SafeAutonomyCBF`。[总入口](ILeanSafeAutonomyCBF.lean)直接公开导入以下八个模块，也可按需单独导入。
+使用 `import ILeanSafeAutonomyCBF` 即可访问主库的全部公开声明，命名空间为 `SafeAutonomyCBF`。[总入口](ILeanSafeAutonomyCBF.lean)直接公开导入以下十一个模块，也可按需单独导入。
 
 ```lean
 import ILeanSafeAutonomyCBF.CBF.ForwardInvariance
 import ILeanSafeAutonomyCBF.CLF.ExponentialStability
 import ILeanSafeAutonomyCBF.Constraints.JointFeasibility
 import ILeanSafeAutonomyCBF.Invariance.Intersection
+import ILeanSafeAutonomyCBF.Invariance.Nagumo
 import ILeanSafeAutonomyCBF.OptimalControl.Feasibility
+import ILeanSafeAutonomyCBF.OptimalControl.PiecewiseClassical
+import ILeanSafeAutonomyCBF.OptimalControl.PiecewiseCost
 import ILeanSafeAutonomyCBF.Synthesis.CBFQP
 import ILeanSafeAutonomyCBF.Synthesis.FeedbackTracking
 import ILeanSafeAutonomyCBF.Synthesis.HeldCBF
@@ -129,9 +154,11 @@ lean --run scripts/Roadmap.lean --check
 | --- | --- |
 | 同一条闭环解是否安全且收敛 | [单积分器](Examples/SingleIntegrator.lean)给出具体证明，[组合示例](Examples/SafeAndConvergent.lean)给出通用推导，[第 2 章测试](Tests/Chapter2.lean)将两者结合并保留定理 2.1、2.2 的两个反例。 |
 | 公开接口和基础估计能否独立调用 | [公共接口](Tests/PublicAPI.lean)只导入主库总入口，[基础引理](Tests/Foundations.lean)检查区间解和标量指数估计。 |
+| 保持安全集是否就能满足状态约束 | [两种调用方式](docs/LibraryUsage.md#state-domain)及[有界状态域测试](Tests/StateDomain.lean)给出所需条件。[越界反例](Tests/Counterexamples/StateDomain.lean#L45)检验其适用范围。 |
 | 同一向量场如何保持多个集合的交集 | [交集调用测试](Tests/Intersection.lean)覆盖二元交集、任意指标族和空族。[交集反例](Tests/Counterexamples/Intersection.lean)说明只在交集上检查输入的局限。 |
 | 放宽下降要求后，原约束是否仍可满足 | [有界输入反例](Tests/Counterexamples/BoundedCLF.lean)证明一个状态处的最小残差为 4，严格要求残差非正时没有允许输入。 |
 | 两条约束各自可行能否推出联合可行 | [联合可行性测试](Tests/JointFeasibility.lean)核对共同输入和边界情形。[冲突反例](Tests/Counterexamples/JointFeasibility.lean)在同一允许输入集上证明逆推失效。 |
+| 分段轨迹能否用作经典解，代价如何累加 | [调用指南](docs/LibraryUsage.md#piecewise)与[速度匹配判据](docs/TheoremIndex.md#ocp-018)区分输入跳变与状态折点。[代价测试](Tests/PiecewiseCost.lean#L101)核对两个目标。 |
 | 有限时域代价和约束如何验证 | [分量界与仿射行](Tests/BarrierRows.lean)核对输入限制和不等式方向，[最优性测试](Tests/OptimalControl.lean)在非零目标上分别证明两个最小值。 |
 | 原 OCP 可行能否推出 OCP-CBF 可行 | [初始输入冲突](Tests/Counterexamples/OCP.lean)与[有限时间逃逸](Tests/Counterexamples/FiniteEscape.lean)给出两种失败机制。[另两个反例](Tests/Counterexamples/CBFExtension.lean)检验另一方向的假设。 |
 | 每个状态处的最优决策是否存在且唯一 | [单积分器解析解](Tests/Pointwise.lean)验证最小值与唯一性。[三个反例](Tests/Counterexamples/Pointwise.lean)展示不可行、多解和有可行点却没有最小点。 |
@@ -151,6 +178,8 @@ lean --run scripts/Roadmap.lean --check
 | 式 (2.13)、(2.16) 的 Lie 导数 | `lieF`、`lieG` | [Dynamics/LieDerivative](ILeanSafeAutonomyCBF/Dynamics/LieDerivative.lean) |
 | 定义 2.3 | `cbfValue`、`safeInputs`、`IsCBFWith`、`IsCBF` | [CBF/Basic](ILeanSafeAutonomyCBF/CBF/Basic.lean) |
 | 正则边界上的前向不变性 | `SafeAutonomyCBF.forwardInvariant_of_boundary` | [Invariance/RegularBoundary](ILeanSafeAutonomyCBF/Invariance/RegularBoundary.lean) |
+| [式 (2.6) 的充要条件](docs/LibraryUsage.md#nagumo) | `forwardInvariant_iff_boundary_autonomous`、`forall_forwardInvariantFrom_iff_boundary` | [Invariance/Nagumo](ILeanSafeAutonomyCBF/Invariance/Nagumo.lean) |
+| [式 (2.11) 的状态域约束](docs/Assumptions.md#state-domain) | `IsForwardInvariant.mem_of_subset`、`IsForwardInvariant.inter` | [Invariance/Basic](ILeanSafeAutonomyCBF/Invariance/Basic.lean#L32) · [Invariance/Intersection](ILeanSafeAutonomyCBF/Invariance/Intersection.lean#L18) |
 | 定理 2.1 | `IsCBFWith.forwardInvariant`、`IsCBFWith.forwardInvariant_input` | [CBF/ForwardInvariance](ILeanSafeAutonomyCBF/CBF/ForwardInvariance.lean) |
 | 式 (2.16)、定义 2.4 | `clfValue`、`clfInputs`、`IsCLFWith`、`IsCLF` | [CLF/Basic](ILeanSafeAutonomyCBF/CLF/Basic.lean) |
 | 标量指数估计 | `exp_bound_of_deriv`、`exp_bound_of_sq_bound` | [Foundations/ExponentialBound](ILeanSafeAutonomyCBF/Foundations/ExponentialBound.lean) |
@@ -167,6 +196,7 @@ lean --run scripts/Roadmap.lean --check
 | 松弛 CLF 与常目标跟踪 | `RelaxedAlong`、`error_le_exp`、`tendsto_target` | [CLF/Relaxed](ILeanSafeAutonomyCBF/CLF/Relaxed.lean) · [CLF/Tracking](ILeanSafeAutonomyCBF/CLF/Tracking.lean) |
 | 式 (2.20)–(2.21) · 从可行性到闭环性质 | `exists_quadratic_bounds`、`FeasibleFeedback.forwardInvariant`、`safe_and_tendsto` | [OptimalControl/QuadraticBounds](ILeanSafeAutonomyCBF/OptimalControl/QuadraticBounds.lean) · [Synthesis/FeedbackSafety](ILeanSafeAutonomyCBF/Synthesis/FeedbackSafety.lean) · [Synthesis/FeedbackTracking](ILeanSafeAutonomyCBF/Synthesis/FeedbackTracking.lean) |
 | 任意起点和区间 CBF 判据 | `IsForwardInvariantOn`、`IsForwardInvariantFrom`、`IsSolutionOn.safe_of_cbf` | [Invariance/Interval](ILeanSafeAutonomyCBF/Invariance/Interval.lean) · [Foundations/Nonnegative](ILeanSafeAutonomyCBF/Foundations/Nonnegative.lean) · [CBF/Interval](ILeanSafeAutonomyCBF/CBF/Interval.lean) |
+| 有限分段 OCP | `PiecewiseAdmissible`、`PiecewiseFeasible`、`MatchingVelocities`、`cost_eq_sum`、`cbfCost_eq_sum` | [分段模型](ILeanSafeAutonomyCBF/OptimalControl/Piecewise.lean) · [经典解转换](ILeanSafeAutonomyCBF/OptimalControl/PiecewiseClassical.lean) · [代价](ILeanSafeAutonomyCBF/OptimalControl/PiecewiseCost.lean) |
 | 采样、零阶保持和分段解 | `Schedule.hold`、`IsSampledFeedback`、`IsHeldExecution`、`IsExecution.safe_of_invariant` | [SampledData/Schedule](ILeanSafeAutonomyCBF/SampledData/Schedule.lean) · [SampledData/IntervalSafety](ILeanSafeAutonomyCBF/SampledData/IntervalSafety.lean) |
 | 保持期间的安全判据 | `IsHeldExecution.safe_of_cbf`、`IsHeldExecution.safe_of_margin` | [Synthesis/HeldCBF](ILeanSafeAutonomyCBF/Synthesis/HeldCBF.lean) |
 

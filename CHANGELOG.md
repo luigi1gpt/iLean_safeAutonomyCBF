@@ -18,6 +18,14 @@
 - 建立[采样时钟、零阶保持和分段解](ILeanSafeAutonomyCBF/SampledData/Schedule.lean)，证明[时间覆盖、状态连续与安全拼接](ILeanSafeAutonomyCBF/SampledData/IntervalSafety.lean)及[保持期间的裕度判据](ILeanSafeAutonomyCBF/Synthesis/HeldCBF.lean)。新增 `FND-011`、`INV-005` 至 `INV-010`、`CBF-006` 和 `SD-001` 至 `SD-020`。
 - 验证单积分器采样反馈的[精确安全周期](Tests/Counterexamples/SampledData.lean#L160)和[反例十六至十九](docs/Assumptions.md#sampled)，涵盖解的延拓、采样行可行、所有采样状态安全和有限时间聚积。
 
+- 完成[第 2 章覆盖核对与正则边界整改](docs/Chapter2Remediation.md)。保留 `INV-004`，新增 `INV-011` 至 `INV-016`，证明式 (2.6) 在[自治场和时变场](ILeanSafeAutonomyCBF/Invariance/Nagumo.lean)下各自的充要条件。
+- 补充[反例十六的边界可解性检验](Tests/Interval.lean#L93)，新增[退化表示](Tests/Counterexamples/DegenerateBoundary.lean)与[时变场重启](Tests/Counterexamples/InitialTime.lean)两个反例。
+
+- 新增 [INV-017](docs/TheoremIndex.md#inv-017)，从安全集的前向不变性和集合包含关系推得沿解状态约束。复用 INV-002 验证[同一闭环的有界交集](Tests/StateDomain.lean#L54)，新增[反例二十二、二十三](docs/Assumptions.md#state-domain)检验状态越界与初值范围。
+
+- 增加[有限分段 OCP 和 OCP-CBF](docs/Assumptions.md#piecewise)，保留原有经典接口。登记 `SD-021` 至 `SD-024`、`DYN-004` 和 `OCP-013` 至 `OCP-025`，涵盖有限安全、切换速度匹配、两种可积性与代价加和。
+- 新增[反例二十四](Tests/Counterexamples/Piecewise.lean#L171)，同时验证[输入跳变但速度匹配的正例](Tests/Piecewise.lean#L102)和[非零终端罚与松弛罚](Tests/PiecewiseCost.lean#L101)。[第 2 章整改](docs/Chapter2Remediation.md#p1)的四项 P1 已验收。
+
 ## v0.1.0 · 2026-12-15
 
 首个基础理论库版本。Lean 4 与 Mathlib 均锁定在 `v4.37.0-rc2`。使用 `import ILeanSafeAutonomyCBF` 访问公开结果。

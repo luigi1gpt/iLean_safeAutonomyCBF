@@ -1,6 +1,6 @@
 # 按原书推进的 Lean 4 形式化清单
 
-[返回进度总表](../README.md#形式化路线) · [第 2 章](#step-1) · [第 3 章](#step-8) · [可行性与学习](#step-9) · [自适应与事件触发](#step-10) · [最优控制与应用](#step-12) · [更新方法](#update)
+[返回进度总表](../README.md#形式化路线) · [第 2 章整改](Chapter2Remediation.md) · [逐式覆盖表](Chapter2Coverage.md) · [第 2 章](#step-1) · [第 3 章](#step-8) · [可行性与学习](#step-9) · [自适应与事件触发](#step-10) · [最优控制与应用](#step-12) · [更新方法](#update)
 
 按研究问题查找已证明的结果，请打开[定理索引](TheoremIndex.md)。本清单按原书推进，先完成第 2、3 章的核心理论，让一阶和高阶安全性证明都能单独复用。之后研究如何在输入受限、采样和模型不确定时保持安全，再把结果用于交通和机器人。
 
@@ -10,9 +10,12 @@
 
 ## 第 2 章的基础库补充
 
-下列结果服务于已完成的定义和定理，不增加路线项，也不计入第 2.5 节。具体条件与反例见[数学假设清单](Assumptions.md)。
+第 2 章路线 1–7 的 19 项验收已完成。当前优先处理[第 2 章审查整改](Chapter2Remediation.md)，随后再推进路线 8。原书逐式覆盖、尚缺的证明与未纳入核心库的理由见[覆盖表](Chapter2Coverage.md#decisions)。下列补充结果不另计路线项，具体条件与反例见[数学假设清单](Assumptions.md)。
 
 * [组合示例](../Examples/SafeAndConvergent.lean)在同一解上证明安全与收敛。[单积分器](../Examples/SingleIntegrator.lean)给出具体系统，[第 2 章测试](../Tests/Chapter2.lean)核对两者的组合。
+* [式 (2.6) 的正则边界判据](../ILeanSafeAutonomyCBF/Invariance/Nagumo.lean)分别给出[自治场](TheoremIndex.md#inv-016)和[时变场](TheoremIndex.md#inv-015)的充要条件。[调用测试](../Tests/Nagumo.lean)与[反例二十、二十一](Assumptions.md#nagumo)检验正则性、可解性和起始时刻。
+* [式 (2.11) 的状态约束](Assumptions.md#state-domain)有两种证明路径，可由 [INV-017](TheoremIndex.md#inv-017) 传递安全集的包含关系，也可由 [INV-002](TheoremIndex.md#inv-002) 合并同一闭环的两个不变集。[有界域检验](../Tests/StateDomain.lean)和[越界反例](../Tests/Counterexamples/StateDomain.lean#L45)覆盖不同的初值要求。
+* [有限分段 OCP](Assumptions.md#piecewise)衔接式 (2.17)–(2.20) 与采样执行。已验证[有限前缀安全](TheoremIndex.md#ocp-015)、[转换为经典解的充要条件](TheoremIndex.md#ocp-018)、[两种代价](../Tests/PiecewiseCost.lean#L101)与[折点反例](../Tests/Counterexamples/Piecewise.lean#L171)。
 * [交集定理](../ILeanSafeAutonomyCBF/Invariance/Intersection.lean)适用于同一闭环下分别前向不变的集合。[调用测试](../Tests/Intersection.lean)覆盖二元交集和指标族。[交集反例](../Tests/Counterexamples/Intersection.lean)排除了只在交集上检查输入的弱化。
 * [有界输入反例](../Tests/Counterexamples/BoundedCLF.lean)给出一个能满足放宽后的不等式、却无法满足指定下降条件的状态。
 * 路线 7 已证明[松弛 CLF 估计与常目标跟踪](Architecture.md#relaxed)，覆盖给定有限时域轨迹和从时刻零出发的全局解。[任意起点的区间不变性](Architecture.md#interval)和[分段安全拼接](Architecture.md#sampled)已实现。
@@ -209,6 +212,6 @@ lean --run scripts/Roadmap.lean
 lean --run scripts/Roadmap.lean --check
 ```
 
-脚本只更新 README 中两条路线标记之间的内容。首个未勾选任务是默认下一步，清单顺序体现研究优先级。CI 核对总表同步情况和已勾选项的源码链接。勾选由研究者依据证明与测试决定，脚本不推断数学命题与原书是否等价。
+脚本只更新 README 中两条路线标记之间的内容。“下一步”取全书路线中首个未勾选任务。审查期间的实际优先顺序见[整改清单](Chapter2Remediation.md#update)，单独维护。CI 核对总表同步情况和已勾选项的源码链接。勾选由研究者依据证明与测试决定，脚本不推断数学命题与原书是否等价。
 
 新增路线时，沿用 `### 编号 · 理论内容 · 对应原书` 三级标题，在其前放置对应的 `<a id="step-编号"></a>`。每个验收项写在一行。需要说明假设或记录障碍时，在该组下方另加段落。
