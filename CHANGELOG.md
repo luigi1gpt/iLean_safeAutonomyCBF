@@ -1,10 +1,8 @@
 # 版本记录
 
-## 未发布
-
-`v0.2.0` 正在准备中。下方日期为候选版本整理日期，正式标签和 GitHub Release 尚未创建。
-
 ## v0.2.0 · 2026-12-16
+
+[GitHub Release](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/releases/tag/v0.2.0) · [提交 `b9c2037`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/b9c20371d8313f1d5cbcdbe2fb20682b1b81d377) · [发布验证记录](docs/Release.md#v0-2-0)
 
 第 2 章既定路线的 19 项任务和初审的 15 项整改均已验收。相对 `v0.1.0`，专题模块由 14 个增至 45 个，[公开定理与引理](docs/TheoremIndex.md)由 23 条增至 155 条，[编号反例](docs/Assumptions.md)由 4 个增至 30 个。Lean 与 Mathlib 均保持 `v4.37.0-rc2`，总入口仍为 `import ILeanSafeAutonomyCBF`。
 
@@ -68,7 +66,7 @@
 
 - 收录[第 2 章最终复审报告](docs/第2章_最终复审与版本发布条件核查_91edd49.pdf)。报告针对 `91edd49`，其版本核查结果见[复审记录](docs/Chapter2Remediation.md#final-review)。[原书覆盖表](docs/Chapter2Coverage.md#decisions)列明尚未单独形式化的内容。
 - 澄清[注 2.2](docs/Chapter2Coverage.md#remarks)中 $L_g b(x)=0$ 的情形。该点的一阶 CBF 约束与控制输入无关，是否满足取决于常数项的符号。
-- [定理历史](docs/TheoremHistory.tsv)保留首发版的 23 条记录和 132 条 `v0.2.0-dev` 新增记录。正式发布前可按[公开依赖配置](docs/LibraryUsage.md#public-dependency)固定复审检查点，复现本章 Lean 结果。
+- [定理历史](docs/TheoremHistory.tsv)保留首发版的 23 条记录和 132 条 `v0.2.0-dev` 新增记录。下游项目可在 [Lake 依赖配置](docs/LibraryUsage.md#public-dependency)中设置 `rev = "v0.2.0"`，复现本章 Lean 结果。
 
 ## v0.1.0 · 2026-12-15
 
