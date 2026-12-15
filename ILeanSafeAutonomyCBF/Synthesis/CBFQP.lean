@@ -1,5 +1,6 @@
 module
 
+public import ILeanSafeAutonomyCBF.Constraints.Attainment
 public import ILeanSafeAutonomyCBF.Constraints.InputGeometry
 public import ILeanSafeAutonomyCBF.OptimalControl.CBF
 public import ILeanSafeAutonomyCBF.Optimization.QuadraticCost
@@ -112,17 +113,8 @@ at a safe state by attainment of the supremum. No selector is asserted. -/
 theorem pointwise_isFeasible_of_cbf (hc : IsCompact P.box.inputs)
     (hb : P.sys.IsCBFWith P.b D.α) (hx : x ∈ safeSet P.b) : (D.pointwise x).IsFeasible := by
   rw [← P.inputs_eq] at hc
-  have hs := hb.sup_nonneg x hx
-  have hne : P.sys.inputs.Nonempty := by
-    by_contra hn
-    have hle : (0 : EReal) ≤ ((-1 : ℝ) : EReal) :=
-      hs.trans (iSup_le fun u ↦ (hn ⟨u, u.property⟩).elim)
-    exact (not_le.mpr (neg_lt_zero.mpr zero_lt_one)) (EReal.coe_nonneg.mp hle)
-  have hcont : Continuous (P.sys.cbfValue P.b D.α x) :=
-    (continuous_const.add (P.sys.lieG P.b x).continuous).add continuous_const
-  obtain ⟨u, hu, hm⟩ := hc.exists_isMaxOn hne hcont.continuousOn
-  exact (D.pointwise_isFeasible_iff x).mpr ⟨u, hu, EReal.coe_nonneg.mp
-    (hs.trans (iSup_le fun v ↦ EReal.coe_le_coe_iff.mpr (isMaxOn_iff.mp hm v v.property)))⟩
+  obtain ⟨u, hu, _⟩ := hb.exists_isMaxOn hc hx
+  exact (D.pointwise_isFeasible_iff x).mpr ⟨u, hu⟩
 
 /-- The hard set is a closed cut of the compact box. Continuity is only needed
 for the effort as a function of the input. -/

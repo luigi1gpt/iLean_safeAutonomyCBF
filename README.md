@@ -14,13 +14,13 @@
 
 ## 当前任务 · 第 2 章审查整改
 
-**已验收 4 / 15 项，P1 已完成 4 / 4 项。** [P1-04 有限分段执行与经典 OCP](docs/Assumptions.md#piecewise)已明确切换速度、可行性和代价的关系。下一项按[审查整改顺序](docs/Chapter2Remediation.md#p2)处理 [P2-04 松弛 CLF 估计的时间前提](docs/Chapter2Remediation.md#p2-04)。第 3 章暂未启动。
+**已验收 8 / 15 项，P1 已完成 4 / 4 项，P2 已完成 4 / 8 项。** [P2-03 唯一最优输入与反馈连续性](docs/Chapter2Remediation.md#p2-03)已验收。P2-04 已优先完成，下一项是 [P2-05 逐点最优与全程代价比较](docs/Chapter2Remediation.md#p2-05)。第 3 章暂未启动。
 
 | 等级 | 已验收 | 待处理 | 整改重点 |
 | --- | ---: | ---: | --- |
 | P0 | 0 | 0 | 未发现阻断项 |
 | [P1](docs/Chapter2Remediation.md#p1) | 4 | 0 | 原书覆盖、正则边界、状态域、分段执行与经典 OCP |
-| [P2](docs/Chapter2Remediation.md#p2) | 0 | 8 | 数学前提、调用回归与发布流程 |
+| [P2](docs/Chapter2Remediation.md#p2) | 4 | 4 | 数学前提、调用回归与发布流程 |
 | [P3](docs/Chapter2Remediation.md#p3) | 0 | 3 | 使用说明、路线证据与注释 |
 
 [审查整改清单](docs/Chapter2Remediation.md) · [逐式覆盖表](docs/Chapter2Coverage.md#formulas) · [整改实施原则](docs/Chapter2Remediation.md#principles) · [原始审查报告（PDF）](docs/第2章_CBF理论库只读审查报告_54b307b.pdf)
@@ -60,7 +60,7 @@
 
 </details>
 
-当前开发版已完成第 2.5 节全部五项验收，覆盖[点态联合可行性](docs/Assumptions.md#joint)、[有限时域 OCP 和 OCP-CBF](docs/Assumptions.md#ocp)、[逐点优化及二次规划](docs/Assumptions.md#pointwise)、[可行反馈的安全性及松弛 CLF 估计](docs/Assumptions.md#feedback)以及[采样控制与零阶保持](docs/Assumptions.md#sampled)。[数学假设清单](docs/Assumptions.md)收录二十四个编号反例，最新一例检验[连续折点轨迹与经典解](docs/Assumptions.md#piecewise)。第 2.5 节的接口尚未包含在已发布的 `v0.1.0` 中。
+当前开发版已完成第 2.5 节全部五项验收，覆盖[点态联合可行性](docs/Assumptions.md#joint)、[有限时域 OCP 和 OCP-CBF](docs/Assumptions.md#ocp)、[逐点优化及二次规划](docs/Assumptions.md#pointwise)、[可行反馈的安全性及松弛 CLF 估计](docs/Assumptions.md#feedback)以及[采样控制与零阶保持](docs/Assumptions.md#sampled)。[数学假设清单](docs/Assumptions.md)收录三十个编号反例，最新一例说明[逐点最优决策唯一，反馈仍可能跳变](docs/Assumptions.md#jumping-feedback)。第 2.5 节的接口尚未包含在已发布的 `v0.1.0` 中。
 
 点击表中的理论内容可查看原书页码、Lean 证据和未完成的任务。[更新进度](docs/BookMap.md#update) · [按数学依赖组织的七阶段架构](docs/Architecture.md#migration)
 
@@ -86,7 +86,7 @@
 
 ## 理论库结构
 
-[完整架构设计方案](docs/Architecture.md)说明模块依赖和七阶段路线。开发版主库现有 43 个专题模块和 149 条公开定理与引理。式 (2.20) 的有限时域安全性与[采样执行](docs/Architecture.md#sampled)共用[任意起点的区间安全判据](docs/TheoremIndex.md#cbf-006)。式 (2.21) 的逐点最优性、[连续反馈下的跟踪](docs/Architecture.md#relaxed)和保持期间的安全性各有独立条件。
+[完整架构设计方案](docs/Architecture.md)说明模块依赖和七阶段路线。开发版主库现有 45 个专题模块和 155 条公开定理与引理。式 (2.20) 的有限时域安全性与[采样执行](docs/Architecture.md#sampled)共用[任意起点的区间安全判据](docs/TheoremIndex.md#cbf-006)。式 (2.21) 的逐点最优性、[连续反馈下的跟踪](docs/Architecture.md#relaxed)和保持期间的安全性各有独立条件。
 
 使用 `import ILeanSafeAutonomyCBF` 即可访问主库的全部公开声明，命名空间为 `SafeAutonomyCBF`。[总入口](ILeanSafeAutonomyCBF.lean)直接公开导入以下十一个模块，也可按需单独导入。
 
@@ -177,8 +177,10 @@ lean --run scripts/Roadmap.lean --check
 | 定义 2.2 的推论（项目补充） | `IsForwardInvariant.inter`、`IsForwardInvariant.iInter` | [Invariance/Intersection](ILeanSafeAutonomyCBF/Invariance/Intersection.lean) |
 | 式 (2.13)、(2.16) 的 Lie 导数 | `lieF`、`lieG` | [Dynamics/LieDerivative](ILeanSafeAutonomyCBF/Dynamics/LieDerivative.lean) |
 | 定义 2.3 | `cbfValue`、`safeInputs`、`IsCBFWith`、`IsCBF` | [CBF/Basic](ILeanSafeAutonomyCBF/CBF/Basic.lean) |
+| [紧输入集上的极值](docs/LibraryUsage.md#attainment) | `IsCBFWith.exists_isMaxOn`、`IsCLFWith.exists_isMinOn` | [Constraints/Attainment](ILeanSafeAutonomyCBF/Constraints/Attainment.lean) |
 | 正则边界上的前向不变性 | `SafeAutonomyCBF.forwardInvariant_of_boundary` | [Invariance/RegularBoundary](ILeanSafeAutonomyCBF/Invariance/RegularBoundary.lean) |
 | [式 (2.6) 的充要条件](docs/LibraryUsage.md#nagumo) | `forwardInvariant_iff_boundary_autonomous`、`forall_forwardInvariantFrom_iff_boundary` | [Invariance/Nagumo](ILeanSafeAutonomyCBF/Invariance/Nagumo.lean) |
+| [式 (2.9)–(2.10) 的违反量与距离](docs/LibraryUsage.md#violation) | `barrierViolation`、`barrierViolation_le_exp`、`tendsto_barrierViolation`、`tendsto_infDist_of_errorBound`、`tendsto_infDist_of_compact` | [CBF/Violation](ILeanSafeAutonomyCBF/CBF/Violation.lean) |
 | [式 (2.11) 的状态域约束](docs/Assumptions.md#state-domain) | `IsForwardInvariant.mem_of_subset`、`IsForwardInvariant.inter` | [Invariance/Basic](ILeanSafeAutonomyCBF/Invariance/Basic.lean#L32) · [Invariance/Intersection](ILeanSafeAutonomyCBF/Invariance/Intersection.lean#L18) |
 | 定理 2.1 | `IsCBFWith.forwardInvariant`、`IsCBFWith.forwardInvariant_input` | [CBF/ForwardInvariance](ILeanSafeAutonomyCBF/CBF/ForwardInvariance.lean) |
 | 式 (2.16)、定义 2.4 | `clfValue`、`clfInputs`、`IsCLFWith`、`IsCLF` | [CLF/Basic](ILeanSafeAutonomyCBF/CLF/Basic.lean) |
@@ -215,7 +217,7 @@ $$
 k(t,x)\in U,\qquad L_f b(x)+L_g b(x)k(t,x)+\alpha(b(x))\ge0.
 $$
 
-这正是 `k (t, x) ∈ S.safeInputs b α x`。反馈版本要求 $k$ 对时间和状态联合局部 Lipschitz。时间输入版本取 $k(t,x)=u(t)$，只要求 $u$ 在非负半轴上 Lipschitz。证明以给定的控制器及其逐点不等式为前提，没有从上确界推断最大值可取或安全控制器存在。
+这正是 `k (t, x) ∈ S.safeInputs b α x`。反馈版本要求 $k$ 对时间和状态联合局部 Lipschitz。时间输入版本取 $k(t,x)=u(t)$，只要求 $u$ 在非负半轴上 Lipschitz。证明以给定的控制器及其逐点不等式为前提，没有从上确界推断最大值可取或安全控制器存在。若输入集紧，[CBF-011](docs/TheoremIndex.md#cbf-011) 在每个安全点给出使该行取到最大值的安全输入。仅有闭性时见[反例二十八](docs/Assumptions.md#unattained-cbf)。
 
 1. 记闭环向量场为 $F(t,x)$。当 $b(z)=0$ 时，利用 $\alpha(0)=0$ 得 $Db(z)F(t,z)\ge0$。由 $L_g b(z)\ne0$ 可选方向 $v$ 使 $Db(z)v>0$。
 2. 对边界时刻 $a$，令 $y_\varepsilon(t)=x(t)+\varepsilon(t-a)v$。设 $L$ 为 $F$ 的局部 Lipschitz 常数。在 $b(y_\varepsilon(t))=0$ 处，记 $D=Db(y_\varepsilon(t))$，则
@@ -245,7 +247,7 @@ c_1\|z\|^2\le V(z)\le c_2\|z\|^2,\qquad
 \inf_{w\in U}\bigl[L_fV(z)+L_gV(z)w+c_3V(z)\bigr]\le 0.
 $$
 
-下确界取在 `EReal` 中，允许输入集无界，也不预设下确界能取到。用 `S.clfValue V c₃ z u` 表示方括号内的值。定理 2.2 中“控制器满足式 (2.16)”按实际选择理解，即 $u\in U$ 且这个值非正，对应 `u ∈ S.clfInputs V c₃ z`。必须沿用定义中的同一个 $c_3$。
+下确界取在 `EReal` 中，允许输入集无界，也不预设下确界能取到。用 `S.clfValue V c₃ z u` 表示方括号内的值。定理 2.2 中“控制器满足式 (2.16)”按实际选择理解，即 $u\in U$ 且这个值非正，对应 `u ∈ S.clfInputs V c₃ z`。必须沿用定义中的同一个 $c_3$。若输入集紧，[CLF-005](docs/TheoremIndex.md#clf-005) 在任意状态给出使该行取到最小值的合格输入。仅有闭性时见[反例二十九](docs/Assumptions.md#unattained-clf)。
 
 ### 指数估计
 
@@ -298,6 +300,8 @@ $$
 
 * 若 $d(t)\le M$、$M\ge0$，且安全集内 $V(z)\ge c_1\lVert z-K\rVert^2$、$c_1>0$，则[误差上极限](docs/TheoremIndex.md#fb-006)至多为 $\sqrt{M/(\epsilon c_1)}$。
 * 若 $d(t)\to0$，有限维下的正定目标二次型保证[状态收敛到常目标](docs/TheoremIndex.md#fb-007)，即 $x(t)\to K$。零松弛时还可得到[指数估计](docs/TheoremIndex.md#rclf-007)。
+
+[反例三十](Tests/Counterexamples/JumpingFeedback.lean#L255)中，每个状态都有唯一最优决策，但所有可行反馈都会在安全集内部跳变。此时无法直接调用 [FB-002](docs/TheoremIndex.md#fb-002)。本例代入最优反馈后得到 $\dot y=-y$，可[独立证明安全性](Tests/Counterexamples/JumpingFeedback.lean#L271)。
 
 [反例十五](Tests/Counterexamples/OptimalRelaxation.lean)中，从 $x(0)=1$ 出发，零松弛反馈能安全收敛到目标 $0$，但逐点唯一最优反馈使状态一直停在 $1$。两者初始代价分别为 $25$ 和 $20$。详见[证明与反例分析](docs/Assumptions.md#feedback)和[Lean 调用示例](docs/LibraryUsage.md#feedback)。这些跟踪结论针对连续时间反馈。
 

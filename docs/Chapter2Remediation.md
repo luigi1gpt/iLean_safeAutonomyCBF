@@ -2,7 +2,7 @@
 
 [项目首页](../README.md) · [原书覆盖表](Chapter2Coverage.md) · [形式化路线](BookMap.md#step-1) · [审查报告](第2章_CBF理论库只读审查报告_54b307b.pdf) · [更新规则](#update)
 
-**当前进度为 4 / 15，P1 四项已全部验收。** 下一项按[报告建议顺序](#p2)核对 [P2-04 松弛 CLF 估计的时间前提](#p2-04)。第 2 章原定路线的 19 项验收继续有效，尚余 8 项 P2 和 3 项 P3。
+**当前进度为 8 / 15，P1 四项已全部验收，P2 已完成 4 / 8 项。** 已验收 [P2-03 唯一最优输入与反馈连续性](#p2-03)。[P2-04](#p2-04) 已优先完成，下一项是 [P2-05 逐点最优与全程代价比较](#p2-05)。第 2 章原定路线的 19 项验收继续有效，尚余 4 项 P2 和 3 项 P3。
 
 原始报告以提交 [54b307b](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/tree/54b307b8b6274b375af181e296288e228df42267) 为基线，随 [PR #7](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/pull/7) 纳入主分支。报告第 3–4 页列出 15 项发现，第 22 页给出复验顺序。以下页码均指审查报告。保留这份历史基线，后续进展写在本清单中。
 
@@ -10,9 +10,9 @@
 | --- | ---: | ---: | --- |
 | P0 | 0 | 0 | 本轮未发现证明错误或验证流程失效等阻断项 |
 | [P1](#p1) | 4 | 0 | 整章覆盖、边界判据、状态域、解的类型 |
-| [P2](#p2) | 0 | 8 | 数学适用条件、调用测试、发布流程 |
+| [P2](#p2) | 4 | 4 | 数学适用条件、调用测试、发布流程 |
 | [P3](#p3) | 0 | 3 | 说明、索引定位及注释 |
-| **合计** | **4** | **11** | 一项发现只计一次，顺序不按新增定理的数量计算 |
+| **合计** | **8** | **7** | 一项发现只计一次，顺序不按新增定理的数量计算 |
 
 <a id="principles"></a>
 
@@ -98,18 +98,54 @@
 
 ## P2 · 数学回归、复用与发布
 
-依报告第 22 页建议，进入本组时先核对 P2-04 的时间前提。表中的声明与例子是当前证据，新增成果及复验结果在验收时补入末栏。
+依报告第 22 页的建议，已优先核对 P2-04 的时间前提，接下来按编号处理其余数学回归。表中的声明与例子是当前证据，新增成果及复验结果在验收时补入末栏。
 
 | 编号与状态 | 问题与现有证据 | 整改及验收标准 | 新增成果与复验 |
 | --- | --- | --- | --- |
-| <a id="p2-01"></a>P2-01 待处理 | 第 8 页。[FND-003](TheoremIndex.md#fnd-003) 控制标量上界，未给距离估计。 | 复核 $b=-\eta e^{-\xi}$ 的分离例，区分违反量衰减、到集合距离趋零与有限时间进入。写清加强结论所需的比较条件。 | 待登记分离例和回归结果 |
-| <a id="p2-02"></a>P2-02 待处理 | 第 9 页。[CBF 上确界](../ILeanSafeAutonomyCBF/CBF/Basic.lean#L47)和 [CLF 下确界](../ILeanSafeAutonomyCBF/CLF/Basic.lean#L33)未保证取到。 | 用闭非紧输入集复验极值不可达，并与 [QP-008](TheoremIndex.md#qp-008) 的紧盒取值条件对照。 | 待登记不可达反例和可达对照 |
-| <a id="p2-03"></a>P2-03 待处理 | 第 12 页。[QP-010](TheoremIndex.md#qp-010) 固定状态，[FB-002](TheoremIndex.md#fb-002) 要求反馈正则性。 | 将唯一最优选择仍不连续的例子加入回归。分别验证唯一性、跳变和调用 FB-002 所缺的前提。 | 待登记跳变反例及调用测试 |
-| <a id="p2-04"></a>P2-04 待处理 | 第 13 页。[RCLF-003](TheoremIndex.md#rclf-003) 漏列 $a\le t$，[RCLF-006](TheoremIndex.md#rclf-006) 沿用该前提。 | 按[函数值估计](../ILeanSafeAutonomyCBF/CLF/Relaxed.lean#L55)与[跟踪估计](../ILeanSafeAutonomyCBF/CLF/Tracking.lean#L27)修订索引，检验反向区间，保留源码条件。 | 待登记两条修订及回归结果 |
+| <a id="p2-01"></a>P2-01 已验收 | 第 8 页。[FND-003](TheoremIndex.md#fnd-003) 控制标量上界，未给距离估计。 | 复核 $b=-\eta e^{-\xi}$ 的分离例，区分违反量衰减、到集合距离趋零与有限时间进入。写清加强结论所需的比较条件。 | [违反量估计及两种比较条件](Assumptions.md#violation)、[反例二十六](Assumptions.md#violation-far)与[反例二十七](Assumptions.md#asymptotic-entry)已机证。见[复验记录](#violation-verification)。 |
+| <a id="p2-02"></a>P2-02 已验收 | 第 9 页。[CBF 上确界](../ILeanSafeAutonomyCBF/CBF/Basic.lean#L47)和 [CLF 下确界](../ILeanSafeAutonomyCBF/CLF/Basic.lean#L33)未保证取到。 | 用闭非紧输入集复验极值不可达，并与 [QP-008](TheoremIndex.md#qp-008) 的紧盒取值条件对照。 | [反例二十八、二十九](Assumptions.md#attainment)、[紧输入集取值](../ILeanSafeAutonomyCBF/Constraints/Attainment.lean)和[紧盒对照](../Tests/Attainment.lean)已验证。见[复验记录](#attainment-verification)。 |
+| <a id="p2-03"></a>P2-03 已验收 | 第 12 页。[QP-010](TheoremIndex.md#qp-010) 固定状态，[FB-002](TheoremIndex.md#fb-002) 要求反馈正则性。 | 将唯一最优选择仍不连续的例子加入回归。分别验证唯一性、跳变和调用 FB-002 所缺的前提。 | [反例三十](../Tests/Counterexamples/JumpingFeedback.lean#L255)已验证。见[复验记录](#jumping-feedback-verification)。 |
+| <a id="p2-04"></a>P2-04 已验收 | 第 13 页。原索引中 [RCLF-003](TheoremIndex.md#rclf-003) 漏列 $a\le t$，[RCLF-006](TheoremIndex.md#rclf-006) 沿用该前提。 | 按[函数值估计](../ILeanSafeAutonomyCBF/CLF/Relaxed.lean#L55)与[跟踪估计](../ILeanSafeAutonomyCBF/CLF/Tracking.lean#L27)修订索引，检验反向区间，保留源码条件。 | 两条索引已分别列出时间次序、区间包含与松弛上界。[反例二十五](Assumptions.md#time-order)和[复验记录](#time-order-verification) |
 | <a id="p2-05"></a>P2-05 待处理 | 第 13 页。[反例十五](../Tests/Counterexamples/OptimalRelaxation.lean#L248)的逐点最优性不能提供全程代价界。 | 在同一初值与时域下分别用式 (2.17)、(2.20) 比较两条可行轨迹，核对可积性、终端项和松弛项，标出手算及机证范围。 | 待登记两组代价比较 |
-| <a id="p2-06"></a>P2-06 待处理 | 第 18 页。[STAB-001](TheoremIndex.md#stab-001)、[CON-015](TheoremIndex.md#con-015)、[OPT-001](TheoremIndex.md#opt-001)、[OCP-010](TheoremIndex.md#ocp-010) 缺少直接具名调用证据。 | 为四个编号补有实参的调用测试，增加第 2.5 节的[独立下游](../integration/Downstream/Tank.lean)用例。构建并重放。 | 待登记测试及下游结果 |
+| <a id="p2-06"></a>P2-06 待处理 | 第 18 页。报告基线中 [STAB-001](TheoremIndex.md#stab-001)、[CON-015](TheoremIndex.md#con-015)、[OPT-001](TheoremIndex.md#opt-001)、[OCP-010](TheoremIndex.md#ocp-010) 缺少直接具名调用证据。 | 为四个编号补有实参的调用测试，增加第 2.5 节的[独立下游](../integration/Downstream/Tank.lean)用例。构建并重放。 | [反例三十的唯一性证明](../Tests/Counterexamples/JumpingFeedback.lean#L198)已直接调用 CON-015。其余三项及新增下游用例待验收。 |
 | <a id="p2-07"></a>P2-07 待处理 | 第 18 页。[精确周期界](../Tests/Counterexamples/SampledData.lean#L160)在私有测试内。 | 明确保留为测试专例的理由，或迁至可导入示例并回归。区分零初值与全部非负初值，标明模型限制。 | 待登记归属决定和复验 |
 | <a id="p2-08"></a>P2-08 待处理 | 第 19 页。[发布工作流](../.github/workflows/create-release.yml)由工具链变更触发。 | 区分工具链与库版本，核对目标提交、版本记录和 CI。无写权限演练仅升级工具链时不会误发项目版本。 | 待登记工作流决定和演练 |
+
+<a id="time-order-verification"></a>
+
+### 松弛 CLF 估计的时间次序 · 本地复验记录（2026-12-15）
+
+- **修订范围**　RCLF-003 与 RCLF-006 均明确要求 $a\le t$、$[a,t]\subseteq I$ 及逐点松弛上界，后者另需正的二次下界系数和终点比较。两条 Lean 声明本来就含 `ht : a ≤ t`。主库、定理编号和类型指纹均未修改。
+- **正向和单点**　[沿解证书](../Tests/Counterexamples/ReversedInterval.lean#L24)在非负半轴成立。[两条原定理的调用](../Tests/Counterexamples/ReversedInterval.lean#L45)覆盖 $a=0,t=1$ 及 $a=t=1$。
+- **反向检验**　[`ReversedInterval.reverse_fails`](../Tests/Counterexamples/ReversedInterval.lean#L63) 使用 $x(s)=e^{-s}$、$V(z)=z^2$、$c=c_1=1$、零目标和零松弛。令 $a=1,t=0$ 时，两端均在时间域内，但 `Icc 1 0` 为空。函数值与误差的实际值均为 $1$，删去次序假设后给出的上界分别为 $e^{-1}$ 和 $\sqrt{e^{-1}}$，两者都小于 $1$。
+- **验证**　`lake build`、`lake test` 通过。公理审查覆盖 77 个模块、1,275 个声明，149 条公开定理与引理通过索引、导出及历史检查。编号反例共 25 个。主库含总入口 44 个模块、示例 2 个、测试 31 个均通过 Lean 内核重放。独立下游 `Tank` 构建和重放通过。文档链接、整改计数及 `Roadmap.lean --check` 核对通过。
+
+<a id="violation-verification"></a>
+
+### 障碍违反量与集合距离 · 本地复验记录（2026-12-15）
+
+- **原书与可证范围**　原书印刷第 10 页、PDF 第 27 页。[CBF-007](TheoremIndex.md#cbf-007) 对 $-b\circ x$ 应用标量比较，再取正部。[CBF-008](TheoremIndex.md#cbf-008) 在 $c>0$ 时给出违反量趋零。条件覆盖给定轨迹的整个时间半轴，包括初值不安全的情形。
+- **两种补充条件**　[CBF-009](TheoremIndex.md#cbf-009) 要求最终成立的统一误差界，解释为集合吸引时另查安全集非空。[CBF-010](TheoremIndex.md#cbf-010) 以轨迹最终留在紧集内和障碍函数在其上连续为条件，同时给出安全点存在与距离趋零。[总入口调用](../Tests/PublicAPI.lean#L60)和[过零点检验](../Tests/Counterexamples/AsymptoticEntry.lean#L78)均通过。
+- **两个反例**　[反例二十六](../Tests/Counterexamples/BarrierDistance.lean#L90)形式化审查报告第 8 页的欧氏平面轨迹。违反量为 $e^{-t}$，到安全集和拓扑边界的距离均恒为 $1$。[反例二十七](../Tests/Counterexamples/AsymptoticEntry.lean#L65)中，$x(t)=-e^{-t}$ 到非负半轴的距离等于违反量，永远达不到零。此项没有证明分数次幂或有限进入时间界。
+- **验证**　`lake build`、`lake test` 通过，公理审查覆盖 80 个模块、1,315 个声明。新增 4 条公开定理，全部 153 条公开定理与引理通过索引、总入口和历史核对。编号反例共 27 个。主库含总入口 45 个模块、示例 2 个、测试 33 个均通过 Lean 内核重放。独立下游 `Tank` 构建和重放通过。使用指南中的新增示例已独立编译，架构依赖、文档链接、整改进度及 `Roadmap.lean --check` 核对通过。
+
+<a id="attainment-verification"></a>
+
+### 输入极值与实际控制 · 本地复验记录（2026-12-15）
+
+- **闭非紧输入集**　审查报告第 9 页的 $U=\{(a,c):a,c\ge0,\ ac\ge1\}$ [非空且闭](../Tests/Counterexamples/Unattained.lean#L25)，[不紧](../Tests/Counterexamples/Unattained.lean#L43)。已将 $\dot x=-x-a$ 代入[控制仿射系统](../Tests/Counterexamples/Unattained.lean#L49)，机证了两条行值公式和完整的定义 2.3、2.4 证书。
+- **达到阈值的困难**　[反例二十八](../Tests/Counterexamples/Unattained.lean#L95)对每个安全点证明 CBF 上确界为零，安全输入集为空。[反例二十九](../Tests/Counterexamples/Unattained.lean#L119)在 $x<0$ 时证明 CLF 下确界为零，硬下降输入集为空。$x\ge0$ 时[全部允许输入满足 CLF 行](../Tests/Counterexamples/Unattained.lean#L127)。
+- **紧集对照**　新增 [CBF-011](TheoremIndex.md#cbf-011) 和 [CLF-005](TheoremIndex.md#clf-005)。把允许输入改为 $a\in[0,1]$ 时，分别验证了[最大值](../Tests/Attainment.lean#L56)、[最小值](../Tests/Attainment.lean#L65)和[逐点可行性](../Tests/Attainment.lean#L100)。[QP-008](../ILeanSafeAutonomyCBF/Synthesis/CBFQP.lean#L113) 复用 CBF-011，保留原类型和紧盒假设。单行取值不保证两行联合可行或反馈正则。
+- **验证**　`lake build`、`lake test` 通过。公理审查覆盖 83 个模块、1,377 个声明。全部 155 条公开定理与引理通过索引、总入口和编号历史检查。编号反例共 29 个。主库含总入口 46 个模块、示例 2 个、测试 35 个均通过 Lean 内核重放。独立下游 `Tank` 构建和重放通过。使用指南新增示例已独立编译，架构依赖、文档链接、整改计数及 `Roadmap.lean --check` 核对通过。
+
+<a id="jumping-feedback-verification"></a>
+
+### 逐点唯一性与反馈正则性 · 本地复验记录（2026-12-15）
+
+- **模型与证书**　[反例三十](Assumptions.md#jumping-feedback)把报告第 12 页的例子接入 `OCP.CBFData`，使用二维欧氏输入盒，验证了[动力学与约束](../Tests/Counterexamples/JumpingFeedback.lean#L75)、[平方代价](../Tests/Counterexamples/JumpingFeedback.lean#L101)、[CBF 证书](../Tests/Counterexamples/JumpingFeedback.lean#L129)及[CLF 证书](../Tests/Counterexamples/JumpingFeedback.lean#L139)。
+- **最优解**　对任意实状态 $y$，[显式选择](../Tests/Counterexamples/JumpingFeedback.lean#L184)满足两行，最优松弛为零。[QP-010 调用](../Tests/Counterexamples/JumpingFeedback.lean#L198)给出唯一性。$y<1$、$y=1$、$y>1$ 时的唯一最优输入依次为 $(1,-1)$、$(1,0)$、$(1,1)$。
+- **跳变与安全性**　[FB-001 调用](../Tests/Counterexamples/JumpingFeedback.lean#L211)给出可行反馈。任何可行反馈都在安全内点 $y=1$ [不连续](../Tests/Counterexamples/JumpingFeedback.lean#L242)，缺少 FB-002 所需的局部 Lipschitz 性。对照[具有正则性证明的调用](../Tests/Counterexamples/OptimalRelaxation.lean#L248)。本例最优反馈的闭环速度化为 $-y$，[前向完备性和前向不变性](../Tests/Counterexamples/JumpingFeedback.lean#L271)可独立证明。
+- **验证**　`lake build`、`lake test` 通过，公理审查覆盖 84 个模块、1,437 个声明。全部 155 条公开定理与引理通过索引、总入口和历史检查。该反例仅用于测试，主库接口不变，编号反例共 30 个。主库含总入口 46 个模块、示例 2 个、测试 36 个均通过 Lean 内核重放。独立下游 `Tank` 构建和重放通过。使用指南中的反馈调用示例已独立编译，文档链接、整改计数及 `Roadmap.lean --check` 核对通过。
 
 <a id="p3"></a>
 

@@ -13,7 +13,7 @@
 | 用途 | 范围决定 | 后续处理 |
 | --- | --- | --- |
 | 核心理论 | 安全集、解与不变性、标量比较、CBF 与 CLF、约束可行性、有限时域与逐点优化、给定采样执行的安全性。它们构成从系统假设到沿解结论的共同依赖。 | [P1-02](Chapter2Remediation.md#p1-02) 已补齐正则边界判据的必要性及充要条件。[P1-03](Chapter2Remediation.md#p1-03) 已补齐状态域的沿解保证。[P1-04](Chapter2Remediation.md#p1-04) 已给出有限分段执行、经典解的转换条件和两种目标的分段加和。 |
-| 扩展理论 | 一般非仿射控制模型、倒数型 CBF、违反量到距离的比较、跨时刻可行性与具体事件触发保证。它们需要额外的模型、定义域或比较假设。 | 不作为现有核心定理的默认结论。距离问题由 [P2-01](Chapter2Remediation.md#p2-01) 跟踪。其余待专项立项，保留可复用的中间结果。 |
+| 扩展理论 | 一般非仿射控制模型、倒数型 CBF、违反量到距离的比较、跨时刻可行性与具体事件触发保证。它们需要额外的模型、定义域或比较假设。 | 不作为现有核心定理的默认结论。[P2-01](Chapter2Remediation.md#p2-01) 已验证[误差界与紧集两种条件](Assumptions.md#violation)下的距离收敛。其余待专项立项，保留可复用的中间结果。 |
 | 应用示例 | 例 2.1、2.2 的自适应巡航控制（ACC）。具体车距、速度和输入界属于实例参数。 | 两例均待实现。将来以同一动力学对照两种安全函数，验收 Lie 导数、输入约束及可行域。通用模型的存在不能替代专例验证。 |
 | 研究背景 | 式 (2.1)–(2.3) 的优化障碍引例、随机系统的背景介绍、模型范围说明与 MPC 比较。 | 本阶段只解释其动机和限制。扩展实值优化、障碍法极限和数值求解性能需要独立的理论或实验依据，本章核心证明链没有这些依赖。 |
 
@@ -35,8 +35,8 @@
 | (2.6) | 8 / 25 | 核心 · B | [单条解的必要性](TheoremIndex.md#inv-011)要求零水平点可微、解在右邻域安全。局部 Lipschitz 向量场、$C^1$ 障碍及严格上升方向下，边界导数非负给出[充分性](TheoremIndex.md#inv-004)。补上零水平点的半轴解后得到[自治场充要条件](TheoremIndex.md#inv-016)，[时变场](TheoremIndex.md#inv-015)还须对每个起始时刻量化。[假设与反例](Assumptions.md#nagumo)说明此处的 B 类限制。 |
 | (2.7) | 9 / 26 | 扩展 · B | 已给定反馈时可把 $F(t,x)=f(x,k(t,x))$ 代入[轨迹接口](../ILeanSafeAutonomyCBF/Dynamics/Trajectory.lean#L20)。专用控制接口限于仿射系统，未提供一般非仿射的输入选择理论。 |
 | (2.8) | 9 / 26 | 示例 · E | ACC 的 $\dot z=v_p-v,\ \dot v=u$ 可用[控制仿射结构](../ILeanSafeAutonomyCBF/Dynamics/ControlAffine.lean#L17)表达。尚无该实例及其两种车距约束的专门证明。 |
-| (2.9) | 10 / 27 | 核心 · C | 令 $\varepsilon>0$、$\alpha(r)=\varepsilon r$。安全起点、给定闭区间解、$C^1$ 障碍和整段实际行成立时可用 [CBF-006](TheoremIndex.md#cbf-006)。标量保号见 [FND-011](TheoremIndex.md#fnd-011)。 |
-| (2.10) | 10 / 27 | 核心 · B | 代入 $V=-b$ 后，[FND-003](TheoremIndex.md#fnd-003) 给半轴上的标量指数上界。$-b$ 未必正定。到安全集的距离趋零和有限时间进入还需额外条件，见 P2-01。 |
+| (2.9) | 10 / 27 | 核心 · C | 令 $\varepsilon>0$、$\alpha(r)=\varepsilon r$。安全起点、给定闭区间解、$C^1$ 障碍和整段实际行成立时可用 [CBF-006](TheoremIndex.md#cbf-006)。标量保号见 [FND-011](TheoremIndex.md#fnd-011)。集外起点的半轴估计需在集外也验证式 (2.9)，见 [CBF-007](TheoremIndex.md#cbf-007)。 |
+| (2.10) | 10 / 27 | 核心 · B | 代入 $V=-b$ 后，[FND-003](TheoremIndex.md#fnd-003) 给半轴上的标量指数上界。取正部后，[CBF-008](TheoremIndex.md#cbf-008) 给出正衰减率下违反量趋零。[误差界](TheoremIndex.md#cbf-009)或[紧集条件](TheoremIndex.md#cbf-010)可推出安全集距离趋零。分数次幂与有限进入时间界未机证。 |
 
 ### §2.3–2.4　控制仿射系统、CBF 与 CLF
 
@@ -44,10 +44,10 @@
 | --- | --- | --- | --- |
 | (2.11) | 11 / 28 | 核心 · B | [`ControlAffineSystem`](../ILeanSafeAutonomyCBF/Dynamics/ControlAffine.lean#L17) 给出 $f,g$ 的局部 Lipschitz 性和闭输入集 $U$。闭状态域 $X$ 作为[外部约束](Assumptions.md#state-domain)。若 $C\subseteq X$，用 [INV-017](TheoremIndex.md#inv-017) 约束从 $C$ 出发的解。若两者分别对同一闭环不变，用 [INV-002](TheoremIndex.md#inv-002) 处理交集初值。[`IsForwardComplete`](../ILeanSafeAutonomyCBF/Dynamics/Trajectory.lean#L41) 另行假设从零时刻出发的全局解存在。 |
 | (2.12) | 11 / 28 | 核心 · A | [`safeSet b`](../ILeanSafeAutonomyCBF/Invariance/Basic.lean#L27) 给出 $C=\{x\mid b(x)\ge0\}$。若应用另有状态约束，参见[有界域检验](../Tests/StateDomain.lean#L54)。 |
-| (2.13) | 11 / 28 | 核心 · C | [`cbfValue` 与 `safeInputs`](../ILeanSafeAutonomyCBF/CBF/Basic.lean#L38) 表达给定输入的行值与成员条件。[`IsCBFWith`](../ILeanSafeAutonomyCBF/CBF/Basic.lean#L47) 以 `EReal` 表达上确界。由紧盒和证书取可行输入见 [QP-008](TheoremIndex.md#qp-008)，一般闭集情形见 P2-02。 |
+| (2.13) | 11 / 28 | 核心 · C | [`cbfValue` 与 `safeInputs`](../ILeanSafeAutonomyCBF/CBF/Basic.lean#L38) 表达给定输入的行值与成员条件。[`IsCBFWith`](../ILeanSafeAutonomyCBF/CBF/Basic.lean#L47) 以 `EReal` 表达上确界。在安全点，[CBF-011](TheoremIndex.md#cbf-011) 从紧输入集取得最大值，[QP-008](TheoremIndex.md#qp-008) 将其用于紧盒。闭性不足，见[反例二十八](Assumptions.md#unattained-cbf)。 |
 | (2.14) | 12 / 29 | 扩展 · E | 对 $b>0$ 取 $B=1/b$，考察 $\dot B-\gamma/B\le0$。可复用 [Lie 导数](../ILeanSafeAutonomyCBF/Dynamics/LieDerivative.lean#L18)，正域上的倒数求导和不等式尚未专证。 |
 | (2.15) | 12 / 29 | 扩展 · E | 在正域乘以 $b^2$ 可手算出 $\dot b+\gamma b^3\ge0$。待证该等价及其适用域。$\gamma>0$ 时立方函数在整个非负半轴上不满足统一 Lipschitz 界，不能直接套用半轴上的 [`IsClassKFor`](../ILeanSafeAutonomyCBF/CBF/Basic.lean#L24)。 |
-| (2.16) | 13 / 30 | 核心 · C | [`clfValue` 与 `clfInputs`](../ILeanSafeAutonomyCBF/CLF/Basic.lean#L24) 检查实际输入。[`IsCLFWith`](../ILeanSafeAutonomyCBF/CLF/Basic.lean#L33) 用 `EReal` 下确界，未保证取到，也不保证任意输入都能使 $V$ 下降。 |
+| (2.16) | 13 / 30 | 核心 · C | [`clfValue` 与 `clfInputs`](../ILeanSafeAutonomyCBF/CLF/Basic.lean#L24) 检查实际输入。[`IsCLFWith`](../ILeanSafeAutonomyCBF/CLF/Basic.lean#L33) 用 `EReal` 下确界。[CLF-005](TheoremIndex.md#clf-005) 在紧输入集上取得最小值。一般闭集上可能没有满足指定下降率的输入，见[反例二十九](Assumptions.md#unattained-clf)。 |
 
 ### §2.5　最优控制与逐点决策
 
@@ -57,7 +57,7 @@
 | (2.18) | 14 / 31 | 核心 · A | [`OCP.Feasible`](../ILeanSafeAutonomyCBF/OptimalControl/Problem.lean#L61) 对整个 $[0,T]$ 要求安全，含两个端点。原问题可行必有安全初值，见 [OCP-002](TheoremIndex.md#ocp-002)。[有限分段版本](TheoremIndex.md#ocp-015)复用 SD-010 将安全性传到终点。 |
 | (2.19) | 14 / 31 | 核心 · C | [`InputBox`](../ILeanSafeAutonomyCBF/Constraints/InputBox.lean#L15) 用连续线性泛函表示分量界。[`euclidean`](../ILeanSafeAutonomyCBF/Constraints/InputBox.lean#L46) 恢复有限维欧氏输入盒，[CON-015](TheoremIndex.md#con-015) 给出紧性。一般坐标未必分离点。 |
 | (2.20) | 15 / 32 | 核心 · B | [`OCP.CBFData`](../ILeanSafeAutonomyCBF/OptimalControl/CBF.lean#L26) 给出 K 类见证与正定目标二次型。代价用松弛平方积分替换终端罚项，同一输入满足硬 CBF 行和软 CLF 行。完整 CBF、硬 CLF 证书另验。[OCP-006](TheoremIndex.md#ocp-006) 只消去自由松弛。分段接口分别检查[活动段两行](TheoremIndex.md#ocp-020)、[代价可积性](TheoremIndex.md#ocp-024)和[加和](TheoremIndex.md#ocp-025)。 |
-| (2.21) | 16 / 33 | 核心 · C | [`pointwise`](../ILeanSafeAutonomyCBF/Synthesis/CBFQP.lean#L26) 实例化 [`PointProblem`](../ILeanSafeAutonomyCBF/Optimization/QuadraticProgram.lean#L40)。[QP-006](TheoremIndex.md#qp-006) 证明可行域凸。[QP-007](TheoremIndex.md#qp-007) 的二次规划表示还需有限维、有限坐标及二次目标。最小点存在、唯一及反馈正则性分别核对。 |
+| (2.21) | 16 / 33 | 核心 · C | [`pointwise`](../ILeanSafeAutonomyCBF/Synthesis/CBFQP.lean#L27) 实例化 [`PointProblem`](../ILeanSafeAutonomyCBF/Optimization/QuadraticProgram.lean#L40)。[QP-006](TheoremIndex.md#qp-006) 证明可行域凸。[QP-007](TheoremIndex.md#qp-007) 的二次规划表示还需有限维、有限坐标及二次目标。最小点存在、唯一及反馈正则性分别核对。[反例三十](Assumptions.md#jumping-feedback)在每个状态满足 QP-010，但不满足 FB-002 的控制律正则性前提。 |
 
 <a id="theorems"></a>
 
@@ -67,9 +67,9 @@
 | --- | --- | --- | --- |
 | 定义 2.1 | 11 / 28 | 核心 · A | [`IsClassK`、`IsExtendedClassK`](../ILeanSafeAutonomyCBF/Foundations/ClassK.lean#L22)。普通类在 $[0,a)$ 上 Lipschitz、严格递增且零点取零。扩展类在 $[-b,a)$ 上严格递增且零点取零。[FND-001](TheoremIndex.md#fnd-001) 限制为普通类时另需 Lipschitz 界。 |
 | 定义 2.2 | 11 / 28 | 核心 · B | [`IsForwardInvariant`](../ILeanSafeAutonomyCBF/Invariance/Basic.lean#L16) 对固定向量场的每条已有全局解量化。安全初值有全局安全解还需完备性，见 [INV-001](TheoremIndex.md#inv-001)。有限区间解另用 [`IsForwardInvariantOn`](../ILeanSafeAutonomyCBF/Invariance/Interval.lean#L22)。 |
-| 定义 2.3 | 11 / 28 | 核心 · C | [`IsCBFWith`、`IsCBF`](../ILeanSafeAutonomyCBF/CBF/Basic.lean#L47) 区分固定与存在量化的 $\alpha$。要求 $b$ 为 $C^1$、K 类定义域覆盖安全值域、式 (2.13) 在安全集成立及零水平点 $L_gb\ne0$。可使用非负半轴。 |
+| 定义 2.3 | 11 / 28 | 核心 · C | [`IsCBFWith`、`IsCBF`](../ILeanSafeAutonomyCBF/CBF/Basic.lean#L47) 区分固定与存在量化的 $\alpha$。要求 $b$ 为 $C^1$、K 类定义域覆盖安全值域、式 (2.13) 在安全集成立及零水平点 $L_gb\ne0$。可使用非负半轴。完整证书和安全输入集为空可以同时成立，见[证书测试](../Tests/Counterexamples/Unattained.lean#L95)。 |
 | 定理 2.1 | 13 / 30 | 核心 · B | [CBF-001](TheoremIndex.md#cbf-001) 要求时间与状态联合局部 Lipschitz 的反馈，[CBF-002](TheoremIndex.md#cbf-002) 要求非负半轴上 Lipschitz 的时间输入。二者均在每个非负时刻、每个安全状态检查实际输入属于允许集并满足行约束。 |
-| 定义 2.4 | 13 / 30 | 核心 · C | [`IsCLFWith`、`IsCLF`](../ILeanSafeAutonomyCBF/CLF/Basic.lean#L33) 保留原点目标、三个正常数、全状态二次界和式 (2.16) 的下确界条件。推广至实赋范空间。常目标松弛跟踪另见[项目推论](#limits)。 |
+| 定义 2.4 | 13 / 30 | 核心 · C | [`IsCLFWith`、`IsCLF`](../ILeanSafeAutonomyCBF/CLF/Basic.lean#L33) 保留原点目标、三个正常数、全状态二次界和式 (2.16) 的下确界条件。推广至实赋范空间。见[全状态证书与负状态不可行](../Tests/Counterexamples/Unattained.lean#L119)及[常目标松弛跟踪](#limits)。 |
 | 定理 2.2 | 14 / 31 | 核心 · B | 给定解用 [CLF-003](TheoremIndex.md#clf-003)、[CLF-004](TheoremIndex.md#clf-004)，对 $t\ge t_0$ 得到增益 $\sqrt{c_2/c_1}$、速率 $c_3/2$ 的范数界。[CLF-001](TheoremIndex.md#clf-001) 要求实际反馈在所有状态满足硬下降行，[CLF-002](TheoremIndex.md#clf-002) 要求时间输入沿每条解满足。估计不产生解。 |
 
 <a id="remarks"></a>
@@ -105,5 +105,11 @@ D 类用于下列**具体推断**。表中编号来自[项目反例清单](Assum
 | 任意光滑表示的边界导数非负都足以保安全，或从零时刻安全即可推出时变场在所有时刻的边界条件 | [退化表示](../Tests/Counterexamples/DegenerateBoundary.lean#L48)、[时变重启](../Tests/Counterexamples/InitialTime.lean#L70) | 充分性检查正则性。必要性检查相应时刻、相应初值的解是否存在，见[反例十六的补充](../Tests/Interval.lean#L93)。 |
 | 合规输入保持 $C$ 即可保证 $X$，或 $C\subseteq X$ 且 $C$ 不变就能推出 $X$ 不变 | [反例二十二](../Tests/Counterexamples/StateDomain.lean#L45)、[反例二十三](../Tests/StateDomain.lean#L70) | 额外核对集合关系和初值。即使存在不变子集，仍须分别分析从 $X\setminus C$ 出发的状态。 |
 | 分段满足两行与输入盒、全程安全连续且代价可积，就能把同一轨迹用作经典解 | [反例二十四](../Tests/Counterexamples/Piecewise.lean#L171) | 逐个检查[内部切换速度](TheoremIndex.md#ocp-018)。另一条轨迹仍可能使两种经典问题可行。 |
+| 只要 $[a,t]$ 包含于解的时间域且松弛有上界，就可沿任意方向使用函数值界和跟踪误差界 | [反例二十五](../Tests/Counterexamples/ReversedInterval.lean#L63) | [RCLF-003](TheoremIndex.md#rclf-003) 与 [RCLF-006](TheoremIndex.md#rclf-006) 均要求 $a\le t$。当 $t<a$ 时，`Icc a t` 为空集。 |
+| 式 (2.9) 的线性衰减使集外轨迹到安全集或其边界的距离趋零 | [反例二十六](../Tests/Counterexamples/BarrierDistance.lean#L90) | 两个欧氏距离均恒为一。由违反量衰减进一步推得集合吸引可用 [CBF-009](TheoremIndex.md#cbf-009) 或 [CBF-010](TheoremIndex.md#cbf-010)。 |
+| 距离指数趋零保证有限时间进入 | [反例二十七](../Tests/Counterexamples/AsymptoticEntry.lean#L65) | 即使违反量等于距离且轨迹留在紧集内，也可能在每个有限时刻都不安全。另见[更强的导数条件](Assumptions.md#asymptotic-entry)。 |
+| 闭输入集上，定义 2.3 的上确界条件保证存在安全输入 | [反例二十八](../Tests/Counterexamples/Unattained.lean#L95) | 即使边界正则，上确界零也可能不可达。在紧输入集上可用 [CBF-011](TheoremIndex.md#cbf-011)。 |
+| 闭输入集上，定义 2.4 的下确界条件保证每个状态都有硬 CLF 输入 | [反例二十九](../Tests/Counterexamples/Unattained.lean#L119) | 负状态的所有行值都严格为正。紧集取值见 [CLF-005](TheoremIndex.md#clf-005)，两行联合可行性另证。 |
+| 紧输入盒、严格凸代价和逐点唯一最优性足以保证最优反馈连续 | [反例三十](../Tests/Counterexamples/JumpingFeedback.lean#L255) | 每个可行反馈都在安全集内跳变。[FB-001](TheoremIndex.md#fb-001) 只给可行性。[FB-002](TheoremIndex.md#fb-002) 另需局部 Lipschitz 条件。此例的[实际闭环仍安全](../Tests/Counterexamples/JumpingFeedback.lean#L271)。 |
 
-**证据边界**　[单积分器精确周期界](../Tests/Counterexamples/SampledData.lean#L160)属测试专例。报告基线有 19 个编号反例。第 21 页临时检验中的退化边界例已转为反例二十。项目另增时变重启反例二十一。第 9 页的状态域推导已转为反例二十二，另增检验初值范围的反例二十三。第 14 页折点推导与不可微性检验已纳入反例二十四。其余临时检验及第 13 页的积分手算尚未计入。以后新增对应证明时，依[整改更新规则](Chapter2Remediation.md#update)补上正式声明、前提与可复现证据，同时保留原始报告。
+**证据边界**　[单积分器精确周期界](../Tests/Counterexamples/SampledData.lean#L160)属测试专例。报告基线有 19 个编号反例。第 21 页临时检验中的退化边界例已转为反例二十。项目另增时变重启反例二十一。第 9 页的状态域推导已转为反例二十二，另增检验初值范围的反例二十三。第 14 页折点推导与不可微性检验已纳入反例二十四。第 13 页反向时间例已纳入反例二十五。第 8 页关于集合吸引和进入时刻的两段手算已转为反例二十六、二十七。第 9 页的闭非紧输入集、系统代入与两条证书已纳入反例二十八、二十九。第 12 页的跳变例已通过控制仿射系统和完整的式 (2.21) 接口验证，见反例三十。其余临时检验及第 13 页的积分手算尚未计入。以后新增对应证明时，依[整改更新规则](Chapter2Remediation.md#update)补上正式声明、前提与可复现证据，同时保留原始报告。

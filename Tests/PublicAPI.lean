@@ -53,3 +53,14 @@ example {u : ℝ → U} (hV : S.IsCLFWith V c₁ c₂ c₃)
   hV.exponentiallyStable_input hsel
 
 end PublicAPITests
+
+-- Combine (2.9) and a compact tail using only the library root.
+open Filter Topology
+
+example {E : Type*} [MetricSpace E] {b : E → ℝ} {x : ℝ → E} {d : ℝ → ℝ}
+    {a c : ℝ} {K : Set E} (hc : 0 < c)
+    (hd : ∀ s ≥ a, HasDerivWithinAt (b ∘ x) (d s) (Set.Ici a) s)
+    (hr : ∀ s ≥ a, 0 ≤ d s + c * b (x s))
+    (hK : IsCompact K) (hx : ∀ᶠ t in atTop, x t ∈ K) (hb : ContinuousOn b K) :
+    (K ∩ safeSet b).Nonempty ∧ Tendsto (fun t ↦ Metric.infDist (x t) (safeSet b)) atTop (𝓝 0) :=
+  tendsto_infDist_of_compact (tendsto_barrierViolation hc hd hr) hK hx hb

@@ -11,14 +11,17 @@
 | 研究问题 | 可用的结果或后续工作 |
 | --- | --- |
 | 给定反馈能否保持安全集？ | [定理 2.1 的形式化版本](../ILeanSafeAutonomyCBF/CBF/ForwardInvariance.lean)支持状态反馈和时间输入。需验证所选输入满足安全约束以及相应的正则性。 |
+| 初值在安全集外，式 (2.9) 能否保证接近安全集？ | [违反量与集合距离](#violation)分别处理标量衰减、误差界和轨迹最终留在紧集内的情形。 |
 | 如何由安全性验证状态约束？ | [集合包含和交集的两种用法](#state-domain)适用于不同初值条件。 |
 | 同一个闭环能保持多个安全集的交集吗？ | [交集定理](../ILeanSafeAutonomyCBF/Invariance/Intersection.lean)要求同一向量场分别保持每个集合，支持二元交集与任意指标族。 |
 | 能否得到衰减速率和收敛性？ | [定理 2.2 的形式化版本](../ILeanSafeAutonomyCBF/CLF/ExponentialStability.lean)给出函数值与状态范数的指数界。[稳定性模块](../ILeanSafeAutonomyCBF/Stability/Exponential.lean)给出收敛推论。 |
 | 每个安全初值都有全局安全解吗？ | 对已有解的安全结论，配合[前向完备性](../ILeanSafeAutonomyCBF/Dynamics/Trajectory.lean)，可用 [`IsForwardInvariant.exists_safe_solution`](../ILeanSafeAutonomyCBF/Invariance/Basic.lean) 得到存在性。 |
+| 只有 CBF 或 CLF 证书，能取得合格输入吗？ | [紧输入集上的取值定理](#attainment)分别给出安全输入和硬 CLF 输入。 |
 | 各条约束分别可行，是否就有共同输入？ | [点态联合可行性](#joint)给出共同输入判据并证明单向推论。[两行反例](../Tests/Counterexamples/JointFeasibility.lean)否定逆命题。 |
 | OCP-CBF 轨迹何时满足原安全约束？ | [有限时域调用](#ocp)给出同一轨迹的转移条件，另见[问题可行性的充要条件](TheoremIndex.md#ocp-009)。 |
 | 逐点优化问题是否有唯一解？ | [式 (2.21) 的调用示例](#pointwise)给出可行性和唯一最优决策的充分条件。[路线 9](BookMap.md#step-9) 的递归可行性尚待形式化。 |
 | 两次更新之间怎样保证安全？ | [采样控制示例](#sampled)以保持执行和整段证书为前提。[反例十八](Assumptions.md#sampled)检验只看采样状态与输入的局限。 |
+| 各状态都有唯一解，可以直接调用反馈安全定理吗？ | 检查实际控制律的局部 Lipschitz 性。参见[反馈定理的使用条件](#feedback)和[反例三十](Assumptions.md#jumping-feedback)。 |
 | 如何从逐点可行决策得到闭环安全和目标跟踪？ | [连续反馈示例](#feedback)用同一条轨迹说明各自所需条件。[反例十五](Assumptions.md#feedback)说明正松弛罚权和唯一最优性仍不足以保证收敛。 |
 | 能否直接验证 HOCBF 或 AdaCBF？ | 一般高阶与自适应定理仍在[路线 8](BookMap.md#step-8) 和[路线 10](BookMap.md#step-10)中。现阶段可以复用已有基础定义与引理。 |
 
@@ -52,6 +55,30 @@ open SafeAutonomyCBF
 此时 `hb.forwardInvariant hk hs` 就给出闭环安全集的前向不变性。调用者可以直接使用这个结论，无须重复正则边界判据的证明。若只需要这一分支，可以单独导入 `ILeanSafeAutonomyCBF.CBF.ForwardInvariance`。
 
 对于多个安全集，若 `hA` 和 `hB` 分别证明 `IsForwardInvariant F A` 与 `IsForwardInvariant F B`，则 `hA.inter hB` 给出 `IsForwardInvariant F (A ∩ B)`。对一族集合，若 `h : ∀ i, IsForwardInvariant F (C i)`，可用 `IsForwardInvariant.iInter h`。具体调用见[交集测试](../Tests/Intersection.lean)。若仅在交集上检查所有 CBF 输入条件，[反例](../Tests/Counterexamples/Intersection.lean)表明交集仍可能失去前向不变性。
+
+<a id="violation"></a>
+
+### 从不安全初值判断能否接近安全集
+
+先对给定轨迹 $x$ 检查 $b\circ x$ 的导数和式 (2.9)，尤其要覆盖集外时刻。若轨迹最终留在紧集 $K$ 内，可从[总入口](../Tests/PublicAPI.lean#L60)组合两条定理。下面的 $d$ 是沿解导数。
+
+```lean
+import ILeanSafeAutonomyCBF
+open SafeAutonomyCBF
+open Filter Topology
+
+example {E : Type*} [MetricSpace E] {b : E → ℝ} {x : ℝ → E} {d : ℝ → ℝ}
+    {a c : ℝ} {K : Set E} (hc : 0 < c)
+    (hd : ∀ s ≥ a, HasDerivWithinAt (b ∘ x) (d s) (Set.Ici a) s)
+    (hr : ∀ s ≥ a, 0 ≤ d s + c * b (x s))
+    (hK : IsCompact K) (hx : ∀ᶠ t in atTop, x t ∈ K) (hb : ContinuousOn b K) :
+    (K ∩ safeSet b).Nonempty ∧ Tendsto (fun t ↦ Metric.infDist (x t) (safeSet b)) atTop (𝓝 0) :=
+  tendsto_infDist_of_compact (tendsto_barrierViolation hc hd hr) hK hx hb
+```
+
+若已知误差界，令 `hv := tendsto_barrierViolation hc hd hr`，改用 `tendsto_infDist_of_errorBound hv hω hzero hbound`。其中 `hω` 和 `hzero` 分别证明比较函数在零点连续、零点取零，`hbound` 证明从某时刻起，距离不超过违反量经该函数变换后的值。此时须另查安全集非空，Mathlib 的 `Metric.infDist` 对空集取零。
+
+[一维调用](../Tests/Counterexamples/AsymptoticEntry.lean#L65)取恒等比较函数。它也说明距离趋零无法保证在有限时间进入。没有误差界或紧性等附加条件时，先保留[标量结论](TheoremIndex.md#cbf-008)，见[二维分离例](Assumptions.md#violation-far)。
 
 <a id="state-domain"></a>
 
@@ -99,6 +126,35 @@ example {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 ```
 
 用等价式的 `.mpr` 从边界条件证明不变性，用 `.mp` 从不变性推回边界条件。若只需充分性，可直接调用 [INV-004](TheoremIndex.md#inv-004)，省去解存在的前提。对时变向量场，请先核对[起始时刻与可解性](Assumptions.md#nagumo)。
+
+<a id="attainment"></a>
+
+### 从 CBF 或 CLF 证书取得一个实际输入
+
+在使用定义 2.3、2.4 时，先区分给定输入和待选输入。已有 $u$ 时直接检查 `safeInputs` 或 `clfInputs`。若只给了函数证书且允许输入集紧，可用 [CBF-011](TheoremIndex.md#cbf-011) 或 [CLF-005](TheoremIndex.md#clf-005)。这两条定理也适用于非盒形的紧输入集。
+
+```lean
+import ILeanSafeAutonomyCBF
+open SafeAutonomyCBF
+
+variable {E U : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [NormedAddCommGroup U] [NormedSpace ℝ U] {S : ControlAffineSystem E U}
+  {b V : E → ℝ} {α : ℝ → ℝ} {c₁ c₂ c₃ : ℝ}
+
+example (hb : S.IsCBFWith b α) (hc : IsCompact S.inputs)
+    {x : E} (hx : x ∈ safeSet b) : (S.safeInputs b α x).Nonempty := by
+  obtain ⟨u, hu, _⟩ := hb.exists_isMaxOn hc hx
+  exact ⟨u, hu⟩
+
+example (hV : S.IsCLFWith V c₁ c₂ c₃) (hc : IsCompact S.inputs)
+    (x : E) : (S.clfInputs V c₃ x).Nonempty := by
+  obtain ⟨u, hu, _⟩ := hV.exists_isMinOn hc x
+  exact ⟨u, hu⟩
+```
+
+若还要比较最优行值，可将 `_` 改为 `hm`，分别用 `isMaxOn_iff.mp hm v hv` 或 `isMinOn_iff.mp hm v hv` 与任意允许输入 `hv : v ∈ S.inputs` 比较。注意这里优化的是单行，式 (2.21) 的代价最小化另见[逐点优化](#pointwise)。
+
+`S.closed_inputs` 仅提供闭性，无法直接传给 `hc`。若已知 `hc : IsCompact P.box.inputs`，可用 `rw [← P.inputs_eq] at hc` 取得系统输入集的紧性。参见[紧盒对照](../Tests/Attainment.lean)和[闭非紧反例](Assumptions.md#attainment)。若要求同一个输入同时满足两行，还需证明[联合可行性](#joint)。
 
 <a id="joint"></a>
 
@@ -208,7 +264,7 @@ example (hbox : IsCompact P.box.inputs) (hb : P.sys.IsCBFWith P.b D.α)
   D.pointwise_hasUniqueOptimum x hbox (D.pointwise_isFeasible_of_cbf x hbox hb hx) hp hsq
 ```
 
-第一例用一个满足输入界和 CBF 行的输入证明逐点可行。第二例从最优决策提取松弛量。第三例先利用紧性把定义 2.3 中的上确界转成可行输入，再结合平方控制代价和正权重证明唯一性。标量输入盒可用 `InputBox.isCompact_scalar`，有限维欧氏盒可用 `InputBox.isCompact_euclidean`。
+第一例用一个满足输入界和 CBF 行的输入证明逐点可行。第二例从最优决策提取松弛量。第三例先通过 [QP-008](TheoremIndex.md#qp-008) 和 [CBF-011](TheoremIndex.md#cbf-011) 把定义 2.3 中的上确界条件转成逐点可行性，再结合平方控制代价和正权重证明唯一性。标量输入盒可用 `InputBox.isCompact_scalar`，有限维欧氏盒可用 `InputBox.isCompact_euclidean`。
 
 若只知道控制代价连续，使用 [`pointwise_hasOptimum`](TheoremIndex.md#qp-009) 证明存在性。若已知式 (2.20) 的可行轨迹 `h`，用 `h.pointwise_feasible ht` 取得区间内时刻 `ht` 对应的可行点。验证最优性仍须比较代价，见[单积分器的推导](../Tests/Pointwise.lean)与[三种反例](../Tests/Counterexamples/Pointwise.lean)。
 
@@ -217,6 +273,10 @@ example (hbox : IsCompact P.box.inputs) (hb : P.sys.IsCBFWith P.b D.α)
 ### 检验可行反馈的安全性与常目标跟踪
 
 开发版可单独导入 `ILeanSafeAutonomyCBF.Synthesis.FeedbackTracking`。下面通过总入口调用。`k` 给出实际输入，`δ` 给出松弛量。第一例从逐点最优反馈提取可行性，第二例只需要可行反馈。两例都要求控制律 `k` 关于时间和状态局部 Lipschitz。
+
+**怎样检查 `hk`**　先用 `h.feasible` 从最优性得到可行性，再独立核实 `LocallyLipschitz k`。有这份证明时，可像[反例十五中的安全性证明](../Tests/Counterexamples/OptimalRelaxation.lean#L255)那样使用 FB-002。若求解器在不同状态返回不同的约束组合，应检查切换点两侧的极限。仅凭 QP-010 得不到 `hk`。即使两侧极限相同，也需另证局部 Lipschitz 界。
+
+[反例三十](../Tests/Counterexamples/JumpingFeedback.lean#L255)在安全内点给出不同的左右极限，排除了 `hk`。此时可进一步检查实际闭环向量场。本例中输入跳变经动力学抵消，故可[直接验证安全性](../Tests/Counterexamples/JumpingFeedback.lean#L271)。
 
 ```lean
 import ILeanSafeAutonomyCBF
@@ -242,7 +302,7 @@ example (h : D.FeasibleFeedback k δ) (hb : P.sys.IsCBFWith P.b D.α)
 
 * **只知道松弛有上界**。准备安全集上的二次下界和沿解的松弛上界，调用 [`h.safe_and_limsup`](TheoremIndex.md#fb-006)。需要某个时刻起一直落在稍大的球内时，使用 `(h.relaxedAlong hb hk hx h₀).eventually_error_le`。
 * **知道松弛恒为零**。对同一 `RelaxedAlong` 证明调用 [`error_le_exp`](TheoremIndex.md#rclf-007)。[回归测试](../Tests/FeedbackSafety.lean)还演示了如何将定理 2.2 的硬约束转成零松弛情形。
-* **只有有限时域的可行轨迹**。设 `g : D.Feasible x u d`，对 `g.relaxedAlong` 使用 [`value_le`](TheoremIndex.md#rclf-003) 或 [`error_le`](TheoremIndex.md#rclf-006)，给出所考察闭区间包含于原时域的证明。有限时域结论不包含无穷远极限。
+* **只有有限时域的可行轨迹**。设 `g : D.Feasible x u d`，对 `g.relaxedAlong` 使用 [`value_le`](TheoremIndex.md#rclf-003) 或 [`error_le`](TheoremIndex.md#rclf-006)。先给出 `hat : a ≤ t`、`hI : Set.Icc a t ⊆ Set.Icc 0 P.T` 和 `hδ : ∀ s ∈ Set.Icc a t, d s ≤ M`，再调用 `g.relaxedAlong.value_le hat hI hδ`。跟踪误差界还需 $c_1>0$ 与终点的二次下界。允许 $a=t$，[反向区间](Assumptions.md#time-order)不能直接套用这两条估计。有限时域结论不包含无穷远极限。
 
 [非零目标算例](../Tests/RelaxedCLF.lean)演示如何逐项构造这些证明。[反例十五](../Tests/Counterexamples/OptimalRelaxation.lean)展示了存在硬 CLF 控制但逐点最优反馈不收敛的情形。
 

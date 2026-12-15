@@ -148,3 +148,9 @@ v0.2.0-dev	OCP-022	add	SafeAutonomyCBF.OCP.PiecewiseAdmissible.costIntegrable_if
 v0.2.0-dev	OCP-023	add	SafeAutonomyCBF.OCP.PiecewiseAdmissible.cost_eq_sum	9278424177885021318	原 OCP 分段代价与唯一终端罚项
 v0.2.0-dev	OCP-024	add	SafeAutonomyCBF.OCP.PiecewiseAdmissible.cbfCostIntegrable_iff	10515624853215803190	OCP-CBF 组合被积函数的逐段可积判据
 v0.2.0-dev	OCP-025	add	SafeAutonomyCBF.OCP.PiecewiseAdmissible.cbfCost_eq_sum	263515684998050572	OCP-CBF 分段代价与松弛罚项
+v0.2.0-dev	CBF-007	add	SafeAutonomyCBF.barrierViolation_le_exp	5435763574641417017	障碍违反量的指数上界
+v0.2.0-dev	CBF-008	add	SafeAutonomyCBF.tendsto_barrierViolation	6807019844995933452	正衰减率下的障碍违反量趋零
+v0.2.0-dev	CBF-009	add	SafeAutonomyCBF.tendsto_infDist_of_errorBound	7916986254957626266	由误差界推出安全集距离趋零
+v0.2.0-dev	CBF-010	add	SafeAutonomyCBF.tendsto_infDist_of_compact	10884571351691100358	紧集上的违反量趋零与集合吸引
+v0.2.0-dev	CBF-011	add	SafeAutonomyCBF.ControlAffineSystem.IsCBFWith.exists_isMaxOn	4882827190795447973	紧输入集上的 CBF 最大值与安全输入
+v0.2.0-dev	CLF-005	add	SafeAutonomyCBF.ControlAffineSystem.IsCLFWith.exists_isMinOn	1773216125123942899	紧输入集上的 CLF 最小值与下降输入
