@@ -353,7 +353,7 @@ $$
 
 截断保证所有实数 $z$ 上 $0\le q(z)\le5$，并且在安全集上 $f(z)=4z^3$。比较同一系统的两种反馈。
 
-1. **零松弛反馈**。取 $u_h=-q(z)$，得到 $\dot x=-x$。于是 $R_z(u_h)=0$ 且 $B_z(u_h)=(1-2z)(-z)+z(1-z)=z^2\ge0$。同一输入满足两条硬约束。[对应的解](../Tests/Counterexamples/OptimalRelaxation.lean#L229)为 $e^{-t}$，始终安全并趋向 $0$。
+1. **零松弛反馈**。取 $u_h=-q(z)$，得到 $\dot x=-x$。于是 $R_z(u_h)=0$ 且 $B_z(u_h)=(1-2z)(-z)+z(1-z)=z^2\ge0$。同一输入满足两条硬约束。[对应的解](../Tests/Counterexamples/OptimalRelaxation.lean#L230)为 $e^{-t}$，始终安全并趋向 $0$。
 2. **逐点最优反馈**。取 $u_*=-f(z)$、$d_*=2z^2$。在安全集上 $u_*=-4z^3\in[-5,5]$，闭环速度为零，$B_z(u_*)=b(z)\ge0$ 且 $R_z(u_*)=d_*$。对任意可行 $(u,d)$，松弛 CLF 行给出 $d-2z^2-2z(u+4z^3)\ge0$。展开代价差得到
 
 $$
@@ -364,14 +364,36 @@ J(u,d)-J(u_*,d_*)
 \end{aligned}
 $$
 
-等号要求两个平方项同时为零，故最优决策唯一。Lean 分别验证了[最优性](../Tests/Counterexamples/OptimalRelaxation.lean#L172)与[唯一性](../Tests/Counterexamples/OptimalRelaxation.lean#L184)。从同一初值出发，[初始代价比较](../Tests/Counterexamples/OptimalRelaxation.lean#L217)如下。
+等号要求两个平方项同时为零，故最优决策唯一。Lean 分别验证了[最优性](../Tests/Counterexamples/OptimalRelaxation.lean#L173)与[唯一性](../Tests/Counterexamples/OptimalRelaxation.lean#L185)。从同一初值出发，[初始代价比较](../Tests/Counterexamples/OptimalRelaxation.lean#L218)如下。
 
 | 反馈 | 初始决策 $(u,d)$ | 控制代价 | 松弛代价 | 总代价 | 解 |
 | --- | --- | ---: | ---: | ---: | --- |
 | 零松弛 | $(-5,0)$ | 25 | 0 | 25 | $e^{-t}\to0$ |
 | 逐点最优 | $(-4,2)$ | 16 | 4 | 20 | $1$ |
 
-减少控制代价节省了 $9$，超过新增的松弛代价 $4$。最优决策让状态保持不变，下一时刻面对的仍是同一个优化问题。因此[最优闭环](../Tests/Counterexamples/OptimalRelaxation.lean#L248)始终安全，跟踪误差却不会消失。该例否定了从正罚权、硬 CLF 证书和逐点最优性直接推出收敛的推断。定理 2.2 要求实际输入满足硬下降条件，本例的最优输入在 $z=1$ 时有 $\dot V+2V=2>0$，不满足这一前提。
+减少控制代价节省了 $9$，超过新增的松弛代价 $4$。最优决策让状态保持不变，下一时刻面对的仍是同一个优化问题。因此[最优闭环](../Tests/Counterexamples/OptimalRelaxation.lean#L249)始终安全，跟踪误差却不会消失。该例否定了从正罚权、硬 CLF 证书和逐点最优性直接推出收敛的推断。定理 2.2 要求实际输入满足硬下降条件，本例的最优输入在 $z=1$ 时有 $\dot V+2V=2>0$，不满足这一前提。
+
+<a id="horizon-cost"></a>
+
+#### 从初始代价到全程代价
+
+**初始时刻省下的 $5$ 能否带来更低的全程代价？** 取相同的初值 $1$、目标 $0$、时域 $[0,1]$、权重 $1$ 和输入盒 $[-5,5]$。逐点最优反馈使 $x(t)=1$，瞬时控制代价恒为 $16$，瞬时松弛代价恒为 $4$。零松弛反馈的初始瞬时代价为 $25$，随后 $y(t)=e^{-t}$ 变小，维持下降所需的控制幅值也随之减小。式 (2.21) 比较同一状态下的决策，沿两种反馈演化后，下一时刻的状态已经不同。
+
+1. **确认比较资格。** 将两条半轴解限制到闭区间，沿解取各自的时间输入。逐时可行性给出输入界、CBF 行和松弛 CLF 行，再由初值安全、$\alpha(r)=r$ 及 [OCP-007](TheoremIndex.md#ocp-007) 得到原 OCP 可行性。Lean 分别验证了[恒定轨迹](../Tests/Counterexamples/OptimalRelaxation.lean#L278)和[衰减轨迹](../Tests/Counterexamples/OptimalRelaxation.lean#L282)。
+2. **检查可积性。** [恒定轨迹](../Tests/Counterexamples/OptimalRelaxation.lean#L285)的两种被积函数都是常数。对照轨迹满足 $0\le y(t)\le1$，故[截断不改变实际输入](../Tests/Counterexamples/OptimalRelaxation.lean#L331)，$v(t)=-e^{-t}-4e^{-3t}$。松弛恒为零，两种被积函数均等于连续函数 $v(t)^2$，从而[均可积](../Tests/Counterexamples/OptimalRelaxation.lean#L338)。
+3. **计算对照轨迹的控制代价。** 展开平方得到 $e^{-2t}+8e^{-4t}+16e^{-6t}$。Lean 对原函数 $F(t)=-e^{-2t}/2-2e^{-4t}-(8/3)e^{-6t}$ 求导，应用微积分基本定理[精确求积](../Tests/Counterexamples/OptimalRelaxation.lean#L305)，再由指数函数严格为正得到[严格上界](../Tests/Counterexamples/OptimalRelaxation.lean#L326)。
+
+$$
+A=\int_0^1 (e^{-t}+4e^{-3t})^2\,dt
+=\frac{1-e^{-2}}{2}+2(1-e^{-4})+\frac{8}{3}(1-e^{-6})<\frac{31}{6}.
+$$
+
+| 同一目标函数内比较 | [逐点最优反馈](../Tests/Counterexamples/OptimalRelaxation.lean#L293) | [零松弛反馈](../Tests/Counterexamples/OptimalRelaxation.lean#L343) |
+| --- | ---: | ---: |
+| [式 (2.17)](../Tests/Counterexamples/OptimalRelaxation.lean#L354) 控制积分加终端误差平方 | $16+1=17$ | $A+e^{-2}<37/6<17$ |
+| [式 (2.20)](../Tests/Counterexamples/OptimalRelaxation.lean#L360) 控制与松弛平方的积分 | $16+4=20$ | $A<31/6<20$ |
+
+式 (2.17) 允许 $y(1)=e^{-1}\ne0$，终端误差计入代价。式 (2.20) 没有终端罚项。若逐点策略在某一问题中全程最优，其代价必须不高于该问题中每一条可行且代价可积的轨迹。代入表中右列，分别与两行严格不等式矛盾。[最终证明](../Tests/Counterexamples/OptimalRelaxation.lean#L366)保留反馈的逐点最优性，并证明沿恒定轨迹每个时刻的最优决策唯一，同时否定 `P.IsOptimal x u` 和 `D.IsOptimal x u δ`。这只需找出一个更优的对照策略。对照策略是否全程最优、两个问题的最优值以及一般近似比均未确定。
 
 上述证明使用连续时间反馈。下文单独核对采样保持期间的实际输入及状态轨迹。
 
@@ -429,24 +451,26 @@ $$
 
 **裕度正例**　[`HeldMargin.safe`](../Tests/SampledData.lean#L116) 取 $\dot x=u$、$b(x)=x$、$\alpha(r)=r$，每秒更新一次 $u_n=1-x_n(t_n)$。从 $2$ 出发，首段为 $2-t$，此后恒为 $1$。取 $L_n=1$，首段 $B_0(t)=1-t$，初值裕度刚好够用。$t=1$ 时左导数为 $-1$，右导数为 $0$。Lean 同时验证了[状态连续](../Tests/SampledData.lean#L80)与[切换点不可微](../Tests/SampledData.lean#L93)。
 
+<a id="sampled-integrator"></a>
+
 ### 单积分器的精确安全周期
 
-[周期测试](../Tests/Counterexamples/SampledData.lean#L100)固定 $\dot x=u$、$U=\mathbb R$、$x(0)=z_0\ge0$、$t_n=nT$、$T>0$。令 $z_n=x(t_n)$，每段命令取 $u_n=-z_n$。直接构造每段仿射解，再用同一段上两个解之差的导数为零证明唯一性。对任意符合这些要求的分段执行，
+[单积分器采样示例](../Examples/SampledIntegrator.lean#L97)固定 $\dot x=u$、$U=\mathbb R$、$x(0)=z_0\ge0$、$t_n=nT$、$T>0$。令 $z_n=x(t_n)$，每段命令取 $u_n=-z_n$。直接构造每段仿射解，再用同一段上两个解之差的导数为零证明唯一性。对任意符合这些要求的分段执行，
 
 $$
 x(t)=(1-(t-t_n))z_n,\qquad z_{n+1}=(1-T)z_n,\qquad z_n=(1-T)^n z_0 .
 $$
 
 * 若 $0<T\le1$，两个因子 $1-(t-t_n)$ 和 $(1-T)^n$ 都非负，故整段安全。$T=1$ 时首次更新后状态恒为零。
-* 若 $T>1$ 且 $z_0>0$，则 $z_1=(1-T)z_0<0$，第一段已经失败。若 $z_0=0$，任意正周期下都是零解。
+* 若 $T>1$ 且 $z_0>0$，则[首次更新](../Examples/SampledIntegrator.lean#L120)时 $z_1=(1-T)z_0<0$。若 $z_0=0$，任意正周期下[状态恒为零](../Examples/SampledIntegrator.lean#L130)。
 
-[`safe_iff`](../Tests/Counterexamples/SampledData.lean#L153) 保留了零初值这个特例。[`safe_period_iff`](../Tests/Counterexamples/SampledData.lean#L160) 再对**全部非负初值**量化，得到精确条件 $0<T\le1$。每个初值都有[显式执行见证](../Tests/Counterexamples/SampledData.lean#L67)。该阈值依赖本例的动力学、反馈增益和输入集。
+[`safe_iff`](../Examples/SampledIntegrator.lean#L171) 保留了零初值这个特例。[`safe_period_iff`](../Examples/SampledIntegrator.lean#L180) 再对**全部非负初值**量化，得到精确条件 $0<T\le1$。每个初值都有[显式执行见证](../Examples/SampledIntegrator.lean#L64)。该阈值依赖本例的动力学、反馈增益和输入集。参见[导入与调用](LibraryUsage.md#sampled-integrator)，以及[长周期下两种量词的对照测试](../Tests/Counterexamples/SampledData.lean#L31)。
 
-**充分条件的局限**　$T=1$、$z_0=1$ 时，首段状态为 $1-t$。对 $b(x)=x$、$\alpha(r)=r$，在 $t=1/2$ 时有 $u+x=-1/2$，但状态始终安全。[这一正例](../Tests/Counterexamples/SampledData.lean#L171)表明 SD-019 的整段行值条件一般不是安全性的必要条件。
+**充分条件的局限**　$T=1$、$z_0=1$ 时，首段状态为 $1-t$。对 $b(x)=x$、$\alpha(r)=r$，在 $t=1/2$ 时有 $u+x=-1/2$，但状态始终安全。[这一正例](../Tests/Counterexamples/SampledData.lean#L49)表明 SD-019 的整段行值条件一般不是安全性的必要条件。
 
 ### 反例十七 · 每次采样的 CBF 行可行，第一段就越界
 
-[`sampled_not_safe`](../Tests/Counterexamples/SampledData.lean#L245) 取 $U=[-1,1]$、$T=2$、$z_0=1$、$b(x)=x$ 和 $\alpha(r)=r$。更新状态在 $1$ 与 $-1$ 之间交替，命令也始终属于输入盒，每次更新都有 $u_n+z_n=0$。然而首段 $x(t)=1-t$，因此
+[`sampled_not_safe`](../Tests/Counterexamples/SampledData.lean#L123) 取 $U=[-1,1]$、$T=2$、$z_0=1$、$b(x)=x$ 和 $\alpha(r)=r$。更新状态在 $1$ 与 $-1$ 之间交替，命令也始终属于输入盒，每次更新都有 $u_n+z_n=0$。然而首段 $x(t)=1-t$，因此
 
 $$
 x(3/2)=-1/2,\qquad x(2)=-1 .
@@ -456,7 +480,7 @@ $$
 
 ### 反例十八 · 每个采样状态安全且 CBF 行严格为正，段内仍然越界
 
-[`safe_samples_unsafe_between`](../Tests/Counterexamples/SampledData.lean#L316) 保持同一动力学、输入盒、命令与轨迹，改用 $b(x)=x^2-1/4$ 和 $\alpha(r)=3r$。安全集为 $(-\infty,-1/2]\cup[1/2,\infty)$。Lean 已验证[该障碍函数的 CBF 证书](../Tests/Counterexamples/SampledData.lean#L284)。所有更新状态均满足 $z_n^2=1$，故[每次采样](../Tests/Counterexamples/SampledData.lean#L301)都有
+[`safe_samples_unsafe_between`](../Tests/Counterexamples/SampledData.lean#L194) 保持同一动力学、输入盒、命令与轨迹，改用 $b(x)=x^2-1/4$ 和 $\alpha(r)=3r$。安全集为 $(-\infty,-1/2]\cup[1/2,\infty)$。Lean 已验证[该障碍函数的 CBF 证书](../Tests/Counterexamples/SampledData.lean#L162)。所有更新状态均满足 $z_n^2=1$，故[每次采样](../Tests/Counterexamples/SampledData.lean#L179)都有
 
 $$
 b(z_n)=3/4,\qquad B_n(t_n)=2z_n(-z_n)+3(3/4)=1/4>0.

@@ -16,7 +16,7 @@
 
 - 完成[第 2.5 节第 5 项](docs/BookMap.md#step-7)。将标量保号与区间不变性推广到任意起点，式 (2.20) 与保持执行复用同一个[区间安全定理](ILeanSafeAutonomyCBF/CBF/Interval.lean)。原有公开声明的类型不变。
 - 建立[采样时钟、零阶保持和分段解](ILeanSafeAutonomyCBF/SampledData/Schedule.lean)，证明[时间覆盖、状态连续与安全拼接](ILeanSafeAutonomyCBF/SampledData/IntervalSafety.lean)及[保持期间的裕度判据](ILeanSafeAutonomyCBF/Synthesis/HeldCBF.lean)。新增 `FND-011`、`INV-005` 至 `INV-010`、`CBF-006` 和 `SD-001` 至 `SD-020`。
-- 验证单积分器采样反馈的[精确安全周期](Tests/Counterexamples/SampledData.lean#L160)和[反例十六至十九](docs/Assumptions.md#sampled)，涵盖解的延拓、采样行可行、所有采样状态安全和有限时间聚积。
+- 验证单积分器采样反馈的[精确安全周期](Examples/SampledIntegrator.lean#L180)和[反例十六至十九](docs/Assumptions.md#sampled)，涵盖解的延拓、采样行可行、所有采样状态安全和有限时间聚积。
 
 - 完成[第 2 章覆盖核对与正则边界整改](docs/Chapter2Remediation.md)。保留 `INV-004`，新增 `INV-011` 至 `INV-016`，证明式 (2.6) 在[自治场和时变场](ILeanSafeAutonomyCBF/Invariance/Nagumo.lean)下各自的充要条件。
 - 补充[反例十六的边界可解性检验](Tests/Interval.lean#L93)，新增[退化表示](Tests/Counterexamples/DegenerateBoundary.lean)与[时变场重启](Tests/Counterexamples/InitialTime.lean)两个反例。
@@ -33,6 +33,14 @@
 - 新增 [CBF-011 与 CLF-005](docs/Assumptions.md#attainment)，从紧输入集上的函数证书取得满足单行约束的输入。QP-008 复用 CBF-011，原接口和紧性条件不变。新增[闭非紧反例二十八、二十九](Tests/Counterexamples/Unattained.lean)及[紧盒对照](Tests/Attainment.lean)。
 
 - 新增[反例三十](docs/Assumptions.md#jumping-feedback)。通过二维欧氏输入盒和式 (2.21) 的实际接口，证明每个状态都有唯一最优解，任何可行反馈仍会在安全集内部跳变。另证所选最优反馈下的闭环前向完备且安全。QP-010 和 FB-002 的声明保持不变。
+
+- 扩展[反例十五](docs/Assumptions.md#horizon-cost)，证明同一初值下两条轨迹均可行且代价可积。通过精确积分，验证式 (2.21) 的逐点唯一最优策略在式 (2.17) 和 (2.20) 下均非全程最优。沿用已有编号和主库接口。
+
+- 为 STAB-001、CON-015、OPT-001、OCP-010 补充[具名调用测试](docs/Chapter2Remediation.md#call-verification)。独立下游增加[采样水箱](docs/LibraryUsage.md#tank-sampled)，验证式 (2.21) 的唯一最优决策、实际保持输入与全程非负水位。主库接口不变。
+
+- 将单积分器的[精确周期界](docs/LibraryUsage.md#sampled-integrator)迁入可导入示例 `Examples.SampledIntegrator`。新增首次更新公式和零初值恒零证明。[测试](Tests/Counterexamples/SampledData.lean)直接调用示例，保留两秒保持反例。主库接口和定理编号不变。
+
+- 取消工具链变更触发的自动发布，增加[手动只读预检](docs/Release.md)。按完整提交号核对库版本、变更记录、追加式定理历史及默认分支 CI，新增无写权限的离线回归。
 
 ## v0.1.0 · 2026-12-15
 

@@ -12,6 +12,19 @@ permissions:
   id-token: write # Write access to ID tokens
 
 jobs:
+  release-check-tests:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Test release checks without a token or a publish step
+        run: |
+          python3 -m pip install --only-binary=:all: --no-deps --target "$RUNNER_TEMP/release-deps" PyYAML==6.0.3
+          PYTHONPATH="$RUNNER_TEMP/release-deps" python3 -B .github/scripts/test_release_check.py -v
+
   build:
     # The optional Pages action uses a Ruby toolchain available on this image.
     runs-on: ubuntu-24.04

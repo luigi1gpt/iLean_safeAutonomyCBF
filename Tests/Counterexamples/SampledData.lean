@@ -1,170 +1,48 @@
 module
 
-import Examples.SingleIntegrator
-import ILeanSafeAutonomyCBF.SampledData.IntervalSafety
+import Examples.SampledIntegrator
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.Calculus.ContDiff.RCLike
 import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.Mul
-import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
 
-/-! # Exact sampling threshold for the scalar integrator
+/-! # Sampling threshold regressions and two bounded-input counterexamples
 
-The same law that is safe in continuous time is evaluated once per interval.
-We construct a global execution and prove that *every* such execution agrees
-with the affine formula on each interval, including both endpoints.
+The uniform threshold applies to the unrestricted scalar integrator.
+For the two-second bounded examples we check the input box separately.
 -/
 
 open Set SafeAutonomyCBF SafeAutonomyCBF.SampledData
-open SafeAutonomyCBF.ControlAffineSystem Examples.SingleIntegrator
+open SafeAutonomyCBF.ControlAffineSystem Examples.SingleIntegrator Examples.SampledIntegrator
 
-namespace SampledIntegrator
+namespace SampledIntegratorTests
 
 noncomputable section
 
-def feedback (p : ℝ × ℝ) := -p.2
+variable {h : ℝ}
 
-def sample (h z : ℝ) (n : ℕ) := (1 - h) ^ n * z
+/-- Below the threshold, the guarantee holds for any sampled execution. -/
+example (hp : 0 < h) (hs : h < 1) : SafePeriod h hp :=
+  (safe_period_iff hp).mpr hs.le
 
-def input (h z : ℝ) (n : ℕ) := -sample h z n
+/-- For a long period the zero trajectory stays safe, yet the uniform guarantee fails. -/
+theorem zero_vs_uniform (hp : 0 < h) (hl : 1 < h) :
+    (∀ t ≥ 0, (grid h hp).stitch (piece h 0) t = 0) ∧ ¬ SafePeriod h hp :=
+  ⟨zero_stays_zero (held hp 0) (sampled hp 0) (initial h 0),
+    mt (safe_period_iff hp).mp hl.not_ge⟩
 
-def segment (a v t : ℝ) := (1 - (t - a)) * v
+/-- Every positive initial value witnesses failure at the very first long update. -/
+theorem long_hold {z : ℝ} (hl : 1 < h) (hz : 0 < z) :
+    (grid h (zero_lt_one.trans hl)).stitch (piece h z) h < 0 := by
+  have hp := zero_lt_one.trans hl
+  rw [first_update (held hp z) (sampled hp z), initial]
+  exact mul_neg_of_neg_of_pos (sub_neg.mpr hl) hz
 
-def piece (h z : ℝ) (n : ℕ) := segment (n * h) (sample h z n)
-
-variable {h z : ℝ} {x : ℕ → ℝ → ℝ} {u : ℕ → ℝ}
-
-abbrev grid (h : ℝ) (hp : 0 < h) := Schedule.periodic 0 h hp
-
-theorem tick (hp : 0 < h) (n : ℕ) : (grid h hp).tick n = n * h :=
-  zero_add _
-
-theorem tick_succ (hp : 0 < h) (n : ℕ) :
-    (grid h hp).tick (n + 1) = n * h + h := by
-  rw [tick, Nat.cast_add, Nat.cast_one, add_mul, one_mul]
-
-theorem piece_start (hp : 0 < h) (z : ℝ) (n : ℕ) :
-    piece h z n ((grid h hp).tick n) = sample h z n := by
-  simp only [tick, piece, segment, sub_self, sub_zero, one_mul]
-
-theorem piece_end (hp : 0 < h) (z : ℝ) (n : ℕ) :
-    piece h z n ((grid h hp).tick (n + 1)) = sample h z (n + 1) := by
-  rw [tick_succ]
-  simp only [piece, segment, add_sub_cancel_left, sample, pow_succ]
-  ring
-
-theorem initial (h z : ℝ) : piece h z 0 0 = z := by
-  simp [piece, segment, sample]
-
-theorem segment_deriv (a v t : ℝ) : HasDerivAt (segment a v) (-v) t := by
-  unfold segment
-  simpa only [neg_one_mul] using
-    (((hasDerivAt_id' t).sub_const a).const_sub 1).mul_const v
-
-theorem held (hp : 0 < h) (z : ℝ) :
-    IsHeldExecution (grid h hp) integrator (input h z) (piece h z) := by
-  refine ⟨fun _ ↦ mem_univ _, ⟨?_, ?_⟩⟩
-  · intro n t _
-    simpa only [closedLoop, integrator, ContinuousLinearMap.id_apply, zero_add, input, piece]
-      using (segment_deriv (n * h) (sample h z n) t).hasDerivWithinAt
-        (s := Icc ((grid h hp).tick n) ((grid h hp).tick (n + 1)))
-  · intro n
-    rw [piece_end, piece_start]
-
-theorem sampled (hp : 0 < h) (z : ℝ) :
-    IsSampledFeedback (grid h hp) feedback (piece h z) (input h z) := by
-  intro n
-  change -sample h z n = -piece h z n ((grid h hp).tick n)
-  rw [piece_start]
-
-/-- Subtract the candidate affine trajectory. The difference has zero derivative,
-so the mean value inequality forces it to vanish on the whole segment. -/
-theorem segment_unique {a b v : ℝ} {y : ℝ → ℝ} (hi : y a = v)
-    (hd : ∀ t ∈ Icc a b, HasDerivWithinAt y (-v) (Icc a b) t) {t : ℝ}
-    (ht : t ∈ Icc a b) : y t = segment a v t := by
-  have hz (s : ℝ) (hs : s ∈ Icc a b) :
-      HasDerivWithinAt (y - segment a v) 0 (Icc a b) s := by
-    simpa only [sub_self] using
-      (hd s hs).sub (segment_deriv a v s).hasDerivWithinAt
-  have ha : (y - segment a v) a = 0 := by simp [segment, hi]
-  have he := (convex_Icc a b).norm_image_sub_le_of_norm_hasDerivWithin_le
-    (C := 0) (f' := fun _ ↦ 0) hz (by simp) (left_mem_Icc.mpr (ht.1.trans ht.2)) ht
-  rw [ha, sub_zero, zero_mul, norm_le_zero_iff, Pi.sub_apply, sub_eq_zero] at he
-  exact he
-
-/-- With a specified initial value, the held dynamics and the feedback equation
-determine the entire execution, not only its values at the updates. -/
-theorem formula {hp : 0 < h} (hx : IsHeldExecution (grid h hp) integrator u x)
-    (hu : IsSampledFeedback (grid h hp) feedback x u) (hz : x 0 0 = z) (n : ℕ) :
-    EqOn (x n) (piece h z n) (Icc ((grid h hp).tick n) ((grid h hp).tick (n + 1))) := by
-  have step (m : ℕ) (hi : x m ((grid h hp).tick m) = sample h z m) :
-      EqOn (x m) (piece h z m) (Icc ((grid h hp).tick m) ((grid h hp).tick (m + 1))) := by
-    have hc : u m = -sample h z m := by
-      rw [hu m]
-      change -x m _ = _
-      rw [hi]
-    intro t ht
-    change x m t = segment ((m : ℝ) * h) (sample h z m) t
-    rw [← tick hp m]
-    refine segment_unique hi (fun s hs ↦ ?_) ht
-    simpa only [integrator, closedLoop, ContinuousLinearMap.id_apply, zero_add, hc] using
-      hx.execution.solution m s hs
-  induction n with
-  | zero => exact step 0 (by simp [tick, hz, sample])
-  | succ n ih =>
-    apply step
-    rw [← hx.execution.join n, ih (right_mem_Icc.mpr
-      (le_of_lt ((grid h hp).strict (Nat.lt_succ_self n)))), piece_end]
-
-/-- If the initial value is positive, crossing occurs within just one long hold.
-Zero is the fixed point for every positive period. -/
-theorem pieces_safe_iff {hp : 0 < h} (hx : IsHeldExecution (grid h hp) integrator u x)
-    (hu : IsSampledFeedback (grid h hp) feedback x u) (hz : 0 ≤ x 0 0) :
-    (∀ n, ∀ t ∈ Icc ((grid h hp).tick n) ((grid h hp).tick (n + 1)), 0 ≤ x n t) ↔
-      x 0 0 = 0 ∨ h ≤ 1 := by
-  constructor
-  · intro hs
-    have hm := right_mem_Icc.mpr ((grid h hp).strict (Nat.lt_succ_self 0)).le
-    have he := hs 0 _ hm
-    rw [formula hx hu rfl 0 hm, piece_end] at he
-    simp only [sample, Nat.zero_add, pow_one] at he
-    rcases hz.eq_or_lt with heq | hpos
-    · exact Or.inl heq.symm
-    · exact Or.inr (sub_nonneg.mp (nonneg_of_mul_nonneg_left he hpos))
-  · intro hc n t ht
-    rw [formula hx hu rfl n ht, piece, segment, sample]
-    rcases hc with heq | hle
-    · simp [heq]
-    · have hub := ht.2
-      rw [tick_succ] at hub
-      exact mul_nonneg (sub_nonneg.mpr (by linarith))
-        (mul_nonneg (pow_nonneg (sub_nonneg.mpr hle) n) hz)
-
-/-- A positive period is safe for all nonnegative initial states precisely up to
-one second. The constructor `held` supplies an execution from every initial state. -/
-def SafePeriod (h : ℝ) (hp : 0 < h) : Prop :=
-  ∀ (u : ℕ → ℝ) (x : ℕ → ℝ → ℝ), IsHeldExecution (grid h hp) integrator u x →
-    IsSampledFeedback (grid h hp) feedback x u → 0 ≤ x 0 0 →
-      ∀ t ≥ 0, 0 ≤ (grid h hp).stitch x t
-
-theorem safe_iff {hp : 0 < h} (hx : IsHeldExecution (grid h hp) integrator u x)
-    (hu : IsSampledFeedback (grid h hp) feedback x u) (hz : 0 ≤ x 0 0) :
-    (∀ t ≥ 0, 0 ≤ (grid h hp).stitch x t) ↔ x 0 0 = 0 ∨ h ≤ 1 := by
-  have hs := hx.execution.safe_iff_of_tendsto (Ici 0) (Schedule.periodic_tendsto 0 h hp)
-  rw [show (grid h hp).tick 0 = 0 by simp [tick]] at hs
-  exact hs.trans (pieces_safe_iff hx hu hz)
-
-theorem safe_period_iff (hp : 0 < h) : SafePeriod h hp ↔ h ≤ 1 := by
-  constructor
-  · intro hs
-    have hi : 0 ≤ piece h 1 0 0 := by rw [initial]; exact zero_le_one
-    have hr := (safe_iff (held hp 1) (sampled hp 1) hi).mp
-      (hs _ _ (held hp 1) (sampled hp 1) hi)
-    exact hr.resolve_left (by rw [initial]; exact one_ne_zero)
-  · exact fun hle _ _ hx hu hz ↦ (safe_iff hx hu hz).mpr (Or.inr hle)
+/-- At the threshold the state reaches zero at the first update. -/
+example (z : ℝ) : (grid 1 zero_lt_one).stitch (piece 1 z) 1 = 0 := by
+  rw [first_update (held zero_lt_one z) (sampled zero_lt_one z), sub_self, zero_mul]
 
 /-- At the threshold the trajectory is safe even though the actual CBF row
 becomes strictly negative halfway through the first hold. -/
@@ -179,7 +57,7 @@ theorem safe_with_negative_row :
       ((grid 1 zero_lt_one).tick (0 + 1)) := by norm_num [tick]
   rw [value, hx.execution.stitch_eq (Ico_subset_Icc_self hm),
     (grid 1 zero_lt_one).hold_eq _ hm]
-  norm_num [input, piece, segment, sample]
+  norm_num [input, piece, affineSegment, sample]
 
 example (hp : 0 < h) : ∀ t ≥ 0, 0 ≤ (grid h hp).stitch (piece h 0) t :=
   (safe_iff (held hp 0) (sampled hp 0) (initial h 0).ge).mpr (Or.inl (initial h 0))
@@ -232,7 +110,7 @@ theorem first_state {t : ℝ} (ht : t ∈ Icc 0 2) : two.stitch (piece 2 1) t = 
   have hm : t ∈ Icc (two.tick 0) (two.tick (0 + 1)) := by
     simpa [two, tick] using ht
   rw [held_two.execution.stitch_eq hm]
-  simp [piece, segment, sample]
+  simp [piece, affineSegment, sample]
 
 /-- At the switching instant the state agrees with the preceding interval's
 endpoint, while the held input has already switched from -1 to +1. -/
@@ -329,4 +207,4 @@ theorem safe_samples_unsafe_between :
 
 end
 
-end SampledIntegrator
+end SampledIntegratorTests

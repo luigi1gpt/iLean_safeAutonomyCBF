@@ -2,7 +2,7 @@
 
 [项目首页](../README.md) · [原书覆盖表](Chapter2Coverage.md) · [形式化路线](BookMap.md#step-1) · [审查报告](第2章_CBF理论库只读审查报告_54b307b.pdf) · [更新规则](#update)
 
-**当前进度为 8 / 15，P1 四项已全部验收，P2 已完成 4 / 8 项。** 已验收 [P2-03 唯一最优输入与反馈连续性](#p2-03)。[P2-04](#p2-04) 已优先完成，下一项是 [P2-05 逐点最优与全程代价比较](#p2-05)。第 2 章原定路线的 19 项验收继续有效，尚余 4 项 P2 和 3 项 P3。
+**当前进度为 12 / 15，P1 四项已全部验收，P2 已完成 8 / 8 项。** 已验收 [P2-08 工具链升级与项目发布流程](#p2-08)。下一项是 [P3-01 公开仓库的依赖读取与写入权限说明](#p3-01)。第 2 章原定路线的 19 项验收继续有效，尚余 3 项 P3。
 
 原始报告以提交 [54b307b](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/tree/54b307b8b6274b375af181e296288e228df42267) 为基线，随 [PR #7](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/pull/7) 纳入主分支。报告第 3–4 页列出 15 项发现，第 22 页给出复验顺序。以下页码均指审查报告。保留这份历史基线，后续进展写在本清单中。
 
@@ -10,9 +10,9 @@
 | --- | ---: | ---: | --- |
 | P0 | 0 | 0 | 本轮未发现证明错误或验证流程失效等阻断项 |
 | [P1](#p1) | 4 | 0 | 整章覆盖、边界判据、状态域、解的类型 |
-| [P2](#p2) | 4 | 4 | 数学适用条件、调用测试、发布流程 |
+| [P2](#p2) | 8 | 0 | 数学适用条件、调用测试、发布流程 |
 | [P3](#p3) | 0 | 3 | 说明、索引定位及注释 |
-| **合计** | **8** | **7** | 一项发现只计一次，顺序不按新增定理的数量计算 |
+| **合计** | **12** | **3** | 一项发现只计一次，顺序不按新增定理的数量计算 |
 
 <a id="principles"></a>
 
@@ -98,7 +98,7 @@
 
 ## P2 · 数学回归、复用与发布
 
-依报告第 22 页的建议，已优先核对 P2-04 的时间前提，接下来按编号处理其余数学回归。表中的声明与例子是当前证据，新增成果及复验结果在验收时补入末栏。
+依报告第 22 页的建议，优先核对了 P2-04 的时间前提。P2 的数学回归、调用验证、示例归属和发布流程均已完成本地验收。最后一列列出各项证据和复验范围。
 
 | 编号与状态 | 问题与现有证据 | 整改及验收标准 | 新增成果与复验 |
 | --- | --- | --- | --- |
@@ -106,10 +106,10 @@
 | <a id="p2-02"></a>P2-02 已验收 | 第 9 页。[CBF 上确界](../ILeanSafeAutonomyCBF/CBF/Basic.lean#L47)和 [CLF 下确界](../ILeanSafeAutonomyCBF/CLF/Basic.lean#L33)未保证取到。 | 用闭非紧输入集复验极值不可达，并与 [QP-008](TheoremIndex.md#qp-008) 的紧盒取值条件对照。 | [反例二十八、二十九](Assumptions.md#attainment)、[紧输入集取值](../ILeanSafeAutonomyCBF/Constraints/Attainment.lean)和[紧盒对照](../Tests/Attainment.lean)已验证。见[复验记录](#attainment-verification)。 |
 | <a id="p2-03"></a>P2-03 已验收 | 第 12 页。[QP-010](TheoremIndex.md#qp-010) 固定状态，[FB-002](TheoremIndex.md#fb-002) 要求反馈正则性。 | 将唯一最优选择仍不连续的例子加入回归。分别验证唯一性、跳变和调用 FB-002 所缺的前提。 | [反例三十](../Tests/Counterexamples/JumpingFeedback.lean#L255)已验证。见[复验记录](#jumping-feedback-verification)。 |
 | <a id="p2-04"></a>P2-04 已验收 | 第 13 页。原索引中 [RCLF-003](TheoremIndex.md#rclf-003) 漏列 $a\le t$，[RCLF-006](TheoremIndex.md#rclf-006) 沿用该前提。 | 按[函数值估计](../ILeanSafeAutonomyCBF/CLF/Relaxed.lean#L55)与[跟踪估计](../ILeanSafeAutonomyCBF/CLF/Tracking.lean#L27)修订索引，检验反向区间，保留源码条件。 | 两条索引已分别列出时间次序、区间包含与松弛上界。[反例二十五](Assumptions.md#time-order)和[复验记录](#time-order-verification) |
-| <a id="p2-05"></a>P2-05 待处理 | 第 13 页。[反例十五](../Tests/Counterexamples/OptimalRelaxation.lean#L248)的逐点最优性不能提供全程代价界。 | 在同一初值与时域下分别用式 (2.17)、(2.20) 比较两条可行轨迹，核对可积性、终端项和松弛项，标出手算及机证范围。 | 待登记两组代价比较 |
-| <a id="p2-06"></a>P2-06 待处理 | 第 18 页。报告基线中 [STAB-001](TheoremIndex.md#stab-001)、[CON-015](TheoremIndex.md#con-015)、[OPT-001](TheoremIndex.md#opt-001)、[OCP-010](TheoremIndex.md#ocp-010) 缺少直接具名调用证据。 | 为四个编号补有实参的调用测试，增加第 2.5 节的[独立下游](../integration/Downstream/Tank.lean)用例。构建并重放。 | [反例三十的唯一性证明](../Tests/Counterexamples/JumpingFeedback.lean#L198)已直接调用 CON-015。其余三项及新增下游用例待验收。 |
-| <a id="p2-07"></a>P2-07 待处理 | 第 18 页。[精确周期界](../Tests/Counterexamples/SampledData.lean#L160)在私有测试内。 | 明确保留为测试专例的理由，或迁至可导入示例并回归。区分零初值与全部非负初值，标明模型限制。 | 待登记归属决定和复验 |
-| <a id="p2-08"></a>P2-08 待处理 | 第 19 页。[发布工作流](../.github/workflows/create-release.yml)由工具链变更触发。 | 区分工具链与库版本，核对目标提交、版本记录和 CI。无写权限演练仅升级工具链时不会误发项目版本。 | 待登记工作流决定和演练 |
+| <a id="p2-05"></a>P2-05 已验收 | 第 13 页。[反例十五](../Tests/Counterexamples/OptimalRelaxation.lean#L249)原先只比较了初始时刻的代价。 | 在同一初值与时域下分别用式 (2.17)、(2.20) 比较两条可行轨迹，核对可积性、终端项和松弛项，标出手算及机证范围。 | [反例十五的全程比较](Assumptions.md#horizon-cost)已机证。两条轨迹在两个问题中均可行且代价可积，逐点最优策略在两个问题中均非全程最优。见[复验记录](#horizon-verification)。 |
+| <a id="p2-06"></a>P2-06 已验收 | 第 18 页。报告基线中 [STAB-001](TheoremIndex.md#stab-001)、[CON-015](TheoremIndex.md#con-015)、[OPT-001](TheoremIndex.md#opt-001)、[OCP-010](TheoremIndex.md#ocp-010) 缺少直接具名调用证据。 | 为四个编号补有实参的调用测试，增加第 2.5 节的[独立下游](../integration/Downstream/Tank.lean)用例。构建并重放。 | [四项具名调用](#call-verification)和[采样水箱](LibraryUsage.md#tank-sampled)均已编译并通过内核重放。 |
+| <a id="p2-07"></a>P2-07 已验收 | 第 18 页。报告基线中的 `safe_period_iff` 只在私有测试内。 | 明确保留为测试专例的理由，或迁至可导入示例并回归。区分零初值与全部非负初值，标明模型限制。 | 已迁入[可导入示例](../Examples/SampledIntegrator.lean#L180)。原测试改为直接调用，见[归属决定与复验](#sampled-integrator-verification)。 |
+| <a id="p2-08"></a>P2-08 已验收 | 第 19 页。报告基线的自动发布工作流由工具链变更触发。 | 区分工具链与库版本，核对目标提交、版本记录和 CI。无写权限演练仅升级工具链时不会误发项目版本。 | 已改为[手动只读预检](../.github/workflows/release-check.yml)。见[发布流程](Release.md)及[无写权限演练](#release-verification)。 |
 
 <a id="time-order-verification"></a>
 
@@ -144,8 +144,60 @@
 
 - **模型与证书**　[反例三十](Assumptions.md#jumping-feedback)把报告第 12 页的例子接入 `OCP.CBFData`，使用二维欧氏输入盒，验证了[动力学与约束](../Tests/Counterexamples/JumpingFeedback.lean#L75)、[平方代价](../Tests/Counterexamples/JumpingFeedback.lean#L101)、[CBF 证书](../Tests/Counterexamples/JumpingFeedback.lean#L129)及[CLF 证书](../Tests/Counterexamples/JumpingFeedback.lean#L139)。
 - **最优解**　对任意实状态 $y$，[显式选择](../Tests/Counterexamples/JumpingFeedback.lean#L184)满足两行，最优松弛为零。[QP-010 调用](../Tests/Counterexamples/JumpingFeedback.lean#L198)给出唯一性。$y<1$、$y=1$、$y>1$ 时的唯一最优输入依次为 $(1,-1)$、$(1,0)$、$(1,1)$。
-- **跳变与安全性**　[FB-001 调用](../Tests/Counterexamples/JumpingFeedback.lean#L211)给出可行反馈。任何可行反馈都在安全内点 $y=1$ [不连续](../Tests/Counterexamples/JumpingFeedback.lean#L242)，缺少 FB-002 所需的局部 Lipschitz 性。对照[具有正则性证明的调用](../Tests/Counterexamples/OptimalRelaxation.lean#L248)。本例最优反馈的闭环速度化为 $-y$，[前向完备性和前向不变性](../Tests/Counterexamples/JumpingFeedback.lean#L271)可独立证明。
+- **跳变与安全性**　[FB-001 调用](../Tests/Counterexamples/JumpingFeedback.lean#L211)给出可行反馈。任何可行反馈都在安全内点 $y=1$ [不连续](../Tests/Counterexamples/JumpingFeedback.lean#L242)，缺少 FB-002 所需的局部 Lipschitz 性。对照[具有正则性证明的调用](../Tests/Counterexamples/OptimalRelaxation.lean#L249)。本例最优反馈的闭环速度化为 $-y$，[前向完备性和前向不变性](../Tests/Counterexamples/JumpingFeedback.lean#L271)可独立证明。
 - **验证**　`lake build`、`lake test` 通过，公理审查覆盖 84 个模块、1,437 个声明。全部 155 条公开定理与引理通过索引、总入口和历史检查。该反例仅用于测试，主库接口不变，编号反例共 30 个。主库含总入口 46 个模块、示例 2 个、测试 36 个均通过 Lean 内核重放。独立下游 `Tank` 构建和重放通过。使用指南中的反馈调用示例已独立编译，文档链接、整改计数及 `Roadmap.lean --check` 核对通过。
+
+<a id="horizon-verification"></a>
+
+### 逐点最优与全程代价 · 本地复验记录（2026-12-15）
+
+- **基线**　[P2-01 至 P2-04 检查点](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/666cdd37c00fa3e1db957a0ac7326b7f400af9a1)已通过 [PR #9](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/pull/9) 合并。P2-05 在此基础上扩展反例十五，报告第 13 页的手算公式、严格上界和非最优性均已机证。
+- **比较范围**　初值 $1$、目标 $0$、时域 $[0,1]$。沿[逐点最优反馈](../Tests/Counterexamples/OptimalRelaxation.lean#L278)和[零松弛反馈](../Tests/Counterexamples/OptimalRelaxation.lean#L282)分别验证两套可行性，再检查两种目标的可积性，见[恒定轨迹](../Tests/Counterexamples/OptimalRelaxation.lean#L285)与[衰减轨迹](../Tests/Counterexamples/OptimalRelaxation.lean#L338)。
+- **代价**　[精确积分](../Tests/Counterexamples/OptimalRelaxation.lean#L305)得到对照轨迹的控制代价 $A$。[式 (2.17)](../Tests/Counterexamples/OptimalRelaxation.lean#L354) 包含终端项，$A+e^{-2}<37/6<17$。[式 (2.20)](../Tests/Counterexamples/OptimalRelaxation.lean#L360) 包含松弛项，$A<31/6<20$。[`pointwise_not_horizon_optimal`](../Tests/Counterexamples/OptimalRelaxation.lean#L366) 分别否定两个全程最优性命题。未求最优值或一般近似比。
+- **复验**　`lake build` 和 `lake test` 通过，公理审查覆盖 84 个模块、1,465 个声明。主库含总入口 46 个模块、示例 2 个、测试 36 个均通过 Lean 内核重放。独立下游 `Tank` 构建和重放通过。155 条公开定理与引理通过索引、总入口及编号历史检查。新增证明位于私有测试，沿用原有 30 个反例编号。文档链接、整改计数和 `Roadmap.lean --check` 核对通过。
+
+<a id="call-verification"></a>
+
+### 具名调用与独立下游 · 本地复验记录（2026-12-15）
+
+报告第 18 页以名称检索初筛公开接口。以下四个测试直接对编号所指的定理传入实参，并由 Lean 核对所得结论。总入口可见性仍由 `lake test` 单独检查。
+
+| 编号 | 调用测试 | 验证范围 |
+| --- | --- | --- |
+| [STAB-001](TheoremIndex.md#stab-001) | [`zero_initial_solution`](../Tests/Chapter2.lean#L102) | 单积分器取 $u=-x$，由前向完备性取得零初值解，再用 `eq_zero` 证明其恒为零。 |
+| [CON-015](TheoremIndex.md#con-015) | [`compact_flat_box`](../Tests/Pointwise.lean#L169) | `isCompact_euclidean` 证明 $[-1,1]\times\{0\}$ 紧。[反例三十](../Tests/Counterexamples/JumpingFeedback.lean#L198)另有最优解唯一性证明中的实际调用。 |
+| [OPT-001](TheoremIndex.md#opt-001) | [`continuous_negative_weight`](../Tests/Pointwise.lean#L174) | `continuous_quadraticCost` 取二维输入、$p=-1$，检验连续性本身无需非负权。此权重不用于式 (2.21) 的优化实例。 |
+| [OCP-010](TheoremIndex.md#ocp-010) | [`target_minimum`](../Tests/OptimalControl.lean#L109) | 非零目标 $1$ 上用 `V_eq_zero_iff` 和 `V_nonneg` 得到对任意 $z$ 都有 $V(1)\le V(z)$。 |
+
+**独立下游**　[`Tank.Sampled`](LibraryUsage.md#tank-sampled) 只导入主库总入口。[逐点唯一性](../integration/Downstream/Tank.lean#L96)、[实际保持执行](../integration/Downstream/Tank.lean#L163)和[采样状态上的最优性](../integration/Downstream/Tank.lean#L208)使用同一个水箱模型。首段内部的 [CBF 行取负值](../integration/Downstream/Tank.lean#L199)，[水位非负](../integration/Downstream/Tank.lean#L187)由显式分段解与时钟覆盖证明。该结果限于初值和采样周期都为 $1$ 的执行。
+
+**复验**　`lake build`、`lake test` 通过，公理审查覆盖 84 个模块、1,469 个声明。155 条公开定理与引理通过总入口、索引及历史检查。主库含总入口 46 个模块、示例 2 个和测试 36 个通过内核重放。独立下游 `Tank` 单独构建和重放通过。沿用原有 30 个反例编号。文档链接、整改计数和 `Roadmap.lean --check` 已核对。
+
+<a id="sampled-integrator-verification"></a>
+
+### 精确采样周期界的归属 · 本地复验记录（2026-12-15）
+
+**归属决定**　将 [`Examples.SampledIntegrator`](../Examples/SampledIntegrator.lean) 作为可单独导入的示例。分段解、唯一性和周期判据可供其他文件复用，同时依赖 $\dot x=u$、$U=\mathbb R$、安全集 $[0,\infty)$、固定正周期 $T$ 与保持命令 $u_n=-x(nT)$。这些模型条件决定了阈值，故主库总入口及编号历史保持不变。[反例十七](../Tests/Counterexamples/SampledData.lean#L123)和[反例十八](../Tests/Counterexamples/SampledData.lean#L194)继续在测试中独立验证有界输入。
+
+| 结论 | 机证与调用 |
+| --- | --- |
+| 每个初值都有执行，任意符合模型的执行都满足逐段仿射公式 | [`held`](../Examples/SampledIntegrator.lean#L64)、[`sampled`](../Examples/SampledIntegrator.lean#L74)、[`initial`](../Examples/SampledIntegrator.lean#L56) 和 [`formula`](../Examples/SampledIntegrator.lean#L97) |
+| 固定初值 $z_0\ge0$，全程安全当且仅当 $z_0=0$ 或 $T\le1$ | [`safe_iff`](../Examples/SampledIntegrator.lean#L171) 与 [`zero_stays_zero`](../Examples/SampledIntegrator.lean#L130)。[长周期回归](../Tests/Counterexamples/SampledData.lean#L31)同时检验零解和统一保证失效。 |
+| 对全部非负初值，精确条件为 $0<T\le1$ | [`safe_period_iff`](../Examples/SampledIntegrator.lean#L180) 显式要求 $T>0$。[首次更新](../Examples/SampledIntegrator.lean#L120)时 $x(T)=(1-T)z_0$。测试覆盖[短周期](../Tests/Counterexamples/SampledData.lean#L27)、[临界周期](../Tests/Counterexamples/SampledData.lean#L44)和[长周期正初值越界](../Tests/Counterexamples/SampledData.lean#L37)。 |
+
+**复验**　[使用指南的调用代码](LibraryUsage.md#sampled-integrator)只导入新示例，已在本仓库与本地独立下游环境编译。另验仅导入主库时，通用采样判据可见，模型专用判据未导出。`lake build`、`lake test` 通过，公理审查覆盖 85 个模块、1,475 个声明。主库含总入口 46 个模块、示例 3 个、测试 36 个均通过 Lean 内核重放。独立下游 `Tank` 构建和重放通过。155 条公开定理与引理及 30 个编号反例保持不变。索引、编号历史、文档链接和路线计数均已核对。
+
+<a id="release-verification"></a>
+
+### 工具链升级与项目发布 · 本地复验记录（2026-12-15）
+
+**处理决定**　移除监听 `lean-toolchain` 推送并启用写入的自动发布任务。替换为[手动只读预检](../.github/workflows/release-check.yml)，只申请源码及 Actions 的读取权限。按[发布说明](Release.md)将正式标签和 Release 留给经授权的维护者单独创建。预检本身没有发布步骤。
+
+**版本核对**　[脚本](../.github/scripts/check_release.py)绑定默认分支完整提交号，核对 Lake 顶层版本、最新正式变更记录、上一正式标签、追加式定理历史和同一提交的主分支推送 CI。以 [`666cdd3`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/666cdd37c00fa3e1db957a0ac7326b7f400af9a1) 为本地复验基线，`v0.1.0` 仍指向 `b2a4970`，23 条历史保持原样，新增的 132 条 `v0.2.0-dev` 事件保留开发标记。Lake 仍为 `0.1.0`，预检拒绝将该提交作为 `v0.2.0` 发布。
+
+**无写权限演练**　[13 项离线测试](../.github/scripts/test_release_check.py)通过。单独改变工具链不会触发发布预检，手动提供工具链版本、旧标签或不一致的项目版本也无法通过。演练覆盖正确候选、错误提交、非祖先标签、旧历史改写、未完成和失败的 CI。已有 [主分支 CI](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/49554359054) 只用于只读核对返回字段。新增的 `release-check-tests` 任务和手动预检尚未在远端运行。本次没有创建或移动任何标签，也没有发布版本。
+
+**回归**　主库构建、公理审查、155 条公开定理与引理的索引及历史检查通过。共 85 个模块、1,475 个声明通过审查，主库、示例、测试和独立下游 `Tank` 均通过内核重放。主库、工具链、项目版本及定理历史未因本项变动。
 
 <a id="p3"></a>
 

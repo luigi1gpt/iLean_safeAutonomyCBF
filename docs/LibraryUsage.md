@@ -274,7 +274,7 @@ example (hbox : IsCompact P.box.inputs) (hb : P.sys.IsCBFWith P.b D.α)
 
 开发版可单独导入 `ILeanSafeAutonomyCBF.Synthesis.FeedbackTracking`。下面通过总入口调用。`k` 给出实际输入，`δ` 给出松弛量。第一例从逐点最优反馈提取可行性，第二例只需要可行反馈。两例都要求控制律 `k` 关于时间和状态局部 Lipschitz。
 
-**怎样检查 `hk`**　先用 `h.feasible` 从最优性得到可行性，再独立核实 `LocallyLipschitz k`。有这份证明时，可像[反例十五中的安全性证明](../Tests/Counterexamples/OptimalRelaxation.lean#L255)那样使用 FB-002。若求解器在不同状态返回不同的约束组合，应检查切换点两侧的极限。仅凭 QP-010 得不到 `hk`。即使两侧极限相同，也需另证局部 Lipschitz 界。
+**怎样检查 `hk`**　先用 `h.feasible` 从最优性得到可行性，再独立核实 `LocallyLipschitz k`。有这份证明时，可像[反例十五中的安全性证明](../Tests/Counterexamples/OptimalRelaxation.lean#L256)那样使用 FB-002。若求解器在不同状态返回不同的约束组合，应检查切换点两侧的极限。仅凭 QP-010 得不到 `hk`。即使两侧极限相同，也需另证局部 Lipschitz 界。
 
 [反例三十](../Tests/Counterexamples/JumpingFeedback.lean#L255)在安全内点给出不同的左右极限，排除了 `hk`。此时可进一步检查实际闭环向量场。本例中输入跳变经动力学抵消，故可[直接验证安全性](../Tests/Counterexamples/JumpingFeedback.lean#L271)。
 
@@ -304,7 +304,7 @@ example (h : D.FeasibleFeedback k δ) (hb : P.sys.IsCBFWith P.b D.α)
 * **知道松弛恒为零**。对同一 `RelaxedAlong` 证明调用 [`error_le_exp`](TheoremIndex.md#rclf-007)。[回归测试](../Tests/FeedbackSafety.lean)还演示了如何将定理 2.2 的硬约束转成零松弛情形。
 * **只有有限时域的可行轨迹**。设 `g : D.Feasible x u d`，对 `g.relaxedAlong` 使用 [`value_le`](TheoremIndex.md#rclf-003) 或 [`error_le`](TheoremIndex.md#rclf-006)。先给出 `hat : a ≤ t`、`hI : Set.Icc a t ⊆ Set.Icc 0 P.T` 和 `hδ : ∀ s ∈ Set.Icc a t, d s ≤ M`，再调用 `g.relaxedAlong.value_le hat hI hδ`。跟踪误差界还需 $c_1>0$ 与终点的二次下界。允许 $a=t$，[反向区间](Assumptions.md#time-order)不能直接套用这两条估计。有限时域结论不包含无穷远极限。
 
-[非零目标算例](../Tests/RelaxedCLF.lean)演示如何逐项构造这些证明。[反例十五](../Tests/Counterexamples/OptimalRelaxation.lean)展示了存在硬 CLF 控制但逐点最优反馈不收敛的情形。
+[非零目标算例](../Tests/RelaxedCLF.lean)演示如何逐项构造这些证明。[反例十五](../Tests/Counterexamples/OptimalRelaxation.lean)展示了存在硬 CLF 控制但逐点最优反馈不收敛的情形。若要检验全程最优性，可参考[同一反例的两组代价比较](Assumptions.md#horizon-cost)。分别构造 `P.Feasible` 和 `P.CostIntegrable`，或 `D.Feasible` 和 `D.CostIntegrable`，再将对照轨迹代入对应的 `IsOptimal`。这组证明位于私有测试模块，可在仓库根目录用 `lake build Tests.Counterexamples.OptimalRelaxation` 复验。
 
 <a id="sampled"></a>
 
@@ -337,7 +337,37 @@ example (hx : IsHeldExecution (Schedule.periodic 0 h hp) S u x)
 1. **从反馈取得命令**。用 `IsSampledFeedback τ k x u` 表示 $u_n=k(t_n,x_n(t_n))$。`hk.hold_eq` 给出该命令在半开段上的实际取值。`hx.solution_hold n` 给出使用保持信号的状态方程。若需要前一段在切换点的左导数，使用 `hx.execution.solution_stitch n`。
 2. **取得时间覆盖**。非周期时给出 `hτ : Tendsto τ.tick atTop atTop`，调用 `τ.covers_of_tendsto hτ`。只验证有限个区间时可以调用 [`safe_prefix`](TheoremIndex.md#sd-010)，无需假设运行到无穷远。
 3. **选择单段安全证据**。若已知每段向量场对同一集合前向不变，调用 `hx.execution.safe_of_invariant`。若只证明给定解的条件安全性，调用 `hx.execution.safe_of_step`。有独立的行值下降界和足够的初始裕度时，调用 [`hx.safe_of_margin`](TheoremIndex.md#sd-020)。
-4. **核对适用范围**。必须先证明每段解满足所给系统、输入与衔接条件。时间覆盖、CBF 证书和逐点优化均不会自动提供这些解。见[区间与延拓](../Tests/Interval.lean)、[含导数跳变的正例](../Tests/SampledData.lean)和[精确周期及反例](../Tests/Counterexamples/SampledData.lean)。
+4. **核对适用范围**。必须先证明每段解满足所给系统、输入与衔接条件。时间覆盖、CBF 证书和逐点优化均不会自动提供这些解。见[区间与延拓](../Tests/Interval.lean)、[含导数跳变的正例](../Tests/SampledData.lean)和[单积分器精确周期界](#sampled-integrator)。
+
+<a id="sampled-integrator"></a>
+
+#### 如何调用单积分器的精确周期界
+
+在仓库根目录运行 `lake build Examples.SampledIntegrator`，或运行包含全部示例的 `lake test`。在新的 Lean 文件中显式导入该示例即可使用。仅导入主库总入口不会加载这个模型。
+
+```lean
+import Examples.SampledIntegrator
+
+open Examples.SampledIntegrator
+
+example : SafePeriod 1 zero_lt_one :=
+  (safe_period_iff zero_lt_one).mpr le_rfl
+
+example : (∀ t ≥ 0, (grid 2 zero_lt_two).stitch (piece 2 0) t = 0) ∧
+    ¬ SafePeriod 2 zero_lt_two :=
+  ⟨zero_stays_zero (held zero_lt_two 0) (sampled zero_lt_two 0) (initial 2 0),
+    mt (safe_period_iff zero_lt_two).mp one_lt_two.not_ge⟩
+```
+
+上面两条调用分别验证周期为 $1$ 时的统一安全性，以及周期为 $2$ 时零初值仍安全但统一保证已经失效。模型是 $\dot x=u$、$U=\mathbb R$、安全集 $[0,\infty)$，每隔固定时间 $T>0$ 采样一次，保持 $u_n=-x(nT)$。
+
+| 想验证的结论 | 使用的声明 |
+| --- | --- |
+| 指定初值确有一条满足采样反馈的保持执行 | [`held`](../Examples/SampledIntegrator.lean#L64)、[`sampled`](../Examples/SampledIntegrator.lean#L74) 和 [`initial`](../Examples/SampledIntegrator.lean#L56) |
+| 给定一条执行，初值 $z_0\ge0$ | [`safe_iff`](../Examples/SampledIntegrator.lean#L171) 给出全程安全等价于 $z_0=0$ 或 $T\le1$ |
+| 同一周期能否保证所有非负初值安全 | [`safe_period_iff`](../Examples/SampledIntegrator.lean#L180) 给出 $T\le1$，严格正性已由参数提供 |
+
+改变输入限幅、增益或采样方式后需要重新推导。详见[分段公式与边界情形](Assumptions.md#sampled-integrator)和[两秒保持反例](../Tests/Counterexamples/SampledData.lean#L123)。
 
 <a id="research"></a>
 
@@ -388,7 +418,7 @@ $$
 
 **换一个控制器会怎样？** 保持模型、$b$ 和 $V$ 不变，改用 $u=0$。安全集依然前向不变，但从 $z=1$ 出发的解始终为 1。此时 $2xu+2x^2=2>0$，无法提供 `hd`。`zero_input_safe` 证明了安全性，测试中的 `inf_only_counterexample` 证明对这条解找不到任何一组正增益和正衰减率使指数界成立。
 
-在本仓库根目录运行 `lake test` 可以一次复核示例、调用测试和反例。它会构建主库，递归编译 `Examples/` 和 `Tests/`，将这两个目录的警告视为错误，并检查三组模块中所有声明的传递公理依赖。若要在仓库内的其他测试中复用这些结果，可按需导入 `Examples.SingleIntegrator` 和 `Examples.SafeAndConvergent`。主库不导入示例或测试。
+在本仓库根目录运行 `lake test` 可以一次复核示例、调用测试和反例。它会构建主库，递归编译 `Examples/` 和 `Tests/`，将这两个目录的警告视为错误，并检查三组模块中所有声明的传递公理依赖。若要在仓库内的其他测试中复用这些结果，可按需导入 `Examples.SingleIntegrator`、`Examples.SafeAndConvergent` 或 `Examples.SampledIntegrator`。主库不导入示例或测试。
 
 <a id="paper"></a>
 
@@ -417,7 +447,7 @@ Lean 检查形式化模型下的数学推断。MATLAB、Simulink 或 Python 可�
 | 数学实数与程序计算 | 浮点误差、饱和、延迟和离散积分误差是否会消耗安全裕度？ |
 | 模型与设备 | 传感误差、外部扰动和动力学建模误差是否落在证明采用的范围内？ |
 
-以第三节为例。从 $x(0)=1$ 出发，若在初始时刻计算 $u=-1$ 并保持两秒，则第一段实际轨迹为 $x(t)=1-t$，所以 $x(3/2)=-1/2$。[反例十七](../Tests/Counterexamples/SampledData.lean#L245)已验证这一执行。工程使用时还要核对采样周期、执行延迟、模型误差和真实输入能否满足[保持安全判据](#sampled)的全部条件。
+以第三节为例。从 $x(0)=1$ 出发，若在初始时刻计算 $u=-1$ 并保持两秒，则第一段实际轨迹为 $x(t)=1-t$，所以 $x(3/2)=-1/2$。[反例十七](../Tests/Counterexamples/SampledData.lean#L123)已验证这一执行。工程使用时还要核对采样周期、执行延迟、模型误差和真实输入能否满足[保持安全判据](#sampled)的全部条件。
 
 <a id="package"></a>
 
@@ -461,6 +491,31 @@ lake build ILeanSafeAutonomyCBF
 
 1. `Tank.full_inflow` 和 `Tank.barrier` 验证实际输入及 CBF 条件。`Tank.invariant` 调用 [CBF-001](TheoremIndex.md#cbf-001)，证明每条从非负水位出发的全局闭环解都保持非负。
 2. `Tank.complete` 用常值解 $x(t)=x(0)$ 证明前向完备性。`Tank.exists_nonnegative_solution` 再将两项结果合并，得到每个非负初值都存在全局非负解。该证明只考虑下界，未建模水箱容量或流量扰动。
+
+<a id="tank-sampled"></a>
+
+### 3. 用同一水箱验证第 2.5 节的采样控制
+
+[`Tank.Sampled`](../integration/Downstream/Tank.lean#L70) 仍只导入 `ILeanSafeAutonomyCBF`。设初始水位和目标均为 $1$，每隔一个时间单位重算一次式 (2.21)。取 $V(x)=(x-1)^2$、$\varepsilon=p=1$，逐点最小化 $u^2+\delta^2$。`OCP` 结构提供模型数据，这里只求解采样状态上的逐点问题。
+
+$$
+0\le u\le1,\quad -1+u+x\ge0,\quad
+2(x-1)(-1+u)+(x-1)^2\le\delta.
+$$
+
+[二次规划判据](../integration/Downstream/Tank.lean#L93)调用 [QP-007](TheoremIndex.md#qp-007)。紧输入盒和已有的水箱 CBF 证书通过 [QP-008](TheoremIndex.md#qp-008) 给出可行性，正罚权和平方代价再由 [QP-010](TheoremIndex.md#qp-010) 给出[每个非负水位上的唯一最优决策](../integration/Downstream/Tank.lean#L96)。
+
+| 采样时刻 | 水位 | 唯一最优决策 $(u,\delta)$ | 本段水位 |
+| --- | ---: | ---: | --- |
+| $t=0$ | $1$ | [$(0,0)$](../integration/Downstream/Tank.lean#L111) | $1-t$ |
+| 整数 $t=n\ge1$ | $0$ | [$(1,1)$](../integration/Downstream/Tank.lean#L127) | $0$ |
+
+初始状态允许两个决策量都取零，目标函数达到下界零。在零水位，CBF 行要求 $u\ge1$，输入上界迫使 $u=1$，松弛 CLF 行于是要求 $\delta\ge1$。[逐次最优性](../integration/Downstream/Tank.lean#L157)给出了每段输入的合法性，配合分段解和端点一致性构造[零阶保持执行](../integration/Downstream/Tank.lean#L163)。
+
+- [`first_update`](../integration/Downstream/Tank.lean#L222) 验证 $t=1$ 时水位恰为零，输入从 $0$ 切到 $1$。[`actual_dynamics`](../integration/Downstream/Tank.lean#L181) 调用 [SD-018](TheoremIndex.md#sd-018) 验证半开区间上的实际方程。[`hold_optimal`](../integration/Downstream/Tank.lean#L208) 将保持输入和该次松弛与**最近一次采样状态**上的唯一最优解对应起来。
+- 在 $0<t<1$ 期间，实际 CBF 行的值为 $-1+0+(1-t)=-t<0$。[这一结论](../integration/Downstream/Tank.lean#L199)说明不能套用要求整段 CBF 行非负的 [SD-019](TheoremIndex.md#sd-019)。首段有 $1-t\ge0$，其后水位恒为零。[`safe`](../integration/Downstream/Tank.lean#L187) 使用周期时钟的时间覆盖和 [SD-015](TheoremIndex.md#sd-015)，由每段的显式解证明拼接水位全程非负。
+
+这组结果限于上述初值、模型和采样周期。水位最终停在 $0$，没有返回目标 $1$。证明没有假设保持输入在每个中间状态都最优，也未给出一般的采样周期界。
 
 <a id="vision"></a>
 

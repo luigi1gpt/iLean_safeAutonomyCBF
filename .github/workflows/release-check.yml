@@ -1,0 +1,35 @@
+name: Project release check
+
+# A successful check identifies a candidate only. No job may create tags or releases.
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Project version tag (vX.Y.Z)'
+        required: true
+        type: string
+      commit:
+        description: 'Full commit SHA of the verified default branch tip'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check project version, change history and Lean CI at this revision
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+          RELEASE_TAG: ${{ inputs.tag }}
+          TARGET_SHA: ${{ inputs.commit }}
+        run: python3 -B .github/scripts/check_release.py

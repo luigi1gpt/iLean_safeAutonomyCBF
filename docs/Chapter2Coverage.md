@@ -53,11 +53,11 @@
 
 | 原书公式 | 页码 | 用途 · 类别 | 现有证据、假设与未覆盖部分 |
 | --- | --- | --- | --- |
-| (2.17) | 14 / 31 | 核心 · B | [`OCP.cost`](../ILeanSafeAutonomyCBF/OptimalControl/Problem.lean#L47) 为运行代价积分加终端距离平方罚项。固定初值与 $T>0$，终端不强制等于目标。经典最优性只在可积可行域上比较。[分段加和](TheoremIndex.md#ocp-023)只计一次终端项，转换为经典执行须[匹配速度](TheoremIndex.md#ocp-018)。 |
+| (2.17) | 14 / 31 | 核心 · B | [`OCP.cost`](../ILeanSafeAutonomyCBF/OptimalControl/Problem.lean#L47) 为运行代价积分加终端距离平方罚项。固定初值与 $T>0$，终端不强制等于目标。经典最优性只在可积可行域上比较。[反例十五](../Tests/Counterexamples/OptimalRelaxation.lean#L354)给出包含终端项的严格代价差。[分段加和](TheoremIndex.md#ocp-023)只计一次终端项，转换为经典执行须[匹配速度](TheoremIndex.md#ocp-018)。 |
 | (2.18) | 14 / 31 | 核心 · A | [`OCP.Feasible`](../ILeanSafeAutonomyCBF/OptimalControl/Problem.lean#L61) 对整个 $[0,T]$ 要求安全，含两个端点。原问题可行必有安全初值，见 [OCP-002](TheoremIndex.md#ocp-002)。[有限分段版本](TheoremIndex.md#ocp-015)复用 SD-010 将安全性传到终点。 |
 | (2.19) | 14 / 31 | 核心 · C | [`InputBox`](../ILeanSafeAutonomyCBF/Constraints/InputBox.lean#L15) 用连续线性泛函表示分量界。[`euclidean`](../ILeanSafeAutonomyCBF/Constraints/InputBox.lean#L46) 恢复有限维欧氏输入盒，[CON-015](TheoremIndex.md#con-015) 给出紧性。一般坐标未必分离点。 |
-| (2.20) | 15 / 32 | 核心 · B | [`OCP.CBFData`](../ILeanSafeAutonomyCBF/OptimalControl/CBF.lean#L26) 给出 K 类见证与正定目标二次型。代价用松弛平方积分替换终端罚项，同一输入满足硬 CBF 行和软 CLF 行。完整 CBF、硬 CLF 证书另验。[OCP-006](TheoremIndex.md#ocp-006) 只消去自由松弛。分段接口分别检查[活动段两行](TheoremIndex.md#ocp-020)、[代价可积性](TheoremIndex.md#ocp-024)和[加和](TheoremIndex.md#ocp-025)。 |
-| (2.21) | 16 / 33 | 核心 · C | [`pointwise`](../ILeanSafeAutonomyCBF/Synthesis/CBFQP.lean#L27) 实例化 [`PointProblem`](../ILeanSafeAutonomyCBF/Optimization/QuadraticProgram.lean#L40)。[QP-006](TheoremIndex.md#qp-006) 证明可行域凸。[QP-007](TheoremIndex.md#qp-007) 的二次规划表示还需有限维、有限坐标及二次目标。最小点存在、唯一及反馈正则性分别核对。[反例三十](Assumptions.md#jumping-feedback)在每个状态满足 QP-010，但不满足 FB-002 的控制律正则性前提。 |
+| (2.20) | 15 / 32 | 核心 · B | [`OCP.CBFData`](../ILeanSafeAutonomyCBF/OptimalControl/CBF.lean#L26) 给出 K 类见证与正定目标二次型。代价用松弛平方积分替换终端罚项，同一输入满足硬 CBF 行和软 CLF 行。完整 CBF、硬 CLF 证书另验。[反例十五](../Tests/Counterexamples/OptimalRelaxation.lean#L360)给出含松弛罚项的严格代价差。[OCP-006](TheoremIndex.md#ocp-006) 只消去自由松弛。分段接口分别检查[活动段两行](TheoremIndex.md#ocp-020)、[代价可积性](TheoremIndex.md#ocp-024)和[加和](TheoremIndex.md#ocp-025)。 |
+| (2.21) | 16 / 33 | 核心 · C | [`pointwise`](../ILeanSafeAutonomyCBF/Synthesis/CBFQP.lean#L27) 实例化 [`PointProblem`](../ILeanSafeAutonomyCBF/Optimization/QuadraticProgram.lean#L40)。[QP-006](TheoremIndex.md#qp-006) 证明可行域凸。[QP-007](TheoremIndex.md#qp-007) 的二次规划表示还需有限维、有限坐标及二次目标。最小点存在、唯一及反馈正则性分别核对。[反例十五](../Tests/Counterexamples/OptimalRelaxation.lean#L366)否定逐点唯一最优必然推出任一有限时域问题的全程最优。[反例三十](Assumptions.md#jumping-feedback)在每个状态满足 QP-010，但不满足 FB-002 的控制律正则性前提。 |
 
 <a id="theorems"></a>
 
@@ -112,4 +112,4 @@ D 类用于下列**具体推断**。表中编号来自[项目反例清单](Assum
 | 闭输入集上，定义 2.4 的下确界条件保证每个状态都有硬 CLF 输入 | [反例二十九](../Tests/Counterexamples/Unattained.lean#L119) | 负状态的所有行值都严格为正。紧集取值见 [CLF-005](TheoremIndex.md#clf-005)，两行联合可行性另证。 |
 | 紧输入盒、严格凸代价和逐点唯一最优性足以保证最优反馈连续 | [反例三十](../Tests/Counterexamples/JumpingFeedback.lean#L255) | 每个可行反馈都在安全集内跳变。[FB-001](TheoremIndex.md#fb-001) 只给可行性。[FB-002](TheoremIndex.md#fb-002) 另需局部 Lipschitz 条件。此例的[实际闭环仍安全](../Tests/Counterexamples/JumpingFeedback.lean#L271)。 |
 
-**证据边界**　[单积分器精确周期界](../Tests/Counterexamples/SampledData.lean#L160)属测试专例。报告基线有 19 个编号反例。第 21 页临时检验中的退化边界例已转为反例二十。项目另增时变重启反例二十一。第 9 页的状态域推导已转为反例二十二，另增检验初值范围的反例二十三。第 14 页折点推导与不可微性检验已纳入反例二十四。第 13 页反向时间例已纳入反例二十五。第 8 页关于集合吸引和进入时刻的两段手算已转为反例二十六、二十七。第 9 页的闭非紧输入集、系统代入与两条证书已纳入反例二十八、二十九。第 12 页的跳变例已通过控制仿射系统和完整的式 (2.21) 接口验证，见反例三十。其余临时检验及第 13 页的积分手算尚未计入。以后新增对应证明时，依[整改更新规则](Chapter2Remediation.md#update)补上正式声明、前提与可复现证据，同时保留原始报告。
+**证据边界**　[单积分器精确周期界](../Examples/SampledIntegrator.lean#L180)已迁入可导入示例。它只适用于无输入限幅、单位负反馈增益的周期采样模型，见[量词与限制](Assumptions.md#sampled-integrator)。报告基线有 19 个编号反例。第 21 页临时检验中的退化边界例已转为反例二十。项目另增时变重启反例二十一。第 9 页的状态域推导已转为反例二十二，另增检验初值范围的反例二十三。第 14 页折点推导与不可微性检验已纳入反例二十四。第 13 页反向时间例已纳入反例二十五。第 8 页关于集合吸引和进入时刻的两段手算已转为反例二十六、二十七。第 9 页的闭非紧输入集、系统代入与两条证书已纳入反例二十八、二十九。第 12 页的跳变例已通过控制仿射系统和完整的式 (2.21) 接口验证，见反例三十。第 13 页的积分手算已在[反例十五](Assumptions.md#horizon-cost)中机证。其余未入库的临时检验不计入覆盖。以后新增对应证明时，依[整改更新规则](Chapter2Remediation.md#update)补上正式声明、前提与可复现证据，同时保留原始报告。

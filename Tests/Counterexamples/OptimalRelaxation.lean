@@ -7,6 +7,7 @@ import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.Calculus.ContDiff.RCLike
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 
@@ -254,6 +255,124 @@ theorem optimal_not_convergent :
   ⟨cbf, clf, safe_iff.mpr ⟨le_rfl, zero_le_one⟩, regular, optimal, fun t _ ↦ bounded t,
     optimal.feasible.forwardInvariant cbf regular, complete, stationary,
     safe_iff.mpr ⟨zero_le_one, le_rfl⟩, persistent_error.2⟩
+
+/-! ## Comparing the same two paths on the horizon [0, 1] -/
+
+/-- Actual time signals of the unique pointwise optimizer along its solution. -/
+def u (t : ℝ) := k (t, x t)
+def δ (t : ℝ) := slack (t, x t)
+
+/-- Actual time signals of the competing zero-slack feedback. -/
+def y (t : ℝ) := Real.exp (-t)
+def v (t : ℝ) := -offset (y t)
+
+private theorem feasible_on_horizon {z w d : ℝ → ℝ}
+    (h₀ : z 0 = P.initial) (hs : IsSolution (P.sys.closedLoop fun p ↦ w p.1) z)
+    (h : ∀ t ≥ 0, (D.pointwise (z t)).Feasible (w t, d t)) :
+    P.Feasible z w ∧ D.Feasible z w d := by
+  have hd : D.Feasible z w d :=
+    ⟨⟨h₀, IsSolutionOn.mono (T := Ici 0) hs Icc_subset_Ici_self,
+      fun t ht ↦ (h t ht.1).1.1⟩, fun t ht ↦ (h t ht.1).1.2, fun t ht ↦ (h t ht.1).2⟩
+  exact ⟨hd.toOCP (safe_iff.mpr ⟨zero_le_one, le_rfl⟩) (fun _ hr ↦ hr.le), hd⟩
+
+theorem stationary_feasible : P.Feasible x u ∧ D.Feasible x u δ :=
+  feasible_on_horizon rfl stationary fun t ht ↦
+    feasible t ht (x t) (safe_iff.mpr ⟨zero_le_one, le_rfl⟩)
+
+theorem decaying_feasible : P.Feasible y v ∧ D.Feasible y v 0 :=
+  feasible_on_horizon hard_solution.2.1 hard_solution.1 fun t _ ↦ hard_feasible (y t)
+
+theorem stationary_integrable : P.CostIntegrable u ∧ D.CostIntegrable u δ := by
+  constructor
+  · change IntervalIntegrable (fun _ ↦ P.running ‖u 0‖) MeasureTheory.volume 0 P.T
+    exact intervalIntegrable_const
+  · change IntervalIntegrable (fun _ ↦ P.running ‖u 0‖ + P.weight * δ 0 ^ 2)
+      MeasureTheory.volume 0 P.T
+    exact intervalIntegrable_const
+
+theorem stationary_costs : P.cost x u = 17 ∧ D.cost u δ = 20 := by
+  norm_num [OCP.cost, OCP.CBFData.cost, P, x, u, δ, k, slack, drift, offset, r,
+    Real.norm_eq_abs, intervalIntegral.integral_const]
+
+def effort (t : ℝ) := (Real.exp (-t) + 4 * Real.exp (-t) ^ 3) ^ 2
+
+def A : ℝ := ∫ t in (0 : ℝ)..1, effort t
+
+theorem effort_continuous : Continuous effort := by
+  have h := continuous_id'.neg.rexp
+  exact (h.add (continuous_const.mul (h.pow 3))).pow 2
+
+theorem A_eq :
+    A = (1 - Real.exp (-2)) / 2 + 2 * (1 - Real.exp (-4)) + (8 / 3) * (1 - Real.exp (-6)) := by
+  let F := fun t : ℝ ↦ (-1 / 2) * Real.exp (2 * -t) - 2 * Real.exp (4 * -t) -
+    (8 / 3) * Real.exp (6 * -t)
+  have hF (t : ℝ) : HasDerivAt F (effort t) t := by
+    have he (n : ℝ) := ((hasDerivAt_id' t).neg.const_mul n).exp
+    convert (((he 2).const_mul (-1 / 2)).sub ((he 4).const_mul 2)).sub
+      ((he 6).const_mul (8 / 3)) using 1
+    have he₂ := Real.exp_natCast_mul 2 (-t)
+    have he₄ := Real.exp_natCast_mul 4 (-t)
+    have he₆ := Real.exp_natCast_mul 6 (-t)
+    norm_num only [Nat.cast_ofNat] at he₂ he₄ he₆
+    simp only [effort, Pi.neg_apply, he₂, he₄, he₆]
+    ring
+  suffices A = F 1 - F 0 by
+    rw [this]
+    norm_num only [F, neg_zero, mul_zero, Real.exp_zero, mul_neg_one]
+    ring
+  exact intervalIntegral.integral_eq_sub_of_hasDerivAt (fun t _ ↦ hF t)
+    (effort_continuous.intervalIntegrable _ _)
+
+theorem A_lt : A < 31 / 6 := by
+  rw [A_eq]
+  linarith [Real.exp_pos (-2), Real.exp_pos (-4), Real.exp_pos (-6)]
+
+/-- Clipping is inactive on the integration interval, including both endpoints. -/
+theorem running_eq : EqOn (fun t ↦ P.running ‖v t‖) effort (uIcc 0 P.T) := by
+  rw [uIcc_of_le P.T_pos.le]
+  intro t ht
+  have hz : y t ∈ Icc (0 : ℝ) 1 := safe_iff.mp (hard_solution.2.2.1 t ht.1)
+  change ‖-offset (y t)‖ ^ 2 = (y t + 4 * y t ^ 3) ^ 2
+  rw [norm_neg, Real.norm_eq_abs, sq_abs, offset, r, min_eq_left hz.2, max_eq_right hz.1]
+
+theorem decaying_integrable : P.CostIntegrable v ∧ D.CostIntegrable v 0 := by
+  have hv : P.CostIntegrable v :=
+    (effort_continuous.intervalIntegrable 0 P.T).congr (running_eq.symm.mono uIoc_subset_uIcc)
+  exact ⟨hv, by simpa [OCP.CBFData.CostIntegrable, OCP.CostIntegrable] using hv⟩
+
+theorem decaying_costs : P.cost y v = A + Real.exp (-2) ∧ D.cost v 0 = A := by
+  have hA : (∫ t in (0 : ℝ)..P.T, P.running ‖v t‖) = A :=
+    intervalIntegral.integral_congr running_eq
+  constructor
+  · rw [OCP.cost, hA]
+    change A + 1 * ‖Real.exp (-1) - 0‖ ^ 2 = _
+    rw [sub_zero, Real.norm_eq_abs, sq_abs, sq, ← Real.exp_add]
+    norm_num
+  · simpa [OCP.CBFData.cost] using hA
+
+/-- The terminal penalty in (2.17) contributes exp(-2) on the competing path. -/
+theorem ocp_cost_gap : P.cost y v < 37 / 6 ∧ P.cost y v < P.cost x u := by
+  rw [stationary_costs.1, decaying_costs.1]
+  have he : Real.exp (-2) < 1 := Real.exp_lt_one_iff.mpr (by norm_num)
+  constructor <;> linarith [A_lt]
+
+/-- In (2.20) the competing slack is zero and there is no terminal penalty. -/
+theorem cbf_cost_gap : D.cost v 0 < 31 / 6 ∧ D.cost v 0 < D.cost u δ := by
+  rw [stationary_costs.2, decaying_costs.2]
+  exact ⟨A_lt, A_lt.trans (by norm_num)⟩
+
+/-- The unique pointwise minimizer generates an admissible, integrable pair of
+signals. Neither finite-horizon objective is minimized along that solution. -/
+theorem pointwise_not_horizon_optimal :
+    D.OptimalFeedback k slack ∧
+    (∀ t ≥ 0, ∀ w, (D.pointwise (x t)).IsOptimal w → w = (u t, δ t)) ∧
+    P.Feasible x u ∧ P.CostIntegrable u ∧ ¬ P.IsOptimal x u ∧
+    D.Feasible x u δ ∧ D.CostIntegrable u δ ∧ ¬ D.IsOptimal x u δ := by
+  refine ⟨optimal, ?_, stationary_feasible.1, stationary_integrable.1, ?_,
+    stationary_feasible.2, stationary_integrable.2, ?_⟩
+  · exact fun t ht _ hw ↦ unique t ht (x t) (safe_iff.mpr ⟨zero_le_one, le_rfl⟩) hw
+  · exact fun h ↦ ocp_cost_gap.2.not_ge (h.2.2 y v decaying_feasible.1 decaying_integrable.1)
+  · exact fun h ↦ cbf_cost_gap.2.not_ge (h.2.2 y v 0 decaying_feasible.2 decaying_integrable.2)
 
 end
 

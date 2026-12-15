@@ -165,6 +165,17 @@ example {δ : ℝ} (h : -1 ≤ δ) : Q.cost (0, δ) = Q.reducedCost 0 ↔ δ = 0
   rw [Q.cost_eq_reducedCost_iff zero_lt_one hr]
   norm_num [Q, PointProblem.bestSlack]
 
+/-- CON-015. Fixing the second input at zero still gives a compact box. -/
+theorem compact_flat_box : IsCompact (InputBox.euclidean ![-1, 0] ![1, 0]).inputs :=
+  InputBox.isCompact_euclidean ![-1, 0] ![1, 0]
+
+/-- OPT-001. Continuity alone needs no sign constraint on the coefficient.
+This negative weight is outside the admissible data of a pointwise QP. -/
+theorem continuous_negative_weight :
+    Continuous (fun z : EuclideanSpace ℝ (Fin 2) × ℝ ↦ ‖z.1‖ ^ 2 - z.2 ^ 2) := by
+  simpa only [neg_one_mul, sub_eq_add_neg] using
+    (continuous_quadraticCost (U := EuclideanSpace ℝ (Fin 2)) (-1))
+
 end
 
 end PointwiseTests

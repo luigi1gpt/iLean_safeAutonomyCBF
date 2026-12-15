@@ -1,0 +1,44 @@
+# 项目版本与发布预检
+
+[项目首页](../README.md) · [版本记录](../CHANGELOG.md) · [编号历史](TheoremIndex.md#history) · [只读预检](../.github/workflows/release-check.yml)
+
+## 升级工具链与发布项目
+
+| 变更 | 版本依据 | 操作 |
+| --- | --- | --- |
+| Lean 或 Mathlib 升级 | [Lean 工具链](../lean-toolchain)、[Lake 依赖与锁定版本](../lake-manifest.json) | 更新依赖和下游工具链，重新运行完整 CI。单独升级不会创建项目标签或 Release。 |
+| 理论库正式发布 | [Lake 项目版本](../lakefile.toml)的顶层 `version` | 准备对应的版本记录和定理历史，在默认分支同一提交上完成预检，再由维护者单独发布。 |
+
+正式项目标签采用 `vX.Y.Z`。工具链使用自己的版本号。例如，Lean `v4.37.0-rc2` 可以编译理论库 `v0.1.0`。定理历史中的 `v0.2.0-dev` 只标记开发期间的变更，不代表已发布 `v0.2.0`。
+
+## 准备候选版本
+
+1. 在发布准备 PR 中核对 Lake 顶层项目版本。在 [CHANGELOG](../CHANGELOG.md) 为本次发布整理独立的二级标题和正文，标题格式为 `## vX.Y.Z · YYYY-MM-DD`。允许在它前面保留“未发布”一节。最新正式版本的标题只出现一次。
+2. 保留[编号历史表](TheoremHistory.tsv)已提交的每一行。相对上一个正式标签的新增事件，版本列可以是本次的 `vX.Y.Z-dev` 或 `vX.Y.Z`。不回填旧行，不为发布伪造修订。没有接口事件时允许历史表保持不变。事件类型、声明、指纹及索引一致性由 [Lean 审查](../scripts/CheckAxioms.lean)验证。
+3. 完成[本地验证](../README.md#本地验证)和[独立下游验证](../README.md#独立下游验证)，合并到默认分支。记录合并后完整的 40 位提交号，等待该提交的 [Lean Action CI](../.github/workflows/lean_action_ci.yml) 完成。
+
+## 手动运行只读预检
+
+在 GitHub Actions 中选择 **Project release check**，选择 **Run workflow** 和默认分支，填写 `tag` 与 `commit`。前者带 `v`，后者是上一步的完整提交号。该工作流只接受 [手动触发](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#workflow_dispatch)，只申请 `contents: read` 与 `actions: read`，签出后不保留 Git 凭据。
+
+[预检脚本](../.github/scripts/check_release.py)检查以下条件，任何一项失败都应停止发布。
+
+- 输入提交号与本次触发选定的 SHA、本地签出 HEAD、远程默认分支最新提交一致。预检从该提交读取版本文件。
+- 使用完整 Git 历史。候选标签须高于现有最高的正式项目标签，且上一正式标签可从候选提交回溯到。候选标签与 Lake 项目版本、最新变更说明和追加历史匹配。
+- 在[指定工作流的运行记录](https://docs.github.com/en/rest/actions/workflow-runs#list-workflow-runs-for-a-workflow)中，按仓库、默认分支、`push` 事件和完整 SHA 核对最新一轮 CI。整轮运行和[其中的任务](https://docs.github.com/en/rest/actions/workflow-jobs#list-jobs-for-a-workflow-run) `build`、`release-check-tests` 都必须成功。PR 验证、其他提交的成功结果和已被失败重跑取代的记录都不满足条件。
+
+## 正式发布的边界
+
+预检通过时只输出版本、提交号和 CI 运行编号。预检不会创建或移动标签，不会发布、草拟或修改 Release，也不会限制拥有写权限的维护者在其他入口操作。
+
+获得正式发布授权后，维护者应在操作前再核对分支、CI 和标签是否有变化。有变化时停止并重新预检。新标签必须明确指向已验证的完整 SHA，不能使用可能已前移的分支名替代。核对远端标签解引用后的提交号，再基于该标签和相应的版本记录创建 GitHub Release。已存在的标签不得覆盖。GitHub 的[创建 Release 接口](https://docs.github.com/en/rest/releases/releases#create-a-release)在标签已存在时会忽略 `target_commitish`，所以标签指向需要单独确认。
+
+## 无写权限演练
+
+[回归测试](../.github/scripts/test_release_check.py)读取本仓库真实的工作流文件，在内存中模拟 Git 版本数据与 GitHub API 响应。测试不需要 GitHub 令牌，不访问网络，不操作真实分支、标签或发布对象。CI 中的 `release-check-tests` 任务只有源码读取权限。运行测试需要 Python 3.11 或更高版本，先在本地 Python 环境中安装 `PyYAML==6.0.3`，然后在仓库根目录执行以下命令。
+
+```sh
+python -B .github/scripts/test_release_check.py -v
+```
+
+演练核对了仅升级工具链、错误分支或提交、重复或倒退的版本、缺失或篡改的历史、CI 跳过或失败、预检期间分支前移等情形。合法候选也要通过，以免误把全部拒绝当成验证成功。实际 GitHub Actions 运行仍须在工作流进入默认分支后核对。
