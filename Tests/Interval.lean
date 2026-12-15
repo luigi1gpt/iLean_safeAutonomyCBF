@@ -1,6 +1,6 @@
 module
 
-import ILeanSafeAutonomyCBF.Invariance.Interval
+import ILeanSafeAutonomyCBF.Invariance.Nagumo
 import ILeanSafeAutonomyCBF.Foundations.Nonnegative
 import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.Inv
@@ -87,6 +87,23 @@ theorem ray_does_not_imply_interval :
     IsForwardInvariant field (Iic 1) ∧ IsSolution field (fun _ ↦ 0) ∧
       ¬ IsForwardInvariantOn field (Iic 1) 0 (1 / 2) :=
   ⟨ray_safe, zero_solution, interval_unsafe⟩
+
+/-- Counterexample 16 also shows why necessity needs a solution through the
+tested boundary point. The global zero solution does not start at 1. -/
+theorem no_boundary_solution :
+    IsForwardInvariant field (safeSet (fun z : ℝ ↦ 1 - z)) ∧
+    fderiv ℝ (fun z : ℝ ↦ 1 - z) 1 (field (0, 1)) < 0 ∧
+    ¬ ∃ x, IsSolution field x ∧ x 0 = 1 := by
+  have hinv : IsForwardInvariant field (safeSet (fun z : ℝ ↦ 1 - z)) := by
+    rw [show safeSet (fun z : ℝ ↦ 1 - z) = Iic 1 by ext z; simp [safeSet, sub_nonneg]]
+    exact ray_safe
+  have hd := (hasDerivAt_id' (1 : ℝ)).const_sub 1
+  have hneg : fderiv ℝ (fun z : ℝ ↦ 1 - z) 1 (field (0, 1)) < 0 := by
+    rw [fderiv_eq_deriv_mul, hd.deriv]
+    norm_num [field]
+  refine ⟨hinv, hneg, fun hex ↦ hneg.not_ge ?_⟩
+  exact (isForwardInvariantFrom_zero_iff.mpr hinv).boundary_nonneg
+    hd.differentiableAt (sub_self 1) hex
 
 end
 

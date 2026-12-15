@@ -13,7 +13,7 @@ namespace SafeAutonomyCBF
 variable {E U : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup U] [NormedSpace ℝ U]
 
-/-- Equation (2.11), with the closed input set and the book's regularity assumptions. -/
+/-- Equation (2.11) on the ambient space. State constraints are checked along solutions. -/
 structure ControlAffineSystem (E U : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup U] [NormedSpace ℝ U] where
   f : E → E

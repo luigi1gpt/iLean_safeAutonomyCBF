@@ -1,0 +1,131 @@
+# 第 2 章审查整改清单
+
+[项目首页](../README.md) · [原书覆盖表](Chapter2Coverage.md) · [形式化路线](BookMap.md#step-1) · [审查报告](第2章_CBF理论库只读审查报告_54b307b.pdf) · [更新规则](#update)
+
+**当前进度为 4 / 15，P1 四项已全部验收。** 下一项按[报告建议顺序](#p2)核对 [P2-04 松弛 CLF 估计的时间前提](#p2-04)。第 2 章原定路线的 19 项验收继续有效，尚余 8 项 P2 和 3 项 P3。
+
+原始报告以提交 [54b307b](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/tree/54b307b8b6274b375af181e296288e228df42267) 为基线，随 [PR #7](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/pull/7) 纳入主分支。报告第 3–4 页列出 15 项发现，第 22 页给出复验顺序。以下页码均指审查报告。保留这份历史基线，后续进展写在本清单中。
+
+| 优先级 | 已验收 | 待处理 | 影响范围 |
+| --- | ---: | ---: | --- |
+| P0 | 0 | 0 | 本轮未发现证明错误或验证流程失效等阻断项 |
+| [P1](#p1) | 4 | 0 | 整章覆盖、边界判据、状态域、解的类型 |
+| [P2](#p2) | 0 | 8 | 数学适用条件、调用测试、发布流程 |
+| [P3](#p3) | 0 | 3 | 说明、索引定位及注释 |
+| **合计** | **4** | **11** | 一项发现只计一次，顺序不按新增定理的数量计算 |
+
+<a id="principles"></a>
+
+## 整改实施原则
+
+1. **保留已验证结果。** 先核对现有声明的类型和依赖。能用特化、组合或单独推论表达时，复用现有接口。若需更改公开命题，说明迁移方式并按[编号变更规则](TheoremIndex.md#history)记录。
+2. **明确命题来源。** 分开记录原书陈述、补充假设后的版本和项目推论。逐一注明量词、时间域、实际输入、正则性与解存在条件。反例只否定写明的推断。
+3. **按证据验收。** 文档项核对原文、源码与链接。数学项给出可编译的声明、调用测试及适用的反例。审查手算、标准输入临时检验和库内回归分开记录。测试私有结果不计入公开定理数。
+4. **同步验证和登记。** 按[十项入库标准](TheoremAdmission.md#criteria)处理新增、修订的公开成果。同步维护索引、编号历史、假设与反例，并按[本地验证步骤](../README.md#本地验证)检查 Lean 和路线。提交后核对 CI。
+
+<a id="p1"></a>
+
+## P1 · 范围、判据和模型接口
+
+<a id="p1-01"></a>
+
+### P1-01　路线完成度与原书覆盖范围　｜　已验收
+
+**问题与证据**　报告第 3、5–7 页。路线从定义 2.1 起组织，前两节的优化障碍、ACC 模型和后续的倒数型 CBF 缺少独立对应项。仅由路线勾选数无法判断这些内容是否已证明。
+
+**处置与验收**　[逐项覆盖表](Chapter2Coverage.md)已定位 21 个编号公式、4 个定义、2 个定理、2 个例和 3 条注记，另列原 OCP 问题框及采样等讨论。逐项给出页码、用途、覆盖类别、证据或未纳入理由。对原文简写的反例单列。核心缺口转入 P1-02 至 P1-04，扩展与示例见[范围决定](Chapter2Coverage.md#decisions)。
+
+**本地复验记录（2026-12-15）**　交付覆盖表、整改清单和首页进度。未新增 Lean 声明或反例，保留 19 个编号反例。
+
+- 32 个编号对象的起始页与原书一致，覆盖类别与报告逐项相符。15 个整改编号齐全。相对链接、锚点及 `Roadmap.lean --check` 检查通过。
+- `lake build`、`lake test` 通过。公理审查覆盖 1,008 个声明，124 条公开定理与引理通过索引、导出和编号历史检查。
+- Lean 内核重放通过。主库含总入口 39 个模块、示例 2 个、测试 22 个，共 63 个。下游 Tank 单独构建并重放通过。本次重放在当前进程设置 `LEAN_NUM_THREADS=2`，项目配置未变。
+
+<a id="p1-02"></a>
+
+### P1-02　式 (2.6) 的正则性与必要性　｜　已验收
+
+**问题与证据**　报告第 8 页。[INV-004](TheoremIndex.md#inv-004) 在每个零水平点要求存在使导数为正的方向，给出[正则边界上的充分性](../ILeanSafeAutonomyCBF/Invariance/RegularBoundary.lean#L135)。原书的双向表述还需区分必要性、起点可解性与退化表示。
+
+**处置与验收**　保留 INV-004 的原声明与证明，在 [Invariance/Nagumo](../ILeanSafeAutonomyCBF/Invariance/Nagumo.lean) 新增六条定理。结果限于固定的光滑超水平集，详见[假设与证明说明](Assumptions.md#nagumo)。
+
+- **必要性**　[单条解 INV-011](TheoremIndex.md#inv-011) 用右侧差商推出零水平点的导数非负。[闭区间 INV-012](TheoremIndex.md#inv-012) 和[半轴 INV-013](TheoremIndex.md#inv-013) 分别要求被检验的初值在对应时间域上有解。[单点区间](../Tests/Nagumo.lean#L44)和[反例十六的补充](../Tests/Interval.lean#L93)分别检验非平凡时间域与该点有解的要求。
+- **充分性与等价性**　[INV-014](TheoremIndex.md#inv-014) 将正则边界充分性平移到任意起始时刻。补上零水平点的半轴解后，[时变场 INV-015](TheoremIndex.md#inv-015) 对每个起始时刻检验不变性，[自治场 INV-016](TheoremIndex.md#inv-016) 只需零时刻。[调用测试](../Tests/Nagumo.lean#L66)证明 $\dot x=c$ 时非负半轴不变当且仅当 $c\ge0$。
+- **反例**　报告的退化例已纳入[反例二十](../Tests/Counterexamples/DegenerateBoundary.lean#L48)。$b(x)=x^3$ 在 $0$ 的导数为零，$\dot x=-1$ 仍会使状态离开安全集。[反例二十一](../Tests/Counterexamples/InitialTime.lean#L70) 另证时变场从零时刻安全仍可在 $3/4$ 时重启失守。两例均有全程解。
+
+**本地复验记录（2026-12-15）**　`lake build` 和 `lake test` 通过，公理检查覆盖 1,043 个声明。130 条公开定理与引理通过索引、导出和编号历史检查，原 124 条的类型指纹不变。编号反例共 21 个。
+
+- 主库含总入口 40 个模块、示例 2 个、测试 25 个，共 67 个模块通过 Lean 内核重放。下游 Tank 构建和重放通过。
+- [使用文档示例](LibraryUsage.md#nagumo)独立编译通过。架构依赖、文档链接、整改计数和 `Roadmap.lean --check` 核对通过。
+
+<a id="p1-03"></a>
+
+### P1-03　式 (2.11) 的状态域与安全集　｜　已验收
+
+**问题与证据**　报告第 9 页。[控制仿射系统](../ILeanSafeAutonomyCBF/Dynamics/ControlAffine.lean#L17)带闭输入集。保持 $C$ 只能直接保证 $x(t)\in C$，还需核对外部闭状态域 $X$。
+
+**处置与验收**　保留定义在环境空间上的动力学，将闭状态域 $X$ 作为外部约束。模型的闭性要求和前向完备性另行核对。详见[式 (2.11) 的假设与反例](Assumptions.md#state-domain)及[调用示例](LibraryUsage.md#state-domain)。
+
+- **包含关系**　新增 [INV-017](TheoremIndex.md#inv-017)。[`IsForwardInvariant.mem_of_subset`](../ILeanSafeAutonomyCBF/Invariance/Basic.lean#L32) 证明 $C$ 前向不变且 $C\subseteq X$ 时，从 $C$ 出发的每条半轴解在所有非负时刻都属于 $X$。对[有限时域的可行轨迹](../Tests/StateDomain.lean#L28)直接使用区间内的安全证据。
+- **同一闭环下的交集**　复用 [INV-002](TheoremIndex.md#inv-002)。[有界域用例](../Tests/StateDomain.lean#L44)对 $u=-x$ 结合 CBF 的非负性与 CLF 的指数界，得到 $[0,\infty)\cap[-1,1]=[0,1]$ 不变。再用包含关系及前向完备性给出[留在较大区间内的解](../Tests/StateDomain.lean#L63)。
+- **反例二十二**　[`safe_but_leaves_domain`](../Tests/Counterexamples/StateDomain.lean#L45) 验证 $U=\{1\}$ 时允许的输入满足 CBF 条件，$x(t)=t$ 保持非负，但对所有 $t>1$ 都越过 $X=[0,1]$。
+- **反例二十三**　[`larger_domain_not_invariant`](../Tests/StateDomain.lean#L70) 验证 $[0,1]$ 不变仍不能保证 $[0,1]\cup\{4\}$ 不变。该例单独检验 INV-017 对初值范围的要求。
+
+**本地复验记录（2026-12-15）**　`lake build`、`lake test` 通过，公理审查覆盖 1,071 个声明。131 条公开定理与引理通过索引、导出和编号历史检查，原 130 条的类型指纹不变。编号反例共 23 个。
+
+- 主库含总入口 40 个模块、示例 2 个、测试 27 个，共 69 个模块通过 Lean 内核重放。独立下游 Tank 构建和重放通过。
+- 两种调用示例独立编译通过。架构依赖、文档链接、整改计数和 `Roadmap.lean --check` 核对通过。
+
+<a id="p1-04"></a>
+
+### P1-04　分段执行与整段经典 OCP　｜　已验收
+
+**问题与证据**　报告第 14–15 页。[OCP.Admissible](../ILeanSafeAutonomyCBF/OptimalControl/Problem.lean#L55) 要求整段经典解。[零阶保持](../ILeanSafeAutonomyCBF/SampledData/Schedule.lean#L127)允许切换点左右导数不同。[已有折点测试](../Tests/SampledData.lean#L93)证明连续拼接可在内部不可微。
+
+**处置与验收**　保留 `OCP.Admissible` 等经典定义，新增独立的[有限分段执行](../ILeanSafeAutonomyCBF/OptimalControl/Piecewise.lean#L52)、[原问题分段可行性](../ILeanSafeAutonomyCBF/OptimalControl/Piecewise.lean#L63)与 [OCP-CBF 分段可行性](../ILeanSafeAutonomyCBF/OptimalControl/Piecewise.lean#L71)。见[完整条件与例子](Assumptions.md#piecewise)及[调用说明](LibraryUsage.md#piecewise)。
+
+- **有限安全**　逐段使用闭区间方程、输入界和本段两行，要求初值、首末时刻以及内部状态衔接。实际控制和松弛在内部更新点取新值，在 $T$ 取末段值。[OCP-015](TheoremIndex.md#ocp-015) 用 CBF-006 和 SD-010 在初值安全、$\alpha$ 在负侧非正时传递安全性。无需下一段解或无界时钟。[末端测试](../Tests/Counterexamples/Piecewise.lean#L138)还检验了第三段数据无效的情况。
+- **转回经典执行**　[OCP-018](TheoremIndex.md#ocp-018) 证明同一拼接满足经典解要求当且仅当每个内部切换点的左右状态速度相同。两种模型分别用 [OCP-019](TheoremIndex.md#ocp-019)、[OCP-021](TheoremIndex.md#ocp-021) 转换。调用测试涵盖[单段](../Tests/Piecewise.lean#L27)和[控制跳变但速度匹配](../Tests/Piecewise.lean#L102)。
+- **代价**　[SD-023、024](TheoremIndex.md#sd-023) 处理有限积分。[OCP-022 至 025](TheoremIndex.md#ocp-022) 分别给出两种全程可积性与逐段可积性的等价及代价等式。[两段测试](../Tests/PiecewiseCost.lean#L101)验证 $J=2$，仅在 $T$ 计一次终端罚，$J_{\mathrm{CBF}}=21$，逐段计松弛罚。
+- **反例二十四**　[`piecewise_not_classical`](../Tests/Counterexamples/Piecewise.lean#L171) 验证 $x(t)$ 先为 $2-t$，再恒为 $1$。两行及输入盒成立，[两种代价](../Tests/Counterexamples/Piecewise.lean#L192)均为 $1$，但 $t=1$ 处速度由 $-1$ 变为 $0$。对任意向量场，此轨迹均非整段经典解。另有[常值轨迹](../Tests/Counterexamples/Piecewise.lean#L104)证明两个经典问题各自可行。
+
+**本地复验记录（2026-12-15）**　`lake build`、`lake test` 通过。新增 18 条公开定理，共 149 条通过索引、导出和编号历史检查，原 131 条类型指纹不变。公理审查覆盖 1,262 个声明，编号反例共 24 个。
+
+- 主库含总入口 44 个模块、示例 2 个、测试 30 个，共 76 个模块通过 Lean 内核重放。独立下游 Tank 构建和重放通过。
+- 分段接口的调用示例独立编译通过。架构依赖、文档链接、整改计数和 `Roadmap.lean --check` 核对通过。
+
+<a id="p2"></a>
+
+## P2 · 数学回归、复用与发布
+
+依报告第 22 页建议，进入本组时先核对 P2-04 的时间前提。表中的声明与例子是当前证据，新增成果及复验结果在验收时补入末栏。
+
+| 编号与状态 | 问题与现有证据 | 整改及验收标准 | 新增成果与复验 |
+| --- | --- | --- | --- |
+| <a id="p2-01"></a>P2-01 待处理 | 第 8 页。[FND-003](TheoremIndex.md#fnd-003) 控制标量上界，未给距离估计。 | 复核 $b=-\eta e^{-\xi}$ 的分离例，区分违反量衰减、到集合距离趋零与有限时间进入。写清加强结论所需的比较条件。 | 待登记分离例和回归结果 |
+| <a id="p2-02"></a>P2-02 待处理 | 第 9 页。[CBF 上确界](../ILeanSafeAutonomyCBF/CBF/Basic.lean#L47)和 [CLF 下确界](../ILeanSafeAutonomyCBF/CLF/Basic.lean#L33)未保证取到。 | 用闭非紧输入集复验极值不可达，并与 [QP-008](TheoremIndex.md#qp-008) 的紧盒取值条件对照。 | 待登记不可达反例和可达对照 |
+| <a id="p2-03"></a>P2-03 待处理 | 第 12 页。[QP-010](TheoremIndex.md#qp-010) 固定状态，[FB-002](TheoremIndex.md#fb-002) 要求反馈正则性。 | 将唯一最优选择仍不连续的例子加入回归。分别验证唯一性、跳变和调用 FB-002 所缺的前提。 | 待登记跳变反例及调用测试 |
+| <a id="p2-04"></a>P2-04 待处理 | 第 13 页。[RCLF-003](TheoremIndex.md#rclf-003) 漏列 $a\le t$，[RCLF-006](TheoremIndex.md#rclf-006) 沿用该前提。 | 按[函数值估计](../ILeanSafeAutonomyCBF/CLF/Relaxed.lean#L55)与[跟踪估计](../ILeanSafeAutonomyCBF/CLF/Tracking.lean#L27)修订索引，检验反向区间，保留源码条件。 | 待登记两条修订及回归结果 |
+| <a id="p2-05"></a>P2-05 待处理 | 第 13 页。[反例十五](../Tests/Counterexamples/OptimalRelaxation.lean#L248)的逐点最优性不能提供全程代价界。 | 在同一初值与时域下分别用式 (2.17)、(2.20) 比较两条可行轨迹，核对可积性、终端项和松弛项，标出手算及机证范围。 | 待登记两组代价比较 |
+| <a id="p2-06"></a>P2-06 待处理 | 第 18 页。[STAB-001](TheoremIndex.md#stab-001)、[CON-015](TheoremIndex.md#con-015)、[OPT-001](TheoremIndex.md#opt-001)、[OCP-010](TheoremIndex.md#ocp-010) 缺少直接具名调用证据。 | 为四个编号补有实参的调用测试，增加第 2.5 节的[独立下游](../integration/Downstream/Tank.lean)用例。构建并重放。 | 待登记测试及下游结果 |
+| <a id="p2-07"></a>P2-07 待处理 | 第 18 页。[精确周期界](../Tests/Counterexamples/SampledData.lean#L160)在私有测试内。 | 明确保留为测试专例的理由，或迁至可导入示例并回归。区分零初值与全部非负初值，标明模型限制。 | 待登记归属决定和复验 |
+| <a id="p2-08"></a>P2-08 待处理 | 第 19 页。[发布工作流](../.github/workflows/create-release.yml)由工具链变更触发。 | 区分工具链与库版本，核对目标提交、版本记录和 CI。无写权限演练仅升级工具链时不会误发项目版本。 | 待登记工作流决定和演练 |
+
+<a id="p3"></a>
+
+## P3 · 文档与注释
+
+| 编号与状态 | 问题与现有证据 | 整改及验收标准 | 新增成果与复验 |
+| --- | --- | --- | --- |
+| <a id="p3-01"></a>P3-01 待处理 | 第 19 页。[跨项目使用说明](LibraryUsage.md#package)仍写私有仓库。 | 按公开读取和受限写入分别说明，验证公开依赖读取路径。 | 待登记文档与读取验证 |
+| <a id="p3-02"></a>P3-02 待处理 | 第 19 页。[路线清单](BookMap.md#update)有 8 项欠缺显式声明名。 | 按审查基线补齐声明或编号，逐项检查定位。说明[路线脚本](../scripts/Roadmap.lean)和[索引检查](../scripts/CheckAxioms.lean)各自覆盖的链接。 | 待登记 8 项定位和链接复验 |
+| <a id="p3-03"></a>P3-03 待处理 | 第 9 页。[ClassKOn](../ILeanSafeAutonomyCBF/Foundations/ClassK.lean#L16) 无条件要求 $\alpha(0)=0$。 | 限定“区间外取值无关”的前提。用 $0\notin D$ 且两函数只在零点不同的情形复核注释。 | 待登记注释与边界复核 |
+
+<a id="update"></a>
+
+## 进度更新规则
+
+- 每项以报告编号为准，依次记录“待处理、进行中、已验收”。只有达到该行标准才计入已验收。若结论或测试失效，恢复待处理并说明原因。P0 无发现，不虚设已验收项。
+- 验收时填入实际声明或测试名称、源码链接、验证结果和适用限制。纯文档项写明核对依据。若决定不实现某项扩展，记录理由与适用范围。涉及原书覆盖时同步修订[覆盖表](Chapter2Coverage.md)。
+- 在同一次修改中更新本页顶部、[首页整改进度](../README.md#chapter2-review)及下一项。全书路线只统计 [BookMap](BookMap.md#update) 的原有验收任务。运行 `lean --run scripts/Roadmap.lean --check` 后，另行核对两处整改数字。
+- 完成已列整改后，复审第 2 章并核对版本发布条件。发布和后续章节按独立任务处理。

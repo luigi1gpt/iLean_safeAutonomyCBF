@@ -26,4 +26,13 @@ theorem IsForwardInvariant.exists_safe_solution {F : ℝ × E → E} {C : Set E}
 /-- Equation (2.12). -/
 def safeSet (b : E → ℝ) : Set E := {x | 0 ≤ b x}
 
+/-- Equation (2.11): an invariant safe set contained in the state domain keeps
+each solution starting in the safe set inside the domain. This does not imply
+invariance for initial states elsewhere in `X`. No closedness is needed here. -/
+theorem IsForwardInvariant.mem_of_subset {F : ℝ × E → E} {C X : Set E}
+    (hC : IsForwardInvariant F C) (hCX : C ⊆ X)
+    {x : ℝ → E} (hx : IsSolution F x) (h0 : x 0 ∈ C) :
+    ∀ t ≥ 0, x t ∈ X :=
+  fun t ht ↦ hCX (hC x hx h0 t ht)
+
 end SafeAutonomyCBF

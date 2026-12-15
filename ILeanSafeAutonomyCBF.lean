@@ -4,7 +4,10 @@ public import ILeanSafeAutonomyCBF.CBF.ForwardInvariance
 public import ILeanSafeAutonomyCBF.CLF.ExponentialStability
 public import ILeanSafeAutonomyCBF.Constraints.JointFeasibility
 public import ILeanSafeAutonomyCBF.Invariance.Intersection
+public import ILeanSafeAutonomyCBF.Invariance.Nagumo
 public import ILeanSafeAutonomyCBF.OptimalControl.Feasibility
+public import ILeanSafeAutonomyCBF.OptimalControl.PiecewiseClassical
+public import ILeanSafeAutonomyCBF.OptimalControl.PiecewiseCost
 public import ILeanSafeAutonomyCBF.Synthesis.CBFQP
 public import ILeanSafeAutonomyCBF.Synthesis.FeedbackTracking
 public import ILeanSafeAutonomyCBF.Synthesis.HeldCBF
