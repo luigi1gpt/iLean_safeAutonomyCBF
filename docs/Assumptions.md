@@ -68,7 +68,7 @@
 
 **反例四**　[`soft_does_not_require_hard`](../Tests/Counterexamples/BoundedCLF.lean) 将单积分器输入限制在 $[-1,1]$，仍取 $V=x^2$ 和 $c_3=2$。在 $x=2$ 有 $D(2,u)=4u+8\ge4$。$u=-1$ 满足 $u+x\ge0$ 且达到下界 4。把下降约束右端放宽到 4 可以满足该点的不等式，右端为 0 时无解。这排除了给定参数下的 `IsCLFWith`，不排除其他候选函数或参数，也不承诺长期收敛。
 
-[架构设计](Architecture.md)中的任意起点区间不变性尚待实现。[松弛 CLF 估计与常目标跟踪](#feedback)已覆盖给定有限区间的误差界和无限时域的收敛。反例四仅用实际输入谓词和标量不等式，不涉及第 2.5 节的优化问题。
+[任意起点的区间不变性与采样拼接](#sampled)已实现。[松弛 CLF 估计与常目标跟踪](#feedback)已覆盖给定有限区间的误差界和无限时域的收敛。反例四仅用实际输入谓词和标量不等式，不涉及第 2.5 节的优化问题。
 
 <a id="joint"></a>
 
@@ -370,7 +370,102 @@ $$
 
 减少控制代价节省了 $9$，超过新增的松弛代价 $4$。最优决策让状态保持不变，下一时刻面对的仍是同一个优化问题。因此[最优闭环](../Tests/Counterexamples/OptimalRelaxation.lean#L248)始终安全，跟踪误差却不会消失。该例否定了从正罚权、硬 CLF 证书和逐点最优性直接推出收敛的推断。定理 2.2 要求实际输入满足硬下降条件，本例的最优输入在 $z=1$ 时有 $\dot V+2V=2>0$，不满足这一前提。
 
-上述证明使用连续时间反馈。采样时刻可行能否保证保持区间内安全，留给[路线 7 的最后一项](BookMap.md#step-7)。
+上述证明使用连续时间反馈。下文单独核对采样保持期间的实际输入及状态轨迹。
+
+<a id="sampled"></a>
+
+## 第 2.5 节 · 采样控制、零阶保持与采样间安全
+
+下列结果是围绕式 (2.21) 的项目补充。优化器在采样时刻给出的输入满足哪些不等式、两个采样时刻之间实际发生什么、所有保持区间能否覆盖目标时域，需要分别证明。
+
+### 从任意起点验证一段轨迹
+
+[`IsForwardInvariantOn F C a b`](../ILeanSafeAutonomyCBF/Invariance/Interval.lean) 量化定义在 $[a,b]$ 上的每条解。若 $x(a)\in C$，则对所有 $t\in[a,b]$ 有 $x(t)\in C$。使用时取 $a\le b$，等号成立时只检查初值。`IsForwardInvariantFrom F C a` 量化 $[a,\infty)$ 上的每条解，$a=0$ 时与原有 `IsForwardInvariant` 等价。
+
+[INV-009](TheoremIndex.md#inv-009) 将一条半轴解限制到 $[a,t]$，用各个有限区间的不变性得到半轴不变性。逆向推导可用 [INV-010](TheoremIndex.md#inv-010)，但需要保证每条从安全初值出发的区间解都能与某条半轴解在整段上一致。仅在一个起点成立的不变性，也不能自动用于其他起点的所有解。
+
+### 反例十六 · 半轴解安全，有限区间解仍可能越界
+
+[`IntervalEscape.ray_does_not_imply_interval`](../Tests/Interval.lean#L86) 取 $\dot x=x^2$、$C=(-\infty,1]$。零解是全局解。若某条全局解在时刻 $s$ 满足 $x(s)>1$，由 $\dot x\ge0$ 知随后一秒内 $x$ 仍大于 $1$。这一秒内 $(1/x)'=-1$，故 $1/x(s+1)=1/x(s)-1<0$，与正性矛盾。于是所有全局解都在 $C$ 内。
+
+然而 $x(t)=1/(1-t)$ 是 $[0,1/2]$ 上的解，初值 $1$ 安全，末值 $2$ 越界。它不能延拓为半轴解。半轴上的全称命题因此没有涵盖这条有限区间解。
+
+### 时间覆盖、输入与状态的端点约定
+
+设 $t_n$ 严格递增，$u_n=k(t_n,x_n(t_n))$。第 $n$ 段在 $[t_n,t_{n+1}]$ 上使用冻结输入 $u_n$，满足 $\dot x_n=f(x_n)+g(x_n)u_n$。要求 $u_n\in U$，且 $x_n(t_{n+1})=x_{n+1}(t_{n+1})$。
+
+| 对象 | Lean 接口 | 时间与端点 |
+| --- | --- | --- |
+| 采样时钟 | `Schedule`、`Covers` | 时刻可从任意实数开始。有限前缀包含最后一个端点。对无限多个有限保持段，覆盖半轴等价于 $t_n\to+\infty$。 |
+| 实际命令 | `IsSampledFeedback`、`Schedule.hold` | 在 $[t_n,t_{n+1})$ 上使用 $u_n$。在 $t_{n+1}$ 立即使用新命令。 |
+| 分段方程 | `IsExecution`、`IsHeldExecution` | 闭段左端取右导数，右端取左导数。两个导数可以不同。 |
+| 拼接状态 | `Schedule.stitch`、`IsExecution.stitch_eq` | 切换点用新段初值，端点衔接使它也等于旧段末值。仅在已覆盖的时间域解释保持信号和状态。 |
+
+[有限段安全定理 SD-010](TheoremIndex.md#sd-010) 从第一段的安全初值出发。假设第 $n$ 段起点安全，使用本段证书得到末点安全，利用端点相等将它传到下一段。归纳后，给定任意目标时刻，找到包含它的闭段即可。有限前缀需要最后一次衔接，无需证明此后存在解。对已给定的无限分段解，[SD-015](TheoremIndex.md#sd-015) 接受沿实际各段的安全证书，[SD-016](TheoremIndex.md#sd-016) 接受每一段对同一集合的区间前向不变性。
+
+[SD-013](TheoremIndex.md#sd-013) 在相邻闭区间上拼接连续函数。[SD-014](TheoremIndex.md#sd-014) 再用时钟发散证明每个时刻都位于某个有限前缀的相对邻域内，得到半轴连续性。这里没有把切换点左右两侧的导数设为相等。
+
+### 从 CBF 行得到单段证书
+
+写 $C=\{z\mid b(z)\ge0\}$，并在闭段上定义本段实际行值
+
+$$
+B_n(t)=L_f b(x_n(t))+L_g b(x_n(t))u_n+\alpha(b(x_n(t))).
+$$
+
+设 $b$ 一阶连续可微，$r<0$ 时 $\alpha(r)\le0$。只假定段初状态安全，在该前提下验证 $B_n(t)\ge0$ 对整段成立，包含可能落在集合外的点。对 $y(t)=b(x_n(t))$，链式法则给出 $y'=B_n-\alpha(y)$。在 $y<0$ 处有 $y'\ge0$，由 [FND-011](TheoremIndex.md#fnd-011) 得 $y\ge0$。这就是式 (2.20) 和每个保持段共用的 [CBF-006](TheoremIndex.md#cbf-006)。结合时间覆盖和端点衔接即得 [SD-019](TheoremIndex.md#sd-019)。
+
+[SD-020](TheoremIndex.md#sd-020) 给出一个可用于设计采样裕度的充分条件。设 $L_n\ge0$，$\Delta_n=t_{n+1}-t_n$，并分别证明
+
+$$
+B_n(t_n)\ge L_n\Delta_n,\qquad
+B_n(t)\ge B_n(t_n)-L_n(t-t_n)\quad(t_n\le t\le t_{n+1}).
+$$
+
+于是 $B_n(t)\ge L_n(t_{n+1}-t)\ge0$。第二个不等式控制实际行值的下降，需独立验证。若仅假设初始行值非负，或推导下降界时已假定待证的整段安全性，都不能直接调用这一结论。
+
+**裕度正例**　[`HeldMargin.safe`](../Tests/SampledData.lean#L116) 取 $\dot x=u$、$b(x)=x$、$\alpha(r)=r$，每秒更新一次 $u_n=1-x_n(t_n)$。从 $2$ 出发，首段为 $2-t$，此后恒为 $1$。取 $L_n=1$，首段 $B_0(t)=1-t$，初值裕度刚好够用。$t=1$ 时左导数为 $-1$，右导数为 $0$。Lean 同时验证了[状态连续](../Tests/SampledData.lean#L80)与[切换点不可微](../Tests/SampledData.lean#L93)。
+
+### 单积分器的精确安全周期
+
+[周期测试](../Tests/Counterexamples/SampledData.lean#L100)固定 $\dot x=u$、$U=\mathbb R$、$x(0)=z_0\ge0$、$t_n=nT$、$T>0$。令 $z_n=x(t_n)$，每段命令取 $u_n=-z_n$。直接构造每段仿射解，再用同一段上两个解之差的导数为零证明唯一性。对任意符合这些要求的分段执行，
+
+$$
+x(t)=(1-(t-t_n))z_n,\qquad z_{n+1}=(1-T)z_n,\qquad z_n=(1-T)^n z_0 .
+$$
+
+* 若 $0<T\le1$，两个因子 $1-(t-t_n)$ 和 $(1-T)^n$ 都非负，故整段安全。$T=1$ 时首次更新后状态恒为零。
+* 若 $T>1$ 且 $z_0>0$，则 $z_1=(1-T)z_0<0$，第一段已经失败。若 $z_0=0$，任意正周期下都是零解。
+
+[`safe_iff`](../Tests/Counterexamples/SampledData.lean#L153) 保留了零初值这个特例。[`safe_period_iff`](../Tests/Counterexamples/SampledData.lean#L160) 再对**全部非负初值**量化，得到精确条件 $0<T\le1$。每个初值都有[显式执行见证](../Tests/Counterexamples/SampledData.lean#L67)。该阈值依赖本例的动力学、反馈增益和输入集。
+
+**充分条件的局限**　$T=1$、$z_0=1$ 时，首段状态为 $1-t$。对 $b(x)=x$、$\alpha(r)=r$，在 $t=1/2$ 时有 $u+x=-1/2$，但状态始终安全。[这一正例](../Tests/Counterexamples/SampledData.lean#L171)表明 SD-019 的整段行值条件一般不是安全性的必要条件。
+
+### 反例十七 · 每次采样的 CBF 行可行，第一段就越界
+
+[`sampled_not_safe`](../Tests/Counterexamples/SampledData.lean#L245) 取 $U=[-1,1]$、$T=2$、$z_0=1$、$b(x)=x$ 和 $\alpha(r)=r$。更新状态在 $1$ 与 $-1$ 之间交替，命令也始终属于输入盒，每次更新都有 $u_n+z_n=0$。然而首段 $x(t)=1-t$，因此
+
+$$
+x(3/2)=-1/2,\qquad x(2)=-1 .
+$$
+
+这个例子保证每次采样的输入和行值都通过检查，但第二个采样状态已经不安全。仅由该例还不能判断所有采样状态都安全的情形。
+
+### 反例十八 · 每个采样状态安全且 CBF 行严格为正，段内仍然越界
+
+[`safe_samples_unsafe_between`](../Tests/Counterexamples/SampledData.lean#L316) 保持同一动力学、输入盒、命令与轨迹，改用 $b(x)=x^2-1/4$ 和 $\alpha(r)=3r$。安全集为 $(-\infty,-1/2]\cup[1/2,\infty)$。Lean 已验证[该障碍函数的 CBF 证书](../Tests/Counterexamples/SampledData.lean#L284)。所有更新状态均满足 $z_n^2=1$，故[每次采样](../Tests/Counterexamples/SampledData.lean#L301)都有
+
+$$
+b(z_n)=3/4,\qquad B_n(t_n)=2z_n(-z_n)+3(3/4)=1/4>0.
+$$
+
+首段从 $1$ 连续移动到 $-1$，在 $t=1$ 经过 $0$，此时 $b(0)=-1/4<0$。因此在采样点同时检查状态安全、输入界和严格正的行值，仍不能保证采样间安全。反例十七、十八检验实际输入和 CBF 行，不要求这些输入是某个指定代价的最优解。
+
+### 反例十九 · 严格递增的采样时刻未必覆盖半轴
+
+[`AccumulatingClock.misses_one`](../Tests/SampledData.lean#L145) 取 $t_n=1-1/(n+1)$。它从零开始严格递增，但每个 $t_{n+1}<1$，没有任何一段包含时刻 $1$。因此，哪怕所有已经执行的段都安全，也无法从这些段推出时刻 $1$ 及其后的安全性。[SD-005](TheoremIndex.md#sd-005) 明确给出了本时钟模型中覆盖整个半轴的充要条件。
+
+本节完成[路线 7](BookMap.md#step-7)的五项验收。证明以实际执行及相应的区间证据为前提，不保证任意优化器都会给出足够的采样裕度，也没有断言下一次优化必定可行。
 
 ## 更新规则
 

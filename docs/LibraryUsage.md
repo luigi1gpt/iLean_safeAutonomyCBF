@@ -16,7 +16,8 @@
 | 每个安全初值都有全局安全解吗？ | 对已有解的安全结论，配合[前向完备性](../ILeanSafeAutonomyCBF/Dynamics/Trajectory.lean)，可用 [`IsForwardInvariant.exists_safe_solution`](../ILeanSafeAutonomyCBF/Invariance/Basic.lean) 得到存在性。 |
 | 各条约束分别可行，是否就有共同输入？ | [点态联合可行性](#joint)给出共同输入判据并证明单向推论。[两行反例](../Tests/Counterexamples/JointFeasibility.lean)否定逆命题。 |
 | OCP-CBF 轨迹何时满足原安全约束？ | [有限时域调用](#ocp)给出同一轨迹的转移条件，另见[问题可行性的充要条件](TheoremIndex.md#ocp-009)。 |
-| 逐点优化问题是否有唯一解？ | [式 (2.21) 的调用示例](#pointwise)给出可行性和唯一最优决策的充分条件。[路线 7](BookMap.md#step-7) 的采样间安全、[路线 9](BookMap.md#step-9) 的递归可行性尚待形式化。 |
+| 逐点优化问题是否有唯一解？ | [式 (2.21) 的调用示例](#pointwise)给出可行性和唯一最优决策的充分条件。[路线 9](BookMap.md#step-9) 的递归可行性尚待形式化。 |
+| 两次更新之间怎样保证安全？ | [采样控制示例](#sampled)以保持执行和整段证书为前提。[反例十八](Assumptions.md#sampled)检验只看采样状态与输入的局限。 |
 | 如何从逐点可行决策得到闭环安全和目标跟踪？ | [连续反馈示例](#feedback)用同一条轨迹说明各自所需条件。[反例十五](Assumptions.md#feedback)说明正松弛罚权和唯一最优性仍不足以保证收敛。 |
 | 能否直接验证 HOCBF 或 AdaCBF？ | 一般高阶与自适应定理仍在[路线 8](BookMap.md#step-8) 和[路线 10](BookMap.md#step-10)中。现阶段可以复用已有基础定义与引理。 |
 
@@ -170,6 +171,39 @@ example (h : D.FeasibleFeedback k δ) (hb : P.sys.IsCBFWith P.b D.α)
 
 [非零目标算例](../Tests/RelaxedCLF.lean)演示如何逐项构造这些证明。[反例十五](../Tests/Counterexamples/OptimalRelaxation.lean)展示了存在硬 CLF 控制但逐点最优反馈不收敛的情形。
 
+<a id="sampled"></a>
+
+### 证明零阶保持控制器的采样间安全
+
+开发版的 `SafeAutonomyCBF.SampledData` 命名空间将采样时钟、实际输入和轨迹分开。以下代码验证一个周期为 $h>0$ 的标量系统。已给出每段的解、输入合法性与端点衔接 `hx`，且在段初安全的条件下，保持输入使 $\alpha(r)=r$ 的 CBF 行在整段非负。由此可以推出拼接状态始终安全。
+
+```lean
+import ILeanSafeAutonomyCBF
+open Set SafeAutonomyCBF SafeAutonomyCBF.SampledData
+
+variable {h : ℝ} (hp : 0 < h) {S : ControlAffineSystem ℝ ℝ}
+  {x : ℕ → ℝ → ℝ} {u : ℕ → ℝ} {b : ℝ → ℝ}
+
+example (hx : IsHeldExecution (Schedule.periodic 0 h hp) S u x)
+    (hb : ContDiff ℝ 1 b) (h₀ : 0 ≤ b (x 0 0))
+    (hr : ∀ n, 0 ≤ b (x n (n * h)) →
+      ∀ t ∈ Icc (n * h) ((n + 1 : ℕ) * h), 0 ≤ S.cbfValue b id (x n t) (u n)) :
+    ∀ t ≥ 0, 0 ≤ b ((Schedule.periodic 0 h hp).stitch x t) := by
+  have hc : (Schedule.periodic 0 h hp).Covers (Ici 0) := by
+    simpa [Schedule.periodic] using
+      (Schedule.periodic 0 h hp).covers_of_tendsto (Schedule.periodic_tendsto 0 h hp)
+  refine hx.safe_of_cbf (α := id) hc hb (fun _ hneg ↦ hneg.le) ?_ ?_
+  · simpa [safeSet, Schedule.periodic] using h₀
+  · simpa [safeSet, Schedule.periodic] using hr
+```
+
+实际使用时按控制器提供的证据选取接口。
+
+1. **从反馈取得命令**。用 `IsSampledFeedback τ k x u` 表示 $u_n=k(t_n,x_n(t_n))$。`hk.hold_eq` 给出该命令在半开段上的实际取值。`hx.solution_hold n` 给出使用保持信号的状态方程。若需要前一段在切换点的左导数，使用 `hx.execution.solution_stitch n`。
+2. **取得时间覆盖**。非周期时给出 `hτ : Tendsto τ.tick atTop atTop`，调用 `τ.covers_of_tendsto hτ`。只验证有限个区间时可以调用 [`safe_prefix`](TheoremIndex.md#sd-010)，无需假设运行到无穷远。
+3. **选择单段安全证据**。若已知每段向量场对同一集合前向不变，调用 `hx.execution.safe_of_invariant`。若只证明给定解的条件安全性，调用 `hx.execution.safe_of_step`。有独立的行值下降界和足够的初始裕度时，调用 [`hx.safe_of_margin`](TheoremIndex.md#sd-020)。
+4. **核对适用范围**。必须先证明每段解满足所给系统、输入与衔接条件。时间覆盖、CBF 证书和逐点优化均不会自动提供这些解。见[区间与延拓](../Tests/Interval.lean)、[含导数跳变的正例](../Tests/SampledData.lean)和[精确周期及反例](../Tests/Counterexamples/SampledData.lean)。
+
 <a id="research"></a>
 
 ## 二、组合已有结果，证明新定理
@@ -248,7 +282,7 @@ Lean 检查形式化模型下的数学推断。MATLAB、Simulink 或 Python 可�
 | 数学实数与程序计算 | 浮点误差、饱和、延迟和离散积分误差是否会消耗安全裕度？ |
 | 模型与设备 | 传感误差、外部扰动和动力学建模误差是否落在证明采用的范围内？ |
 
-以第三节为例。若 $x(0)=1$，只在初始时刻计算 $u=-1$ 并保持两秒，实际轨迹为 $x(t)=1-t$，所以 $x(2)=-1$。这和连续反馈 $u(t)=-x(t)$ 对应的轨迹不同。该手算例子列入[采样间安全的待验收任务](BookMap.md#step-7)。现有连续时间证明不能直接为这种采样实现或真实设备提供安全保证。
+以第三节为例。从 $x(0)=1$ 出发，若在初始时刻计算 $u=-1$ 并保持两秒，则第一段实际轨迹为 $x(t)=1-t$，所以 $x(3/2)=-1/2$。[反例十七](../Tests/Counterexamples/SampledData.lean#L245)已验证这一执行。工程使用时还要核对采样周期、执行延迟、模型误差和真实输入能否满足[保持安全判据](#sampled)的全部条件。
 
 <a id="package"></a>
 

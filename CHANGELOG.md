@@ -14,6 +14,10 @@
 - 证明[连续时间可行反馈的安全性与松弛 CLF 估计](docs/Assumptions.md#feedback)，覆盖有限区间估计、零松弛指数界、有界松弛的误差上极限与松弛趋零时的常目标跟踪。登记 `FND-006` 至 `FND-010`、`RCLF-001` 至 `RCLF-010`、`OCP-010` 至 `OCP-012` 和 `FB-001` 至 `FB-007`。
 - 增加[零松弛回归](Tests/FeedbackSafety.lean)、[非零目标跟踪](Tests/RelaxedCLF.lean)及[反例十三、十四](Tests/Counterexamples/RelaxedCLF.lean)。[反例十五](Tests/Counterexamples/OptimalRelaxation.lean)证明同一系统中，即使零松弛控制可安全收敛，正罚权下的逐点唯一最优反馈仍可能停在非目标状态。
 
+- 完成[第 2.5 节第 5 项](docs/BookMap.md#step-7)。将标量保号与区间不变性推广到任意起点，式 (2.20) 与保持执行复用同一个[区间安全定理](ILeanSafeAutonomyCBF/CBF/Interval.lean)。原有公开声明的类型不变。
+- 建立[采样时钟、零阶保持和分段解](ILeanSafeAutonomyCBF/SampledData/Schedule.lean)，证明[时间覆盖、状态连续与安全拼接](ILeanSafeAutonomyCBF/SampledData/IntervalSafety.lean)及[保持期间的裕度判据](ILeanSafeAutonomyCBF/Synthesis/HeldCBF.lean)。新增 `FND-011`、`INV-005` 至 `INV-010`、`CBF-006` 和 `SD-001` 至 `SD-020`。
+- 验证单积分器采样反馈的[精确安全周期](Tests/Counterexamples/SampledData.lean#L160)和[反例十六至十九](docs/Assumptions.md#sampled)，涵盖解的延拓、采样行可行、所有采样状态安全和有限时间聚积。
+
 ## v0.1.0 · 2026-12-15
 
 首个基础理论库版本。Lean 4 与 Mathlib 均锁定在 `v4.37.0-rc2`。使用 `import ILeanSafeAutonomyCBF` 访问公开结果。

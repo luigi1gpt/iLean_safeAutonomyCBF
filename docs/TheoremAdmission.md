@@ -136,6 +136,7 @@ lean --run scripts/Roadmap.lean --check
 | 轨迹约束、问题可行性、代价最小化是否区分？ | [仿射行测试](../Tests/BarrierRows.lean)与[最优性测试](../Tests/OptimalControl.lean)核对式 (2.17)–(2.20)。[四个反例](Assumptions.md#ocp)检验输入冲突、解的时间域、负值延拓和初值。 |
 | 逐点问题是否真正有最优解？ | [式 (2.21) 正例](../Tests/Pointwise.lean)分别核对仿射表示、最优松弛、最优值与唯一性。[反例](../Tests/Counterexamples/Pointwise.lean)检验不可行、零权重多解和非凸代价不取最小值。 |
 | 从逐点可行性推出了哪些闭环性质？ | [反馈测试](../Tests/FeedbackSafety.lean)分别检查可行性量词、正则性、全局解与零松弛估计。[常目标跟踪](../Tests/RelaxedCLF.lean)检查同一解上的松弛衰减。[反例十三至十五](Assumptions.md#feedback)检验有界松弛、硬 CLF 证书和逐点最优性各自的作用。 |
+| 连续时间证明能否用于零阶保持？ | [区间测试](../Tests/Interval.lean)核对解的时域与延拓。[采样测试](../Tests/SampledData.lean)分别核对保持输入、左右导数、端点衔接、时间覆盖和行值裕度。[周期与反例](../Tests/Counterexamples/SampledData.lean)覆盖阈值等号、初值零、采样状态安全但段内越界等情形。 |
 
 <a id="record"></a>
 
