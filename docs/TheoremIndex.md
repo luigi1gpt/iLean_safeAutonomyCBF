@@ -15,6 +15,9 @@
 | 闭环是否正则，解的时间域能否缩小 | [局部 Lipschitz 性 DYN-001](#dyn-001) · [限制时间域 DYN-002](#dyn-002) · [较晚起点 DYN-003](#dyn-003) |
 | K 类函数和指数估计用哪些引理 | [限制定义域 FND-001](#fnd-001) · [非负性 FND-002](#fnd-002) · [积分因子 FND-003](#fnd-003) · [二次界 FND-004](#fnd-004) |
 | 第 2.5 节，能否找到同一个输入满足所有约束 | [输入判据 CON-001](#con-001) · [共同输入 CON-002](#con-002) · [与分别可行的关系 CON-003](#con-003) · [仿射约束 CON-004](#con-004) |
+| 输入盒与 CBF、CLF 不等式怎样连接 | [闭性 CON-005](#con-005) · [标量 CON-006](#con-006) · [欧氏盒 CON-007](#con-007) · [CBF CON-008](#con-008) · [CLF CON-009](#con-009) · [共同输入 CON-010](#con-010) |
+| 式 (2.17)–(2.20) 的基本性质 | [分量界 OCP-001](#ocp-001) · [初值 OCP-002](#ocp-002) · [目标零点 OCP-003](#ocp-003) · [可微性 OCP-004](#ocp-004) · [逐时输入 OCP-005](#ocp-005) |
+| OCP-CBF 与 OCP 何时可行 | [消去松弛 OCP-006](#ocp-006) · [保号 FND-005](#fnd-005) · [同一轨迹 OCP-007](#ocp-007) · [问题存在性 OCP-008](#ocp-008) · [充要条件 OCP-009](#ocp-009) |
 
 ## 如何查询与选用
 
@@ -365,6 +368,20 @@ import ILeanSafeAutonomyCBF
 | 适用限制 | 这里的 $a,b,d$ 是实数。用于状态估计时取两端的范数和时间差，$b\ge0$ 保证右端开方的符号正确。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
+<a id="fnd-005"></a>
+
+### FND-005 · 有限区间上负值处导数非负的保号引理
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Nonnegativity from a derivative bound at negative values |
+| 来源 | [原书式 (2.20)](BookMap.md#step-7) 的项目推论，印刷第 15 页 |
+| 数学假设 | $y(0)\ge0$，$y$ 在 $[0,T]$ 上有区间内导数，且 $y(t)<0$ 时 $y'(t)\ge0$。 |
+| 数学结论 | 对每个 $t\in[0,T]$ 都有 $y(t)\ge0$。 |
+| Lean 声明 | [`SafeAutonomyCBF.nonneg_of_deriv_nonneg_of_neg`](../ILeanSafeAutonomyCBF/Foundations/Nonnegative.lean#L18) |
+| 适用限制 | 须在负值处控制导数。只在零点控制导数无法照此推导。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
 ## 约束与点态联合可行性
 
 本组条目属于开发版。定义见[仿射约束](../ILeanSafeAutonomyCBF/Constraints/Affine.lean)和[联合可行性](../ILeanSafeAutonomyCBF/Constraints/JointFeasibility.lean)。[两条约束的冲突反例](../Tests/Counterexamples/JointFeasibility.lean)在回归测试中验证。
@@ -423,6 +440,220 @@ import ILeanSafeAutonomyCBF
 | 数学结论 | 以各行的 `inputs` 为约束族时，联合可行当且仅当 $\exists u\in D,\ \forall i,\ L_i(u)\le b_i$。 |
 | Lean 声明 | [`SafeAutonomyCBF.isJointlyFeasible_affine_iff`](../ILeanSafeAutonomyCBF/Constraints/JointFeasibility.lean#L52) |
 | 适用限制 | 适用于固定参数的行。下界需两边同时取负号。若含共享松弛变量，必须让各行使用同一组决策变量。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="con-005"></a>
+
+### CON-005 · 输入盒的闭性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Closedness of a coordinate box |
+| 来源 | [原书式 (2.19)](BookMap.md#step-7) 的项目推论，印刷第 14 页 |
+| 数学假设 | 每个坐标函数都是实赋范空间上的连续线性泛函。 |
+| 数学结论 | 所有坐标同时满足上下界的输入组成闭集。 |
+| Lean 声明 | [`SafeAutonomyCBF.InputBox.isClosed_inputs`](../ILeanSafeAutonomyCBF/Constraints/InputBox.lean#L29) |
+| 适用限制 | 不要求坐标分离点，闭集可能为空或无界。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="con-006"></a>
+
+### CON-006 · 标量输入盒的成员判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Membership in a scalar input box |
+| 来源 | [原书式 (2.19)](BookMap.md#step-7) 的项目推论，印刷第 14 页 |
+| 数学假设 | 标量输入 $u$、下界 $l$ 和上界 $h$ 为实数。 |
+| 数学结论 | $u$ 属于标量盒当且仅当 $l\le u\le h$。 |
+| Lean 声明 | [`SafeAutonomyCBF.InputBox.mem_scalar`](../ILeanSafeAutonomyCBF/Constraints/InputBox.lean#L41) |
+| 适用限制 | 包括端点，$l>h$ 时无解。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="con-007"></a>
+
+### CON-007 · 欧氏输入盒的分量判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Membership in a Euclidean input box |
+| 来源 | [原书式 (2.19)](BookMap.md#step-7) 的项目推论，印刷第 14 页 |
+| 数学假设 | 有限指标集，欧氏空间采用标准坐标投影。 |
+| 数学结论 | $u$ 属于输入盒当且仅当每个分量满足 $l_i\le u_i\le h_i$。 |
+| Lean 声明 | [`SafeAutonomyCBF.InputBox.mem_euclidean`](../ILeanSafeAutonomyCBF/Constraints/InputBox.lean#L52) |
+| 适用限制 | 这是分量约束，不能换成一个范数上界。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="con-008"></a>
+
+### CON-008 · CBF 硬约束的仿射表示
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Affine form of the hard CBF inequality |
+| 来源 | [原书式 (2.20)](BookMap.md#step-7) 的项目推论，印刷第 15 页 |
+| 数学假设 | 固定系统、状态、障碍函数和 $\alpha$。 |
+| 数学结论 | $u$ 满足仿射行 $-L_gb\,u\le L_fb+\alpha(b)$ 当且仅当 `cbfValue` 非负。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.mem_cbfRow_iff`](../ILeanSafeAutonomyCBF/Constraints/BarrierRows.lean#L37) |
+| 适用限制 | 只改写一个不等式，未加入输入盒或推导安全性。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="con-009"></a>
+
+### CON-009 · 松弛 CLF 约束的仿射表示
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Affine form of the relaxed CLF inequality |
+| 来源 | [原书式 (2.20)](BookMap.md#step-7) 的项目推论，印刷第 15 页 |
+| 数学假设 | 固定系统、状态、$V,\varepsilon$ 和实数松弛量 $\delta$。 |
+| 数学结论 | $u$ 满足仿射行 $L_gV\,u\le\delta-L_fV-\varepsilon V$ 当且仅当 `clfValue` 不超过 $\delta$。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.mem_relaxedCLFRow_iff`](../ILeanSafeAutonomyCBF/Constraints/BarrierRows.lean#L43) |
+| 适用限制 | 只改写当前一行，不提供指数衰减界。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="con-010"></a>
+
+### CON-010 · 两条约束与允许输入的联合判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Joint membership for the CBF and relaxed CLF rows |
+| 来源 | [原书式 (2.20)](BookMap.md#step-7) 的项目推论，印刷第 15 页 |
+| 数学假设 | 在同一状态和同一个给定松弛量处检查输入。 |
+| 数学结论 | $u$ 属于 `barrierInputs` 当且仅当它属于允许输入集，且同时满足 CBF 与松弛 CLF 不等式。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.mem_barrierInputs_iff`](../ILeanSafeAutonomyCBF/Constraints/BarrierRows.lean#L49) |
+| 适用限制 | 这是点态判据，未断言全时域存在可行轨迹。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+## 有限时域最优控制与可行性
+
+以下条目采用[式 (2.17)–(2.20) 的约束与解概念](Assumptions.md#ocp)。`Feasible` 检查给定轨迹，`IsFeasible` 量化轨迹的存在，`IsOptimal` 还要求代价可积并在可积的可行域上取得最小值。
+
+<a id="ocp-001"></a>
+
+### OCP-001 · 轨迹的逐分量输入界
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Componentwise bounds on an admissible path |
+| 来源 | [原书式 (2.19)](BookMap.md#step-7) 的项目推论，印刷第 14 页 |
+| 数学假设 | $(x,u)$ 满足共同的初值、动力学和输入约束，$t\in[0,T]$。 |
+| 数学结论 | 每个坐标 $i$ 都有 $l_i\le\mathrm{coord}_i(u(t))\le h_i$。 |
+| Lean 声明 | [`SafeAutonomyCBF.OCP.Admissible.bounds`](../ILeanSafeAutonomyCBF/OptimalControl/Problem.lean#L75) |
+| 适用限制 | 对任意指定时刻成立，不涉及状态安全。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="ocp-002"></a>
+
+### OCP-002 · 原问题可行要求初值安全
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Initial safety from OCP feasibility |
+| 来源 | [原书式 (2.18)](BookMap.md#step-7) 的项目推论，印刷第 14 页 |
+| 数学假设 | 固定初值的原 OCP 至少有一条可行轨迹。 |
+| 数学结论 | $b(x_0)\ge0$。 |
+| Lean 声明 | [`SafeAutonomyCBF.OCP.IsFeasible.initial_safe`](../ILeanSafeAutonomyCBF/OptimalControl/Problem.lean#L82) |
+| 适用限制 | 初值安全本身不足以保证全程可行。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="ocp-003"></a>
+
+### OCP-003 · 目标二次型的零点
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Zero set of the target quadratic |
+| 来源 | [原书式 (2.20)](BookMap.md#step-7) 的项目推论，印刷第 15 页 |
+| 数学假设 | 连续双线性形式在每个非零向量的对角线上严格为正。 |
+| 数学结论 | $V(z)=0\iff z=K$，允许非零目标。 |
+| Lean 声明 | [`SafeAutonomyCBF.OCP.CBFData.V_eq_zero_iff`](../ILeanSafeAutonomyCBF/OptimalControl/CBF.lean#L66) |
+| 适用限制 | 没有断言目标可达或满足定义 2.4 的下降条件。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="ocp-004"></a>
+
+### OCP-004 · 目标二次型连续可微
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Continuous differentiability of the target quadratic |
+| 来源 | [原书式 (2.20)](BookMap.md#step-7) 的项目推论，印刷第 15 页 |
+| 数学假设 | $V(z)$ 由连续双线性形式作用于两份 $z-K$ 构成。 |
+| 数学结论 | $V$ 为 $C^1$ 函数，可计算其 Lie 导数。 |
+| Lean 声明 | [`SafeAutonomyCBF.OCP.CBFData.contDiff_V`](../ILeanSafeAutonomyCBF/OptimalControl/CBF.lean#L75) |
+| 适用限制 | 未给出随闭环解的衰减估计。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="ocp-005"></a>
+
+### OCP-005 · 可行轨迹给出逐时共同输入
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Pointwise joint input from an OCP-CBF path |
+| 来源 | [原书式 (2.20)](BookMap.md#step-7) 的项目推论，印刷第 15 页 |
+| 数学假设 | $(x,u,\delta)$ 对式 (2.20) 可行，$t\in[0,T]$。 |
+| 数学结论 | 实际输入 $u(t)$ 属于 $x(t),\delta(t)$ 对应的 `barrierInputs`。 |
+| Lean 声明 | [`SafeAutonomyCBF.OCP.CBFData.Feasible.mem_barrierInputs`](../ILeanSafeAutonomyCBF/OptimalControl/CBF.lean#L82) |
+| 适用限制 | 不能从每个状态各有一个输入反推存在整条解。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="ocp-006"></a>
+
+### OCP-006 · 消去自由 CLF 松弛函数
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Elimination of the free CLF slack |
+| 来源 | [原书式 (2.20)](BookMap.md#step-7) 的项目推论，印刷第 15 页 |
+| 数学假设 | 固定状态和输入轨迹，允许任意实值松弛函数。 |
+| 数学结论 | 存在使式 (2.20) 约束成立的 $\delta$，当且仅当轨迹满足共同条件和全程 CBF 不等式。 |
+| Lean 声明 | [`SafeAutonomyCBF.OCP.CBFData.exists_slack_iff`](../ILeanSafeAutonomyCBF/OptimalControl/CBF.lean#L89) |
+| 适用限制 | 可取 $\delta$ 等于 CLF 左端。未保证代价可积或最小。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="ocp-007"></a>
+
+### OCP-007 · 从 OCP-CBF 轨迹推出原 OCP 轨迹可行
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Pathwise sufficiency of the CBF constraint |
+| 来源 | [原书式 (2.20)](BookMap.md#step-7) 的项目推论，印刷第 15 页 |
+| 数学假设 | $(x,u,\delta)$ 对式 (2.20) 可行，$b(x_0)\ge0$，每个 $r<0$ 满足 $\alpha(r)\le0$。 |
+| 数学结论 | 同一对 $(x,u)$ 满足原问题约束，特别是 $[0,T]$ 上始终有 $b(x(t))\ge0$。 |
+| Lean 声明 | [`SafeAutonomyCBF.OCP.CBFData.Feasible.toOCP`](../ILeanSafeAutonomyCBF/OptimalControl/Feasibility.lean#L28) |
+| 适用限制 | 使用全区间经典解和全程不等式，不能仅检查尚未越界的时刻。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="ocp-008"></a>
+
+### OCP-008 · OCP-CBF 可行推出原 OCP 可行
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | OCP feasibility from OCP-CBF feasibility |
+| 来源 | [原书式 (2.20)](BookMap.md#step-7) 的项目推论，印刷第 15 页 |
+| 数学假设 | 式 (2.20) 存在可行三元组，$b(x_0)\ge0$，每个 $r<0$ 满足 $\alpha(r)\le0$。 |
+| 数学结论 | 同一系统、输入盒、初值和时域的原 OCP 存在可行解。 |
+| Lean 声明 | [`SafeAutonomyCBF.OCP.CBFData.IsFeasible.toOCP`](../ILeanSafeAutonomyCBF/OptimalControl/Feasibility.lean#L45) |
+| 适用限制 | 逆向一般不成立，见[两类反例](Assumptions.md#ocp)。该结论不比较最优值。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="ocp-009"></a>
+
+### OCP-009 · 满足全程 CBF 条件的原可行轨迹判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | OCP-CBF feasibility via a safe path with the CBF inequality |
+| 来源 | [原书式 (2.20)](BookMap.md#step-7) 的项目推论，印刷第 15 页 |
+| 数学假设 | $b(x_0)\ge0$，每个 $r<0$ 满足 $\alpha(r)\le0$，CLF 松弛为自由实值函数。 |
+| 数学结论 | 式 (2.20) 可行当且仅当原问题存在一对可行的 $(x,u)$，其实际输入在整个区间上满足 CBF 不等式。 |
+| Lean 声明 | [`SafeAutonomyCBF.OCP.CBFData.isFeasible_iff_exists_safe_path`](../ILeanSafeAutonomyCBF/OptimalControl/Feasibility.lean#L52) |
+| 适用限制 | 须由同一轨迹和控制实现。此处只研究约束可行性。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
 <a id="maintenance"></a>

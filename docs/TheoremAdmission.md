@@ -133,6 +133,7 @@ lean --run scripts/Roadmap.lean --check
 | 同一闭环解能否同时满足安全性和指数界？ | [Chapter2](../Tests/Chapter2.lean) 调用[单积分器](../Examples/SingleIntegrator.lean)和[组合证明](../Examples/SafeAndConvergent.lean)，并用两个反例说明定理 2.1、2.2 的假设不能按相应方式弱化。 |
 | 多项约束的前提能否进一步放宽？ | [只在交集检查输入](../Tests/Counterexamples/Intersection.lean)和[有界输入下的松弛条件](../Tests/Counterexamples/BoundedCLF.lean)各有独立反例。 |
 | 各条约束的输入是否必须相同？ | [联合可行性测试](../Tests/JointFeasibility.lean)验证公共输入判据和空族情形。[两条仿射约束反例](../Tests/Counterexamples/JointFeasibility.lean)检验交换存在量词与全称量词的后果。 |
+| 轨迹约束、问题可行性、代价最小化是否区分？ | [仿射行测试](../Tests/BarrierRows.lean)与[最优性测试](../Tests/OptimalControl.lean)核对式 (2.17)–(2.20)。[四个反例](Assumptions.md#ocp)检验输入冲突、解的时间域、负值延拓和初值。 |
 
 <a id="record"></a>
 

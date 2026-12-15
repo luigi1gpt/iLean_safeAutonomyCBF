@@ -15,7 +15,7 @@
 * [组合示例](../Examples/SafeAndConvergent.lean)在同一解上证明安全与收敛。[单积分器](../Examples/SingleIntegrator.lean)给出具体系统，[第 2 章测试](../Tests/Chapter2.lean)核对两者的组合。
 * [交集定理](../ILeanSafeAutonomyCBF/Invariance/Intersection.lean)适用于同一闭环下分别前向不变的集合。[调用测试](../Tests/Intersection.lean)覆盖二元交集和指标族。[交集反例](../Tests/Counterexamples/Intersection.lean)排除了只在交集上检查输入的弱化。
 * [有界输入反例](../Tests/Counterexamples/BoundedCLF.lean)给出一个能满足放宽后的不等式、却无法满足指定下降条件的状态。
-* [有限区间不变性](Architecture.md#interval)和[松弛 CLF 与目标跟踪](Architecture.md#relaxed)目前只有设计。
+* [任意起点的区间不变性](Architecture.md#interval)和[松弛 CLF 估计与目标跟踪](Architecture.md#relaxed)仍在设计中。路线 7 已有从时刻零出发的轨迹安全性证明与目标二次型。
 
 ## 第 2 章 · 基础安全性、稳定性与优化
 
@@ -86,12 +86,14 @@
 架构阶段 2 · 印刷第 14–18 页 · PDF 第 31–35 页 · 复用 3–6
 
 - [x] 定义[仿射约束](../ILeanSafeAutonomyCBF/Constraints/Affine.lean)与[联合可行性](../ILeanSafeAutonomyCBF/Constraints/JointFeasibility.lean)，证明联合可行推出分别可行，并用 [`separate_not_joint`](../Tests/Counterexamples/JointFeasibility.lean) 证明两条约束各自有解时仍可能没有共同输入。
-- [ ] 形式化式 (2.17)–(2.20) 的代价、输入盒、安全约束与 CLF 松弛，区分原轨迹可行和满足 CBF 充分条件。
+- [x] 形式化式 (2.17)–(2.20) 的[原 OCP](../ILeanSafeAutonomyCBF/OptimalControl/Problem.lean)、[输入盒](../ILeanSafeAutonomyCBF/Constraints/InputBox.lean)、[两条仿射约束](../ILeanSafeAutonomyCBF/Constraints/BarrierRows.lean)与[含松弛的 OCP-CBF](../ILeanSafeAutonomyCBF/OptimalControl/CBF.lean)，证明[轨迹及问题层面的可行性关系](../ILeanSafeAutonomyCBF/OptimalControl/Feasibility.lean)。
 - [ ] 形式化式 (2.21) 的逐点可行决策与最优解。证明可行的 $(u,\delta_r)$ 给出满足输入界、CBF 行和松弛 CLF 行的同一个 $u$。
 - [ ] 将具有所需正则性的可行反馈接入定理 2.1。推导保留松弛项的 CLF 估计，并验证零松弛特例。
 - [ ] 形式化采样时刻、零阶保持和分段解。证明时间覆盖与各段安全可推出全程安全，完成下方的两秒保持反例。
 
 **已完成的点态检验**　原书第 2.5.2 节（印刷第 17 页，PDF 第 34 页）讨论了约束冲突。项目在 $u\in[-1,1]$ 上分别用 $u=1$ 和 $u=0$ 满足 $u\ge1$ 和 $u\le0$。共同输入会导致 $1\le0$。[反例五](Assumptions.md#joint)解释量词差异，[调用测试](../Tests/JointFeasibility.lean)覆盖共同边界点、空指标族和空输入集。
+
+**有限时域检验**　印刷第 14–15 页，PDF 第 31–32 页。在初值安全和负值处 $\alpha(r)\le0$ 的条件下，[OCP-009](TheoremIndex.md#ocp-009) 刻画了式 (2.20) 何时可行。[输入盒与仿射行测试](../Tests/BarrierRows.lean)和[两种代价的最优性示例](../Tests/OptimalControl.lean)检验具体调用。[反例六至九](Assumptions.md#ocp)分别考察初始输入冲突、有限时间逃逸、负值延拓和不安全初值。
 
 **验收边界**　式 (2.21) 在控制代价为二次型时给出 QP。可行点的性质、最优解的存在唯一性、反馈的正则性各需依据。此项先验证给定可行点及合格反馈的后果。下一采样点仍可行归入 9，事件触发的时间覆盖归入 11。
 
