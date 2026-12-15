@@ -1,8 +1,7 @@
 module
 
 public import ILeanSafeAutonomyCBF.OptimalControl.CBF
-public import ILeanSafeAutonomyCBF.Foundations.Nonnegative
-import Mathlib.Analysis.Calculus.Deriv.Comp
+public import ILeanSafeAutonomyCBF.CBF.Interval
 
 set_option linter.style.header false
 
@@ -27,19 +26,8 @@ variable {E U ι : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 and a sign-preserving extension of α. The slack does not enter this proof. -/
 theorem Feasible.toOCP (h : D.Feasible x u δ) (h₀ : 0 ≤ P.b P.initial)
     (hα : ∀ r : ℝ, r < 0 → D.α r ≤ 0) : P.Feasible x u := by
-  refine ⟨h.toAdmissible, ?_⟩
-  let db := fun t ↦ fderiv ℝ P.b (x t) (P.sys.f (x t) + P.sys.g (x t) (u t))
-  refine nonneg_of_deriv_nonneg_of_neg (y := P.b ∘ x) (dy := db) ?_ ?_ ?_
-  · rw [Function.comp_apply, h.start]
-    exact h₀
-  · intro t ht
-    exact (P.smooth.differentiable one_ne_zero (x t)).hasFDerivAt.comp_hasDerivWithinAt
-      t (h.solution t ht)
-  · intro t ht hneg
-    have hb := h.barrier t ht
-    unfold db
-    rw [map_add]
-    exact hb.trans (add_le_of_nonpos_right (hα _ hneg))
+  have hs : x 0 ∈ safeSet P.b := h.start.symm ▸ h₀
+  exact ⟨h.toAdmissible, h.solution.safe_of_cbf P.smooth hα hs h.barrier⟩
 
 /-- Problem-level implication, preserving the same witnesses for state and input. -/
 theorem IsFeasible.toOCP (h : D.IsFeasible) (h₀ : 0 ≤ P.b P.initial)

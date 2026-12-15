@@ -95,3 +95,31 @@ v0.2.0-dev	OCP-012	add	SafeAutonomyCBF.OCP.CBFData.Feasible.relaxedAlong	1486700
 v0.2.0-dev	FB-005	add	SafeAutonomyCBF.OCP.CBFData.FeasibleFeedback.relaxedAlong	6853582406188502274	从可行反馈提取松弛下降条件
 v0.2.0-dev	FB-006	add	SafeAutonomyCBF.OCP.CBFData.FeasibleFeedback.safe_and_limsup	8399037721574577489	同一解上的安全性与误差上极限
 v0.2.0-dev	FB-007	add	SafeAutonomyCBF.OCP.CBFData.FeasibleFeedback.safe_and_tendsto	16495326677366743797	有限维下同时保证安全与渐近跟踪
+v0.2.0-dev	FND-011	add	SafeAutonomyCBF.nonneg_of_deriv_nonneg_of_neg_on	972413555041520376	任意闭区间上的标量保号引理
+v0.2.0-dev	INV-005	add	SafeAutonomyCBF.isForwardInvariantFrom_zero_iff	11459166739837053110	起点零处两种半轴不变性等价
+v0.2.0-dev	INV-006	add	SafeAutonomyCBF.isForwardInvariantOn_self	11724761254945428593	单点区间上的前向不变性
+v0.2.0-dev	INV-007	add	SafeAutonomyCBF.IsForwardInvariantOn.restrict_solution	2554220732192002246	限制一条已知安全的区间解
+v0.2.0-dev	INV-008	add	SafeAutonomyCBF.IsForwardInvariantOn.trans	13256530921316423738	同一向量场的相邻区间不变性
+v0.2.0-dev	INV-009	add	SafeAutonomyCBF.isForwardInvariantFrom_of_forall_on	10686685165727476649	由所有有限区间推出半轴不变性
+v0.2.0-dev	INV-010	add	SafeAutonomyCBF.IsForwardInvariantFrom.on_of_extension	816985666728107664	有延拓时从半轴回到闭区间
+v0.2.0-dev	CBF-006	add	SafeAutonomyCBF.IsSolutionOn.safe_of_cbf	4627095195870047614	沿给定区间解的 CBF 安全判据
+v0.2.0-dev	SD-001	add	SafeAutonomyCBF.SampledData.Schedule.periodic_tendsto	1472937596249982053	正周期采样时刻趋于无穷
+v0.2.0-dev	SD-002	add	SafeAutonomyCBF.SampledData.Schedule.index_eq	8284325062517618277	半开区间确定活动段索引
+v0.2.0-dev	SD-003	add	SafeAutonomyCBF.SampledData.Schedule.mem_active	6519330559987573070	每个后续时刻都有活动段
+v0.2.0-dev	SD-004	add	SafeAutonomyCBF.SampledData.Schedule.covers_of_tendsto	14002215661146330130	发散时刻列覆盖半轴
+v0.2.0-dev	SD-005	add	SafeAutonomyCBF.SampledData.Schedule.covers_ray_iff	3724600331987524829	半轴覆盖与采样时刻发散等价
+v0.2.0-dev	SD-006	add	SafeAutonomyCBF.SampledData.Schedule.hold_eq	8135976923545397412	零阶保持在半开区间上为常量
+v0.2.0-dev	SD-007	add	SafeAutonomyCBF.SampledData.Schedule.hold_tick	1863153257180217221	切换点立即采用新命令
+v0.2.0-dev	SD-008	add	SafeAutonomyCBF.SampledData.IsSampledFeedback.hold_eq	916599692034434886	零阶保持使用最近一次采样状态
+v0.2.0-dev	SD-009	add	SafeAutonomyCBF.SampledData.Schedule.cover_prefix	2886330952207840875	有限前缀包含最后一个端点
+v0.2.0-dev	SD-010	add	SafeAutonomyCBF.SampledData.safe_prefix	8173005499585554380	有限段安全传递到末端
+v0.2.0-dev	SD-011	add	SafeAutonomyCBF.SampledData.IsExecution.stitch_eq	6310946248435403356	拼接状态在闭段上与原段一致
+v0.2.0-dev	SD-012	add	SafeAutonomyCBF.SampledData.IsExecution.solution_stitch	18223435065692793580	拼接状态保留各段闭区间方程
+v0.2.0-dev	SD-013	add	SafeAutonomyCBF.SampledData.IsExecution.continuousOn_prefix	16386119081278113183	有限前缀上的状态连续性
+v0.2.0-dev	SD-014	add	SafeAutonomyCBF.SampledData.IsExecution.continuousOn_of_tendsto	3715725166023057420	发散时刻列下的半轴连续性
+v0.2.0-dev	SD-015	add	SafeAutonomyCBF.SampledData.IsExecution.safe_of_step	3957079525440962244	沿实际分段解传递安全性
+v0.2.0-dev	SD-016	add	SafeAutonomyCBF.SampledData.IsExecution.safe_of_invariant	17348524578777543562	由逐段前向不变性推出全程安全
+v0.2.0-dev	SD-017	add	SafeAutonomyCBF.SampledData.IsExecution.safe_iff_of_tendsto	12524759535492709851	半轴安全等价于所有闭段安全
+v0.2.0-dev	SD-018	add	SafeAutonomyCBF.SampledData.IsHeldExecution.solution_hold	9051432765038264165	实际保持信号的半开区间方程
+v0.2.0-dev	SD-019	add	SafeAutonomyCBF.SampledData.IsHeldExecution.safe_of_cbf	976975642529769016	从整段 CBF 行得到采样间安全
+v0.2.0-dev	SD-020	add	SafeAutonomyCBF.SampledData.IsHeldExecution.safe_of_margin	15834964934574620029	以采样裕度补偿保持期间的 CBF 行下降

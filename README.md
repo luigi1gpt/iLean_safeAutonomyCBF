@@ -14,9 +14,9 @@
 
 <!-- roadmap:start -->
 
-**已完成 6 / 15 项**　每项对应表中一行，按验收清单计数。
+**已完成 7 / 15 项**　每项对应表中一行，按验收清单计数。
 
-**下一步**　[第 7 项 · CBF–CLF–QP](docs/BookMap.md#step-7)　形式化采样时刻、零阶保持和分段解。证明时间覆盖与各段安全可推出全程安全，完成下方的两秒保持反例。
+**下一步**　[第 8 项 · 高阶控制障碍函数 HOCBF](docs/BookMap.md#step-8)　定义 3.1（PDF 第 37 页）。形式化相对阶、时间全导数及低阶输入项消失的区域条件，验证双积分器的相对阶为二。
 
 | 阶段 | 理论内容 | 对应原书 | 当前进度 |
 | --- | --- | --- | --- |
@@ -26,8 +26,8 @@
 | 4 | [CBF 前向不变性](docs/BookMap.md#step-4) | 定理 2.1 | ✅ 已证明 |
 | 5 | [控制 Lyapunov 函数 CLF](docs/BookMap.md#step-5) | 定义 2.4 | ✅ 已形式化 |
 | 6 | [CLF 与指数稳定性](docs/BookMap.md#step-6) | 定理 2.2 | ✅ 已证明 |
-| 7 | [CBF–CLF–QP](docs/BookMap.md#step-7) | 第 2.5 节 | 🟡 进行中 4/5 |
-| 8 | [高阶控制障碍函数 HOCBF](docs/BookMap.md#step-8) | 第 3 章 | 待开展 0/7 |
+| 7 | [CBF–CLF–QP](docs/BookMap.md#step-7) | 第 2.5 节 | ✅ 已完成 |
+| 8 | [高阶控制障碍函数 HOCBF](docs/BookMap.md#step-8) | 第 3 章 | ▶️ 下一步 0/7 |
 | 9 | [可行性保证](docs/BookMap.md#step-9) | 第 4 章 | 待开展 0/3 |
 | 9a | [学习与可行域认证](docs/BookMap.md#step-9a) | 第 5 章 | 待开展 0/2 |
 | 10 | [自适应控制障碍函数 AdaCBF](docs/BookMap.md#step-10) | 第 6 章 | 待开展 0/3 |
@@ -38,7 +38,7 @@
 
 <!-- roadmap:end -->
 
-当前开发版已完成第 2.5 节的[点态联合可行性](docs/Assumptions.md#joint)、[有限时域 OCP 和 OCP-CBF](docs/Assumptions.md#ocp)、[逐点优化及二次规划](docs/Assumptions.md#pointwise)与[可行反馈的安全性及松弛 CLF 估计](docs/Assumptions.md#feedback)。[数学假设清单](docs/Assumptions.md)收录十五个编号反例。第 2.5 节的接口尚未包含在已发布的 `v0.1.0` 中。
+当前开发版已完成第 2.5 节全部五项验收，覆盖[点态联合可行性](docs/Assumptions.md#joint)、[有限时域 OCP 和 OCP-CBF](docs/Assumptions.md#ocp)、[逐点优化及二次规划](docs/Assumptions.md#pointwise)、[可行反馈的安全性及松弛 CLF 估计](docs/Assumptions.md#feedback)以及[采样控制与零阶保持](docs/Assumptions.md#sampled)。[数学假设清单](docs/Assumptions.md)收录十九个编号反例。第 2.5 节的接口尚未包含在已发布的 `v0.1.0` 中。
 
 点击表中的理论内容可查看原书页码、Lean 证据和未完成的任务。[更新进度](docs/BookMap.md#update) · [按数学依赖组织的七阶段架构](docs/Architecture.md#migration)
 
@@ -64,9 +64,9 @@
 
 ## 理论库结构
 
-[完整架构设计方案](docs/Architecture.md)说明模块依赖和七阶段路线。开发版主库现有 33 个专题模块和 96 条公开定理与引理。已证明式 (2.20) 下给定轨迹的有限时域安全性、式 (2.21) 下最优决策存在和唯一的充分条件，以及连续反馈下的[松弛 CLF 估计与常目标跟踪](docs/Architecture.md#relaxed)。[任意起点的区间不变性](docs/Architecture.md#interval)仍处于设计阶段。
+[完整架构设计方案](docs/Architecture.md)说明模块依赖和七阶段路线。开发版主库现有 38 个专题模块和 124 条公开定理与引理。式 (2.20) 的有限时域安全性与[采样执行](docs/Architecture.md#sampled)共用[任意起点的区间安全判据](docs/TheoremIndex.md#cbf-006)。式 (2.21) 的逐点最优性、[连续反馈下的跟踪](docs/Architecture.md#relaxed)和保持期间的安全性各有独立条件。
 
-使用 `import ILeanSafeAutonomyCBF` 即可访问主库的全部公开声明，命名空间为 `SafeAutonomyCBF`。[总入口](ILeanSafeAutonomyCBF.lean)直接公开导入以下七个模块，也可按需单独导入。
+使用 `import ILeanSafeAutonomyCBF` 即可访问主库的全部公开声明，命名空间为 `SafeAutonomyCBF`。[总入口](ILeanSafeAutonomyCBF.lean)直接公开导入以下八个模块，也可按需单独导入。
 
 ```lean
 import ILeanSafeAutonomyCBF.CBF.ForwardInvariance
@@ -76,6 +76,7 @@ import ILeanSafeAutonomyCBF.Invariance.Intersection
 import ILeanSafeAutonomyCBF.OptimalControl.Feasibility
 import ILeanSafeAutonomyCBF.Synthesis.CBFQP
 import ILeanSafeAutonomyCBF.Synthesis.FeedbackTracking
+import ILeanSafeAutonomyCBF.Synthesis.HeldCBF
 ```
 
 **旧代码迁移**　库根目录下的六个转发模块已删除。若原来直接导入 `ILeanSafeAutonomyCBF` 下的 `Basic`、`ClosedLoop`、`Invariance`、`CLF`、`Theorem21` 或 `Theorem22`，可将这些导入合并为 `import ILeanSafeAutonomyCBF`。原有定义和定理的名称、类型和调用方式保持不变。
@@ -135,6 +136,7 @@ lean --run scripts/Roadmap.lean --check
 | 原 OCP 可行能否推出 OCP-CBF 可行 | [初始输入冲突](Tests/Counterexamples/OCP.lean)与[有限时间逃逸](Tests/Counterexamples/FiniteEscape.lean)给出两种失败机制。[另两个反例](Tests/Counterexamples/CBFExtension.lean)检验另一方向的假设。 |
 | 每个状态处的最优决策是否存在且唯一 | [单积分器解析解](Tests/Pointwise.lean)验证最小值与唯一性。[三个反例](Tests/Counterexamples/Pointwise.lean)展示不可行、多解和有可行点却没有最小点。 |
 | 可行反馈能否同时保证安全与跟踪 | [零松弛回归](Tests/FeedbackSafety.lean)和[非零目标跟踪](Tests/RelaxedCLF.lean)展示充分条件。[两个反例](Tests/Counterexamples/RelaxedCLF.lean)区分可行与最优，[反例十五](Tests/Counterexamples/OptimalRelaxation.lean)同时满足硬 CLF 证书和逐点唯一最优。 |
+| 区间解如何拼接，更新之间是否会越界 | [区间与延拓](Tests/Interval.lean)、[切换、裕度与时钟](Tests/SampledData.lean)、[精确周期及两秒保持反例](Tests/Counterexamples/SampledData.lean)分别检验解的时间域、保持期间的安全条件和采样检查的局限。 |
 
 ## 原书与代码对应
 
@@ -164,6 +166,9 @@ lean --run scripts/Roadmap.lean --check
 | 带余项的微分不等式与极限 | `relaxed_bound_of_deriv`、`tracking_limsup_le` | [Foundations/RelaxedBound](ILeanSafeAutonomyCBF/Foundations/RelaxedBound.lean) · [Foundations/TrackingBound](ILeanSafeAutonomyCBF/Foundations/TrackingBound.lean) |
 | 松弛 CLF 与常目标跟踪 | `RelaxedAlong`、`error_le_exp`、`tendsto_target` | [CLF/Relaxed](ILeanSafeAutonomyCBF/CLF/Relaxed.lean) · [CLF/Tracking](ILeanSafeAutonomyCBF/CLF/Tracking.lean) |
 | 式 (2.20)–(2.21) · 从可行性到闭环性质 | `exists_quadratic_bounds`、`FeasibleFeedback.forwardInvariant`、`safe_and_tendsto` | [OptimalControl/QuadraticBounds](ILeanSafeAutonomyCBF/OptimalControl/QuadraticBounds.lean) · [Synthesis/FeedbackSafety](ILeanSafeAutonomyCBF/Synthesis/FeedbackSafety.lean) · [Synthesis/FeedbackTracking](ILeanSafeAutonomyCBF/Synthesis/FeedbackTracking.lean) |
+| 任意起点和区间 CBF 判据 | `IsForwardInvariantOn`、`IsForwardInvariantFrom`、`IsSolutionOn.safe_of_cbf` | [Invariance/Interval](ILeanSafeAutonomyCBF/Invariance/Interval.lean) · [Foundations/Nonnegative](ILeanSafeAutonomyCBF/Foundations/Nonnegative.lean) · [CBF/Interval](ILeanSafeAutonomyCBF/CBF/Interval.lean) |
+| 采样、零阶保持和分段解 | `Schedule.hold`、`IsSampledFeedback`、`IsHeldExecution`、`IsExecution.safe_of_invariant` | [SampledData/Schedule](ILeanSafeAutonomyCBF/SampledData/Schedule.lean) · [SampledData/IntervalSafety](ILeanSafeAutonomyCBF/SampledData/IntervalSafety.lean) |
+| 保持期间的安全判据 | `IsHeldExecution.safe_of_cbf`、`IsHeldExecution.safe_of_margin` | [Synthesis/HeldCBF](ILeanSafeAutonomyCBF/Synthesis/HeldCBF.lean) |
 
 ### 定义中的约定
 
@@ -264,7 +269,15 @@ $$
 * 若 $d(t)\le M$、$M\ge0$，且安全集内 $V(z)\ge c_1\lVert z-K\rVert^2$、$c_1>0$，则[误差上极限](docs/TheoremIndex.md#fb-006)至多为 $\sqrt{M/(\epsilon c_1)}$。
 * 若 $d(t)\to0$，有限维下的正定目标二次型保证[状态收敛到常目标](docs/TheoremIndex.md#fb-007)，即 $x(t)\to K$。零松弛时还可得到[指数估计](docs/TheoremIndex.md#rclf-007)。
 
-[反例十五](Tests/Counterexamples/OptimalRelaxation.lean)中，从 $x(0)=1$ 出发，零松弛反馈能安全收敛到目标 $0$，但逐点唯一最优反馈使状态一直停在 $1$。两者初始代价分别为 $25$ 和 $20$。详见[证明与反例分析](docs/Assumptions.md#feedback)和[Lean 调用示例](docs/LibraryUsage.md#feedback)。这些连续时间结论尚未覆盖采样保持控制。
+[反例十五](Tests/Counterexamples/OptimalRelaxation.lean)中，从 $x(0)=1$ 出发，零松弛反馈能安全收敛到目标 $0$，但逐点唯一最优反馈使状态一直停在 $1$。两者初始代价分别为 $25$ 和 $20$。详见[证明与反例分析](docs/Assumptions.md#feedback)和[Lean 调用示例](docs/LibraryUsage.md#feedback)。这些跟踪结论针对连续时间反馈。
+
+## 第 2.5 节 · 采样控制、零阶保持与采样间安全
+
+只在 $t_n$ 计算 $u_n=k(t_n,x(t_n))$，并将该输入保持到下一次更新。控制信号在 $[t_n,t_{n+1})$ 上取值 $u_n$。每段解在闭区间上使用本段输入，相邻段的状态在交界处相等。只要初值安全、每段从安全初值保持安全且所有目标时刻都被覆盖，就可[拼接出全程安全的结论](docs/TheoremIndex.md#sd-015)。
+
+**如何检查一段保持期间的安全性？** 可以直接证明整段 CBF 行非负，也可以证明该行在段内最多下降 $L_n(t-t_n)$，再在采样时留出至少 $L_n(t_{n+1}-t_n)$ 的裕度。两种判据都要检查区间和障碍函数的条件。见[调用示例](docs/LibraryUsage.md#sampled)和[完整假设](docs/Assumptions.md#sampled)。
+
+对单积分器 $\dot x=u$、$U=\mathbb R$、安全集 $[0,\infty)$ 和采样反馈 $u_n=-x(t_n)$，从全部非负初值出发始终安全的[精确周期条件](Tests/Counterexamples/SampledData.lean#L160)是 $0<T\le1$。这一阈值只针对该系统和反馈。[反例十八](Tests/Counterexamples/SampledData.lean#L316)进一步说明，即便每次更新时状态安全且 CBF 行严格为正，段内仍可能越界。
 
 ## 版本管理
 

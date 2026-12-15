@@ -31,6 +31,13 @@
 | 式 (2.20) 的二次型有哪些性质 | [非负性 OCP-010](#ocp-010) · [统一二次界 OCP-011](#ocp-011) |
 | 如何从式 (2.21) 获得反馈安全性 | [最优到可行 FB-001](#fb-001) · [不变性 FB-002](#fb-002) · [沿解 FB-003](#fb-003) · [交集 FB-004](#fb-004) |
 | 如何同时证明安全与跟踪 | [有限时域 OCP-012](#ocp-012) · [全局解 FB-005](#fb-005) · [误差上极限 FB-006](#fb-006) · [渐近收敛 FB-007](#fb-007) |
+| 如何把安全证明推广到任意起点 | [标量引理 FND-011](#fnd-011) · [区间 CBF-006](#cbf-006) · [起点零 INV-005](#inv-005) · [单点 INV-006](#inv-006) |
+| 如何处理区间、延拓与半轴 | [限制 INV-007](#inv-007) · [相邻区间 INV-008](#inv-008) · [半轴 INV-009](#inv-009) · [延拓 INV-010](#inv-010) |
+| 采样时刻是否覆盖时间域 | [正周期 SD-001](#sd-001) · [索引 SD-002](#sd-002) · [活动段 SD-003](#sd-003) · [覆盖 SD-004](#sd-004) · [充要条件 SD-005](#sd-005) |
+| 零阶保持如何施加 | [段内 SD-006](#sd-006) · [更新点 SD-007](#sd-007) · [反馈 SD-008](#sd-008) · [保持方程 SD-018](#sd-018) |
+| 在有限段上如何拼接 | [覆盖 SD-009](#sd-009) · [安全 SD-010](#sd-010) · [端点 SD-011](#sd-011) · [分段解 SD-012](#sd-012) |
+| 如何从分段解证明连续性与全程安全 | [有限段连续 SD-013](#sd-013) · [半轴连续 SD-014](#sd-014) · [逐段传递 SD-015](#sd-015) · [区间不变性 SD-016](#sd-016) · [安全等价 SD-017](#sd-017) |
+| 怎样保证两次更新之间安全 | [整段 CBF 行 SD-019](#sd-019) · [采样裕度 SD-020](#sd-020) · [精确周期与反例](Assumptions.md#sampled) |
 
 ## 如何查询与选用
 
@@ -391,7 +398,7 @@ import ILeanSafeAutonomyCBF
 | 来源 | [原书式 (2.20)](BookMap.md#step-7) 的项目推论，印刷第 15 页 |
 | 数学假设 | $y(0)\ge0$，$y$ 在 $[0,T]$ 上有区间内导数，且 $y(t)<0$ 时 $y'(t)\ge0$。 |
 | 数学结论 | 对每个 $t\in[0,T]$ 都有 $y(t)\ge0$。 |
-| Lean 声明 | [`SafeAutonomyCBF.nonneg_of_deriv_nonneg_of_neg`](../ILeanSafeAutonomyCBF/Foundations/Nonnegative.lean#L18) |
+| Lean 声明 | [`SafeAutonomyCBF.nonneg_of_deriv_nonneg_of_neg`](../ILeanSafeAutonomyCBF/Foundations/Nonnegative.lean#L46) |
 | 适用限制 | 须在负值处控制导数。只在零点控制导数无法照此推导。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
@@ -707,7 +714,7 @@ import ILeanSafeAutonomyCBF
 | 来源 | [原书式 (2.20)](BookMap.md#step-7) 的项目推论，印刷第 15 页 |
 | 数学假设 | $(x,u,\delta)$ 对式 (2.20) 可行，$b(x_0)\ge0$，每个 $r<0$ 满足 $\alpha(r)\le0$。 |
 | 数学结论 | 同一对 $(x,u)$ 满足原问题约束，特别是 $[0,T]$ 上始终有 $b(x(t))\ge0$。 |
-| Lean 声明 | [`SafeAutonomyCBF.OCP.CBFData.Feasible.toOCP`](../ILeanSafeAutonomyCBF/OptimalControl/Feasibility.lean#L28) |
+| Lean 声明 | [`SafeAutonomyCBF.OCP.CBFData.Feasible.toOCP`](../ILeanSafeAutonomyCBF/OptimalControl/Feasibility.lean#L27) |
 | 适用限制 | 使用全区间经典解和全程不等式，不能仅检查尚未越界的时刻。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
@@ -721,7 +728,7 @@ import ILeanSafeAutonomyCBF
 | 来源 | [原书式 (2.20)](BookMap.md#step-7) 的项目推论，印刷第 15 页 |
 | 数学假设 | 式 (2.20) 存在可行三元组，$b(x_0)\ge0$，每个 $r<0$ 满足 $\alpha(r)\le0$。 |
 | 数学结论 | 同一系统、输入盒、初值和时域的原 OCP 存在可行解。 |
-| Lean 声明 | [`SafeAutonomyCBF.OCP.CBFData.IsFeasible.toOCP`](../ILeanSafeAutonomyCBF/OptimalControl/Feasibility.lean#L45) |
+| Lean 声明 | [`SafeAutonomyCBF.OCP.CBFData.IsFeasible.toOCP`](../ILeanSafeAutonomyCBF/OptimalControl/Feasibility.lean#L33) |
 | 适用限制 | 逆向一般不成立，见[两类反例](Assumptions.md#ocp)。该结论不比较最优值。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
@@ -735,7 +742,7 @@ import ILeanSafeAutonomyCBF
 | 来源 | [原书式 (2.20)](BookMap.md#step-7) 的项目推论，印刷第 15 页 |
 | 数学假设 | $b(x_0)\ge0$，每个 $r<0$ 满足 $\alpha(r)\le0$，CLF 松弛为自由实值函数。 |
 | 数学结论 | 式 (2.20) 可行当且仅当原问题存在一对可行的 $(x,u)$，其实际输入在整个区间上满足 CBF 不等式。 |
-| Lean 声明 | [`SafeAutonomyCBF.OCP.CBFData.isFeasible_iff_exists_safe_path`](../ILeanSafeAutonomyCBF/OptimalControl/Feasibility.lean#L52) |
+| Lean 声明 | [`SafeAutonomyCBF.OCP.CBFData.isFeasible_iff_exists_safe_path`](../ILeanSafeAutonomyCBF/OptimalControl/Feasibility.lean#L40) |
 | 适用限制 | 须由同一轨迹和控制实现。此处只研究约束可行性。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
@@ -1425,6 +1432,400 @@ import ILeanSafeAutonomyCBF
 | 数学结论 | 该解全程安全并收敛到 $K$，二次下界由 OCP-011 提供。 |
 | Lean 声明 | [`SafeAutonomyCBF.OCP.CBFData.FeasibleFeedback.safe_and_tendsto`](../ILeanSafeAutonomyCBF/Synthesis/FeedbackTracking.lean#L54) |
 | 适用限制 | 需要全局解和实际松弛趋零。逐点二次规划最优性不能替代这些假设。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+## 第 2.5 节 · 区间、采样与零阶保持
+
+<a id="fnd-011"></a>
+
+### FND-011 · 任意闭区间上的标量保号引理
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Preservation of nonnegativity on a translated interval |
+| 来源 | [第 2.5 节](BookMap.md#step-7)的区间安全基础引理，项目补充 |
+| 数学假设 | $y(a)\ge0$，$y$ 在 $[a,b]$ 上有区间内导数，且所有 $y(t)<0$ 的点都有 $y'(t)\ge0$。 |
+| 数学结论 | 对所有 $t\in[a,b]$ 有 $y(t)\ge0$。 |
+| Lean 声明 | [`SafeAutonomyCBF.nonneg_of_deriv_nonneg_of_neg_on`](../ILeanSafeAutonomyCBF/Foundations/Nonnegative.lean#L18) |
+| 适用限制 | 符号条件必须覆盖可能为负的点。取 $a=0$ 得 FND-005。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="inv-005"></a>
+
+### INV-005 · 起点零处两种半轴不变性等价
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Ray invariance at time zero |
+| 来源 | [第 2.5 节](BookMap.md#step-7)的区间安全基础引理，项目补充 |
+| 数学假设 | 固定向量场 $F$ 和集合 $C$。 |
+| 数学结论 | `IsForwardInvariantFrom F C 0` 与 `IsForwardInvariant F C` 等价。 |
+| Lean 声明 | [`SafeAutonomyCBF.isForwardInvariantFrom_zero_iff`](../ILeanSafeAutonomyCBF/Invariance/Interval.lean#L32) |
+| 适用限制 | 只涉及从零开始的全局解，未包含任意起点。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="inv-006"></a>
+
+### INV-006 · 单点区间上的前向不变性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Invariance on a singleton interval |
+| 来源 | [第 2.5 节](BookMap.md#step-7)的区间安全基础引理，项目补充 |
+| 数学假设 | 任意 $F,C,a$。 |
+| 数学结论 | 区间 $[a,a]$ 上的前向不变性恒成立。 |
+| Lean 声明 | [`SafeAutonomyCBF.isForwardInvariantOn_self`](../ILeanSafeAutonomyCBF/Invariance/Interval.lean#L36) |
+| 适用限制 | 只用初值，不能推出正时长的结论。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="inv-007"></a>
+
+### INV-007 · 限制一条已知安全的区间解
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Restriction of a safe solution |
+| 来源 | [第 2.5 节](BookMap.md#step-7)的区间安全基础引理，项目补充 |
+| 数学假设 | 在 $[a,b]$ 上前向不变，给定该区间从安全初值出发的解及子区间 $[c,d]$。 |
+| 数学结论 | 同一解在子区间仍为解且保持安全。 |
+| Lean 声明 | [`SafeAutonomyCBF.IsForwardInvariantOn.restrict_solution`](../ILeanSafeAutonomyCBF/Invariance/Interval.lean#L42) |
+| 适用限制 | 不量化以 $c$ 为新起点的其他解。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="inv-008"></a>
+
+### INV-008 · 同一向量场的相邻区间不变性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Joining invariance for a fixed field |
+| 来源 | [第 2.5 节](BookMap.md#step-7)的区间安全基础引理，项目补充 |
+| 数学假设 | $a\le b\le c$，同一个 $F,C$ 在 $[a,b]$ 和 $[b,c]$ 上均前向不变。 |
+| 数学结论 | $C$ 在 $[a,c]$ 上前向不变。 |
+| Lean 声明 | [`SafeAutonomyCBF.IsForwardInvariantOn.trans`](../ILeanSafeAutonomyCBF/Invariance/Interval.lean#L49) |
+| 适用限制 | 沿同一条解限制。切换向量场时改用 SD-016。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="inv-009"></a>
+
+### INV-009 · 由所有有限区间推出半轴不变性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Ray invariance from finite intervals |
+| 来源 | [第 2.5 节](BookMap.md#step-7)的区间安全基础引理，项目补充 |
+| 数学假设 | 固定起点 $a$，对每个 $b\ge a$ 有 $[a,b]$ 上的不变性。 |
+| 数学结论 | 对从 $a$ 出发的全部半轴解前向不变。 |
+| Lean 声明 | [`SafeAutonomyCBF.isForwardInvariantFrom_of_forall_on`](../ILeanSafeAutonomyCBF/Invariance/Interval.lean#L60) |
+| 适用限制 | 不构造半轴解，反向推广见 INV-010。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="inv-010"></a>
+
+### INV-010 · 有延拓时从半轴回到闭区间
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Interval invariance given extension |
+| 来源 | [第 2.5 节](BookMap.md#step-7)的区间安全基础引理，项目补充 |
+| 数学假设 | 从 $a$ 起半轴不变，每条安全初值的 $[a,b]$ 解都与某条半轴解在该区间一致。 |
+| 数学结论 | $C$ 在 $[a,b]$ 上前向不变。 |
+| Lean 声明 | [`SafeAutonomyCBF.IsForwardInvariantFrom.on_of_extension`](../ILeanSafeAutonomyCBF/Invariance/Interval.lean#L67) |
+| 适用限制 | [反例十六](Assumptions.md#sampled)说明去掉延拓条件后可能失败。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="cbf-006"></a>
+
+### CBF-006 · 沿给定区间解的 CBF 安全判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Barrier inequality along a closed interval solution |
+| 来源 | [第 2.5 节](BookMap.md#step-7)的区间安全基础引理，项目补充 |
+| 数学假设 | 给定 $[a,c]$ 上的解，初值安全，$b$ 一阶连续可微，$\alpha(r)\le0$ 对 $r<0$ 成立，实际输入沿整段满足 CBF 行。 |
+| 数学结论 | 解在整段留在 $\{b\ge0\}$。 |
+| Lean 声明 | [`SafeAutonomyCBF.IsSolutionOn.safe_of_cbf`](../ILeanSafeAutonomyCBF/CBF/Interval.lean#L26) |
+| 适用限制 | 独立于最优性和输入界。只在采样点检验不够。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="sd-001"></a>
+
+### SD-001 · 正周期采样时刻趋于无穷
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Divergence of a periodic schedule |
+| 来源 | [第 2.5 节](BookMap.md#step-7)式 (2.21) 的采样执行分析，项目补充 |
+| 数学假设 | $t_n=a+nh$，$h>0$。 |
+| 数学结论 | $t_n\to+\infty$。 |
+| Lean 声明 | [`SafeAutonomyCBF.SampledData.Schedule.periodic_tendsto`](../ILeanSafeAutonomyCBF/SampledData/Schedule.lean#L32) |
+| 适用限制 | 只保证时间覆盖，不含安全性。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="sd-002"></a>
+
+### SD-002 · 半开区间确定活动段索引
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Index of the active hold |
+| 来源 | [第 2.5 节](BookMap.md#step-7)式 (2.21) 的采样执行分析，项目补充 |
+| 数学假设 | 严格递增的采样时刻，$t\in[t_n,t_{n+1})$。 |
+| 数学结论 | `τ.index t = n`。 |
+| Lean 声明 | [`SafeAutonomyCBF.SampledData.Schedule.index_eq`](../ILeanSafeAutonomyCBF/SampledData/Schedule.lean#L52) |
+| 适用限制 | 右端点属于下一输入段。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="sd-003"></a>
+
+### SD-003 · 每个后续时刻都有活动段
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Existence of an active segment |
+| 来源 | [第 2.5 节](BookMap.md#step-7)式 (2.21) 的采样执行分析，项目补充 |
+| 数学假设 | $t_n\to+\infty$ 且 $t\ge t_0$。 |
+| 数学结论 | 若 $i$ 为活动索引，则 $t_i\le t<t_{i+1}$。 |
+| Lean 声明 | [`SafeAutonomyCBF.SampledData.Schedule.mem_active`](../ILeanSafeAutonomyCBF/SampledData/Schedule.lean#L61) |
+| 适用限制 | 未覆盖的时刻不能使用该结论。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="sd-004"></a>
+
+### SD-004 · 发散时刻列覆盖半轴
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Time coverage by a divergent schedule |
+| 来源 | [第 2.5 节](BookMap.md#step-7)式 (2.21) 的采样执行分析，项目补充 |
+| 数学假设 | 严格递增的采样时刻趋于正无穷。 |
+| 数学结论 | $[t_0,\infty)$ 中每一点都处于某个闭段内。 |
+| Lean 声明 | [`SafeAutonomyCBF.SampledData.Schedule.covers_of_tendsto`](../ILeanSafeAutonomyCBF/SampledData/Schedule.lean#L72) |
+| 适用限制 | 共享端点可以同时属于两个闭段。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="sd-005"></a>
+
+### SD-005 · 半轴覆盖与采样时刻发散等价
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Ray coverage iff the sampling times diverge |
+| 来源 | [第 2.5 节](BookMap.md#step-7)式 (2.21) 的采样执行分析，项目补充 |
+| 数学假设 | 用自然数索引的严格递增实数时刻列，每一段都以有限时刻结束。 |
+| 数学结论 | 闭段覆盖 $[t_0,\infty)$ 当且仅当 $t_n\to+\infty$。 |
+| Lean 声明 | [`SafeAutonomyCBF.SampledData.Schedule.covers_ray_iff`](../ILeanSafeAutonomyCBF/SampledData/Schedule.lean#L79) |
+| 适用限制 | 严格递增本身不够，见[反例十九](Assumptions.md#sampled)。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="sd-006"></a>
+
+### SD-006 · 零阶保持在半开区间上为常量
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Constant input during a hold |
+| 来源 | [第 2.5 节](BookMap.md#step-7)式 (2.21) 的采样执行分析，项目补充 |
+| 数学假设 | 给定命令序列 $u$ 和 $t_n\le t<t_{n+1}$。 |
+| 数学结论 | 保持信号在 $t$ 处等于 $u_n$。 |
+| Lean 声明 | [`SafeAutonomyCBF.SampledData.Schedule.hold_eq`](../ILeanSafeAutonomyCBF/SampledData/Schedule.lean#L90) |
+| 适用限制 | 此处不假设输入来自反馈或优化。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="sd-007"></a>
+
+### SD-007 · 切换点立即采用新命令
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | New command at a sampling instant |
+| 来源 | [第 2.5 节](BookMap.md#step-7)式 (2.21) 的采样执行分析，项目补充 |
+| 数学假设 | 任意命令序列与索引 $n$。 |
+| 数学结论 | 保持信号在 $t_n$ 处等于 $u_n$。 |
+| Lean 声明 | [`SafeAutonomyCBF.SampledData.Schedule.hold_tick`](../ILeanSafeAutonomyCBF/SampledData/Schedule.lean#L95) |
+| 适用限制 | 命令可以跳变。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="sd-008"></a>
+
+### SD-008 · 零阶保持使用最近一次采样状态
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Feedback evaluated at the last sample |
+| 来源 | [第 2.5 节](BookMap.md#step-7)式 (2.21) 的采样执行分析，项目补充 |
+| 数学假设 | `IsSampledFeedback` 成立，$t\in[t_n,t_{n+1})$。 |
+| 数学结论 | 实际命令等于 $k(t_n,x(t_n))$，其中 $x$ 是拼接状态。 |
+| Lean 声明 | [`SafeAutonomyCBF.SampledData.IsSampledFeedback.hold_eq`](../ILeanSafeAutonomyCBF/SampledData/Schedule.lean#L110) |
+| 适用限制 | 不等同于连续更新的 $k(t,x(t))$。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="sd-009"></a>
+
+### SD-009 · 有限前缀包含最后一个端点
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Closed coverage of a finite prefix |
+| 来源 | [第 2.5 节](BookMap.md#step-7)式 (2.21) 的采样执行分析，项目补充 |
+| 数学假设 | $t_0\le t\le t_{N+1}$。 |
+| 数学结论 | 存在 $i\le N$ 使得 $t\in[t_i,t_{i+1}]$。 |
+| Lean 声明 | [`SafeAutonomyCBF.SampledData.Schedule.cover_prefix`](../ILeanSafeAutonomyCBF/SampledData/IntervalSafety.lean#L22) |
+| 适用限制 | 不要求整个时刻列发散。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="sd-010"></a>
+
+### SD-010 · 有限段安全传递到末端
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Safety through the last endpoint of a finite prefix |
+| 来源 | [第 2.5 节](BookMap.md#step-7)式 (2.21) 的采样执行分析，项目补充 |
+| 数学假设 | 首段初值安全，前 $N+1$ 段各自从安全起点保持安全，每段末值与下一段初值衔接。 |
+| 数学结论 | 拼接状态在 $[t_0,t_{N+1}]$ 全程安全。 |
+| Lean 声明 | [`SafeAutonomyCBF.SampledData.safe_prefix`](../ILeanSafeAutonomyCBF/SampledData/IntervalSafety.lean#L59) |
+| 适用限制 | 需要最后的状态衔接，不要求末端之后存在解。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="sd-011"></a>
+
+### SD-011 · 拼接状态在闭段上与原段一致
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Agreement with both endpoint traces |
+| 来源 | [第 2.5 节](BookMap.md#step-7)式 (2.21) 的采样执行分析，项目补充 |
+| 数学假设 | 已给定各段解与相邻状态衔接，$t\in[t_n,t_{n+1}]$。 |
+| 数学结论 | 拼接状态在 $t$ 处等于 $x_n(t)$。 |
+| Lean 声明 | [`SafeAutonomyCBF.SampledData.IsExecution.stitch_eq`](../ILeanSafeAutonomyCBF/SampledData/IntervalSafety.lean#L76) |
+| 适用限制 | 端点相等针对状态，未要求命令或导数相等。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="sd-012"></a>
+
+### SD-012 · 拼接状态保留各段闭区间方程
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Segment equations of the stitched state |
+| 来源 | [第 2.5 节](BookMap.md#step-7)式 (2.21) 的采样执行分析，项目补充 |
+| 数学假设 | 给定 `IsExecution` 和段号 $n$。 |
+| 数学结论 | 拼接状态在 $[t_n,t_{n+1}]$ 上满足第 $n$ 段方程。 |
+| Lean 声明 | [`SafeAutonomyCBF.SampledData.IsExecution.solution_stitch`](../ILeanSafeAutonomyCBF/SampledData/IntervalSafety.lean#L81) |
+| 适用限制 | 在右端点采用该段的左导数。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="sd-013"></a>
+
+### SD-013 · 有限前缀上的状态连续性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Continuity of a finite concatenation |
+| 来源 | [第 2.5 节](BookMap.md#step-7)式 (2.21) 的采样执行分析，项目补充 |
+| 数学假设 | 每段是闭区间解且相邻状态一致。 |
+| 数学结论 | 拼接状态在 $[t_0,t_{N+1}]$ 上连续。 |
+| Lean 声明 | [`SafeAutonomyCBF.SampledData.IsExecution.continuousOn_prefix`](../ILeanSafeAutonomyCBF/SampledData/IntervalSafety.lean#L88) |
+| 适用限制 | 不推出在拼接点双侧可微。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="sd-014"></a>
+
+### SD-014 · 发散时刻列下的半轴连续性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Continuity of a stitched execution on the ray |
+| 来源 | [第 2.5 节](BookMap.md#step-7)式 (2.21) 的采样执行分析，项目补充 |
+| 数学假设 | 给定 `IsExecution` 且 $t_n\to+\infty$。 |
+| 数学结论 | 拼接状态在 $[t_0,\infty)$ 连续。 |
+| Lean 声明 | [`SafeAutonomyCBF.SampledData.IsExecution.continuousOn_of_tendsto`](../ILeanSafeAutonomyCBF/SampledData/IntervalSafety.lean#L100) |
+| 适用限制 | 允许输入和导数跳变，见[切换测试](../Tests/SampledData.lean)。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="sd-015"></a>
+
+### SD-015 · 沿实际分段解传递安全性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Safety from conditional certificates on actual pieces |
+| 来源 | [第 2.5 节](BookMap.md#step-7)式 (2.21) 的采样执行分析，项目补充 |
+| 数学假设 | 首段初值安全，`IsExecution` 成立，闭段覆盖 $I$，各段在起点安全时整段安全。 |
+| 数学结论 | 拼接状态在 $I$ 上安全。 |
+| Lean 声明 | [`SafeAutonomyCBF.SampledData.IsExecution.safe_of_step`](../ILeanSafeAutonomyCBF/SampledData/IntervalSafety.lean#L109) |
+| 适用限制 | 每段证书只针对给定执行，但需覆盖到目标段为止的全部前段。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="sd-016"></a>
+
+### SD-016 · 由逐段前向不变性推出全程安全
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Global safety from interval invariance |
+| 来源 | [第 2.5 节](BookMap.md#step-7)式 (2.21) 的采样执行分析，项目补充 |
+| 数学假设 | 给定 `IsExecution`，首段初值安全，各闭段覆盖 $I$，每段向量场对同一安全集在该段前向不变。 |
+| 数学结论 | 拼接状态在 $I$ 上安全。 |
+| Lean 声明 | [`SafeAutonomyCBF.SampledData.IsExecution.safe_of_invariant`](../ILeanSafeAutonomyCBF/SampledData/IntervalSafety.lean#L119) |
+| 适用限制 | 不构造各段解，若切换安全集还需另证集合间的传递。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="sd-017"></a>
+
+### SD-017 · 半轴安全等价于所有闭段安全
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Ray safety iff all segments are safe |
+| 来源 | [第 2.5 节](BookMap.md#step-7)式 (2.21) 的采样执行分析，项目补充 |
+| 数学假设 | 给定 `IsExecution` 和趋于正无穷的采样时刻列。 |
+| 数学结论 | 从 $t_0$ 起全程安全当且仅当每段在自己的闭区间上安全。 |
+| Lean 声明 | [`SafeAutonomyCBF.SampledData.IsExecution.safe_iff_of_tendsto`](../ILeanSafeAutonomyCBF/SampledData/IntervalSafety.lean#L126) |
+| 适用限制 | 只检查端点不够，见[反例十八](Assumptions.md#sampled)。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="sd-018"></a>
+
+### SD-018 · 实际保持信号的半开区间方程
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | ODE under the held command |
+| 来源 | [第 2.5 节](BookMap.md#step-7)式 (2.21) 的采样执行分析，项目补充 |
+| 数学假设 | 给定控制仿射系统上的 `IsHeldExecution` 与段号 $n$。 |
+| 数学结论 | 拼接状态在 $[t_n,t_{n+1})$ 上满足以实际保持信号为输入的方程。 |
+| Lean 声明 | [`SafeAutonomyCBF.SampledData.IsHeldExecution.solution_hold`](../ILeanSafeAutonomyCBF/SampledData/IntervalSafety.lean#L145) |
+| 适用限制 | 右端输入已经切换，上一段闭区间方程另见 SD-012。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="sd-019"></a>
+
+### SD-019 · 从整段 CBF 行得到采样间安全
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Safety from a held barrier certificate |
+| 来源 | [第 2.5 节](BookMap.md#step-7)式 (2.21) 的采样执行分析，项目补充 |
+| 数学假设 | 给定合法保持执行、首段初值安全、时间覆盖、光滑障碍和负值处非正的 $\alpha$，每当段初安全，冻结输入下的整段 CBF 行非负。 |
+| 数学结论 | 拼接状态在被覆盖的时间集内安全。 |
+| Lean 声明 | [`SafeAutonomyCBF.SampledData.IsHeldExecution.safe_of_cbf`](../ILeanSafeAutonomyCBF/Synthesis/HeldCBF.lean#L29) |
+| 适用限制 | 充分条件。须用当段命令检验至右端，不能只检查采样时刻。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="sd-020"></a>
+
+### SD-020 · 以采样裕度补偿保持期间的 CBF 行下降
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Sample margin against a certified row drop |
+| 来源 | [第 2.5 节](BookMap.md#step-7)式 (2.21) 的采样执行分析，项目补充 |
+| 数学假设 | 沿用 SD-019 的执行、初值、覆盖与函数条件。每段从安全初值出发时，行值下降至多 $L_n(t-t_n)$，初始行值至少 $L_n(t_{n+1}-t_n)$，$L_n\ge0$。 |
+| 数学结论 | 实际保持行在整段非负，故拼接状态在目标时间集内安全。 |
+| Lean 声明 | [`SafeAutonomyCBF.SampledData.IsHeldExecution.safe_of_margin`](../ILeanSafeAutonomyCBF/Synthesis/HeldCBF.lean#L40) |
+| 适用限制 | 下降界须独立证明，逐点可行性本身不给出下降界。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
 <a id="maintenance"></a>
