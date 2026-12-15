@@ -68,7 +68,7 @@
 
 **反例四**　[`soft_does_not_require_hard`](../Tests/Counterexamples/BoundedCLF.lean) 将单积分器输入限制在 $[-1,1]$，仍取 $V=x^2$ 和 $c_3=2$。在 $x=2$ 有 $D(2,u)=4u+8\ge4$。$u=-1$ 满足 $u+x\ge0$ 且达到下界 4。把下降约束右端放宽到 4 可以满足该点的不等式，右端为 0 时无解。这排除了给定参数下的 `IsCLFWith`，不排除其他候选函数或参数，也不承诺长期收敛。
 
-有限区间不变性、带松弛量的估计与非零目标跟踪仍属[架构设计](Architecture.md)。这里的反例仅用已有实际输入谓词和标量不等式，不涉及第 2.5 节的优化问题。
+任意起点的区间不变性、带松弛量的估计与非零目标跟踪仍属[架构设计](Architecture.md)。反例四仅用实际输入谓词和标量不等式，不涉及第 2.5 节的优化问题。
 
 <a id="joint"></a>
 
@@ -96,6 +96,85 @@
 [边界测试](../Tests/JointFeasibility.lean)中，若把第二条改为 $u\le1$，公共输入集变成 $\{1\}$。空约束族的公共输入集恰为 $D$，所以当 $D$ 也为空时，分别可行真空成立，联合可行仍为假。反例五使用两条实际约束和非空闭区间，不依赖这种退化情形。
 
 这里的两条都是硬约束。原书式 (2.20) 和 (2.21) 允许 CLF 行使用松弛变量，不能直接用本例断言这些优化问题无解。点态共同输入的存在也不能保证闭环正则性、最优解存在性、下一时刻仍可行或采样间安全。
+
+<a id="ocp"></a>
+
+## 第 2.5 节 · 有限时域 OCP 与 OCP-CBF
+
+原书印刷第 14–15 页，PDF 第 31–32 页。以下推论及反例为项目补充。式 (2.17)–(2.20) 共用同一初值 $x_0$、时域 $[0,T]$、控制仿射系统与输入盒。先给定 $P$ 表示原问题，再给定 `D : P.CBFData` 表示新增的数据。
+
+### 六项形式化工作
+
+| 工作 | 数学内容与 Lean 对应 |
+| --- | --- |
+| 1. 原代价 (2.17) | [`P.cost x u`](../ILeanSafeAutonomyCBF/OptimalControl/Problem.lean) 取 $J=\int_0^T C(\lVert u(t)\rVert)\,dt+p_t\lVert x(T)-K\rVert^2$。固定 $T>0$、$p_t\ge0$，$C$ 在非负半轴严格递增。终端项允许有偏差，未要求 $x(T)=K$。 |
+| 2. 轨迹与安全 (2.18) | `P.Admissible x u` 要求 $x(0)=x_0$、$\dot x=f(x)+g(x)u$ 和输入限制。`P.Feasible x u` 还要求 $\forall t\in[0,T],\ b(x(t))\ge0$，其中 $b\in C^1$。 |
+| 3. 分量界 (2.19) | [`InputBox`](../ILeanSafeAutonomyCBF/Constraints/InputBox.lean) 以连续线性坐标表达 $u_{\min,i}\le u_i\le u_{\max,i}$，`P.inputs_eq` 将盒与系统输入集绑定。选 `EuclideanSpace ℝ (Fin n)` 作状态空间，选 `EuclideanSpace ℝ (Fin q)` 和 `InputBox.euclidean` 作输入空间与盒，即得到书中的二范数模型。 |
+| 4. 硬 CBF 与软 CLF (2.20) | [`D.Feasible x u δ`](../ILeanSafeAutonomyCBF/OptimalControl/CBF.lean) 在共同条件上要求下列两条不等式。`D.cost u δ` 取 $J_B=\int_0^T[C(\lVert u(t)\rVert)+p_t\delta_r(t)^2]\,dt$。按印刷式使用同一权重，已无终端罚项。 |
+| 5. 两种可行性与最优性 | `P.IsFeasible` 表示 $\exists x,u$ 满足原约束，`D.IsFeasible` 表示 $\exists x,u,\delta_r$ 满足变换后约束。两个 `IsOptimal` 都另要求 `CostIntegrable`，并与所有代价可积的可行候选比较。 |
+| 6. 证明与反例 | [可行性定理](../ILeanSafeAutonomyCBF/OptimalControl/Feasibility.lean)区分保持同一条轨迹与问题有解。下文四个反例逐一检验逆向推断和充分条件。 |
+
+两条约束在每个 $t\in[0,T]$ 对同一 $x(t),u(t)$ 成立。记
+
+$$
+B(x,u)=L_fb(x)+L_gb(x)u+\alpha(b(x))\ge0,\qquad
+R(x,u)=L_fV(x)+L_gV(x)u+\varepsilon V(x)\le\delta_r(t).
+$$
+
+[仿射行](../ILeanSafeAutonomyCBF/Constraints/BarrierRows.lean)采用统一的上界形式，第一行写成 $-L_gb(x)u\le L_fb(x)+\alpha(b(x))$。固定 $\delta_r(t)$ 时，[CON-010](TheoremIndex.md#con-010) 同时检查输入集和两行。$\varepsilon>0$，目标二次型 $V(z)=(z-K)^\top P_{\rm mat}(z-K)$ 用对非零向量正定的连续双线性形式表达。已证明 $V$ 连续可微且仅在 $K$ 为零。
+
+**适用范围**　这里的解在整个闭区间逐点满足微分方程，端点使用区间内单侧导数。仅几乎处处满足方程的绝对连续解需另证。控制与松弛函数定义在实轴上，约束只检查指定区间。Mathlib 对不可积函数也给出积分值，因此比较代价前要验证被积函数在该区间上可积。可行性证明没有提供可积性、一般最优解的存在性或两个最优值相等的结论。
+
+**证书与轨迹**　`D.Feasible` 不预设原安全约束，否则安全推论会循环。它也不预设定义 2.3、2.4 的全状态极值条件。原书注 2.2 用相对阶一说明如何利用 $L_gb$ 选择控制。这里对已实现的轨迹验证不等式，证明不需要处处 $L_gb\ne0$。若声称 $b$、$V$ 是符合相应定义的 CBF、CLF，仍须另行核对证书、输入域与目标。松弛行允许 $R>0$，不能直接套用定理 2.2 的指数估计。
+
+### 可行性的证明
+
+1. **固定 $(x,u)$ 并消去松弛。** 按式 (2.20) 保留自由实值函数 $\delta_r$，原式未另列符号或幅值界。取 $\delta_r(t)=R(x(t),u(t))$ 即可满足第二行。因此存在可行松弛当且仅当共同条件和全程 $B\ge0$ 成立，见 [OCP-006](TheoremIndex.md#ocp-006)。这一步不优化松弛代价。
+2. **推出同一轨迹安全。** 假设 $b(x_0)\ge0$，并为 $\alpha$ 选择满足 $r<0\Rightarrow\alpha(r)\le0$ 的延拓，例如恒等函数。沿解令 $y=b\circ x$。由链式法则和第一行，在 $y(t)<0$ 时有 $y'(t)\ge-\alpha(y(t))\ge0$。若某个 $t$ 有 $y(t)<0$，连续性和紧性给出 $[0,t]$ 上最后一个非负点 $a$。在 $(a,t)$ 内导数非负，由中值定理 $y(t)\ge y(a)\ge0$，矛盾。见[保号引理](../ILeanSafeAutonomyCBF/Foundations/Nonnegative.lean)与 [OCP-007](TheoremIndex.md#ocp-007)。
+3. **再量化轨迹。** 保留相同的 $x,u$ 即得 [OCP-008](TheoremIndex.md#ocp-008)。结合第一步得到更精确的 [OCP-009](TheoremIndex.md#ocp-009)。在上述初值和符号条件下，
+
+$$
+\mathrm{Feas}_{\mathrm{OCP\text{-}CBF}}
+\quad\Longleftrightarrow\quad
+\exists x,u,\quad \mathrm{Feasible}_{\mathrm{OCP}}(x,u)
+\ \land\ \bigl(\forall t\in[0,T],\ B(x(t),u(t))\ge0\bigr).
+$$
+
+右侧比原问题多了一条全时域要求。即使各时刻可以另选某个输入，也要验证这些输入能产生覆盖全区间的解。这个论证只处理给定初值的有限区间。定理 2.1 的反馈版本采用另一组假设，在安全集上检查控制选择与闭环正则性，不需要在负值处作这里的延拓。
+
+### 反例六 · 原轨迹安全，初始输入冲突
+
+[`ocp_not_ocp_cbf`](../Tests/Counterexamples/OCP.lean) 取 $\dot x=u$，$U=[-2,-1]$，$x_0=1/2$，$T=1/4$，$b(x)=x$，$\alpha(r)=r$。取 $u=-1$ 得 $x(t)=1/2-t\ge1/4$。当 $C(r)=r,\ p_t=1,\ K=0$ 时，原代价可积，精确值为 $1/4+(1/4)^2=5/16$。
+
+式 (2.20) 在零时刻要求 $u(0)\ge-1/2$，输入盒却要求 $u(0)\le-1$，故所有候选均失败，任意 CLF 松弛都无济于事。`not_cbf` 还证明了该输入盒下 $b$ 不满足定义 2.3，因为 $x=0$ 时上确界至多为 $-1$。下一个例子保留 CBF 证书。
+
+### 反例七 · 每个安全状态都有可用输入，仍会有限时间逃逸
+
+[`certified_ocp_not_ocp_cbf`](../Tests/Counterexamples/FiniteEscape.lean) 取初值 $(1,0)$，$T=1/2$，$U=[-2,0]$，$b(x,y)=x$，$\alpha(r)=r$，动力学为
+
+$$
+\dot x=u,\qquad \dot y=2(1+y)^2(u+2).
+$$
+
+* **原问题可行。** $u=-2$ 给出 $(x,y)=(1-2t,0)$，在终点恰好到达安全边界。
+* **定义 2.3 成立。** 在每个 $x\ge0$ 的状态，$u=0$ 满足 $u+x\ge0$，且 $L_gb=1$。[`certificate`](../Tests/Counterexamples/FiniteEscape.lean#L94) 使用相同的输入盒。
+* **式 (2.20) 无全程解。** 若存在，则 $u\le0$ 给出 $x\le1$，从而 $u\ge-x\ge-1$。于是 $y\ge0$，令 $w=(1+y)^{-1}>0$，有 $w'=-2(u+2)\le-2$。由 $w(0)=1$ 得 $w(1/2)\le0$，矛盾。
+
+该例的向量场局部 Lipschitz，不能据此保证前向完备。它说明点态证书不足以保证解存在到终点，未否定已有解的前向不变性。状态使用实数对的积范数，约束可行性的证明与目标代价的范数无关。二次候选 $V=x^2+y^2$ 也未提供硬 CLF 证书。例如在 $(0,1)$ 处有 $\dot V=16(u+2)\ge0$，无法满足 $\dot V+\varepsilon V\le0$。因此本例不适用于另行假定全程解存在或硬 CLF 证书的更强命题。
+
+### 反例八 · 负值延拓改变同一条轨迹的结论
+
+[`unsafe_path` 与 `other_safe_path`](../Tests/Counterexamples/CBFExtension.lean) 取 $\dot x=u$，$U=[-2,2]$，$T=1$，$b(x)=x$。令 $\alpha(r)=r$ 对 $r\ge0$ 成立，$r<0$ 时取 $\alpha(r)=2$。非负侧符合 K 类要求，系统满足定义 2.3。但沿 $x(t)=-t^2,\ u(t)=-2t$，初值为零，CBF 左端在零时刻为零，其后等于 $2-2t\ge0$。松弛可取 CLF 左端，然而 $x(1)=-1$。
+
+这否定了仅凭非负侧 K 类条件就能把**同一条**式 (2.20) 轨迹转为原可行轨迹的推断。零轨迹与零输入依然使原问题可行。这个反例没有否定问题层面的存在性，也未证明所选符号条件是唯一可行的附加条件。
+
+### 反例九 · 初值不安全时连问题层面的蕴涵也会失败
+
+[`unsafe_initial`](../Tests/Counterexamples/CBFExtension.lean) 沿用上例的系统、输入盒和时域，改用 $\alpha(r)=r$，取 $x_0=-1$。选择 $x(t)=t-1,\ u(t)=1$ 时，CBF 左端等于 $t\ge0$，配合自由松弛可满足式 (2.20)。原问题的每条候选都已在 $t=0$ 违反式 (2.18)，见 [OCP-002](TheoremIndex.md#ocp-002)。若建模时已限定安全初值，这个反例自然被排除。
+
+### 正例 · 可行、可积和达到最小值
+
+[非零目标测试](../Tests/OptimalControl.lean)取 $x_0=K=1$，$\dot x=u$，$U=[-1,1]$，$T=p_t=1$，$C(r)=r$。恒定 $x=1,\ u=\delta_r=0$ 时两项代价均为零。因为所有候选代价非负，这组解分别取得两个问题的最小值。保持轨迹和控制不变，若 $\delta_r=2$，式 (2.20) 仍可行而代价变成 4。
 
 ## 更新规则
 

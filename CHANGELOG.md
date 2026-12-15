@@ -5,6 +5,9 @@
 - 开始第 2.5 节。新增[仿射约束](ILeanSafeAutonomyCBF/Constraints/Affine.lean)、[公共输入集与联合可行性](ILeanSafeAutonomyCBF/Constraints/JointFeasibility.lean)，登记 `CON-001` 至 `CON-004`。
 - 证明联合可行推出分别可行，构造[两条仿射约束的反例](Tests/Counterexamples/JointFeasibility.lean)否定逆命题。结论限于固定时刻和状态，未涉及 QP 最优解或递归可行性。
 
+- 形式化[有限时域 OCP 与 OCP-CBF](docs/Assumptions.md#ocp)，覆盖式 (2.17)–(2.20)。分别定义约束可行性、代价可积性和最小值的取得，增加[非零目标的最优性测试](Tests/OptimalControl.lean)。
+- 证明自由松弛的消去、带条件的可行性蕴涵与全程判据，登记 `FND-005`、`CON-005` 至 `CON-010`、`OCP-001` 至 `OCP-009`。用[输入冲突](Tests/Counterexamples/OCP.lean)、[有限时间逃逸](Tests/Counterexamples/FiniteEscape.lean)、[负值延拓和不安全初值](Tests/Counterexamples/CBFExtension.lean)检验四种推断。
+
 ## v0.1.0 · 2026-12-15
 
 首个基础理论库版本。Lean 4 与 Mathlib 均锁定在 `v4.37.0-rc2`。使用 `import ILeanSafeAutonomyCBF` 访问公开结果。

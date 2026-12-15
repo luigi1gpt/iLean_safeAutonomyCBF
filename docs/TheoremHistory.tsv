@@ -26,3 +26,19 @@ v0.2.0-dev	CON-001	add	SafeAutonomyCBF.mem_jointInputs	7632582588349263385	公�
 v0.2.0-dev	CON-002	add	SafeAutonomyCBF.isJointlyFeasible_iff	12588677197781310001	联合可行的共同输入判据
 v0.2.0-dev	CON-003	add	SafeAutonomyCBF.IsJointlyFeasible.individually	10824756539385593256	联合可行推出各条约束分别可行
 v0.2.0-dev	CON-004	add	SafeAutonomyCBF.isJointlyFeasible_affine_iff	10194257894518478459	仿射约束族的联合可行判据
+v0.2.0-dev	FND-005	add	SafeAutonomyCBF.nonneg_of_deriv_nonneg_of_neg	15898574871372816369	有限区间上负值处导数非负的保号引理
+v0.2.0-dev	CON-005	add	SafeAutonomyCBF.InputBox.isClosed_inputs	13268092386299306240	输入盒的闭性
+v0.2.0-dev	CON-006	add	SafeAutonomyCBF.InputBox.mem_scalar	5108673608669045671	标量输入盒的成员判据
+v0.2.0-dev	CON-007	add	SafeAutonomyCBF.InputBox.mem_euclidean	14323368012918694336	欧氏输入盒的分量判据
+v0.2.0-dev	CON-008	add	SafeAutonomyCBF.ControlAffineSystem.mem_cbfRow_iff	8334134486969154935	CBF 硬约束的仿射表示
+v0.2.0-dev	CON-009	add	SafeAutonomyCBF.ControlAffineSystem.mem_relaxedCLFRow_iff	15653201235001357505	松弛 CLF 约束的仿射表示
+v0.2.0-dev	CON-010	add	SafeAutonomyCBF.ControlAffineSystem.mem_barrierInputs_iff	7745932798210301758	两条约束与允许输入的联合判据
+v0.2.0-dev	OCP-001	add	SafeAutonomyCBF.OCP.Admissible.bounds	459900019295323575	轨迹的逐分量输入界
+v0.2.0-dev	OCP-002	add	SafeAutonomyCBF.OCP.IsFeasible.initial_safe	5548470320166504048	原问题可行要求初值安全
+v0.2.0-dev	OCP-003	add	SafeAutonomyCBF.OCP.CBFData.V_eq_zero_iff	1526295786408786739	目标二次型的零点
+v0.2.0-dev	OCP-004	add	SafeAutonomyCBF.OCP.CBFData.contDiff_V	3298283244460343554	目标二次型连续可微
+v0.2.0-dev	OCP-005	add	SafeAutonomyCBF.OCP.CBFData.Feasible.mem_barrierInputs	6313392127991191320	可行轨迹给出逐时共同输入
+v0.2.0-dev	OCP-006	add	SafeAutonomyCBF.OCP.CBFData.exists_slack_iff	12414802025118967970	消去自由 CLF 松弛函数
+v0.2.0-dev	OCP-007	add	SafeAutonomyCBF.OCP.CBFData.Feasible.toOCP	5165403337412534462	从 OCP-CBF 轨迹推出原 OCP 轨迹可行
+v0.2.0-dev	OCP-008	add	SafeAutonomyCBF.OCP.CBFData.IsFeasible.toOCP	7655745340592303087	OCP-CBF 可行推出原 OCP 可行
+v0.2.0-dev	OCP-009	add	SafeAutonomyCBF.OCP.CBFData.isFeasible_iff_exists_safe_path	5185407656158944294	满足全程 CBF 条件的原可行轨迹判据

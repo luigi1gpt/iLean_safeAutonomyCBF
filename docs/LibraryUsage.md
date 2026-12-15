@@ -15,6 +15,7 @@
 | 能否得到衰减速率和收敛性？ | [定理 2.2 的形式化版本](../ILeanSafeAutonomyCBF/CLF/ExponentialStability.lean)给出函数值与状态范数的指数界。[稳定性模块](../ILeanSafeAutonomyCBF/Stability/Exponential.lean)给出收敛推论。 |
 | 每个安全初值都有全局安全解吗？ | 对已有解的安全结论，配合[前向完备性](../ILeanSafeAutonomyCBF/Dynamics/Trajectory.lean)，可用 [`IsForwardInvariant.exists_safe_solution`](../ILeanSafeAutonomyCBF/Invariance/Basic.lean) 得到存在性。 |
 | 各条约束分别可行，是否就有共同输入？ | [点态联合可行性](#joint)给出共同输入判据并证明单向推论。[两行反例](../Tests/Counterexamples/JointFeasibility.lean)否定逆命题。 |
+| OCP-CBF 轨迹何时满足原安全约束？ | [有限时域调用](#ocp)给出同一轨迹的转移条件，另见[问题可行性的充要条件](TheoremIndex.md#ocp-009)。 |
 | 二次规划（QP）是否始终可行，采样间是否安全？ | [路线 7](BookMap.md#step-7) 的 QP 与分段执行、[路线 9](BookMap.md#step-9) 的递归可行性尚待形式化。 |
 | 能否直接验证 HOCBF 或 AdaCBF？ | 一般高阶与自适应定理仍在[路线 8](BookMap.md#step-8) 和[路线 10](BookMap.md#step-10)中。现阶段可以复用已有基础定义与引理。 |
 
@@ -74,6 +75,33 @@ example (h : IsJointlyFeasible D C) : ∃ u ∈ D, ∀ i, u ∈ C i := by
 ```
 
 需要分别可行时，使用 `h.individually`。若输入条件以 `AffineConstraint` 给出，使用 [CON-004](TheoremIndex.md#con-004) 将目标展开为对同一 $u$ 的一族标量不等式。[调用测试](../Tests/JointFeasibility.lean)验证了此用法。[冲突反例](Assumptions.md#joint)说明不能把每行单独找到的输入直接当作共同输入。
+
+<a id="ocp"></a>
+
+### 从式 (2.20) 的可行轨迹恢复原问题的可行轨迹
+
+以下示例使用开发版的[最优控制模块](../ILeanSafeAutonomyCBF/OptimalControl/Feasibility.lean)，适用于本地工作区或包含该模块的提交。`v0.1.0` 中尚无此接口。标量输入盒用 `InputBox.scalar` 构造，有限维向量输入可用 `InputBox.euclidean`。
+
+```lean
+import ILeanSafeAutonomyCBF
+
+open SafeAutonomyCBF
+
+variable {P : OCP ℝ ℝ Unit} {D : P.CBFData} {x u δ : ℝ → ℝ}
+
+example (h : D.Feasible x u δ) (h₀ : 0 ≤ P.b P.initial)
+    (hα : ∀ r : ℝ, r < 0 → D.α r ≤ 0) : P.Feasible x u :=
+  h.toOCP h₀ hα
+
+example (h : P.Feasible x u)
+    (hb : ∀ t ∈ Set.Icc 0 P.T, 0 ≤ P.sys.cbfValue P.b D.α (x t) (u t)) :
+    ∃ δ, D.Feasible x u δ :=
+  OCP.CBFData.exists_slack_iff.mpr ⟨h.toAdmissible, hb⟩
+```
+
+第一段证明保留同一状态和输入。若手中只有 `h : D.IsFeasible`，则 `h.toOCP h₀ hα` 给出 `P.IsFeasible`。第二段从一条已知的安全轨迹出发，还需要这条轨迹的实际控制满足全程 CBF 不等式。`exists_slack_iff` 构造一个满足要求的松弛函数。
+
+若目标是证明最优性，还要验证 `CostIntegrable` 并与所有可积的可行候选比较。参见[非零目标的完整证明](../Tests/OptimalControl.lean)、[逐时提取共同输入](TheoremIndex.md#ocp-005)和[反例六至九](Assumptions.md#ocp)。
 
 <a id="research"></a>
 

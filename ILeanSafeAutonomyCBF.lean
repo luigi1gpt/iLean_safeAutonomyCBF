@@ -4,3 +4,4 @@ public import ILeanSafeAutonomyCBF.CBF.ForwardInvariance
 public import ILeanSafeAutonomyCBF.CLF.ExponentialStability
 public import ILeanSafeAutonomyCBF.Constraints.JointFeasibility
 public import ILeanSafeAutonomyCBF.Invariance.Intersection
+public import ILeanSafeAutonomyCBF.OptimalControl.Feasibility
