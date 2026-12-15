@@ -42,3 +42,31 @@ v0.2.0-dev	OCP-006	add	SafeAutonomyCBF.OCP.CBFData.exists_slack_iff	124148020251
 v0.2.0-dev	OCP-007	add	SafeAutonomyCBF.OCP.CBFData.Feasible.toOCP	5165403337412534462	从 OCP-CBF 轨迹推出原 OCP 轨迹可行
 v0.2.0-dev	OCP-008	add	SafeAutonomyCBF.OCP.CBFData.IsFeasible.toOCP	7655745340592303087	OCP-CBF 可行推出原 OCP 可行
 v0.2.0-dev	OCP-009	add	SafeAutonomyCBF.OCP.CBFData.isFeasible_iff_exists_safe_path	5185407656158944294	满足全程 CBF 条件的原可行轨迹判据
+v0.2.0-dev	CON-011	add	SafeAutonomyCBF.AffineConstraint.isClosed_inputs	16014046392272814660	仿射约束允许集的闭性
+v0.2.0-dev	CON-012	add	SafeAutonomyCBF.AffineConstraint.convex_inputs	12598408380069255257	仿射约束允许集的凸性
+v0.2.0-dev	CON-013	add	SafeAutonomyCBF.InputBox.convex_inputs	3226628060369997268	分量输入盒的凸性
+v0.2.0-dev	CON-014	add	SafeAutonomyCBF.InputBox.isCompact_scalar	14604758429425789767	标量输入盒的紧性
+v0.2.0-dev	CON-015	add	SafeAutonomyCBF.InputBox.isCompact_euclidean	15670195128361244571	欧氏输入盒的紧性
+v0.2.0-dev	OPT-001	add	SafeAutonomyCBF.continuous_quadraticCost	11195222419405804945	平方控制代价与松弛罚项的连续性
+v0.2.0-dev	OPT-002	add	SafeAutonomyCBF.convexOn_quadraticCost	4321822637136152370	非负权重下的联合凸性
+v0.2.0-dev	OPT-003	add	SafeAutonomyCBF.strictConvexOn_quadraticCost	9981083127047125983	正权重下的联合严格凸性
+v0.2.0-dev	OPT-004	add	SafeAutonomyCBF.isQuadraticObjective_norm_sq	10283558882447582751	平方范数的二次型表示
+v0.2.0-dev	OPT-005	add	SafeAutonomyCBF.PointProblem.exists_slack_iff	13390007527045920733	固定输入的松弛消去
+v0.2.0-dev	OPT-006	add	SafeAutonomyCBF.PointProblem.isFeasible_iff	10892529408014223072	逐点问题的非空判据
+v0.2.0-dev	OPT-007	add	SafeAutonomyCBF.PointProblem.reducedCost_le	9490749732132590912	固定输入时的最小代价
+v0.2.0-dev	OPT-008	add	SafeAutonomyCBF.PointProblem.cost_eq_reducedCost_iff	934943057816436958	正权重下最优松弛的唯一性
+v0.2.0-dev	OPT-009	add	SafeAutonomyCBF.PointProblem.isOptimal_bestSlack_iff	720615707350312488	消去松弛后的全局最优性判据
+v0.2.0-dev	OPT-010	add	SafeAutonomyCBF.PointProblem.IsOptimal.slack	1749725026742602745	最优决策的松弛公式
+v0.2.0-dev	OPT-011	add	SafeAutonomyCBF.PointProblem.hasOptimum_of_compact	10913364709142356276	紧硬约束集上的最优解存在性
+v0.2.0-dev	OPT-012	add	SafeAutonomyCBF.PointProblem.HasOptimum.unique_of_strictConvexOn	7471725630082045879	严格凸性给出最优解唯一性
+v0.2.0-dev	OPT-013	add	SafeAutonomyCBF.PointProblem.quadratic_cost	11468009164498218438	加入平方松弛罚项保持二次结构
+v0.2.0-dev	QP-001	add	SafeAutonomyCBF.OCP.CBFData.pointwise_feasible_iff	1162576318364903394	式 (2.21) 的同一输入判据
+v0.2.0-dev	QP-002	add	SafeAutonomyCBF.OCP.CBFData.pointwise_isFeasible_iff	9234909510720094942	CBF 硬约束决定逐点可行性
+v0.2.0-dev	QP-003	add	SafeAutonomyCBF.OCP.CBFData.Feasible.pointwise_feasible	9730125065731251709	从全程轨迹提取逐点可行决策
+v0.2.0-dev	QP-004	add	SafeAutonomyCBF.OCP.CBFData.pointwise_mem_iff	14052938680018759170	逐点决策与公共输入集的等价性
+v0.2.0-dev	QP-005	add	SafeAutonomyCBF.OCP.CBFData.pointwise_feasibleSet_eq	1862042679305047509	完整决策对的仿射行表示
+v0.2.0-dev	QP-006	add	SafeAutonomyCBF.OCP.CBFData.pointwise_convex	2127455330008516074	式 (2.21) 可行域的凸性
+v0.2.0-dev	QP-007	add	SafeAutonomyCBF.OCP.CBFData.pointwise_isQP	15271061554780846513	有限维二次规划判据
+v0.2.0-dev	QP-008	add	SafeAutonomyCBF.OCP.CBFData.pointwise_isFeasible_of_cbf	14954444768736585280	紧输入盒下由 CBF 证书得到可行点
+v0.2.0-dev	QP-009	add	SafeAutonomyCBF.OCP.CBFData.pointwise_hasOptimum	2685049810454458081	式 (2.21) 的最优解存在性
+v0.2.0-dev	QP-010	add	SafeAutonomyCBF.OCP.CBFData.pointwise_hasUniqueOptimum	9900821227014460086	平方控制代价下的唯一最优决策

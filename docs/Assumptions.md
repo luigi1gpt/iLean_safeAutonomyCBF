@@ -176,6 +176,93 @@ $$
 
 [非零目标测试](../Tests/OptimalControl.lean)取 $x_0=K=1$，$\dot x=u$，$U=[-1,1]$，$T=p_t=1$，$C(r)=r$。恒定 $x=1,\ u=\delta_r=0$ 时两项代价均为零。因为所有候选代价非负，这组解分别取得两个问题的最小值。保持轨迹和控制不变，若 $\delta_r=2$，式 (2.20) 仍可行而代价变成 4。
 
+<a id="pointwise"></a>
+
+## 第 2.5 节 · 式 (2.21) 的逐点优化
+
+原书印刷第 16 页，PDF 第 33 页。在 $t=\omega\Delta t$ 固定当前状态 $x$，将决策写成 $z=(u,\delta)$，其中 $\delta$ 对应 $\delta_r(t)$。用 `D.pointwise x` 从式 (2.20) 的数据构造[逐点问题](../ILeanSafeAutonomyCBF/Synthesis/CBFQP.lean)。下列证明与反例为项目补充。
+
+$$
+\begin{aligned}
+B_x(u)&=L_fb(x)+L_gb(x)u+\alpha(b(x)),\\
+R_x(u)&=L_fV(x)+L_gV(x)u+\epsilon V(x),\\
+H_x&=\{u\in U\mid B_x(u)\ge0\},\\
+F_x&=\{(u,\delta)\mid u\in H_x,\ R_x(u)\le\delta\},\\
+J_x(u,\delta)&=\mathcal C(\lVert u\rVert)+p_t\delta^2.
+\end{aligned}
+$$
+
+[`PointProblem`](../ILeanSafeAutonomyCBF/Optimization/QuadraticProgram.lean) 将 $H_x$ 记为 `hard`，将 $F_x$ 记为 `feasibleSet`。`IsFeasible` 要求 $F_x$ 非空。`IsOptimal z` 要求 $z\in F_x$ 且代价不大于每个可行决策的代价。`HasOptimum` 与 `HasUniqueOptimum` 分别要求存在全局最优决策和存在唯一的全局最优决策。唯一性覆盖输入和松弛两个分量。
+
+### 可行性与 QP 表示
+
+1. [同一输入判据](TheoremIndex.md#qp-001)展开三个约束。只要 $u\in H_x$，就能取 $\delta=R_x(u)$。反方向直接保留 $u$。因此 [QP-002](TheoremIndex.md#qp-002) 给出 $F_x\ne\varnothing\iff H_x\ne\varnothing$。这里沿用原式的自由实值松弛，若另加松弛上界就需重新检查。
+2. [QP-008](TheoremIndex.md#qp-008) 进一步证明，若输入盒紧，$b,\alpha$ 满足定义 2.3 且当前状态安全，则必有可行决策。定义 2.3 的上确界条件排除了空输入集。$B_x$ 关于 $u$ 连续，因此在紧盒上取得最大值。这个最大值非负，相应输入即可作为见证。
+3. [QP-005](TheoremIndex.md#qp-005) 将两条控制约束写成 $-L_gb(x)u\le L_fb(x)+\alpha(b(x))$ 和 $L_gV(x)u-\delta\le-L_fV(x)-\epsilon V(x)$。每个输入坐标再贡献两行。对 $q$ 个坐标，`Option ι × Bool` 索引 $2q+2$ 条仿射行，取交集得到凸可行域。即使控制代价非凸，该结论仍成立。
+4. [QP-007](TheoremIndex.md#qp-007) 要求输入空间有限维、坐标指标有限，且 $u\mapsto\mathcal C(\lVert u\rVert)$ 可以表示为 $A(u,u)+\ell(u)+c$。这里 $A$ 是连续双线性型，$\ell$ 是连续线性泛函。加入 $p_t\delta^2$ 后仍为二次目标。判断二次性时应检查关于 **$u$** 的复合函数。单看标量函数 $\mathcal C$ 的次数可能遗漏范数带来的非线性。
+
+### 解析消去松弛量
+
+对固定 $u\in H_x$，松弛量的允许区间为 $[R_x(u),+\infty)$。距离零最近的点为
+
+$$
+\boxed{\delta_*(u)=\max\{0,R_x(u)\}},\qquad
+\widehat J_x(u)=\mathcal C(\lVert u\rVert)+p_t\delta_*(u)^2 .
+$$
+
+若 $R_x(u)\le0$，零松弛可行且平方为零。若 $R_x(u)>0$，任意可行松弛都至少为 $R_x(u)$，平方在此区间严格递增。因此对 $p_t\ge0$ 有 $\widehat J_x(u)\le J_x(u,\delta)$。当 $p_t>0$ 时，等号恰在 $\delta=\delta_*(u)$ 时成立。见 [OPT-007](TheoremIndex.md#opt-007)、[OPT-008](TheoremIndex.md#opt-008)。
+
+[OPT-009](TheoremIndex.md#opt-009) 证明，$(u,\delta_*(u))$ 在 $F_x$ 上最优，当且仅当 $u\in H_x$ 且 $u$ 在 $H_x$ 上最小化 $\widehat J_x$。有了正权重，[OPT-010](TheoremIndex.md#opt-010) 保证每一个最优决策都采用这个松弛量。零权重时它仍是可选的最优松弛。
+
+### 最优解存在和唯一的充分条件
+
+* **存在性。** 假设问题可行，输入盒紧，控制代价关于输入连续。$H_x$ 是紧盒与闭半空间的交集，非空且紧。$R_x$ 仿射连续，故 $\widehat J_x$ 连续，能在 $H_x$ 上取得最小值。补上最优松弛就得到原决策问题的最小点。整个 $F_x$ 沿松弛正方向无界，不能直接声称它紧。见 [QP-009](TheoremIndex.md#qp-009)。
+* **唯一性。** 在实内积输入空间上取 $\mathcal C(\lVert u\rVert)=\lVert u\rVert^2$。对 $a,b>0$、$a+b=1$ 和两个决策 $z=(u,\delta),w=(v,\eta)$，有
+
+$$
+aJ_x(z)+bJ_x(w)-J_x(az+bw)
+=ab\bigl(\lVert u-v\rVert^2+p_t(\delta-\eta)^2\bigr).
+$$
+
+当 $p_t>0$ 且 $z\ne w$ 时右端严格为正。若有两个不同最优决策，取其中点便能得到代价更小的可行点。结合存在性得到 [QP-010](TheoremIndex.md#qp-010)。证明直接计算两个分量的差值，避免对积空间默认范数作额外假定。
+
+### 正例 · 单积分器的唯一最优决策
+
+[完整 Lean 检验](../Tests/Pointwise.lean)采用 $\dot x=u$，$b(x)=x$，$\alpha(r)=r$，$V(x)=x^2$，$\epsilon=2$。固定 $x=1$，取 $U=[-1,1]$，$p_t=1$，$\mathcal C(s)=s^2$。CBF 约束为 $u\ge-1$，CLF 约束为 $\delta\ge2u+2$。代价满足恒等式
+
+$$
+u^2+\delta^2-\tfrac45
+=(u+\tfrac45)^2+(\delta-\tfrac25)^2+\tfrac45(\delta-2u-2).
+$$
+
+右端三项非负，$(u,\delta)=(-4/5,2/5)$ 同时使三项为零。Lean 验证了可行性、最小值 $4/5$ 和唯一性。式 (2.20) 中的常值轨迹 $x=1,u=0,\delta=2$ 同样可行，提取的决策 $(0,2)$ 代价为 4，未达到逐点最优。[QP-003](TheoremIndex.md#qp-003) 仅从轨迹提取可行点。
+
+### 反例十 · 松弛不能修复硬约束冲突
+
+沿用正例的状态、动力学和约束行，改用 $U=[-3,-2]$。CBF 要求 $u\ge-1$，输入盒要求 $u\le-2$。无论如何选择 $\delta$ 都不可行，见 [`input_conflict`](../Tests/Counterexamples/Pointwise.lean#L76)。这个输入盒下没有假定定义 2.3 的证书。
+
+### 反例十一 · 零权重下最优决策不唯一
+
+取 $U=[-1,0]$，$\mathcal C(s)=s^2$，$p_t=0$。最优输入为零，所有 $\delta\ge2$ 都使代价达到零。[`zero_weight`](../Tests/Counterexamples/Pointwise.lean#L93) 给出两个不同的最优决策 $(0,2)$ 和 $(0,3)$。
+
+### 反例十二 · 严格递增、紧输入盒和正权重仍可能没有最小点
+
+令 $U=[-1,0]$，$p_t=1$，取严格递增的跳跃代价
+
+$$
+\mathcal C(s)=
+\begin{cases}
+s,& s<1/2,\\
+s+2,&s\ge1/2.
+\end{cases}
+$$
+
+* [非凸性](../Tests/Counterexamples/Pointwise.lean#L113)。可行端点 $(-1,2),(0,2)$ 的代价分别为 7 和 4，中点 $(-1/2,2)$ 的代价为 $13/2$，大于端点均值 $11/2$。
+* [没有最优决策](../Tests/Counterexamples/Pointwise.lean#L158)。对任意可行点，若 $-u\ge1/2$，代价至少为 $5/2$。可行点 $(-1/3,4/3)$ 的代价仅为 $19/9$。若 $-u<1/2$，取 $v=(u-1/2)/2$，则 $-1/2<v<u$。把输入改为 $v$、松弛改为 $2v+2$ 后，代价严格降低，因为消元后两点的代价差为 $(u-v)(4(u+v)+7)>0$。每个候选都能改进，尽管硬输入集紧且非空。
+* [不具备二次规划表示](../Tests/Counterexamples/Pointwise.lean#L166)。若联合目标有上述二次表示，取 $\delta=0$ 就能推出输入代价连续，继而由紧集存在定理得到最小点，与上一条矛盾。
+
+这个例子说明原书给出的严格递增条件本身不足以保证一般目标凸或取得最小值。它不影响平方代价下的结论。当前定理均固定状态，尚未由最优决策推出反馈正则性、递归可行性或采样间安全。
+
 ## 更新规则
 
 新增或修改定理时，记录原书位置或项目来源、Lean 声明、假设变化、解的时间域、结论与已知反例。同步更新[定理索引](TheoremIndex.md#maintenance)、相关[验收清单](BookMap.md)和可运行测试。按[本地验证](../README.md#本地验证)检查代码、索引及公理依赖，另行人工核对数学含义。

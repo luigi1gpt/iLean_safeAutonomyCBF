@@ -87,7 +87,7 @@
 
 - [x] 定义[仿射约束](../ILeanSafeAutonomyCBF/Constraints/Affine.lean)与[联合可行性](../ILeanSafeAutonomyCBF/Constraints/JointFeasibility.lean)，证明联合可行推出分别可行，并用 [`separate_not_joint`](../Tests/Counterexamples/JointFeasibility.lean) 证明两条约束各自有解时仍可能没有共同输入。
 - [x] 形式化式 (2.17)–(2.20) 的[原 OCP](../ILeanSafeAutonomyCBF/OptimalControl/Problem.lean)、[输入盒](../ILeanSafeAutonomyCBF/Constraints/InputBox.lean)、[两条仿射约束](../ILeanSafeAutonomyCBF/Constraints/BarrierRows.lean)与[含松弛的 OCP-CBF](../ILeanSafeAutonomyCBF/OptimalControl/CBF.lean)，证明[轨迹及问题层面的可行性关系](../ILeanSafeAutonomyCBF/OptimalControl/Feasibility.lean)。
-- [ ] 形式化式 (2.21) 的逐点可行决策与最优解。证明可行的 $(u,\delta_r)$ 给出满足输入界、CBF 行和松弛 CLF 行的同一个 $u$。
+- [x] 形式化式 (2.21) 的[逐点决策与最优解](../ILeanSafeAutonomyCBF/Optimization/QuadraticProgram.lean)，证明可行的 $(u,\delta_r)$ 给出满足输入界、CBF 行和松弛 CLF 行的[同一个输入](../ILeanSafeAutonomyCBF/Synthesis/CBFQP.lean)。
 - [ ] 将具有所需正则性的可行反馈接入定理 2.1。推导保留松弛项的 CLF 估计，并验证零松弛特例。
 - [ ] 形式化采样时刻、零阶保持和分段解。证明时间覆盖与各段安全可推出全程安全，完成下方的两秒保持反例。
 
@@ -95,7 +95,9 @@
 
 **有限时域检验**　印刷第 14–15 页，PDF 第 31–32 页。在初值安全和负值处 $\alpha(r)\le0$ 的条件下，[OCP-009](TheoremIndex.md#ocp-009) 刻画了式 (2.20) 何时可行。[输入盒与仿射行测试](../Tests/BarrierRows.lean)和[两种代价的最优性示例](../Tests/OptimalControl.lean)检验具体调用。[反例六至九](Assumptions.md#ocp)分别考察初始输入冲突、有限时间逃逸、负值延拓和不安全初值。
 
-**验收边界**　式 (2.21) 在控制代价为二次型时给出 QP。可行点的性质、最优解的存在唯一性、反馈的正则性各需依据。此项先验证给定可行点及合格反馈的后果。下一采样点仍可行归入 9，事件触发的时间覆盖归入 11。
+**逐点优化检验**　印刷第 16 页，PDF 第 33 页。[QP-002](TheoremIndex.md#qp-002) 给出可行性充要条件，[OPT-010](TheoremIndex.md#opt-010) 给出正权重下的最优松弛公式。[输入盒几何](../ILeanSafeAutonomyCBF/Constraints/InputGeometry.lean)与[平方代价性质](../ILeanSafeAutonomyCBF/Optimization/QuadraticCost.lean)支撑存在唯一性证明。[单积分器](../Tests/Pointwise.lean)验证唯一最优决策 $(-4/5,2/5)$。[反例十至十二](Assumptions.md#pointwise)检验硬约束冲突、零权重以及严格递增的跳跃代价。
+
+**验收边界**　式 (2.21) 的 QP 表示、可行域的凸性、目标的凸性、最小值的取得和唯一性各有独立条件。当前结论固定状态，尚未证明反馈正则性或采样间安全。下一采样点仍可行归入 9，事件触发的时间覆盖归入 11。
 
 **项目检验**　取 $\dot x=u$、$b(x)=x$、$\alpha(s)=s$、$x(0)=1$，把 $u=-1$ 保持两秒。采样时 $u+x=0$，但 $x(2)=-1$。该计算说明只在采样时刻检查并不足够，Lean 状态见上方复选框。
 

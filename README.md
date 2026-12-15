@@ -16,7 +16,7 @@
 
 **已完成 6 / 15 项**　每项对应表中一行，按验收清单计数。
 
-**下一步**　[第 7 项 · CBF–CLF–QP](docs/BookMap.md#step-7)　形式化式 (2.21) 的逐点可行决策与最优解。证明可行的 $(u,\delta_r)$ 给出满足输入界、CBF 行和松弛 CLF 行的同一个 $u$。
+**下一步**　[第 7 项 · CBF–CLF–QP](docs/BookMap.md#step-7)　将具有所需正则性的可行反馈接入定理 2.1。推导保留松弛项的 CLF 估计，并验证零松弛特例。
 
 | 阶段 | 理论内容 | 对应原书 | 当前进度 |
 | --- | --- | --- | --- |
@@ -26,7 +26,7 @@
 | 4 | [CBF 前向不变性](docs/BookMap.md#step-4) | 定理 2.1 | ✅ 已证明 |
 | 5 | [控制 Lyapunov 函数 CLF](docs/BookMap.md#step-5) | 定义 2.4 | ✅ 已形式化 |
 | 6 | [CLF 与指数稳定性](docs/BookMap.md#step-6) | 定理 2.2 | ✅ 已证明 |
-| 7 | [CBF–CLF–QP](docs/BookMap.md#step-7) | 第 2.5 节 | 🟡 进行中 2/5 |
+| 7 | [CBF–CLF–QP](docs/BookMap.md#step-7) | 第 2.5 节 | 🟡 进行中 3/5 |
 | 8 | [高阶控制障碍函数 HOCBF](docs/BookMap.md#step-8) | 第 3 章 | 待开展 0/7 |
 | 9 | [可行性保证](docs/BookMap.md#step-9) | 第 4 章 | 待开展 0/3 |
 | 9a | [学习与可行域认证](docs/BookMap.md#step-9a) | 第 5 章 | 待开展 0/2 |
@@ -38,7 +38,7 @@
 
 <!-- roadmap:end -->
 
-定理 2.1、2.2 的证明均明确了实际控制输入的选择条件。当前开发版已完成第 2.5 节的[点态联合可行性](docs/Assumptions.md#joint)与[有限时域 OCP 和 OCP-CBF](docs/Assumptions.md#ocp)，[数学假设清单](docs/Assumptions.md)收录九个反例。第 2.5 节的接口尚未包含在已发布的 `v0.1.0` 中。
+当前开发版已完成第 2.5 节的[点态联合可行性](docs/Assumptions.md#joint)、[有限时域 OCP 和 OCP-CBF](docs/Assumptions.md#ocp)与[逐点优化及二次规划](docs/Assumptions.md#pointwise)。[数学假设清单](docs/Assumptions.md)收录十二个编号反例。第 2.5 节的接口尚未包含在已发布的 `v0.1.0` 中。
 
 点击表中的理论内容可查看原书页码、Lean 证据和未完成的任务。[更新进度](docs/BookMap.md#update) · [按数学依赖组织的七阶段架构](docs/Architecture.md#migration)
 
@@ -64,9 +64,9 @@
 
 ## 理论库结构
 
-[完整架构设计方案](docs/Architecture.md)说明模块依赖和七阶段路线。开发版主库现有 22 个专题模块和 43 条公开定理与引理。已证明式 (2.20) 下给定轨迹的有限时域安全性。[任意起点的区间不变性](docs/Architecture.md#interval)、[松弛 CLF 估计与目标跟踪](docs/Architecture.md#relaxed)仍处于设计阶段。
+[完整架构设计方案](docs/Architecture.md)说明模块依赖和七阶段路线。开发版主库现有 26 个专题模块和 71 条公开定理与引理。已证明式 (2.20) 下给定轨迹的有限时域安全性及式 (2.21) 下最优决策存在和唯一的充分条件。[任意起点的区间不变性](docs/Architecture.md#interval)、[松弛 CLF 估计与目标跟踪](docs/Architecture.md#relaxed)仍处于设计阶段。
 
-使用 `import ILeanSafeAutonomyCBF` 即可访问主库的全部公开声明，命名空间为 `SafeAutonomyCBF`。[总入口](ILeanSafeAutonomyCBF.lean)直接公开导入以下五个模块，也可按需单独导入。
+使用 `import ILeanSafeAutonomyCBF` 即可访问主库的全部公开声明，命名空间为 `SafeAutonomyCBF`。[总入口](ILeanSafeAutonomyCBF.lean)直接公开导入以下六个模块，也可按需单独导入。
 
 ```lean
 import ILeanSafeAutonomyCBF.CBF.ForwardInvariance
@@ -74,6 +74,7 @@ import ILeanSafeAutonomyCBF.CLF.ExponentialStability
 import ILeanSafeAutonomyCBF.Constraints.JointFeasibility
 import ILeanSafeAutonomyCBF.Invariance.Intersection
 import ILeanSafeAutonomyCBF.OptimalControl.Feasibility
+import ILeanSafeAutonomyCBF.Synthesis.CBFQP
 ```
 
 **旧代码迁移**　库根目录下的六个转发模块已删除。若原来直接导入 `ILeanSafeAutonomyCBF` 下的 `Basic`、`ClosedLoop`、`Invariance`、`CLF`、`Theorem21` 或 `Theorem22`，可将这些导入合并为 `import ILeanSafeAutonomyCBF`。原有定义和定理的名称、类型和调用方式保持不变。
@@ -131,6 +132,7 @@ lean --run scripts/Roadmap.lean --check
 | 两条约束各自可行能否推出联合可行 | [联合可行性测试](Tests/JointFeasibility.lean)核对共同输入和边界情形。[冲突反例](Tests/Counterexamples/JointFeasibility.lean)在同一允许输入集上证明逆推失效。 |
 | 有限时域代价和约束如何验证 | [分量界与仿射行](Tests/BarrierRows.lean)核对输入限制和不等式方向，[最优性测试](Tests/OptimalControl.lean)在非零目标上分别证明两个最小值。 |
 | 原 OCP 可行能否推出 OCP-CBF 可行 | [初始输入冲突](Tests/Counterexamples/OCP.lean)与[有限时间逃逸](Tests/Counterexamples/FiniteEscape.lean)给出两种失败机制。[另两个反例](Tests/Counterexamples/CBFExtension.lean)检验另一方向的假设。 |
+| 每个状态处的最优决策是否存在且唯一 | [单积分器解析解](Tests/Pointwise.lean)验证最小值与唯一性。[三个反例](Tests/Counterexamples/Pointwise.lean)展示不可行、多解和有可行点却没有最小点。 |
 
 ## 原书与代码对应
 
@@ -155,6 +157,8 @@ lean --run scripts/Roadmap.lean --check
 | 式 (2.17)–(2.19) | `OCP`、`cost`、`Admissible`、`Feasible`、`IsFeasible`、`IsOptimal` | [OptimalControl/Problem](ILeanSafeAutonomyCBF/OptimalControl/Problem.lean) · [Constraints/InputBox](ILeanSafeAutonomyCBF/Constraints/InputBox.lean) |
 | 式 (2.20) | `OCP.CBFData`、`V`、`cost`、`Feasible`、`exists_slack_iff` | [OptimalControl/CBF](ILeanSafeAutonomyCBF/OptimalControl/CBF.lean) · [Constraints/BarrierRows](ILeanSafeAutonomyCBF/Constraints/BarrierRows.lean) |
 | 可行性关系（项目补充） | `Feasible.toOCP`、`IsFeasible.toOCP`、`isFeasible_iff_exists_safe_path` | [OptimalControl/Feasibility](ILeanSafeAutonomyCBF/OptimalControl/Feasibility.lean) · [Foundations/Nonnegative](ILeanSafeAutonomyCBF/Foundations/Nonnegative.lean) |
+| 式 (2.21) · 逐点优化 | `PointProblem`、`bestSlack`、`reducedCost`、`IsQuadraticProgram` | [Optimization/QuadraticProgram](ILeanSafeAutonomyCBF/Optimization/QuadraticProgram.lean) · [Optimization/QuadraticCost](ILeanSafeAutonomyCBF/Optimization/QuadraticCost.lean) |
+| 式 (2.21) · 与 CBF、CLF 的关系 | `OCP.CBFData.pointwise`、`decisionRow`、`pointwise_hasUniqueOptimum` | [Synthesis/CBFQP](ILeanSafeAutonomyCBF/Synthesis/CBFQP.lean) · [Constraints/InputGeometry](ILeanSafeAutonomyCBF/Constraints/InputGeometry.lean) |
 
 ### 定义中的约定
 
@@ -237,6 +241,16 @@ $$
 固定初值、输入盒、动力学和时域。若 $b(x_0)\ge0$ 且 $r<0$ 时 $\alpha(r)\le0$，则式 (2.20) 的每条可行轨迹都满足原安全约束。[充要条件 OCP-009](docs/TheoremIndex.md#ocp-009) 进一步说明，OCP-CBF 可行当且仅当原问题至少有一条可行轨迹，其实际控制在全程满足 CBF 不等式。自由实值松弛可以吸收 CLF 行。
 
 **逆向一般不成立。** 原问题的安全轨迹可能违反 CBF 行。即使每个安全状态都有合格输入，也可能没有满足该行且延续到终点的解。详见[证明与四个反例](docs/Assumptions.md#ocp)和[调用方法](docs/LibraryUsage.md#ocp)。这里的可行性只涉及约束，代价可积和取得最小值另行检查。
+
+## 第 2.5 节 · 式 (2.21) 的逐点优化
+
+固定当前状态 $x$。在自由松弛下，式 (2.21) 可行当且仅当存在满足输入界与 CBF 行的控制。若 $p_t>0$，给定可行输入 $u$ 后最优松弛量为
+
+$$
+\delta_r^*(u)=\max\{0,L_fV(x)+L_gV(x)u+\epsilon V(x)\}.
+$$
+
+当输入盒紧、问题可行且控制代价关于输入连续时，[最优决策存在](docs/TheoremIndex.md#qp-009)。若输入属于实内积空间，控制代价为 $\lVert u\rVert^2$ 且 $p_t>0$，则[最优决策唯一](docs/TheoremIndex.md#qp-010)。[调用示例](docs/LibraryUsage.md#pointwise)展示如何从定义 2.3 的证书推导这些结论。[反例十二](docs/Assumptions.md#pointwise)说明仅要求严格递增仍可能没有最小点。上述结论只针对当前状态。
 
 ## 版本管理
 

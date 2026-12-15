@@ -18,6 +18,13 @@
 | 输入盒与 CBF、CLF 不等式怎样连接 | [闭性 CON-005](#con-005) · [标量 CON-006](#con-006) · [欧氏盒 CON-007](#con-007) · [CBF CON-008](#con-008) · [CLF CON-009](#con-009) · [共同输入 CON-010](#con-010) |
 | 式 (2.17)–(2.20) 的基本性质 | [分量界 OCP-001](#ocp-001) · [初值 OCP-002](#ocp-002) · [目标零点 OCP-003](#ocp-003) · [可微性 OCP-004](#ocp-004) · [逐时输入 OCP-005](#ocp-005) |
 | OCP-CBF 与 OCP 何时可行 | [消去松弛 OCP-006](#ocp-006) · [保号 FND-005](#fnd-005) · [同一轨迹 OCP-007](#ocp-007) · [问题存在性 OCP-008](#ocp-008) · [充要条件 OCP-009](#ocp-009) |
+| 输入盒何时紧，仿射约束是否闭、凸 | [仿射闭集 CON-011](#con-011) · [仿射凸集 CON-012](#con-012) · [盒凸性 CON-013](#con-013) · [标量紧性 CON-014](#con-014) · [欧氏紧性 CON-015](#con-015) |
+| 平方代价和二次结构有哪些性质 | [连续 OPT-001](#opt-001) · [凸 OPT-002](#opt-002) · [严格凸 OPT-003](#opt-003) · [二次型 OPT-004](#opt-004) |
+| 如何消去松弛并保持最优性 | [固定输入 OPT-005](#opt-005) · [逐点可行 OPT-006](#opt-006) · [代价下界 OPT-007](#opt-007) · [唯一松弛 OPT-008](#opt-008) · [消元判据 OPT-009](#opt-009) · [最优松弛 OPT-010](#opt-010) |
+| 如何证明一般逐点问题的最优性 | [紧集存在 OPT-011](#opt-011) · [严格凸唯一 OPT-012](#opt-012) · [平方罚项 OPT-013](#opt-013) |
+| 式 (2.21) 中哪些决策可行 | [同一输入 QP-001](#qp-001) · [非空 QP-002](#qp-002) · [轨迹推论 QP-003](#qp-003) · [公共输入集 QP-004](#qp-004) |
+| 什么时候能得到凸可行域和 QP | [仿射行 QP-005](#qp-005) · [凸集 QP-006](#qp-006) · [二次规划 QP-007](#qp-007) |
+| 式 (2.21) 何时有唯一最优决策 | [证书与可行性 QP-008](#qp-008) · [存在性 QP-009](#qp-009) · [唯一性 QP-010](#qp-010) |
 
 ## 如何查询与选用
 
@@ -526,6 +533,76 @@ import ILeanSafeAutonomyCBF
 | 适用限制 | 这是点态判据，未断言全时域存在可行轨迹。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
+<a id="con-011"></a>
+
+### CON-011 · 仿射约束允许集的闭性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Closedness of an affine half-space |
+| 来源 | [原书式 (2.21)](BookMap.md#step-7) 的项目引理，印刷第 16 页 |
+| 数学假设 | 输入属于实赋范空间，约束形如 $L(u)\le b$，$L$ 连续线性。 |
+| 数学结论 | 该行的允许输入集是闭集。 |
+| Lean 声明 | [`SafeAutonomyCBF.AffineConstraint.isClosed_inputs`](../ILeanSafeAutonomyCBF/Constraints/InputGeometry.lean#L22) |
+| 适用限制 | 闭性不保证有界或非空。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="con-012"></a>
+
+### CON-012 · 仿射约束允许集的凸性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Convexity of an affine half-space |
+| 来源 | [原书式 (2.21)](BookMap.md#step-7) 的项目引理，印刷第 16 页 |
+| 数学假设 | 固定连续线性泛函 $L$ 与标量上界 $b$。 |
+| 数学结论 | $L(u)\le b$ 的解集是凸集。 |
+| Lean 声明 | [`SafeAutonomyCBF.AffineConstraint.convex_inputs`](../ILeanSafeAutonomyCBF/Constraints/InputGeometry.lean#L26) |
+| 适用限制 | 只描述约束几何，不涉及目标函数。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="con-013"></a>
+
+### CON-013 · 分量输入盒的凸性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Convexity of coordinate boxes |
+| 来源 | [原书式 (2.21)](BookMap.md#step-7) 的项目引理，印刷第 16 页 |
+| 数学假设 | 每个坐标都是连续线性泛函，按坐标同时施加上下界。 |
+| 数学结论 | 输入盒是凸集。 |
+| Lean 声明 | [`SafeAutonomyCBF.InputBox.convex_inputs`](../ILeanSafeAutonomyCBF/Constraints/InputGeometry.lean#L30) |
+| 适用限制 | 允许空盒，也允许无穷多个坐标。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="con-014"></a>
+
+### CON-014 · 标量输入盒的紧性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Compactness of scalar boxes |
+| 来源 | [原书式 (2.21)](BookMap.md#step-7) 的项目引理，印刷第 16 页 |
+| 数学假设 | 标量上下界均为实数。 |
+| 数学结论 | `InputBox.scalar` 的允许集紧。 |
+| Lean 声明 | [`SafeAutonomyCBF.InputBox.isCompact_scalar`](../ILeanSafeAutonomyCBF/Constraints/InputGeometry.lean#L36) |
+| 适用限制 | 下界大于上界时得到空紧集。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="con-015"></a>
+
+### CON-015 · 欧氏输入盒的紧性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Compactness of Euclidean boxes |
+| 来源 | [原书式 (2.21)](BookMap.md#step-7) 的项目引理，印刷第 16 页 |
+| 数学假设 | 有限指标集，标准欧氏坐标，逐分量实数上下界。 |
+| 数学结论 | `InputBox.euclidean` 的允许集紧。 |
+| Lean 声明 | [`SafeAutonomyCBF.InputBox.isCompact_euclidean`](../ILeanSafeAutonomyCBF/Constraints/InputGeometry.lean#L41) |
+| 适用限制 | 任意线性坐标可能忽略某些方向，不能对一般 `InputBox` 直接使用。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
 ## 有限时域最优控制与可行性
 
 以下条目采用[式 (2.17)–(2.20) 的约束与解概念](Assumptions.md#ocp)。`Feasible` 检查给定轨迹，`IsFeasible` 量化轨迹的存在，`IsOptimal` 还要求代价可积并在可积的可行域上取得最小值。
@@ -654,6 +731,336 @@ import ILeanSafeAutonomyCBF
 | 数学结论 | 式 (2.20) 可行当且仅当原问题存在一对可行的 $(x,u)$，其实际输入在整个区间上满足 CBF 不等式。 |
 | Lean 声明 | [`SafeAutonomyCBF.OCP.CBFData.isFeasible_iff_exists_safe_path`](../ILeanSafeAutonomyCBF/OptimalControl/Feasibility.lean#L52) |
 | 适用限制 | 须由同一轨迹和控制实现。此处只研究约束可行性。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+## 逐点优化与最优松弛
+
+以下条目对一般逐点问题使用 $R(u)$ 表示软约束左端，要求 $\delta\ge R(u)$。控制代价与 $p\delta^2$ 的和为完整代价。具体用法见[式 (2.21) 调用示例](LibraryUsage.md#pointwise)。
+
+<a id="opt-001"></a>
+
+### OPT-001 · 平方控制代价与松弛罚项的连续性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Continuity of the weighted squared cost |
+| 来源 | [原书式 (2.21)](BookMap.md#step-7) 的项目引理，印刷第 16 页 |
+| 数学假设 | 输入属于赋范加法群，$p$ 为实数。 |
+| 数学结论 | $(u,\delta)\mapsto\lVert u\rVert^2+p\delta^2$ 连续。 |
+| Lean 声明 | [`SafeAutonomyCBF.continuous_quadraticCost`](../ILeanSafeAutonomyCBF/Optimization/QuadraticCost.lean#L22) |
+| 适用限制 | 没有要求 $p$ 非负，也未推出凸性。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="opt-002"></a>
+
+### OPT-002 · 非负权重下的联合凸性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Convexity of the weighted squared cost |
+| 来源 | [原书式 (2.21)](BookMap.md#step-7) 的项目引理，印刷第 16 页 |
+| 数学假设 | 输入属于实内积空间，$p\ge0$。 |
+| 数学结论 | $\lVert u\rVert^2+p\delta^2$ 在整个决策空间上凸。 |
+| Lean 声明 | [`SafeAutonomyCBF.convexOn_quadraticCost`](../ILeanSafeAutonomyCBF/Optimization/QuadraticCost.lean#L42) |
+| 适用限制 | $p=0$ 时目标无法区分同一输入的不同松弛量。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="opt-003"></a>
+
+### OPT-003 · 正权重下的联合严格凸性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Strict convexity of the weighted squared cost |
+| 来源 | [原书式 (2.21)](BookMap.md#step-7) 的项目引理，印刷第 16 页 |
+| 数学假设 | 输入属于实内积空间，$p>0$。 |
+| 数学结论 | $\lVert u\rVert^2+p\delta^2$ 关于整个决策对严格凸。 |
+| Lean 声明 | [`SafeAutonomyCBF.strictConvexOn_quadraticCost`](../ILeanSafeAutonomyCBF/Optimization/QuadraticCost.lean#L52) |
+| 适用限制 | 给出唯一性还需凸可行域与最优解的存在。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="opt-004"></a>
+
+### OPT-004 · 平方范数的二次型表示
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Quadratic representation of the squared norm |
+| 来源 | [原书式 (2.21)](BookMap.md#step-7) 的项目引理，印刷第 16 页 |
+| 数学假设 | 实内积空间。 |
+| 数学结论 | $\lVert u\rVert^2$ 满足 `IsQuadraticObjective`，可取内积为双线性型。 |
+| Lean 声明 | [`SafeAutonomyCBF.isQuadraticObjective_norm_sq`](../ILeanSafeAutonomyCBF/Optimization/QuadraticProgram.lean#L33) |
+| 适用限制 | 任意赋范空间不一定有此表示。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="opt-005"></a>
+
+### OPT-005 · 固定输入的松弛消去
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Slack elimination for a fixed input |
+| 来源 | [原书式 (2.21)](BookMap.md#step-7) 的项目引理，印刷第 16 页 |
+| 数学假设 | 给定 `PointProblem` 和输入 $u$，松弛仅有下界 $\delta\ge R(u)$。 |
+| 数学结论 | 存在可行松弛当且仅当 $u$ 属于硬约束输入集。 |
+| Lean 声明 | [`SafeAutonomyCBF.PointProblem.exists_slack_iff`](../ILeanSafeAutonomyCBF/Optimization/QuadraticProgram.lean#L80) |
+| 适用限制 | 未限制松弛上界，未处理跨时刻耦合。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="opt-006"></a>
+
+### OPT-006 · 逐点问题的非空判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Nonemptiness via the hard input set |
+| 来源 | [原书式 (2.21)](BookMap.md#step-7) 的项目引理，印刷第 16 页 |
+| 数学假设 | 单条可自由松弛的不等式。 |
+| 数学结论 | 存在可行决策对当且仅当硬约束输入集非空。 |
+| Lean 声明 | [`SafeAutonomyCBF.PointProblem.isFeasible_iff`](../ILeanSafeAutonomyCBF/Optimization/QuadraticProgram.lean#L84) |
+| 适用限制 | 没有断言最小值能取到。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="opt-007"></a>
+
+### OPT-007 · 固定输入时的最小代价
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Minimum cost at fixed input |
+| 来源 | [原书式 (2.21)](BookMap.md#step-7) 的项目引理，印刷第 16 页 |
+| 数学假设 | $p\ge0$，$\delta\ge R(u)$。 |
+| 数学结论 | 取 $\delta_*(u)=\max(0,R(u))$ 后的代价不大于给定松弛下的代价。 |
+| Lean 声明 | [`SafeAutonomyCBF.PointProblem.reducedCost_le`](../ILeanSafeAutonomyCBF/Optimization/QuadraticProgram.lean#L92) |
+| 适用限制 | 比较固定输入的松弛代价，未要求输入本身可行。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="opt-008"></a>
+
+### OPT-008 · 正权重下最优松弛的唯一性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Unique best slack at positive weight |
+| 来源 | [原书式 (2.21)](BookMap.md#step-7) 的项目引理，印刷第 16 页 |
+| 数学假设 | $p>0$，$\delta\ge R(u)$。 |
+| 数学结论 | 原代价等于消去松弛后的代价，当且仅当 $\delta=\max(0,R(u))$。 |
+| Lean 声明 | [`SafeAutonomyCBF.PointProblem.cost_eq_reducedCost_iff`](../ILeanSafeAutonomyCBF/Optimization/QuadraticProgram.lean#L101) |
+| 适用限制 | $p=0$ 时所有满足下界的松弛给出相同代价。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="opt-009"></a>
+
+### OPT-009 · 消去松弛后的全局最优性判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Global optimality via the reduced objective |
+| 来源 | [原书式 (2.21)](BookMap.md#step-7) 的项目引理，印刷第 16 页 |
+| 数学假设 | $p\ge0$，将候选决策的松弛选为 `bestSlack`。 |
+| 数学结论 | 候选决策全局最优当且仅当 $u$ 满足硬约束且在硬约束集上最小化 `reducedCost`。 |
+| Lean 声明 | [`SafeAutonomyCBF.PointProblem.isOptimal_bestSlack_iff`](../ILeanSafeAutonomyCBF/Optimization/QuadraticProgram.lean#L115) |
+| 适用限制 | 零权重时还可能有其他最优松弛。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="opt-010"></a>
+
+### OPT-010 · 最优决策的松弛公式
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Slack formula at any optimum |
+| 来源 | [原书式 (2.21)](BookMap.md#step-7) 的项目引理，印刷第 16 页 |
+| 数学假设 | 决策对全局最优且 $p>0$。 |
+| 数学结论 | 该对的第二个分量必为 $\max(0,R(u))$。 |
+| Lean 声明 | [`SafeAutonomyCBF.PointProblem.IsOptimal.slack`](../ILeanSafeAutonomyCBF/Optimization/QuadraticProgram.lean#L126) |
+| 适用限制 | 没有断言最优输入唯一。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="opt-011"></a>
+
+### OPT-011 · 紧硬约束集上的最优解存在性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Attainment on a compact hard input set |
+| 来源 | [原书式 (2.21)](BookMap.md#step-7) 的项目引理，印刷第 16 页 |
+| 数学假设 | 问题可行，硬约束输入集紧，控制代价和残差在该集上连续，$p\ge0$。 |
+| 数学结论 | 完整决策对存在全局最优解。 |
+| Lean 声明 | [`SafeAutonomyCBF.PointProblem.hasOptimum_of_compact`](../ILeanSafeAutonomyCBF/Optimization/QuadraticProgram.lean#L132) |
+| 适用限制 | 使用消元后的紧集。原决策域向正松弛方向无界。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="opt-012"></a>
+
+### OPT-012 · 严格凸性给出最优解唯一性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Uniqueness under strict convexity |
+| 来源 | [原书式 (2.21)](BookMap.md#step-7) 的项目引理，印刷第 16 页 |
+| 数学假设 | 已有最优解，且代价在完整可行集上满足 `StrictConvexOn`，其中包含可行集凸性。 |
+| 数学结论 | 全局最优决策对唯一。 |
+| Lean 声明 | [`SafeAutonomyCBF.PointProblem.HasOptimum.unique_of_strictConvexOn`](../ILeanSafeAutonomyCBF/Optimization/QuadraticProgram.lean#L141) |
+| 适用限制 | 不从严格凸性推断存在性。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="opt-013"></a>
+
+### OPT-013 · 加入平方松弛罚项保持二次结构
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Quadraticity after adding a squared slack penalty |
+| 来源 | [原书式 (2.21)](BookMap.md#step-7) 的项目引理，印刷第 16 页 |
+| 数学假设 | 控制代价可写成连续双线性型的对角值、线性项与常数之和。 |
+| 数学结论 | 加上 $p\delta^2$ 后的联合目标仍满足 `IsQuadraticObjective`。 |
+| Lean 声明 | [`SafeAutonomyCBF.PointProblem.quadratic_cost`](../ILeanSafeAutonomyCBF/Optimization/QuadraticProgram.lean#L158) |
+| 适用限制 | 二次表示本身没有给出正定性或凸性。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+## CBF 与 CLF 的逐点优化
+
+以下结果固定状态 $x$，详见[假设、正例与反例](Assumptions.md#pointwise)。`IsQuadraticProgram` 要求有限维决策、二次目标和有限个仿射约束。
+
+<a id="qp-001"></a>
+
+### QP-001 · 式 (2.21) 的同一输入判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Shared input criterion for Equation (2.21) |
+| 来源 | [原书式 (2.21)](BookMap.md#step-7) 的项目推论，印刷第 16 页 |
+| 数学假设 | 固定状态 $x$ 和决策对 $(u,\delta)$。 |
+| 数学结论 | 该对可行当且仅当同一 $u$ 满足输入盒、硬 CBF 行和带 $\delta$ 的 CLF 行。 |
+| Lean 声明 | [`SafeAutonomyCBF.OCP.CBFData.pointwise_feasible_iff`](../ILeanSafeAutonomyCBF/Synthesis/CBFQP.lean#L34) |
+| 适用限制 | 只检查给定状态，不保证后续可行。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="qp-002"></a>
+
+### QP-002 · CBF 硬约束决定逐点可行性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Pointwise feasibility via safe inputs |
+| 来源 | [原书式 (2.21)](BookMap.md#step-7) 的项目推论，印刷第 16 页 |
+| 数学假设 | 固定状态，CLF 松弛为无上界的实变量。 |
+| 数学结论 | 式 (2.21) 可行当且仅当 `safeInputs` 非空。 |
+| Lean 声明 | [`SafeAutonomyCBF.OCP.CBFData.pointwise_isFeasible_iff`](../ILeanSafeAutonomyCBF/Synthesis/CBFQP.lean#L42) |
+| 适用限制 | 改变松弛范围或引入额外耦合后需重证。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="qp-003"></a>
+
+### QP-003 · 从全程轨迹提取逐点可行决策
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | A pointwise decision from an OCP-CBF path |
+| 来源 | [原书式 (2.21)](BookMap.md#step-7) 的项目推论，印刷第 16 页 |
+| 数学假设 | 式 (2.20) 有给定可行三元组，$t\in[0,T]$。 |
+| 数学结论 | 在实际状态 $x(t)$ 处，$(u(t),\delta(t))$ 满足式 (2.21) 的约束。 |
+| Lean 声明 | [`SafeAutonomyCBF.OCP.CBFData.Feasible.pointwise_feasible`](../ILeanSafeAutonomyCBF/Synthesis/CBFQP.lean#L48) |
+| 适用限制 | 未推断逐点最优，反向还需轨迹满足动力学。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="qp-004"></a>
+
+### QP-004 · 逐点决策与公共输入集的等价性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Pointwise decision and joint input membership |
+| 来源 | [原书式 (2.21)](BookMap.md#step-7) 的项目推论，印刷第 16 页 |
+| 数学假设 | 固定状态、输入和该决策自己的松弛量。 |
+| 数学结论 | 决策对可行当且仅当 $u$ 属于相应的 `barrierInputs`。 |
+| Lean 声明 | [`SafeAutonomyCBF.OCP.CBFData.pointwise_mem_iff`](../ILeanSafeAutonomyCBF/Synthesis/CBFQP.lean#L54) |
+| 适用限制 | 固定松弛后才能直接使用这个输入集合。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="qp-005"></a>
+
+### QP-005 · 完整决策对的仿射行表示
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Affine rows in the joint decision |
+| 来源 | [原书式 (2.21)](BookMap.md#step-7) 的项目推论，印刷第 16 页 |
+| 数学假设 | 固定状态，用 `Option ι × Bool` 索引每个输入坐标的两条界及两条控制约束。 |
+| 数学结论 | 可行集等于所有仿射行的交集。CLF 行中松弛系数为 $-1$。 |
+| Lean 声明 | [`SafeAutonomyCBF.OCP.CBFData.pointwise_feasibleSet_eq`](../ILeanSafeAutonomyCBF/Synthesis/CBFQP.lean#L74) |
+| 适用限制 | 当坐标指标无限时可能需要无穷多行。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="qp-006"></a>
+
+### QP-006 · 式 (2.21) 可行域的凸性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Convexity of the decision set |
+| 来源 | [原书式 (2.21)](BookMap.md#step-7) 的项目推论，印刷第 16 页 |
+| 数学假设 | 输入盒和两条控制约束在同一固定状态求值。 |
+| 数学结论 | 所有可行决策对组成凸集。 |
+| Lean 声明 | [`SafeAutonomyCBF.OCP.CBFData.pointwise_convex`](../ILeanSafeAutonomyCBF/Synthesis/CBFQP.lean#L99) |
+| 适用限制 | 可行集可为空，目标函数可能非凸。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="qp-007"></a>
+
+### QP-007 · 有限维二次规划判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Finite quadratic program representation |
+| 来源 | [原书式 (2.21)](BookMap.md#step-7) 的项目推论，印刷第 16 页 |
+| 数学假设 | 输入空间有限维、坐标指标有限，$u\mapsto\mathcal C(\lVert u\rVert)$ 为二次目标。 |
+| 数学结论 | 式 (2.21) 具有二次目标和一组有限的完整仿射约束。 |
+| Lean 声明 | [`SafeAutonomyCBF.OCP.CBFData.pointwise_isQP`](../ILeanSafeAutonomyCBF/Synthesis/CBFQP.lean#L104) |
+| 适用限制 | 一般严格递增函数并不具备二次表示。凸性另证。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="qp-008"></a>
+
+### QP-008 · 紧输入盒下由 CBF 证书得到可行点
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Feasible decision from a CBF on a compact box |
+| 来源 | [原书式 (2.21)](BookMap.md#step-7) 的项目推论，印刷第 16 页 |
+| 数学假设 | 输入盒紧，给定 $b,\alpha$ 满足定义 2.3，$x$ 属于安全集。 |
+| 数学结论 | 式 (2.21) 在 $x$ 处可行。连续的 CBF 左端在盒中取得最大值。 |
+| Lean 声明 | [`SafeAutonomyCBF.OCP.CBFData.pointwise_isFeasible_of_cbf`](../ILeanSafeAutonomyCBF/Synthesis/CBFQP.lean#L112) |
+| 适用限制 | 只提供逐点存在性，不提供正则反馈或全程解。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="qp-009"></a>
+
+### QP-009 · 式 (2.21) 的最优解存在性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Existence of a pointwise CBF optimizer |
+| 来源 | [原书式 (2.21)](BookMap.md#step-7) 的项目推论，印刷第 16 页 |
+| 数学假设 | 输入盒紧，当前状态问题可行，$u\mapsto\mathcal C(\lVert u\rVert)$ 连续。 |
+| 数学结论 | 存在使式 (2.21) 的代价最小的决策对。 |
+| Lean 声明 | [`SafeAutonomyCBF.OCP.CBFData.pointwise_hasOptimum`](../ILeanSafeAutonomyCBF/Synthesis/CBFQP.lean#L129) |
+| 适用限制 | 严格递增不能替代连续性，见[跳跃代价反例](Assumptions.md#pointwise)。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="qp-010"></a>
+
+### QP-010 · 平方控制代价下的唯一最优决策
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Unique optimizer for squared input effort |
+| 来源 | [原书式 (2.21)](BookMap.md#step-7) 的项目推论，印刷第 16 页 |
+| 数学假设 | 实内积输入空间，输入盒紧，当前状态问题可行，控制代价为 $\lVert u\rVert^2$，$p_t>0$。 |
+| 数学结论 | 式 (2.21) 存在唯一的全局最优决策对。 |
+| Lean 声明 | [`SafeAutonomyCBF.OCP.CBFData.pointwise_hasUniqueOptimum`](../ILeanSafeAutonomyCBF/Synthesis/CBFQP.lean#L143) |
+| 适用限制 | 这里固定状态。未证明最优反馈关于状态连续或 Lipschitz。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
 <a id="maintenance"></a>
