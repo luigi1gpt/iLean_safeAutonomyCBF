@@ -16,7 +16,7 @@
 | 每个安全初值都有全局安全解吗？ | 对已有解的安全结论，配合[前向完备性](../ILeanSafeAutonomyCBF/Dynamics/Trajectory.lean)，可用 [`IsForwardInvariant.exists_safe_solution`](../ILeanSafeAutonomyCBF/Invariance/Basic.lean) 得到存在性。 |
 | 各条约束分别可行，是否就有共同输入？ | [点态联合可行性](#joint)给出共同输入判据并证明单向推论。[两行反例](../Tests/Counterexamples/JointFeasibility.lean)否定逆命题。 |
 | OCP-CBF 轨迹何时满足原安全约束？ | [有限时域调用](#ocp)给出同一轨迹的转移条件，另见[问题可行性的充要条件](TheoremIndex.md#ocp-009)。 |
-| 二次规划（QP）是否始终可行，采样间是否安全？ | [路线 7](BookMap.md#step-7) 的 QP 与分段执行、[路线 9](BookMap.md#step-9) 的递归可行性尚待形式化。 |
+| 逐点优化问题是否有唯一解？ | [式 (2.21) 的调用示例](#pointwise)给出可行性和唯一最优决策的充分条件。[路线 7](BookMap.md#step-7) 的采样间安全、[路线 9](BookMap.md#step-9) 的递归可行性尚待形式化。 |
 | 能否直接验证 HOCBF 或 AdaCBF？ | 一般高阶与自适应定理仍在[路线 8](BookMap.md#step-8) 和[路线 10](BookMap.md#step-10)中。现阶段可以复用已有基础定义与引理。 |
 
 最新验收状态见 [README 进度表](../README.md#形式化路线)，各个版本的量词、解的存在性和适用限制见[假设与反例记录](Assumptions.md)。下文用一个完整例子说明怎样把安全性、稳定性和解的存在性用于同一条闭环轨迹。
@@ -102,6 +102,38 @@ example (h : P.Feasible x u)
 第一段证明保留同一状态和输入。若手中只有 `h : D.IsFeasible`，则 `h.toOCP h₀ hα` 给出 `P.IsFeasible`。第二段从一条已知的安全轨迹出发，还需要这条轨迹的实际控制满足全程 CBF 不等式。`exists_slack_iff` 构造一个满足要求的松弛函数。
 
 若目标是证明最优性，还要验证 `CostIntegrable` 并与所有可积的可行候选比较。参见[非零目标的完整证明](../Tests/OptimalControl.lean)、[逐时提取共同输入](TheoremIndex.md#ocp-005)和[反例六至九](Assumptions.md#ocp)。
+
+<a id="pointwise"></a>
+
+### 在当前状态处判断式 (2.21) 是否有唯一解
+
+开发版的 `D.pointwise x` 复用有限时域问题的输入盒、控制代价、权重和 CBF、CLF 数据。单独导入 `ILeanSafeAutonomyCBF.Synthesis.CBFQP` 也可以调用下列结果。`v0.1.0` 尚未包含这一模块。
+
+```lean
+import ILeanSafeAutonomyCBF
+
+open SafeAutonomyCBF
+
+variable {P : OCP ℝ ℝ Unit} (D : P.CBFData) (x : ℝ)
+
+example (hu : (P.sys.safeInputs P.b D.α x).Nonempty) :
+    (D.pointwise x).IsFeasible :=
+  (D.pointwise_isFeasible_iff x).mpr hu
+
+example {z : ℝ × ℝ} (h : (D.pointwise x).IsOptimal z) (hp : 0 < P.weight) :
+    z.2 = max 0 (P.sys.clfValue D.V D.ε x z.1) :=
+  h.slack hp
+
+example (hbox : IsCompact P.box.inputs) (hb : P.sys.IsCBFWith P.b D.α)
+    (hx : x ∈ safeSet P.b) (hp : 0 < P.weight)
+    (hsq : ∀ u : ℝ, P.running ‖u‖ = ‖u‖ ^ 2) :
+    (D.pointwise x).HasUniqueOptimum :=
+  D.pointwise_hasUniqueOptimum x hbox (D.pointwise_isFeasible_of_cbf x hbox hb hx) hp hsq
+```
+
+第一例用一个满足输入界和 CBF 行的输入证明逐点可行。第二例从最优决策提取松弛量。第三例先利用紧性把定义 2.3 中的上确界转成可行输入，再结合平方控制代价和正权重证明唯一性。标量输入盒可用 `InputBox.isCompact_scalar`，有限维欧氏盒可用 `InputBox.isCompact_euclidean`。
+
+若只知道控制代价连续，使用 [`pointwise_hasOptimum`](TheoremIndex.md#qp-009) 证明存在性。若已知式 (2.20) 的可行轨迹 `h`，用 `h.pointwise_feasible ht` 取得区间内时刻 `ht` 对应的可行点。验证最优性仍须比较代价，见[单积分器的推导](../Tests/Pointwise.lean)与[三种反例](../Tests/Counterexamples/Pointwise.lean)。
 
 <a id="research"></a>
 

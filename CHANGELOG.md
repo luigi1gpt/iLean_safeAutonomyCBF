@@ -8,6 +8,9 @@
 - 形式化[有限时域 OCP 与 OCP-CBF](docs/Assumptions.md#ocp)，覆盖式 (2.17)–(2.20)。分别定义约束可行性、代价可积性和最小值的取得，增加[非零目标的最优性测试](Tests/OptimalControl.lean)。
 - 证明自由松弛的消去、带条件的可行性蕴涵与全程判据，登记 `FND-005`、`CON-005` 至 `CON-010`、`OCP-001` 至 `OCP-009`。用[输入冲突](Tests/Counterexamples/OCP.lean)、[有限时间逃逸](Tests/Counterexamples/FiniteEscape.lean)、[负值延拓和不安全初值](Tests/Counterexamples/CBFExtension.lean)检验四种推断。
 
+- 形式化[式 (2.21) 的逐点优化](docs/Assumptions.md#pointwise)，证明硬约束可行性判据、仿射行表示、最优松弛公式以及最优决策存在与唯一的充分条件。登记 `CON-011` 至 `CON-015`、`OPT-001` 至 `OPT-013` 和 `QP-001` 至 `QP-010`。
+- 用[单积分器](Tests/Pointwise.lean)验证解析最优决策和代价。[三个反例](Tests/Counterexamples/Pointwise.lean)覆盖硬约束冲突、零松弛权重下的多解和严格递增但不取最小值的跳跃代价。
+
 ## v0.1.0 · 2026-12-15
 
 首个基础理论库版本。Lean 4 与 Mathlib 均锁定在 `v4.37.0-rc2`。使用 `import ILeanSafeAutonomyCBF` 访问公开结果。
