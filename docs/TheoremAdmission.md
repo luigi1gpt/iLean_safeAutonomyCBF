@@ -121,7 +121,7 @@ lean --run scripts/Roadmap.lean --check
 2. **公理依赖。** `lake test` 随后运行[公理检查程序](../scripts/CheckAxioms.lean)，对总入口、主库各模块、示例与测试的声明逐一调用 `Lean.collectAxioms`，包括私有声明。发现 `sorryAx` 或其他未获准的公理时，程序报告模块、声明与公理名，并以失败状态退出。
 3. **公开接口与编号历史。** `lake test` 核对[索引](TheoremIndex.md)覆盖、唯一性与源码行号，在只导入主库总入口的公开环境中查询所有声明，再[重放历史](../scripts/TheoremHistory.lean)并比较编号、名称和类型指纹。核查命题变化后再填写修订理由，特别注意同名定义的含义变化可能不改变指纹。翻译、来源、量词、结论和适用限制仍需人工核对。
 4. **内核重放。** 三条 `leanchecker` 命令按模块名前缀分别重放主库、示例和测试的编译结果。若删除或移动过文件，可按[本地验证说明](../README.md#本地验证)清理本项目的旧编译产物后重新构建。
-5. **路线同步。** 最后一条命令检查 [README 进度表](../README.md#形式化路线)与[原书清单](BookMap.md#update)的一致性。进度变更时，先在清单写明声明名、源码链接与必要的假设说明，运行 `lean --run scripts/Roadmap.lean` 刷新表格，再运行带 `--check` 的命令。[进度脚本](../scripts/Roadmap.lean)核对清单结构与已勾选项的 Lean 文件路径，声明类型和调用方式由 Lean 测试检验。
+5. **路线同步。** 最后一条命令检查 [README 进度表](../README.md#形式化路线)与[原书清单](BookMap.md#update)的一致性。进度变更时，先在清单写明声明名、源码链接与必要的假设说明，运行 `lean --run scripts/Roadmap.lean` 刷新表格，再运行带 `--check` 的命令。[进度脚本](../scripts/Roadmap.lean)核对清单结构与已勾选项的 Lean 文件路径。按[链接复核方法](BookMap.md#evidence)逐项核对源码行、声明名和引用的定理编号。匿名测试链接到实际 `example` 行，注明调用的具名声明。声明类型和调用方式由 Lean 测试检验。
 6. **下游复用。** 按 [README 的独立下游验证](../README.md#独立下游验证)构建并重放 [Tank](../integration/Downstream/Tank.lean)。发布时按[发布预检流程](Release.md)核对[版本记录](../CHANGELOG.md)、编号历史和默认分支完整提交号。保留已写入的开发版历史。预检通过后才可另行在同一提交上建立对应标签。
 
 检查程序的 `unsafe def main` 用于加载模块及 Lean 的公理依赖缓存。主库、示例与测试均不导入该程序。公理审查核对证明依赖，内核重放检验声明本身。

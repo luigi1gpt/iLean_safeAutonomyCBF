@@ -65,7 +65,7 @@
 
 | 原书对象 | 页码 | 用途 · 类别 | 已有 Lean 版本与调用边界 |
 | --- | --- | --- | --- |
-| 定义 2.1 | 11 / 28 | 核心 · A | [`IsClassK`、`IsExtendedClassK`](../ILeanSafeAutonomyCBF/Foundations/ClassK.lean#L22)。普通类在 $[0,a)$ 上 Lipschitz、严格递增且零点取零。扩展类在 $[-b,a)$ 上严格递增且零点取零。[FND-001](TheoremIndex.md#fnd-001) 限制为普通类时另需 Lipschitz 界。 |
+| 定义 2.1 | 11 / 28 | 核心 · A | [`IsClassK`](../ILeanSafeAutonomyCBF/Foundations/ClassK.lean#L22) 与 [`IsExtendedClassK`](../ILeanSafeAutonomyCBF/Foundations/ClassK.lean#L27) 均使用含零区间。普通类在 $[0,a)$ 上 Lipschitz、严格递增且零点取零。扩展类在 $[-b,a)$ 上严格递增且零点取零。[FND-001](TheoremIndex.md#fnd-001) 限制为普通类时另需 Lipschitz 界。一般集合上的 `ClassKOn` 见[零点条件](Assumptions.md#class-k-zero)。 |
 | 定义 2.2 | 11 / 28 | 核心 · B | [`IsForwardInvariant`](../ILeanSafeAutonomyCBF/Invariance/Basic.lean#L16) 对固定向量场的每条已有全局解量化。安全初值有全局安全解还需完备性，见 [INV-001](TheoremIndex.md#inv-001)。有限区间解另用 [`IsForwardInvariantOn`](../ILeanSafeAutonomyCBF/Invariance/Interval.lean#L22)。 |
 | 定义 2.3 | 11 / 28 | 核心 · C | [`IsCBFWith`、`IsCBF`](../ILeanSafeAutonomyCBF/CBF/Basic.lean#L47) 区分固定与存在量化的 $\alpha$。要求 $b$ 为 $C^1$、K 类定义域覆盖安全值域、式 (2.13) 在安全集成立及零水平点 $L_gb\ne0$。可使用非负半轴。完整证书和安全输入集为空可以同时成立，见[证书测试](../Tests/Counterexamples/Unattained.lean#L95)。 |
 | 定理 2.1 | 13 / 30 | 核心 · B | [CBF-001](TheoremIndex.md#cbf-001) 要求时间与状态联合局部 Lipschitz 的反馈，[CBF-002](TheoremIndex.md#cbf-002) 要求非负半轴上 Lipschitz 的时间输入。二者均在每个非负时刻、每个安全状态检查实际输入属于允许集并满足行约束。 |

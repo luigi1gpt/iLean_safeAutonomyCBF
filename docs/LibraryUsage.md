@@ -31,7 +31,7 @@
 
 ## 一、直接调用已有定理
 
-在本仓库根目录运行 `lake build` 即可构建主库。完整检查见[本地验证说明](../README.md#本地验证)。若在独立项目中使用，先按[跨项目使用](#package)配置 `v0.1.0` 依赖。
+在本仓库根目录运行 `lake build` 即可构建主库。完整检查见[本地验证说明](../README.md#本地验证)。若在独立项目中使用，先按[跨项目使用](#package)选择依赖版本。下列三条查询可用 `v0.1.0` 复现。第 2.5 节及后续整改新增的结果请使用 [P2 检查点](#public-dependency)。
 
 在 Lean 文件中导入总入口，查询所需定理的类型。
 
@@ -461,15 +461,32 @@ Lean 检查形式化模型下的数学推断。MATLAB、Simulink 或 Python 可�
 | [Lean 总入口](../ILeanSafeAutonomyCBF.lean) | `ILeanSafeAutonomyCBF` |
 | 公共声明的命名空间 | `SafeAutonomyCBF` |
 
-### 1. 在下游项目中引用 v0.1.0
+<a id="public-dependency"></a>
 
-本仓库为私有仓库。通过 Git 获取依赖的开发者和持续集成环境都需要仓库读取权限。`v0.1.0` 使用 [Lean 工具链](../lean-toolchain) `leanprover/lean4:v4.37.0-rc2` 和 Mathlib `v4.37.0-rc2`。请核对下游项目的工具链和直接依赖的 Mathlib 版本，再将以下配置加入下游项目的 `lakefile.toml`。
+### 1. 通过 HTTPS 引用公开仓库
+
+**读取依赖**　[本仓库](https://github.com/luigi1gpt/iLean_safeAutonomyCBF)已公开。个人和下游 CI 可通过下方的 HTTPS 地址匿名拉取源码和标签，无需协作者权限或 GitHub 令牌。请勿在地址中写入凭据。参见 [GitHub 的仓库可见性说明](https://docs.github.com/en/repositories/creating-and-managing-repositories/about-repositories#about-repository-visibility)。
+
+**写入上游**　推送到本仓库仍需身份验证和[相应的写入权限](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/repository-access-and-collaboration/permission-levels-for-a-personal-account-repository)。`master` 受[分支保护](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches)，本项目通过 PR 和 CI 合并变更。正式标签和 Release 由获授权的维护者按[发布流程](Release.md)另行创建。
+
+| 需要复现的内容 | 下游 `rev` | 解析后的提交 |
+| --- | --- | --- |
+| 首发版的 23 条公开定理与引理，包括定理 2.1、2.2 和[组合证明](../Examples/SafeAndConvergent.lean)所用的结论 | `"v0.1.0"` | [`b2a4970`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/b2a4970ccb94db99be8af383ce5040413f3b1093) |
+| 第 2 章 P2 检查点的 155 条公开定理与引理，包括第 2.5 节及[采样水箱](#tank-sampled)所用的接口 | 下方的完整提交号 | [`5f10594`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/5f1059484325c9cfd6cbd50758763903ee080710) |
+
+这两个版本使用相同的 [Lean 工具链](../lean-toolchain) `leanprover/lean4:v4.37.0-rc2` 和 Mathlib `v4.37.0-rc2`。先核对下游项目的工具链和直接依赖的 Mathlib 版本。引用首发版时，将以下配置加入下游项目的 `lakefile.toml`。
 
 ```toml
 [[require]]
 name = "iLean_safeAutonomyCBF"
 git = "https://github.com/luigi1gpt/iLean_safeAutonomyCBF.git"
 rev = "v0.1.0"
+```
+
+复现 P2 检查点时，只将上面的 `rev` 一行替换为以下内容。该提交尚未发布为新版本。
+
+```toml
+rev = "5f1059484325c9cfd6cbd50758763903ee080710"
 ```
 
 在**下游项目根目录**解析依赖并构建主库。
@@ -479,7 +496,9 @@ lake update iLean_safeAutonomyCBF
 lake build ILeanSafeAutonomyCBF
 ```
 
-在自己的 Lean 模块中写入 `import ILeanSafeAutonomyCBF`，按[第一节](#reuse)查询并调用公开定理，然后运行下游项目的 `lake build`。总入口不导出 `Examples/` 和 `Tests/` 中的声明。若要复核第二节的组合证明，可把 [SafeAndConvergent.lean](../Examples/SafeAndConvergent.lean) 复制到下游项目根目录，运行 `lake env lean -DwarningAsError=true SafeAndConvergent.lean`。
+在下游的 `lake-manifest.json` 中找到 `iLean_safeAutonomyCBF`，核对 `type` 为 `git`、`url` 与上文相同、`rev` 为所选版本解析出的完整提交号。`v0.1.0` 是附注标签，锁定的是提交 `b2a4970ccb94db99be8af383ce5040413f3b1093`。
+
+在自己的 Lean 模块中写入 `import ILeanSafeAutonomyCBF`，按[第一节](#reuse)查询并调用公开定理，然后运行下游项目的 `lake build`。总入口不导出 `Examples/` 和 `Tests/` 中的声明。若要复核第二节的组合证明，可把[首发版 SafeAndConvergent.lean](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/blob/b2a4970ccb94db99be8af383ce5040413f3b1093/Examples/SafeAndConvergent.lean) 复制到下游项目根目录，运行 `lake env lean -DwarningAsError=true SafeAndConvergent.lean`。
 
 若两个仓库位于同一父目录，联调时可将 `git` 和 `rev` 两行一起换成 `path = "../iLean_safeAutonomyCBF"`。本地路径会使用当前工作区的源码。论文归档时请记录实际使用的提交号，保存 `lean-toolchain` 和 `lake-manifest.json`。
 
@@ -495,6 +514,8 @@ lake build ILeanSafeAutonomyCBF
 <a id="tank-sampled"></a>
 
 ### 3. 用同一水箱验证第 2.5 节的采样控制
+
+在独立项目中复现本节，请按[公开依赖配置](#public-dependency)固定 P2 提交。将[该提交的 Tank.lean](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/blob/5f1059484325c9cfd6cbd50758763903ee080710/integration/Downstream/Tank.lean) 复制到下游根目录，运行 `lake env lean -DwarningAsError=true Tank.lean`。首发版 `v0.1.0` 尚未包含所需的逐点优化和采样接口。
 
 [`Tank.Sampled`](../integration/Downstream/Tank.lean#L70) 仍只导入 `ILeanSafeAutonomyCBF`。设初始水位和目标均为 $1$，每隔一个时间单位重算一次式 (2.21)。取 $V(x)=(x-1)^2$、$\varepsilon=p=1$，逐点最小化 $u^2+\delta^2$。`OCP` 结构提供模型数据，这里只求解采样状态上的逐点问题。
 

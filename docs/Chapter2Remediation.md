@@ -2,7 +2,7 @@
 
 [项目首页](../README.md) · [原书覆盖表](Chapter2Coverage.md) · [形式化路线](BookMap.md#step-1) · [审查报告](第2章_CBF理论库只读审查报告_54b307b.pdf) · [更新规则](#update)
 
-**当前进度为 12 / 15，P1 四项已全部验收，P2 已完成 8 / 8 项。** 已验收 [P2-08 工具链升级与项目发布流程](#p2-08)。下一项是 [P3-01 公开仓库的依赖读取与写入权限说明](#p3-01)。第 2 章原定路线的 19 项验收继续有效，尚余 3 项 P3。
+**当前进度为 15 / 15，P1 已完成 4 / 4 项，P2 已完成 8 / 8 项，P3 已完成 3 / 3 项。** 本轮最后一项 [P3-03 零点条件与注释](#p3-03) 已通过复验。第 2 章原定路线的 19 项验收继续有效。下一步是复审第 2 章并核对发布条件。
 
 原始报告以提交 [54b307b](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/tree/54b307b8b6274b375af181e296288e228df42267) 为基线，随 [PR #7](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/pull/7) 纳入主分支。报告第 3–4 页列出 15 项发现，第 22 页给出复验顺序。以下页码均指审查报告。保留这份历史基线，后续进展写在本清单中。
 
@@ -11,8 +11,8 @@
 | P0 | 0 | 0 | 本轮未发现证明错误或验证流程失效等阻断项 |
 | [P1](#p1) | 4 | 0 | 整章覆盖、边界判据、状态域、解的类型 |
 | [P2](#p2) | 8 | 0 | 数学适用条件、调用测试、发布流程 |
-| [P3](#p3) | 0 | 3 | 说明、索引定位及注释 |
-| **合计** | **12** | **3** | 一项发现只计一次，顺序不按新增定理的数量计算 |
+| [P3](#p3) | 3 | 0 | 说明、索引定位及注释 |
+| **合计** | **15** | **0** | 一项发现只计一次，顺序不按新增定理的数量计算 |
 
 <a id="principles"></a>
 
@@ -195,7 +195,11 @@
 
 **版本核对**　[脚本](../.github/scripts/check_release.py)绑定默认分支完整提交号，核对 Lake 顶层版本、最新正式变更记录、上一正式标签、追加式定理历史和同一提交的主分支推送 CI。以 [`666cdd3`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/666cdd37c00fa3e1db957a0ac7326b7f400af9a1) 为本地复验基线，`v0.1.0` 仍指向 `b2a4970`，23 条历史保持原样，新增的 132 条 `v0.2.0-dev` 事件保留开发标记。Lake 仍为 `0.1.0`，预检拒绝将该提交作为 `v0.2.0` 发布。
 
-**无写权限演练**　[13 项离线测试](../.github/scripts/test_release_check.py)通过。单独改变工具链不会触发发布预检，手动提供工具链版本、旧标签或不一致的项目版本也无法通过。演练覆盖正确候选、错误提交、非祖先标签、旧历史改写、未完成和失败的 CI。已有 [主分支 CI](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/49554359054) 只用于只读核对返回字段。新增的 `release-check-tests` 任务和手动预检尚未在远端运行。本次没有创建或移动任何标签，也没有发布版本。
+**无写权限演练**　[13 项离线测试](../.github/scripts/test_release_check.py)通过。单独改变工具链不会触发发布预检，手动提供工具链版本、旧标签或不一致的项目版本也无法通过。演练覆盖正确候选、错误提交、非祖先标签、旧历史改写、未完成和失败的 CI。
+
+**GitHub 复验（2026-12-15）**　[PR #9](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/pull/9) 完成 P2-01 至 P2-04。[PR #10](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/pull/10) 合入 P2-05 至 P2-08，形成 P2 检查点 [`5f10594`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/5f1059484325c9cfd6cbd50758763903ee080710)。[分支推送](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/49566471347)、[PR](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/49566559119) 和[主分支推送](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/49567630659)的 `build` 与 `release-check-tests` 均成功。[主分支测试日志](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/49567630659/job/152624122870)确认 13 项全部通过。
+
+[手动负向测试](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/49568736726)在同一提交上使用已有标签 `v0.1.0`，日志明确给出 `Tag must be newer than v0.1.0`。该次运行按预期在版本检查处失败，验证了重复标签拦截。另在本地用预检脚本的 `check_ci` 读取 GitHub 实际数据。CI 运行期间，脚本拒绝放行。两项任务通过后，脚本接受了同一提交的成功记录。正式候选版本的完整预检仍需在准备新版本时运行。远端标签及 Release 均保持原样。
 
 **回归**　主库构建、公理审查、155 条公开定理与引理的索引及历史检查通过。共 85 个模块、1,475 个声明通过审查，主库、示例、测试和独立下游 `Tank` 均通过内核重放。主库、工具链、项目版本及定理历史未因本项变动。
 
@@ -205,9 +209,59 @@
 
 | 编号与状态 | 问题与现有证据 | 整改及验收标准 | 新增成果与复验 |
 | --- | --- | --- | --- |
-| <a id="p3-01"></a>P3-01 待处理 | 第 19 页。[跨项目使用说明](LibraryUsage.md#package)仍写私有仓库。 | 按公开读取和受限写入分别说明，验证公开依赖读取路径。 | 待登记文档与读取验证 |
-| <a id="p3-02"></a>P3-02 待处理 | 第 19 页。[路线清单](BookMap.md#update)有 8 项欠缺显式声明名。 | 按审查基线补齐声明或编号，逐项检查定位。说明[路线脚本](../scripts/Roadmap.lean)和[索引检查](../scripts/CheckAxioms.lean)各自覆盖的链接。 | 待登记 8 项定位和链接复验 |
-| <a id="p3-03"></a>P3-03 待处理 | 第 9 页。[ClassKOn](../ILeanSafeAutonomyCBF/Foundations/ClassK.lean#L16) 无条件要求 $\alpha(0)=0$。 | 限定“区间外取值无关”的前提。用 $0\notin D$ 且两函数只在零点不同的情形复核注释。 | 待登记注释与边界复核 |
+| <a id="p3-01"></a>P3-01 已验收 | 第 19 页。审查时的使用说明将已公开的仓库写成私有仓库。 | 按公开读取和受限写入分别说明，验证公开依赖读取路径。 | 已修订[跨项目使用说明](LibraryUsage.md#public-dependency)，通过[两个版本的下游验证](#public-read-verification)。 |
+| <a id="p3-02"></a>P3-02 已验收 | 第 19 页。审查基线中有 8 项只写了成果和文件，缺少显式声明名。 | 按审查基线补齐声明或编号，逐项检查定位。说明路线和索引检查各自覆盖的链接。 | 已完成[逐项复验](#roadmap-verification)，修订[清单更新方法](BookMap.md#evidence)及[本地验证说明](../README.md#本地验证)。 |
+| <a id="p3-03"></a>P3-03 已验收 | 第 9 页。原注释遗漏了 $0\notin D$ 时仍须核对 $\alpha(0)=0$。 | 限定“区间外取值无关”的前提。用 $0\notin D$ 且两函数只在零点不同的情形复核注释。 | 已修正 [`ClassKOn` 注释](../ILeanSafeAutonomyCBF/Foundations/ClassK.lean#L16)，通过[两项 Lean 边界测试](#class-k-verification)。 |
+
+<a id="public-read-verification"></a>
+
+### P3-01 · 公开依赖读取复验（2026-12-15）
+
+在临时下游 Lake 项目中使用空白 Git 用户配置，禁用系统配置、凭据助手和交互登录。先通过 HTTPS 匿名执行 `git ls-remote`，核对主分支、附注标签及其指向的提交。再按[版本选择表](LibraryUsage.md#public-dependency)运行 `lake update iLean_safeAutonomyCBF`，核对下游锁文件的 Git 地址、输入版本、解析提交与实际签出。
+
+| 下游依赖 | 解析与签出 | Lean 4 验证 |
+| --- | --- | --- |
+| 首发标签 `v0.1.0` | [`b2a4970`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/b2a4970ccb94db99be8af383ce5040413f3b1093) | 构建主库，验证[三条定理查询](LibraryUsage.md#reuse)及[组合证明](../Examples/SafeAndConvergent.lean)。 |
+| P2 完整提交号 | [`5f10594`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/5f1059484325c9cfd6cbd50758763903ee080710) | 在同一下游切换版本，重新构建主库，验证三条查询及[水箱示例](../integration/Downstream/Tank.lean)，含 [`Tank.Sampled`](LibraryUsage.md#tank-sampled)。 |
+
+**验证范围**　两个版本均通过。CBF 源码来自公开 Git 依赖，未用本地主库的路径或编译产物。9 个第三方依赖的版本与锁文件一致，构建时复用本机 Mathlib 等依赖缓存。此次验证覆盖匿名获取本库和调用公开接口，未测试无缓存下载所有第三方依赖，也未尝试匿名写入。向上游推送仍需授权，合并遵循主分支保护规则。
+
+<a id="roadmap-verification"></a>
+
+### P3-02 · 路线清单的声明与链接复验（2026-12-15）
+
+按报告第 19 页列出的[基线行号](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/blob/54b307b8b6274b375af181e296288e228df42267/docs/BookMap.md#L29-L92)，用各阶段内的勾选顺序对应现行任务。下表的行号固定指向 `54b307b`。第 2 章的路线清单仍有 19 个验收任务。
+
+| 基线行 | 现行路线与任务 | 核对结果 |
+| ---: | --- | --- |
+| 29 | [第 1 项 · 恒等函数](BookMap.md#step-1) | `id_classKOn` 和 `id_extended` 分别用于[直接构造](../Tests/Chapter2.lean#L18)和[调用限制引理](../Tests/Chapter2.lean#L20)。两行均为匿名 `example`。 |
+| 46 | [第 3 项 · 动力学](BookMap.md#step-3) | `ControlAffineSystem`、`closedLoop`、`lieF`、`lieG` 分别定位到定义。 |
+| 57 | [第 4 项 · 边界与正则性](BookMap.md#step-4) | INV-004 为正则边界充分判据，DYN-001 给出闭环的局部 Lipschitz 性。 |
+| 79 | [第 6 项 · 指数稳定性](BookMap.md#step-6) | 区分反馈版与时间输入版。STAB-001、STAB-002 讨论已有解，STAB-003 另需前向完备性。 |
+| 89 | [第 7 项 · 式 (2.17)–(2.20)](BookMap.md#step-7) | OCP-007 保留同一状态与输入，OCP-008 给出问题层面的可行性蕴涵。 |
+| 90 | [第 7 项 · 式 (2.21)](BookMap.md#step-7) | `PointProblem.Feasible` 与 `PointProblem.IsOptimal` 分开定位，QP-001 要求三项约束共用一个输入。 |
+| 91 | [第 7 项 · 可行反馈](BookMap.md#step-7) | FB-002 给出安全性。FB-007 的跟踪结论还要求有限维、沿解松弛趋零等条件。 |
+| 92 | [第 7 项 · 采样与保持](BookMap.md#step-7) | `safe_period_iff` 位于示例模块，`sampled_not_safe` 位于反例测试，二者的输入范围不同。 |
+
+**复验方法**　用临时检查程序读取 Lean 编译结果中的声明名、模块及声明起始行，核对上述 8 项的 27 个具名源码链接。另查 2 个匿名测试的原文和实际调用，逐一沿 17 个定理编号核对索引锚点、声明全名及源码位置。其余 11 项勾选内容未变。
+
+**检查范围实测**　在临时副本中分别引入错误。将清单中的 Lean 文件改为不存在的路径时，[路线脚本](../scripts/Roadmap.lean)报错。仅改错清单中的行号或定理编号时，路线检查仍通过。将定理索引中 [FND-001](TheoremIndex.md#fnd-001) 的“Lean 声明”链接改为错误行号时，[索引脚本](../scripts/CheckAxioms.lean)拒绝该条目，并指出正确位置为 [`ClassK.lean` 第 30 行](../ILeanSafeAutonomyCBF/Foundations/ClassK.lean#L30)。后续更新仍需按[链接复核方法](BookMap.md#evidence)检查清单与索引是否对应。
+
+**回归**　实际工作区的路线同步、主库构建和 `lake test` 均通过。85 个模块、1,475 个声明通过公理审查，155 条公开定理与引理通过索引、总入口及编号历史检查。主库、示例、测试与独立下游 `Tank` 均通过 Lean 内核重放。
+
+<a id="class-k-verification"></a>
+
+### P3-03 · 一般集合上的零点条件（2026-12-15）
+
+**修正范围**　[`ClassKOn α D`](../ILeanSafeAutonomyCBF/Foundations/ClassK.lean#L16) 的 Lipschitz 性和严格递增性只约束 $D$，第三个字段始终要求 $\alpha(0)=0$。主库仅修正注释，三个字段及其类型保持原样。
+
+**正向验证**　[`classKOn_congr`](../Tests/Chapter2.lean#L111) 证明，若 $\alpha$ 与 $\beta$ 在 $D\cup\{0\}$ 上相等，则 `ClassKOn α D` 与 `ClassKOn β D` 等价。证明沿用相同的 Lipschitz 常数，逐点转移严格递增性，并单独核对零点。
+
+**边界验证**　[`classKOn_zero_outside`](../Tests/Chapter2.lean#L125) 对任意 $0\notin D$ 成立。取 $\alpha(x)=x$，只把零点改为 $\beta(0)=1$，其余位置保持 $\beta(x)=x$。两函数在 $D$ 上相等，均严格递增且满足常数为 $1$ 的 Lipschitz 界。此时 `ClassKOn α D` 成立，`ClassKOn β D` 因零点取值而失败。
+
+**适用范围**　定义 2.1 的普通类和扩展类所用区间均含零，原书结论不受这处注释修正影响。两项证明保存在测试模块中，验证项目的一般谓词，沿用 30 个编号反例和 155 条公开定理与引理。详见[数学假设清单](Assumptions.md#class-k-zero)。
+
+**本地复验**　`lake build`、`lake test` 和路线同步检查通过。公理审查覆盖 85 个模块、1,477 个声明，新增两条均为测试模块私有定理。公开定理的索引、导出和编号历史检查通过。主库、示例、测试与独立下游 `Tank` 均通过 Lean 内核重放。此次验收完成了原报告列出的 15 项整改，整章复审和版本发布条件核对另行进行。
 
 <a id="update"></a>
 

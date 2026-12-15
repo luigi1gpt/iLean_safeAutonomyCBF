@@ -594,7 +594,7 @@ iLean_safeAutonomyCBF/
 
 [发布预检](Release.md)在主库依赖图之外。工具链变更走常规 CI，独立的 `release-check-tests` 任务使用只读权限演练发布条件。维护者从默认分支手动运行预检，核对通过 CI 的完整提交号。此工作流不创建标签或 Release。
 
-- [单积分器](../Examples/SingleIntegrator.lean)提供模型与证书，[组合示例](../Examples/SafeAndConvergent.lean)证明同一条解的安全性与收敛性。[第 2 章测试](../Tests/Chapter2.lean)调用两个示例，并保留 `path_only_counterexample` 和 `inf_only_counterexample`。
+- [单积分器](../Examples/SingleIntegrator.lean)提供模型与证书，[组合示例](../Examples/SafeAndConvergent.lean)证明同一条解的安全性与收敛性。[第 2 章测试](../Tests/Chapter2.lean)调用两个示例，保留 `path_only_counterexample` 和 `inf_only_counterexample`，并用[定义 2.1 的边界测试](Assumptions.md#class-k-zero)核对一般集合上的零点条件。
 - [PublicAPI.lean](../Tests/PublicAPI.lean) 仅导入总入口，以八个例子检验公开接口，包含定理 2.2 时间输入版对任意初始时刻和每条解的量词。
 - [水箱下游工程](../integration/Downstream/Tank.lean)独立构建，按本地路径依赖主库。示例只导入主库总入口，证明有界输入下的安全性与全局解存在性。[第 2.5 节采样用例](LibraryUsage.md#tank-sampled)复用同一模型，依次核对逐点约束、最优决策、零阶保持及显式解的分段安全。下游工程、检查程序和编号历史均在主库依赖图之外。
 - [Foundations.lean](../Tests/Foundations.lean) 仅导入轨迹与指数估计模块，检验解的区间限制和两个标量估计，避免基础层依赖 CBF 或 CLF。

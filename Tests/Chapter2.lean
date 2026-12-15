@@ -105,6 +105,38 @@ theorem zero_initial_solution :
   obtain ⟨x, hx, h₀⟩ := neg_feedback_complete 0
   exact ⟨x, hx, h₀, fun _ ht ↦ IsExponentiallyStableFrom.eq_zero (neg_feedback_stable 0) hx h₀ ht⟩
 
+/-! ## Definition 2.1 on a set that need not contain zero -/
+
+/-- Agreement on the set and at zero preserves all three fields of `ClassKOn`. -/
+theorem classKOn_congr {D : Set ℝ} {α β : ℝ → ℝ} (h : EqOn α β (insert 0 D)) :
+    ClassKOn α D ↔ ClassKOn β D := by
+  have transfer {f g : ℝ → ℝ} (he : EqOn f g (insert 0 D)) (hf : ClassKOn f D) :
+      ClassKOn g D := by
+    have heD := he.mono (subset_insert 0 D)
+    obtain ⟨K, hK⟩ := hf.lipschitz
+    refine ⟨⟨K, ?_⟩, hf.increasing.congr heD, (he (mem_insert 0 D)).symm.trans hf.zero⟩
+    intro x hx y hy
+    rw [← heD hx, ← heD hy]
+    exact hK hx hy
+  exact ⟨transfer h, transfer h.symm⟩
+
+/-- Changing only the identity's value at zero preserves both conditions on `D`
+when zero is absent, but violates the separate normalization field. -/
+theorem classKOn_zero_outside {D : Set ℝ} (hD : (0 : ℝ) ∉ D) :
+    let β : ℝ → ℝ := fun x ↦ if x = 0 then 1 else x
+    EqOn id β D ∧ β 0 = 1 ∧ LipschitzOnWith 1 β D ∧ StrictMonoOn β D ∧
+      ClassKOn id D ∧ ¬ ClassKOn β D := by
+  intro β
+  have he : EqOn id β D := by
+    intro x hx
+    exact (ite_eq_right (ne_of_mem_of_not_mem hx hD)).symm
+  have h₀ : β 0 = 1 := ite_eq_left rfl
+  have hi := id_classKOn D
+  refine ⟨he, h₀, ?_, hi.increasing.congr he, hi, fun h ↦ one_ne_zero (h₀.symm.trans h.zero)⟩
+  intro x hx y hy
+  rw [← he hx, ← he hy]
+  exact LipschitzWith.id x y
+
 end
 
 end Chapter2Tests
