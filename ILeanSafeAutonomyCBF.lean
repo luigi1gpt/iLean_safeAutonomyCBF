@@ -6,3 +6,4 @@ public import ILeanSafeAutonomyCBF.Constraints.JointFeasibility
 public import ILeanSafeAutonomyCBF.Invariance.Intersection
 public import ILeanSafeAutonomyCBF.OptimalControl.Feasibility
 public import ILeanSafeAutonomyCBF.Synthesis.CBFQP
+public import ILeanSafeAutonomyCBF.Synthesis.FeedbackTracking

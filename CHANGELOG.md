@@ -11,6 +11,9 @@
 - 形式化[式 (2.21) 的逐点优化](docs/Assumptions.md#pointwise)，证明硬约束可行性判据、仿射行表示、最优松弛公式以及最优决策存在与唯一的充分条件。登记 `CON-011` 至 `CON-015`、`OPT-001` 至 `OPT-013` 和 `QP-001` 至 `QP-010`。
 - 用[单积分器](Tests/Pointwise.lean)验证解析最优决策和代价。[三个反例](Tests/Counterexamples/Pointwise.lean)覆盖硬约束冲突、零松弛权重下的多解和严格递增但不取最小值的跳跃代价。
 
+- 证明[连续时间可行反馈的安全性与松弛 CLF 估计](docs/Assumptions.md#feedback)，覆盖有限区间估计、零松弛指数界、有界松弛的误差上极限与松弛趋零时的常目标跟踪。登记 `FND-006` 至 `FND-010`、`RCLF-001` 至 `RCLF-010`、`OCP-010` 至 `OCP-012` 和 `FB-001` 至 `FB-007`。
+- 增加[零松弛回归](Tests/FeedbackSafety.lean)、[非零目标跟踪](Tests/RelaxedCLF.lean)及[反例十三、十四](Tests/Counterexamples/RelaxedCLF.lean)。[反例十五](Tests/Counterexamples/OptimalRelaxation.lean)证明同一系统中，即使零松弛控制可安全收敛，正罚权下的逐点唯一最优反馈仍可能停在非目标状态。
+
 ## v0.1.0 · 2026-12-15
 
 首个基础理论库版本。Lean 4 与 Mathlib 均锁定在 `v4.37.0-rc2`。使用 `import ILeanSafeAutonomyCBF` 访问公开结果。

@@ -70,3 +70,28 @@ v0.2.0-dev	QP-007	add	SafeAutonomyCBF.OCP.CBFData.pointwise_isQP	152710615547808
 v0.2.0-dev	QP-008	add	SafeAutonomyCBF.OCP.CBFData.pointwise_isFeasible_of_cbf	14954444768736585280	紧输入盒下由 CBF 证书得到可行点
 v0.2.0-dev	QP-009	add	SafeAutonomyCBF.OCP.CBFData.pointwise_hasOptimum	2685049810454458081	式 (2.21) 的最优解存在性
 v0.2.0-dev	QP-010	add	SafeAutonomyCBF.OCP.CBFData.pointwise_hasUniqueOptimum	9900821227014460086	平方控制代价下的唯一最优决策
+v0.2.0-dev	FND-006	add	SafeAutonomyCBF.relaxed_bound_of_deriv	10686073751110955807	闭区间上带常数余项的指数估计
+v0.2.0-dev	FND-007	add	SafeAutonomyCBF.tendsto_zero_of_relaxed_deriv	15697787370493555510	扰动趋零时标量函数趋零
+v0.2.0-dev	FND-008	add	SafeAutonomyCBF.tracking_eventually_le	988061636088728898	跟踪误差最终进入较大的球
+v0.2.0-dev	FND-009	add	SafeAutonomyCBF.tracking_limsup_le	17819539682144550372	从标量上界得到误差上极限
+v0.2.0-dev	FND-010	add	SafeAutonomyCBF.tracking_tendsto_of_value	3309740078719133318	从非负值函数趋零得到状态跟踪
+v0.2.0-dev	RCLF-001	add	SafeAutonomyCBF.ControlAffineSystem.IsCLFWith.relaxedAlong_zero	16407921613113205398	从硬下降约束构造零松弛轨迹
+v0.2.0-dev	RCLF-002	add	SafeAutonomyCBF.ControlAffineSystem.RelaxedAlong.hasDerivWithinAt	421609158027813168	沿松弛轨迹计算导数
+v0.2.0-dev	RCLF-003	add	SafeAutonomyCBF.ControlAffineSystem.RelaxedAlong.value_le	3651208244726398798	有界松弛下的函数值估计
+v0.2.0-dev	RCLF-004	add	SafeAutonomyCBF.ControlAffineSystem.RelaxedAlong.value_le_exp	13092318892172984375	零松弛时的函数值指数界
+v0.2.0-dev	RCLF-005	add	SafeAutonomyCBF.ControlAffineSystem.RelaxedAlong.tendsto_value_zero	6861418266233416442	松弛趋零时的函数值收敛
+v0.2.0-dev	RCLF-006	add	SafeAutonomyCBF.ControlAffineSystem.RelaxedAlong.error_le	15525804223947467677	任意闭区间上的跟踪误差估计
+v0.2.0-dev	RCLF-007	add	SafeAutonomyCBF.ControlAffineSystem.RelaxedAlong.error_le_exp	12874002707853345434	零松弛的跟踪误差指数界
+v0.2.0-dev	RCLF-008	add	SafeAutonomyCBF.ControlAffineSystem.RelaxedAlong.eventually_error_le	3864453214594361246	有界松弛下的最终有界性
+v0.2.0-dev	RCLF-009	add	SafeAutonomyCBF.ControlAffineSystem.RelaxedAlong.limsup_error_le	6234457989548924099	有界松弛下的跟踪误差上极限
+v0.2.0-dev	RCLF-010	add	SafeAutonomyCBF.ControlAffineSystem.RelaxedAlong.tendsto_target	13609373988761131092	松弛趋零时跟踪常目标
+v0.2.0-dev	OCP-010	add	SafeAutonomyCBF.OCP.CBFData.V_nonneg	1281094600497219531	目标二次型非负
+v0.2.0-dev	OCP-011	add	SafeAutonomyCBF.OCP.CBFData.exists_quadratic_bounds	1581861665845754452	有限维正定二次型的统一双侧界
+v0.2.0-dev	FB-001	add	SafeAutonomyCBF.OCP.CBFData.OptimalFeedback.feasible	9878158857782353303	最优反馈推出可行反馈
+v0.2.0-dev	FB-002	add	SafeAutonomyCBF.OCP.CBFData.FeasibleFeedback.forwardInvariant	10734847860816162423	可行反馈保持安全集
+v0.2.0-dev	FB-003	add	SafeAutonomyCBF.OCP.CBFData.FeasibleFeedback.along	12093908035877913324	从安全集上的反馈到沿解可行性
+v0.2.0-dev	FB-004	add	SafeAutonomyCBF.OCP.CBFData.forwardInvariant_iInter_of_feasibleFeedback	6672997878794759681	同一可行反馈保持安全集族的交集
+v0.2.0-dev	OCP-012	add	SafeAutonomyCBF.OCP.CBFData.Feasible.relaxedAlong	14867004771229949262	从有限时域问题提取松弛下降条件
+v0.2.0-dev	FB-005	add	SafeAutonomyCBF.OCP.CBFData.FeasibleFeedback.relaxedAlong	6853582406188502274	从可行反馈提取松弛下降条件
+v0.2.0-dev	FB-006	add	SafeAutonomyCBF.OCP.CBFData.FeasibleFeedback.safe_and_limsup	8399037721574577489	同一解上的安全性与误差上极限
+v0.2.0-dev	FB-007	add	SafeAutonomyCBF.OCP.CBFData.FeasibleFeedback.safe_and_tendsto	16495326677366743797	有限维下同时保证安全与渐近跟踪

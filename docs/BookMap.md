@@ -15,7 +15,7 @@
 * [组合示例](../Examples/SafeAndConvergent.lean)在同一解上证明安全与收敛。[单积分器](../Examples/SingleIntegrator.lean)给出具体系统，[第 2 章测试](../Tests/Chapter2.lean)核对两者的组合。
 * [交集定理](../ILeanSafeAutonomyCBF/Invariance/Intersection.lean)适用于同一闭环下分别前向不变的集合。[调用测试](../Tests/Intersection.lean)覆盖二元交集和指标族。[交集反例](../Tests/Counterexamples/Intersection.lean)排除了只在交集上检查输入的弱化。
 * [有界输入反例](../Tests/Counterexamples/BoundedCLF.lean)给出一个能满足放宽后的不等式、却无法满足指定下降条件的状态。
-* [任意起点的区间不变性](Architecture.md#interval)和[松弛 CLF 估计与目标跟踪](Architecture.md#relaxed)仍在设计中。路线 7 已有从时刻零出发的轨迹安全性证明与目标二次型。
+* 路线 7 已证明[松弛 CLF 估计与常目标跟踪](Architecture.md#relaxed)，覆盖给定有限时域轨迹和从时刻零出发的全局解。[任意起点的区间不变性](Architecture.md#interval)仍在设计中。
 
 ## 第 2 章 · 基础安全性、稳定性与优化
 
@@ -88,7 +88,7 @@
 - [x] 定义[仿射约束](../ILeanSafeAutonomyCBF/Constraints/Affine.lean)与[联合可行性](../ILeanSafeAutonomyCBF/Constraints/JointFeasibility.lean)，证明联合可行推出分别可行，并用 [`separate_not_joint`](../Tests/Counterexamples/JointFeasibility.lean) 证明两条约束各自有解时仍可能没有共同输入。
 - [x] 形式化式 (2.17)–(2.20) 的[原 OCP](../ILeanSafeAutonomyCBF/OptimalControl/Problem.lean)、[输入盒](../ILeanSafeAutonomyCBF/Constraints/InputBox.lean)、[两条仿射约束](../ILeanSafeAutonomyCBF/Constraints/BarrierRows.lean)与[含松弛的 OCP-CBF](../ILeanSafeAutonomyCBF/OptimalControl/CBF.lean)，证明[轨迹及问题层面的可行性关系](../ILeanSafeAutonomyCBF/OptimalControl/Feasibility.lean)。
 - [x] 形式化式 (2.21) 的[逐点决策与最优解](../ILeanSafeAutonomyCBF/Optimization/QuadraticProgram.lean)，证明可行的 $(u,\delta_r)$ 给出满足输入界、CBF 行和松弛 CLF 行的[同一个输入](../ILeanSafeAutonomyCBF/Synthesis/CBFQP.lean)。
-- [ ] 将具有所需正则性的可行反馈接入定理 2.1。推导保留松弛项的 CLF 估计，并验证零松弛特例。
+- [x] 将[可行反馈](../ILeanSafeAutonomyCBF/Synthesis/FeedbackSafety.lean)接入定理 2.1，证明[松弛 CLF 估计](../ILeanSafeAutonomyCBF/CLF/Relaxed.lean)、[零松弛特例与常目标跟踪](../ILeanSafeAutonomyCBF/CLF/Tracking.lean)及[同一解的安全与收敛](../ILeanSafeAutonomyCBF/Synthesis/FeedbackTracking.lean)。
 - [ ] 形式化采样时刻、零阶保持和分段解。证明时间覆盖与各段安全可推出全程安全，完成下方的两秒保持反例。
 
 **已完成的点态检验**　原书第 2.5.2 节（印刷第 17 页，PDF 第 34 页）讨论了约束冲突。项目在 $u\in[-1,1]$ 上分别用 $u=1$ 和 $u=0$ 满足 $u\ge1$ 和 $u\le0$。共同输入会导致 $1\le0$。[反例五](Assumptions.md#joint)解释量词差异，[调用测试](../Tests/JointFeasibility.lean)覆盖共同边界点、空指标族和空输入集。
@@ -97,7 +97,9 @@
 
 **逐点优化检验**　印刷第 16 页，PDF 第 33 页。[QP-002](TheoremIndex.md#qp-002) 给出可行性充要条件，[OPT-010](TheoremIndex.md#opt-010) 给出正权重下的最优松弛公式。[输入盒几何](../ILeanSafeAutonomyCBF/Constraints/InputGeometry.lean)与[平方代价性质](../ILeanSafeAutonomyCBF/Optimization/QuadraticCost.lean)支撑存在唯一性证明。[单积分器](../Tests/Pointwise.lean)验证唯一最优决策 $(-4/5,2/5)$。[反例十至十二](Assumptions.md#pointwise)检验硬约束冲突、零权重以及严格递增的跳跃代价。
 
-**验收边界**　式 (2.21) 的 QP 表示、可行域的凸性、目标的凸性、最小值的取得和唯一性各有独立条件。当前结论固定状态，尚未证明反馈正则性或采样间安全。下一采样点仍可行归入 9，事件触发的时间覆盖归入 11。
+**连续反馈检验**　[反馈回归测试](../Tests/FeedbackSafety.lean)检验安全集交集及零松弛下的定理 2.2 估计。[非零目标示例](../Tests/RelaxedCLF.lean)验证沿轨迹的松弛量趋零可推出跟踪。[反例十三至十五](Assumptions.md#feedback)说明即使存在零松弛的安全控制，逐点最优控制仍可能使误差持续存在。
+
+**验收边界**　式 (2.21) 的逐点存在唯一性、所选控制的局部 Lipschitz 性和闭环全局解的存在性分开核对。当前安全性与跟踪结论针对连续时间反馈。采样间安全留给本项最后一步，下一采样点仍可行归入 9，事件触发的时间覆盖归入 11。
 
 **项目检验**　取 $\dot x=u$、$b(x)=x$、$\alpha(s)=s$、$x(0)=1$，把 $u=-1$ 保持两秒。采样时 $u+x=0$，但 $x(2)=-1$。该计算说明只在采样时刻检查并不足够，Lean 状态见上方复选框。
 

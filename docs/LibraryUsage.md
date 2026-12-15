@@ -17,6 +17,7 @@
 | 各条约束分别可行，是否就有共同输入？ | [点态联合可行性](#joint)给出共同输入判据并证明单向推论。[两行反例](../Tests/Counterexamples/JointFeasibility.lean)否定逆命题。 |
 | OCP-CBF 轨迹何时满足原安全约束？ | [有限时域调用](#ocp)给出同一轨迹的转移条件，另见[问题可行性的充要条件](TheoremIndex.md#ocp-009)。 |
 | 逐点优化问题是否有唯一解？ | [式 (2.21) 的调用示例](#pointwise)给出可行性和唯一最优决策的充分条件。[路线 7](BookMap.md#step-7) 的采样间安全、[路线 9](BookMap.md#step-9) 的递归可行性尚待形式化。 |
+| 如何从逐点可行决策得到闭环安全和目标跟踪？ | [连续反馈示例](#feedback)用同一条轨迹说明各自所需条件。[反例十五](Assumptions.md#feedback)说明正松弛罚权和唯一最优性仍不足以保证收敛。 |
 | 能否直接验证 HOCBF 或 AdaCBF？ | 一般高阶与自适应定理仍在[路线 8](BookMap.md#step-8) 和[路线 10](BookMap.md#step-10)中。现阶段可以复用已有基础定义与引理。 |
 
 最新验收状态见 [README 进度表](../README.md#形式化路线)，各个版本的量词、解的存在性和适用限制见[假设与反例记录](Assumptions.md)。下文用一个完整例子说明怎样把安全性、稳定性和解的存在性用于同一条闭环轨迹。
@@ -134,6 +135,40 @@ example (hbox : IsCompact P.box.inputs) (hb : P.sys.IsCBFWith P.b D.α)
 第一例用一个满足输入界和 CBF 行的输入证明逐点可行。第二例从最优决策提取松弛量。第三例先利用紧性把定义 2.3 中的上确界转成可行输入，再结合平方控制代价和正权重证明唯一性。标量输入盒可用 `InputBox.isCompact_scalar`，有限维欧氏盒可用 `InputBox.isCompact_euclidean`。
 
 若只知道控制代价连续，使用 [`pointwise_hasOptimum`](TheoremIndex.md#qp-009) 证明存在性。若已知式 (2.20) 的可行轨迹 `h`，用 `h.pointwise_feasible ht` 取得区间内时刻 `ht` 对应的可行点。验证最优性仍须比较代价，见[单积分器的推导](../Tests/Pointwise.lean)与[三种反例](../Tests/Counterexamples/Pointwise.lean)。
+
+<a id="feedback"></a>
+
+### 检验可行反馈的安全性与常目标跟踪
+
+开发版可单独导入 `ILeanSafeAutonomyCBF.Synthesis.FeedbackTracking`。下面通过总入口调用。`k` 给出实际输入，`δ` 给出松弛量。第一例从逐点最优反馈提取可行性，第二例只需要可行反馈。两例都要求控制律 `k` 关于时间和状态局部 Lipschitz。
+
+```lean
+import ILeanSafeAutonomyCBF
+open SafeAutonomyCBF Filter Topology
+variable {P : OCP ℝ ℝ Unit} {D : P.CBFData}
+  {k δ : ℝ × ℝ → ℝ} {x : ℝ → ℝ}
+
+example (h : D.OptimalFeedback k δ) (hb : P.sys.IsCBFWith P.b D.α)
+    (hk : LocallyLipschitz k) :
+    IsForwardInvariant (P.sys.closedLoop k) (safeSet P.b) :=
+  h.feasible.forwardInvariant hb hk
+
+example (h : D.FeasibleFeedback k δ) (hb : P.sys.IsCBFWith P.b D.α)
+    (hk : LocallyLipschitz k) (hx : IsSolution (P.sys.closedLoop k) x)
+    (h₀ : x 0 ∈ safeSet P.b) (hδ : Tendsto (fun t ↦ δ (t, x t)) atTop (𝓝 0)) :
+    (∀ t ≥ 0, x t ∈ safeSet P.b) ∧ Tendsto x atTop (𝓝 P.target) :=
+  h.safe_and_tendsto hb hk hx h₀ hδ
+```
+
+第一例得到前向不变性。若还要为每个初值提供一条全局解，需另证 `IsForwardComplete`。第二例给出具体解 `hx`，并检查沿该解的松弛量趋零。有限维时 [OCP-011](TheoremIndex.md#ocp-011) 自动提供正定目标二次型的上下界。
+
+按已知信息选择估计式。
+
+* **只知道松弛有上界**。准备安全集上的二次下界和沿解的松弛上界，调用 [`h.safe_and_limsup`](TheoremIndex.md#fb-006)。需要某个时刻起一直落在稍大的球内时，使用 `(h.relaxedAlong hb hk hx h₀).eventually_error_le`。
+* **知道松弛恒为零**。对同一 `RelaxedAlong` 证明调用 [`error_le_exp`](TheoremIndex.md#rclf-007)。[回归测试](../Tests/FeedbackSafety.lean)还演示了如何将定理 2.2 的硬约束转成零松弛情形。
+* **只有有限时域的可行轨迹**。设 `g : D.Feasible x u d`，对 `g.relaxedAlong` 使用 [`value_le`](TheoremIndex.md#rclf-003) 或 [`error_le`](TheoremIndex.md#rclf-006)，给出所考察闭区间包含于原时域的证明。有限时域结论不包含无穷远极限。
+
+[非零目标算例](../Tests/RelaxedCLF.lean)演示如何逐项构造这些证明。[反例十五](../Tests/Counterexamples/OptimalRelaxation.lean)展示了存在硬 CLF 控制但逐点最优反馈不收敛的情形。
 
 <a id="research"></a>
 
