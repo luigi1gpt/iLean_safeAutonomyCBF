@@ -1,6 +1,6 @@
 # iLean_safeAutonomyCBF
 
-**[v0.1.0 基础理论库](CHANGELOG.md)** · [GitHub Release](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/releases/tag/v0.1.0) · [下游项目引用方法](docs/LibraryUsage.md#package)
+**[候选版本 v0.2.0（尚未发布）](CHANGELOG.md)** · [已发布版本 v0.1.0](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/releases/tag/v0.1.0) · [下游项目引用方法](docs/LibraryUsage.md#package)
 
 ## 项目定位
 
@@ -12,9 +12,11 @@
 
 <a id="chapter2-review"></a>
 
-## 当前任务 · 第 2 章审查整改
+## 第 2 章复审与 v0.2.0 发布准备
 
-**已验收 15 / 15 项，P1 已完成 4 / 4 项，P2 已完成 8 / 8 项，P3 已完成 3 / 3 项。** 最后一项 [P3-03](docs/Chapter2Remediation.md#p3-03) 已核实 `ClassKOn` 的零点条件。下一步是复审第 2 章并核对发布条件。第 3 章暂未启动。
+**第 2 章按既定范围通过最终复审。** 原审查的 15 / 15 项整改已验收。复审另提的注 2.2 文字建议已在[覆盖表](docs/Chapter2Coverage.md#remarks)中落实，详见[复审记录](docs/Chapter2Remediation.md#final-review)。
+
+当前工作为 `v0.2.0` 发布准备。[只读预检](docs/Release.md)须核对合并后主分支的完整提交号及对应的 CI 结果。预检通过不会创建标签或 GitHub Release。第 3 章暂未启动。
 
 | 等级 | 已验收 | 待处理 | 整改重点 |
 | --- | ---: | ---: | --- |
@@ -23,14 +25,14 @@
 | [P2](docs/Chapter2Remediation.md#p2) | 8 | 0 | 数学前提、调用回归与发布流程 |
 | [P3](docs/Chapter2Remediation.md#p3) | 3 | 0 | 使用说明、路线证据与注释 |
 
-[审查整改清单](docs/Chapter2Remediation.md) · [逐式覆盖表](docs/Chapter2Coverage.md#formulas) · [整改实施原则](docs/Chapter2Remediation.md#principles) · [原始审查报告（PDF）](docs/第2章_CBF理论库只读审查报告_54b307b.pdf)
+[最终复审与版本发布条件核查（PDF）](docs/第2章_最终复审与版本发布条件核查_91edd49.pdf) · [审查整改清单](docs/Chapter2Remediation.md) · [逐式覆盖表](docs/Chapter2Coverage.md#formulas) · [整改实施原则](docs/Chapter2Remediation.md#principles) · [原始审查报告（PDF）](docs/第2章_CBF理论库只读审查报告_54b307b.pdf)
 
 ## 形式化路线
 
 全书路线已完成前 **7 / 15** 项，对应第 2 章的 **19 / 19** 个验收任务。原书逐式覆盖另见[范围决定](docs/Chapter2Coverage.md#decisions)。全书路线和审查整改分别计数，整改不改变既有路线编号。
 
 <details>
-<summary>展开全书路线。表内“下一步”指第 2 章整改和复审之后的首个未完成主题。</summary>
+<summary>展开全书路线。表内“下一步”指首个未完成的理论主题，当前仍在准备发布第 2 章成果。</summary>
 
 <!-- roadmap:start -->
 
@@ -60,7 +62,7 @@
 
 </details>
 
-当前开发版已完成第 2.5 节全部五项验收，覆盖[点态联合可行性](docs/Assumptions.md#joint)、[有限时域 OCP 和 OCP-CBF](docs/Assumptions.md#ocp)、[逐点优化及二次规划](docs/Assumptions.md#pointwise)、[可行反馈的安全性及松弛 CLF 估计](docs/Assumptions.md#feedback)以及[采样控制与零阶保持](docs/Assumptions.md#sampled)。[数学假设清单](docs/Assumptions.md)收录三十个编号反例，最新一例说明[逐点最优决策唯一，反馈仍可能跳变](docs/Assumptions.md#jumping-feedback)。已发布的 `v0.1.0` 尚未包含第 2.5 节的接口。下游项目可按[公开依赖配置](docs/LibraryUsage.md#public-dependency)固定 P2 检查点，复现这些结果。
+第 2.5 节全部五项验收已完成，覆盖[点态联合可行性](docs/Assumptions.md#joint)、[有限时域 OCP 和 OCP-CBF](docs/Assumptions.md#ocp)、[逐点优化及二次规划](docs/Assumptions.md#pointwise)、[可行反馈的安全性及松弛 CLF 估计](docs/Assumptions.md#feedback)以及[采样控制与零阶保持](docs/Assumptions.md#sampled)。[数学假设清单](docs/Assumptions.md)收录三十个编号反例，最新一例说明[逐点最优决策唯一，反馈仍可能跳变](docs/Assumptions.md#jumping-feedback)。已发布的 `v0.1.0` 尚未包含第 2.5 节的接口。下游项目可按[公开依赖配置](docs/LibraryUsage.md#public-dependency)固定第 2 章复审检查点，复现这些结果。
 
 点击表中的理论内容可查看原书页码、Lean 证据和未完成的任务。[更新进度](docs/BookMap.md#update) · [按数学依赖组织的七阶段架构](docs/Architecture.md#migration)
 

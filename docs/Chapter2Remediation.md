@@ -1,8 +1,8 @@
 # 第 2 章审查整改清单
 
-[项目首页](../README.md) · [原书覆盖表](Chapter2Coverage.md) · [形式化路线](BookMap.md#step-1) · [审查报告](第2章_CBF理论库只读审查报告_54b307b.pdf) · [更新规则](#update)
+[项目首页](../README.md) · [原书覆盖表](Chapter2Coverage.md) · [形式化路线](BookMap.md#step-1) · [初审报告](第2章_CBF理论库只读审查报告_54b307b.pdf) · [最终复审报告](第2章_最终复审与版本发布条件核查_91edd49.pdf) · [更新规则](#update)
 
-**当前进度为 15 / 15，P1 已完成 4 / 4 项，P2 已完成 8 / 8 项，P3 已完成 3 / 3 项。** 本轮最后一项 [P3-03 零点条件与注释](#p3-03) 已通过复验。第 2 章原定路线的 19 项验收继续有效。下一步是复审第 2 章并核对发布条件。
+**当前进度为 15 / 15，P1 已完成 4 / 4 项，P2 已完成 8 / 8 项，P3 已完成 3 / 3 项。** 第 2 章已按既定范围通过[最终复审](#final-review)，原定路线的 19 项验收继续有效。当前准备 `v0.2.0`。
 
 原始报告以提交 [54b307b](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/tree/54b307b8b6274b375af181e296288e228df42267) 为基线，随 [PR #7](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/pull/7) 纳入主分支。报告第 3–4 页列出 15 项发现，第 22 页给出复验顺序。以下页码均指审查报告。保留这份历史基线，后续进展写在本清单中。
 
@@ -262,6 +262,16 @@
 **适用范围**　定义 2.1 的普通类和扩展类所用区间均含零，原书结论不受这处注释修正影响。两项证明保存在测试模块中，验证项目的一般谓词，沿用 30 个编号反例和 155 条公开定理与引理。详见[数学假设清单](Assumptions.md#class-k-zero)。
 
 **本地复验**　`lake build`、`lake test` 和路线同步检查通过。公理审查覆盖 85 个模块、1,477 个声明，新增两条均为测试模块私有定理。公开定理的索引、导出和编号历史检查通过。主库、示例、测试与独立下游 `Tank` 均通过 Lean 内核重放。此次验收完成了原报告列出的 15 项整改，整章复审和版本发布条件核对另行进行。
+
+<a id="final-review"></a>
+
+## 最终复审与发布准备
+
+**复审基线**　[PR #11](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/pull/11) 合并后，[主分支 CI](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/49578565128) 通过。[最终复审报告](第2章_最终复审与版本发布条件核查_91edd49.pdf)记录了 [`91edd49`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/91edd4980c509e8ee6bf5263a23c917f732d9078) 的数学、工程和版本核查结果。复审未发现新增 P0 至 P2 问题，未单独形式化的内容仍按[原书覆盖表](Chapter2Coverage.md#decisions)列示。
+
+**补充文字建议**　复审报告第 2 页的 P3 建议已落实到[注 2.2](Chapter2Coverage.md#remarks)。根据 [`safeInputs`](../ILeanSafeAutonomyCBF/CBF/Basic.lean#L42)，当 $L_g b(x)=0$ 时，常数项的符号决定该行允许全部输入还是不允许任何输入。此处只讨论单条 CBF 约束。修订不改变 Lean 声明，也不另计入原审查的 15 项。
+
+**发布准备**　报告第 9 页的两项缺口对应复审基线。现已对齐 [Lake 版本](../lakefile.toml)与 [`v0.2.0` 变更说明](../CHANGELOG.md)，保留[定理历史](TheoremHistory.tsv)的开发标记。[发布预检](Release.md)须使用新合并提交及其主分支 CI，正式发布另行决定。
 
 <a id="update"></a>
 

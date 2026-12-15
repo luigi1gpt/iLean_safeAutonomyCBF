@@ -31,7 +31,7 @@
 
 ## 一、直接调用已有定理
 
-在本仓库根目录运行 `lake build` 即可构建主库。完整检查见[本地验证说明](../README.md#本地验证)。若在独立项目中使用，先按[跨项目使用](#package)选择依赖版本。下列三条查询可用 `v0.1.0` 复现。第 2.5 节及后续整改新增的结果请使用 [P2 检查点](#public-dependency)。
+在本仓库根目录运行 `lake build` 即可构建主库。完整检查见[本地验证说明](../README.md#本地验证)。若在独立项目中使用，先按[跨项目使用](#package)选择依赖版本。下列三条查询可用 `v0.1.0` 复现。第 2.5 节及后续整改新增的结果请使用 [第 2 章复审检查点](#public-dependency)。
 
 在 Lean 文件中导入总入口，查询所需定理的类型。
 
@@ -472,9 +472,10 @@ Lean 检查形式化模型下的数学推断。MATLAB、Simulink 或 Python 可�
 | 需要复现的内容 | 下游 `rev` | 解析后的提交 |
 | --- | --- | --- |
 | 首发版的 23 条公开定理与引理，包括定理 2.1、2.2 和[组合证明](../Examples/SafeAndConvergent.lean)所用的结论 | `"v0.1.0"` | [`b2a4970`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/b2a4970ccb94db99be8af383ce5040413f3b1093) |
-| 第 2 章 P2 检查点的 155 条公开定理与引理，包括第 2.5 节及[采样水箱](#tank-sampled)所用的接口 | 下方的完整提交号 | [`5f10594`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/5f1059484325c9cfd6cbd50758763903ee080710) |
+| 第 2 章 P2 整改完成时的历史快照 | `"5f1059484325c9cfd6cbd50758763903ee080710"` | [`5f10594`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/5f1059484325c9cfd6cbd50758763903ee080710) |
+| 第 2 章复审检查点的 155 条公开定理与引理，包括第 2.5 节及[采样水箱](#tank-sampled)所用的接口 | 下方的完整提交号 | [`91edd49`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/91edd4980c509e8ee6bf5263a23c917f732d9078) |
 
-这两个版本使用相同的 [Lean 工具链](../lean-toolchain) `leanprover/lean4:v4.37.0-rc2` 和 Mathlib `v4.37.0-rc2`。先核对下游项目的工具链和直接依赖的 Mathlib 版本。引用首发版时，将以下配置加入下游项目的 `lakefile.toml`。
+以上提交使用相同的 [Lean 工具链](../lean-toolchain) `leanprover/lean4:v4.37.0-rc2` 和 Mathlib `v4.37.0-rc2`。先核对下游项目的工具链和直接依赖的 Mathlib 版本。引用首发版时，将以下配置加入下游项目的 `lakefile.toml`。
 
 ```toml
 [[require]]
@@ -483,10 +484,10 @@ git = "https://github.com/luigi1gpt/iLean_safeAutonomyCBF.git"
 rev = "v0.1.0"
 ```
 
-复现 P2 检查点时，只将上面的 `rev` 一行替换为以下内容。该提交尚未发布为新版本。
+复现第 2 章复审检查点时，只将上面的 `rev` 一行替换为以下内容。该提交包含本章的 Lean 成果，早于 `v0.2.0` 的版本准备。正式标签创建前，请使用完整提交号。
 
 ```toml
-rev = "5f1059484325c9cfd6cbd50758763903ee080710"
+rev = "91edd4980c509e8ee6bf5263a23c917f732d9078"
 ```
 
 在**下游项目根目录**解析依赖并构建主库。
@@ -515,7 +516,7 @@ lake build ILeanSafeAutonomyCBF
 
 ### 3. 用同一水箱验证第 2.5 节的采样控制
 
-在独立项目中复现本节，请按[公开依赖配置](#public-dependency)固定 P2 提交。将[该提交的 Tank.lean](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/blob/5f1059484325c9cfd6cbd50758763903ee080710/integration/Downstream/Tank.lean) 复制到下游根目录，运行 `lake env lean -DwarningAsError=true Tank.lean`。首发版 `v0.1.0` 尚未包含所需的逐点优化和采样接口。
+在独立项目中复现本节，请按[公开依赖配置](#public-dependency)固定第 2 章复审检查点。将[该提交的 Tank.lean](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/blob/91edd4980c509e8ee6bf5263a23c917f732d9078/integration/Downstream/Tank.lean) 复制到下游根目录，运行 `lake env lean -DwarningAsError=true Tank.lean`。首发版 `v0.1.0` 尚未包含所需的逐点优化和采样接口。
 
 [`Tank.Sampled`](../integration/Downstream/Tank.lean#L70) 仍只导入 `ILeanSafeAutonomyCBF`。设初始水位和目标均为 $1$，每隔一个时间单位重算一次式 (2.21)。取 $V(x)=(x-1)^2$、$\varepsilon=p=1$，逐点最小化 $u^2+\delta^2$。`OCP` 结构提供模型数据，这里只求解采样状态上的逐点问题。
 

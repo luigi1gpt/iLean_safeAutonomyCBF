@@ -2,8 +2,16 @@
 
 ## 未发布
 
-- 开始第 2.5 节。新增[仿射约束](ILeanSafeAutonomyCBF/Constraints/Affine.lean)、[公共输入集与联合可行性](ILeanSafeAutonomyCBF/Constraints/JointFeasibility.lean)，登记 `CON-001` 至 `CON-004`。
-- 证明联合可行推出分别可行，构造[两条仿射约束的反例](Tests/Counterexamples/JointFeasibility.lean)否定逆命题。结论限于固定时刻和状态，未涉及 QP 最优解或递归可行性。
+`v0.2.0` 正在准备中。下方日期为候选版本整理日期，正式标签和 GitHub Release 尚未创建。
+
+## v0.2.0 · 2026-12-16
+
+第 2 章既定路线的 19 项任务和初审的 15 项整改均已验收。相对 `v0.1.0`，专题模块由 14 个增至 45 个，[公开定理与引理](docs/TheoremIndex.md)由 23 条增至 155 条，[编号反例](docs/Assumptions.md)由 4 个增至 30 个。Lean 与 Mathlib 均保持 `v4.37.0-rc2`，总入口仍为 `import ILeanSafeAutonomyCBF`。
+
+### 第 2.5 节的可行性、优化与反馈
+
+- 新增[仿射约束](ILeanSafeAutonomyCBF/Constraints/Affine.lean)、[公共输入集与联合可行性](ILeanSafeAutonomyCBF/Constraints/JointFeasibility.lean)，登记 `CON-001` 至 `CON-004`。
+- 证明联合可行推出分别可行，构造[两条仿射约束的反例](Tests/Counterexamples/JointFeasibility.lean)否定逆命题。这一蕴涵只涉及固定时刻和状态的共同输入，不能据此推出 QP 最优解存在或递归可行性。
 
 - 形式化[有限时域 OCP 与 OCP-CBF](docs/Assumptions.md#ocp)，覆盖式 (2.17)–(2.20)。分别定义约束可行性、代价可积性和最小值的取得，增加[非零目标的最优性测试](Tests/OptimalControl.lean)。
 - 证明自由松弛的消去、带条件的可行性蕴涵与全程判据，登记 `FND-005`、`CON-005` 至 `CON-010`、`OCP-001` 至 `OCP-009`。用[输入冲突](Tests/Counterexamples/OCP.lean)、[有限时间逃逸](Tests/Counterexamples/FiniteEscape.lean)、[负值延拓和不安全初值](Tests/Counterexamples/CBFExtension.lean)检验四种推断。
@@ -14,9 +22,13 @@
 - 证明[连续时间可行反馈的安全性与松弛 CLF 估计](docs/Assumptions.md#feedback)，覆盖有限区间估计、零松弛指数界、有界松弛的误差上极限与松弛趋零时的常目标跟踪。登记 `FND-006` 至 `FND-010`、`RCLF-001` 至 `RCLF-010`、`OCP-010` 至 `OCP-012` 和 `FB-001` 至 `FB-007`。
 - 增加[零松弛回归](Tests/FeedbackSafety.lean)、[非零目标跟踪](Tests/RelaxedCLF.lean)及[反例十三、十四](Tests/Counterexamples/RelaxedCLF.lean)。[反例十五](Tests/Counterexamples/OptimalRelaxation.lean)证明同一系统中，即使零松弛控制可安全收敛，正罚权下的逐点唯一最优反馈仍可能停在非目标状态。
 
+### 采样控制与零阶保持
+
 - 完成[第 2.5 节第 5 项](docs/BookMap.md#step-7)。将标量保号与区间不变性推广到任意起点，式 (2.20) 与保持执行复用同一个[区间安全定理](ILeanSafeAutonomyCBF/CBF/Interval.lean)。原有公开声明的类型不变。
 - 建立[采样时钟、零阶保持和分段解](ILeanSafeAutonomyCBF/SampledData/Schedule.lean)，证明[时间覆盖、状态连续与安全拼接](ILeanSafeAutonomyCBF/SampledData/IntervalSafety.lean)及[保持期间的裕度判据](ILeanSafeAutonomyCBF/Synthesis/HeldCBF.lean)。新增 `FND-011`、`INV-005` 至 `INV-010`、`CBF-006` 和 `SD-001` 至 `SD-020`。
 - 验证单积分器采样反馈的[精确安全周期](Examples/SampledIntegrator.lean#L180)和[反例十六至十九](docs/Assumptions.md#sampled)，涵盖解的延拓、采样行可行、所有采样状态安全和有限时间聚积。
+
+### 边界判据、状态域与分段执行
 
 - 完成[第 2 章覆盖核对与正则边界整改](docs/Chapter2Remediation.md)。保留 `INV-004`，新增 `INV-011` 至 `INV-016`，证明式 (2.6) 在[自治场和时变场](ILeanSafeAutonomyCBF/Invariance/Nagumo.lean)下各自的充要条件。
 - 补充[反例十六的边界可解性检验](Tests/Interval.lean#L93)，新增[退化表示](Tests/Counterexamples/DegenerateBoundary.lean)与[时变场重启](Tests/Counterexamples/InitialTime.lean)两个反例。
@@ -25,6 +37,8 @@
 
 - 增加[有限分段 OCP 和 OCP-CBF](docs/Assumptions.md#piecewise)，保留原有经典接口。登记 `SD-021` 至 `SD-024`、`DYN-004` 和 `OCP-013` 至 `OCP-025`，涵盖有限安全、切换速度匹配、两种可积性与代价加和。
 - 新增[反例二十四](Tests/Counterexamples/Piecewise.lean#L171)，同时验证[输入跳变但速度匹配的正例](Tests/Piecewise.lean#L102)和[非零终端罚与松弛罚](Tests/PiecewiseCost.lean#L101)。[第 2 章整改](docs/Chapter2Remediation.md#p1)的四项 P1 已验收。
+
+### 适用条件与反例
 
 - 修正 [RCLF-003](docs/TheoremIndex.md#rclf-003) 和 [RCLF-006](docs/TheoremIndex.md#rclf-006) 的索引，显式列出 $a\le t$，保留 Lean 声明和证明。新增[反例二十五](Tests/Counterexamples/ReversedInterval.lean#L63)及正向、单点区间调用测试。
 
@@ -35,6 +49,8 @@
 - 新增[反例三十](docs/Assumptions.md#jumping-feedback)。通过二维欧氏输入盒和式 (2.21) 的实际接口，证明每个状态都有唯一最优解，任何可行反馈仍会在安全集内部跳变。另证所选最优反馈下的闭环前向完备且安全。QP-010 和 FB-002 的声明保持不变。
 
 - 扩展[反例十五](docs/Assumptions.md#horizon-cost)，证明同一初值下两条轨迹均可行且代价可积。通过精确积分，验证式 (2.21) 的逐点唯一最优策略在式 (2.17) 和 (2.20) 下均非全程最优。沿用已有编号和主库接口。
+
+### 下游复用与工程验证
 
 - 为 STAB-001、CON-015、OPT-001、OCP-010 补充[具名调用测试](docs/Chapter2Remediation.md#call-verification)。独立下游增加[采样水箱](docs/LibraryUsage.md#tank-sampled)，验证式 (2.21) 的唯一最优决策、实际保持输入与全程非负水位。主库接口不变。
 
@@ -47,6 +63,12 @@
 - 补齐[第 2 章路线清单的 8 项声明定位](docs/Chapter2Remediation.md#roadmap-verification)，核对具名声明、匿名测试与定理编号，并说明[路线和索引检查的覆盖范围](docs/BookMap.md#evidence)。
 
 - 修正 [`ClassKOn` 的注释](ILeanSafeAutonomyCBF/Foundations/ClassK.lean#L16)，增加[函数替换与零点边界测试](docs/Assumptions.md#class-k-zero)。原定义、公开定理和编号历史保持不变。
+
+### 最终复审与复现
+
+- 收录[第 2 章最终复审报告](docs/第2章_最终复审与版本发布条件核查_91edd49.pdf)。报告针对 `91edd49`，其版本核查结果见[复审记录](docs/Chapter2Remediation.md#final-review)。[原书覆盖表](docs/Chapter2Coverage.md#decisions)列明尚未单独形式化的内容。
+- 澄清[注 2.2](docs/Chapter2Coverage.md#remarks)中 $L_g b(x)=0$ 的情形。该点的一阶 CBF 约束与控制输入无关，是否满足取决于常数项的符号。
+- [定理历史](docs/TheoremHistory.tsv)保留首发版的 23 条记录和 132 条 `v0.2.0-dev` 新增记录。正式发布前可按[公开依赖配置](docs/LibraryUsage.md#public-dependency)固定复审检查点，复现本章 Lean 结果。
 
 ## v0.1.0 · 2026-12-15
 
