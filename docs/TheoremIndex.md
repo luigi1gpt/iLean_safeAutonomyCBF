@@ -6,6 +6,9 @@
 
 | 想证明什么 | 选用哪条结果 |
 | --- | --- |
+| 如何建立高阶逐点 QP | [软行 HQP-004](#hqp-004) · [HOCBF HQP-005](#hqp-005) · [iHOCBF HQP-008](#hqp-008) · [输入重构 HQP-010](#hqp-010) |
+| 何时是有限二次规划及何时有唯一解 | [有限行 HQP-013](#hqp-013) · [存在 HQP-017](#hqp-017) · [严格凸 HQP-020](#hqp-020) · [唯一 HQP-021](#hqp-021) |
+| 如何从采样点保证全段安全 | [下降界 HSD-001](#hsd-001) · [普通链 HSD-007](#hsd-007) · [增广链 HSD-010](#hsd-010) · [原输入 HSD-011](#hsd-011) |
 | 如何确定每个输入的阶数 | [方向判据 RD-014](#rd-014) · [单通道沿解 RD-019](#rd-019) · [最小阶 RD-022](#rd-022) · [辅助阶 RD-024](#rd-024) |
 | 如何把原系统和辅助系统合并 | [增广方程 DYN-008](#dyn-008) · [输入重构 DYN-011](#dyn-011) · [非仿射扩展 DYN-012](#dyn-012) |
 | 原输入的上下界如何保持 | [一阶 IHOCBF-002](#ihocbf-002) · [高阶 IHOCBF-004](#ihocbf-004) · [反例四十二](Assumptions.md#ihocbf-box) |
@@ -4012,6 +4015,472 @@ import ILeanSafeAutonomyCBF
 | 数学结论 | 原安全集前向不变，且原控制沿全部此类解合法。 |
 | Lean 声明 | [`SafeAutonomyCBF.IntegralExtension.IsIHOCBFWith.forwardInvariant_of_lifts`](../ILeanSafeAutonomyCBF/HOCBF/IntegralSafety.lean#L94) |
 | 适用限制 | 提升为充分条件。未由单向投影推断覆盖，见[反例四十三](Assumptions.md#ihocbf-lift)。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+## 高阶障碍条件与逐点二次规划
+
+<a id="hqp-001"></a>
+
+### HQP-001 · 固定决策的仿射约束判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Feasibility of a fixed decision |
+| 来源 | [第 3.5 节](BookMap.md#step-8)（印刷第 28–29 页，PDF 第 45–46 页）的项目推论 |
+| 数学假设 | 固定输入域 D、一族仿射硬行、一个可松弛的仿射行和非负罚权。 |
+| 数学结论 | 决策 (u, δ) 可行，当且仅当 u 在 D 中、满足全部硬行且软行残差不超过 δ。 |
+| Lean 声明 | [`SafeAutonomyCBF.BarrierQP.feasible_iff`](../ILeanSafeAutonomyCBF/Synthesis/HOCBFQP.lean#L43) |
+| 适用限制 | 只判定给定决策。输入代价无须是二次函数。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="hqp-002"></a>
+
+### HQP-002 · 自由松弛与联合可行性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Elimination of the free slack |
+| 来源 | [第 3.5 节](BookMap.md#step-8)（印刷第 28–29 页，PDF 第 45–46 页）的项目推论 |
+| 数学假设 | 松弛量可取任意实数，仅在软行中作为残差上界。 |
+| 数学结论 | 逐点问题可行，当且仅当固定域与全部硬行有公共输入。 |
+| Lean 声明 | [`SafeAutonomyCBF.BarrierQP.isFeasible_iff`](../ILeanSafeAutonomyCBF/Synthesis/HOCBFQP.lean#L50) |
+| 适用限制 | 若给松弛量另加上界，反向推论可能失效。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="hqp-003"></a>
+
+### HQP-003 · HOCBF 末级条件的仿射行
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Affine row for the final HOCBF inequality |
+| 来源 | [第 3.5 节](BookMap.md#step-8)（印刷第 28–29 页，PDF 第 45–46 页）的项目推论 |
+| 数学假设 | 固定时刻、状态、阶数和增益族，按完整递推计算末级控制系数。 |
+| 数学结论 | 输入满足该仿射行，当且仅当 hocbfValue 非负。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.mem_hocbfRow_iff`](../ILeanSafeAutonomyCBF/Synthesis/HOCBFQP.lean#L76) |
+| 适用限制 | 单行只表示数值不等式，不含输入域、相对阶和低阶初值。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="hqp-004"></a>
+
+### HQP-004 · 将 CLF 残差接入软行
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | CLF residual for the soft constraint |
+| 来源 | [第 3.5 节](BookMap.md#step-8)（印刷第 28–29 页，PDF 第 45–46 页）的项目推论 |
+| 数学假设 | 把第 2 章 relaxedCLFRow 的预设松弛取为零。 |
+| 数学结论 | 线性项减去该行上界，恰好得到 clfValue。决策中的 δ 只加入一次。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.relaxedCLFRow_residual`](../ILeanSafeAutonomyCBF/Synthesis/HOCBFQP.lean#L83) |
+| 适用限制 | 只给出代数恒等式，不推出指数稳定性。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="hqp-005"></a>
+
+### HQP-005 · HOCBF 逐点决策的充要条件
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | HOCBF decision characterization |
+| 来源 | [第 3.5 节](BookMap.md#step-8)（印刷第 28–29 页，PDF 第 45–46 页）的项目推论 |
+| 数学假设 | 指定主障碍、额外硬行与一条软行。 |
+| 数学结论 | (u, δ) 可行，当且仅当 u 在 hocbfInputs 中、满足全部额外硬行且软行残差不超过 δ。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.hocbfQP_feasible_iff`](../ILeanSafeAutonomyCBF/Synthesis/HOCBFQP.lean#L91) |
+| 适用限制 | 给定时刻的可行性不能保证保持区间内安全。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="hqp-006"></a>
+
+### HQP-006 · HOCBF 逐点问题的可行性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Existence of a feasible HOCBF decision |
+| 来源 | [第 3.5 节](BookMap.md#step-8)（印刷第 28–29 页，PDF 第 45–46 页）的项目推论 |
+| 数学假设 | 软行使用无上界的自由松弛，所有障碍和输入限值保留为硬约束。 |
+| 数学结论 | 存在可行决策，当且仅当 hocbfInputs 中有同一输入通过全部额外硬行。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.hocbfQP_isFeasible_iff`](../ILeanSafeAutonomyCBF/Synthesis/HOCBFQP.lean#L106) |
+| 适用限制 | 各行各自有解不足以推出共用输入存在。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="hqp-007"></a>
+
+### HQP-007 · 将辅助边界行提升到增广决策
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Pullback of an auxiliary bound row |
+| 来源 | [第 3.5 节](BookMap.md#step-8)（印刷第 28–29 页，PDF 第 45–46 页）的项目推论 |
+| 数学假设 | 给定增广系统、辅助坐标及其上界或下界，按式 (3.18) 递推。 |
+| 数学结论 | (n, ν) 满足该行，当且仅当 ν 使相应辅助 hocbfValue 非负。 |
+| Lean 声明 | [`SafeAutonomyCBF.IntegralExtension.mem_auxiliaryRow_iff`](../ILeanSafeAutonomyCBF/Synthesis/HOCBFQP.lean#L146) |
+| 适用限制 | 单行只检查该侧约束，不能代替两侧和所有坐标。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="hqp-008"></a>
+
+### HQP-008 · iHOCBF 逐点决策的充要条件
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Integral HOCBF decision characterization |
+| 来源 | [第 3.5 节](BookMap.md#step-8)（印刷第 28–29 页，PDF 第 45–46 页）的项目推论 |
+| 数学假设 | 指定主障碍、全部辅助界、额外硬行和一条软行。 |
+| 数学结论 | ((n, ν), δ) 可行，当且仅当 (n, ν) 属于 W.inputs，满足额外硬行且软行残差不超过 δ。 |
+| Lean 声明 | [`SafeAutonomyCBF.IntegralExtension.ihocbfQP_feasible_iff`](../ILeanSafeAutonomyCBF/Synthesis/HOCBFQP.lean#L153) |
+| 适用限制 | 只检查增广系统主行会遗漏辅助界，见[反例四十六](../Tests/Counterexamples/HOCBFQP.lean#L23)。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="hqp-009"></a>
+
+### HQP-009 · iHOCBF 逐点问题的可行性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Existence of a feasible integral HOCBF decision |
+| 来源 | [第 3.5 节](BookMap.md#step-8)（印刷第 28–29 页，PDF 第 45–46 页）的项目推论 |
+| 数学假设 | 所有硬行共享决策 (n, ν)，软行允许自由松弛。 |
+| 数学结论 | 存在可行决策，当且仅当 W.inputs 中有同一对输入满足全部额外硬行。 |
+| Lean 声明 | [`SafeAutonomyCBF.IntegralExtension.ihocbfQP_isFeasible_iff`](../ILeanSafeAutonomyCBF/Synthesis/HOCBFQP.lean#L172) |
+| 适用限制 | W.inputs 随辅助状态改变，不能用固定增广输入域代替。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="hqp-010"></a>
+
+### HQP-010 · 重构原系统的合法输入
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Admissibility of the recovered physical input |
+| 来源 | [第 3.5 节](BookMap.md#step-8)（印刷第 28–29 页，PDF 第 45–46 页）的项目推论 |
+| 数学假设 | iHOCBF 决策可行，当前辅助状态 z 在规定的盒内，增广映射满足输入相容性。 |
+| 数学结论 | 重构的原输入 R n + J z 属于原系统输入域。 |
+| Lean 声明 | [`SafeAutonomyCBF.IntegralExtension.ihocbfQP_admissible`](../ILeanSafeAutonomyCBF/Synthesis/HOCBFQP.lean#L184) |
+| 适用限制 | 本结论使用当前 z，不能以 ν 代替 z，也不保证未来 z 留在盒内。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="hqp-011"></a>
+
+### HQP-011 · 完整决策空间的硬行与软行表示
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Affine representation on the full decision space |
+| 来源 | [第 3.5 节](BookMap.md#step-8)（印刷第 28–29 页，PDF 第 45–46 页）的项目推论 |
+| 数学假设 | 输入域 D、仿射硬行和一条仿射软行给定。 |
+| 数学结论 | 可行集等于 D 在第一投影下的原像与全部决策行的交。仅软行的松弛系数为 −1。 |
+| Lean 声明 | [`SafeAutonomyCBF.BarrierQP.feasibleSet_eq`](../ILeanSafeAutonomyCBF/Synthesis/HOCBFQPGeometry.lean#L36) |
+| 适用限制 | 这里未要求 D 具有有限仿射描述。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="hqp-012"></a>
+
+### HQP-012 · 凸输入域上的可行集凸性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Convexity of the feasible set |
+| 来源 | [第 3.5 节](BookMap.md#step-8)（印刷第 28–29 页，PDF 第 45–46 页）的项目推论 |
+| 数学假设 | D 凸，所有硬行和软行为仿射约束。 |
+| 数学结论 | 完整决策可行集凸，允许无限多个硬行。 |
+| Lean 声明 | [`SafeAutonomyCBF.BarrierQP.convex`](../ILeanSafeAutonomyCBF/Synthesis/HOCBFQPGeometry.lean#L55) |
+| 适用限制 | 凸性不保证可行集非空或目标函数凸。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="hqp-013"></a>
+
+### HQP-013 · 有限仿射域上的二次规划判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Quadratic program on a polyhedral domain |
+| 来源 | [第 3.5 节](BookMap.md#step-8)（印刷第 28–29 页，PDF 第 45–46 页）的项目推论 |
+| 数学假设 | 输入空间有限维，D 有有限仿射描述，额外硬行有限，输入代价至多二次。 |
+| 数学结论 | 合并域约束、硬行与软行后，得到有限维二次规划。 |
+| Lean 声明 | [`SafeAutonomyCBF.BarrierQP.isQP`](../ILeanSafeAutonomyCBF/Synthesis/HOCBFQPGeometry.lean#L62) |
+| 适用限制 | 二次结构本身不能保证凸性或最优点存在。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="hqp-014"></a>
+
+### HQP-014 · 全空间输入域的二次规划判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Quadratic program with unrestricted fixed domain |
+| 来源 | [第 3.5 节](BookMap.md#step-8)（印刷第 28–29 页，PDF 第 45–46 页）的项目推论 |
+| 数学假设 | 输入空间有限维，固定域为全空间，硬行有限，输入代价至多二次。 |
+| 数学结论 | 完整问题是由硬行和一条软行描述的有限维二次规划。 |
+| Lean 声明 | [`SafeAutonomyCBF.BarrierQP.isQP_univ`](../ILeanSafeAutonomyCBF/Synthesis/HOCBFQPGeometry.lean#L84) |
+| 适用限制 | 执行器上下界必须显式列入硬行。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="hqp-015"></a>
+
+### HQP-015 · 输入盒上的二次规划判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Quadratic program with box constraints |
+| 来源 | [第 3.5 节](BookMap.md#step-8)（印刷第 28–29 页，PDF 第 45–46 页）的项目推论 |
+| 数学假设 | 输入空间有限维，D 为有限坐标盒，硬行有限，输入代价至多二次。 |
+| 数学结论 | 每个坐标加入上下两行后，完整问题是有限维二次规划。 |
+| Lean 声明 | [`SafeAutonomyCBF.BarrierQP.isQP_box`](../ILeanSafeAutonomyCBF/Synthesis/HOCBFQPGeometry.lean#L92) |
+| 适用限制 | 一般线性坐标盒可能无界，不能单由有限描述推出紧性。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="hqp-016"></a>
+
+### HQP-016 · 硬约束输入集的闭性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Closedness of the hard input set |
+| 来源 | [第 3.5 节](BookMap.md#step-8)（印刷第 28–29 页，PDF 第 45–46 页）的项目推论 |
+| 数学假设 | 固定输入域闭，各硬行为连续仿射不等式。 |
+| 数学结论 | 满足全部硬约束的输入集闭。 |
+| Lean 声明 | [`SafeAutonomyCBF.BarrierQP.isClosed_hard`](../ILeanSafeAutonomyCBF/Synthesis/HOCBFQPGeometry.lean#L109) |
+| 适用限制 | 闭性不保证有界。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="hqp-017"></a>
+
+### HQP-017 · 硬约束输入集紧时的最优解存在性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Attainment on compact hard inputs |
+| 来源 | [第 3.5 节](BookMap.md#step-8)（印刷第 28–29 页，PDF 第 45–46 页）的项目推论 |
+| 数学假设 | 硬约束输入集紧，问题可行，输入代价连续，罚权非负。 |
+| 数学结论 | 完整问题存在全局最优决策，即使固定域无界。 |
+| Lean 声明 | [`SafeAutonomyCBF.BarrierQP.hasOptimum_of_compact_hard`](../ILeanSafeAutonomyCBF/Synthesis/HOCBFQPGeometry.lean#L114) |
+| 适用限制 | 先消去松弛再取极小值，无须假设含松弛的可行集紧。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="hqp-018"></a>
+
+### HQP-018 · 固定输入域紧时的最优解存在性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Attainment on a compact fixed domain |
+| 来源 | [第 3.5 节](BookMap.md#step-8)（印刷第 28–29 页，PDF 第 45–46 页）的项目推论 |
+| 数学假设 | 固定输入域紧，问题可行，输入代价连续，罚权非负。 |
+| 数学结论 | 硬约束保留紧性，完整问题存在全局最优决策。 |
+| Lean 声明 | [`SafeAutonomyCBF.BarrierQP.hasOptimum`](../ILeanSafeAutonomyCBF/Synthesis/HOCBFQPGeometry.lean#L121) |
+| 适用限制 | 允许零罚权，最优松弛未必唯一。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="hqp-019"></a>
+
+### HQP-019 · 一般输入代价与松弛罚项的凸性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Convexity of the penalized objective |
+| 来源 | [第 3.5 节](BookMap.md#step-8)（印刷第 28–29 页，PDF 第 45–46 页）的项目推论 |
+| 数学假设 | 输入代价在 D 上凸，松弛平方项罚权非负。 |
+| 数学结论 | 完整代价在可行集上凸。 |
+| Lean 声明 | [`SafeAutonomyCBF.BarrierQP.convexOn_cost`](../ILeanSafeAutonomyCBF/Synthesis/HOCBFQPGeometry.lean#L137) |
+| 适用限制 | 允许输入代价非二次，不能由此判定为二次规划。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="hqp-020"></a>
+
+### HQP-020 · 正罚权下完整代价的严格凸性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Strict convexity of the penalized objective |
+| 来源 | [第 3.5 节](BookMap.md#step-8)（印刷第 28–29 页，PDF 第 45–46 页）的项目推论 |
+| 数学假设 | 输入代价在 D 上严格凸，松弛平方项罚权严格为正。 |
+| 数学结论 | 完整代价在可行集上严格凸，包括输入相同、松弛不同的决策对。 |
+| Lean 声明 | [`SafeAutonomyCBF.BarrierQP.strictConvexOn_cost`](../ILeanSafeAutonomyCBF/Synthesis/HOCBFQPGeometry.lean#L149) |
+| 适用限制 | 冻结物理力后的瞬时代价可能不随力变化率改变，需另查严格凸性。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="hqp-021"></a>
+
+### HQP-021 · 硬约束输入集紧时的唯一最优解
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Unique optimum on compact hard inputs |
+| 来源 | [第 3.5 节](BookMap.md#step-8)（印刷第 28–29 页，PDF 第 45–46 页）的项目推论 |
+| 数学假设 | 硬约束输入集紧且问题可行，输入代价连续、在 D 上严格凸，罚权为正。 |
+| 数学结论 | 存在唯一全局最优决策，允许固定输入域无界。 |
+| Lean 声明 | [`SafeAutonomyCBF.BarrierQP.hasUniqueOptimum_of_compact_hard`](../ILeanSafeAutonomyCBF/Synthesis/HOCBFQPGeometry.lean#L167) |
+| 适用限制 | 只断言单个状态的最优决策唯一，不保证最优反馈连续。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="hqp-022"></a>
+
+### HQP-022 · 固定输入域紧时的唯一最优解
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Unique optimum on a compact fixed domain |
+| 来源 | [第 3.5 节](BookMap.md#step-8)（印刷第 28–29 页，PDF 第 45–46 页）的项目推论 |
+| 数学假设 | D 紧且问题可行，输入代价连续、在 D 上严格凸，罚权为正。 |
+| 数学结论 | 完整输入和松弛量组成的全局最优决策存在且唯一。 |
+| Lean 声明 | [`SafeAutonomyCBF.BarrierQP.hasUniqueOptimum`](../ILeanSafeAutonomyCBF/Synthesis/HOCBFQPGeometry.lean#L174) |
+| 适用限制 | 逐点唯一性不能直接推出闭环适定性或采样间安全。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+## 高阶采样控制与保持区间安全
+
+<a id="hsd-001"></a>
+
+### HSD-001 · 由时间 Lipschitz 界建立保持段裕度
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Hold margin from a Lipschitz time trace |
+| 来源 | [第 3.5 节](BookMap.md#step-8)采样执行的项目补充判据 |
+| 数学假设 | 保持决策下，实际约束行 $r(t)$ 在 $[a,d]$ 上有 Lipschitz 常数 $L$，且 $r(a)\ge L(d-a)$。 |
+| 数学结论 | 行值从更新时刻起的下降量不超过 $L(t-a)$，初始裕度足以覆盖这一上界。 |
+| Lean 声明 | [`SafeAutonomyCBF.SampledData.HasHoldMargin.of_lipschitz`](../ILeanSafeAutonomyCBF/Synthesis/HeldSafety.lean#L35) |
+| 适用限制 | 需要沿实际轨迹的时间变化界。单独的状态 Lipschitz 常数仍需结合状态运动与显式时间变化。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="hsd-002"></a>
+
+### HSD-002 · 保持段内的约束行非负
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Nonnegative row throughout a hold |
+| 来源 | [第 3.5 节](BookMap.md#step-8)采样执行的项目补充判据 |
+| 数学假设 | $L\ge 0$，$r(a)\ge L(d-a)$，对每个 $t\in[a,d]$ 有 $r(t)\ge r(a)-L(t-a)$。 |
+| 数学结论 | $r(t)\ge0$ 对整个闭区间成立，包括右端点。 |
+| Lean 声明 | [`SafeAutonomyCBF.SampledData.HasHoldMargin.nonneg`](../ILeanSafeAutonomyCBF/Synthesis/HeldSafety.lean#L44) |
+| 适用限制 | 单个采样时刻的可行性不提供损失上界。该判据是充分条件。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="hsd-003"></a>
+
+### HSD-003 · 时变安全集的逐段拼接
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Concatenation of time-dependent safety certificates |
+| 来源 | [第 3.5 节](BookMap.md#step-8)采样执行的项目补充判据 |
+| 数学假设 | 时钟覆盖目标时间集，分段解在端点相接，初值属于 $C(t_0)$，每段从左端安全可推出全段安全。 |
+| 数学结论 | 拼接后的状态在目标时间集上逐时属于 $C(t)$。 |
+| Lean 声明 | [`SafeAutonomyCBF.SampledData.IsExecution.safe_of_time_step`](../ILeanSafeAutonomyCBF/Synthesis/HeldSafety.lean#L54) |
+| 适用限制 | 时钟覆盖范围以外无结论。该结论不要求切换点两侧导数相同。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="hsd-004"></a>
+
+### HSD-004 · 沿保持轨迹建立逐段比较条件
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Local comparison on held trajectories |
+| 来源 | [第 3.5 节](BookMap.md#step-8)采样执行的项目补充判据 |
+| 数学假设 | 给定合法保持执行。各低层递推函数沿段可微，末级之前的输入系数为零，增益在负半轴非正。 |
+| 数学结论 | 每段从完整交集出发并沿段满足 HOCBF 允许输入条件，即可保持完整交集。 |
+| Lean 声明 | [`SafeAutonomyCBF.SampledData.PreservesHOCBF.of_sign`](../ILeanSafeAutonomyCBF/Synthesis/HeldSafety.lean#L83) |
+| 适用限制 | 末级输入系数允许退化。该比较结果不保证退化点存在可行输入。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="hsd-005"></a>
+
+### HSD-005 · 逐段复用既有 HOCBF 链
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Reuse of a certified chain on later intervals |
+| 来源 | [第 3.5 节](BookMap.md#step-8)采样执行的项目补充判据 |
+| 数学假设 | 给定合法保持执行，自首个采样时刻起有 HOCBF 链证书，各级增益在负半轴非正。 |
+| 数学结论 | 该证书为所有后续保持段提供从初始交集和沿段允许输入到全段交集的推理规则。 |
+| Lean 声明 | [`SafeAutonomyCBF.SampledData.PreservesHOCBF.of_chain`](../ILeanSafeAutonomyCBF/Synthesis/HeldSafety.lean#L93) |
+| 适用限制 | 证书沿原时间轴使用。实际输入仍需逐段检验。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="hsd-006"></a>
+
+### HSD-006 · HOCBF 保持执行的采样间安全
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Intersample HOCBF safety |
+| 来源 | [第 3.5 节](BookMap.md#step-8)采样执行的项目补充判据 |
+| 数学假设 | 合法保持执行覆盖目标时间集，初始状态满足所有低层条件，每段有比较规则且同一保持输入沿闭段均满足 HOCBF 行。 |
+| 数学结论 | 拼接状态在目标时间集内始终属于时变 HOCBF 交集。 |
+| Lean 声明 | [`SafeAutonomyCBF.SampledData.IsHeldExecution.safe_of_hocbf`](../ILeanSafeAutonomyCBF/Synthesis/HeldSafety.lean#L103) |
+| 适用限制 | 逐点 QP 的候选决策必须与实际执行的决策相同。只在更新点满足行约束不够。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="hsd-007"></a>
+
+### HSD-007 · 由采样裕度得到 HOCBF 安全
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | HOCBF safety from per-step reserves |
+| 来源 | [第 3.5 节](BookMap.md#step-8)采样执行的项目补充判据 |
+| 数学假设 | 合法保持执行、时钟覆盖、完整初值与逐段比较规则。每段末级行在采样时至少留出 $L_n\Delta t_n$，全段下降量不超过 $L_n(t-t_n)$，其中 $L_n\ge0$。 |
+| 数学结论 | 保持段内末级行始终非负，拼接状态保持全部低层条件。 |
+| Lean 声明 | [`SafeAutonomyCBF.SampledData.IsHeldExecution.safe_of_hocbf_margin`](../ILeanSafeAutonomyCBF/Synthesis/HeldSafety.lean#L113) |
+| 适用限制 | 下降界须在推断安全之前独立成立。未给出统一采样周期。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="hsd-008"></a>
+
+### HSD-008 · 保持增广决策时的原系统与辅助方程
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Projection of held augmented dynamics |
+| 来源 | [第 3.5 节](BookMap.md#step-8)采样执行的项目补充判据 |
+| 数学假设 | 给定增广保持执行，直接控制与辅助控制在每段内固定。 |
+| 数学结论 | 在每个左闭右开区间，原分量满足输入 $R u_n+Jz(t)$ 下的原系统方程，辅助分量满足保持辅助控制下的辅助方程。 |
+| Lean 声明 | [`SafeAutonomyCBF.SampledData.IsHeldExecution.solution_hold_project`](../ILeanSafeAutonomyCBF/Synthesis/HeldSafety.lean#L136) |
+| 适用限制 | 积分通道 $Jz(t)$ 可以持续变化。原输入合法性另需辅助状态界。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="hsd-009"></a>
+
+### HSD-009 · iHOCBF 主链与辅助链联合采样间安全
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Joint intersample safety for integral HOCBFs |
+| 来源 | [第 3.5 节](BookMap.md#step-8)采样执行的项目补充判据 |
+| 数学假设 | 增广保持执行覆盖目标时间集，主链和所有辅助链完整初始化，有主链逐段比较规则和带符号条件的辅助链证书。同一增广决策沿闭段满足主行及所有辅助行。 |
+| 数学结论 | 拼接状态逐时属于主链与辅助链的联合交集。 |
+| Lean 声明 | [`SafeAutonomyCBF.SampledData.IsHeldExecution.safe_of_ihocbf`](../ILeanSafeAutonomyCBF/Synthesis/HeldSafety.lean#L145) |
+| 适用限制 | 辅助域随状态变化。仅通过增广主行不能代替两侧输入界的检验。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="hsd-010"></a>
+
+### HSD-010 · 主行与双侧辅助行分别预留裕度
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Separate reserves for main and auxiliary rows |
+| 来源 | [第 3.5 节](BookMap.md#step-8)采样执行的项目补充判据 |
+| 数学假设 | 同 [HSD-009](#hsd-009) 的执行、初值与比较条件。主行和每个通道两侧的辅助行分别满足 [HSD-002](#hsd-002) 的裕度条件。 |
+| 数学结论 | 所有保持段均满足联合输入条件，拼接状态保持联合交集。 |
+| Lean 声明 | [`SafeAutonomyCBF.SampledData.IsHeldExecution.safe_of_ihocbf_margin`](../ILeanSafeAutonomyCBF/Synthesis/HeldSafety.lean#L162) |
+| 适用限制 | 各行可有不同的下降率，但必须使用同一个增广决策。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="hsd-011"></a>
+
+### HSD-011 · 增广保持执行的输出安全与原输入合法性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Output safety and admissibility of reconstructed controls |
+| 来源 | [第 3.5 节](BookMap.md#step-8)采样执行的项目补充判据 |
+| 数学假设 | 给定增广保持执行，主链和各辅助链均为正阶，拼接状态在目标时间集上位于联合交集，通道重构与输入界相容。 |
+| 数学结论 | 原状态满足 $b(x)\ge0$，重构控制 $R u_n+Jz(t)$ 属于原输入集，切换时使用新决策。 |
+| Lean 声明 | [`SafeAutonomyCBF.SampledData.IsHeldExecution.project_safe`](../ILeanSafeAutonomyCBF/Synthesis/HeldSafety.lean#L178) |
+| 适用限制 | 仅针对该条增广执行的投影，不推出任意原系统解都有对应增广执行。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
 <a id="maintenance"></a>

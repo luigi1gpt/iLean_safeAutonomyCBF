@@ -10,6 +10,7 @@
 
 | 研究问题 | 可用的结果或后续工作 |
 | --- | --- |
+| 如何把高阶约束接入 QP 并验证数字控制器？ | [高阶逐点问题与保持段](#hocbf-qp)分别检查实际决策、当前增广状态和两次更新之间的约束。 |
 | 给定反馈能否保持安全集？ | [定理 2.1 的形式化版本](../ILeanSafeAutonomyCBF/CBF/ForwardInvariance.lean)支持状态反馈和时间输入。需验证所选输入满足安全约束以及相应的正则性。 |
 | 初值在安全集外，式 (2.9) 能否保证接近安全集？ | [违反量与集合距离](#violation)分别处理标量衰减、误差界和轨迹最终留在紧集内的情形。 |
 | 如何由安全性验证状态约束？ | [集合包含和交集的两种用法](#state-domain)适用于不同初值条件。 |
@@ -557,6 +558,36 @@ example (h : W.IsIHOCBFWith b α m a)
 若需证明给定原反馈对所有安全初值都有效，可用 [IHOCBF-014](TheoremIndex.md#ihocbf-014)，补充每条原解都能与兼容的辅助轨迹配对的证明。[反例四十三](Assumptions.md#ihocbf-lift)说明单向投影的局限。
 
 **核对原书例 3.3 与例 3.4。** 在仓库中运行 `lake build Tests.Counterexamples.Unicycle`，查看[实际三阶导数](../Tests/Counterexamples/Unicycle.lean#L109)、[控制决策对照](../Tests/Counterexamples/Unicycle.lean#L136)和[独轮车投影](../Examples/UnicycleSafety.lean#L134)。距离函数在圆心不可微，宜使用该例的沿解证明。[完整推导](Assumptions.md#ihocbf)说明适用区域与补充条件。示例和反例由测试目标构建，不经主库总入口导出。
+
+<a id="hocbf-qp"></a>
+
+### 第 3.5 节 · 从高阶 QP 的最优解提取控制条件
+
+开发工作区可通过[本地路径依赖](#public-dependency)调用以下接口。示例把二阶安全行和带松弛的 CLF 行放入同一个逐点问题。对最优决策取出可行性证明即可提取两条条件。下一段证明单个保持区间上的行非负，所需的下降界和初始裕度由调用方提供。
+
+```lean
+import ILeanSafeAutonomyCBF
+
+open SafeAutonomyCBF SafeAutonomyCBF.ControlAffineSystem
+
+example (S : ControlAffineSystem ℝ ℝ) (b : ℝ × ℝ → ℝ)
+    (α : ℕ → ℝ → ℝ) (p : ℝ × ℝ) (V : ℝ → ℝ) (c : ℝ) (z : ℝ × ℝ)
+    (h : (S.hocbfQP b α 2 p (Empty.elim : Empty → AffineConstraint ℝ)
+      (S.relaxedCLFRow V c p.2 0) (fun u ↦ u ^ 2) 1 zero_le_one).IsOptimal z) :
+    z.1 ∈ S.hocbfInputs b α 2 p ∧ S.clfValue V c p.2 z.1 ≤ z.2 := by
+  obtain ⟨hu, _, hs⟩ := hocbfQP_feasible_iff.mp h.1
+  rw [relaxedCLFRow_residual] at hs
+  exact ⟨hu, hs⟩
+
+example {a d : ℝ} {r : ℝ → ℝ} (h : SampledData.HasHoldMargin a d r)
+    {t : ℝ} (ht : t ∈ Set.Icc a d) : 0 ≤ r t :=
+  h.nonneg ht
+```
+
+- **组装约束。** 示例的 `Empty.elim` 表示没有额外硬行。需要限制转向、速度或其他输出时，换成同一输入空间上的仿射行族。软行用 `relaxedCLFRow V c x 0`，避免重复加入松弛量。若只需可行性，用 [HQP-006](TheoremIndex.md#hqp-006)。若还要存在唯一最优解，另查 [HQP-021](TheoremIndex.md#hqp-021) 的紧性、凸性及罚权条件。
+- **积分型控制。** 在 `W.ihocbfQP` 中输入原状态上的输出函数。用 [HQP-008](TheoremIndex.md#hqp-008) 提取同一对决策满足的主行、双侧辅助行及附加行。重构原输入前须另证当前辅助状态在盒内。可运行 `lake build Tests.HOCBFQP Tests.Robot` 检验[两类接口](../Tests/HOCBFQP.lean)和[机器人控制](../Tests/Robot.lean)。
+- **逐段执行。** [普通链](TheoremIndex.md#hsd-007)需要完整初值、覆盖时间域的保持执行、传播条件及逐段裕度。[增广链](TheoremIndex.md#hsd-010)还要给每个辅助上下界分别留出裕度。[可运行示例](../Tests/HeldSafety.lean#L118)展示主、辅链同时成立且切换后重构物理输入合法。用其他硬行处理的速度等约束仍需单独验证。
+- **比较目标。** [ACC 的首个最优解](../Examples/ACCHeldQP.lean#L129)以速度误差为软目标。[机器人积分代价](../Examples/RobotCost.lean#L65)计算保持期间的真实能量。将终端位置误差作为软目标时，先检查导数是否能影响决策，见[反例四十五](Assumptions.md#robot-objective)。
 
 <a id="research"></a>
 

@@ -18,3 +18,6 @@ public import ILeanSafeAutonomyCBF.OptimalControl.PiecewiseCost
 public import ILeanSafeAutonomyCBF.Synthesis.CBFQP
 public import ILeanSafeAutonomyCBF.Synthesis.FeedbackTracking
 public import ILeanSafeAutonomyCBF.Synthesis.HeldCBF
+public import ILeanSafeAutonomyCBF.Synthesis.HeldSafety
+public import ILeanSafeAutonomyCBF.Synthesis.HOCBFQP
+public import ILeanSafeAutonomyCBF.Synthesis.HOCBFQPGeometry
