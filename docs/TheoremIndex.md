@@ -6,6 +6,11 @@
 
 | 想证明什么 | 选用哪条结果 |
 | --- | --- |
+| 定理 3.1 需要什么补充条件 | [闭区间 HOBF-009](#hobf-009) · [沿解充分条件 HOBF-010](#hobf-010) · [等价式 HOBF-011](#hobf-011) · [原书条件反例](Assumptions.md#hobf-exit) |
+| 最后一层接触边界后如何判断 | [时间闭性 HOBF-012](#hobf-012) · [切触判据 HOBF-013](#hobf-013) · [严格条件 HOBF-014](#hobf-014) · [邻域条件 HOBF-015](#hobf-015) |
+| 定义 3.2 如何展开 | [零阶 HOBF-003](#hobf-003) · [递推 HOBF-004](#hobf-004) · [交集 HOBF-005](#hobf-005) · [原始约束 HOBF-006](#hobf-006) · [增益零点 HOBF-007](#hobf-007) · [沿解导数 HOBF-008](#hobf-008) |
+| 没有控制输入的标量递推如何保号 | [扩展 K 类 FND-012](#fnd-012) · [标量比较 FND-013](#fnd-013) · [负值段 HOBF-001](#hobf-001) · [整段递推 HOBF-002](#hobf-002) |
+| 时变集合如何组合及向右延续 | [固定集合 INV-018](#inv-018) · [二元交 INV-019](#inv-019) · [任意交 INV-020](#inv-020) · [闭集延续 INV-021](#inv-021) · [局部判据 INV-022](#inv-022) |
 | 时变输出和状态输出如何沿解求导 | [全导数分解 DYN-005](#dyn-005) · [时变输出 DYN-006](#dyn-006) · [闭环状态输出 DYN-007](#dyn-007) |
 | 定义 3.1 的输入项何时首次出现 | [零阶 RD-001](#rd-001) · [递推 RD-002](#rd-002) · [输入依赖 RD-003](#rd-003) · [一阶判据 RD-004](#rd-004) · [首次非零 RD-006](#rd-006) |
 | 换一个区域，相对阶是否改变 | [限制 RD-005](#rd-005) · [相交区域 RD-007](#rd-007) · [唯一性 RD-008](#rd-008) |
@@ -2494,6 +2499,318 @@ import ILeanSafeAutonomyCBF
 | 数学结论 | $b\circ x$ 在 $t$ 沿 $T$ 的第 $m$ 阶导数为 $L_f^m b(x(t))+L_gL_f^{m-1}b(x(t))k(t,x(t))$。 |
 | Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.HasRelativeDegreeOn.iteratedDerivWithin_leading`](../ILeanSafeAutonomyCBF/Dynamics/RelativeDegree.lean#L152) |
 | 适用限制 | 无需对控制律求导。不能只验证 $x(t)\in D$，见[反例三十二](Assumptions.md#isolated-degree)。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+## 第 3 章 · 高阶障碍函数与时变前向不变性
+
+以下用 $C(t)$ 表示式 (3.4) 的集合交。HOBF 证书指固定同一组增益的 `IsHOBFWith`。定理 3.1 按[适用条件](Assumptions.md#hobf)分别登记。只要求式 (3.5) 在交集中成立的无条件推断已有[反例](../Tests/Counterexamples/HOBF.lean#L219)。
+
+<a id="fnd-012"></a>
+
+### FND-012 · 扩展 K 类在负半轴上的符号
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Sign of an extended class K gain |
+| 来源 | [第 3.1 节](BookMap.md#step-8)（印刷第 20 页，PDF 第 37 页），项目基础引理 |
+| 数学假设 | $\alpha$ 属于区间 $[-b,a)$ 上的扩展 K 类，$-b\le s\le0$。 |
+| 数学结论 | $\alpha(s)\le0$。 |
+| Lean 声明 | [`SafeAutonomyCBF.IsExtendedClassK.nonpos_of_nonpos`](../ILeanSafeAutonomyCBF/Foundations/Comparison.lean#L18) |
+| 适用限制 | 区间左端点可取等号。普通 K 类在负半轴上没有这一保证。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="fnd-013"></a>
+
+### FND-013 · 只在负值处比较的标量保号引理
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Scalar comparison on the negative set |
+| 来源 | [第 3.1 节](BookMap.md#step-8)（印刷第 20 页，PDF 第 37 页），项目基础引理 |
+| 数学假设 | 在 $[a,d]$ 上 $y'=u-\alpha(y)$，$y(a)\ge0$。只要 $y<0$ 就有 $\alpha(y)\le0$ 和 $u\ge0$。 |
+| 数学结论 | 整个闭区间内 $y\ge0$。 |
+| Lean 声明 | [`SafeAutonomyCBF.nonneg_of_forcing_nonneg_on_neg`](../ILeanSafeAutonomyCBF/Foundations/Comparison.lean#L25) |
+| 适用限制 | 检验范围包含假想的负值段。仅在 $y\ge0$ 时约束 $u$ 不能直接使用。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="inv-018"></a>
+
+### INV-018 · 常值时变集合与固定集合的等价
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Constant families and fixed sets |
+| 来源 | [第 3.1 节](BookMap.md#step-8)（印刷第 20 页，PDF 第 37 页），项目基础引理 |
+| 数学假设 | 给定向量场、集合 $S$ 和起始时刻 $a$。 |
+| 数学结论 | 常值族 $C(t)=S$ 的时变不变性等价于从 $a$ 开始的固定集合不变性。 |
+| Lean 声明 | [`SafeAutonomyCBF.isTimeVaryingInvariantFrom_const_iff`](../ILeanSafeAutonomyCBF/Invariance/TimeVarying.lean#L25) |
+| 适用限制 | 两个谓词均量化同一时间半轴上的已有解。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="inv-019"></a>
+
+### INV-019 · 时变集合的二元交
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Intersection of two invariant families |
+| 来源 | [第 3.1 节](BookMap.md#step-8)（印刷第 20 页，PDF 第 37 页），项目基础引理 |
+| 数学假设 | 同一向量场与起始时刻下，集合族 $C,D$ 各自前向不变。 |
+| 数学结论 | $t\mapsto C(t)\cap D(t)$ 前向不变。 |
+| Lean 声明 | [`SafeAutonomyCBF.IsTimeVaryingInvariantFrom.inter`](../ILeanSafeAutonomyCBF/Invariance/TimeVarying.lean#L29) |
+| 适用限制 | 从交集不变不能直接断言每个集合分别不变。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="inv-020"></a>
+
+### INV-020 · 时变集合的任意交
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Arbitrary intersection of invariant families |
+| 来源 | [第 3.1 节](BookMap.md#step-8)（印刷第 20 页，PDF 第 37 页），项目基础引理 |
+| 数学假设 | 给定一族时变集合，对同一向量场与起始时刻分别不变。 |
+| 数学结论 | 逐时取所有集合的交仍然前向不变，包括空指标族。 |
+| Lean 声明 | [`SafeAutonomyCBF.IsTimeVaryingInvariantFrom.iInter`](../ILeanSafeAutonomyCBF/Invariance/TimeVarying.lean#L37) |
+| 适用限制 | 要求同一条解可使用全部前提。不同动力学的结论不能直接合并。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="inv-021"></a>
+
+### INV-021 · 闭时间集上的右侧局部保持
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Propagation by right-local persistence |
+| 来源 | [第 3.1 节](BookMap.md#step-8)（印刷第 20 页，PDF 第 37 页），项目基础引理 |
+| 数学假设 | $a\le d$，$P(a)$ 成立，$[a,d]$ 内满足 $P$ 的时刻构成闭集。每个早于 $d$ 的满足点都能向右保持一段正时长。 |
+| 数学结论 | $P(d)$ 成立。 |
+| Lean 声明 | [`SafeAutonomyCBF.mem_of_closed_of_right_local`](../ILeanSafeAutonomyCBF/Invariance/TimeVarying.lean#L45) |
+| 适用限制 | 右侧保持时间可随点变化，无须统一步长。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="inv-022"></a>
+
+### INV-022 · 时变前向不变性与右侧局部保持等价
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Local characterization of time-varying invariance |
+| 来源 | [第 3.1 节](BookMap.md#step-8)（印刷第 20 页，PDF 第 37 页），项目基础引理 |
+| 数学假设 | 对每条从初始集合出发的解，每个有限时间前缀内的成员时刻集均闭。 |
+| 数学结论 | 集合族不变当且仅当沿这些解，每次处于集合内都能向右保持一段正时长。 |
+| Lean 声明 | [`SafeAutonomyCBF.isTimeVaryingInvariantFrom_iff_right_local`](../ILeanSafeAutonomyCBF/Invariance/TimeVarying.lean#L60) |
+| 适用限制 | 只检验指定初始时刻和初始集合所对应的解，不包含任意重启。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="hobf-001"></a>
+
+### HOBF-001 · 末个受约束层为负时的递推保号
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Chain comparison on the negative set |
+| 来源 | [第 3.1 节](BookMap.md#step-8)（印刷第 20 页，PDF 第 37 页），式 (3.3) 的标量递推引理 |
+| 数学假设 | 在闭区间上逐层满足 $y_i'=y_{i+1}-\alpha_{i+1}(y_i)$，$i<m$ 各层初值非负，负值处相应增益非正。当 $y_{m-1}<0$ 时 $y_m\ge0$。 |
+| 数学结论 | 所有 $i<m$ 的层都在区间内非负。 |
+| Lean 声明 | [`SafeAutonomyCBF.hobf_chain_nonneg_of_top_on_neg`](../ILeanSafeAutonomyCBF/HOCBF/Chain.lean#L23) |
+| 适用限制 | 条件涉及交集之外可能出现的负值，不能从式 (3.5) 直接取得。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="hobf-002"></a>
+
+### HOBF-002 · 整段最高阶非负时的逐层保号
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Nonnegativity down a finite chain |
+| 来源 | [第 3.1 节](BookMap.md#step-8)（印刷第 20 页，PDF 第 37 页），式 (3.3) 的标量递推引理 |
+| 数学假设 | 闭区间上有 $m$ 层递推导数关系，每个 $i<m$ 的层初值非负且负值处增益非正，整段 $y_m\ge0$。 |
+| 数学结论 | 由最高阶依次得到 $y_{m-1},\ldots,y_0\ge0$。 |
+| Lean 声明 | [`SafeAutonomyCBF.hobf_chain_nonneg`](../ILeanSafeAutonomyCBF/HOCBF/Chain.lean#L46) |
+| 适用限制 | 不要求 $y_m$ 可微。只给初始输出非负不够，见[反例三十五](Assumptions.md#hobf-initial)。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="hobf-003"></a>
+
+### HOBF-003 · HOBF 递推的起点
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Initial HOBF level |
+| 来源 | [第 3.1 节](BookMap.md#step-8)（印刷第 20 页，PDF 第 37 页），定义 3.2 与式 (3.3)–(3.5) |
+| 数学假设 | 给定向量场、输出和增益序列。 |
+| 数学结论 | $\psi_0=b$。 |
+| Lean 声明 | [`SafeAutonomyCBF.hobfPsi_zero`](../ILeanSafeAutonomyCBF/HOCBF/HOBF.lean#L66) |
+| 适用限制 | 零阶是递推起点，定义 3.2 另要求 $m>0$。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="hobf-004"></a>
+
+### HOBF-004 · HOBF 的单步递推
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | One step of the HOBF recursion |
+| 来源 | [第 3.1 节](BookMap.md#step-8)（印刷第 20 页，PDF 第 37 页），定义 3.2 与式 (3.3)–(3.5) |
+| 数学假设 | 给定时空输出和自然数 $i$。 |
+| 数学结论 | $\psi_{i+1}=D\psi_i(1,F)+\alpha_{i+1}(\psi_i)$。 |
+| Lean 声明 | [`SafeAutonomyCBF.hobfPsi_succ`](../ILeanSafeAutonomyCBF/HOCBF/HOBF.lean#L69) |
+| 适用限制 | Lean 中的 `α i` 对应原书 $\alpha_{i+1}$。用作时间导数时须有相应可微性。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="hobf-005"></a>
+
+### HOBF-005 · 时变交集的成员判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Membership in the HOBF intersection |
+| 来源 | [第 3.1 节](BookMap.md#step-8)（印刷第 20 页，PDF 第 37 页），定义 3.2 与式 (3.3)–(3.5) |
+| 数学假设 | 指定时刻 $t$、状态 $z$ 和同一组增益。 |
+| 数学结论 | $z\in C(t)$ 当且仅当所有 $0\le i<m$ 都满足 $\psi_i(z,t)\ge0$。 |
+| Lean 声明 | [`SafeAutonomyCBF.mem_hobfIntersection_iff`](../ILeanSafeAutonomyCBF/HOCBF/HOBF.lean#L73) |
+| 适用限制 | 不把 $\psi_m$ 加入集合定义。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="hobf-006"></a>
+
+### HOBF-006 · 由交集成员推出原始约束
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Original constraint from intersection membership |
+| 来源 | [第 3.1 节](BookMap.md#step-8)（印刷第 20 页，PDF 第 37 页），定义 3.2 与式 (3.3)–(3.5) |
+| 数学假设 | $m>0$ 且 $z\in C(t)$。 |
+| 数学结论 | $b(z,t)\ge0$。 |
+| Lean 声明 | [`SafeAutonomyCBF.hobf_nonneg_of_mem`](../ILeanSafeAutonomyCBF/HOCBF/HOBF.lean#L77) |
+| 适用限制 | 逆向还须验证其余各层，见[注 3.1 的检验](../Tests/PublicAPI.lean#L75)。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="hobf-007"></a>
+
+### HOBF-007 · HOBF 增益在零点归零
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Normalization of the HOBF gains |
+| 来源 | [第 3.1 节](BookMap.md#step-8)（印刷第 20 页，PDF 第 37 页），定义 3.2 与式 (3.3)–(3.5) |
+| 数学假设 | 已有 `IsHOBFWith` 证书，$i<m$。 |
+| 数学结论 | $\alpha_{i+1}(0)=0$。 |
+| Lean 声明 | [`SafeAutonomyCBF.IsHOBFWith.gain_zero`](../ILeanSafeAutonomyCBF/HOCBF/HOBF.lean#L83) |
+| 适用限制 | 对有限区间及非负半轴均成立，不推断负值上的符号。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="hobf-008"></a>
+
+### HOBF-008 · HOBF 各层沿解的链式法则
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | HOBF chain rule along a solution |
+| 来源 | [第 3.1 节](BookMap.md#step-8)（印刷第 20 页，PDF 第 37 页），定义 3.2 与式 (3.3)–(3.5) |
+| 数学假设 | 已有 HOBF 证书、时间集 $T$ 上的解和 $t\in T$，$t\ge a$，$i<m$。 |
+| 数学结论 | 沿解 $y_i(t)=\psi_i(x(t),t)$ 的域内导数可取 $y_{i+1}(t)-\alpha_{i+1}(y_i(t))$。 |
+| Lean 声明 | [`SafeAutonomyCBF.IsHOBFWith.hasDerivWithinAt`](../ILeanSafeAutonomyCBF/HOCBF/HOBF.lean#L89) |
+| 适用限制 | 条件是给定解的域内导数关系，不涉及求解器或解的存在性。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="hobf-009"></a>
+
+### HOBF-009 · 有限区间上保持时变交集
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Preservation on a finite solution segment |
+| 来源 | [第 3.1 节](BookMap.md#step-8)（印刷第 20 页，PDF 第 37 页），定理 3.1 的项目条件版 |
+| 数学假设 | HOBF 证书从 $a$ 起有效，给定 $[t,u]$ 上的解，$a\le t$，初始成员条件在 $t$ 成立。实际遇到负值时相应增益非正，整段 $\psi_m\ge0$。 |
+| 数学结论 | 每个 $s\in[t,u]$ 均有 $x(s)\in C(s)$。 |
+| Lean 声明 | [`SafeAutonomyCBF.IsHOBFWith.mem_on`](../ILeanSafeAutonomyCBF/HOCBF/HOBF.lean#L98) |
+| 适用限制 | 最高阶条件在整段解上核实。无需预设这段解已在交集中。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="hobf-010"></a>
+
+### HOBF-010 · 定理 3.1 的整段解充分条件
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Whole-trajectory sufficient condition for Theorem 3.1 |
+| 来源 | [第 3.1 节](BookMap.md#step-8)（印刷第 20 页，PDF 第 37 页），定理 3.1 的项目条件版 |
+| 数学假设 | HOBF 证书，各增益对负值非正。从初始交集出发的每条半轴解均全程满足 $\psi_m\ge0$。 |
+| 数学结论 | 时变交集前向不变。 |
+| Lean 声明 | [`SafeAutonomyCBF.IsHOBFWith.forwardInvariant_of_along`](../ILeanSafeAutonomyCBF/HOCBF/HOBF.lean#L111) |
+| 适用限制 | 整段假设超出式 (3.5)，见[反例三十四](Assumptions.md#hobf-exit)。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="hobf-011"></a>
+
+### HOBF-011 · 前向不变性与沿解最高阶条件等价
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Equivalence with the top inequality along solutions |
+| 来源 | [第 3.1 节](BookMap.md#step-8)（印刷第 20 页，PDF 第 37 页），定理 3.1 的项目条件版 |
+| 数学假设 | HOBF 证书和全部增益的负值非正延拓。 |
+| 数学结论 | 交集前向不变当且仅当从初始交集出发的每条解全程满足 $\psi_m\ge0$。 |
+| Lean 声明 | [`SafeAutonomyCBF.IsHOBFWith.forwardInvariant_iff_along`](../ILeanSafeAutonomyCBF/HOCBF/HOBF.lean#L122) |
+| 适用限制 | 必要方向直接用式 (3.5)。充分方向需要整段条件的独立证据，不能循环假设安全。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="hobf-012"></a>
+
+### HOBF-012 · 沿解的交集成员时刻集闭性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Closed set of membership times along a solution |
+| 来源 | [第 3.1 节](BookMap.md#step-8)（印刷第 20 页，PDF 第 37 页），定理 3.1 的辅助引理 |
+| 数学假设 | 从 $a$ 起有效的 HOBF 证书和定义于该半轴的解。 |
+| 数学结论 | 任意 $u$ 下，$[a,u]$ 内满足 $x(t)\in C(t)$ 的时刻集是闭集。 |
+| Lean 声明 | [`SafeAutonomyCBF.IsHOBFWith.isClosed_membership`](../ILeanSafeAutonomyCBF/HOCBF/HOBF.lean#L132) |
+| 适用限制 | 只需各受约束层的连续性，不要求最高阶表达式连续。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="hobf-013"></a>
+
+### HOBF-013 · 定理 3.1 的切触充要判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Tangency criterion for Theorem 3.1 |
+| 来源 | [第 3.1 节](BookMap.md#step-8)（印刷第 20 页，PDF 第 37 页），定理 3.1 的项目条件版 |
+| 数学假设 | 有 HOBF 证书，$\alpha_1,\ldots,\alpha_{m-1}$ 在负值处非正。 |
+| 数学结论 | 交集前向不变当且仅当从初始交集出发的每条解，在交集内每个 $\psi_{m-1}=\psi_m=0$ 的时刻起，$\psi_{m-1}$ 都能向右保持非负一段正时长。 |
+| Lean 声明 | [`SafeAutonomyCBF.IsHOBFWith.forwardInvariant_iff_tangency`](../ILeanSafeAutonomyCBF/HOCBF/HOBF.lean#L170) |
+| 适用限制 | 这是沿解的局部刻画。$m=1$ 无低层增益要求。仅在切触点验算零导数不够。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="hobf-014"></a>
+
+### HOBF-014 · 末个约束取零时的严格充分条件
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Strict entry at the last active constraint |
+| 来源 | [第 3.1 节](BookMap.md#step-8)（印刷第 20 页，PDF 第 37 页），定理 3.1 的项目条件版 |
+| 数学假设 | HOBF 证书与低层增益符号同 [HOBF-013](#hobf-013)。在交集内每当 $\psi_{m-1}=0$ 都有 $\psi_m>0$。 |
+| 数学结论 | 时变交集前向不变。 |
+| Lean 声明 | [`SafeAutonomyCBF.IsHOBFWith.forwardInvariant_of_strict`](../ILeanSafeAutonomyCBF/HOCBF/HOBF.lean#L211) |
+| 适用限制 | 严格性只要求于指定零水平集，且并非必要，见[移动半直线](../Tests/HOBF.lean#L105)。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="hobf-015"></a>
+
+### HOBF-015 · 切触点的未来邻域充分条件
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Forward neighborhood condition at tangencies |
+| 来源 | [第 3.1 节](BookMap.md#step-8)（印刷第 20 页，PDF 第 37 页），定理 3.1 的项目条件版 |
+| 数学假设 | 有 HOBF 证书，各增益对负值非正。在交集内每个 $\psi_{m-1}=\psi_m=0$ 的点 $(t,z)$ 存在时空邻域，在其中所有时刻不早于 $t$ 的点都满足 $\psi_m\ge0$。 |
+| 数学结论 | 时变交集前向不变。 |
+| Lean 声明 | [`SafeAutonomyCBF.IsHOBFWith.forwardInvariant_of_local`](../ILeanSafeAutonomyCBF/HOCBF/HOBF.lean#L223) |
+| 适用限制 | 允许切触，但邻域检验须覆盖交集外的点。此充分条件不要求整个时空处处满足最高阶不等式。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
 <a id="maintenance"></a>

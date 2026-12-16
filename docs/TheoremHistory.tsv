@@ -169,3 +169,25 @@ v0.3.0-dev	RD-009	add	SafeAutonomyCBF.ControlAffineSystem.HasRelativeDegreeOn.ha
 v0.3.0-dev	RD-010	add	SafeAutonomyCBF.ControlAffineSystem.HasRelativeDegreeOn.hasDerivWithinAt_leading	12960423505598353343	末个漂移项沿解求导
 v0.3.0-dev	RD-011	add	SafeAutonomyCBF.ControlAffineSystem.HasRelativeDegreeOn.iteratedDerivWithin_eq	2917990789726732360	输出沿解的低阶导数
 v0.3.0-dev	RD-012	add	SafeAutonomyCBF.ControlAffineSystem.HasRelativeDegreeOn.iteratedDerivWithin_leading	5545486983276235733	输出沿解的第 m 阶导数
+v0.3.0-dev	FND-012	add	SafeAutonomyCBF.IsExtendedClassK.nonpos_of_nonpos	5295062730586697230	扩展 K 类在负半轴上的符号
+v0.3.0-dev	FND-013	add	SafeAutonomyCBF.nonneg_of_forcing_nonneg_on_neg	16254192314351861219	只在负值处比较的标量保号引理
+v0.3.0-dev	INV-018	add	SafeAutonomyCBF.isTimeVaryingInvariantFrom_const_iff	10322650969213355049	常值时变集合与固定集合的等价
+v0.3.0-dev	INV-019	add	SafeAutonomyCBF.IsTimeVaryingInvariantFrom.inter	16973769840156429577	时变集合的二元交
+v0.3.0-dev	INV-020	add	SafeAutonomyCBF.IsTimeVaryingInvariantFrom.iInter	14951961363153273725	时变集合的任意交
+v0.3.0-dev	INV-021	add	SafeAutonomyCBF.mem_of_closed_of_right_local	6017051810665007474	闭时间集上的右侧局部保持
+v0.3.0-dev	INV-022	add	SafeAutonomyCBF.isTimeVaryingInvariantFrom_iff_right_local	4422594908582104173	时变前向不变性与右侧局部保持等价
+v0.3.0-dev	HOBF-001	add	SafeAutonomyCBF.hobf_chain_nonneg_of_top_on_neg	14084593838305643955	末个受约束层为负时的递推保号
+v0.3.0-dev	HOBF-002	add	SafeAutonomyCBF.hobf_chain_nonneg	3268869709014106244	整段最高阶非负时的逐层保号
+v0.3.0-dev	HOBF-003	add	SafeAutonomyCBF.hobfPsi_zero	5238230760870777952	HOBF 递推的起点
+v0.3.0-dev	HOBF-004	add	SafeAutonomyCBF.hobfPsi_succ	12774612267079528593	HOBF 的单步递推
+v0.3.0-dev	HOBF-005	add	SafeAutonomyCBF.mem_hobfIntersection_iff	17761555009219883457	时变交集的成员判据
+v0.3.0-dev	HOBF-006	add	SafeAutonomyCBF.hobf_nonneg_of_mem	10123409181173836680	由交集成员推出原始约束
+v0.3.0-dev	HOBF-007	add	SafeAutonomyCBF.IsHOBFWith.gain_zero	1281398121209641237	HOBF 增益在零点归零
+v0.3.0-dev	HOBF-008	add	SafeAutonomyCBF.IsHOBFWith.hasDerivWithinAt	5000307918628008585	HOBF 各层沿解的链式法则
+v0.3.0-dev	HOBF-009	add	SafeAutonomyCBF.IsHOBFWith.mem_on	4512226220484008876	有限区间上保持时变交集
+v0.3.0-dev	HOBF-010	add	SafeAutonomyCBF.IsHOBFWith.forwardInvariant_of_along	2129299452192828146	定理 3.1 的整段解充分条件
+v0.3.0-dev	HOBF-011	add	SafeAutonomyCBF.IsHOBFWith.forwardInvariant_iff_along	9614286573765125696	前向不变性与沿解最高阶条件等价
+v0.3.0-dev	HOBF-012	add	SafeAutonomyCBF.IsHOBFWith.isClosed_membership	14558393409189445748	沿解的交集成员时刻集闭性
+v0.3.0-dev	HOBF-013	add	SafeAutonomyCBF.IsHOBFWith.forwardInvariant_iff_tangency	1885962331047621928	定理 3.1 的切触充要判据
+v0.3.0-dev	HOBF-014	add	SafeAutonomyCBF.IsHOBFWith.forwardInvariant_of_strict	12663971300256171201	末个约束取零时的严格充分条件
+v0.3.0-dev	HOBF-015	add	SafeAutonomyCBF.IsHOBFWith.forwardInvariant_of_local	7046710474262139949	切触点的未来邻域充分条件
