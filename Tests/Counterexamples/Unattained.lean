@@ -131,6 +131,75 @@ theorem clf_nonneg_state {x : ℝ} (hx : 0 ≤ x) : sys.clfInputs quadratic 2 x 
   exact mul_nonpos_of_nonpos_of_nonneg
     (mul_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr zero_le_two) hx) hu.1
 
+/-- Reuse the same closed noncompact input set for both readings of (3.6). -/
+def output : ℝ × ℝ → ℝ := id ∘ Prod.snd
+
+def gains : ℕ → ℝ → ℝ := fun _ ↦ id
+
+theorem output_row (z : ℝ) : sys.lieG id z ≠ 0 := by
+  intro h
+  have hh := DFunLike.congr_fun h (1, 1)
+  simp [lieG, sys, fderiv_id] at hh
+
+theorem output_chain : sys.HasHOCBFChain output gains 1 0 := by
+  refine ⟨?_, fun _ _ _ ↦ contDiff_snd.contDiffAt, ?_, ?_, ?_, fun _ _ _ ↦ rfl⟩
+  · apply hasTimeRelativeDegreeOn_autonomous_iff.mpr
+    refine ⟨(nonempty_Ici.prod univ_nonempty).image _, Nat.one_pos, ?_, ?_,
+      fun z _ ↦ output_row z⟩
+    · intro i hi z _
+      obtain rfl : i = 0 := by omega
+      exact differentiableAt_id
+    · intro i hi
+      omega
+  · exact fun _ _ ↦ Or.inr ⟨id_classKOn _, differentiable_id.differentiableOn⟩
+  · intro i hi t _ z
+    obtain rfl : i = 0 := by omega
+    exact differentiableAt_snd
+  · intro i hi
+    omega
+
+theorem output_value (t z : ℝ) (u : ℝ × ℝ) :
+    sys.bookValue output gains 1 (t, z) u = sys.cbfValue id id z u := by
+  rw [bookValue_one]
+  have ht : timePartial output (t, z) = 0 := by simp [timePartial, output]
+  rw [ht, add_zero]
+  rfl
+
+theorem output_eq (t z : ℝ) (u : ℝ × ℝ) :
+    sys.hocbfValue output gains 1 (t, z) u = sys.bookValue output gains 1 (t, z) u :=
+  hocbfValue_one_eq_bookValue _ _ differentiableAt_snd _
+
+/-- Counterexample 38. The two first-order certificates hold with exactly
+zero supremum but neither input set contains an element. -/
+theorem hocbf_unattained :
+    sys.IsBookHOCBFWith output gains 1 0 ∧ sys.IsHOCBFWith output gains 1 0 ∧
+    ∀ t z, (⨆ u : sys.inputs, (sys.bookValue output gains 1 (t, z) u : EReal)) = 0 ∧
+      (⨆ u : sys.inputs, (sys.hocbfValue output gains 1 (t, z) u : EReal)) = 0 ∧
+      sys.bookInputs output gains 1 (t, z) = ∅ ∧ sys.hocbfInputs output gains 1 (t, z) = ∅ := by
+  have hs (t z : ℝ) : (⨆ u : sys.inputs,
+      (sys.bookValue output gains 1 (t, z) u : EReal)) = 0 := by
+    simp only [output_value, cbf_sup]
+  have hreg : sys.HasBookDerivatives output gains 1 0 := by
+    constructor
+    · intro j hj t _ z
+      obtain rfl : j = 0 := by omega
+      exact ⟨differentiableAt_id, differentiableAt_const _⟩
+    · intro i hi
+      omega
+  have hb : sys.IsBookHOCBFWith output gains 1 0 :=
+    ⟨output_chain, hreg, fun _ _ z _ ↦ output_row z, fun t _ z _ ↦ (hs t z).ge⟩
+  refine ⟨hb, hb.toHOCBFWith_of_le (fun t _ z _ u _ ↦ (output_eq t z u).ge), ?_⟩
+  intro t z
+  have he : sys.bookInputs output gains 1 (t, z) = ∅ := by
+    apply eq_empty_of_forall_notMem
+    rintro u ⟨hu, hv⟩
+    rw [output_value] at hv
+    exact (cbf_neg z hu).not_ge hv
+  refine ⟨hs t z, ?_, he, ?_⟩
+  · simp only [output_eq, hs]
+  · rw [← he]
+    exact (bookInputs_eq_hocbfInputs_of_eq fun u _ ↦ (output_eq t z u).symm).symm
+
 end
 
 end Unattained

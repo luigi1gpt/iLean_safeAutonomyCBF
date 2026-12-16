@@ -6,6 +6,13 @@
 
 | 想证明什么 | 选用哪条结果 |
 | --- | --- |
+| 定理 3.2 如何证明，原式何时失效 | [沿解 HOCBF-030](#hocbf-030) · [反馈 HOCBF-031](#hocbf-031) · [充要条件 HOCBF-032](#hocbf-032) · [比较修正 HOCBF-033](#hocbf-033) · [自治 HOCBF-034](#hocbf-034) · [反例三十七](Assumptions.md#hocbf-exit) |
+| 式 (3.6) 有哪些时间混合项 | [一阶展开 HOCBF-009](#hocbf-009) · [二阶展开 HOCBF-010](#hocbf-010) · [一阶一致 HOCBF-011](#hocbf-011) · [混合项 HOCBF-012](#hocbf-012) |
+| 式 (3.8)–(3.9) 和第 2 章如何复用 | [线性增益 HOCBF-013](#hocbf-013) · [自治递推 HOCBF-014](#hocbf-014) · [自治化简 HOCBF-015](#hocbf-015) · [逐项展开 HOCBF-016](#hocbf-016) · [值相等 HOCBF-017](#hocbf-017) · [一阶值 HOCBF-023](#hocbf-023) · [输入集 HOCBF-024](#hocbf-024) · [证书 HOCBF-025](#hocbf-025) |
+| 如何检验式 (3.7) 与实际输入 | [印刷判据 HOCBF-018](#hocbf-018) · [上确界 HOCBF-019](#hocbf-019) · [紧集取到 HOCBF-020](#hocbf-020) · [两集合相等 HOCBF-021](#hocbf-021) · [证书传递 HOCBF-022](#hocbf-022) · [反例三十八](Assumptions.md#hocbf-unattained) |
+| 递推版 HOCBF 如何构造 | [起点 HOCBF-001](#hocbf-001) · [递推 HOCBF-002](#hocbf-002) · [交集 HOCBF-003](#hocbf-003) · [控制 HOCBF-004](#hocbf-004) · [末行 HOCBF-005](#hocbf-005) · [证书 HOCBF-006](#hocbf-006) · [紧集取到 HOCBF-007](#hocbf-007) · [低阶修正 HOCBF-008](#hocbf-008) |
+| 从导数到有限区间安全性 | [沿解导数 HOCBF-026](#hocbf-026) · [消去输入 HOCBF-027](#hocbf-027) · [末级 HOCBF-028](#hocbf-028) · [闭区间 HOCBF-029](#hocbf-029) |
+| 时变相对阶如何验证 | [全导数 TDR-001](#tdr-001) · [零次 TDR-002](#tdr-002) · [递推 TDR-003](#tdr-003) · [自治迭代 TDR-004](#tdr-004) · [定义 3.1 TDR-005](#tdr-005) · [限制 TDR-006](#tdr-006) · [唯一性 TDR-007](#tdr-007) · [低阶 TDR-008](#tdr-008) · [首项 TDR-009](#tdr-009) |
 | 定理 3.1 需要什么补充条件 | [闭区间 HOBF-009](#hobf-009) · [沿解充分条件 HOBF-010](#hobf-010) · [等价式 HOBF-011](#hobf-011) · [原书条件反例](Assumptions.md#hobf-exit) |
 | 最后一层接触边界后如何判断 | [时间闭性 HOBF-012](#hobf-012) · [切触判据 HOBF-013](#hobf-013) · [严格条件 HOBF-014](#hobf-014) · [邻域条件 HOBF-015](#hobf-015) |
 | 定义 3.2 如何展开 | [零阶 HOBF-003](#hobf-003) · [递推 HOBF-004](#hobf-004) · [交集 HOBF-005](#hobf-005) · [原始约束 HOBF-006](#hobf-006) · [增益零点 HOBF-007](#hobf-007) · [沿解导数 HOBF-008](#hobf-008) |
@@ -2811,6 +2818,612 @@ import ILeanSafeAutonomyCBF
 | 数学结论 | 时变交集前向不变。 |
 | Lean 声明 | [`SafeAutonomyCBF.IsHOBFWith.forwardInvariant_of_local`](../ILeanSafeAutonomyCBF/HOCBF/HOBF.lean#L223) |
 | 适用限制 | 允许切触，但邻域检验须覆盖交集外的点。此充分条件不要求整个时空处处满足最高阶不等式。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+## 第 3 章 · 时变相对阶与高阶控制障碍函数
+
+下文记 $D_f=\partial_t+L_f$，$C(t)$ 为式 (3.4) 的交集。$P_m$ 表示按式 (3.6) 分开计算纯时间和空间导数的 `bookValue`，$R_m$ 表示按全导数递推的 `hocbfValue`。递推链指 `HasHOCBFChain`。印刷证书指 `IsBookHOCBFWith`，递推证书指 `IsHOCBFWith`，两者使用同一组增益。详见[假设与反例](Assumptions.md#hocbf)。
+
+<a id="tdr-001"></a>
+
+### TDR-001 · 时变输出的闭环全导数
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Closed-loop total derivative |
+| 来源 | [第 3.2 节](BookMap.md#step-8)（印刷第 21–22 页，PDF 第 38–39 页），时变相对阶的项目引理 |
+| 数学假设 | 控制仿射系统，$b$ 在时空点 $p$ 可微，给定反馈 $k$。 |
+| 数学结论 | 闭环全导数等于 $D_f b+L_g b\,k$，其中 $D_f=\partial_t+L_f$。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.totalDerivative_closedLoop`](../ILeanSafeAutonomyCBF/Dynamics/TimeVaryingRelativeDegree.lean#L53) |
+| 适用限制 | 仅为点态恒等式，不要求也不推出反馈可微。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="tdr-002"></a>
+
+### TDR-002 · 全漂移导数的零次迭代
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Zeroth total drift iterate |
+| 来源 | [第 3.2 节](BookMap.md#step-8)（印刷第 21–22 页，PDF 第 38–39 页），时变相对阶的项目引理 |
+| 数学假设 | 给定时变输出 $b$。 |
+| 数学结论 | $D_f^0 b=b$。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.iteratedTotalF_zero`](../ILeanSafeAutonomyCBF/Dynamics/TimeVaryingRelativeDegree.lean#L61) |
+| 适用限制 | 零阶不涉及求导。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="tdr-003"></a>
+
+### TDR-003 · 全漂移导数逐阶递推
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Successor total drift iterate |
+| 来源 | [第 3.2 节](BookMap.md#step-8)（印刷第 21–22 页，PDF 第 38–39 页），时变相对阶的项目引理 |
+| 数学假设 | 给定非负阶数 $i$。 |
+| 数学结论 | $D_f^{i+1} b=D_f(D_f^i b)$。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.iteratedTotalF_succ`](../ILeanSafeAutonomyCBF/Dynamics/TimeVaryingRelativeDegree.lean#L64) |
+| 适用限制 | 用作经典导数时须验证被求导函数在该点可微。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="tdr-004"></a>
+
+### TDR-004 · 自治输出的全漂移迭代
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Total drift iterates of a state output |
+| 来源 | [第 3.2 节](BookMap.md#step-8)（印刷第 21–22 页，PDF 第 38–39 页），时变相对阶的项目引理 |
+| 数学假设 | 输出仅依赖状态，$b(t,z)=c(z)$。 |
+| 数学结论 | 每阶 $D_f^i b$ 均等于 $L_f^i c$ 的时空提升。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.iteratedTotalF_autonomous`](../ILeanSafeAutonomyCBF/Dynamics/TimeVaryingRelativeDegree.lean#L78) |
+| 适用限制 | 等式遵循 Lean 的全函数导数约定，不能借此推断可微。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="tdr-005"></a>
+
+### TDR-005 · 时变相对阶与定义 3.1 的衔接
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Autonomous specialization of time-dependent relative degree |
+| 来源 | [第 3.2 节](BookMap.md#step-8)（印刷第 21–22 页，PDF 第 38–39 页），时变相对阶的项目引理 |
+| 数学假设 | $b(t,z)=c(z)$，时空区域为 $D$。 |
+| 数学结论 | 在 $D$ 上的时变相对阶证书等价于在状态投影上的自治相对阶证书。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.hasTimeRelativeDegreeOn_autonomous_iff`](../ILeanSafeAutonomyCBF/Dynamics/TimeVaryingRelativeDegree.lean#L95) |
+| 适用限制 | 投影无须来自直积区域。两种证书均要求区域非空。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="tdr-006"></a>
+
+### TDR-006 · 时变相对阶向非空子区域限制
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Restriction of time-dependent relative degree |
+| 来源 | [第 3.2 节](BookMap.md#step-8)（印刷第 21–22 页，PDF 第 38–39 页），时变相对阶的项目引理 |
+| 数学假设 | 已有 $D$ 上的时变相对阶 $m$，非空 $D'\subseteq D$。 |
+| 数学结论 | 在 $D'$ 上仍有相对阶 $m$。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.HasTimeRelativeDegreeOn.mono`](../ILeanSafeAutonomyCBF/Dynamics/TimeVaryingRelativeDegree.lean#L129) |
+| 适用限制 | 不能据此扩大验证区域。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="tdr-007"></a>
+
+### TDR-007 · 相交时空区域上的阶数唯一性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Uniqueness of time-dependent relative degree |
+| 来源 | [第 3.2 节](BookMap.md#step-8)（印刷第 21–22 页，PDF 第 38–39 页），时变相对阶的项目引理 |
+| 数学假设 | 两个时空区域各有同一系统与输出的统一阶数证书，并给定公共点。 |
+| 数学结论 | 两个阶数相同。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.HasTimeRelativeDegreeOn.unique_of_mem`](../ILeanSafeAutonomyCBF/Dynamics/TimeVaryingRelativeDegree.lean#L135) |
+| 适用限制 | 公共点须同时匹配时间和状态。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="tdr-008"></a>
+
+### TDR-008 · 沿解的低阶时变输出导数
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Lower time derivatives along a trajectory |
+| 来源 | [第 3.2 节](BookMap.md#step-8)（印刷第 21–22 页，PDF 第 38–39 页），时变相对阶的项目引理 |
+| 数学假设 | 相对阶 $m$，解的时空图像全在证书区域内，时间集具有唯一微分，$i<m$。 |
+| 数学结论 | 在该时间集上输出的第 $i$ 阶域内导数等于 $D_f^i b$ 沿解的值。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.HasTimeRelativeDegreeOn.iteratedDerivWithin_eq`](../ILeanSafeAutonomyCBF/Dynamics/TimeVaryingRelativeDegree.lean#L148) |
+| 适用限制 | 需要整段解满足区域条件，单点证书不够。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="tdr-009"></a>
+
+### TDR-009 · 相对阶处的实际输入项
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Leading time derivative with the actual input |
+| 来源 | [第 3.2 节](BookMap.md#step-8)（印刷第 21–22 页，PDF 第 38–39 页），时变相对阶的项目引理 |
+| 数学假设 | 同 [TDR-008](#tdr-008) 的相对阶、解、区域和时间集假设，取集合中的一个时刻。 |
+| 数学结论 | 第 $m$ 阶输出导数等于 $D_f^m b+L_gD_f^{m-1}b\,u$，取实际反馈值。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.HasTimeRelativeDegreeOn.iteratedDerivWithin_leading`](../ILeanSafeAutonomyCBF/Dynamics/TimeVaryingRelativeDegree.lean#L168) |
+| 适用限制 | 输入系数非零也可能在受限输入集上取常值。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="hocbf-001"></a>
+
+### HOCBF-001 · 高阶控制递推的起点
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Initial controlled barrier level |
+| 来源 | [第 3.2 节](BookMap.md#step-8)（印刷第 21–22 页，PDF 第 38–39 页），定义 3.3 的递推版本 |
+| 数学假设 | 给定 $b$ 与增益序列。 |
+| 数学结论 | $\psi_0=b$。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.hocbfPsi_zero`](../ILeanSafeAutonomyCBF/HOCBF/Basic.lean#L79) |
+| 适用限制 | 增益从 Lean 下标 0 开始。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="hocbf-002"></a>
+
+### HOCBF-002 · 高阶控制递推的漂移步骤
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Drift step of the controlled barrier recursion |
+| 来源 | [第 3.2 节](BookMap.md#step-8)（印刷第 21–22 页，PDF 第 38–39 页），定义 3.3 的递推版本 |
+| 数学假设 | 给定第 $i$ 层。 |
+| 数学结论 | $\psi_{i+1}=D_f\psi_i+\alpha_{i+1}(\psi_i)$。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.hocbfPsi_succ`](../ILeanSafeAutonomyCBF/HOCBF/Basic.lean#L82) |
+| 适用限制 | 这里只生成漂移部分，实际末级另加输入项。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="hocbf-003"></a>
+
+### HOCBF-003 · 高阶安全交集的成员判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Membership in the high order safe intersection |
+| 来源 | [第 3.2 节](BookMap.md#step-8)（印刷第 21–22 页，PDF 第 38–39 页），定义 3.3 的递推版本 |
+| 数学假设 | 指定时刻、状态和阶数 $m$。 |
+| 数学结论 | 属于 $C(t)$ 等价于每个 $i<m$ 均有 $\psi_i(t,z)\ge0$。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.mem_hocbfRegion_iff`](../ILeanSafeAutonomyCBF/HOCBF/Basic.lean#L86) |
+| 适用限制 | 不将末级控制不等式列为初值约束。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="hocbf-004"></a>
+
+### HOCBF-004 · 全导数递推的输入判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Recursive control admissibility |
+| 来源 | [第 3.2 节](BookMap.md#step-8)（印刷第 21–22 页，PDF 第 38–39 页），定义 3.3 的递推版本 |
+| 数学假设 | 指定时空点和控制 $u$。 |
+| 数学结论 | 属于递推输入集等价于 $u\in U$ 且 $R_m\ge0$。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.mem_hocbfInputs_iff`](../ILeanSafeAutonomyCBF/HOCBF/Basic.lean#L90) |
+| 适用限制 | 不对可行输入的存在性作保证。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="hocbf-005"></a>
+
+### HOCBF-005 · 递推末级输入系数非零
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Nonzero final input coefficient |
+| 来源 | [第 3.2 节](BookMap.md#step-8)（印刷第 21–22 页，PDF 第 38–39 页），定义 3.3 的递推版本 |
+| 数学假设 | 有递推链证书，时刻不早于 $a$。 |
+| 数学结论 | $L_g\psi_{m-1}$ 在给定状态非零。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.HasHOCBFChain.last_ne_zero`](../ILeanSafeAutonomyCBF/HOCBF/Basic.lean#L94) |
+| 适用限制 | 指环境输入空间上的线性映射，未考虑输入范围。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="hocbf-006"></a>
+
+### HOCBF-006 · 实际输入推出递推证书
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Recursive certificate from admissible controls |
+| 来源 | [第 3.2 节](BookMap.md#step-8)（印刷第 21–22 页，PDF 第 38–39 页），定义 3.3 的递推版本 |
+| 数学假设 | 有递推链证书，每一时刻的交集内逐点存在递推允许输入。 |
+| 数学结论 | 相同增益满足递推版上确界条件。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.isHOCBFWith_of_inputs`](../ILeanSafeAutonomyCBF/HOCBF/Basic.lean#L100) |
+| 适用限制 | 逐点见证可以随时间和状态变化。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="hocbf-007"></a>
+
+### HOCBF-007 · 紧输入集上的递推最大值
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Attainment of the recursive maximum |
+| 来源 | [第 3.2 节](BookMap.md#step-8)（印刷第 21–22 页，PDF 第 38–39 页），定义 3.3 的递推版本 |
+| 数学假设 | 递推证书，输入集紧，$t\ge a$ 且 $z\in C(t)$。 |
+| 数学结论 | 存在递推允许输入，在 $U$ 上最大化 $R_m$。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.IsHOCBFWith.exists_isMaxOn`](../ILeanSafeAutonomyCBF/HOCBF/Basic.lean#L109) |
+| 适用限制 | 没有推出跨状态连续选择。只要求闭性时见[反例三十八](Assumptions.md#hocbf-unattained)。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="hocbf-008"></a>
+
+### HOCBF-008 · 低阶项不改变当前输入系数
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Input row preserved by lower-order terms |
+| 来源 | [第 3.2 节](BookMap.md#step-8)（印刷第 21–22 页，PDF 第 38–39 页），定义 3.3 的递推版本 |
+| 数学假设 | 有时变相对阶 $m$，取区域内一点及 $i<m$。该时间切片上 $\psi_i$ 等于 $D_f^i b$ 加上前 $i$ 个迭代值的函数，后者在所取向量处可微。 |
+| 数学结论 | 该点 $L_g\psi_i=L_gD_f^i b$。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.HasTimeRelativeDegreeOn.row_of_lower_terms`](../ILeanSafeAutonomyCBF/HOCBF/Basic.lean#L124) |
+| 适用限制 | 须给出低阶项表示。未假定任意增益递推都自动具备该表示。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="hocbf-009"></a>
+
+### HOCBF-009 · 印刷式的一阶展开
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | First-order printed expansion |
+| 来源 | [第 3.2 节](BookMap.md#step-8)（印刷第 21–22 页，PDF 第 38–39 页），式 (3.6) 与全导数比较 |
+| 数学假设 | 式 (3.6) 取 $m=1$。 |
+| 数学结论 | $P_1=L_f b+L_g b\,u+\partial_t b+\alpha_1(b)$。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.bookValue_one`](../ILeanSafeAutonomyCBF/HOCBF/Expansion.lean#L44) |
+| 适用限制 | 高阶余项为空，未假定输出自治。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="hocbf-010"></a>
+
+### HOCBF-010 · 印刷式的二阶展开
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Second-order printed expansion |
+| 来源 | [第 3.2 节](BookMap.md#step-8)（印刷第 21–22 页，PDF 第 38–39 页），式 (3.6) 与全导数比较 |
+| 数学假设 | 式 (3.6) 取 $m=2$，分别计算时间与空间导数。 |
+| 数学结论 | $P_2=L_f^2b+L_gL_f b\,u+\partial_t^2 b+L_f(\alpha_1\circ b)+\partial_t(\alpha_1\circ b)+\alpha_2(\psi_1)$。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.bookValue_two`](../ILeanSafeAutonomyCBF/HOCBF/Expansion.lean#L52) |
+| 适用限制 | 这是指定读法的展开，不能直接与实际闭环末级等同。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="hocbf-011"></a>
+
+### HOCBF-011 · 一阶时变表达式一致
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | First-order agreement for time-dependent outputs |
+| 来源 | [第 3.2 节](BookMap.md#step-8)（印刷第 21–22 页，PDF 第 38–39 页），式 (3.6) 与全导数比较 |
+| 数学假设 | $b$ 在考察点可微。 |
+| 数学结论 | 同一控制下 $R_1=P_1$。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.hocbfValue_one_eq_bookValue`](../ILeanSafeAutonomyCBF/HOCBF/Expansion.lean#L77) |
+| 适用限制 | 未建立高阶一致性。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="hocbf-012"></a>
+
+### HOCBF-012 · 二阶表达式的两个混合项
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Two mixed terms in the second-order discrepancy |
+| 来源 | [第 3.2 节](BookMap.md#step-8)（印刷第 21–22 页，PDF 第 38–39 页），式 (3.6) 与全导数比较 |
+| 数学假设 | $b$ 处处可微，$\partial_t b,L_f b,\alpha_1\circ b$ 在考察点可微，$L_g\psi_1=L_gL_f b$。 |
+| 数学结论 | $R_2=P_2+\partial_t(L_f b)+L_f(\partial_t b)$。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.hocbfValue_two_eq_bookValue_add_mixed`](../ILeanSafeAutonomyCBF/HOCBF/Expansion.lean#L88) |
+| 适用限制 | 无需交换微分次序。若两控制系数不同，还须单独比较输入项。见[反例三十七](Assumptions.md#hocbf-exit)。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="hocbf-013"></a>
+
+### HOCBF-013 · 自治线性增益递推
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Linear gains in the autonomous recursion |
+| 来源 | [第 3.2 节](BookMap.md#step-8)（印刷第 21–22 页，PDF 第 38–39 页），注 3.3 和式 (3.9) |
+| 数学假设 | 取 $\alpha_{i+1}(r)=k_i r$。 |
+| 数学结论 | 下一漂移层为 $L_f\psi_i+k_i\psi_i$。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.autonomousPsi_linear_succ`](../ILeanSafeAutonomyCBF/HOCBF/Expansion.lean#L126) |
+| 适用限制 | 代数恒等式不限制系数。作为 K 类增益时须另外证明正性，见[双积分器](../Tests/HOCBFDoubleIntegrator.lean)。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="hocbf-014"></a>
+
+### HOCBF-014 · 自治输出的递推层降维
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | State-only reduction of recursive levels |
+| 来源 | [第 3.2 节](BookMap.md#step-8)（印刷第 21–22 页，PDF 第 38–39 页），注 3.2 和式 (3.8) |
+| 数学假设 | $b(t,z)=c(z)$，增益仅依赖层值。 |
+| 数学结论 | 任意阶的时空递推层等于对应状态递推层的提升。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.hocbfPsi_autonomous`](../ILeanSafeAutonomyCBF/HOCBF/Expansion.lean#L133) |
+| 适用限制 | 只比较漂移递推，不含实际输入。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="hocbf-015"></a>
+
+### HOCBF-015 · 印刷式退化为自治形式
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Reduction of the printed expression to the autonomous form |
+| 来源 | [第 3.2 节](BookMap.md#step-8)（印刷第 21–22 页，PDF 第 38–39 页），注 3.2 和式 (3.8) |
+| 数学假设 | 输出自治，$m>0$。 |
+| 数学结论 | 所有正阶纯时间项消失，式 (3.6) 的被取上确界函数化为式 (3.8)。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.bookValue_autonomous`](../ILeanSafeAutonomyCBF/HOCBF/Expansion.lean#L162) |
+| 适用限制 | 比较表达式本身。逐项经典可微性须另查。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="hocbf-016"></a>
+
+### HOCBF-016 · 自治递推的逐项求导展开
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Expansion of the autonomous drift recursion |
+| 来源 | [第 3.2 节](BookMap.md#step-8)（印刷第 21–22 页，PDF 第 38–39 页），注 3.2 和式 (3.8) |
+| 数学假设 | $L_f^j c$ 对 $j<m$ 可微，各增益复合项的第 $j$ 次漂移迭代在 $i+j+1<m$ 时可微。 |
+| 数学结论 | 第 $m$ 层等于 $L_f^m c$ 加各增益复合项的 $m-1-i$ 次漂移导数之和。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.autonomousPsi_expansion`](../ILeanSafeAutonomyCBF/HOCBF/Expansion.lean#L179) |
+| 适用限制 | $i$ 从 0 计到 $m-1$。尚未比较控制系数。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="hocbf-017"></a>
+
+### HOCBF-017 · 任意正阶自治控制表达式一致
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Agreement of autonomous control expressions |
+| 来源 | [第 3.2 节](BookMap.md#step-8)（印刷第 21–22 页，PDF 第 38–39 页），注 3.2 和式 (3.8) |
+| 数学假设 | 自治输出，$m>0$，满足 [HOCBF-016](#hocbf-016) 的可微性及末层输入系数等于 $L_g L_f^{m-1}c$。 |
+| 数学结论 | 对每个输入有 $R_m=P_m$。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.hocbfValue_autonomous_eq_bookValue`](../ILeanSafeAutonomyCBF/HOCBF/Expansion.lean#L213) |
+| 适用限制 | 一般时变输出不能直接套用。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="hocbf-018"></a>
+
+### HOCBF-018 · 式 (3.7) 的输入判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Membership in the printed control set |
+| 来源 | [第 3.2 节](BookMap.md#step-8)（印刷第 21–22 页，PDF 第 38–39 页），定义 3.3 和式 (3.6)–(3.7) |
+| 数学假设 | 指定时空点、增益和输入。 |
+| 数学结论 | 属于印刷输入集等价于 $u\in U$ 且 $P_m\ge0$。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.mem_bookInputs_iff`](../ILeanSafeAutonomyCBF/HOCBF/Book.lean#L63) |
+| 适用限制 | 未引入全导数补偿。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="hocbf-019"></a>
+
+### HOCBF-019 · 逐点见证推出印刷式证书
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Printed certificate from admissible controls |
+| 来源 | [第 3.2 节](BookMap.md#step-8)（印刷第 21–22 页，PDF 第 38–39 页），定义 3.3 和式 (3.6)–(3.7) |
+| 数学假设 | 有递推链和纯导数证书，空间末行在 $b=0$ 时非零，每个交集点均有印刷允许输入。 |
+| 数学结论 | 以相同增益获得印刷版定义 3.3 的证书。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.isBookHOCBFWith_of_inputs`](../ILeanSafeAutonomyCBF/HOCBF/Book.lean#L67) |
+| 适用限制 | 只建立上确界条件，见[定理 3.2 的反例](Assumptions.md#hocbf-exit)。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="hocbf-020"></a>
+
+### HOCBF-020 · 紧输入集上的印刷式最大值
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Attainment of the printed maximum |
+| 来源 | [第 3.2 节](BookMap.md#step-8)（印刷第 21–22 页，PDF 第 38–39 页），定义 3.3 和式 (3.6)–(3.7) |
+| 数学假设 | 有印刷证书，输入集紧，$t\ge a$ 且 $z\in C(t)$。 |
+| 数学结论 | 存在式 (3.7) 的输入，在 $U$ 上最大化 $P_m$。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.IsBookHOCBFWith.exists_isMaxOn`](../ILeanSafeAutonomyCBF/HOCBF/Book.lean#L78) |
+| 适用限制 | 逐点可选不保证所选控制器 Lipschitz 连续。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="hocbf-021"></a>
+
+### HOCBF-021 · 相同约束值给出相同输入集
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Equality of input sets from matching values |
+| 来源 | [第 3.2 节](BookMap.md#step-8)（印刷第 21–22 页，PDF 第 38–39 页），定义 3.3 和式 (3.6)–(3.7) |
+| 数学假设 | 在给定时空点，对每个 $u\in U$ 有 $P_m=R_m$。 |
+| 数学结论 | 两种允许输入集相等。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.bookInputs_eq_hocbfInputs_of_eq`](../ILeanSafeAutonomyCBF/HOCBF/Book.lean#L92) |
+| 适用限制 | 只需在 $U$ 上比较。未证明数值相等是必要条件。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="hocbf-022"></a>
+
+### HOCBF-022 · 从印刷式向递推式传递上确界
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Transfer of the supremum by pointwise domination |
+| 来源 | [第 3.2 节](BookMap.md#step-8)（印刷第 21–22 页，PDF 第 38–39 页），定义 3.3 和式 (3.6)–(3.7) |
+| 数学假设 | 印刷证书，在 $t\ge a$ 的交集内，对所有 $u\in U$ 有 $P_m\le R_m$。 |
+| 数学结论 | 递推版证书成立，保留原增益。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.IsBookHOCBFWith.toHOCBFWith_of_le`](../ILeanSafeAutonomyCBF/HOCBF/Book.lean#L101) |
+| 适用限制 | 交集内的比较不保证整条解上的控制选择满足约束。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="hocbf-023"></a>
+
+### HOCBF-023 · 一阶自治印刷式回到式 (2.13)
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | First-order printed expression as a CBF value |
+| 来源 | [第 3.2 节](BookMap.md#step-8)（印刷第 21–22 页，PDF 第 38–39 页），与定义 2.3 的联系 |
+| 数学假设 | 自治输出 $c$，阶数为 1。 |
+| 数学结论 | $P_1$ 与增益 $\alpha_1$ 的第 2 章 CBF 表达式相同。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.bookValue_one_autonomous`](../ILeanSafeAutonomyCBF/HOCBF/Book.lean#L110) |
+| 适用限制 | 仅为表达式的化简。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="hocbf-024"></a>
+
+### HOCBF-024 · 一阶自治递推输入集回到 CBF
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | First-order recursive control set as a CBF control set |
+| 来源 | [第 3.2 节](BookMap.md#step-8)（印刷第 21–22 页，PDF 第 38–39 页），与定义 2.3 的联系 |
+| 数学假设 | 自治输出 $c$，阶数为 1。 |
+| 数学结论 | 递推输入集等于第 2 章相同输出及增益下的安全输入集。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.hocbfInputs_one_autonomous`](../ILeanSafeAutonomyCBF/HOCBF/Book.lean#L119) |
+| 适用限制 | 不保证集合非空。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="hocbf-025"></a>
+
+### HOCBF-025 · 一阶自治递推证书推出定义 2.3
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | First-order autonomous recursive certificate implies CBF |
+| 来源 | [第 3.2 节](BookMap.md#step-8)（印刷第 21–22 页，PDF 第 38–39 页），与定义 2.3 的联系 |
+| 数学假设 | 自治输出具有一阶递推 HOCBF 证书。 |
+| 数学结论 | 同一状态输出与首个增益构成定义 2.3 的 CBF 证书。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.IsHOCBFWith.toCBFWith`](../ILeanSafeAutonomyCBF/HOCBF/Book.lean#L131) |
+| 适用限制 | 单向推论。第 2 章仅要求边界输入行非零，递推链的全域要求更强。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="hocbf-026"></a>
+
+### HOCBF-026 · 闭环解上的高阶递推导数
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Closed-loop derivative of a constrained level |
+| 来源 | [第 3.2 节](BookMap.md#step-8)（印刷第 21–22 页，PDF 第 38–39 页），定理 3.2 的沿解引理 |
+| 数学假设 | 递推链证书，给定闭环解及域内时刻 $t\ge a$，$i<m$。 |
+| 数学结论 | 第 $i$ 层沿解的域内导数为 $\psi_{i+1}+L_g\psi_i\,u-\alpha_{i+1}(\psi_i)$。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.HasHOCBFChain.hasDerivWithinAt`](../ILeanSafeAutonomyCBF/HOCBF/ForwardInvariance.lean#L31) |
+| 适用限制 | 使用实际反馈值，无须对反馈求导。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="hocbf-027"></a>
+
+### HOCBF-027 · 末级之前的输入消去
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Cancellation before the last derivative |
+| 来源 | [第 3.2 节](BookMap.md#step-8)（印刷第 21–22 页，PDF 第 38–39 页），定理 3.2 的沿解引理 |
+| 数学假设 | 同 [HOCBF-026](#hocbf-026)，且 $i+1<m$。 |
+| 数学结论 | 沿解导数为 $\psi_{i+1}-\alpha_{i+1}(\psi_i)$。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.HasHOCBFChain.hasDerivWithinAt_lower`](../ILeanSafeAutonomyCBF/HOCBF/ForwardInvariance.lean#L43) |
+| 适用限制 | 依赖递推层的低阶输入行消失。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="hocbf-028"></a>
+
+### HOCBF-028 · 末级控制约束的导数解释
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Derivative at the last constrained level |
+| 来源 | [第 3.2 节](BookMap.md#step-8)（印刷第 21–22 页，PDF 第 38–39 页），定理 3.2 的沿解引理 |
+| 数学假设 | 递推链证书，给定闭环解及域内时刻 $t\ge a$。 |
+| 数学结论 | $\dot\psi_{m-1}=R_m-\alpha_m(\psi_{m-1})$，其中控制取实际值。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.HasHOCBFChain.hasDerivWithinAt_last`](../ILeanSafeAutonomyCBF/HOCBF/ForwardInvariance.lean#L51) |
+| 适用限制 | 这里 $R_m$ 用全导数求得，一般不能换成 $P_m$。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="hocbf-029"></a>
+
+### HOCBF-029 · 有限时间段上的高阶安全性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | High order safety on a finite interval |
+| 来源 | [第 3.2 节](BookMap.md#step-8)（印刷第 21–22 页，PDF 第 38–39 页），定理 3.2 的沿解引理 |
+| 数学假设 | 递推链证书，$[t,d]$ 上有解，$t\ge a$ 且初态属于 $C(t)$。各层取负时对应增益非正，末约束层取负时 $R_m\ge0$。 |
+| 数学结论 | 对每个 $s\in[t,d]$ 有 $x(s)\in C(s)$。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.HasHOCBFChain.mem_on`](../ILeanSafeAutonomyCBF/HOCBF/ForwardInvariance.lean#L63) |
+| 适用限制 | 仅证明状态约束。控制属于 $U$ 应另行检查。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="hocbf-030"></a>
+
+### HOCBF-030 · 定理 3.2 的全导数沿解版
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Recursive invariance along safe-start solutions |
+| 来源 | [第 3.2 节](BookMap.md#step-8)（印刷第 21–22 页，PDF 第 38–39 页），定理 3.2 的项目条件版 |
+| 数学假设 | 递推链证书，增益在负半轴非正。每条从 $C(a)$ 出发的已有闭环解在所有 $s\ge a$ 上都取递推允许输入。 |
+| 数学结论 | 时变交集 $C(t)$ 前向不变。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.HasHOCBFChain.forwardInvariant`](../ILeanSafeAutonomyCBF/HOCBF/ForwardInvariance.lean#L95) |
+| 适用限制 | 沿解的输入条件不能换成逐点上确界。结论不包含解的存在性。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="hocbf-031"></a>
+
+### HOCBF-031 · 全域反馈的高阶安全性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Invariance under a globally admissible feedback |
+| 来源 | [第 3.2 节](BookMap.md#step-8)（印刷第 21–22 页，PDF 第 38–39 页），定理 3.2 的项目条件版 |
+| 数学假设 | 递推链证书，各增益对负值非正，反馈在所有 $s\ge a$ 和所有状态上取递推允许输入。 |
+| 数学结论 | 该反馈下 $C(t)$ 前向不变。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.HasHOCBFChain.forwardInvariant_of_feedback`](../ILeanSafeAutonomyCBF/HOCBF/ForwardInvariance.lean#L105) |
+| 适用限制 | 全域验证是较强的充分条件。可改用 [HOCBF-030](#hocbf-030)。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="hocbf-032"></a>
+
+### HOCBF-032 · 交集内选取控制时的沿解充要条件
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Along-solution characterization for region-admissible feedback |
+| 来源 | [第 3.2 节](BookMap.md#step-8)（印刷第 21–22 页，PDF 第 38–39 页），定理 3.2 的项目条件版 |
+| 数学假设 | 递推链证书，增益负侧非正，反馈在每个 $C(s)$ 内取递推允许输入。 |
+| 数学结论 | 交集不变等价于每条合格初值的已有解全程取递推允许输入。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.HasHOCBFChain.forwardInvariant_iff_along`](../ILeanSafeAutonomyCBF/HOCBF/ForwardInvariance.lean#L114) |
+| 适用限制 | 必要方向依赖交集内的反馈选择条件，不能据此断言任意安全控制都满足递推约束。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="hocbf-033"></a>
+
+### HOCBF-033 · 保留式 (3.7) 的比较充分条件
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Invariance by comparison with the printed constraint |
+| 来源 | [第 3.2 节](BookMap.md#step-8)（印刷第 21–22 页，PDF 第 38–39 页），定理 3.2 的项目条件版 |
+| 数学假设 | 印刷证书，增益负侧非正。每条合格初值的已有解全程采用印刷允许输入，且对这些实际输入逐时有 $P_m\le R_m$。 |
+| 数学结论 | 时变交集前向不变。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.IsBookHOCBFWith.forwardInvariant_of_le`](../ILeanSafeAutonomyCBF/HOCBF/ForwardInvariance.lean#L124) |
+| 适用限制 | 只在交集上比较不能直接套用。比较条件允许严格不等，不主张其为必要条件。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="hocbf-034"></a>
+
+### HOCBF-034 · 定理 3.2 的自治输出版本
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Invariance for state outputs under the printed constraint |
+| 来源 | [第 3.2 节](BookMap.md#step-8)（印刷第 21–22 页，PDF 第 38–39 页），定理 3.2 的项目条件版 |
+| 数学假设 | 印刷证书、输出自治、增益负侧非正。每条合格初值的已有解全程采用印刷允许输入。 |
+| 数学结论 | 任意正阶的交集前向不变。所需的逐项可微性与输入系数一致性由证书给出。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.IsBookHOCBFWith.forwardInvariant_autonomous`](../ILeanSafeAutonomyCBF/HOCBF/ForwardInvariance.lean#L140) |
+| 适用限制 | 不能删去自治假设后直接用于时变输出。见[双积分器正例](../Tests/HOCBFDoubleIntegrator.lean#L175)。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
 <a id="maintenance"></a>

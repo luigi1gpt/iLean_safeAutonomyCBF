@@ -2,7 +2,13 @@
 
 ## 未发布
 
-以 `v0.2.0` 为稳定基线，开发工作区累计新增 6 个专题模块、37 条公开定理与引理及 6 个编号反例。保留第 2 章的接口、工具链与版本标签。
+以 `v0.2.0` 为稳定基线，开发工作区累计新增 11 个专题模块、80 条公开定理与引理及 8 个编号反例。保留第 2 章的接口、工具链与版本标签。
+
+### 第 3 章 · 定义 3.3 与定理 3.2
+
+- 增加[时变相对阶](ILeanSafeAutonomyCBF/Dynamics/TimeVaryingRelativeDegree.lean)和[高阶控制递推](ILeanSafeAutonomyCBF/HOCBF/Basic.lean)，对照[式 (3.6) 的纯导数展开](ILeanSafeAutonomyCBF/HOCBF/Expansion.lean)及[式 (3.7) 的输入集](ILeanSafeAutonomyCBF/HOCBF/Book.lean)。一阶自治证书可以回到定义 2.3。登记 TDR-001 至 TDR-009 和 HOCBF-001 至 HOCBF-034。
+- [反例三十七](docs/Assumptions.md#hocbf-exit)说明按纯导数展开时，时间混合项会影响定理 3.2 的结论。[反例三十八](docs/Assumptions.md#hocbf-unattained)在闭而非紧的输入集上同时检验两种上确界条件。
+- 证明[沿解版、比较修正版与自治版](ILeanSafeAutonomyCBF/HOCBF/ForwardInvariance.lean)，验证式 (3.8)–(3.9) 的[双积分器正例](Tests/HOCBFDoubleIntegrator.lean)与[下游调用](docs/LibraryUsage.md#hocbf)。第 3 章已完成前四项验收。
 
 ### 第 3 章 · 定义 3.2 与定理 3.1
 
