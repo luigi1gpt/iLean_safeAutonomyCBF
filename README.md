@@ -10,15 +10,17 @@
 
 定理索引按研究问题组织，可按中英文名称、稳定编号或 Lean 声明名检索。常用入口包括[定理 2.1 的状态反馈版](docs/TheoremIndex.md#cbf-001)、[定理 2.2 的状态反馈版](docs/TheoremIndex.md#clf-001)和[交集不变性](docs/TheoremIndex.md#inv-002)。
 
-## 当前进度 · 第 3 章定义 3.2 与定理 3.1
+## 当前进度 · 第 3 章定义 3.3 与定理 3.2
 
-**第 3 章已验收 [3 / 7 项](docs/BookMap.md#step-8)。** 开发工作区已形式化[相对阶](docs/LibraryUsage.md#relative-degree)与[高阶障碍函数 HOBF](docs/LibraryUsage.md#hobf)。对定理 3.1，Lean 验证了一个从交集内点出发却离开交集的[二阶反例](Tests/Counterexamples/HOBF.lean#L219)。只在交集内要求式 (3.5) 成立，无法保证前向不变性。
+**第 3 章已验收 [4 / 7 项](docs/BookMap.md#step-8)。** 在[相对阶](docs/LibraryUsage.md#relative-degree)和[高阶障碍函数 HOBF](docs/LibraryUsage.md#hobf)的基础上，开发工作区已形式化[高阶控制障碍函数 HOCBF](docs/LibraryUsage.md#hocbf)，覆盖式 (3.6)–(3.9)。
 
-附加适当的增益符号条件后，可以使用[整段解判据](docs/TheoremIndex.md#hobf-011)，或仅在最后两层同时取零时检验[切触后的局部保持](docs/TheoremIndex.md#hobf-013)。另有[严格条件](docs/TheoremIndex.md#hobf-014)和[未来邻域条件](docs/TheoremIndex.md#hobf-015)两种充分条件。
+**式 (3.6) 的时变展开会影响安全结论。** 按固定时间计算空间 Lie 导数，在控制系数相同等条件下，二阶全导数递推比印刷式多出 [两个混合项](docs/TheoremIndex.md#hocbf-012)。[反例三十七](docs/Assumptions.md#hocbf-exit)中，零控制沿整条轨迹满足印刷式 (3.7)，但轨迹在 $t>1$ 时离开交集，$t>2$ 时原始约束也失效。
 
-[数学假设与反例三十四至三十六](docs/Assumptions.md#hobf) · [两个时变正例](Tests/HOBF.lean) · [模块依赖](docs/Architecture.md#hobf)
+**定理 3.2 已证明条件版。** 在递推链正则、初值属于全部约束层、各增益对负值非正的条件下，若实际控制沿每条相应解始终满足[全导数约束](docs/TheoremIndex.md#hocbf-030)，则交集前向不变。另有[保留式 (3.7) 的比较条件](docs/TheoremIndex.md#hocbf-033)和[自治版](docs/TheoremIndex.md#hocbf-034)。结论针对已有解。上确界与实际输入之间的区别见[反例三十八](docs/Assumptions.md#hocbf-unattained)。
 
-第 3 章成果尚未发布，`v0.2.0` 仍是第 2 章的稳定基线。定义 3.3 和定理 3.2 尚未开展。
+[式 (3.6) 的核查与证明](docs/Assumptions.md#hocbf) · [正线性增益双积分器](Tests/HOCBFDoubleIntegrator.lean) · [定理 3.1 与 HOBF 反例](docs/Assumptions.md#hobf) · [模块依赖](docs/Architecture.md#hocbf)
+
+第 3 章成果尚未发布，`v0.2.0` 仍是第 2 章的稳定基线。本次止于第 3.2 节的注 3.3，未开展第 3.3 节、定义 3.4–3.5 或定理 3.3。
 
 <a id="chapter2-review"></a>
 
@@ -59,7 +61,7 @@ rev = "v0.2.0"
 
 **已完成 7 / 15 项**　每项对应表中一行，按验收清单计数。
 
-**下一步**　[第 8 项 · 高阶控制障碍函数 HOCBF](docs/BookMap.md#step-8)　定义 3.3、定理 3.2（第 38–39 页）。定义 HOCBF 及实际输入集合，先用线性增益完成二阶案例，再证明一般阶的交集前向不变性。
+**下一步**　[第 8 项 · 高阶控制障碍函数 HOCBF](docs/BookMap.md#step-8)　用 §3.3 的自适应巡航控制检验高阶初值和输入约束。
 
 | 阶段 | 理论内容 | 对应原书 | 当前进度 |
 | --- | --- | --- | --- |
@@ -70,7 +72,7 @@ rev = "v0.2.0"
 | 5 | [控制 Lyapunov 函数 CLF](docs/BookMap.md#step-5) | 定义 2.4 | ✅ 已形式化 |
 | 6 | [CLF 与指数稳定性](docs/BookMap.md#step-6) | 定理 2.2 | ✅ 已证明 |
 | 7 | [CBF–CLF–QP](docs/BookMap.md#step-7) | 第 2.5 节 | ✅ 已完成 |
-| 8 | [高阶控制障碍函数 HOCBF](docs/BookMap.md#step-8) | 第 3 章 | 🟡 进行中 3/7 |
+| 8 | [高阶控制障碍函数 HOCBF](docs/BookMap.md#step-8) | 第 3 章 | 🟡 进行中 4/7 |
 | 9 | [可行性保证](docs/BookMap.md#step-9) | 第 4 章 | 待开展 0/3 |
 | 9a | [学习与可行域认证](docs/BookMap.md#step-9a) | 第 5 章 | 待开展 0/2 |
 | 10 | [自适应控制障碍函数 AdaCBF](docs/BookMap.md#step-10) | 第 6 章 | 待开展 0/3 |
@@ -109,9 +111,9 @@ rev = "v0.2.0"
 
 ## 理论库结构
 
-[完整架构设计方案](docs/Architecture.md)说明模块依赖和七阶段路线。开发工作区主库收录 51 个专题模块、192 条公开定理与引理，测试累计覆盖 36 个编号反例。式 (2.20) 的有限时域安全性与[采样执行](docs/Architecture.md#sampled)共用[任意起点的区间安全判据](docs/TheoremIndex.md#cbf-006)。式 (2.21) 的逐点最优性、[连续反馈下的跟踪](docs/Architecture.md#relaxed)和保持期间的安全性各有独立条件。
+[完整架构设计方案](docs/Architecture.md)说明模块依赖和七阶段路线。开发工作区主库收录 56 个专题模块、235 条公开定理与引理，测试累计覆盖 38 个编号反例。式 (2.20) 的有限时域安全性与[采样执行](docs/Architecture.md#sampled)共用[任意起点的区间安全判据](docs/TheoremIndex.md#cbf-006)。式 (2.21) 的逐点最优性、[连续反馈下的跟踪](docs/Architecture.md#relaxed)和保持期间的安全性各有独立条件。
 
-使用 `import ILeanSafeAutonomyCBF` 即可访问主库的全部公开声明，命名空间为 `SafeAutonomyCBF`。[总入口](ILeanSafeAutonomyCBF.lean)在开发工作区直接公开导入以下十四个模块，也可按需单独导入。
+使用 `import ILeanSafeAutonomyCBF` 即可访问主库的全部公开声明，命名空间为 `SafeAutonomyCBF`。[总入口](ILeanSafeAutonomyCBF.lean)在开发工作区直接公开导入以下十五个模块，也可按需单独导入。
 
 ```lean
 import ILeanSafeAutonomyCBF.CBF.ForwardInvariance
@@ -119,6 +121,7 @@ import ILeanSafeAutonomyCBF.CBF.Violation
 import ILeanSafeAutonomyCBF.CLF.ExponentialStability
 import ILeanSafeAutonomyCBF.Constraints.JointFeasibility
 import ILeanSafeAutonomyCBF.Dynamics.RelativeDegree
+import ILeanSafeAutonomyCBF.HOCBF.ForwardInvariance
 import ILeanSafeAutonomyCBF.HOCBF.HOBF
 import ILeanSafeAutonomyCBF.Invariance.Intersection
 import ILeanSafeAutonomyCBF.Invariance.Nagumo
@@ -178,6 +181,8 @@ lean --run scripts/Roadmap.lean --check
 
 | 想核对的内容 | 可运行的文件 |
 | --- | --- |
+| 定理 3.2 的哪些版本成立 | [时变相对阶](Tests/TimeVaryingRelativeDegree.lean)、[公开接口测试](Tests/HOCBF.lean)和[双积分器正例](Tests/HOCBFDoubleIntegrator.lean)核对沿解导数、输入选择及自治不变性。 |
+| 式 (3.6) 的展开与上确界会带来哪些问题 | [单点检验](Tests/HOCBFExpansion.lean)、[整条轨迹反例](Tests/Counterexamples/HOCBF.lean)和[上确界未取到](Tests/Counterexamples/Unattained.lean#L174)。 |
 | 时变集合交怎样保持前向不变 | [右侧保持测试](Tests/TimeVarying.lean)检验局部与整体的关系。[HOBF 正例](Tests/HOBF.lean)验证移动半直线和移动区间。 |
 | 定理 3.1 的假设能否放宽 | [二阶反例](Tests/Counterexamples/HOBF.lean)检验交集内条件。[递推测试](Tests/HOBFChain.lean)检查中间层初值与负值延拓。 |
 | 如何验证相对阶和沿解的实际导数 | [时变全导数](Tests/TotalDerivative.lean)检验闭区间端点。[相对阶测试](Tests/RelativeDegree.lean)检验两个积分器、区域限制和显式轨迹。 |

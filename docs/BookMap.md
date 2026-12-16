@@ -10,7 +10,7 @@
 
 ## 第 2 章的基础库补充
 
-第 2 章路线 1–7 的 19 项验收已完成，原审查的 15 项整改均已验收，并已通过[最终复审](Chapter2Remediation.md#final-review)。第 2 章核心成果已随 [`v0.2.0`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/releases/tag/v0.2.0) 发布。开发工作区已完成[第 3 章的前三项验收](#step-8)，包括定义 3.1、定义 3.2、定理 3.1 的条件版和原书交集内条件的反例。原书逐式覆盖、尚缺的证明与未纳入核心库的理由见[覆盖表](Chapter2Coverage.md#decisions)。下列补充结果不另计路线项，具体条件与反例见[数学假设清单](Assumptions.md)。
+第 2 章路线 1–7 的 19 项验收已完成，原审查的 15 项整改均已验收，并已通过[最终复审](Chapter2Remediation.md#final-review)。第 2 章核心成果已随 [`v0.2.0`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/releases/tag/v0.2.0) 发布。开发工作区已完成[第 3 章的前四项验收](#step-8)，包括定义 3.1–3.3、定理 3.1 和 3.2 的条件版及对应反例。原书逐式覆盖、尚缺的证明与未纳入核心库的理由见[覆盖表](Chapter2Coverage.md#decisions)。下列补充结果不另计路线项，具体条件与反例见[数学假设清单](Assumptions.md)。
 
 * [组合示例](../Examples/SafeAndConvergent.lean)在同一解上证明安全与收敛。[单积分器](../Examples/SingleIntegrator.lean)给出具体系统，[第 2 章测试](../Tests/Chapter2.lean)核对两者的组合。
 * [式 (2.6) 的正则边界判据](../ILeanSafeAutonomyCBF/Invariance/Nagumo.lean)分别给出[自治场](TheoremIndex.md#inv-016)和[时变场](TheoremIndex.md#inv-015)的充要条件。[调用测试](../Tests/Nagumo.lean)与[反例二十、二十一](Assumptions.md#nagumo)检验正则性、可解性和起始时刻。
@@ -131,8 +131,8 @@
 - [x] 定义 3.1（印刷第 20 页，PDF 第 37 页）。形式化[时间全导数](../ILeanSafeAutonomyCBF/Dynamics/TotalDerivative.lean#L21)和[非空区域上的相对阶](../ILeanSafeAutonomyCBF/Dynamics/RelativeDegree.lean#L43)。证明[输入首次出现](TheoremIndex.md#rd-006)、[阶数唯一](TheoremIndex.md#rd-008)及[沿解的第 $m$ 阶导数公式](TheoremIndex.md#rd-012)。验证[单积分器状态一阶](../Tests/RelativeDegree.lean#L20)、[双积分器速度一阶](../Examples/DoubleIntegrator.lean#L53)和[位置二阶](../Examples/DoubleIntegrator.lean#L58)。
 - [x] 定义 3.2、定理 3.1 的整段解版本（印刷第 20 页，PDF 第 37 页）。形式化[式 (3.3)–(3.5) 与 HOBF](../ILeanSafeAutonomyCBF/HOCBF/HOBF.lean#L46)、[时变前向不变性](../ILeanSafeAutonomyCBF/Invariance/TimeVarying.lean#L19)。以[标量比较](../ILeanSafeAutonomyCBF/Foundations/Comparison.lean#L25)和[逐层递推](../ILeanSafeAutonomyCBF/HOCBF/Chain.lean#L46)证明[带增益符号条件的沿解版本](TheoremIndex.md#hobf-010)。
 - [x] 核查定理 3.1 的交集内版本。[反例三十四](../Tests/Counterexamples/HOBF.lean#L219)否定单凭式 (3.5) 推出交集不变。证明[切触充要判据](../ILeanSafeAutonomyCBF/HOCBF/HOBF.lean#L170)、[严格充分条件](TheoremIndex.md#hobf-014)和[邻域充分条件](TheoremIndex.md#hobf-015)。本项验收的是条件分析与反例。
-- [ ] 定义 3.3、定理 3.2（第 38–39 页）。定义 HOCBF 及实际输入集合，先用线性增益完成二阶案例，再证明一般阶的交集前向不变性。
-- [ ] 核对式 (3.6) 的时间混合项和一阶特例。用 §3.3 的自适应巡航控制检验高阶初值和输入约束。
+- [x] 定义 3.3、定理 3.2（印刷第 21–22 页，PDF 第 38–39 页）。核对[时变相对阶](../ILeanSafeAutonomyCBF/Dynamics/TimeVaryingRelativeDegree.lean#L42)、[全导数递推](../ILeanSafeAutonomyCBF/HOCBF/Basic.lean#L50)、[印刷式定义](../ILeanSafeAutonomyCBF/HOCBF/Book.lean#L46)和式 (3.7) 的两种输入集。验证[一阶特例](TheoremIndex.md#hocbf-011)、[二阶混合项](TheoremIndex.md#hocbf-012)与[反例三十七](../Tests/Counterexamples/HOCBF.lean#L391)，证明[一般阶沿解版](TheoremIndex.md#hocbf-030)与[自治版](TheoremIndex.md#hocbf-034)。
+- [ ] 用 §3.3 的自适应巡航控制检验高阶初值和输入约束。
 - [ ] 定义 3.4–3.5、定理 3.3（第 41、44 页）。按输入通道记录相对阶，证明增广系统约束及 iHOCBF 安全性可投影回原系统。
 - [ ] 组合 HOCBF 与逐点 QP，给出保持区间内仍满足高阶条件的充分假设，并用 §3.5 机器人例子检验。
 
@@ -144,7 +144,11 @@
 
 **定义 3.2 阶段复验 · 2026-12-16**　以 `v0.2.0` 为比较基线。主库构建、测试与公理审查通过，共 100 个模块、1,770 个声明（含自动生成项），192 条公开定理与引理通过索引、总入口与历史核对。含入口的主库 52 个模块、示例 4 个和测试 44 个均通过内核重放。独立下游水箱示例通过构建与重放，[HOBF 调用示例](LibraryUsage.md#hobf)通过本地与下游编译。
 
-**后续二阶控制验收例（未开展）**　取 $\dot x=v,\ \dot v=u,\ b=x$，增益 $k_1,k_2>0$。需同时检查 $x(0)\ge0$ 和 $v(0)+k_1x(0)\ge0$。由 $u+(k_1+k_2)v+k_1k_2x\ge0$ 先推出 $v+k_1x\ge0$，再推出 $x\ge0$。这里 $L_gb=0$，一阶定理的正则性前提不成立。
+**定义 3.3 与定理 3.2 的验证范围**　[展开与修正条件](Assumptions.md#hocbf)区分了三个问题。[单点例](../Tests/HOCBFExpansion.lean#L103)验证同一输入在印刷式下取零，在递推式下取 $-4$。[反例三十七](Assumptions.md#hocbf-exit)验证定理 3.2 在指定印刷读法下失效。[反例三十八](../Tests/Counterexamples/Unattained.lean#L174)检验上确界为零却没有允许输入的情形。[一阶自治证书](TheoremIndex.md#hocbf-025)回到定义 2.3。[双积分器的沿解结论](../Tests/HOCBFDoubleIntegrator.lean#L184)覆盖式 (3.8)–(3.9)。
+
+**双积分器验收例（已完成）**　取 $\dot q=v,\ \dot v=u,\ b=q$，增益 $k_1,k_2>0$，输入集为实数轴。要求 $q(a)\ge0$ 和 $v(a)+k_1q(a)\ge0$。反馈 $u=-(k_1+k_2)v-k_1k_2q$ 使末级不等式处处取等号。[递推证明](../Tests/HOCBFDoubleIntegrator.lean#L169)和[自治展开证明](../Tests/HOCBFDoubleIntegrator.lean#L175)都得到交集前向不变。这里 $L_gb=0$，无法直接使用一阶边界正则性。若限制输入范围，须另查反馈可行性。
+
+**定义 3.3 阶段复验 · 2026-12-16**　以 `v0.2.0` 为稳定基线。主库构建、全部测试及公理审查通过，共 110 个模块、2,089 个声明（含自动生成项）。235 条公开定理与引理通过索引、总入口及历史核查。含入口的主库 57 个模块、示例 4 个和测试 49 个全部通过内核重放。独立下游工程的水箱示例构建与重放通过，[HOCBF 调用示例](LibraryUsage.md#hocbf)在本地和下游均编译通过。
 
 ## 第 4–7 章 · 可行性、学习与不确定性
 

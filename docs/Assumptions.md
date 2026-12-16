@@ -4,7 +4,7 @@
 
 使用定理前，先对照这里的量词、输入集和解的时间域，再核对链接中的 Lean 声明。页码按[原书清单](BookMap.md)计，PDF 从封面起算。反例检验特定的弱化或推广，不能据此断言原书在所有解释下都有误。
 
-[式 (2.6) 与反例二十、二十一](#nagumo) · [式 (2.11) 的状态域与反例二十二、二十三](#state-domain) · [有限分段 OCP 与反例二十四](#piecewise) · [松弛估计的时间方向与反例二十五](#time-order) · [式 (2.9)–(2.10) 与反例二十六、二十七](#violation) · [输入极值与反例二十八、二十九](#attainment) · [逐点唯一性与反例三十](#jumping-feedback) · [相对阶与反例三十一至三十三](#relative-degree) · [HOBF、定理 3.1 与反例三十四至三十六](#hobf)
+[式 (2.6) 与反例二十、二十一](#nagumo) · [式 (2.11) 的状态域与反例二十二、二十三](#state-domain) · [有限分段 OCP 与反例二十四](#piecewise) · [松弛估计的时间方向与反例二十五](#time-order) · [式 (2.9)–(2.10) 与反例二十六、二十七](#violation) · [输入极值与反例二十八、二十九](#attainment) · [逐点唯一性与反例三十](#jumping-feedback) · [相对阶与反例三十一至三十三](#relative-degree) · [HOBF、定理 3.1 与反例三十四至三十六](#hobf) · [HOCBF、定理 3.2 与反例三十七、三十八](#hocbf)
 
 ## 定义与项目约定
 
@@ -17,6 +17,7 @@
 | 定义 2.4（13 / 30） | [`S.IsCLFWith V c₁ c₂ c₃`](../ILeanSafeAutonomyCBF/CLF/Basic.lean) | $V\in C^1$，三个常数严格为正，对所有状态有 $c_1\lVert x\rVert^2\le V(x)\le c_2\lVert x\rVert^2$ 和式 (2.16) 的下确界条件。目标为原点。`S.IsCLF V` 对这三个常数作存在量化。 |
 | 定义 3.1（20 / 37） | [`S.HasRelativeDegreeOn b D m`](#relative-degree) | $D$ 非空，$m$ 为正。所用漂移项逐点可微，输入系数在第 $m$ 阶首次非零。识别实际的多阶导数还要核对轨迹范围和时间集。 |
 | 定义 3.2（20 / 37） | [`IsHOBFWith F b α m a`](#hobf) | $m>0$，输出与各层按需可微。对同一组增益构造时变交集，式 (3.5) 只要求在交集内成立。定理 3.1 另需核对切触或其他充分条件。 |
+| 定义 3.3（21 / 38） | [`IsBookHOCBFWith` 与 `IsHOCBFWith`](#hocbf) | 核对含时相对阶、各层输入系数、增益及所需导数。式 (3.6) 分别取纯导数时须检查混合项。定理 3.2（22 / 39）还需验证实际控制沿解的条件。 |
 
 <a id="class-k-zero"></a>
 
@@ -1019,6 +1020,166 @@ r & r\ge0,\\
 $$
 
 在 $[0,\infty)$ 上该增益[属于 K 类](../Tests/HOBFChain.lean#L77)并且[域内可微](../Tests/HOBFChain.lean#L85)。但当 $t\ge0$ 时 $\alpha(y(t))=2t$，故 $\dot y+\alpha(y)=0$ 始终成立，仍有 $y(0)=0$、$y(1)=-1$。[完整标量反例](../Tests/HOBFChain.lean#L116)说明沿整段解检查最高阶条件时，也需明确负值侧的控制条件。该延拓在零点[并非双侧可微](../Tests/HOBFChain.lean#L102)，不适用于要求全实轴光滑增益的版本。反例三十四的恒等增益没有此问题。
+
+<a id="hocbf"></a>
+
+## 定义 3.3 与定理 3.2 · 时变 HOCBF 的展开与沿解条件
+
+**结论。** 把式 (3.6) 中的 $L_f$ 理解为固定时间的空间 Lie 导数时，即使式 (3.7) 沿整条轨迹成立，定理 3.2 的交集不变性仍可能失败。[反例三十七](#hocbf-exit)中输入集紧、控制恒为零、两个增益都是恒等函数，失效源于式 (3.6) 的时间混合项。若用沿解全导数递推得到的约束，可以证明[一般阶的条件版定理 3.2](#hocbf-invariance)。
+
+### 一、定义 3.3 的共同假设
+
+原书第 3.2 节的定义 3.3、式 (3.6) 和式 (3.7) 见印刷第 21 页、PDF 第 38 页，定理 3.2 见印刷第 22 页、PDF 第 39 页。记 $p=(t,z)$、$U=S.\mathrm{inputs}$，并令
+
+$$
+D h=\partial_t h+L_f h,\qquad L_fh=D_zh\,f(z),\qquad L_gh=D_zh\,g(z).
+$$
+
+这里 $D$ 沿时空方向 $(1,f(z))$ 求导。给定初始时刻 $a$、正整数 $m$ 和同一组增益，令
+
+$$
+\psi_0=b,\qquad \psi_{i+1}=D\psi_i+\alpha_{i+1}(\psi_i),\qquad
+C(t)=\bigcap_{0\le i<m}\{z\mid\psi_i(t,z)\ge0\}.
+$$
+
+[`S.hocbfPsi` 和 `S.hocbfRegion`](../ILeanSafeAutonomyCBF/HOCBF/Basic.lean#L30) 复用式 (3.3)–(3.4) 的漂移递推。Lean 中 `α i` 对应 $\alpha_{i+1}$。两种定义都要求 [`S.HasHOCBFChain b α m a`](../ILeanSafeAutonomyCBF/HOCBF/Basic.lean#L50)，其中有三组需要分开核对的条件。
+
+1. **原始输出的时变相对阶。** 在 $[a,\infty)\times E$ 上，$D^ib$ 对每个 $i<m$ 可微，$L_gD^ib=0$ 对 $i+1<m$ 成立，$L_gD^{m-1}b$ 逐点非零。[`HasTimeRelativeDegreeOn`](../ILeanSafeAutonomyCBF/Dynamics/TimeVaryingRelativeDegree.lean#L42) 也可用于更小的非空区域。要[识别实际高阶导数](../ILeanSafeAutonomyCBF/Dynamics/TimeVaryingRelativeDegree.lean#L148)，须保证整段轨迹的时空图像落在该区域，且时间集满足 `UniqueDiffOn ℝ T`。
+2. **微分与增益。** 对所有 $t\ge a$ 及所有状态，项目取 $b$ 在时空点处为 $C^m$，并逐层检查 $\psi_i$ 在 $i<m$ 时可微。增益满足[定义 3.2 的域内条件](#hobf)，取有限区间时上界须覆盖该层的非负值。普通 K 类对负半轴没有给出保证。原书所用的光滑性、库中逐项核验的充分条件及定理所需的负值延拓应分别检查。
+3. **带增益的输入系数。** 还须验证 $L_g\psi_i=0$ 对 $i+1<m$ 成立，且 $L_g\psi_{m-1}=L_gD^{m-1}b$。这两项在 `lower` 和 `last` 字段中明列。若在固定时间的整个状态切片上可写出 $\psi_i=D^ib+\varphi(b,Db,\ldots,D^{i-1}b)$，且 $\varphi$ 在所用参数处可微，则可由 [`row_of_lower_terms`](../ILeanSafeAutonomyCBF/HOCBF/Basic.lean#L124) 证明 $i<m$ 时该层输入系数与 $L_gD^ib$ 相等。这样可以在低层消去控制项，并在末级得到非零输入系数。纯空间展开另在每个 $b(t,z)=0$ 的点核对 $L_gL_f^{m-1}b\ne0$，不把它和含时间的系数混用。
+
+<a id="hocbf-expansion"></a>
+
+### 二、式 (3.6) 中的两种计算
+
+以下用 $P_m$ 表示印刷式按纯空间、纯时间分别求导所得的方括号值，用 $R_m$ 表示全导数递推的实际末级值，均在同一个 $(t,z,u)$ 上求值。
+
+| 项目 | 印刷式的纯导数读法 | 全导数递推 |
+| --- | --- | --- |
+| 末级表达式 | [`S.bookValue`](../ILeanSafeAutonomyCBF/HOCBF/Expansion.lean#L32) | [`S.hocbfValue`](../ILeanSafeAutonomyCBF/HOCBF/Basic.lean#L38) |
+| 固定增益的定义 | [`S.IsBookHOCBFWith`](../ILeanSafeAutonomyCBF/HOCBF/Book.lean#L46) | [`S.IsHOCBFWith`](../ILeanSafeAutonomyCBF/HOCBF/Basic.lean#L65) |
+| 实际允许的输入 | [`S.bookInputs`](../ILeanSafeAutonomyCBF/HOCBF/Book.lean#L26) 要求 $u\in U$ 且 $P_m\ge0$ | [`S.hocbfInputs`](../ILeanSafeAutonomyCBF/HOCBF/Basic.lean#L43) 要求 $u\in U$ 且 $R_m\ge0$ |
+
+令 $h_i=\alpha_{i+1}\circ\psi_i$，其中 $0\le i<m$。按照书中对 $L_f$ 的说明，计算空间 Lie 导数时固定 $t$，计算时间偏导时固定 $z$。将原书求和下标换为 $i$，印刷式的左端在取上确界之前为
+
+$$
+\begin{aligned}
+P_m={}&L_f^m b+L_gL_f^{m-1}b\,u+\partial_t^m b\\
+ &+\sum_{i=0}^{m-2}\bigl(L_f^{m-1-i}h_i+\partial_t^{m-1-i}h_i\bigr)+h_{m-1}.
+\end{aligned}
+$$
+
+这里 $m=1$ 时取空和。$P_m$ 与 $R_m$ 使用同一组漂移递推层和增益，区别集中在末级表达式的求导方式。
+
+两种固定增益定义均要求对每个 $t\ge a$、每个 $z\in C(t)$，相应表达式关于 $u\in U$ 的上确界非负。`IsBookHOCBF` 和 `IsHOCBF` 分别对增益作存在量化。更换增益可能改变交集和允许输入集。定义中的上确界用扩展实数表示，单凭它不能提取实际输入，见[反例三十八](#hocbf-unattained)。
+
+递推给出 $R_m=\psi_m+L_g\psi_{m-1}u$。[一阶时](../ILeanSafeAutonomyCBF/HOCBF/Expansion.lean#L77)，若 $b$ 在该点可微，则两式均为 $\partial_t b+L_fb+L_gb\,u+\alpha_1(b)$。若 $b(t,z)=c(z)$，则[一阶允许输入集](../ILeanSafeAutonomyCBF/HOCBF/Book.lean#L119)等于第 2 章的 `safeInputs`，并可由 [`IsHOCBFWith.toCBFWith`](../ILeanSafeAutonomyCBF/HOCBF/Book.lean#L131) 得到定义 2.3 的证书。反向还须核对全状态上的相对阶及增益的可微性。[二阶时](../ILeanSafeAutonomyCBF/HOCBF/Expansion.lean#L52)，令 $h=\alpha_1\circ b$，有
+
+$$
+P_2=L_f^2b+L_gL_fb\,u+\partial_t^2b+L_f h+\partial_t h+\alpha_2(\psi_1).
+$$
+
+全导数要对 $\psi_1=\partial_t b+L_fb+h$ 的每一项施加 $\partial_t+L_f$。在 $b$ 全局可微，$\partial_t b,L_fb,h$ 在该点可微且 $L_g\psi_1=L_gL_fb$ 时，[Lean 验证的差值](../ILeanSafeAutonomyCBF/HOCBF/Expansion.lean#L88)为
+
+$$
+R_2-P_2=\partial_t(L_fb)+L_f(\partial_t b).
+$$
+
+这里保留两个不同次序的混合项，没有预先交换求导顺序。若输入系数也不同，单看这两项就不能比较完整的控制约束。
+
+**怎样修正式 (3.7)。** 在上述二阶假设下令 $\Delta=\partial_t(L_fb)+L_f(\partial_t b)$。对任何实际输入 $u\in U$，递推条件 $R_2\ge0$ 恰好等价于 $P_2\ge-\Delta$。因此当 $\Delta<0$ 时，原判断 $P_2\ge0$ 还需要足够的余量。当 $\Delta>0$ 时，即使 $P_2<0$ 也可能满足递推约束。直接要求 $\Delta\ge0$ 是从印刷条件推出递推条件的一种充分条件。这个等价改写针对单个控制约束，不能推成所有安全控制都必须满足该约束。
+
+**[单点检验](../Tests/HOCBFExpansion.lean#L103)。** 对 $\dot q=v,\ \dot v=u$、$b=(1+t)q$ 和恒等增益，有 $\dot b=q+(1+t)v$ 和 $\ddot b=2v+(1+t)u$。在 $(t,q,v,u)=(0,1,-2,1)$ 处，$b=1,\ \psi_1=0,\ P_2=0,\ R_2=-4$。这足以否定两个计算式恒等。要检验定理 3.2，还需核对整个交集上的定义、初值、实际解和整条轨迹上的输入条件。
+
+**自治与线性增益。** 当 $b(t,z)=c(z)$ 时，[`bookValue_autonomous`](../ILeanSafeAutonomyCBF/HOCBF/Expansion.lean#L162) 将正阶印刷式化为式 (3.8)。要进一步证明与递推式相等，[`hocbfValue_autonomous_eq_bookValue`](../ILeanSafeAutonomyCBF/HOCBF/Expansion.lean#L213) 要求末级输入系数相等，并要求 $L_f^jc$ 在 $j<m$ 时可微、$L_f^j(\alpha_{i+1}\circ\psi_i)$ 在 $i+j+1<m$ 时可微。式 (3.9) 取线性增益的[递推等式](../ILeanSafeAutonomyCBF/HOCBF/Expansion.lean#L126)本身无需增益为正，作为 K 类使用时斜率须严格为正。
+
+**印刷式的附加可微性。** 为排除 `fderiv` 在不可微点的默认值，`IsBookHOCBFWith.regular` 还要求 [`HasBookDerivatives`](../ILeanSafeAutonomyCBF/HOCBF/Book.lean#L38)。对 $b$ 取 $n=m$，对每个 $0\le i<m-1$ 的 $h_i=\alpha_{i+1}\circ\psi_i$ 取 $n=m-1-i$。对这些函数逐一使用 [`HasPureDerivatives`](../ILeanSafeAutonomyCBF/HOCBF/Book.lean#L31)，在 $t\ge a$、任意状态和 $0\le j<n$ 时核对 $L_f^j$ 的状态切片以及 $\partial_t^j$ 的时间切片可微。最末增益无需再求导。这些要求保证纯导数有定义，混合项对等式的影响仍须另证。
+
+<a id="hocbf-invariance"></a>
+
+### 三、定理 3.2 的证明范围
+
+原书要求 Lipschitz 控制器沿 $x(t)$ 在每个 $t\ge a$ 满足式 (3.7)。该要求已经覆盖整条轨迹。[反例三十七](#hocbf-exit)即使按这个量词检查也成立。因此对一般时变障碍函数，首先应核对控制器究竟约束了 $P_m$ 还是 $R_m$。
+
+取给定反馈 $k(t,z)$，令 $u(t)=k(t,x(t))$。仅依赖时间的控制信号可以忽略参数 $z$。对已有闭环解令 $y_i(t)=\psi_i(t,x(t))$。由[沿解链式法则](../ILeanSafeAutonomyCBF/HOCBF/ForwardInvariance.lean#L31)和输入系数条件，
+
+$$
+\dot y_i+\alpha_{i+1}(y_i)=
+\begin{cases}
+y_{i+1}, & i+1<m,\\
+R_m(t,x(t),u(t)), & i=m-1.
+\end{cases}
+$$
+
+初值须有 $y_i(a)\ge0$ 对每个 $i<m$ 成立。假设各增益对负值满足 $\alpha_{i+1}(r)\le0$。若末级约束 $R_m\ge0$ 沿解成立，则在 $y_{m-1}<0$ 的区域有 $\dot y_{m-1}\ge0$。由[标量比较和逐层递推](../ILeanSafeAutonomyCBF/HOCBF/Chain.lean#L23)先得 $y_{m-1}\ge0$，再依次向下得到 $y_0=b\ge0$。该证明无需对控制器求导。[反例三十六](#hobf-extension)解释为何检查负值侧的增益。
+
+| 调用入口 | 需要验证的范围 |
+| --- | --- |
+| [`HasHOCBFChain.mem_on`](../ILeanSafeAutonomyCBF/HOCBF/ForwardInvariance.lean#L63) | 在 $[t,d]$ 上给定一条解，$t\ge a$ 且 $x(t)\in C(t)$。每个增益只在对应层实际为负时检查符号，$R_m\ge0$ 也只在 $y_{m-1}<0$ 时需要。这个有限区间数学结论不负责核验 $u\in U$。 |
+| [`HasHOCBFChain.forwardInvariant`](../ILeanSafeAutonomyCBF/HOCBF/ForwardInvariance.lean#L95) | 各增益在整个负半轴非正。对每条从 $C(a)$ 出发的已有解、每个 $s\ge a$，实际控制属于 `hocbfInputs`，从而 $x(s)\in C(s)$。 |
+| [`forwardInvariant_of_feedback`](../ILeanSafeAutonomyCBF/HOCBF/ForwardInvariance.lean#L105) | 同一保号条件下，可以直接在所有 $s\ge a$、所有状态上验证反馈的递推输入条件。 |
+| [`forwardInvariant_iff_along`](../ILeanSafeAutonomyCBF/HOCBF/ForwardInvariance.lean#L114) | 同一保号条件下，若已知反馈在每个 $C(s)$ 内属于 `hocbfInputs`，则不变性与所有合格初值的解沿整条轨迹满足该输入条件等价。该等价定理把交集内输入条件作为共同前提。 |
+| [`IsBookHOCBFWith.forwardInvariant_of_le`](../ILeanSafeAutonomyCBF/HOCBF/ForwardInvariance.lean#L124) | 保留印刷式定义和沿解的 `bookInputs` 条件。在上述保号假设下，只需再对同一批解的每个时刻、实际选定的控制验证 $P_m\le R_m$。二阶时，两项混合导数之和非负且满足[展开引理的前提](#hocbf-expansion)即可。 |
+| [`IsBookHOCBFWith.forwardInvariant_autonomous`](../ILeanSafeAutonomyCBF/HOCBF/ForwardInvariance.lean#L140) | 对自治输出，证书已提供相对阶、输入系数一致性及展开所需的逐项可微性。在增益保号、沿解满足 `bookInputs` 的条件下，任意正阶均可由 $P_m=R_m$ 推出不变性。 |
+
+以上结论针对给定闭环和已有解。控制器的 Lipschitz 性可用于另行论证解的存在和唯一性，这里没有从控制器正则性推出全局解。若只想把印刷式的**定义**转为递推定义，[`toHOCBFWith_of_le`](../ILeanSafeAutonomyCBF/HOCBF/Book.lean#L101) 要求对每个 $t\ge a$、每个 $z\in C(t)$ 和每个 $u\in U$ 有 $P_m\le R_m$。这与不变性定理中对实际输入沿解比较的量词不同。
+
+**正例。** 在[自治双积分器](../Tests/HOCBFDoubleIntegrator.lean#L35)上取 $b=q$、$\alpha_i(r)=k_i r$、$k_i>0$。此时 $C=\{q\ge0,\ v+k_1q\ge0\}$ 且 $P_2=R_2=u+(k_1+k_2)v+k_1k_2q$。输入集为整个实轴，可用反馈 $u=-(k_1+k_2)v-k_1k_2q$ 逐点取等号。[两条证明](../Tests/HOCBFDoubleIntegrator.lean#L169)分别走递推接口和印刷式接口。若另加输入界，须重新核对反馈可行性。
+
+<a id="hocbf-exit"></a>
+
+### 反例三十七 · 整条轨迹满足印刷式控制约束，交集仍失去不变性
+
+取 $\dot q=v,\ \dot v=u$、$U=[-1,1]$、$t\ge0$、$\alpha_1=\alpha_2=\mathrm{id}$，令
+
+$$
+b(t,q,v)=e^t(q+t)+2-t,\qquad k(t,q,v)=0.
+$$
+
+**正则性和相对阶。** [输出为 $C^2$](../Tests/Counterexamples/HOCBF.lean#L49)。有 $L_gb=0$，而 $L_gDb=L_gL_fb=L_g\psi_1=e^t$，作用于输入 $u$ 给出 $e^tu$。系数处处非零，故满足[统一时变相对阶二](../Tests/Counterexamples/HOCBF.lean#L188)及零水平集上的空间条件。[纯导数所需各切片](../Tests/Counterexamples/HOCBF.lean#L362)均可微。恒等增益在全实轴上保号。[反馈全局 Lipschitz](../Tests/Counterexamples/HOCBF.lean#L126) 且[闭环前向完备](../Tests/Counterexamples/HOCBF.lean#L137)。
+
+**整个交集上的定义。** 由 $Db=e^t(q+t+1+v)-1$ 和 $\psi_1=Db+b$，得到
+
+$$
+\begin{aligned}
+P_2 &= e^t u+2\psi_1+2(e^t-1)+t,\\
+R_2 &= P_2+2e^tv
+     =e^t\bigl(4(q+t+1+v)+u\bigr)-t .
+\end{aligned}
+$$
+
+[两个混合项](../Tests/Counterexamples/HOCBF.lean#L303)分别等于 $e^tv$。对所有 $t\ge0$、所有 $b\ge0,\ \psi_1\ge0$ 的状态，取 $u=0$ 就使 $P_2\ge0$，因而[印刷式证书成立](../Tests/Counterexamples/HOCBF.lean#L381)。在 $(t,q,v)=(0,1,-3)$ 处有 $b=3,\ \psi_1=1$，但 $R_2=u-4\le-3$，所以[同一组增益不满足递推定义](../Tests/Counterexamples/HOCBF.lean#L254)。这没有排除使用其他增益的可能。
+
+**实际控制和轨迹。** 取[全局解](../Tests/Counterexamples/HOCBF.lean#L131) $q(t)=-t,\ v(t)=-1$。沿该解，
+
+$$
+b=2-t,\qquad \psi_1=1-t,\qquad P_2=2e^t-t>0,\qquad R_2=-t.
+$$
+
+严格正性由 $e^t\ge1+t$ 得到。[式 (3.7) 的印刷式输入条件](../Tests/Counterexamples/HOCBF.lean#L352)在离开交集之后依然成立，[递推输入条件](../Tests/Counterexamples/HOCBF.lean#L355)则在每个 $t>0$ 都失效。
+
+| 时刻 | $b$ | $\psi_1$ | 结论 |
+| --- | --- | --- | --- |
+| $0$ | $2$ | $1$ | 两个初始约束均严格成立。 |
+| $1$ | $1$ | $0$ | 仍在交集内，此时 $\dot\psi_1=-1$，随后立即离开。 |
+| $2$ | $0$ | $-1$ | 已离开交集，原始输出达到零。 |
+| $3$ | $-1$ | $-2$ | 原始安全约束也已失效。 |
+
+[完整反例](../Tests/Counterexamples/HOCBF.lean#L391)否定的是将 $L_f$ 限于状态变量、按式面分别计算纯导数时的定理 3.2。若将控制约束明确解释为沿解递推，或定义其他已经包含混合项的算子，须重新核对等式。此例没有满足修正后的输入条件，不能反驳修正定理。与[反例三十四](#hobf-exit)相比，这里的末级递推值在交集内就已经可以严格为负。
+
+<a id="hocbf-unattained"></a>
+
+### 反例三十八 · 一阶表达式相等，上确界仍可能取不到
+
+复用[反例二十八的系统和闭输入集](#attainment)。取 $\dot x=-x-u_1$、$b(t,x)=x$、$\alpha_1=\mathrm{id}$，令
+
+$$
+U=\{(u_1,u_2)\mid u_1\ge0,\ u_2\ge0,\ u_1u_2\ge1\}.
+$$
+
+这时 $m=1$，$P_1=R_1=-u_1$。每个允许输入都满足 $u_1>0$，但 $(s,1/s)\in U$ 对每个 $s>0$ 成立。令 $s\downarrow0$ 可得两种上确界均为零。[`Unattained.hocbf_unattained`](../Tests/Counterexamples/Unattained.lean#L174) 验证两种定义都成立，两种实际输入集却都为空。该例检验从上确界到实际选择的推断，未提供满足控制条件的轨迹。
+
+若 $U$ 紧，末级值对输入连续，可用[印刷式](../ILeanSafeAutonomyCBF/HOCBF/Book.lean#L78)或[递推式](../ILeanSafeAutonomyCBF/HOCBF/Basic.lean#L109)的 `exists_isMaxOn` 在指定的交集点取得允许输入。这一逐点存在性仍没有给出跨状态的 Lipschitz 选择或闭环全局解。
 
 ## 更新规则
 

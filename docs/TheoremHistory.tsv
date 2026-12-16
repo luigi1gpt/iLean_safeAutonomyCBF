@@ -191,3 +191,46 @@ v0.3.0-dev	HOBF-012	add	SafeAutonomyCBF.IsHOBFWith.isClosed_membership	145583934
 v0.3.0-dev	HOBF-013	add	SafeAutonomyCBF.IsHOBFWith.forwardInvariant_iff_tangency	1885962331047621928	定理 3.1 的切触充要判据
 v0.3.0-dev	HOBF-014	add	SafeAutonomyCBF.IsHOBFWith.forwardInvariant_of_strict	12663971300256171201	末个约束取零时的严格充分条件
 v0.3.0-dev	HOBF-015	add	SafeAutonomyCBF.IsHOBFWith.forwardInvariant_of_local	7046710474262139949	切触点的未来邻域充分条件
+v0.3.0-dev	TDR-001	add	SafeAutonomyCBF.ControlAffineSystem.totalDerivative_closedLoop	9642089091758217866	时变输出的闭环全导数
+v0.3.0-dev	TDR-002	add	SafeAutonomyCBF.ControlAffineSystem.iteratedTotalF_zero	3955475350533820137	全漂移导数的零次迭代
+v0.3.0-dev	TDR-003	add	SafeAutonomyCBF.ControlAffineSystem.iteratedTotalF_succ	14772516913080623251	全漂移导数逐阶递推
+v0.3.0-dev	TDR-004	add	SafeAutonomyCBF.ControlAffineSystem.iteratedTotalF_autonomous	5906377113913106978	自治输出的全漂移迭代
+v0.3.0-dev	TDR-005	add	SafeAutonomyCBF.ControlAffineSystem.hasTimeRelativeDegreeOn_autonomous_iff	15422008054285728442	时变相对阶与定义 3.1 的衔接
+v0.3.0-dev	TDR-006	add	SafeAutonomyCBF.ControlAffineSystem.HasTimeRelativeDegreeOn.mono	4074683507943780921	时变相对阶向非空子区域限制
+v0.3.0-dev	TDR-007	add	SafeAutonomyCBF.ControlAffineSystem.HasTimeRelativeDegreeOn.unique_of_mem	1246064076860607768	相交时空区域上的阶数唯一性
+v0.3.0-dev	TDR-008	add	SafeAutonomyCBF.ControlAffineSystem.HasTimeRelativeDegreeOn.iteratedDerivWithin_eq	2584339618913736448	沿解的低阶时变输出导数
+v0.3.0-dev	TDR-009	add	SafeAutonomyCBF.ControlAffineSystem.HasTimeRelativeDegreeOn.iteratedDerivWithin_leading	2258697793523789910	相对阶处的实际输入项
+v0.3.0-dev	HOCBF-001	add	SafeAutonomyCBF.ControlAffineSystem.hocbfPsi_zero	11152644301273105786	高阶控制递推的起点
+v0.3.0-dev	HOCBF-002	add	SafeAutonomyCBF.ControlAffineSystem.hocbfPsi_succ	5038042878029769071	高阶控制递推的漂移步骤
+v0.3.0-dev	HOCBF-003	add	SafeAutonomyCBF.ControlAffineSystem.mem_hocbfRegion_iff	8663547558047276027	高阶安全交集的成员判据
+v0.3.0-dev	HOCBF-004	add	SafeAutonomyCBF.ControlAffineSystem.mem_hocbfInputs_iff	18097634094371241540	全导数递推的输入判据
+v0.3.0-dev	HOCBF-005	add	SafeAutonomyCBF.ControlAffineSystem.HasHOCBFChain.last_ne_zero	12872046906398139961	递推末级输入系数非零
+v0.3.0-dev	HOCBF-006	add	SafeAutonomyCBF.ControlAffineSystem.isHOCBFWith_of_inputs	14822905563291308908	实际输入推出递推证书
+v0.3.0-dev	HOCBF-007	add	SafeAutonomyCBF.ControlAffineSystem.IsHOCBFWith.exists_isMaxOn	12713880653497955614	紧输入集上的递推最大值
+v0.3.0-dev	HOCBF-008	add	SafeAutonomyCBF.ControlAffineSystem.HasTimeRelativeDegreeOn.row_of_lower_terms	12913830594665878140	低阶项不改变当前输入系数
+v0.3.0-dev	HOCBF-009	add	SafeAutonomyCBF.ControlAffineSystem.bookValue_one	9553082623194927649	印刷式的一阶展开
+v0.3.0-dev	HOCBF-010	add	SafeAutonomyCBF.ControlAffineSystem.bookValue_two	15108673673834658331	印刷式的二阶展开
+v0.3.0-dev	HOCBF-011	add	SafeAutonomyCBF.ControlAffineSystem.hocbfValue_one_eq_bookValue	4973270498269374501	一阶时变表达式一致
+v0.3.0-dev	HOCBF-012	add	SafeAutonomyCBF.ControlAffineSystem.hocbfValue_two_eq_bookValue_add_mixed	16103618223627065469	二阶表达式的两个混合项
+v0.3.0-dev	HOCBF-013	add	SafeAutonomyCBF.ControlAffineSystem.autonomousPsi_linear_succ	3784064124204708989	自治线性增益递推
+v0.3.0-dev	HOCBF-014	add	SafeAutonomyCBF.ControlAffineSystem.hocbfPsi_autonomous	9301703741105179071	自治输出的递推层降维
+v0.3.0-dev	HOCBF-015	add	SafeAutonomyCBF.ControlAffineSystem.bookValue_autonomous	9548536966082246895	印刷式退化为自治形式
+v0.3.0-dev	HOCBF-016	add	SafeAutonomyCBF.ControlAffineSystem.autonomousPsi_expansion	9366898035827760569	自治递推的逐项求导展开
+v0.3.0-dev	HOCBF-017	add	SafeAutonomyCBF.ControlAffineSystem.hocbfValue_autonomous_eq_bookValue	9703452431824823493	任意正阶自治控制表达式一致
+v0.3.0-dev	HOCBF-018	add	SafeAutonomyCBF.ControlAffineSystem.mem_bookInputs_iff	10850340649645098582	式 (3.7) 的输入判据
+v0.3.0-dev	HOCBF-019	add	SafeAutonomyCBF.ControlAffineSystem.isBookHOCBFWith_of_inputs	4150061215518026785	逐点见证推出印刷式证书
+v0.3.0-dev	HOCBF-020	add	SafeAutonomyCBF.ControlAffineSystem.IsBookHOCBFWith.exists_isMaxOn	12391384358025928837	紧输入集上的印刷式最大值
+v0.3.0-dev	HOCBF-021	add	SafeAutonomyCBF.ControlAffineSystem.bookInputs_eq_hocbfInputs_of_eq	3362826258685117963	相同约束值给出相同输入集
+v0.3.0-dev	HOCBF-022	add	SafeAutonomyCBF.ControlAffineSystem.IsBookHOCBFWith.toHOCBFWith_of_le	10460862997380931101	从印刷式向递推式传递上确界
+v0.3.0-dev	HOCBF-023	add	SafeAutonomyCBF.ControlAffineSystem.bookValue_one_autonomous	1496803652239115959	一阶自治印刷式回到式 (2.13)
+v0.3.0-dev	HOCBF-024	add	SafeAutonomyCBF.ControlAffineSystem.hocbfInputs_one_autonomous	13658291104212510672	一阶自治递推输入集回到 CBF
+v0.3.0-dev	HOCBF-025	add	SafeAutonomyCBF.ControlAffineSystem.IsHOCBFWith.toCBFWith	17164909155823135130	一阶自治递推证书推出定义 2.3
+v0.3.0-dev	HOCBF-026	add	SafeAutonomyCBF.ControlAffineSystem.HasHOCBFChain.hasDerivWithinAt	15044536508009528600	闭环解上的高阶递推导数
+v0.3.0-dev	HOCBF-027	add	SafeAutonomyCBF.ControlAffineSystem.HasHOCBFChain.hasDerivWithinAt_lower	2857623033680024565	末级之前的输入消去
+v0.3.0-dev	HOCBF-028	add	SafeAutonomyCBF.ControlAffineSystem.HasHOCBFChain.hasDerivWithinAt_last	7429149948492581401	末级控制约束的导数解释
+v0.3.0-dev	HOCBF-029	add	SafeAutonomyCBF.ControlAffineSystem.HasHOCBFChain.mem_on	718414942012119494	有限时间段上的高阶安全性
+v0.3.0-dev	HOCBF-030	add	SafeAutonomyCBF.ControlAffineSystem.HasHOCBFChain.forwardInvariant	14779484424013986896	定理 3.2 的全导数沿解版
+v0.3.0-dev	HOCBF-031	add	SafeAutonomyCBF.ControlAffineSystem.HasHOCBFChain.forwardInvariant_of_feedback	16429589562770139548	全域反馈的高阶安全性
+v0.3.0-dev	HOCBF-032	add	SafeAutonomyCBF.ControlAffineSystem.HasHOCBFChain.forwardInvariant_iff_along	7679052373911884084	交集内选取控制时的沿解充要条件
+v0.3.0-dev	HOCBF-033	add	SafeAutonomyCBF.ControlAffineSystem.IsBookHOCBFWith.forwardInvariant_of_le	690233912628076367	保留式 (3.7) 的比较充分条件
+v0.3.0-dev	HOCBF-034	add	SafeAutonomyCBF.ControlAffineSystem.IsBookHOCBFWith.forwardInvariant_autonomous	7732378204788693018	定理 3.2 的自治输出版本

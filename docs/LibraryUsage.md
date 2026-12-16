@@ -25,7 +25,8 @@
 | 如何从逐点可行决策得到闭环安全和目标跟踪？ | [连续反馈示例](#feedback)用同一条轨迹说明各自所需条件。[反例十五](Assumptions.md#feedback)说明正松弛罚权和唯一最优性仍不足以保证收敛。 |
 | 控制输入首次显式出现在哪一阶输出导数中？ | 开发工作区的[定义 3.1](#relative-degree)给出指定状态集上的相对阶判据。[沿解公式](TheoremIndex.md#rd-012)可用于始终留在该集合中的轨迹段。 |
 | 给定向量场和高阶障碍函数，如何证明时变集合交保持不变？ | 开发工作区的[定义 3.2 与定理 3.1](#hobf)提供沿解和边界两种证明方法。只在交集内验证最高阶非负仍可能离开交集。 |
-| 能否直接验证 HOCBF 或 AdaCBF？ | 一般高阶与自适应定理仍在[路线 8](BookMap.md#step-8) 和[路线 10](BookMap.md#step-10)中。现阶段可以复用已有基础定义与引理。 |
+| 怎样用 HOCBF 验证给定反馈的安全性？ | 开发工作区的[定义 3.3 与定理 3.2](#hocbf)区分全导数递推与式 (3.6) 的纯导数展开，提供带补充条件的前向不变性定理。 |
+| 能否直接验证 AdaCBF？ | 见[路线 10](BookMap.md#step-10)。现阶段可以复用已有基础定义与引理。 |
 
 最新验收状态见 [README 进度表](../README.md#形式化路线)，各个版本的量词、解的存在性和适用限制见[假设与反例记录](Assumptions.md)。下文用一个完整例子说明怎样把安全性、稳定性和解的存在性用于同一条闭环轨迹。
 
@@ -440,6 +441,45 @@ example {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 ```
 
 [两个二阶实例](../Tests/HOBF.lean)使用相同的 $b(t,z)=z-t$ 和恒等增益。对移动区间 $[t,t+1]$，只在上端点有 $\psi_1=0$，此时 $\psi_2=1$，可使用上述证明。对移动半直线 $[t,\infty)$，$\psi_1$ 与 $\psi_2$ 恒为零，仍能由切触判据证明前向不变性。
+
+<a id="hocbf"></a>
+
+### 从定义 3.3 验证高阶控制障碍函数和实际反馈
+
+**本节使用开发工作区的接口，稳定标签 `v0.2.0` 不含这些声明。** 给定控制仿射系统 `S`、输出 `b`、增益 `α` 和起始时刻 $a$，先检查时变相对阶和递推所需的可微性。[`S.HasTimeRelativeDegreeOn`](../ILeanSafeAutonomyCBF/Dynamics/TimeVaryingRelativeDegree.lean) 用 `S.iteratedTotalF b i` 表示全漂移导数 $D_f^i b$，其中 $D_f=\partial_t+L_f$。若输出不显含时间，`hasTimeRelativeDegreeOn_autonomous_iff` 可直接复用状态投影上的[定义 3.1](#relative-degree)证书。
+
+| 要验证的条件 | 选用的接口 |
+| --- | --- |
+| $\psi_0=b$，低阶递推不含输入，最后一阶的控制系数与相对阶计算一致 | [`S.HasHOCBFChain b α m a`](../ILeanSafeAutonomyCBF/HOCBF/Basic.lean)。相对阶在 $[a,\infty)\times E$ 上验证。增益 `α i` 对应 $\alpha_{i+1}$。 |
+| 按全导数递推检验控制约束 | `S.hocbfValue` 计算最后一级的实际值，`S.hocbfInputs` 同时检查输入范围和非负性。用 `isHOCBFWith_of_inputs` 把交集内逐点存在的可行输入转成 `S.IsHOCBFWith` 证书。 |
+| 按式 (3.6) 分别计算纯时间和纯空间导数 | [`S.IsBookHOCBFWith`](../ILeanSafeAutonomyCBF/HOCBF/Book.lean) 要求用 `S.HasBookDerivatives` 验证输出和各被求导增益项的纯空间、纯时间导数存在，另需在 $b=0$ 处验证空间输入系数非零。若各增益对负值非正，沿解所选输入满足 `bookInputs` 且 `bookValue ≤ hocbfValue`，可用 `forwardInvariant_of_le` 将比较结果用于安全性证明。 |
+
+对时变输出，二阶展开可能遗漏 $\partial_t(L_f b)+L_f(\partial_t b)$。可用 [`hocbfValue_two_eq_bookValue_add_mixed`](../ILeanSafeAutonomyCBF/HOCBF/Expansion.lean) 核算这两项，使用前还须验证输入系数相等。[反例](../Tests/Counterexamples/HOCBF.lean)展示了按纯导数展开选择控制的风险。对自治输出，`hocbfValue_autonomous_eq_bookValue` 在可微性和输入系数条件下证明两式一致。已有 `IsBookHOCBFWith` 证书时，可用 `forwardInvariant_autonomous` 将增益符号条件和沿解的输入条件直接转成不变性结论。
+
+**从证书到反馈。** 上确界非负不能保证存在实际可行输入。若输入集紧，可用 `hb.exists_isMaxOn` 取得逐点最大值。即使已有可行输入，还要验证所选反馈 `k`。下面用[定理 3.2 的充分条件](../ILeanSafeAutonomyCBF/HOCBF/ForwardInvariance.lean)证明给定解上的原始约束。假设 `hsel` 在整个状态空间成立，`hsign` 规定各增益在负半轴上的符号，`ha` 检查初始时刻的全部约束层。
+
+```lean
+import ILeanSafeAutonomyCBF
+open SafeAutonomyCBF SafeAutonomyCBF.ControlAffineSystem
+
+example {E U : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup U] [NormedSpace ℝ U]
+    {S : ControlAffineSystem E U} {b : ℝ × E → ℝ} {α : ℕ → ℝ → ℝ}
+    {m : ℕ} {a : ℝ} {k : ℝ × E → U} {x : ℝ → E}
+    (hb : S.IsHOCBFWith b α m a)
+    (hsign : ∀ i < m, ∀ r < (0 : ℝ), α i r ≤ 0)
+    (hsel : ∀ t ≥ a, ∀ z, k (t, z) ∈ S.hocbfInputs b α m (t, z))
+    (hx : IsSolutionFrom (S.closedLoop k) x a)
+    (ha : x a ∈ S.hocbfRegion b α m a) :
+    ∀ t ≥ a, 0 ≤ b (t, x t) := by
+  have hinv := hb.chain.forwardInvariant_of_feedback hsign hsel
+  intro t ht
+  exact mem_hocbfRegion_iff.mp (hinv x hx ha t ht) 0 hb.chain.degree.pos
+```
+
+若只能证明从交集内出发的每条解沿整个半轴满足输入条件，可改用 `hb.chain.forwardInvariant`。只在交集内检查反馈无法直接提供这一假设。上述接口均要求给出解，解的存在性需另证。
+
+[双积分器正例](../Tests/HOCBFDoubleIntegrator.lean)以 $b=q$ 和正线性增益 $k_1,k_2$ 验证式 (3.8)–(3.9)。此时 $\psi_1=v+k_1q$，两种展开都给出 $u+(k_1+k_2)v+k_1k_2q$。输入无限制时，取 $u=-(k_1+k_2)v-k_1k_2q$ 即可使该式处处为零。`HOCBFDoubleIntegrator.safe` 证明，若初始时刻 $q\ge 0$ 且 $v+k_1q\ge 0$，这两个不等式沿给定闭环解持续成立。
 
 <a id="research"></a>
 
