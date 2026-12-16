@@ -10,7 +10,7 @@
 
 ## 第 2 章的基础库补充
 
-第 2 章路线 1–7 的 19 项验收已完成，原审查的 15 项整改均已验收，并已通过[最终复审](Chapter2Remediation.md#final-review)。第 2 章核心成果已随 [`v0.2.0`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/releases/tag/v0.2.0) 发布。第 3 章暂未启动。原书逐式覆盖、尚缺的证明与未纳入核心库的理由见[覆盖表](Chapter2Coverage.md#decisions)。下列补充结果不另计路线项，具体条件与反例见[数学假设清单](Assumptions.md)。
+第 2 章路线 1–7 的 19 项验收已完成，原审查的 15 项整改均已验收，并已通过[最终复审](Chapter2Remediation.md#final-review)。第 2 章核心成果已随 [`v0.2.0`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/releases/tag/v0.2.0) 发布。开发工作区已完成[第 3 章的定义 3.1](#step-8)，计入该章的第一项验收。原书逐式覆盖、尚缺的证明与未纳入核心库的理由见[覆盖表](Chapter2Coverage.md#decisions)。下列补充结果不另计路线项，具体条件与反例见[数学假设清单](Assumptions.md)。
 
 * [组合示例](../Examples/SafeAndConvergent.lean)在同一解上证明安全与收敛。[单积分器](../Examples/SingleIntegrator.lean)给出具体系统，[第 2 章测试](../Tests/Chapter2.lean)核对两者的组合。
 * [式 (2.6) 的正则边界判据](../ILeanSafeAutonomyCBF/Invariance/Nagumo.lean)分别给出[自治场](TheoremIndex.md#inv-016)和[时变场](TheoremIndex.md#inv-015)的充要条件。[调用测试](../Tests/Nagumo.lean)与[反例二十、二十一](Assumptions.md#nagumo)检验正则性、可解性和起始时刻。
@@ -128,7 +128,7 @@
 
 架构阶段 3 · PDF 第 36–46 页 · 先做连续时间的安全性，组合优化与采样时再用 7
 
-- [ ] 定义 3.1（PDF 第 37 页）。形式化相对阶、时间全导数及低阶输入项消失的区域条件，验证双积分器的相对阶为二。
+- [x] 定义 3.1（印刷第 20 页，PDF 第 37 页）。形式化[时间全导数](../ILeanSafeAutonomyCBF/Dynamics/TotalDerivative.lean#L21)和[非空区域上的相对阶](../ILeanSafeAutonomyCBF/Dynamics/RelativeDegree.lean#L43)。证明[输入首次出现](TheoremIndex.md#rd-006)、[阶数唯一](TheoremIndex.md#rd-008)及[沿解的第 $m$ 阶导数公式](TheoremIndex.md#rd-012)。验证[单积分器状态一阶](../Tests/RelativeDegree.lean#L20)、[双积分器速度一阶](../Examples/DoubleIntegrator.lean#L53)和[位置二阶](../Examples/DoubleIntegrator.lean#L58)。
 - [ ] 定义 3.2、定理 3.1（第 37 页）。定义 HOBF 与时变集合交，先在递推不等式沿整段解有效的假设下证明各层非负。
 - [ ] 单独核查只在交集内给出条件的版本。证明边界保持，或明确所需的额外假设并检验反例。
 - [ ] 定义 3.3、定理 3.2（第 38–39 页）。定义 HOCBF 及实际输入集合，先用线性增益完成二阶案例，再证明一般阶的交集前向不变性。
@@ -136,7 +136,11 @@
 - [ ] 定义 3.4–3.5、定理 3.3（第 41、44 页）。按输入通道记录相对阶，证明增广系统约束及 iHOCBF 安全性可投影回原系统。
 - [ ] 组合 HOCBF 与逐点 QP，给出保持区间内仍满足高阶条件的充分假设，并用 §3.5 机器人例子检验。
 
-**二阶验收例**　取 $\dot x=v,\ \dot v=u,\ b=x$，增益 $k_1,k_2>0$。需同时检查 $x(0)\ge0$ 和 $v(0)+k_1x(0)\ge0$。由 $u+(k_1+k_2)v+k_1k_2x\ge0$ 先推出 $v+k_1x\ge0$，再推出 $x\ge0$。这里 $L_gb=0$，一阶定理的正则性前提不成立。
+**定义 3.1 的验证范围**　[时变输出](../Tests/TotalDerivative.lean#L30)检验全导数与区间端点。[双积分器沿解公式](../Examples/DoubleIntegrator.lean#L76)和[具体轨迹](../Tests/RelativeDegree.lean#L75)检验实际的迭代导数。[反例三十一至三十三](Assumptions.md#relative-degree)区分有限阶的存在性、单点与区域条件、输入系数与受限输入的作用。以上新增结果属于开发工作区，稳定标签 `v0.2.0` 仍只含第 2 章。
+
+**本地复验 · 2026-12-16**　以 `v0.2.0` 为比较基线，`lake build` 与 `lake test` 均通过。公理审查覆盖 92 个模块、1,609 个声明（含自动生成项）。主库含总入口 48 个模块、示例 4 个、测试 40 个全部通过内核重放。170 条公开定理与引理通过总入口、索引和历史核对。独立下游工程通过水箱示例构建及重放，并编译通过[二阶导数调用示例](LibraryUsage.md#relative-degree)。
+
+**后续二阶验收例（未开展）**　取 $\dot x=v,\ \dot v=u,\ b=x$，增益 $k_1,k_2>0$。需同时检查 $x(0)\ge0$ 和 $v(0)+k_1x(0)\ge0$。由 $u+(k_1+k_2)v+k_1k_2x\ge0$ 先推出 $v+k_1x\ge0$，再推出 $x\ge0$。这里 $L_gb=0$，一阶定理的正则性前提不成立。
 
 ## 第 4–7 章 · 可行性、学习与不确定性
 

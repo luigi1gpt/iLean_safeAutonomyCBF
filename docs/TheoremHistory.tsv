@@ -154,3 +154,18 @@ v0.2.0-dev	CBF-009	add	SafeAutonomyCBF.tendsto_infDist_of_errorBound	79169862549
 v0.2.0-dev	CBF-010	add	SafeAutonomyCBF.tendsto_infDist_of_compact	10884571351691100358	紧集上的违反量趋零与集合吸引
 v0.2.0-dev	CBF-011	add	SafeAutonomyCBF.ControlAffineSystem.IsCBFWith.exists_isMaxOn	4882827190795447973	紧输入集上的 CBF 最大值与安全输入
 v0.2.0-dev	CLF-005	add	SafeAutonomyCBF.ControlAffineSystem.IsCLFWith.exists_isMinOn	1773216125123942899	紧输入集上的 CLF 最小值与下降输入
+v0.3.0-dev	DYN-005	add	SafeAutonomyCBF.totalDerivative_eq	15143722890860268153	时间全导数的分解
+v0.3.0-dev	DYN-006	add	SafeAutonomyCBF.IsSolutionOn.hasDerivWithinAt_totalDerivative	18217135178893769790	时变输出沿解的导数
+v0.3.0-dev	DYN-007	add	SafeAutonomyCBF.ControlAffineSystem.hasDerivWithinAt_output	17303250181498450063	控制仿射系统的状态输出沿解求导
+v0.3.0-dev	RD-001	add	SafeAutonomyCBF.ControlAffineSystem.iteratedLieF_zero	7195701003002528297	漂移 Lie 导数的零阶
+v0.3.0-dev	RD-002	add	SafeAutonomyCBF.ControlAffineSystem.iteratedLieF_succ	4738844694609247422	漂移 Lie 导数的递推
+v0.3.0-dev	RD-003	add	SafeAutonomyCBF.ControlAffineSystem.lieG_ne_zero_iff_exists_inputs	1474208955194515323	输入系数非零与输入依赖性
+v0.3.0-dev	RD-004	add	SafeAutonomyCBF.ControlAffineSystem.hasRelativeDegreeOn_one_iff	12448012955287062344	一阶相对阶的充要条件
+v0.3.0-dev	RD-005	add	SafeAutonomyCBF.ControlAffineSystem.HasRelativeDegreeOn.mono	12500828322286445480	相对阶限制到非空子集
+v0.3.0-dev	RD-006	add	SafeAutonomyCBF.ControlAffineSystem.HasRelativeDegreeOn.input_ne_zero_iff	8064681098085957631	输入首次出现的阶次
+v0.3.0-dev	RD-007	add	SafeAutonomyCBF.ControlAffineSystem.HasRelativeDegreeOn.unique_of_mem	13856170212438653455	相交区域的相对阶相等
+v0.3.0-dev	RD-008	add	SafeAutonomyCBF.ControlAffineSystem.HasRelativeDegreeOn.unique	18370559190596545039	同一区域的相对阶唯一
+v0.3.0-dev	RD-009	add	SafeAutonomyCBF.ControlAffineSystem.HasRelativeDegreeOn.hasDerivWithinAt_lower	10148426331809398471	低阶漂移项沿解求导
+v0.3.0-dev	RD-010	add	SafeAutonomyCBF.ControlAffineSystem.HasRelativeDegreeOn.hasDerivWithinAt_leading	12960423505598353343	末个漂移项沿解求导
+v0.3.0-dev	RD-011	add	SafeAutonomyCBF.ControlAffineSystem.HasRelativeDegreeOn.iteratedDerivWithin_eq	2917990789726732360	输出沿解的低阶导数
+v0.3.0-dev	RD-012	add	SafeAutonomyCBF.ControlAffineSystem.HasRelativeDegreeOn.iteratedDerivWithin_leading	5545486983276235733	输出沿解的第 m 阶导数

@@ -4,7 +4,7 @@
 
 使用定理前，先对照这里的量词、输入集和解的时间域，再核对链接中的 Lean 声明。页码按[原书清单](BookMap.md)计，PDF 从封面起算。反例检验特定的弱化或推广，不能据此断言原书在所有解释下都有误。
 
-[式 (2.6) 与反例二十、二十一](#nagumo) · [式 (2.11) 的状态域与反例二十二、二十三](#state-domain) · [有限分段 OCP 与反例二十四](#piecewise) · [松弛估计的时间方向与反例二十五](#time-order) · [式 (2.9)–(2.10) 与反例二十六、二十七](#violation) · [输入极值与反例二十八、二十九](#attainment) · [逐点唯一性与反例三十](#jumping-feedback)
+[式 (2.6) 与反例二十、二十一](#nagumo) · [式 (2.11) 的状态域与反例二十二、二十三](#state-domain) · [有限分段 OCP 与反例二十四](#piecewise) · [松弛估计的时间方向与反例二十五](#time-order) · [式 (2.9)–(2.10) 与反例二十六、二十七](#violation) · [输入极值与反例二十八、二十九](#attainment) · [逐点唯一性与反例三十](#jumping-feedback) · [相对阶与反例三十一至三十三](#relative-degree)
 
 ## 定义与项目约定
 
@@ -15,6 +15,7 @@
 | 定义 2.2（11 / 28） | [`IsForwardInvariant F C`](../ILeanSafeAutonomyCBF/Invariance/Basic.lean) | 固定向量场 $F$。对每条定义在 $[0,\infty)$ 上的解，若 $x(0)\in C$，则所有 $t\ge0$ 都有 $x(t)\in C$。 |
 | 定义 2.3（11 / 28） | [`S.IsCBFWith b α`](../ILeanSafeAutonomyCBF/CBF/Basic.lean) | $b\in C^1$，$C=\{x\mid b(x)\ge0\}$。K 类区间要覆盖 $b(C)$，也允许整个非负半轴。式 (2.13) 在每个安全状态成立，所有零水平点满足 $L_gb(x)\ne0$。`S.IsCBF b` 对 $\alpha$ 作存在量化。 |
 | 定义 2.4（13 / 30） | [`S.IsCLFWith V c₁ c₂ c₃`](../ILeanSafeAutonomyCBF/CLF/Basic.lean) | $V\in C^1$，三个常数严格为正，对所有状态有 $c_1\lVert x\rVert^2\le V(x)\le c_2\lVert x\rVert^2$ 和式 (2.16) 的下确界条件。目标为原点。`S.IsCLF V` 对这三个常数作存在量化。 |
+| 定义 3.1（20 / 37） | [`S.HasRelativeDegreeOn b D m`](#relative-degree) | $D$ 非空，$m$ 为正。所用漂移项逐点可微，输入系数在第 $m$ 阶首次非零。识别实际的多阶导数还要核对轨迹范围和时间集。 |
 
 <a id="class-k-zero"></a>
 
@@ -830,6 +831,71 @@ $$
 1. [FB-001 可以调用](../Tests/Counterexamples/JumpingFeedback.lean#L211)。上表给出的最优反馈 $k$ 和零松弛确实在整个安全集上可行。
 2. [FB-002 缺少反馈正则性](../Tests/Counterexamples/JumpingFeedback.lean#L255)。CBF 证书与选择可行性均成立，实际控制律 $k$ 却不满足 `LocallyLipschitz k`。这不影响 QP-010 的固定状态结论。
 3. [闭环可以单独验证](../Tests/Counterexamples/JumpingFeedback.lean#L264)。代入最优反馈后 $B_y=0$，所以 $\dot y=-y$。虽然输入跳变，实际闭环向量场仍是线性的。由已知同一向量场的结果，[闭环前向完备且安全集前向不变](../Tests/Counterexamples/JumpingFeedback.lean#L271)。例如，任意初值的解可取 $y(t)=y(0)e^{-t}$。
+
+<a id="relative-degree"></a>
+
+## 定义 3.1 · 相对阶和沿解的实际导数
+
+**原书与形式化范围**　[定义 3.1](BookMap.md#step-8)（印刷第 20 页，PDF 第 37 页）询问，对状态输出 $b(x)$ 沿式 (2.11) 连续求导多少次，才显式出现控制输入的某个分量。为使“首次”可以逐点检验，本库要求在指定的非空状态集 $D$ 上有同一个正整数 $m$。下面给出项目采用的精确定义及其推论。区域、可微性与轨迹条件均明确列出，不能把这些补充条件当成原书逐条明写的假设。
+
+### 怎样判断输入首次出现
+
+记 $b_0=b$，$b_{i+1}=L_f b_i$，$A_i(z)=L_g b_i(z)=D b_i(z)\circ g(z)$。对固定状态 $z$，$A_i(z)$ 是从输入空间到实数的连续线性映射。沿闭环解对 $b_i$ 求一次导数得到 $b_{i+1}(z)+A_i(z)u$，其中 $z=x(t)$，$u=k(t,x(t))$。
+
+[`S.HasRelativeDegreeOn b D m`](../ILeanSafeAutonomyCBF/Dynamics/RelativeDegree.lean#L43) 同时要求以下条件。
+
+1. $D\ne\varnothing$，$m\ge1$。允许取单点集，但单点只给出该点的结构判据。
+2. 对所有 $0\le i<m$ 与 $z\in D$，$b_i$ 在环境状态空间的 $z$ 处可微。不能把 Mathlib 的 `fderiv` 在不可微点的默认值当成导数。该条件直接检查递推中用到的函数，不要求控制律可微。
+3. 在每一个 $z\in D$ 上，$A_i(z)=0$ 对所有 $i+1<m$ 成立，且 $A_{m-1}(z)\ne0$。最后一项要求逐点非零。向量输入中只要存在影响该标量表达式的输入方向即可，无需所有分量都出现，也没有要求同一个分量在整个区域上始终有效。
+
+[输入依赖判据](TheoremIndex.md#rd-003)把非零线性映射等价地写成两个输入给出不同的仿射表达式值。即使实际施加的输入恰为零，这个判据也可以成立。若 $m=1$，条件缩为逐点可微且 $L_g b\ne0$，见[一阶判据](TheoremIndex.md#rd-004)。[子集限制](TheoremIndex.md#rd-005)保持所有逐点条件。两个区域若共享状态而阶数不同，较小阶的非零项必是较大阶要求消失的低阶项，矛盾。这给出[公共点判据](TheoremIndex.md#rd-007)与[唯一性](TheoremIndex.md#rd-008)。
+
+### 怎样把结构判据用于实际轨迹
+
+[时间全导数](../ILeanSafeAutonomyCBF/Dynamics/TotalDerivative.lean#L21)还可处理时变输出 $B(t,x)$。在联合可微的点，用方向 $(1,F(t,x))$ 求导得到 $\partial_t B+D_x B\,F$。[沿解链式法则](TheoremIndex.md#dyn-006)适用于给定时间集，也能表达区间端点的单侧导数。[闭区间测试](../Tests/TotalDerivative.lean#L30)取 $B(t,x)=tx$、$x(t)=t+1$，在 $[0,1]$ 上验证导数为 $x(t)+t$。本次相对阶定义的输出仍是 $b(x)$。
+
+| 已知条件 | 可调用的结果 |
+| --- | --- |
+| 给定闭环解，固定 $t\in T$，只知 $x(t)\in D$ | [RD-009](TheoremIndex.md#rd-009) 和 [RD-010](TheoremIndex.md#rd-010) 分别对低阶漂移项和最后一个漂移项沿解求一次导数。 |
+| 另有 `MapsTo x T D`（每个 $s\in T$ 均满足 $x(s)\in D$）及 `UniqueDiffOn ℝ T`（时间集上导数唯一） | [RD-011](TheoremIndex.md#rd-011) 和 [RD-012](TheoremIndex.md#rd-012) 识别输出 $y=b\circ x$ 本身的多次域内导数。 |
+
+具体地，在第二行的条件下，Lean 对任意 $t\in T$ 证明
+
+$$
+y^{(i)}(t)=b_i(x(t))\quad(0\le i<m),\qquad
+y^{(m)}(t)=b_m(x(t))+A_{m-1}(x(t))\,k(t,x(t)).
+$$
+
+证明从零阶恒等式开始。若第 $i$ 阶导数与 $b_i\circ x$ 在整个时间集上相等，就可以在该时间集上对等式再求导。输入项在低阶消失，最后一步保留实际反馈值。用到的是已给出的解，无须额外假设控制输入可微，也没有推出解的存在、输入可行性或安全性。
+
+**正例**　[单积分器](../Tests/RelativeDegree.lean#L20) $\dot x=u$ 的状态输出相对阶为一。[双积分器](../Examples/DoubleIntegrator.lean#L53) $\dot q=v,\ \dot v=u$ 的速度输出为一阶，位置输出为二阶。对位置，$L_g q=0$、$L_f q=v$、$L_g v=1$。在[显式轨迹](../Tests/RelativeDegree.lean#L75) $(q,v)=(t^2,2t)$ 上，Lean 验证位置的前两阶导数为 $2t$ 和 $2$，包括 $t=0$ 的右导数。
+
+<a id="no-finite-degree"></a>
+
+### 反例三十一 · 一阶系数为零不能保证存在更高的有限阶
+
+取 $\dot x=1+xu$、$b(x)=x$。在 $x\ne0$ 时，$A_0(x)=x\ne0$，相对阶为一。在零点，$g(0)=0$ 使得每个 $A_i(0)$ 都为零，无论递推多少次都找不到非零项。因此[任何包含零的集合都没有统一的有限相对阶](../Tests/Counterexamples/RelativeDegree.lean#L37)。这只说明结构判据在该点退化，不能据此断言此后整条轨迹都不受控制影响。
+
+<a id="isolated-degree"></a>
+
+### 反例三十二 · 单点判据给出的 4 与实际导数 8
+
+取 $\dot x=1+u$、$b(x)=x^2$。此时 $L_f b=L_g b=2x$，$L_f^2 b=L_gL_f b=2$。[非零状态](../Tests/Counterexamples/RelativeDegree.lean#L72)满足一阶判据，[单点集 $\{0\}$](../Tests/Counterexamples/RelativeDegree.lean#L79)满足二阶判据。每个零点邻域都包含这两类状态，故[不存在统一阶数](../Tests/Counterexamples/RelativeDegree.lean#L100)。
+
+令 $u=1$，取[解 $x(t)=2t$](../Tests/Counterexamples/RelativeDegree.lean#L119)。在 $t=0$ 处比较两个量。
+
+| 求导对象 | 计算结果 |
+| --- | --- |
+| 输出 $b(x(t))=4t^2$ 的实际二阶导数 | [$(b\circ x)''(0)=8$](../Tests/Counterexamples/RelativeDegree.lean#L124) |
+| 漂移项 $L_f b(x(t))=4t$ 的一阶导数 | [$L_f^2 b(0)+L_gL_f b(0)\,u=2+2=4$](../Tests/Counterexamples/RelativeDegree.lean#L135) |
+
+差值来自 $\dot b=2x+2xu$ 中的 $2xu$。它在零点取零，但沿这条轨迹等于 $4t$，在零点的导数仍是 $4$。把只在一个时刻为零的项消去后再求导，恰好漏掉这一项。[完整反例](../Tests/Counterexamples/RelativeDegree.lean#L144)同时证明轨迹不满足 `MapsTo x T {0}`，否定了把整段轨迹条件直接弱化为单点成员条件的推断。
+
+<a id="restricted-inputs"></a>
+
+### 反例三十三 · 非零输入系数不保证可用输入能改变导数
+
+保留单积分器 $\dot x=u$、$b(x)=x$，把允许输入集改为 $\{0\}$。因为 $L_g b=1$，[结构相对阶仍为一](../Tests/Counterexamples/RestrictedInputs.lean#L18)。在整个输入空间中可以用 $0$ 和 $1$ 得到不同导数，而允许输入只有 $0$。[Lean 证明](../Tests/Counterexamples/RestrictedInputs.lean#L25)在每个状态都找不到两个允许输入使该式取不同值。若要论证实际控制能力，应另外检查允许输入集。
 
 ## 更新规则
 
