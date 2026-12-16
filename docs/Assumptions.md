@@ -6,6 +6,8 @@
 
 [式 (2.6) 与反例二十、二十一](#nagumo) · [式 (2.11) 的状态域与反例二十二、二十三](#state-domain) · [有限分段 OCP 与反例二十四](#piecewise) · [松弛估计的时间方向与反例二十五](#time-order) · [式 (2.9)–(2.10) 与反例二十六、二十七](#violation) · [输入极值与反例二十八、二十九](#attainment) · [逐点唯一性与反例三十](#jumping-feedback) · [相对阶与反例三十一至三十三](#relative-degree) · [HOBF、定理 3.1 与反例三十四至三十六](#hobf) · [HOCBF、定理 3.2 与反例三十七、三十八](#hocbf) · [ACC 比较证明](#acc) · [反例三十九、四十](#acc-feasibility) · [连续时间正例](#acc-trajectory) · [速度目标](#acc-tracking)
 
+[分通道相对阶和 iHOCBF](#ihocbf) · [反例四十一](#ihocbf-derivative) · [反例四十二](#ihocbf-box) · [定理 3.3 与反例四十三](#ihocbf-lift)
+
 ## 定义与项目约定
 
 | 原书位置（印刷页 / PDF 页） | 形式化对象 | 调用时应核对的假设 |
@@ -19,6 +21,8 @@
 | 定义 3.2（20 / 37） | [`IsHOBFWith F b α m a`](#hobf) | $m>0$，输出与各层按需可微。对同一组增益构造时变交集，式 (3.5) 只要求在交集内成立。定理 3.1 另需核对切触或其他充分条件。 |
 | 定义 3.3（21 / 38） | [`IsBookHOCBFWith` 与 `IsHOCBFWith`](#hocbf) | 核对含时相对阶、各层输入系数、增益及所需导数。式 (3.6) 分别取纯导数时须检查混合项。定理 3.2（22 / 39）还需验证实际控制沿解的条件。 |
 | 例 2.1、例 3.1–3.2 及第 3.3 节（9、19、22–23 / 26、36、39–40） | [ACC](#acc) | 前车恒速、正安全距离。区分两层初值、实际加速度界与给定闭环解全程满足的条件，核对二次增益的使用范围。 |
+| 定义 3.4（24 / 41） | [相对阶集](#ihocbf) | 每个方向均须在指定非空区域上具有固定的正阶数。 |
+| 定义 3.5、定理 3.3（27 / 44） | [积分型高阶控制障碍函数](#ihocbf-lift) | 区分主交集与双侧辅助交集、上确界与实际选择、轨迹投影与所有原解的覆盖。 |
 
 <a id="class-k-zero"></a>
 
@@ -1313,6 +1317,110 @@ Lean 验证了[反馈 Lipschitz 性](../Tests/ACCTrajectory.lean#L33)、[初值]
 **长期安全对速度的限制。** [速度极限定理](../Examples/ACCTracking.lean#L120)表明，若始终保持最小间距且自车速度有极限，极限不能超过前车恒定速度。否则可以在两速度间取 $m$，使充分晚时 $v(t)\ge m>v_p$，于是 $b(t)+(m-v_p)t$ 单调不增，与 $b(t)\ge0$ 矛盾。代入原书参数，[无限时域安全与速度收敛到 24 不能同时成立](../Tests/ACCSafety.lean#L74)。该结论允许有限时域内将 24 作为期望速度，也没有排除瞬间达到该值。
 
 对 $J(u)=\int_a^d u(t)^2\,dt$，已验证[有界可测输入的可积性](../Examples/ACCTracking.lean#L65)及[与第 2 章 OCP 目标的一致性](../Examples/ACCTracking.lean#L111)。时间平移为 $t=a+s$，时长取 $d-a>0$。由于终端权重为零，OCP 接口中的目标状态字段不影响此代价。这里检验的是目标函数及其定义域，未证明最优解存在或给出采样控制器。
+
+<a id="ihocbf"></a>
+
+## 第 3.4 节 · 多输入系统与积分型高阶控制障碍函数
+
+原书印刷第 23–28 页，PDF 第 40–45 页，范围止于注 3.4。定理 3.3 采用[条件版](TheoremIndex.md#ihocbf-010)。三个反例分别涉及[导数展开](#ihocbf-derivative)、[辅助初值](#ihocbf-box)和[原系统初值范围](#ihocbf-lift)。
+
+### 定义 3.4 · 在指定区域记录每个方向
+
+在非空区域 $D$ 上，给定控制方向 $e_j$。本库要求 $r_j>0$，各次求导的漂移迭代在相应点可微，并且在 $D$ 上逐点有
+
+$$
+L_gL_f^i b(x)e_j=0\quad(i+1<r_j),\qquad
+L_gL_f^{r_j-1}b(x)e_j\ne0.
+$$
+
+[分通道证书](../ILeanSafeAutonomyCBF/Dynamics/ChannelDegree.lean#L34)用带索引的函数保存方向和阶次。两个通道同阶仍保留两个条目。恒不出现的方向不分配虚拟阶数。方向族张成输入空间时，[整行首次非零的阶数恰为最小通道阶](TheoremIndex.md#rd-022)。有限非空时可取最大阶 $\bar m$，按 $\bar m-r_j$ 规划积分深度。此差值只决定候选增广结构。
+
+[隔离方向的沿解公式](TheoremIndex.md#rd-019)只激活该方向。在多通道同时工作时，先出现的控制及其导数可能进入后续的全导数。[回归测试](../Tests/ChannelDegree.lean)分别检查非张成族、同阶、缺失通道和混合输入。对实际的增广系统仍需重新证明相对阶。
+
+<a id="ihocbf-derivative"></a>
+
+### 例 3.3、3.4 与反例四十一 · 三阶展开会改变可行性判断
+
+[式 (3.11) 的实现](../Examples/Unicycle.lean#L39)以障碍物中心为原点，$X=x-x_0,\ Y=y-y_0$。设 $M>0$、$r>0$，$\rho=\sqrt{X^2+Y^2}$，$b=\rho-r$。在 $\rho>0$ 处定义
+
+$$
+N=\frac{X\cos\theta+Y\sin\theta}{\rho},\quad
+K=\frac{Y\cos\theta-X\sin\theta}{\rho},\quad
+H=\frac{1-N^2}{\rho}.
+$$
+
+$u_1$ 为角加速度，$u_2$ 为驱动力。式 (3.12) 的两条方向系数分别为 $vK$ 和 $N/M$。在避开圆心的非空区域上，[分通道阶数为 $(3,2)$](../Examples/UnicycleDegree.lean#L144) 当且仅当每一点均满足 $vK\ne0$ 且 $N\ne0$。例如静止时第一项退化。取 $\dot u_2=\nu$ 后，[两个新通道同时为三阶](../Examples/UnicycleLiftedDegree.lean#L93) 等价于原投影区域具有这对阶数。[增广整行是三阶](../Examples/UnicycleLiftedDegree.lean#L119)只要求每点至少一项非零。
+
+沿原系统，$\dot b=vN$，$L_fN=vH+\phi K$，因此
+
+$$
+L_f^2 b=v^2H+v\phi K,\qquad
+\ddot b=L_f^2 b+(N/M)u_2.
+$$
+
+式 (3.13) 使用单位线性增益，末级为 $\ddot b+2\dot b+b$。[原系统二阶行与增广第二层](../Examples/UnicycleIntegral.lean#L231)一致。继续求导时，$L_f^2 b$ 本身依赖 $v$，而 $\dot v=u_2/M$。因此
+
+$$
+\frac{d}{dt}L_f^2b=L_f^3 b+(vK)u_1+
+\underbrace{\frac{u_2}{M}(2vH+\phi K)}_{\Delta=u_2 L_{g_2} L_f^2 b}.
+$$
+
+另一个乘积的导数是 $(L_fN/M)u_2+(N/M)\dot u_2$。式 (3.14) 中保留了这个乘积导数，遗漏了前式的 $\Delta$。式 (3.20) 代入 $\nu=\dot u_2$ 后有同样的问题。令 $P$ 是印刷式左侧，[逐项 Lie 导数核对](../Examples/UnicycleIntegral.lean#L147)和[沿解求导](../Examples/UnicycleIntegral.lean#L204)得到
+
+$$
+\psi_3=b^{(3)}+3\ddot b+3\dot b+b=P+\Delta .
+$$
+
+[两种数值相等当且仅当 $\Delta=0$](../Examples/UnicycleIntegral.lean#L168)。若只需保证正确不等式，直接检查 $P+\Delta\ge0$ 即可。额外要求 $P\ge0$ 且 $\Delta\ge0$ 也充分，但可能保守。
+
+**精确反例。** 取 $M=1,r=3$，$(X,Y,v,\theta,\phi)=(3,4,1,0,0)$，$u_2=-2$，决策 $(u_1,\nu)=(0,0)$。此时 $\rho=5,N=3/5,K=4/5$，两个通道均未退化。
+
+| 检查对象 | Lean 结果 |
+| --- | --- |
+| 下三层初值 $(b,\psi_1,\psi_2)$ | $(2,13/5,266/125)$，均严格为正 |
+| 真实导数 $(\dot b,\ddot b,b^{(3)})$ | $(3/5,-134/125,-2544/3125)$ |
+| 印刷式 $P$ | $881/3125>0$ |
+| 遗漏项 $\Delta$ | $-64/125$ |
+| 完整递推值 | $-719/3125<0$ |
+
+[反例四十一](../Tests/Counterexamples/Unicycle.lean#L57)有一条真实数学解 $(3+t-t^2,4,1-2t,0,0)$。在 $t=0$ 验证了[各阶导数](../Tests/Counterexamples/Unicycle.lean#L109)。对任何包含 $-2$ 的力区间，$\nu=0$ 通过辅助界，修正主行拒绝 $(0,0)$，但接受 $(1,0)$，见[决策对照](../Tests/Counterexamples/Unicycle.lean#L136)。该模型未附加角加速度界。此轨迹的[距离余量始终至少为 1](../Tests/Counterexamples/Unicycle.lean#L158)，速度在 $t>1/2$ 后为负。反例否定的是两种展开及其逐点判断的等价性，不能据此断言发生碰撞或定理 3.3 失效。
+
+### 定义 3.5 · 增广系统、状态依赖的输入域与实际选择
+
+[式 (3.15) 的增广系统](../ILeanSafeAutonomyCBF/Dynamics/Augmentation.lean#L55)把辅助状态汇总为 $z$，原控制按 $u=Rn+Jz$ 重构，$n$ 是未积分的直接控制。增广漂移为 $(f(x)+g(x)Jz,f_a(z))$，控制项为 $(g(x)Rn,g_a(z)\nu)$。新的决策是 $(n,\nu)$。对 $b(x)$ 在增广系统上递推来定义式 (3.16) 的完整左侧。固定增广状态后它关于决策仿射，见 [IHOCBF-006](TheoremIndex.md#ihocbf-006)。
+
+[完整定义](../ILeanSafeAutonomyCBF/HOCBF/Integral.lean#L132)在给定通道分组及状态、输入类型下对阶数、增广系统与增益取存在量词，检查原方向、最大阶、阶差与重构。[固定证书](../ILeanSafeAutonomyCBF/HOCBF/Integral.lean#L66)保留具体的辅助系统和增益，直接验证增广主链与所有边界链。项目的全局证书沿用定义 3.3 的全空间正则性、正相对阶和递推输入行条件。角度或距离奇点需另做区域或沿解论证。
+
+[式 (3.17)–(3.18)](../ILeanSafeAutonomyCBF/HOCBF/AuxiliaryBounds.lean#L37)对每个辅助通道分别构造下界和上界两条链。$U_a$ 是同一个辅助控制同时通过全部末级不等式并满足辅助输入域的集合。若 $\dot z=\nu$，两侧用单位增益，原界为 $[l,h]$，则[辅助允许区间](../Examples/IntegralBounds.lean)恰为 $[l-z,h-z]$。
+
+式 (3.19) 在每个主交集点对 $U_n\times U_a(z)$ 取扩展实数上确界。空集上确界为负无穷。实际联合选择能推出这个条件，反向在[当前域紧](TheoremIndex.md#ihocbf-008)时可取到最大值。仅凭上确界非负不能把任意控制代入安全定理。逐点选择也不产生反馈正则性、闭环解存在性或全局完备性。关于上确界不取到的一般风险，参见[反例三十八](../Tests/Counterexamples/Unattained.lean#L174)。
+
+<a id="ihocbf-box"></a>
+
+### 反例四十二 · 严格位于输入区间内部仍可能越界
+
+对二阶辅助系统 $\ddot z=\nu$，取原输入区间 $[0,2]$，两侧均用单位增益。选取 $\nu=-2\dot z-z$，得到半轴解 $z=(1-2t)e^{-t}$。起点 $z(0)=1$ 严格在界内，$\dot z(0)=-3$，下界中间层为 $-2$，上界中间层为 $4$。两个末级值始终为 $0$ 和 $2$，但 $z(1)=-e^{-1}<0$。
+
+[反例四十二](../Tests/Counterexamples/AuxiliaryBounds.lean#L251)同时验证两侧链、反馈的连续可微性、实际解和全程约束。它否定了“原输入严格在界内即可任意初始化其余辅助坐标”的一般读法。对每一阶链补齐初值是本库的充分条件。[一阶辅助通道](TheoremIndex.md#ihocbf-002)才可直接把辅助初始交集化为输入盒。保持闭区间不代表其余辅助坐标全部严格有界。
+
+<a id="ihocbf-lift"></a>
+
+### 定理 3.3 · 从增广不变性到原系统安全
+
+[主交集版](TheoremIndex.md#ihocbf-010)对每条从主交集出发的已存在半轴解，要求同一个实际决策沿解始终满足完整不等式和决策域。对负数 $s$，增益满足 $\alpha_i(s)\le0$，以便逐层比较。这是足够的延拓条件，不声称唯一或必要。证明没有对控制器求导，原书的连续可微控制器在满足这些条件时也适用。
+
+1. 主链调用定理 3.2 的递推版本，保持 $\psi_0,\ldots,\psi_{\bar m-1}$ 全部非负。
+2. 辅助链用式 (3.18) 及各自初值保持式 (3.17)。要求双侧增益同样满足比较条件。得到[联合交集不变](TheoremIndex.md#ihocbf-012)。
+3. [投影定理](TheoremIndex.md#ihocbf-013)将增广解分成两条兼容的分量解，用零阶主约束得到 $b(x(t))\ge0$，用重构假设得到 $u(t)\in U$。
+4. 对一个独立指定的原反馈，若从 $C_1$ 出发的**每条**原解均能提升为兼容的联合初值解，并且全程重构相同的控制，则[原系统的整个安全集前向不变](TheoremIndex.md#ihocbf-014)。仅有一条解的投影无法得到这个量词。
+
+**可实现正例。** [混合阶次系统](../Examples/IntegralBarrier.lean)取 $\dot q=p+z,\ \dot p=n$，$0\le z\le1$，$b=q$。输入 $(n,z)$ 的阶次为 $(2,1)$，增广 $\dot z=\nu$。反馈 $n=-2p-z-q,\ \nu=-z$ 处处满足 $n+\nu+2(p+z)+q=0$ 和 $-z\le\nu\le1-z$。[完整定义和投影测试](../Tests/IntegralBarrier.lean#L57)给出实际轨迹 $(q,p,z)=(e^{-t},-2e^{-t},e^{-t})$。
+
+**反例四十三。** 同一系统取 $q(0)=0,p(0)=-2$。对全部允许的 $z(0)$，$\psi_1(0)=q(0)+p(0)+z(0)<0$。取 $z(t)=0$，原反馈为 $(-2p-q,0)$。原解 $q(t)=-2te^{-t}$ 立即为负。尽管增广联合区域前向不变且反馈处处满足末级约束，这个原初值无法提升到该区域。[形式化反例](../Tests/Counterexamples/IntegralProjection.lean#L59)否定了将投影结论无条件扩大到整个 $C_1$ 的读法。它不违反保留高阶初值的沿解结论。
+
+**独轮车的适用范围。** [例 3.4 的安全证明](../Examples/UnicycleSafety.lean#L95)只在非圆心处求导。若轨迹可能到达圆心，连续性给出首次到达 $\rho=r/2$ 的时刻。在截至该时刻的闭区间上可应用逐层比较，得到 $\rho\ge r$，矛盾。因而 $r>0$、完整主初值、力界初值和整条解上的实际联合选择足以保证[原轨迹安全及力界](../Examples/UnicycleSafety.lean#L134)。无需假设距离在圆心可微，也没有为该模型声称全空间的固定证书。
+
+**注 3.4。** [式 (3.21)](../ILeanSafeAutonomyCBF/Dynamics/Augmentation.lean#L127)把非仿射输入作为新状态。[原方程与辅助方程的等价分解](TheoremIndex.md#dyn-012)需局部 Lipschitz 的原向量场，另以[非线性输入算例](../Tests/Augmentation.lean#L92)验证投影。这个接口本身不产生可行控制或障碍证书。
 
 ## 更新规则
 

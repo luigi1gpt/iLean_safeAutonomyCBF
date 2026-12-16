@@ -10,24 +10,21 @@
 
 定理索引按研究问题组织，可按中英文名称、稳定编号或 Lean 声明名检索。常用入口包括[定理 2.1 的状态反馈版](docs/TheoremIndex.md#cbf-001)、[定理 2.2 的状态反馈版](docs/TheoremIndex.md#clf-001)和[交集不变性](docs/TheoremIndex.md#inv-002)。
 
-## 当前进度 · 第 3.3 节自适应巡航控制（ACC）
+## 当前进度 · 第 3.4 节多输入系统与积分型 HOCBF
 
-**第 3 章已验收 [5 / 7 项](docs/BookMap.md#step-8)。** 例 2.1、例 3.1、例 3.2 及第 3.3 节已完成连续时间形式化。此前的[相对阶](docs/LibraryUsage.md#relative-degree)、[高阶障碍函数](docs/LibraryUsage.md#hobf)及[高阶控制障碍函数](docs/LibraryUsage.md#hocbf)可分别查阅。
+**第 3 章已验收 [6 / 7 项](docs/BookMap.md#step-8)。** [定义 3.4](ILeanSafeAutonomyCBF/Dynamics/ChannelDegree.lean)逐通道记录相对阶。[定义 3.5](ILeanSafeAutonomyCBF/HOCBF/Integral.lean)在增广动力学上使用全导数递推，并把原输入的上下界纳入实际决策。[定理 3.3 的条件版](ILeanSafeAutonomyCBF/HOCBF/IntegralSafety.lean)分别证明增广交集不变、原系统轨迹安全和输入合法性。
 
-**两层初值都为正，仍可能没有允许的加速度。** 给定状态下，若 HOCBF 要求 $u\le B(x)$，输入区间为 $[\ell,h]$，则[联合可行的充要条件](docs/Assumptions.md#acc-feasibility)为 $\ell\le h$ 且 $\ell\le B(x)$。原书的加速度限制为 $[-3.924,3.924]$，各行均使用前车速度 $13.89$ 和最小车距 $10$。
+**同一个决策在两种公式下会得到相反的判断。** 对例 3.3、3.4，原书式 (3.14)、(3.20) 与完整三阶导数相差 $u_2 L_{g_2}L_f^2 b$。[反例四十一](Tests/Counterexamples/Unicycle.lean)的三层初值分别为 $2,2.6,2.128$。在同一时刻，决策 $(u_1,ν)=(0,0)$ 通过印刷式，未通过递推式。
 
-| 状态 $(v,z)$ | 增益 | 距离余量 $b$ | $\psi_1$ | 加速度上界 $B(x)$ | 允许输入 |
-| --- | --- | ---: | ---: | ---: | --- |
-| [原书初值 $(20,100)$](Tests/ACC.lean#L26) | 线性 | 90 | 83.89 | 77.78 | 整个输入区间 |
-| [原书初值 $(20,100)$](Tests/ACC.lean#L34) | 二次 | 90 | 155.89 | 464.037842 | 整个输入区间 |
-| [反例三十九 $(18.89,16)$](docs/Assumptions.md#acc-linear-exit) | 线性 | 6 | 1 | −4 | 空集 |
-| [反例四十 $(20.89,30)$](docs/Assumptions.md#acc-quadratic-exit) | 二次 | 20 | 1 | −5.58 | 空集 |
+| 印刷式 | 遗漏项 | 完整递推 |
+| ---: | ---: | ---: |
+| $881/3125$ | $-64/125$ | $-719/3125$ |
 
-**沿解安全性已证明。** 当两层初值非负且实际加速度沿给定解全程符合相应约束时，[线性和二次增益](Examples/ACCSafety.lean)均能保持安全距离。[二次比较引理](docs/TheoremIndex.md#fnd-017)保留了原书的平方函数。另选连续反馈 $u=(13.89-v)/2$，从原书初值出发，[全程距离余量至少为 77.78 米](docs/Assumptions.md#acc-trajectory)。该正例只验证安全性。前车恒速时，[长期安全对跟踪速度的限制](docs/Assumptions.md#acc-tracking)也已形式化。
+[反例四十二](docs/Assumptions.md#ihocbf-box)检验高阶辅助初值，[反例四十三](docs/Assumptions.md#ihocbf-lift)检验原系统解能否提升到增广系统。三者针对不同的推断。[混合阶次正例](Tests/IntegralBarrier.lean)给出完整证书和显式安全解。[独轮车安全性](Examples/UnicycleSafety.lean)采用沿解证明，处理了圆心处的不可微性。
 
-[ACC 调用示例](docs/LibraryUsage.md#acc) · [数学假设与推导](docs/Assumptions.md#acc) · [模块依赖](docs/Architecture.md#acc) · [定理 3.2 的修正与反例](docs/Assumptions.md#hocbf)
+[使用 iHOCBF](docs/LibraryUsage.md#ihocbf) · [推导与三个反例](docs/Assumptions.md#ihocbf) · [模块依赖](docs/Architecture.md#ihocbf) · [上一阶段 ACC 案例](docs/LibraryUsage.md#acc)
 
-第 3 章成果尚未发布，`v0.2.0` 仍是第 2 章的稳定基线。本次未进入第 3.4 节、定义 3.4–3.5 或定理 3.3。
+第 3 章成果尚未发布，`v0.2.0` 仍是第 2 章的稳定基线。当前工作止于注 3.4、式 (3.21)。
 
 <a id="chapter2-review"></a>
 
@@ -68,7 +65,7 @@ rev = "v0.2.0"
 
 **已完成 7 / 15 项**　每项对应表中一行，按验收清单计数。
 
-**下一步**　[第 8 项 · 高阶控制障碍函数 HOCBF](docs/BookMap.md#step-8)　定义 3.4–3.5、定理 3.3（第 41、44 页）。按输入通道记录相对阶，证明增广系统约束及 iHOCBF 安全性可投影回原系统。
+**下一步**　[第 8 项 · 高阶控制障碍函数 HOCBF](docs/BookMap.md#step-8)　组合 HOCBF 与逐点 QP，给出保持区间内仍满足高阶条件的充分假设，并用 §3.5 机器人例子检验。
 
 | 阶段 | 理论内容 | 对应原书 | 当前进度 |
 | --- | --- | --- | --- |
@@ -79,7 +76,7 @@ rev = "v0.2.0"
 | 5 | [控制 Lyapunov 函数 CLF](docs/BookMap.md#step-5) | 定义 2.4 | ✅ 已形式化 |
 | 6 | [CLF 与指数稳定性](docs/BookMap.md#step-6) | 定理 2.2 | ✅ 已证明 |
 | 7 | [CBF–CLF–QP](docs/BookMap.md#step-7) | 第 2.5 节 | ✅ 已完成 |
-| 8 | [高阶控制障碍函数 HOCBF](docs/BookMap.md#step-8) | 第 3 章 | 🟡 进行中 5/7 |
+| 8 | [高阶控制障碍函数 HOCBF](docs/BookMap.md#step-8) | 第 3 章 | 🟡 进行中 6/7 |
 | 9 | [可行性保证](docs/BookMap.md#step-9) | 第 4 章 | 待开展 0/3 |
 | 9a | [学习与可行域认证](docs/BookMap.md#step-9a) | 第 5 章 | 待开展 0/2 |
 | 10 | [自适应控制障碍函数 AdaCBF](docs/BookMap.md#step-10) | 第 6 章 | 待开展 0/3 |
@@ -118,9 +115,9 @@ rev = "v0.2.0"
 
 ## 理论库结构
 
-[完整架构设计方案](docs/Architecture.md)说明模块依赖和七阶段路线。开发工作区主库收录 59 个专题模块、245 条公开定理与引理，测试累计覆盖 40 个编号反例。式 (2.20) 的有限时域安全性与[采样执行](docs/Architecture.md#sampled)共用[任意起点的区间安全判据](docs/TheoremIndex.md#cbf-006)。式 (2.21) 的逐点最优性、[连续反馈下的跟踪](docs/Architecture.md#relaxed)和保持期间的安全性各有独立条件。
+[完整架构设计方案](docs/Architecture.md)说明模块依赖和七阶段路线。开发工作区主库收录 64 个专题模块、276 条公开定理与引理，测试累计覆盖 43 个编号反例。式 (2.20) 的有限时域安全性与[采样执行](docs/Architecture.md#sampled)共用[任意起点的区间安全判据](docs/TheoremIndex.md#cbf-006)。式 (2.21) 的逐点最优性、[连续反馈下的跟踪](docs/Architecture.md#relaxed)和保持期间的安全性各有独立条件。
 
-使用 `import ILeanSafeAutonomyCBF` 即可访问主库的全部公开声明，命名空间为 `SafeAutonomyCBF`。[总入口](ILeanSafeAutonomyCBF.lean)在开发工作区直接公开导入以下十七个模块，也可按需单独导入。
+使用 `import ILeanSafeAutonomyCBF` 即可访问主库的全部公开声明，命名空间为 `SafeAutonomyCBF`。[总入口](ILeanSafeAutonomyCBF.lean)在开发工作区直接公开导入以下十八个模块，也可按需单独导入。
 
 ```lean
 import ILeanSafeAutonomyCBF.CBF.ForwardInvariance
@@ -132,6 +129,7 @@ import ILeanSafeAutonomyCBF.Dynamics.RelativeDegree
 import ILeanSafeAutonomyCBF.HOCBF.AlongSolution
 import ILeanSafeAutonomyCBF.HOCBF.ForwardInvariance
 import ILeanSafeAutonomyCBF.HOCBF.HOBF
+import ILeanSafeAutonomyCBF.HOCBF.IntegralSafety
 import ILeanSafeAutonomyCBF.Invariance.Intersection
 import ILeanSafeAutonomyCBF.Invariance.Nagumo
 import ILeanSafeAutonomyCBF.OptimalControl.Feasibility
