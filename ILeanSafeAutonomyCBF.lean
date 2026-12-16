@@ -9,6 +9,7 @@ public import ILeanSafeAutonomyCBF.Dynamics.RelativeDegree
 public import ILeanSafeAutonomyCBF.HOCBF.AlongSolution
 public import ILeanSafeAutonomyCBF.HOCBF.ForwardInvariance
 public import ILeanSafeAutonomyCBF.HOCBF.HOBF
+public import ILeanSafeAutonomyCBF.HOCBF.IntegralSafety
 public import ILeanSafeAutonomyCBF.Invariance.Intersection
 public import ILeanSafeAutonomyCBF.Invariance.Nagumo
 public import ILeanSafeAutonomyCBF.OptimalControl.Feasibility

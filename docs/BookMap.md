@@ -10,7 +10,7 @@
 
 ## 第 2 章的基础库补充
 
-第 2 章路线 1–7 的 19 项验收已完成，原审查的 15 项整改均已验收，并已通过[最终复审](Chapter2Remediation.md#final-review)。第 2 章核心成果已随 [`v0.2.0`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/releases/tag/v0.2.0) 发布。开发工作区已完成[第 3 章的前五项验收](#step-8)，包括定义 3.1–3.3、定理 3.1 和 3.2 的条件版及对应反例，以及第 3.3 节 ACC 案例。原书逐式覆盖、尚缺的证明与未纳入核心库的理由见[覆盖表](Chapter2Coverage.md#decisions)。下列补充结果不另计路线项，具体条件与反例见[数学假设清单](Assumptions.md)。
+第 2 章路线 1–7 的 19 项验收已完成，原审查的 15 项整改均已验收，并已通过[最终复审](Chapter2Remediation.md#final-review)。第 2 章核心成果已随 [`v0.2.0`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/releases/tag/v0.2.0) 发布。开发工作区已完成[第 3 章的前六项验收](#step-8)，包括定义 3.1–3.5、定理 3.1–3.3 的条件版及对应反例、第 3.3 节 ACC 和第 3.4 节的积分型高阶控制障碍函数。原书逐式覆盖、尚缺的证明与未纳入核心库的理由见[覆盖表](Chapter2Coverage.md#decisions)。下列补充结果不另计路线项，具体条件与反例见[数学假设清单](Assumptions.md)。
 
 * [组合示例](../Examples/SafeAndConvergent.lean)在同一解上证明安全与收敛。[单积分器](../Examples/SingleIntegrator.lean)给出具体系统，[第 2 章测试](../Tests/Chapter2.lean)核对两者的组合。
 * [式 (2.6) 的正则边界判据](../ILeanSafeAutonomyCBF/Invariance/Nagumo.lean)分别给出[自治场](TheoremIndex.md#inv-016)和[时变场](TheoremIndex.md#inv-015)的充要条件。[调用测试](../Tests/Nagumo.lean)与[反例二十、二十一](Assumptions.md#nagumo)检验正则性、可解性和起始时刻。
@@ -133,7 +133,7 @@
 - [x] 核查定理 3.1 的交集内版本。[反例三十四](../Tests/Counterexamples/HOBF.lean#L219)否定单凭式 (3.5) 推出交集不变。证明[切触充要判据](../ILeanSafeAutonomyCBF/HOCBF/HOBF.lean#L170)、[严格充分条件](TheoremIndex.md#hobf-014)和[邻域充分条件](TheoremIndex.md#hobf-015)。本项验收的是条件分析与反例。
 - [x] 定义 3.3、定理 3.2（印刷第 21–22 页，PDF 第 38–39 页）。核对[时变相对阶](../ILeanSafeAutonomyCBF/Dynamics/TimeVaryingRelativeDegree.lean#L42)、[全导数递推](../ILeanSafeAutonomyCBF/HOCBF/Basic.lean#L50)、[印刷式定义](../ILeanSafeAutonomyCBF/HOCBF/Book.lean#L46)和式 (3.7) 的两种输入集。验证[一阶特例](TheoremIndex.md#hocbf-011)、[二阶混合项](TheoremIndex.md#hocbf-012)与[反例三十七](../Tests/Counterexamples/HOCBF.lean#L391)，证明[一般阶沿解版](TheoremIndex.md#hocbf-030)与[自治版](TheoremIndex.md#hocbf-034)。
 - [x] 例 2.1、例 3.1、例 3.2 与第 3.3 节 ACC（PDF 第 26、36、39–40 页）。证明[距离约束的相对阶](../Examples/AdaptiveCruiseControl.lean#L101)，核对[式 (3.10)](../Examples/AdaptiveCruiseControl.lean#L241)和[原书初值](../Tests/ACC.lean#L43)。给出[线性](../Examples/ACCFeasibility.lean#L81)与[二次](../Examples/ACCFeasibility.lean#L105)有界输入联合可行性充要条件，验证[反例三十九](../Tests/Counterexamples/ACC.lean#L62)、[反例四十](../Tests/Counterexamples/ACC.lean#L89)及[沿解安全性](../Examples/ACCSafety.lean#L87)。
-- [ ] 定义 3.4–3.5、定理 3.3（第 41、44 页）。按输入通道记录相对阶，证明增广系统约束及 iHOCBF 安全性可投影回原系统。
+- [x] 定义 3.4–3.5、定理 3.3（印刷第 24–28 页，PDF 第 41–45 页）。[分通道相对阶](../ILeanSafeAutonomyCBF/Dynamics/ChannelDegree.lean#L45)、[增广系统](../ILeanSafeAutonomyCBF/Dynamics/Augmentation.lean#L55)、[辅助输入界](../ILeanSafeAutonomyCBF/HOCBF/AuxiliaryBounds.lean#L50)和[iHOCBF](../ILeanSafeAutonomyCBF/HOCBF/Integral.lean#L66)已形式化。证明[条件版安全投影](../ILeanSafeAutonomyCBF/HOCBF/IntegralSafety.lean#L78)及[覆盖全体原解的充分条件](TheoremIndex.md#ihocbf-014)，核对[例 3.3、3.4](../Examples/UnicycleIntegral.lean#L120)和注 3.4。
 - [ ] 组合 HOCBF 与逐点 QP，给出保持区间内仍满足高阶条件的充分假设，并用 §3.5 机器人例子检验。
 
 **定义 3.1 的验证范围**　[时变输出](../Tests/TotalDerivative.lean#L30)检验全导数与区间端点。[双积分器沿解公式](../Examples/DoubleIntegrator.lean#L76)和[具体轨迹](../Tests/RelativeDegree.lean#L75)检验实际的迭代导数。[反例三十一至三十三](Assumptions.md#relative-degree)区分有限阶的存在性、单点与区域条件、输入系数与受限输入的作用。以上新增结果属于开发工作区，稳定标签 `v0.2.0` 仍只含第 2 章。
@@ -153,6 +153,10 @@
 **ACC 验证范围**　从[例 2.1 的动力学](../Examples/AdaptiveCruiseControl.lean#L59)出发，验证[例 3.1 的一阶输入消失](../Examples/AdaptiveCruiseControl.lean#L90)及例 3.2 的二次递推。第 3.3 节的线性与二次权重分别取 1 和 0.02。[比较引理](TheoremIndex.md#fnd-017)与[一般阶沿解定理](TheoremIndex.md#hocbf-037)支持二次增益。[显式轨迹](../Tests/ACCTrajectory.lean#L117)给出了原书初值下同时满足两种约束的连续反馈。另核对[平方代价](../Examples/ACCTracking.lean#L111)与[速度极限上界](../Examples/ACCTracking.lean#L120)。本项不含完整 QP、图 3.1 数值仿真或采样间安全。
 
 **ACC 阶段复验 · 2026-12-16**　以 `v0.2.0` 为稳定基线，在已合并的 `5295440` 上增量验证。主库构建、全部测试和公理审查通过，覆盖 122 个模块、2,303 个声明（含自动生成项）。245 条公开定理与引理通过索引、总入口与历史核查。主库含入口 60 个模块、示例 8 个和测试 54 个全部通过内核重放。独立下游水箱工程通过构建及重放，[ACC 相关主库调用示例](LibraryUsage.md#acc)在本地和下游均通过严格编译。
+
+**第 3.4 节的验证范围**　[独轮车通道阶数](../Examples/UnicycleDegree.lean#L144)为 $(3,2)$ 需要两个方向在指定区域均不退化。式 (3.14) 和 (3.20) 缺少同一项，[反例四十一](../Tests/Counterexamples/Unicycle.lean#L57)给出相反符号。[独轮车沿解证明](../Examples/UnicycleSafety.lean#L134)使用完整递推，验证距离与驱动力界。另用[混合阶次系统](../Tests/IntegralBarrier.lean#L57)给出全局证书，验证[高阶辅助初值](../Tests/Counterexamples/AuxiliaryBounds.lean#L251)和[原解覆盖](../Tests/Counterexamples/IntegralProjection.lean#L59)的限制。详见[公式及反例](Assumptions.md#ihocbf)。
+
+**第 3.4 节阶段复验 · 2026-12-17**　以 `v0.2.0` 为稳定基线，从 `3a93199` 增量开发。公理审查覆盖 140 个模块、2,858 项声明（含自动生成项）。276 条公开定理与引理通过索引、总入口和编号历史核查。分别以稳定标签与开发起点为历史基线，两次全库测试均通过。主库含入口 65 个模块、示例 15 个、测试 60 个全部通过 Lean 内核重放。独立下游水箱工程通过构建和内核重放，[iHOCBF 调用示例](LibraryUsage.md#ihocbf)在本地及下游通过严格编译。
 
 ## 第 4–7 章 · 可行性、学习与不确定性
 

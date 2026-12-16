@@ -2,7 +2,13 @@
 
 ## 未发布
 
-以 `v0.2.0` 为稳定基线，开发工作区累计新增 14 个专题模块、90 条公开定理与引理及 10 个编号反例。保留第 2 章的接口、工具链与版本标签。
+以 `v0.2.0` 为稳定基线，开发工作区累计新增 19 个专题模块、121 条公开定理与引理及 13 个编号反例。保留第 2 章的接口、工具链与版本标签。
+
+### 第 3 章 · 多输入系统与积分型高阶控制障碍函数
+
+- 形式化[定义 3.4](ILeanSafeAutonomyCBF/Dynamics/ChannelDegree.lean)和[定义 3.5](ILeanSafeAutonomyCBF/HOCBF/Integral.lean)。证明[定理 3.3 的条件版本](ILeanSafeAutonomyCBF/HOCBF/IntegralSafety.lean)，提供[输入界](ILeanSafeAutonomyCBF/HOCBF/AuxiliaryBounds.lean)和[增广解的投影](ILeanSafeAutonomyCBF/Dynamics/Augmentation.lean)，包括注 3.4 的非仿射接口。
+- 核对[独轮车的三阶导数](Examples/UnicycleIntegral.lean)。[反例四十一至四十三](docs/Assumptions.md#ihocbf)分别检验印刷式符号、辅助初值和投影范围。补充[混合阶次证书](Examples/IntegralBarrier.lean)及[独轮车沿解安全性](Examples/UnicycleSafety.lean)。
+- 登记 DYN-008 至 DYN-012、RD-013 至 RD-024、IHOCBF-001 至 IHOCBF-014，新增 31 条公开定理与引理。[第 3 章路线](docs/BookMap.md#step-8)累计完成 6/7 项。
 
 ### 第 3 章 · 例 2.1、例 3.1–3.2 与第 3.3 节 ACC
 

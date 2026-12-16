@@ -27,6 +27,7 @@
 | 给定向量场和高阶障碍函数，如何证明时变集合交保持不变？ | 开发工作区的[定义 3.2 与定理 3.1](#hobf)提供沿解和边界两种证明方法。只在交集内验证最高阶非负仍可能离开交集。 |
 | 怎样用 HOCBF 验证给定反馈的安全性？ | 开发工作区的[定义 3.3 与定理 3.2](#hocbf)区分全导数递推与式 (3.6) 的纯导数展开，提供带补充条件的前向不变性定理。 |
 | 自适应巡航控制中，如何检验加速度限制和高阶安全性？ | 开发工作区的 [ACC 案例](#acc)给出有界输入的联合可行性判据，以及二次增益下的沿解证明。 |
+| 直达控制与积分控制共存时，如何证明状态安全且原输入合法？ | [iHOCBF 示例](#ihocbf)区分增广交集、实际选择、输入界和投影范围。 |
 | 能否直接验证 AdaCBF？ | 见[路线 10](BookMap.md#step-10)。现阶段可以复用已有基础定义与引理。 |
 
 最新验收状态见 [README 进度表](../README.md#形式化路线)，各个版本的量词、解的存在性和适用限制见[假设与反例记录](Assumptions.md)。下文用一个完整例子说明怎样把安全性、稳定性和解的存在性用于同一条闭环轨迹。
@@ -520,6 +521,42 @@ example {a d p : ℝ} {b y db dy : ℝ → ℝ}
 ```
 
 将两步连接起来时，须核对同一个实际输入在整段解上满足控制不等式和输入限制。第一步只在给定状态判断是否存在共同输入，不能保证后续时刻仍可行。已有闭环解、各层沿解可微及低阶输入系数为零的证明时，也可直接使用主库的 [`hocbf_mem_on_quadratic`](../ILeanSafeAutonomyCBF/HOCBF/AlongSolution.lean#L87) 处理任意阶二次递推。原书给出的 $0.1$ 秒采样间隔本身不足以推出采样间安全。
+
+<a id="ihocbf"></a>
+
+### 多输入与积分型高阶控制障碍函数
+
+开发工作区的总入口提供定义 3.4、3.5 和定理 3.3 的条件版。稳定版 `v0.2.0` 仍只含第 2 章。独立项目可用[本地路径依赖](#public-dependency)检查下例。
+
+1. 用 [`HasRelativeDegreeSetOn`](../ILeanSafeAutonomyCBF/Dynamics/ChannelDegree.lean#L45) 指定每个输入方向、阶数及有效区域。分通道阶数需要保留输入顺序。对最小阶和整行相对阶的关系，先验证方向族张成输入空间。
+2. 在 [`IntegralExtension`](../ILeanSafeAutonomyCBF/HOCBF/Integral.lean#L29) 中指定辅助动力学、重构映射和原输入界。构造完整定义时参考[混合阶次正例](../Tests/IntegralBarrier.lean#L57)。调用安全定理时保留同一增广系统、辅助链和主增益。
+3. `W.domain` 检查直达输入及辅助允许集，`W.inputs` 还要检验主约束。定义 3.5 的上确界本身不提供实际选择。紧域下可用 [IHOCBF-008](TheoremIndex.md#ihocbf-008) 取得逐点最大值。
+4. 用 `W.jointRegion` 初始化主链及每个辅助通道的上下界链。在已知半轴解上，`h.project` 返回原系统解和全程安全、输入合法两部分结论。
+
+```lean
+import ILeanSafeAutonomyCBF
+
+open SafeAutonomyCBF SafeAutonomyCBF.ControlAffineSystem
+
+variable {E U Z N V ι : Type*}
+  [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup U] [NormedSpace ℝ U]
+  [NormedAddCommGroup Z] [NormedSpace ℝ Z] [NormedAddCommGroup N] [NormedSpace ℝ N]
+  [NormedAddCommGroup V] [NormedSpace ℝ V] {S : ControlAffineSystem E U}
+  {W : IntegralExtension S Z N V ι} {b : E → ℝ} {α : ℕ → ℝ → ℝ}
+  {m : ℕ} {a : ℝ} {k : ℝ × E × Z → N × V} {y : ℝ → E × Z}
+
+example (h : W.IsIHOCBFWith b α m a)
+    (hs : ∀ i < m, ∀ r < (0 : ℝ), α i r ≤ 0) (hb : W.bounds.SignCondition)
+    (hy : IsSolutionFrom (W.system.closedLoop k) y a)
+    (ha : y a ∈ W.jointRegion b α m a)
+    (hu : ∀ t ≥ a, k (t, y t) ∈ W.inputs b α m (t, y t)) :
+    ∀ t ≥ a, 0 ≤ b (y t).1 ∧ liftedInput W.R W.J k y (t, (y t).1) ∈ S.inputs :=
+  (h.project hs hb hy ha hu).2
+```
+
+若需证明给定原反馈对所有安全初值都有效，可用 [IHOCBF-014](TheoremIndex.md#ihocbf-014)，补充每条原解都能与兼容的辅助轨迹配对的证明。[反例四十三](Assumptions.md#ihocbf-lift)说明单向投影的局限。
+
+**核对原书例 3.3 与例 3.4。** 在仓库中运行 `lake build Tests.Counterexamples.Unicycle`，查看[实际三阶导数](../Tests/Counterexamples/Unicycle.lean#L109)、[控制决策对照](../Tests/Counterexamples/Unicycle.lean#L136)和[独轮车投影](../Examples/UnicycleSafety.lean#L134)。距离函数在圆心不可微，宜使用该例的沿解证明。[完整推导](Assumptions.md#ihocbf)说明适用区域与补充条件。示例和反例由测试目标构建，不经主库总入口导出。
 
 <a id="research"></a>
 
