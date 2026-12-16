@@ -234,3 +234,13 @@ v0.3.0-dev	HOCBF-031	add	SafeAutonomyCBF.ControlAffineSystem.HasHOCBFChain.forwa
 v0.3.0-dev	HOCBF-032	add	SafeAutonomyCBF.ControlAffineSystem.HasHOCBFChain.forwardInvariant_iff_along	7679052373911884084	交集内选取控制时的沿解充要条件
 v0.3.0-dev	HOCBF-033	add	SafeAutonomyCBF.ControlAffineSystem.IsBookHOCBFWith.forwardInvariant_of_le	690233912628076367	保留式 (3.7) 的比较充分条件
 v0.3.0-dev	HOCBF-034	add	SafeAutonomyCBF.ControlAffineSystem.IsBookHOCBFWith.forwardInvariant_autonomous	7732378204788693018	定理 3.2 的自治输出版本
+v0.3.0-dev	FND-014	add	SafeAutonomyCBF.isClassK_quadratic	2646749733100150184	有限非负区间上的二次 K 类增益
+v0.3.0-dev	FND-015	add	SafeAutonomyCBF.quadratic_not_lipschitzOn_ray	13998583262244430639	二次增益在非负半轴上无统一 Lipschitz 界
+v0.3.0-dev	FND-016	add	SafeAutonomyCBF.quadratic_pos_of_neg	16744170675025267562	二次增益在负值侧的符号
+v0.3.0-dev	FND-017	add	SafeAutonomyCBF.nonneg_of_quadratic_deriv	14050923759915088042	二次微分不等式的保号引理
+v0.3.0-dev	CON-016	add	SafeAutonomyCBF.isJointlyFeasible_Icc_upper_iff	16156443006530113152	有界标量控制与一族上界的联合可行性
+v0.3.0-dev	CON-017	add	SafeAutonomyCBF.inputs_sub_nonneg_Icc	8776889654562549311	单条控制上界与输入区间的交集
+v0.3.0-dev	CON-018	add	SafeAutonomyCBF.iSup_sub_input_Icc	7468165039555112071	递减仿射控制约束的精确上确界
+v0.3.0-dev	HOCBF-035	add	SafeAutonomyCBF.ControlAffineSystem.hocbf_mem_on_of_comparison	8899456841239485595	按层使用标量比较的高阶沿解安全性
+v0.3.0-dev	HOCBF-036	add	SafeAutonomyCBF.ControlAffineSystem.hocbf_mem_on_of_sign	12992001046103440786	增益保号条件下的区间安全性
+v0.3.0-dev	HOCBF-037	add	SafeAutonomyCBF.ControlAffineSystem.hocbf_mem_on_quadratic	17833005227600908298	任意阶二次增益的沿解安全性

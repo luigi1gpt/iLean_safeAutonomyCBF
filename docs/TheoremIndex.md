@@ -6,6 +6,9 @@
 
 | 想证明什么 | 选用哪条结果 |
 | --- | --- |
+| ACC 的二次增益如何保号 | [有限区间 FND-014](#fnd-014) · [全局界 FND-015](#fnd-015) · [负值侧 FND-016](#fnd-016) · [比较引理 FND-017](#fnd-017) |
+| 有界加速度与 HOCBF 能否同时满足 | [联合可行 CON-016](#con-016) · [输入区间 CON-017](#con-017) · [上确界 CON-018](#con-018) · [ACC 参数与两个反例](Assumptions.md#acc-feasibility) |
+| 缺少全交集证书时，怎样验证已有解 | [逐层比较 HOCBF-035](#hocbf-035) · [负值保号 HOCBF-036](#hocbf-036) · [二次增益 HOCBF-037](#hocbf-037) · [ACC 显式轨迹](../Tests/ACCTrajectory.lean#L117) |
 | 定理 3.2 如何证明，原式何时失效 | [沿解 HOCBF-030](#hocbf-030) · [反馈 HOCBF-031](#hocbf-031) · [充要条件 HOCBF-032](#hocbf-032) · [比较修正 HOCBF-033](#hocbf-033) · [自治 HOCBF-034](#hocbf-034) · [反例三十七](Assumptions.md#hocbf-exit) |
 | 式 (3.6) 有哪些时间混合项 | [一阶展开 HOCBF-009](#hocbf-009) · [二阶展开 HOCBF-010](#hocbf-010) · [一阶一致 HOCBF-011](#hocbf-011) · [混合项 HOCBF-012](#hocbf-012) |
 | 式 (3.8)–(3.9) 和第 2 章如何复用 | [线性增益 HOCBF-013](#hocbf-013) · [自治递推 HOCBF-014](#hocbf-014) · [自治化简 HOCBF-015](#hocbf-015) · [逐项展开 HOCBF-016](#hocbf-016) · [值相等 HOCBF-017](#hocbf-017) · [一阶值 HOCBF-023](#hocbf-023) · [输入集 HOCBF-024](#hocbf-024) · [证书 HOCBF-025](#hocbf-025) |
@@ -3424,6 +3427,150 @@ import ILeanSafeAutonomyCBF
 | 数学结论 | 任意正阶的交集前向不变。所需的逐项可微性与输入系数一致性由证书给出。 |
 | Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.IsBookHOCBFWith.forwardInvariant_autonomous`](../ILeanSafeAutonomyCBF/HOCBF/ForwardInvariance.lean#L140) |
 | 适用限制 | 不能删去自治假设后直接用于时变输出。见[双积分器正例](../Tests/HOCBFDoubleIntegrator.lean#L175)。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+## 第 3 章 · ACC 的比较原理与输入可行性
+
+本节收录由 [ACC 案例](Assumptions.md#acc)提炼的主库结果。车辆模型、原书参数、沿解推论和数值反例分别见[调用指南](LibraryUsage.md#acc)与[原书路线](BookMap.md#step-8)。
+
+<a id="fnd-014"></a>
+
+### FND-014 · 有限非负区间上的二次 K 类增益
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Quadratic class K gain on a bounded interval |
+| 来源 | [例 3.2 与第 3.3 节](BookMap.md#step-8)（印刷第 22–23 页，PDF 第 39–40 页），项目比较引理 |
+| 数学假设 | $p>0$ 且 $d>0$。 |
+| 数学结论 | $r\mapsto p r^2$ 在 $[0,d)$ 上满足定义 2.1，可取 Lipschitz 常数 $2pd$。 |
+| Lean 声明 | [`SafeAutonomyCBF.isClassK_quadratic`](../ILeanSafeAutonomyCBF/Foundations/QuadraticComparison.lean#L27) |
+| 适用限制 | 具体应用时，需另外验证该区间覆盖将使用的非负值。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="fnd-015"></a>
+
+### FND-015 · 二次增益在非负半轴上无统一 Lipschitz 界
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | No global Lipschitz constant for the quadratic gain |
+| 来源 | [例 3.2 与第 3.3 节](BookMap.md#step-8)（印刷第 22–23 页，PDF 第 39–40 页），项目比较引理 |
+| 数学假设 | $p>0$。 |
+| 数学结论 | 不存在使 $r\mapsto p r^2$ 在 $[0,\infty)$ 上满足 Lipschitz 条件的有限常数。 |
+| Lean 声明 | [`SafeAutonomyCBF.quadratic_not_lipschitzOn_ray`](../ILeanSafeAutonomyCBF/Foundations/QuadraticComparison.lean#L38) |
+| 适用限制 | 不排除局部 Lipschitz 性或 [FND-014](#fnd-014) 的有限范围结论。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="fnd-016"></a>
+
+### FND-016 · 二次增益在负值侧的符号
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Strict positivity of the quadratic gain at negative arguments |
+| 来源 | [例 3.2 与第 3.3 节](BookMap.md#step-8)（印刷第 22–23 页，PDF 第 39–40 页），项目比较引理 |
+| 数学假设 | $p>0$ 且 $r<0$。 |
+| 数学结论 | $p r^2>0$，不满足 [HOCBF-030](#hocbf-030) 中的负值侧符号条件。 |
+| Lean 声明 | [`SafeAutonomyCBF.quadratic_pos_of_neg`](../ILeanSafeAutonomyCBF/Foundations/QuadraticComparison.lean#L50) |
+| 适用限制 | 此处沿用平方多项式在全实轴上的取值，不涉及其他延拓。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="fnd-017"></a>
+
+### FND-017 · 二次微分不等式的保号引理
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Nonnegativity under a quadratic differential inequality |
+| 来源 | [例 3.2 与第 3.3 节](BookMap.md#step-8)（印刷第 22–23 页，PDF 第 39–40 页），项目比较引理 |
+| 数学假设 | 闭区间 $[a,d]$ 上 $y$ 具有域内导数 $v$，$y(a)\ge0$ 且全段 $v+p y^2\ge0$，$p$ 为实常数。 |
+| 数学结论 | 全段 $y\ge0$。在该段为 $py$ 取常数下界 $c$，对 $e^{ct}y$ 应用负值处的导数判据。 |
+| Lean 声明 | [`SafeAutonomyCBF.nonneg_of_quadratic_deriv`](../ILeanSafeAutonomyCBF/Foundations/QuadraticComparison.lean#L58) |
+| 适用限制 | 无需 $p>0$ 或负值增益保号，但要求给定区间上确有这样的函数及导数。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="con-016"></a>
+
+### CON-016 · 有界标量控制与一族上界的联合可行性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Joint feasibility of scalar upper bounds on an interval |
+| 来源 | [例 3.2 与第 3.3 节](BookMap.md#step-8)（印刷第 22–23 页，PDF 第 39–40 页），项目可行性引理 |
+| 数学假设 | 输入区间为 $[\ell,h]$，各行要求 $u\le B_i$。 |
+| 数学结论 | 共同输入存在当且仅当 $\ell\le h$ 且对每个 $i$ 都有 $\ell\le B_i$。可取 $u=\ell$。 |
+| Lean 声明 | [`SafeAutonomyCBF.isJointlyFeasible_Icc_upper_iff`](../ILeanSafeAutonomyCBF/Constraints/ScalarBounds.lean#L25) |
+| 适用限制 | 覆盖空族及反向区间。结论针对同一时刻的一组上界。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="con-017"></a>
+
+### CON-017 · 单条控制上界与输入区间的交集
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Exact intersection of one upper bound and an input interval |
+| 来源 | [例 3.2 与第 3.3 节](BookMap.md#step-8)（印刷第 22–23 页，PDF 第 39–40 页），项目可行性引理 |
+| 数学假设 | 约束函数对每个标量 $u$ 均满足 $F(u)=B-u$。 |
+| 数学结论 | 在 $[\ell,h]$ 上满足 $F(u)\ge0$ 的集合恰为 $[\ell,\min(h,B)]$。 |
+| Lean 声明 | [`SafeAutonomyCBF.inputs_sub_nonneg_Icc`](../ILeanSafeAutonomyCBF/Constraints/ScalarBounds.lean#L36) |
+| 适用限制 | 端点相等时为单点，左端点较大时为空。见 [ACC 区间判据](Assumptions.md#acc-feasibility)。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="con-018"></a>
+
+### CON-018 · 递减仿射控制约束的精确上确界
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Exact extended-real supremum of a decreasing affine row |
+| 来源 | [例 3.2 与第 3.3 节](BookMap.md#step-8)（印刷第 22–23 页，PDF 第 39–40 页），项目可行性引理 |
+| 数学假设 | $\ell\le h$，对所有 $u$ 有 $F(u)=B-u$。 |
+| 数学结论 | 在 $[\ell,h]$ 上，$F$ 的扩展实数上确界为 $B-\ell$，在下端点取到。 |
+| Lean 声明 | [`SafeAutonomyCBF.iSup_sub_input_Icc`](../ILeanSafeAutonomyCBF/Constraints/ScalarBounds.lean#L43) |
+| 适用限制 | 非空区间是前提。若值严格为负，不存在允许输入，见[反例三十九](Assumptions.md#acc-linear-exit)和[反例四十](Assumptions.md#acc-quadratic-exit)。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="hocbf-035"></a>
+
+### HOCBF-035 · 按层使用标量比较的高阶沿解安全性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | High order safety from levelwise comparison along a solution |
+| 来源 | [例 3.2 与第 3.3 节](BookMap.md#step-8)（印刷第 22–23 页，PDF 第 39–40 页），项目沿解安全性定理 |
+| 数学假设 | 给定闭区间上的闭环解和交集初值。各约束层在轨迹上可微，末级之前的输入系数沿解消失。每层满足标量保号原理，实际输入全段属于递推输入集。 |
+| 数学结论 | 在整段解上维持所有受约束层的非负性。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.hocbf_mem_on_of_comparison`](../ILeanSafeAutonomyCBF/HOCBF/AlongSolution.lean#L31) |
+| 适用限制 | 无需全状态证书，不从该结论推断区域内其他状态存在允许输入。标量原理须独立证明。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="hocbf-036"></a>
+
+### HOCBF-036 · 增益保号条件下的区间安全性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Segment safety for gains nonpositive on negative inputs |
+| 来源 | [例 3.2 与第 3.3 节](BookMap.md#step-8)（印刷第 22–23 页，PDF 第 39–40 页），项目沿解安全性定理 |
+| 数学假设 | 解、初值、沿解可微性、输入系数和实际选择同 [HOCBF-035](#hocbf-035)。各层增益对任何负值非正。 |
+| 数学结论 | 约束交集在给定解的整个闭区间上保持。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.hocbf_mem_on_of_sign`](../ILeanSafeAutonomyCBF/HOCBF/AlongSolution.lean#L72) |
+| 适用限制 | 此符号条件适用于正线性增益，不能直接用于全实轴上的正系数平方函数。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="hocbf-037"></a>
+
+### HOCBF-037 · 任意阶二次增益的沿解安全性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | High order segment safety with literal quadratic gains |
+| 来源 | [例 3.2 与第 3.3 节](BookMap.md#step-8)（印刷第 22–23 页，PDF 第 39–40 页），项目沿解安全性定理 |
+| 数学假设 | 解、初值、沿解可微性、输入系数和实际选择同 [HOCBF-035](#hocbf-035)。各层增益为 $\alpha_{i+1}(r)=p_i r^2$，系数可以不同。 |
+| 数学结论 | 由 [FND-017](#fnd-017) 自末约束层向下递推，所有约束层在整段保持非负。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.hocbf_mem_on_quadratic`](../ILeanSafeAutonomyCBF/HOCBF/AlongSolution.lean#L87) |
+| 适用限制 | 仅为沿解结论，既不要求也不推出全交集的上确界条件。作为 K 类使用时还须核对正系数和取值范围。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
 <a id="maintenance"></a>
