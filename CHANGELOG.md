@@ -2,7 +2,13 @@
 
 ## 未发布
 
-以 `v0.2.0` 为稳定基线，开发工作区累计新增 19 个专题模块、121 条公开定理与引理及 13 个编号反例。保留第 2 章的接口、工具链与版本标签。
+以 `v0.2.0` 为稳定基线，开发工作区累计新增 22 个专题模块、154 条公开定理与引理及 16 个编号反例。保留第 2 章的接口、工具链与版本标签。
+
+### 第 3 章 · 第 3.5 节高阶 QP 与机器人控制
+
+- 新增 [HOCBF-QP 和 iHOCBF-QP](ILeanSafeAutonomyCBF/Synthesis/HOCBFQP.lean)、[凸性和取优条件](ILeanSafeAutonomyCBF/Synthesis/HOCBFQPGeometry.lean)及[高阶采样间安全](ILeanSafeAutonomyCBF/Synthesis/HeldSafety.lean)。登记 HQP-001 至 HQP-022、HSD-001 至 HSD-011。主库累计 309 条公开定理与引理。
+- 检验[机器人相对阶](Examples/Robot.lean)、[两套硬约束](Examples/RobotQP.lean)、[零转向条件](Examples/RobotSteering.lean)及[保持段积分](Examples/RobotCost.lean)。[反例四十四至四十六](docs/Assumptions.md#hocbf-qp)检验采样间越界、逐点目标与终端代价、遗漏辅助行。
+- 验证[ACC 首个采样区间](Examples/ACCHeldQP.lean)、[机器人可行运动](Examples/RobotHold.lean)及[增广控制切换](Tests/HeldSafety.lean)。[第 3 章路线](docs/BookMap.md#step-8)完成 7/7 项，暂未发布。
 
 ### 第 3 章 · 多输入系统与积分型高阶控制障碍函数
 

@@ -275,3 +275,36 @@ v0.3.0-dev	IHOCBF-011	add	SafeAutonomyCBF.IntegralExtension.IsIHOCBFWith.stays	1
 v0.3.0-dev	IHOCBF-012	add	SafeAutonomyCBF.IntegralExtension.IsIHOCBFWith.jointInvariant	4849356990883867195	增广主约束与输入界的联合不变性
 v0.3.0-dev	IHOCBF-013	add	SafeAutonomyCBF.IntegralExtension.IsIHOCBFWith.project	227221465624857836	安全增广解投影为合法原系统解
 v0.3.0-dev	IHOCBF-014	add	SafeAutonomyCBF.IntegralExtension.IsIHOCBFWith.forwardInvariant_of_lifts	14961494613933325716	覆盖全部原解时的安全集前向不变性
+v0.3.0-dev	HQP-001	add	SafeAutonomyCBF.BarrierQP.feasible_iff	82610252350280860	固定决策的仿射约束判据
+v0.3.0-dev	HQP-002	add	SafeAutonomyCBF.BarrierQP.isFeasible_iff	15384312655934841278	自由松弛与联合可行性
+v0.3.0-dev	HQP-003	add	SafeAutonomyCBF.ControlAffineSystem.mem_hocbfRow_iff	17128734200800428613	HOCBF 末级条件的仿射行
+v0.3.0-dev	HQP-004	add	SafeAutonomyCBF.ControlAffineSystem.relaxedCLFRow_residual	11790664292281862563	将 CLF 残差接入软行
+v0.3.0-dev	HQP-005	add	SafeAutonomyCBF.ControlAffineSystem.hocbfQP_feasible_iff	16268086722455813406	HOCBF 逐点决策的充要条件
+v0.3.0-dev	HQP-006	add	SafeAutonomyCBF.ControlAffineSystem.hocbfQP_isFeasible_iff	10604820355034793450	HOCBF 逐点问题的可行性
+v0.3.0-dev	HQP-007	add	SafeAutonomyCBF.IntegralExtension.mem_auxiliaryRow_iff	14897054775863070932	将辅助边界行提升到增广决策
+v0.3.0-dev	HQP-008	add	SafeAutonomyCBF.IntegralExtension.ihocbfQP_feasible_iff	6248999165020380708	iHOCBF 逐点决策的充要条件
+v0.3.0-dev	HQP-009	add	SafeAutonomyCBF.IntegralExtension.ihocbfQP_isFeasible_iff	6407509674539948528	iHOCBF 逐点问题的可行性
+v0.3.0-dev	HQP-010	add	SafeAutonomyCBF.IntegralExtension.ihocbfQP_admissible	6667780704620450109	重构原系统的合法输入
+v0.3.0-dev	HQP-011	add	SafeAutonomyCBF.BarrierQP.feasibleSet_eq	2481864346293110277	完整决策空间的硬行与软行表示
+v0.3.0-dev	HQP-012	add	SafeAutonomyCBF.BarrierQP.convex	3725326258484930069	凸输入域上的可行集凸性
+v0.3.0-dev	HQP-013	add	SafeAutonomyCBF.BarrierQP.isQP	5626646648184380	有限仿射域上的二次规划判据
+v0.3.0-dev	HQP-014	add	SafeAutonomyCBF.BarrierQP.isQP_univ	7469751591416900224	全空间输入域的二次规划判据
+v0.3.0-dev	HQP-015	add	SafeAutonomyCBF.BarrierQP.isQP_box	3653675187795413956	输入盒上的二次规划判据
+v0.3.0-dev	HQP-016	add	SafeAutonomyCBF.BarrierQP.isClosed_hard	18428473566642908320	硬约束输入集的闭性
+v0.3.0-dev	HQP-017	add	SafeAutonomyCBF.BarrierQP.hasOptimum_of_compact_hard	18010944749009025897	硬约束输入集紧时的最优解存在性
+v0.3.0-dev	HQP-018	add	SafeAutonomyCBF.BarrierQP.hasOptimum	5076152183532420446	固定输入域紧时的最优解存在性
+v0.3.0-dev	HQP-019	add	SafeAutonomyCBF.BarrierQP.convexOn_cost	580464291106590145	一般输入代价与松弛罚项的凸性
+v0.3.0-dev	HQP-020	add	SafeAutonomyCBF.BarrierQP.strictConvexOn_cost	12873568462608434430	正罚权下完整代价的严格凸性
+v0.3.0-dev	HQP-021	add	SafeAutonomyCBF.BarrierQP.hasUniqueOptimum_of_compact_hard	16373843964805847885	硬约束输入集紧时的唯一最优解
+v0.3.0-dev	HQP-022	add	SafeAutonomyCBF.BarrierQP.hasUniqueOptimum	1067813056732614812	固定输入域紧时的唯一最优解
+v0.3.0-dev	HSD-001	add	SafeAutonomyCBF.SampledData.HasHoldMargin.of_lipschitz	15726023145758849001	由时间 Lipschitz 界建立保持段裕度
+v0.3.0-dev	HSD-002	add	SafeAutonomyCBF.SampledData.HasHoldMargin.nonneg	11694651186754126725	保持段内的约束行非负
+v0.3.0-dev	HSD-003	add	SafeAutonomyCBF.SampledData.IsExecution.safe_of_time_step	11141089252732003189	时变安全集的逐段拼接
+v0.3.0-dev	HSD-004	add	SafeAutonomyCBF.SampledData.PreservesHOCBF.of_sign	11436638892100897745	沿保持轨迹建立逐段比较条件
+v0.3.0-dev	HSD-005	add	SafeAutonomyCBF.SampledData.PreservesHOCBF.of_chain	6127769066456212453	逐段复用既有 HOCBF 链
+v0.3.0-dev	HSD-006	add	SafeAutonomyCBF.SampledData.IsHeldExecution.safe_of_hocbf	13889484895566612182	HOCBF 保持执行的采样间安全
+v0.3.0-dev	HSD-007	add	SafeAutonomyCBF.SampledData.IsHeldExecution.safe_of_hocbf_margin	12327774321345192944	由采样裕度得到 HOCBF 安全
+v0.3.0-dev	HSD-008	add	SafeAutonomyCBF.SampledData.IsHeldExecution.solution_hold_project	3895644542745130764	保持增广决策时的原系统与辅助方程
+v0.3.0-dev	HSD-009	add	SafeAutonomyCBF.SampledData.IsHeldExecution.safe_of_ihocbf	3639264895691247886	iHOCBF 主链与辅助链联合采样间安全
+v0.3.0-dev	HSD-010	add	SafeAutonomyCBF.SampledData.IsHeldExecution.safe_of_ihocbf_margin	2797469468090097707	主行与双侧辅助行分别预留裕度
+v0.3.0-dev	HSD-011	add	SafeAutonomyCBF.SampledData.IsHeldExecution.project_safe	5789691830393513834	增广保持执行的输出安全与原输入合法性

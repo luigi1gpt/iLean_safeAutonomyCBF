@@ -10,21 +10,19 @@
 
 定理索引按研究问题组织，可按中英文名称、稳定编号或 Lean 声明名检索。常用入口包括[定理 2.1 的状态反馈版](docs/TheoremIndex.md#cbf-001)、[定理 2.2 的状态反馈版](docs/TheoremIndex.md#clf-001)和[交集不变性](docs/TheoremIndex.md#inv-002)。
 
-## 当前进度 · 第 3.4 节多输入系统与积分型 HOCBF
+## 当前进度 · 第 3.5 节高阶 QP、采样间安全与机器人控制
 
-**第 3 章已验收 [6 / 7 项](docs/BookMap.md#step-8)。** [定义 3.4](ILeanSafeAutonomyCBF/Dynamics/ChannelDegree.lean)逐通道记录相对阶。[定义 3.5](ILeanSafeAutonomyCBF/HOCBF/Integral.lean)在增广动力学上使用全导数递推，并把原输入的上下界纳入实际决策。[定理 3.3 的条件版](ILeanSafeAutonomyCBF/HOCBF/IntegralSafety.lean)分别证明增广交集不变、原系统轨迹安全和输入合法性。
+**第 3 章的 [7 / 7 项路线任务](docs/BookMap.md#step-8)已完成。** 新增 [HOCBF-QP 和 iHOCBF-QP](ILeanSafeAutonomyCBF/Synthesis/HOCBFQP.lean)、[最优解存在与唯一性](ILeanSafeAutonomyCBF/Synthesis/HOCBFQPGeometry.lean)和[保持区间安全判据](ILeanSafeAutonomyCBF/Synthesis/HeldSafety.lean)。第 3 章成果尚未发布，稳定基线仍为 `v0.2.0`。本次工作止于第 3.5 节。
 
-**同一个决策在两种公式下会得到相反的判断。** 对例 3.3、3.4，原书式 (3.14)、(3.20) 与完整三阶导数相差 $u_2 L_{g_2}L_f^2 b$。[反例四十一](Tests/Counterexamples/Unicycle.lean)的三层初值分别为 $2,2.6,2.128$。在同一时刻，决策 $(u_1,ν)=(0,0)$ 通过印刷式，未通过递推式。
+| 需要核对的问题 | Lean 验证结果 |
+| --- | --- |
+| 静止起步时，转向能直接影响避障行吗？ | [原书初值](Examples/Robot.lean)处的转向系数为零，驱动力或其变化率仍有效。[另一边界点](Tests/Robot.lean)上两套 QP 仍可行，整行控制系数却都消失。 |
+| 如何选择增广控制代价？ | [反例四十五](docs/Assumptions.md#robot-objective)区分当前力、力变化率和整段真实输入能量。在同一可行集上，三者可给出不同的最优解集。终端距离也会改变轨迹的优劣。 |
+| 每次更新时都取到最优解，能保证连续安全吗？ | [反例四十四](docs/Assumptions.md#held-hocbf)在每个采样点都满足两层条件且取到最优解，首段中点却越界。[反例四十六](docs/Assumptions.md#auxiliary-qp)说明增广主行也不能替代辅助输入界。 |
 
-| 印刷式 | 遗漏项 | 完整递推 |
-| ---: | ---: | ---: |
-| $881/3125$ | $-64/125$ | $-719/3125$ |
+[ACC 首次更新](Examples/ACCHeldQP.lean)验证线性与二次增益的共同最优决策及首段安全。[机器人保持段](Examples/RobotHold.lean)给出 0.1 秒真实运动的解析证明，涵盖避障、速度、角速度和物理输入界。完整避障到达与图 3.2–3.3 的数值复现不在已证范围内。
 
-[反例四十二](docs/Assumptions.md#ihocbf-box)检验高阶辅助初值，[反例四十三](docs/Assumptions.md#ihocbf-lift)检验原系统解能否提升到增广系统。三者针对不同的推断。[混合阶次正例](Tests/IntegralBarrier.lean)给出完整证书和显式安全解。[独轮车安全性](Examples/UnicycleSafety.lean)采用沿解证明，处理了圆心处的不可微性。
-
-[使用 iHOCBF](docs/LibraryUsage.md#ihocbf) · [推导与三个反例](docs/Assumptions.md#ihocbf) · [模块依赖](docs/Architecture.md#ihocbf) · [上一阶段 ACC 案例](docs/LibraryUsage.md#acc)
-
-第 3 章成果尚未发布，`v0.2.0` 仍是第 2 章的稳定基线。当前工作止于注 3.4、式 (3.21)。
+[调用高阶 QP](docs/LibraryUsage.md#hocbf-qp) · [数学条件与反例](docs/Assumptions.md#hocbf-qp) · [模块依赖](docs/Architecture.md#hocbf-qp) · [第 3.4 节导数审查](docs/Assumptions.md#ihocbf-derivative)
 
 <a id="chapter2-review"></a>
 
@@ -56,16 +54,16 @@ rev = "v0.2.0"
 
 ## 形式化路线
 
-全书路线已完成前 **7 / 15** 项，对应第 2 章的 **19 / 19** 个验收任务。原书逐式覆盖另见[范围决定](docs/Chapter2Coverage.md#decisions)。全书路线和审查整改分别计数，整改不改变既有路线编号。
+全书路线已完成前 **8 / 15** 项，对应第 2 章的 **19 / 19** 个验收任务和第 3 章的 **7 / 7** 个验收任务。原书逐式覆盖另见[范围决定](docs/Chapter2Coverage.md#decisions)。全书路线和审查整改分别计数，整改不改变既有路线编号。
 
 <details>
 <summary>展开全书路线。表内“下一步”指首个未完成的理论主题。第 3 章按验收项计数。</summary>
 
 <!-- roadmap:start -->
 
-**已完成 7 / 15 项**　每项对应表中一行，按验收清单计数。
+**已完成 8 / 15 项**　每项对应表中一行，按验收清单计数。
 
-**下一步**　[第 8 项 · 高阶控制障碍函数 HOCBF](docs/BookMap.md#step-8)　组合 HOCBF 与逐点 QP，给出保持区间内仍满足高阶条件的充分假设，并用 §3.5 机器人例子检验。
+**下一步**　[第 9 项 · 可行性保证](docs/BookMap.md#step-9)　定理 4.1 与推论 4.1。对输入盒证明单条仿射约束的裕度，分别核验零罚权和正罚权。
 
 | 阶段 | 理论内容 | 对应原书 | 当前进度 |
 | --- | --- | --- | --- |
@@ -76,8 +74,8 @@ rev = "v0.2.0"
 | 5 | [控制 Lyapunov 函数 CLF](docs/BookMap.md#step-5) | 定义 2.4 | ✅ 已形式化 |
 | 6 | [CLF 与指数稳定性](docs/BookMap.md#step-6) | 定理 2.2 | ✅ 已证明 |
 | 7 | [CBF–CLF–QP](docs/BookMap.md#step-7) | 第 2.5 节 | ✅ 已完成 |
-| 8 | [高阶控制障碍函数 HOCBF](docs/BookMap.md#step-8) | 第 3 章 | 🟡 进行中 6/7 |
-| 9 | [可行性保证](docs/BookMap.md#step-9) | 第 4 章 | 待开展 0/3 |
+| 8 | [高阶控制障碍函数 HOCBF](docs/BookMap.md#step-8) | 第 3 章 | ✅ 已完成 |
+| 9 | [可行性保证](docs/BookMap.md#step-9) | 第 4 章 | ▶️ 下一步 0/3 |
 | 9a | [学习与可行域认证](docs/BookMap.md#step-9a) | 第 5 章 | 待开展 0/2 |
 | 10 | [自适应控制障碍函数 AdaCBF](docs/BookMap.md#step-10) | 第 6 章 | 待开展 0/3 |
 | 11 | [未知动力学与事件触发](docs/BookMap.md#step-11) | 第 7 章 | 待开展 0/3 |
@@ -115,9 +113,9 @@ rev = "v0.2.0"
 
 ## 理论库结构
 
-[完整架构设计方案](docs/Architecture.md)说明模块依赖和七阶段路线。开发工作区主库收录 64 个专题模块、276 条公开定理与引理，测试累计覆盖 43 个编号反例。式 (2.20) 的有限时域安全性与[采样执行](docs/Architecture.md#sampled)共用[任意起点的区间安全判据](docs/TheoremIndex.md#cbf-006)。式 (2.21) 的逐点最优性、[连续反馈下的跟踪](docs/Architecture.md#relaxed)和保持期间的安全性各有独立条件。
+[完整架构设计方案](docs/Architecture.md)说明模块依赖和七阶段路线。开发工作区主库收录 67 个专题模块、309 条公开定理与引理，测试累计覆盖 46 个编号反例。式 (2.20) 的有限时域安全性与[采样执行](docs/Architecture.md#sampled)共用[任意起点的区间安全判据](docs/TheoremIndex.md#cbf-006)。式 (2.21) 的逐点最优性、[连续反馈下的跟踪](docs/Architecture.md#relaxed)和保持期间的安全性各有独立条件。
 
-使用 `import ILeanSafeAutonomyCBF` 即可访问主库的全部公开声明，命名空间为 `SafeAutonomyCBF`。[总入口](ILeanSafeAutonomyCBF.lean)在开发工作区直接公开导入以下十八个模块，也可按需单独导入。
+使用 `import ILeanSafeAutonomyCBF` 即可访问主库的全部公开声明，命名空间为 `SafeAutonomyCBF`。[总入口](ILeanSafeAutonomyCBF.lean)在开发工作区直接公开导入以下二十一个模块，也可按需单独导入。
 
 ```lean
 import ILeanSafeAutonomyCBF.CBF.ForwardInvariance
@@ -138,6 +136,9 @@ import ILeanSafeAutonomyCBF.OptimalControl.PiecewiseCost
 import ILeanSafeAutonomyCBF.Synthesis.CBFQP
 import ILeanSafeAutonomyCBF.Synthesis.FeedbackTracking
 import ILeanSafeAutonomyCBF.Synthesis.HeldCBF
+import ILeanSafeAutonomyCBF.Synthesis.HeldSafety
+import ILeanSafeAutonomyCBF.Synthesis.HOCBFQP
+import ILeanSafeAutonomyCBF.Synthesis.HOCBFQPGeometry
 ```
 
 **旧代码迁移**　库根目录下的六个转发模块已删除。若原来直接导入 `ILeanSafeAutonomyCBF` 下的 `Basic`、`ClosedLoop`、`Invariance`、`CLF`、`Theorem21` 或 `Theorem22`，可将这些导入合并为 `import ILeanSafeAutonomyCBF`。原有定义和定理的名称、类型和调用方式保持不变。
@@ -188,6 +189,9 @@ lean --run scripts/Roadmap.lean --check
 
 | 想核对的内容 | 可运行的文件 |
 | --- | --- |
+| 两类高阶 QP 如何建模 | [普通与增广接口](Tests/HOCBFQP.lean)检验软行、输入重构及有限 QP 表示。[遗漏辅助行](Tests/Counterexamples/HOCBFQP.lean)检验联合约束。 |
+| 采样间能否保持安全 | [增广保持](Tests/HeldSafety.lean)、[ACC 首段](Tests/ACCHeldQP.lean)和[采样点最优仍会越界](Tests/Counterexamples/HeldHOCBF.lean)。 |
+| 机器人一定会停下吗 | [转向与退化](Tests/Robot.lean)给出非零最优转向见证。[代价反例](Tests/Counterexamples/RobotObjective.lean)说明等待可以逐点最优，同时存在原书代价更低的运动方案。 |
 | 例 3.2 的二次增益如何保号 | [标量及两级比较测试](Tests/QuadraticComparison.lean)和[ACC 区间结论](Tests/ACCSafety.lean)检验比较原理与原书输入集。 |
 | 初始条件能否推出 ACC 输入可行 | [原书初值及边界例](Tests/ACC.lean)、[两种增益的反例](Tests/Counterexamples/ACC.lean)和[可行的连续轨迹](Tests/ACCTrajectory.lean)分别检验三类结论。 |
 | 定理 3.2 的哪些版本成立 | [时变相对阶](Tests/TimeVaryingRelativeDegree.lean)、[公开接口测试](Tests/HOCBF.lean)和[双积分器正例](Tests/HOCBFDoubleIntegrator.lean)核对沿解导数、输入选择及自治不变性。 |
@@ -245,6 +249,8 @@ lean --run scripts/Roadmap.lean --check
 | 有限分段 OCP | `PiecewiseAdmissible`、`PiecewiseFeasible`、`MatchingVelocities`、`cost_eq_sum`、`cbfCost_eq_sum` | [分段模型](ILeanSafeAutonomyCBF/OptimalControl/Piecewise.lean) · [经典解转换](ILeanSafeAutonomyCBF/OptimalControl/PiecewiseClassical.lean) · [代价](ILeanSafeAutonomyCBF/OptimalControl/PiecewiseCost.lean) |
 | 采样、零阶保持和分段解 | `Schedule.hold`、`IsSampledFeedback`、`IsHeldExecution`、`IsExecution.safe_of_invariant` | [SampledData/Schedule](ILeanSafeAutonomyCBF/SampledData/Schedule.lean) · [SampledData/IntervalSafety](ILeanSafeAutonomyCBF/SampledData/IntervalSafety.lean) |
 | 保持期间的安全判据 | `IsHeldExecution.safe_of_cbf`、`IsHeldExecution.safe_of_margin` | [Synthesis/HeldCBF](ILeanSafeAutonomyCBF/Synthesis/HeldCBF.lean) |
+| 第 3.5 节 · 高阶逐点控制 | `hocbfQP`、`ihocbfQP`、`BarrierQP.hasUniqueOptimum` | [逐点约束](ILeanSafeAutonomyCBF/Synthesis/HOCBFQP.lean) · [优化条件](ILeanSafeAutonomyCBF/Synthesis/HOCBFQPGeometry.lean) |
+| 第 3.5 节 · 保持段安全 | `HasHoldMargin`、`safe_of_hocbf_margin`、`safe_of_ihocbf_margin`、`project_safe` | [保持执行](ILeanSafeAutonomyCBF/Synthesis/HeldSafety.lean) · [下游用法](docs/LibraryUsage.md#hocbf-qp) |
 
 ### 定义中的约定
 
