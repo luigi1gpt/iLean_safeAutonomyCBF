@@ -2,7 +2,13 @@
 
 ## 未发布
 
-以 `v0.2.0` 为稳定基线，开发工作区累计新增 11 个专题模块、80 条公开定理与引理及 8 个编号反例。保留第 2 章的接口、工具链与版本标签。
+以 `v0.2.0` 为稳定基线，开发工作区累计新增 14 个专题模块、90 条公开定理与引理及 10 个编号反例。保留第 2 章的接口、工具链与版本标签。
+
+### 第 3 章 · 例 2.1、例 3.1–3.2 与第 3.3 节 ACC
+
+- 新增[二次增益比较](ILeanSafeAutonomyCBF/Foundations/QuadraticComparison.lean)、[有界标量输入](ILeanSafeAutonomyCBF/Constraints/ScalarBounds.lean)与[沿解高阶安全性](ILeanSafeAutonomyCBF/HOCBF/AlongSolution.lean)。登记 FND-014 至 FND-017、CON-016 至 CON-018 和 HOCBF-035 至 HOCBF-037。
+- 形式化[车辆模型和式 (3.10)](Examples/AdaptiveCruiseControl.lean)，证明[输入可行性充要条件](Examples/ACCFeasibility.lean)及[两类增益的安全性](Examples/ACCSafety.lean)。[原书初值](Tests/ACC.lean)允许整个输入区间，[反例三十九、四十](docs/Assumptions.md#acc-feasibility)均严格满足两层初始条件但无可行控制。
+- 验证[从原书初值出发的连续反馈和全局解](Tests/ACCTrajectory.lean)，区分[速度跟踪、长期安全和有限时域代价](Examples/ACCTracking.lean)。更新[使用示例](docs/LibraryUsage.md#acc)和[形式化路线](docs/BookMap.md#step-8)，第 3 章累计完成 5/7 项。
 
 ### 第 3 章 · 定义 3.3 与定理 3.2
 

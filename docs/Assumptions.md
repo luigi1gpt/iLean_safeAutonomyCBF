@@ -4,7 +4,7 @@
 
 使用定理前，先对照这里的量词、输入集和解的时间域，再核对链接中的 Lean 声明。页码按[原书清单](BookMap.md)计，PDF 从封面起算。反例检验特定的弱化或推广，不能据此断言原书在所有解释下都有误。
 
-[式 (2.6) 与反例二十、二十一](#nagumo) · [式 (2.11) 的状态域与反例二十二、二十三](#state-domain) · [有限分段 OCP 与反例二十四](#piecewise) · [松弛估计的时间方向与反例二十五](#time-order) · [式 (2.9)–(2.10) 与反例二十六、二十七](#violation) · [输入极值与反例二十八、二十九](#attainment) · [逐点唯一性与反例三十](#jumping-feedback) · [相对阶与反例三十一至三十三](#relative-degree) · [HOBF、定理 3.1 与反例三十四至三十六](#hobf) · [HOCBF、定理 3.2 与反例三十七、三十八](#hocbf)
+[式 (2.6) 与反例二十、二十一](#nagumo) · [式 (2.11) 的状态域与反例二十二、二十三](#state-domain) · [有限分段 OCP 与反例二十四](#piecewise) · [松弛估计的时间方向与反例二十五](#time-order) · [式 (2.9)–(2.10) 与反例二十六、二十七](#violation) · [输入极值与反例二十八、二十九](#attainment) · [逐点唯一性与反例三十](#jumping-feedback) · [相对阶与反例三十一至三十三](#relative-degree) · [HOBF、定理 3.1 与反例三十四至三十六](#hobf) · [HOCBF、定理 3.2 与反例三十七、三十八](#hocbf) · [ACC 比较证明](#acc) · [反例三十九、四十](#acc-feasibility) · [连续时间正例](#acc-trajectory) · [速度目标](#acc-tracking)
 
 ## 定义与项目约定
 
@@ -18,6 +18,7 @@
 | 定义 3.1（20 / 37） | [`S.HasRelativeDegreeOn b D m`](#relative-degree) | $D$ 非空，$m$ 为正。所用漂移项逐点可微，输入系数在第 $m$ 阶首次非零。识别实际的多阶导数还要核对轨迹范围和时间集。 |
 | 定义 3.2（20 / 37） | [`IsHOBFWith F b α m a`](#hobf) | $m>0$，输出与各层按需可微。对同一组增益构造时变交集，式 (3.5) 只要求在交集内成立。定理 3.1 另需核对切触或其他充分条件。 |
 | 定义 3.3（21 / 38） | [`IsBookHOCBFWith` 与 `IsHOCBFWith`](#hocbf) | 核对含时相对阶、各层输入系数、增益及所需导数。式 (3.6) 分别取纯导数时须检查混合项。定理 3.2（22 / 39）还需验证实际控制沿解的条件。 |
+| 例 2.1、例 3.1–3.2 及第 3.3 节（9、19、22–23 / 26、36、39–40） | [ACC](#acc) | 前车恒速、正安全距离。区分两层初值、实际加速度界与给定闭环解全程满足的条件，核对二次增益的使用范围。 |
 
 <a id="class-k-zero"></a>
 
@@ -1180,6 +1181,138 @@ $$
 这时 $m=1$，$P_1=R_1=-u_1$。每个允许输入都满足 $u_1>0$，但 $(s,1/s)\in U$ 对每个 $s>0$ 成立。令 $s\downarrow0$ 可得两种上确界均为零。[`Unattained.hocbf_unattained`](../Tests/Counterexamples/Unattained.lean#L174) 验证两种定义都成立，两种实际输入集却都为空。该例检验从上确界到实际选择的推断，未提供满足控制条件的轨迹。
 
 若 $U$ 紧，末级值对输入连续，可用[印刷式](../ILeanSafeAutonomyCBF/HOCBF/Book.lean#L78)或[递推式](../ILeanSafeAutonomyCBF/HOCBF/Basic.lean#L109)的 `exists_isMaxOn` 在指定的交集点取得允许输入。这一逐点存在性仍没有给出跨状态的 Lipschitz 选择或闭环全局解。
+
+<a id="acc"></a>
+
+## 第 3.3 节 · 自适应巡航控制
+
+**三个问题应分开检验。** 给定状态属于高阶交集，表示距离及第一层初始条件成立。在这个状态下是否存在允许的加速度，还要检查[输入区间](#acc-feasibility)。要把安全结论延续到未来，还要对实际闭环解验证控制条件。对原书初始状态，本库给出[一条从初值出发的全局解](#acc-trajectory)。对其他初始状态，[线性反例](#acc-linear-exit)和[二次反例](#acc-quadratic-exit)分别否定由高阶初值直接推断点态可行性。
+
+### 原书模型与式 (3.10)
+
+| 原书位置（印刷页 / PDF 页） | 形式化内容 |
+| --- | --- |
+| 例 2.1，式 (2.8)（9 / 26） | [动力学](../Examples/AdaptiveCruiseControl.lean#L59)按 $x=(v,z)$ 排列，自车速度为 $v$，与前车的纵向距离为 $z$，前车保持恒定速度 $v_p$。令 $\dot v=u$、$\dot z=v_p-v$。 |
+| 例 3.1，式 (3.1)–(3.2)（19 / 36） | [安全集](../Examples/AdaptiveCruiseControl.lean#L64)由 $b=z-\delta\ge0$ 描述。第 2 章中的最小距离 $l_0$ 在这里记作 $\delta$。取恒等增益时，[一阶式](../Examples/AdaptiveCruiseControl.lean#L90)为 $v_p-v+b\ge0$。 |
+| 例 3.2，式 (3.10)（22 / 39） | [相对阶为 2](../Examples/AdaptiveCruiseControl.lean#L101)。两层都取 $\alpha(r)=r^2$。[展开等式](../Examples/AdaptiveCruiseControl.lean#L241)对所有状态和输入成立。 |
+| 第 3.3 节，图 3.1（23 / 40） | 按该节的加权递推，线性增益取 $p=1$，二次增益取 $p=0.02$。检验图中两层约束的数学含义、初值及输入限制。书中步长 $\Delta t=0.1$ 作为参数登记，未据此推断采样间安全。 |
+
+系统在环境平面 $\mathbb R^2$ 上定义，便于使用环境导数。物理速度正值另行核对。记 $w=v_p-v$。由[间距导数](../Examples/AdaptiveCruiseControl.lean#L128)和[相对速度导数](../Examples/AdaptiveCruiseControl.lean#L135)可得 $\dot b=w$、$\dot w=-u$。因 $L_g b=0$，任何加速度对式 (3.2) 左侧的即时值都没有影响，[一阶边界正则性失败](../Examples/AdaptiveCruiseControl.lean#L96)。又因 $L_gL_f b=-1$，加速度在下一层出现。固定前车速度是此处的关键假设。
+
+例 3.2 中 $\psi_1=w+b^2$。由 $\dot\psi_1=-u+2bw$ 得
+
+$$
+\psi_2=-u+2bw+(w+b^2)^2=-u+2bw+w^2+2b^2w+b^4.
+$$
+
+这里障碍函数不显含时间，[印刷式和全导数递推值相同](../Examples/AdaptiveCruiseControl.lean#L179)。第 3.3 节把权重放在每一级增益之前，因此平方项为 $p(w+p b^2)^2$。直接把式 (3.10) 整体乘 $p$ 会改变系数。
+
+<a id="acc-comparison"></a>
+
+### 二次增益的比较证明
+
+对 $p>0$，$r\mapsto pr^2$ 在任意 $[0,D)$、$D>0$ 上满足[普通 K 类条件](TheoremIndex.md#fnd-014)，Lipschitz 常数可取 $2pD$。它在非负半轴上[没有统一 Lipschitz 常数](TheoremIndex.md#fnd-015)，并且负值处[严格为正](TheoremIndex.md#fnd-016)。全平面上的 $b=z-\delta$ 又没有有限上界，故 [ACC 二次增益无法满足现有全域递推链证书](../Examples/ACCSafety.lean#L27)。此处没有改动定义 2.1 或原有 HOCBF 证书，也没有在负半轴改写原多项式。
+
+[标量比较引理](../ILeanSafeAutonomyCBF/Foundations/QuadraticComparison.lean#L58)用以下方式绕开全域要求。设 $y(a)\ge0$，已给定闭区间 $[a,d]$ 上的域内导数，且 $\dot y+p y^2\ge0$。
+
+1. 可微性给出连续性，故 $p y$ 在该紧区间有下界 $c$。
+2. 当 $y<0$ 时，$c\le p y$ 乘以 $y$ 后不等号反向，得到 $\dot y+c y\ge\dot y+p y^2\ge0$。
+3. 令 $W(t)=e^{ct}y(t)$。在 $W<0$ 处有 $\dot W=e^{ct}(\dot y+c y)\ge0$。由已有的[非负性引理](../ILeanSafeAutonomyCBF/Foundations/Nonnegative.lean#L18)，$W$ 全段非负，因而 $y$ 全段非负。
+
+比较结论本身对任意实常数 $p$ 成立。将它应用于 $\psi_1$ 和 $b$，先用实际输入给出的 $\dot\psi_1+p\psi_1^2\ge0$ 得 $\psi_1\ge0$，再用 $\dot b+p b^2=\psi_1$ 得 $b\ge0$。两步都需要对应的非负初值。[一般阶版本](TheoremIndex.md#hocbf-037)允许各层有不同的系数。
+
+| 结论 | 使用范围 |
+| --- | --- |
+| [线性区间版](../Examples/ACCSafety.lean#L51)与[二次区间版](../Examples/ACCSafety.lean#L63) | 给定任意有限闭区间上的解、两层初值和全段实际输入条件。线性证明使用正增益。 |
+| [线性半轴版](../Examples/ACCSafety.lean#L74)与[二次半轴版](../Examples/ACCSafety.lean#L87) | 对每个 $t\ge a$ 在 $[a,t]$ 上应用区间版，从而得到交集成员条件与 $z(t)\ge\delta$。 |
+| [原书二次输入集的调用](../Tests/ACCSafety.lean#L41) | 从书中给定状态出发，用印刷式允许输入集完成区间证明。 |
+
+此处仅在轨迹上检验递推层可微性和低阶输入系数消失。证明没有把未来状态仍在交集内当作前提。也不能从初值点的输入非空推出整段都有可行控制。
+
+<a id="acc-feasibility"></a>
+
+### ACC 在给定状态下的联合可行性
+
+原书第 3.3 节（印刷第 23 页，PDF 第 40 页）给出加速度界。记 $x=(v,z)$、$b=z-\delta$、$w=v_p-v$。设输入区间 $U=[\ell,h]$，两层增益使用相同的 $p>0$。此处安全距离不显含时间，印刷式与递推式都给出 $\psi_2=B(x)-u$。对应的上界为
+
+| 增益 | 第一层 $\psi_1$ | 仅由高阶约束得到的加速度上界 $B(x)$ |
+| --- | --- | --- |
+| [线性](../Examples/AdaptiveCruiseControl.lean#L50) | $w+pb$ | $2pw+p^2 b$ |
+| [二次](../Examples/AdaptiveCruiseControl.lean#L54) | $w+pb^2$ | $2pbw+p(w+pb^2)^2$ |
+
+**充要条件。** 共同输入集及其非空判据为
+
+$$
+K(x)=[\ell,\min\{h,B(x)\}],\qquad
+K(x)\ne\varnothing\iff \ell\le h\ \land\ \ell\le B(x).
+$$
+
+任一共同输入均不低于 $\ell$，且同时不高于 $h$ 和 $B(x)$。反过来，两项比较都成立时取 $u=\ell$ 即可。这个证明也覆盖区间端点相等的情形。若 $\ell>h$，输入区间本身为空。若 $\ell\le h$，则[上确界在下端点取到](../ILeanSafeAutonomyCBF/Constraints/ScalarBounds.lean#L43)，其值为 $B(x)-\ell$。
+
+| 核对对象 | 线性增益 | 二次增益 |
+| --- | --- | --- |
+| 高阶交集 | [两层条件](../Examples/ACCFeasibility.lean#L59) | [两层条件](../Examples/ACCFeasibility.lean#L64) |
+| 输入区间 | [递推式](../Examples/ACCFeasibility.lean#L70)、[印刷式](../Examples/ACCFeasibility.lean#L75) | [递推式](../Examples/ACCFeasibility.lean#L94)、[印刷式](../Examples/ACCFeasibility.lean#L99) |
+| 是否存在共同输入 | [充要条件](../Examples/ACCFeasibility.lean#L81)、[第 2 章接口](../Examples/ACCFeasibility.lean#L87) | [充要条件](../Examples/ACCFeasibility.lean#L105)、[第 2 章接口](../Examples/ACCFeasibility.lean#L111) |
+
+**原书初值。** [给定参数](../Examples/ACCFeasibility.lean#L22)为 $v_p=13.89$、$\delta=10$、$(v,z)=(20,100)$ 和 $\ell=-0.4g,\ h=0.4g,\ g=9.81$。Lean 用精确实数验证 [$0.4g=3.924,\ b=90,\ w=-6.11$](../Tests/ACC.lean#L21)。各列数值均为精确值。
+
+| 选取的增益 | $\psi_1$ | $B(x)$ | $K(x)$ |
+| --- | ---: | ---: | --- |
+| [线性，$p=1$](../Tests/ACC.lean#L26) | $83.89$ | $77.78$ | $[-3.924,3.924]$ |
+| [二次，$p=0.02$](../Tests/ACC.lean#L34) | $155.89$ | $464.037842$ | $[-3.924,3.924]$ |
+
+两种增益在该初值下都允许[整个输入区间](../Tests/ACC.lean#L43)，包括[零输入](../Tests/ACC.lean#L59)。此外，[线性边界正例](../Tests/ACC.lean#L74)取 $(v,z)=(17.89,14.076)$，得到 $b=4.076$、$w=-4$、$\psi_1=0.076$。此时 $B(x)=\ell$，共同输入集恰好为 $\{-3.924\}$。以上结论只涉及所给状态处的距离约束和加速度限制，后续时刻的可行性须另行证明。
+
+<a id="acc-linear-exit"></a>
+
+### 反例三十九 · 线性增益下两层初值严格为正，输入集为空
+
+保留原书前车速度、安全距离和加速度界，取 $p=1$，将初值改为 $(v,z)=(18.89,16)$。此时 $b=6$、$w=-5$，所以 $\psi_1=-5+6=1$。尽管两层初值都严格为正，控制必须满足
+
+$$
+u\le B(x)=2(-5)+6=-4.
+$$
+
+实际下界为 $\ell=-3.924$，因此 $K(x)=\varnothing$。[线性反例](../Tests/Counterexamples/ACC.lean#L62)验证两种公式的上确界均为 $-4-(-3.924)=-0.076<0$。
+
+<a id="acc-quadratic-exit"></a>
+
+### 反例四十 · 二次增益下两层初值严格为正，输入集为空
+
+取 $p=0.02$，将初值改为 $(v,z)=(20.89,30)$，其他物理参数仍与原书相同。此时 $b=20$、$w=-7$，所以 $\psi_1=-7+0.02\cdot20^2=1$。控制必须满足
+
+$$
+u\le B(x)=2\cdot0.02\cdot20\cdot(-7)+0.02\cdot1^2=-5.58.
+$$
+
+故 $K(x)=\varnothing$。[二次反例](../Tests/Counterexamples/ACC.lean#L89)验证两种公式的上确界均为 $-5.58-(-3.924)=-1.656<0$。该矛盾直接来自输入限制，与二次增益能否满足全域正则性假设无关。
+
+**反例的范围。** 两个反例都[否定了对应固定增益的全交集证书](../Tests/Counterexamples/ACC.lean#L26)。只要交集内存在一个点使上确界严格为负，定义 3.3 要求的逐点上确界条件就不成立。这些证明没有排除更换增益或限制状态域后的可行性，也没有断言原书初值出发的轨迹会到达上述两个状态。
+
+<a id="acc-trajectory"></a>
+
+### 从原书初值出发的连续时间正例
+
+为验证上述沿解条件确实可以同时满足，项目独立选取反馈 $k(t,v,z)=(13.89-v)/2$。这是对安全定理的应用，原书 QP 的最优性和图 3.1 的数值复现不在本次证明范围。以 $t_0=0$ 为时间原点，记 $E(t)=e^{-t/2}$，取
+
+$$
+v(t)=13.89+6.11E(t),\qquad z(t)=100-12.22(1-E(t)),\qquad u(t)=-3.055E(t).
+$$
+
+Lean 验证了[反馈 Lipschitz 性](../Tests/ACCTrajectory.lean#L33)、[初值](../Tests/ACCTrajectory.lean#L44)及[闭环方程](../Tests/ACCTrajectory.lean#L55)。对每个 $t\ge0$，均有[正速度且低于目标速度](../Tests/ACCTrajectory.lean#L71)、[允许的加速度](../Tests/ACCTrajectory.lean#L76)以及[间距余量 $77.78\le b(t)\le90$](../Tests/ACCTrajectory.lean#L83)。下界是相对最小距离 $10$ 米的余量。实际车距至少为 $87.78$ 米。
+
+[线性输入条件](../Tests/ACCTrajectory.lean#L92)与[二次输入条件](../Tests/ACCTrajectory.lean#L101)沿这条解全程成立，故两套增益给出的[交集同时保持](../Tests/ACCTrajectory.lean#L117)。反例三十九、四十更换了初始状态，与本条正例相容。
+
+<a id="acc-tracking"></a>
+
+### 速度目标与代价的适用范围
+
+第 3.3 节取 $v_d=24$，速度误差 $V=(v-v_d)^2$ 的初值为 $16$。[沿解导数](../Examples/ACCTracking.lean#L42)是 $2(v-v_d)u$。在 $(v_d,1)$ 点，$V=0$ 而完整状态非零，故[无法满足定义 2.4 对完整状态的正二次下界](../Examples/ACCTracking.lean#L53)。这不影响将它作为速度跟踪量使用。
+
+**长期安全对速度的限制。** [速度极限定理](../Examples/ACCTracking.lean#L120)表明，若始终保持最小间距且自车速度有极限，极限不能超过前车恒定速度。否则可以在两速度间取 $m$，使充分晚时 $v(t)\ge m>v_p$，于是 $b(t)+(m-v_p)t$ 单调不增，与 $b(t)\ge0$ 矛盾。代入原书参数，[无限时域安全与速度收敛到 24 不能同时成立](../Tests/ACCSafety.lean#L74)。该结论允许有限时域内将 24 作为期望速度，也没有排除瞬间达到该值。
+
+对 $J(u)=\int_a^d u(t)^2\,dt$，已验证[有界可测输入的可积性](../Examples/ACCTracking.lean#L65)及[与第 2 章 OCP 目标的一致性](../Examples/ACCTracking.lean#L111)。时间平移为 $t=a+s$，时长取 $d-a>0$。由于终端权重为零，OCP 接口中的目标状态字段不影响此代价。这里检验的是目标函数及其定义域，未证明最优解存在或给出采样控制器。
 
 ## 更新规则
 

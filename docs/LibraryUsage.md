@@ -26,6 +26,7 @@
 | 控制输入首次显式出现在哪一阶输出导数中？ | 开发工作区的[定义 3.1](#relative-degree)给出指定状态集上的相对阶判据。[沿解公式](TheoremIndex.md#rd-012)可用于始终留在该集合中的轨迹段。 |
 | 给定向量场和高阶障碍函数，如何证明时变集合交保持不变？ | 开发工作区的[定义 3.2 与定理 3.1](#hobf)提供沿解和边界两种证明方法。只在交集内验证最高阶非负仍可能离开交集。 |
 | 怎样用 HOCBF 验证给定反馈的安全性？ | 开发工作区的[定义 3.3 与定理 3.2](#hocbf)区分全导数递推与式 (3.6) 的纯导数展开，提供带补充条件的前向不变性定理。 |
+| 自适应巡航控制中，如何检验加速度限制和高阶安全性？ | 开发工作区的 [ACC 案例](#acc)给出有界输入的联合可行性判据，以及二次增益下的沿解证明。 |
 | 能否直接验证 AdaCBF？ | 见[路线 10](BookMap.md#step-10)。现阶段可以复用已有基础定义与引理。 |
 
 最新验收状态见 [README 进度表](../README.md#形式化路线)，各个版本的量词、解的存在性和适用限制见[假设与反例记录](Assumptions.md)。下文用一个完整例子说明怎样把安全性、稳定性和解的存在性用于同一条闭环轨迹。
@@ -480,6 +481,45 @@ example {E U : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 若只能证明从交集内出发的每条解沿整个半轴满足输入条件，可改用 `hb.chain.forwardInvariant`。只在交集内检查反馈无法直接提供这一假设。上述接口均要求给出解，解的存在性需另证。
 
 [双积分器正例](../Tests/HOCBFDoubleIntegrator.lean)以 $b=q$ 和正线性增益 $k_1,k_2$ 验证式 (3.8)–(3.9)。此时 $\psi_1=v+k_1q$，两种展开都给出 $u+(k_1+k_2)v+k_1k_2q$。输入无限制时，取 $u=-(k_1+k_2)v-k_1k_2q$ 即可使该式处处为零。`HOCBFDoubleIntegrator.safe` 证明，若初始时刻 $q\ge 0$ 且 $v+k_1q\ge 0$，这两个不等式沿给定闭环解持续成立。
+
+<a id="acc"></a>
+
+### 自适应巡航控制的有界输入与沿解安全
+
+**使用开发版。** 第 3.3 节所用的新引理尚未收录于 `v0.2.0`。下游工程可按[本地路径依赖](#public-dependency)使用开发工作区。下面的代码仅导入主库。仓库中的 ACC 专用模型和算例由 `Checks` 构建，可在仓库根目录运行 `lake test` 验证，主库总入口不导出这些算例。
+
+| 验证步骤 | 在仓库中复核 |
+| --- | --- |
+| 建立系统与两组控制约束 | [车辆模型](../Examples/AdaptiveCruiseControl.lean)采用状态顺序 $(v,z)$。先用 $b=z-\delta$、$w=v_p-v$ 计算 $\psi_1$，再把二阶控制条件写为 $B(x)-u\ge0$。 |
+| 核对高阶初值及当前可行性 | [区间判据](../Examples/ACCFeasibility.lean)和[原书参数测试](../Tests/ACC.lean)分开验证 $b,\psi_1\ge0$ 与控制输入是否存在。[反例三十九、四十](Assumptions.md#acc-feasibility)说明前者不能推出后者。 |
+| 证明给定轨迹的连续时间安全性 | [沿解定理](../Examples/ACCSafety.lean)中的 `linear_safe` 和 `quadratic_safe` 分别处理两种增益。[显式轨迹](../Tests/ACCTrajectory.lean)用 $u=(v_p-v)/2$ 检验从原书初值出发时的实际输入。 |
+| 区分安全、速度跟踪与最优性 | [跟踪误差和加速度代价](../Examples/ACCTracking.lean)分别处理 $V=(v-v_d)^2$ 与 $J=\int_a^d u^2\,dt$。在恒速前车模型中，若要求无限时域安全，则[极限车速不能超过前车速度](Assumptions.md#acc-tracking)。安全本身不保证最小化代价。 |
+
+**在其他模型中复用。** 第一个例子把实际控制约束 `score` 化为加速度上界，得到与上下限联合可行的充要条件。第二个例子取 $y=\psi_1$，将二次增益的比较引理使用两次。先由末级不等式证明 $y\ge0$，再利用 $b'+pb^2=y$ 证明 $b\ge0$。在 ACC 中 $p=0.02$，比较引理本身对任意实常数 $p$ 成立。
+
+```lean
+import ILeanSafeAutonomyCBF
+open Set SafeAutonomyCBF
+
+example {lo hi cap : ℝ} {score : ℝ → ℝ} (he : ∀ u, score u = cap - u) :
+    (∃ u ∈ Icc lo hi, 0 ≤ score u) ↔ lo ≤ hi ∧ lo ≤ cap := by
+  change {u ∈ Icc lo hi | 0 ≤ score u}.Nonempty ↔ _
+  rw [inputs_sub_nonneg_Icc he, nonempty_Icc, le_min_iff]
+
+example {a d p : ℝ} {b y db dy : ℝ → ℝ}
+    (hb : ∀ t ∈ Icc a d, HasDerivWithinAt b (db t) (Icc a d) t)
+    (hy : ∀ t ∈ Icc a d, HasDerivWithinAt y (dy t) (Icc a d) t)
+    (hb₀ : 0 ≤ b a) (hy₀ : 0 ≤ y a)
+    (hlink : ∀ t ∈ Icc a d, db t + p * (b t) ^ 2 = y t)
+    (htop : ∀ t ∈ Icc a d, 0 ≤ dy t + p * (y t) ^ 2) :
+    ∀ t ∈ Icc a d, 0 ≤ b t ∧ 0 ≤ y t := by
+  have h₁ := nonneg_of_quadratic_deriv hy hy₀ htop
+  have h₀ := nonneg_of_quadratic_deriv (p := p) hb hb₀
+    (fun t ht ↦ (h₁ t ht).trans_eq (hlink t ht).symm)
+  exact fun t ht ↦ ⟨h₀ t ht, h₁ t ht⟩
+```
+
+将两步连接起来时，须核对同一个实际输入在整段解上满足控制不等式和输入限制。第一步只在给定状态判断是否存在共同输入，不能保证后续时刻仍可行。已有闭环解、各层沿解可微及低阶输入系数为零的证明时，也可直接使用主库的 [`hocbf_mem_on_quadratic`](../ILeanSafeAutonomyCBF/HOCBF/AlongSolution.lean#L87) 处理任意阶二次递推。原书给出的 $0.1$ 秒采样间隔本身不足以推出采样间安全。
 
 <a id="research"></a>
 
