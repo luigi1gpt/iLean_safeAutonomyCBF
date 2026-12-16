@@ -24,6 +24,7 @@
 | 各状态都有唯一解，可以直接调用反馈安全定理吗？ | 检查实际控制律的局部 Lipschitz 性。参见[反馈定理的使用条件](#feedback)和[反例三十](Assumptions.md#jumping-feedback)。 |
 | 如何从逐点可行决策得到闭环安全和目标跟踪？ | [连续反馈示例](#feedback)用同一条轨迹说明各自所需条件。[反例十五](Assumptions.md#feedback)说明正松弛罚权和唯一最优性仍不足以保证收敛。 |
 | 控制输入首次显式出现在哪一阶输出导数中？ | 开发工作区的[定义 3.1](#relative-degree)给出指定状态集上的相对阶判据。[沿解公式](TheoremIndex.md#rd-012)可用于始终留在该集合中的轨迹段。 |
+| 给定向量场和高阶障碍函数，如何证明时变集合交保持不变？ | 开发工作区的[定义 3.2 与定理 3.1](#hobf)提供沿解和边界两种证明方法。只在交集内验证最高阶非负仍可能离开交集。 |
 | 能否直接验证 HOCBF 或 AdaCBF？ | 一般高阶与自适应定理仍在[路线 8](BookMap.md#step-8) 和[路线 10](BookMap.md#step-10)中。现阶段可以复用已有基础定义与引理。 |
 
 最新验收状态见 [README 进度表](../README.md#形式化路线)，各个版本的量词、解的存在性和适用限制见[假设与反例记录](Assumptions.md)。下文用一个完整例子说明怎样把安全性、稳定性和解的存在性用于同一条闭环轨迹。
@@ -398,6 +399,47 @@ example {E U : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 ```
 
 若只有 `x t ∈ D`，可调用 `hb.hasDerivWithinAt_leading hx ht` 并补上该点的成员证明，得到 $L_f b$ 沿解的一阶导数。将它认作 $b\circ x$ 的二阶导数还需要额外依据。[反例三十二](Assumptions.md#isolated-degree)中，这两个值分别为 $4$ 和 $8$。
+
+<a id="hobf"></a>
+
+### 从定义 3.2 证明时变集合交的前向不变性
+
+**本节使用开发工作区的接口，稳定标签 `v0.2.0` 不含这些声明。** 给定向量场 $F$ 和时变输出 $b$，用 [`IsHOBFWith F b α m a`](../ILeanSafeAutonomyCBF/HOCBF/HOBF.lean) 记录从时刻 $a$ 开始、阶数为 $m$ 的 HOBF 条件。若手中只有 `h : IsHOBF F b m a`，可用 `obtain ⟨α, hb⟩ := h` 取出增益。此后递推、集合交和初值检查须使用**同一组增益**。
+
+Lean 中的 `hobfPsi F b α i (t, z)` 表示 $\psi_i(z,t)$，`α i` 对应书中的 $\alpha_{i+1}$。初值属于 `hobfIntersection F b α m a`，即 $\psi_0,\ldots,\psi_{m-1}$ 在初始时刻都非负。二阶时，除了 $b\ge 0$，还要检查 $\psi_1\ge 0$。
+
+定理 3.1 的调用方式取决于能额外证明哪些条件。式 (3.5) 只给出交集内的 $\psi_m\ge 0$，单用这一条存在[反例](Assumptions.md#hobf)。
+
+| 手中已有的证据 | 适用的接口 |
+| --- | --- |
+| 从交集内出发的每条解沿整个半轴都满足 $\psi_m\ge 0$，且对每个 $i<m$ 和 $r<0$ 有 `α i r ≤ 0` | `hb.forwardInvariant_of_along`。若只掌握一段解，使用 `hb.mem_on`，仅需核对该段实际遇到的负值。 |
+| 对每个 $i<m-1$ 和 $r<0$ 有 `α i r ≤ 0`，且交集内 $\psi_{m-1}=0$ 时 $\psi_m>0$ | [严格充分条件](TheoremIndex.md#hobf-014)。只在最后一个受约束的层取零时要求严格正性。 |
+| 保留上一行的低层增益条件，允许 $\psi_{m-1}=\psi_m=0$ | 用[切触处的充要判据](TheoremIndex.md#hobf-013)。对从交集内出发的每条解，在交集内的每个此类接触时刻 $t$，证明存在 $u>t$ 使 $\psi_{m-1}$ 沿解在 $[t,u]$ 内保持非负。 |
+| 在全部增益对负值非正时，交集内每个两层同时为零的点都有未来时空邻域满足 $\psi_m\ge0$ | 用[邻域充分条件](TheoremIndex.md#hobf-015)，允许取等号并覆盖交集外的邻近状态。 |
+
+下面采用严格充分条件。先用 `ha` 验证所有初始层，再把交集不变性用于给定解 `hx`，最后取第零层得到原始约束。解的存在性需要另证。
+
+```lean
+import ILeanSafeAutonomyCBF
+open SafeAutonomyCBF
+
+example {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {F : ℝ × E → E} {b : ℝ × E → ℝ} {α : ℕ → ℝ → ℝ}
+    {m : ℕ} {a : ℝ} {x : ℝ → E}
+    (hb : IsHOBFWith F b α m a)
+    (hsign : ∀ i < m - 1, ∀ r < (0 : ℝ), α i r ≤ 0)
+    (hstrict : ∀ t ≥ a, ∀ z ∈ hobfIntersection F b α m t,
+      hobfPsi F b α (m - 1) (t, z) = 0 → 0 < hobfPsi F b α m (t, z))
+    (hx : IsSolutionFrom F x a)
+    (ha : ∀ i < m, 0 ≤ hobfPsi F b α i (a, x a)) :
+    ∀ t ≥ a, 0 ≤ b (t, x t) := by
+  have hmem : x a ∈ hobfIntersection F b α m a := mem_hobfIntersection_iff.mpr ha
+  have hinv := hb.forwardInvariant_of_strict hsign hstrict
+  intro t ht
+  exact hobf_nonneg_of_mem hb.pos (hinv x hx hmem t ht)
+```
+
+[两个二阶实例](../Tests/HOBF.lean)使用相同的 $b(t,z)=z-t$ 和恒等增益。对移动区间 $[t,t+1]$，只在上端点有 $\psi_1=0$，此时 $\psi_2=1$，可使用上述证明。对移动半直线 $[t,\infty)$，$\psi_1$ 与 $\psi_2$ 恒为零，仍能由切触判据证明前向不变性。
 
 <a id="research"></a>
 

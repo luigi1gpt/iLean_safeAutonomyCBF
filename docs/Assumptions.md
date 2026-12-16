@@ -4,7 +4,7 @@
 
 使用定理前，先对照这里的量词、输入集和解的时间域，再核对链接中的 Lean 声明。页码按[原书清单](BookMap.md)计，PDF 从封面起算。反例检验特定的弱化或推广，不能据此断言原书在所有解释下都有误。
 
-[式 (2.6) 与反例二十、二十一](#nagumo) · [式 (2.11) 的状态域与反例二十二、二十三](#state-domain) · [有限分段 OCP 与反例二十四](#piecewise) · [松弛估计的时间方向与反例二十五](#time-order) · [式 (2.9)–(2.10) 与反例二十六、二十七](#violation) · [输入极值与反例二十八、二十九](#attainment) · [逐点唯一性与反例三十](#jumping-feedback) · [相对阶与反例三十一至三十三](#relative-degree)
+[式 (2.6) 与反例二十、二十一](#nagumo) · [式 (2.11) 的状态域与反例二十二、二十三](#state-domain) · [有限分段 OCP 与反例二十四](#piecewise) · [松弛估计的时间方向与反例二十五](#time-order) · [式 (2.9)–(2.10) 与反例二十六、二十七](#violation) · [输入极值与反例二十八、二十九](#attainment) · [逐点唯一性与反例三十](#jumping-feedback) · [相对阶与反例三十一至三十三](#relative-degree) · [HOBF、定理 3.1 与反例三十四至三十六](#hobf)
 
 ## 定义与项目约定
 
@@ -16,6 +16,7 @@
 | 定义 2.3（11 / 28） | [`S.IsCBFWith b α`](../ILeanSafeAutonomyCBF/CBF/Basic.lean) | $b\in C^1$，$C=\{x\mid b(x)\ge0\}$。K 类区间要覆盖 $b(C)$，也允许整个非负半轴。式 (2.13) 在每个安全状态成立，所有零水平点满足 $L_gb(x)\ne0$。`S.IsCBF b` 对 $\alpha$ 作存在量化。 |
 | 定义 2.4（13 / 30） | [`S.IsCLFWith V c₁ c₂ c₃`](../ILeanSafeAutonomyCBF/CLF/Basic.lean) | $V\in C^1$，三个常数严格为正，对所有状态有 $c_1\lVert x\rVert^2\le V(x)\le c_2\lVert x\rVert^2$ 和式 (2.16) 的下确界条件。目标为原点。`S.IsCLF V` 对这三个常数作存在量化。 |
 | 定义 3.1（20 / 37） | [`S.HasRelativeDegreeOn b D m`](#relative-degree) | $D$ 非空，$m$ 为正。所用漂移项逐点可微，输入系数在第 $m$ 阶首次非零。识别实际的多阶导数还要核对轨迹范围和时间集。 |
+| 定义 3.2（20 / 37） | [`IsHOBFWith F b α m a`](#hobf) | $m>0$，输出与各层按需可微。对同一组增益构造时变交集，式 (3.5) 只要求在交集内成立。定理 3.1 另需核对切触或其他充分条件。 |
 
 <a id="class-k-zero"></a>
 
@@ -896,6 +897,128 @@ $$
 ### 反例三十三 · 非零输入系数不保证可用输入能改变导数
 
 保留单积分器 $\dot x=u$、$b(x)=x$，把允许输入集改为 $\{0\}$。因为 $L_g b=1$，[结构相对阶仍为一](../Tests/Counterexamples/RestrictedInputs.lean#L18)。在整个输入空间中可以用 $0$ 和 $1$ 得到不同导数，而允许输入只有 $0$。[Lean 证明](../Tests/Counterexamples/RestrictedInputs.lean#L25)在每个状态都找不到两个允许输入使该式取不同值。若要论证实际控制能力，应另外检查允许输入集。
+
+<a id="hobf"></a>
+
+## 定义 3.2 与定理 3.1 · 从递推到时变交集不变性
+
+**结论。** 在原书第 3.1 节（印刷第 20 页，PDF 第 37 页）列出的条件下，仅在交集内要求式 (3.5) 成立，不能保证该交集前向不变。[反例三十四](#hobf-exit)满足二阶可微性、光滑的恒等增益和完整的初值条件，向量场也有全局解。下面区分定义、附加条件下的定理和无条件推断的反例。原书注 3.1 跨至印刷第 21 页，初值要求单独核对。
+
+### 一、定义与量词
+
+对式 (2.4) 取 $F(t,z)=f(z)$。本库也接受时变向量场，使用时空点 $(t,z)$。设初始时刻为 $a$，阶数 $m\ge1$，对 $0\le i<m$ 定义
+
+$$
+\psi_0=b,\qquad
+\psi_{i+1}(t,z)=D\psi_i(t,z)(1,F(t,z))+\alpha_{i+1}(\psi_i(t,z)).
+$$
+
+对应[式 (3.3)](../ILeanSafeAutonomyCBF/HOCBF/HOBF.lean#L30)的第一项包含时间偏导。Lean 中的 `α i` 对应 $\alpha_{i+1}$。[式 (3.4)](../ILeanSafeAutonomyCBF/HOCBF/HOBF.lean#L35)中的 $C_{i+1}(t)=\{z\mid\psi_i(t,z)\ge0\}$ 对应 `hobfSet F b α i t`。记 $C(t)=\bigcap_{i=1}^m C_i(t)$。交集的最后一个约束是 $\psi_{m-1}\ge0$，$\psi_m$ 单独用在式 (3.5) 中。
+
+[`IsHOBFWith F b α m a`](../ILeanSafeAutonomyCBF/HOCBF/HOBF.lean#L46) 固定同一组增益。它包含下列正则性约定及原书的交集内条件。
+
+- 原书要求 $b$ 可作 $m$ 阶微分。项目采用较强的 $C^m$ 表述，在每个 $t\ge a$ 及每个状态处检查环境空间中的 `ContDiffAt`。边界时刻采用定义在全时空的代表函数。又逐层要求实际需要求导的 $\psi_i$ 可微，避免在不可微处使用 `fderiv` 的默认值。单凭 $f$ 局部 Lipschitz 和增益一阶可微，不能任意次反复求导。
+- 每个增益的普通 K 类性质与域内可微性在 $[0,d)$ 或 $[0,\infty)$ 上验证，有限上界须覆盖该层的所有非负取值。Lean 使用总函数表示增益，负半轴上如何延拓会影响某些充分条件。初始时刻沿解使用时间域内导数。
+- 式 (3.5) 的量词为 $\forall t\ge a,\ \forall z\in C(t),\ \psi_m(t,z)\ge0$。没有在定义中加入任何足以排除反例的额外边界条件。[`IsHOBF`](../ILeanSafeAutonomyCBF/HOCBF/HOBF.lean#L59) 对增益作存在量化，具体的交集和相关不变性结论须保留同一组见证。
+
+[时变交集的前向不变性](../ILeanSafeAutonomyCBF/Invariance/TimeVarying.lean#L19)要求每条从 $a$ 开始、$x(a)\in C(a)$ 的已有半轴解，在所有 $t\ge a$ 都满足 $x(t)\in C(t)$。若初始交集为空或没有这样的解，蕴涵可以空真。应用时应另行提供初始成员和解的存在性。
+
+### 二、沿整段解的证明
+
+令 $y_i(t)=\psi_i(t,x(t))$。按[沿解链式法则](TheoremIndex.md#hobf-008)，
+
+$$
+\dot y_i(t)=y_{i+1}(t)-\alpha_{i+1}(y_i(t)),\qquad 0\le i<m .
+$$
+
+1. 固定有限时间段 $[a,d]$，假设所有 $i<m$ 有 $y_i(a)\ge0$。在这段解上独立验证 $y_m\ge0$。在每层实际取负的地方，假设相应增益非正。
+2. 如果 $y_{m-1}<0$，则 $\dot y_{m-1}\ge0$。连续函数从非负初值到达负值之前，有一个最后的非负时刻。在它到目标时刻之间函数不能下降，故不可能到达该负值。这一步调用[标量比较引理](TheoremIndex.md#fnd-013)。
+3. 以得到的 $y_{m-1}\ge0$ 为上一层的输入，逐级下降直到 $y_0\ge0$。证明仅用前 $m$ 层导数，无须对 $y_m$ 求导。[闭区间结论](TheoremIndex.md#hobf-009)允许任意较晚起点和实际值域上的符号检验。
+4. 对每个终点和每条安全初值解重复上述论证，得到[定理 3.1 的整段解版本](TheoremIndex.md#hobf-010)。反向若已有交集不变性，式 (3.5) 直接给出沿解最高阶条件，故在上述增益约定下有[等价关系](TheoremIndex.md#hobf-011)。
+
+**关键推理边界。** 当 $y_{m-1}<0$ 时，轨迹恰已不在 $C(t)$ 中，原书的式 (3.5) 无法为这一步提供所需的不等式。若为得到该不等式而预先假定整条解都在交集中，就循环使用了待证结论。
+
+### 三、何时只需检查切触点
+
+以下精确判据只要求低层 $\alpha_1,\ldots,\alpha_{m-1}$ 在负值上非正。$m=1$ 时没有低层增益条件。取任一从初始交集出发的解及任一成员时刻 $t$。
+
+| 末个受约束层的情形 | 能推出什么 |
+| --- | --- |
+| $y_{m-1}(t)>0$ | 连续性给出短时间内仍为正。 |
+| $y_{m-1}(t)=0$ 且 $y_m(t)>0$ | 增益零点归一化给出右导数 $\dot y_{m-1}(t)=y_m(t)>0$，故向右短时间内为正。 |
+| $y_{m-1}(t)=y_m(t)=0$ | 一阶导数不能决定方向。需要判别是否存在 $u>t$ 使 $y_{m-1}(s)\ge0$ 对所有 $s\in[t,u]$ 成立。 |
+
+式 (3.5) 排除了在交集内 $y_m<0$ 的情形。只要上表第三行对每次切触都成立，就能在该短时间段从 $y_{m-1}$ 向下递推。每个有限前缀内的成员时刻集[是闭集](TheoremIndex.md#hobf-012)，若最后一个成员时刻早于前缀终点，向右延续立即矛盾。反之，交集前向不变自然保证每次切触后都能局部保持非负。Lean 由此证明了[切触充要判据](TheoremIndex.md#hobf-013)。它只需沿指定初值族的解处理最后一个受约束层的切触，仍须检查右侧行为，单个时刻的数值不够。
+
+另有两条便于核对的充分条件。
+
+- [严格条件](TheoremIndex.md#hobf-014)保留上述低层增益假设，要求在交集内 $\psi_{m-1}=0$ 时 $\psi_m>0$。此时不会出现第三行。[移动区间](../Tests/HOBF.lean#L164)的两端分别检验了严格性需施加的位置。
+- [局部邻域条件](TheoremIndex.md#hobf-015)要求全部增益在负值处非正。对每个同时为零的交集点 $(t,z)$，只需有一个时空邻域，使其中时刻不早于 $t$ 的所有点都满足 $\psi_m\ge0$。检验包括交集外的点。沿解连续性给出一个留在邻域中的短时间段，继而可用闭区间结论。[总入口测试](../Tests/PublicAPI.lean#L86)将它用于原始输出。
+
+这些充分条件并非都必要。[移动半直线](../Tests/HOBF.lean#L114)中 $b(t,x)=x-t$，$\dot x=1-(x-t)$，恒等增益给出 $\psi_1=\psi_2=0$，交集 $[t,\infty)$ 仍然前向不变，所以严格正性不是必要条件。普通 K 类未规定的负半轴符号也只作为特定证明的充分假设使用。
+
+<a id="hobf-exit"></a>
+
+### 反例三十四 · 交集内最高阶非负，轨迹仍离开交集
+
+取 $m=2$、$\dot x=1$、$x(0)=-1$，两增益均为恒等函数，记 $x_+=\max(x,0)$。令
+
+$$
+b(x)=e^{-x}\bigl(1-x_+^3\bigr).
+$$
+
+**正则性。** 在拼接点 $x=0$，$x_+^3$ 的前两阶导数均为零。Lean 分别验证了[拼接处的导数](../Tests/Counterexamples/HOBF.lean#L26)、[正部三次函数的二阶连续可微性](../Tests/Counterexamples/HOBF.lean#L59)和[$b$ 的 $C^2$ 性质](../Tests/Counterexamples/HOBF.lean#L77)。常向量场[局部 Lipschitz](../Tests/Counterexamples/HOBF.lean#L102)，且[每个初值都有全局解](../Tests/Counterexamples/HOBF.lean#L105)。增益即使延拓到整个实轴也光滑并保持符号。
+
+**递推与集合。** 因为 $\dot x=1$，对 $e^{-x}g(x)$ 先沿解求导再加上自身，恰好得到 $e^{-x}g'(x)$。连续应用两次有
+
+$$
+\psi_1=-3e^{-x}x_+^2,\qquad
+\psi_2=-6e^{-x}x_+ .
+$$
+
+[第一层](../Tests/Counterexamples/HOBF.lean#L150)和[第二层](../Tests/Counterexamples/HOBF.lean#L152)均由全导数计算得到。因此 $C_1=(-\infty,1]$，$C_2=(-\infty,0]$，[交集为 $(-\infty,0]$](../Tests/Counterexamples/HOBF.lean#L165)。在整个交集中 $\psi_2=0$，所以[定义 3.2 的证书](../Tests/Counterexamples/HOBF.lean#L177)成立。
+
+**实际轨迹。** 对[全局解 $x(t)=t-1$](../Tests/Counterexamples/HOBF.lean#L113)，有以下关键时刻。
+
+| 时刻 | 状态 | 验证结果 |
+| --- | --- | --- |
+| $0$ | $-1$ | [初值在交集内点](../Tests/Counterexamples/HOBF.lean#L193)，$b>0$，$\psi_1=0$。拓扑内点不等于所有层都严格为正。 |
+| $1$ | $0$ | [仍在交集，且 $\psi_1=\psi_2=0$](../Tests/Counterexamples/HOBF.lean#L198)。 |
+| 任意 $t>1$ | $t-1>0$ | [$\psi_1<0$](../Tests/Counterexamples/HOBF.lean#L203)，不存在右侧保持区间，恰好违反切触判据。 |
+| $2$ | $1$ | [已经离开交集](../Tests/Counterexamples/HOBF.lean#L213)。此时 $b=0$，而[最高阶不等式失效](../Tests/Counterexamples/HOBF.lean#L209)。 |
+| $3$ | $2$ | [原始输出严格为负](../Tests/Counterexamples/HOBF.lean#L144)，$b=-7e^{-2}$。 |
+
+[完整反例](../Tests/Counterexamples/HOBF.lean#L219)同时给出 HOBF 证书与对同一组增益所定义交集的不变性否定。这里既有合格的初值，又有全局解。问题出在边界处 $\psi_1$ 平坦，等号无法排除它随后转负。该反例针对定义 3.2、定理 3.1 所列条件的上述解读，不涉及其他附加正则性版本，也不涉及后续的控制输入定理。
+
+<a id="hobf-initial"></a>
+
+### 反例三十五 · 初始输出为正不足以代替所有初值条件
+
+取恒等增益和两层标量递推
+
+$$
+y_0(t)=e^{-t}(1-t),\qquad y_1(t)=-e^{-t},\qquad y_2(t)=0.
+$$
+
+[两条递推关系](../Tests/HOBFChain.lean#L56)处处成立。虽然 $y_0(0)=1$ 且最高层恒为零，仍有 $y_1(0)=-1$、$y_0(2)<0$。[反例](../Tests/HOBFChain.lean#L65)否定删除中间层初值的做法。它没有满足交集初值，不能拿来代替反例三十四。
+
+注 3.1 还涉及增益能否挽救初值。[总入口测试](../Tests/PublicAPI.lean#L75)证明，当 $m\ge2$、$b(a,z)=0$ 且沿场初始导数为负时，归一化迫使 $\psi_1(a,z)<0$，任何合格的第一层增益都无法使这个状态进入初始交集。
+
+<a id="hobf-extension"></a>
+
+### 反例三十六 · 普通 K 类的域内可微性不控制负值延拓
+
+取 $y(t)=-t^2$ 和
+
+$$
+\alpha(r)=
+\begin{cases}
+r & r\ge0,\\
+2\sqrt{-r} & r<0.
+\end{cases}
+$$
+
+在 $[0,\infty)$ 上该增益[属于 K 类](../Tests/HOBFChain.lean#L77)并且[域内可微](../Tests/HOBFChain.lean#L85)。但当 $t\ge0$ 时 $\alpha(y(t))=2t$，故 $\dot y+\alpha(y)=0$ 始终成立，仍有 $y(0)=0$、$y(1)=-1$。[完整标量反例](../Tests/HOBFChain.lean#L116)说明沿整段解检查最高阶条件时，也需明确负值侧的控制条件。该延拓在零点[并非双侧可微](../Tests/HOBFChain.lean#L102)，不适用于要求全实轴光滑增益的版本。反例三十四的恒等增益没有此问题。
 
 ## 更新规则
 

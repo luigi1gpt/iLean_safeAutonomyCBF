@@ -2,13 +2,19 @@
 
 ## 未发布
 
-### 第 3 章 · 定义 3.1（相对阶）
+以 `v0.2.0` 为稳定基线，开发工作区累计新增 6 个专题模块、37 条公开定理与引理及 6 个编号反例。保留第 2 章的接口、工具链与版本标签。
 
-以 `v0.2.0` 为稳定基线。开发工作区新增 2 个专题模块、15 条公开定理与引理及 3 个编号反例。保留第 2 章的接口、工具链与版本标签。
+### 第 3 章 · 定义 3.2 与定理 3.1
+
+- 新增[标量比较](ILeanSafeAutonomyCBF/Foundations/Comparison.lean)、[时变前向不变性](ILeanSafeAutonomyCBF/Invariance/TimeVarying.lean)、[有限递推](ILeanSafeAutonomyCBF/HOCBF/Chain.lean)与 [HOBF](ILeanSafeAutonomyCBF/HOCBF/HOBF.lean) 模块，登记 FND-012 至 FND-013、INV-018 至 INV-022 和 HOBF-001 至 HOBF-015。
+- [反例三十四](docs/Assumptions.md#hobf-exit)否定仅凭交集内式 (3.5) 推出前向不变。另证[沿解与切触判据](docs/TheoremIndex.md#hobf-013)及严格和邻域充分条件。[反例三十五](docs/Assumptions.md#hobf-initial)与[反例三十六](docs/Assumptions.md#hobf-extension)分别检验初值及增益延拓。
+- 增加[两个时变正例](Tests/HOBF.lean)、[注 3.1 的初值检验](Tests/PublicAPI.lean#L75)与[下游调用示例](docs/LibraryUsage.md#hobf)。第 3 章完成前三项验收。
+
+### 第 3 章 · 定义 3.1（相对阶）
 
 - [时间全导数](ILeanSafeAutonomyCBF/Dynamics/TotalDerivative.lean)给出时变输出的求导分解与沿解链式法则，登记 [DYN-005 至 DYN-007](docs/TheoremIndex.md#dyn-005)。
 - [相对阶](ILeanSafeAutonomyCBF/Dynamics/RelativeDegree.lean)定义漂移 Lie 导数迭代和区域相对阶，证明首次非零、子集限制、唯一性及实际输出的迭代导数公式，登记 [RD-001 至 RD-012](docs/TheoremIndex.md#rd-001)。
-- [单积分器和双积分器测试](Tests/RelativeDegree.lean)验证一阶、二阶和区间端点。[反例三十一至三十三](docs/Assumptions.md#relative-degree)分别检验退化点、单点条件与允许输入集。第 3 章其余验收项仍待开展。
+- [单积分器和双积分器测试](Tests/RelativeDegree.lean)验证一阶、二阶和区间端点。[反例三十一至三十三](docs/Assumptions.md#relative-degree)分别检验退化点、单点条件与允许输入集。
 
 ## v0.2.0 · 2026-12-16
 

@@ -10,13 +10,15 @@
 
 定理索引按研究问题组织，可按中英文名称、稳定编号或 Lean 声明名检索。常用入口包括[定理 2.1 的状态反馈版](docs/TheoremIndex.md#cbf-001)、[定理 2.2 的状态反馈版](docs/TheoremIndex.md#clf-001)和[交集不变性](docs/TheoremIndex.md#inv-002)。
 
-## 当前进度 · 第 3 章定义 3.1
+## 当前进度 · 第 3 章定义 3.2 与定理 3.1
 
-**开发工作区已完成[相对阶](docs/BookMap.md#step-8)，第 3 章已验收 1 / 7 项。** 对给定状态输出，Lean 证明了输入首次出现的阶次、相对阶的唯一性和[沿解的高阶导数公式](docs/TheoremIndex.md#rd-012)。[双积分器](Examples/DoubleIntegrator.lean#L58)的位置相对阶为二，速度相对阶为一。
+**第 3 章已验收 [3 / 7 项](docs/BookMap.md#step-8)。** 开发工作区已形式化[相对阶](docs/LibraryUsage.md#relative-degree)与[高阶障碍函数 HOBF](docs/LibraryUsage.md#hobf)。对定理 3.1，Lean 验证了一个从交集内点出发却离开交集的[二阶反例](Tests/Counterexamples/HOBF.lean#L219)。只在交集内要求式 (3.5) 成立，无法保证前向不变性。
 
-[调用相对阶接口](docs/LibraryUsage.md#relative-degree) · [反例三十一至三十三](docs/Assumptions.md#relative-degree) · [模块依赖](docs/Architecture.md#relative-degree)
+附加适当的增益符号条件后，可以使用[整段解判据](docs/TheoremIndex.md#hobf-011)，或仅在最后两层同时取零时检验[切触后的局部保持](docs/TheoremIndex.md#hobf-013)。另有[严格条件](docs/TheoremIndex.md#hobf-014)和[未来邻域条件](docs/TheoremIndex.md#hobf-015)两种充分条件。
 
-以上成果尚未发布。已发布的 `v0.2.0` 保持为第 2 章的稳定基线。定义 3.2 和定理 3.1 尚未开展。
+[数学假设与反例三十四至三十六](docs/Assumptions.md#hobf) · [两个时变正例](Tests/HOBF.lean) · [模块依赖](docs/Architecture.md#hobf)
+
+第 3 章成果尚未发布，`v0.2.0` 仍是第 2 章的稳定基线。定义 3.3 和定理 3.2 尚未开展。
 
 <a id="chapter2-review"></a>
 
@@ -57,7 +59,7 @@ rev = "v0.2.0"
 
 **已完成 7 / 15 项**　每项对应表中一行，按验收清单计数。
 
-**下一步**　[第 8 项 · 高阶控制障碍函数 HOCBF](docs/BookMap.md#step-8)　定义 3.2、定理 3.1（第 37 页）。定义 HOBF 与时变集合交，先在递推不等式沿整段解有效的假设下证明各层非负。
+**下一步**　[第 8 项 · 高阶控制障碍函数 HOCBF](docs/BookMap.md#step-8)　定义 3.3、定理 3.2（第 38–39 页）。定义 HOCBF 及实际输入集合，先用线性增益完成二阶案例，再证明一般阶的交集前向不变性。
 
 | 阶段 | 理论内容 | 对应原书 | 当前进度 |
 | --- | --- | --- | --- |
@@ -68,7 +70,7 @@ rev = "v0.2.0"
 | 5 | [控制 Lyapunov 函数 CLF](docs/BookMap.md#step-5) | 定义 2.4 | ✅ 已形式化 |
 | 6 | [CLF 与指数稳定性](docs/BookMap.md#step-6) | 定理 2.2 | ✅ 已证明 |
 | 7 | [CBF–CLF–QP](docs/BookMap.md#step-7) | 第 2.5 节 | ✅ 已完成 |
-| 8 | [高阶控制障碍函数 HOCBF](docs/BookMap.md#step-8) | 第 3 章 | 🟡 进行中 1/7 |
+| 8 | [高阶控制障碍函数 HOCBF](docs/BookMap.md#step-8) | 第 3 章 | 🟡 进行中 3/7 |
 | 9 | [可行性保证](docs/BookMap.md#step-9) | 第 4 章 | 待开展 0/3 |
 | 9a | [学习与可行域认证](docs/BookMap.md#step-9a) | 第 5 章 | 待开展 0/2 |
 | 10 | [自适应控制障碍函数 AdaCBF](docs/BookMap.md#step-10) | 第 6 章 | 待开展 0/3 |
@@ -107,9 +109,9 @@ rev = "v0.2.0"
 
 ## 理论库结构
 
-[完整架构设计方案](docs/Architecture.md)说明模块依赖和七阶段路线。开发工作区主库收录 47 个专题模块、170 条公开定理与引理，测试累计覆盖 33 个编号反例。式 (2.20) 的有限时域安全性与[采样执行](docs/Architecture.md#sampled)共用[任意起点的区间安全判据](docs/TheoremIndex.md#cbf-006)。式 (2.21) 的逐点最优性、[连续反馈下的跟踪](docs/Architecture.md#relaxed)和保持期间的安全性各有独立条件。
+[完整架构设计方案](docs/Architecture.md)说明模块依赖和七阶段路线。开发工作区主库收录 51 个专题模块、192 条公开定理与引理，测试累计覆盖 36 个编号反例。式 (2.20) 的有限时域安全性与[采样执行](docs/Architecture.md#sampled)共用[任意起点的区间安全判据](docs/TheoremIndex.md#cbf-006)。式 (2.21) 的逐点最优性、[连续反馈下的跟踪](docs/Architecture.md#relaxed)和保持期间的安全性各有独立条件。
 
-使用 `import ILeanSafeAutonomyCBF` 即可访问主库的全部公开声明，命名空间为 `SafeAutonomyCBF`。[总入口](ILeanSafeAutonomyCBF.lean)在开发工作区直接公开导入以下十三个模块，也可按需单独导入。
+使用 `import ILeanSafeAutonomyCBF` 即可访问主库的全部公开声明，命名空间为 `SafeAutonomyCBF`。[总入口](ILeanSafeAutonomyCBF.lean)在开发工作区直接公开导入以下十四个模块，也可按需单独导入。
 
 ```lean
 import ILeanSafeAutonomyCBF.CBF.ForwardInvariance
@@ -117,6 +119,7 @@ import ILeanSafeAutonomyCBF.CBF.Violation
 import ILeanSafeAutonomyCBF.CLF.ExponentialStability
 import ILeanSafeAutonomyCBF.Constraints.JointFeasibility
 import ILeanSafeAutonomyCBF.Dynamics.RelativeDegree
+import ILeanSafeAutonomyCBF.HOCBF.HOBF
 import ILeanSafeAutonomyCBF.Invariance.Intersection
 import ILeanSafeAutonomyCBF.Invariance.Nagumo
 import ILeanSafeAutonomyCBF.OptimalControl.Feasibility
@@ -175,6 +178,8 @@ lean --run scripts/Roadmap.lean --check
 
 | 想核对的内容 | 可运行的文件 |
 | --- | --- |
+| 时变集合交怎样保持前向不变 | [右侧保持测试](Tests/TimeVarying.lean)检验局部与整体的关系。[HOBF 正例](Tests/HOBF.lean)验证移动半直线和移动区间。 |
+| 定理 3.1 的假设能否放宽 | [二阶反例](Tests/Counterexamples/HOBF.lean)检验交集内条件。[递推测试](Tests/HOBFChain.lean)检查中间层初值与负值延拓。 |
 | 如何验证相对阶和沿解的实际导数 | [时变全导数](Tests/TotalDerivative.lean)检验闭区间端点。[相对阶测试](Tests/RelativeDegree.lean)检验两个积分器、区域限制和显式轨迹。 |
 | 单点的判据和受限输入能推出什么 | [退化点与变阶](Tests/Counterexamples/RelativeDegree.lean)检验有限阶和轨迹条件。[单点输入集](Tests/Counterexamples/RestrictedInputs.lean)检验输入能否改变导数。 |
 | 同一条闭环解是否安全且收敛 | [单积分器](Examples/SingleIntegrator.lean)给出具体证明，[组合示例](Examples/SafeAndConvergent.lean)给出通用推导，[第 2 章测试](Tests/Chapter2.lean)将两者结合并保留定理 2.1、2.2 的两个反例。 |
