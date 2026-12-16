@@ -10,6 +10,14 @@
 
 定理索引按研究问题组织，可按中英文名称、稳定编号或 Lean 声明名检索。常用入口包括[定理 2.1 的状态反馈版](docs/TheoremIndex.md#cbf-001)、[定理 2.2 的状态反馈版](docs/TheoremIndex.md#clf-001)和[交集不变性](docs/TheoremIndex.md#inv-002)。
 
+## 当前进度 · 第 3 章定义 3.1
+
+**开发工作区已完成[相对阶](docs/BookMap.md#step-8)，第 3 章已验收 1 / 7 项。** 对给定状态输出，Lean 证明了输入首次出现的阶次、相对阶的唯一性和[沿解的高阶导数公式](docs/TheoremIndex.md#rd-012)。[双积分器](Examples/DoubleIntegrator.lean#L58)的位置相对阶为二，速度相对阶为一。
+
+[调用相对阶接口](docs/LibraryUsage.md#relative-degree) · [反例三十一至三十三](docs/Assumptions.md#relative-degree) · [模块依赖](docs/Architecture.md#relative-degree)
+
+以上成果尚未发布。已发布的 `v0.2.0` 保持为第 2 章的稳定基线。定义 3.2 和定理 3.1 尚未开展。
+
 <a id="chapter2-review"></a>
 
 ## 第 2 章复审与正式发布
@@ -43,13 +51,13 @@ rev = "v0.2.0"
 全书路线已完成前 **7 / 15** 项，对应第 2 章的 **19 / 19** 个验收任务。原书逐式覆盖另见[范围决定](docs/Chapter2Coverage.md#decisions)。全书路线和审查整改分别计数，整改不改变既有路线编号。
 
 <details>
-<summary>展开全书路线。表内“下一步”指首个未完成的理论主题。第 3 章暂未启动。</summary>
+<summary>展开全书路线。表内“下一步”指首个未完成的理论主题。第 3 章按验收项计数。</summary>
 
 <!-- roadmap:start -->
 
 **已完成 7 / 15 项**　每项对应表中一行，按验收清单计数。
 
-**下一步**　[第 8 项 · 高阶控制障碍函数 HOCBF](docs/BookMap.md#step-8)　定义 3.1（PDF 第 37 页）。形式化相对阶、时间全导数及低阶输入项消失的区域条件，验证双积分器的相对阶为二。
+**下一步**　[第 8 项 · 高阶控制障碍函数 HOCBF](docs/BookMap.md#step-8)　定义 3.2、定理 3.1（第 37 页）。定义 HOBF 与时变集合交，先在递推不等式沿整段解有效的假设下证明各层非负。
 
 | 阶段 | 理论内容 | 对应原书 | 当前进度 |
 | --- | --- | --- | --- |
@@ -60,7 +68,7 @@ rev = "v0.2.0"
 | 5 | [控制 Lyapunov 函数 CLF](docs/BookMap.md#step-5) | 定义 2.4 | ✅ 已形式化 |
 | 6 | [CLF 与指数稳定性](docs/BookMap.md#step-6) | 定理 2.2 | ✅ 已证明 |
 | 7 | [CBF–CLF–QP](docs/BookMap.md#step-7) | 第 2.5 节 | ✅ 已完成 |
-| 8 | [高阶控制障碍函数 HOCBF](docs/BookMap.md#step-8) | 第 3 章 | ▶️ 下一步 0/7 |
+| 8 | [高阶控制障碍函数 HOCBF](docs/BookMap.md#step-8) | 第 3 章 | 🟡 进行中 1/7 |
 | 9 | [可行性保证](docs/BookMap.md#step-9) | 第 4 章 | 待开展 0/3 |
 | 9a | [学习与可行域认证](docs/BookMap.md#step-9a) | 第 5 章 | 待开展 0/2 |
 | 10 | [自适应控制障碍函数 AdaCBF](docs/BookMap.md#step-10) | 第 6 章 | 待开展 0/3 |
@@ -73,7 +81,7 @@ rev = "v0.2.0"
 
 </details>
 
-第 2.5 节全部五项验收已完成，覆盖[点态联合可行性](docs/Assumptions.md#joint)、[有限时域 OCP 和 OCP-CBF](docs/Assumptions.md#ocp)、[逐点优化及二次规划](docs/Assumptions.md#pointwise)、[可行反馈的安全性及松弛 CLF 估计](docs/Assumptions.md#feedback)以及[采样控制与零阶保持](docs/Assumptions.md#sampled)。[数学假设清单](docs/Assumptions.md)收录三十个编号反例，最新一例说明[逐点最优决策唯一，反馈仍可能跳变](docs/Assumptions.md#jumping-feedback)。使用首发版 `v0.1.0` 的下游项目可按[公开依赖配置](docs/LibraryUsage.md#public-dependency)升级至 `v0.2.0`，使用第 2.5 节的接口。
+第 2.5 节全部五项验收已完成，覆盖[点态联合可行性](docs/Assumptions.md#joint)、[有限时域 OCP 和 OCP-CBF](docs/Assumptions.md#ocp)、[逐点优化及二次规划](docs/Assumptions.md#pointwise)、[可行反馈的安全性及松弛 CLF 估计](docs/Assumptions.md#feedback)以及[采样控制与零阶保持](docs/Assumptions.md#sampled)。第 2 章共收录三十个编号反例，其中[反例三十](docs/Assumptions.md#jumping-feedback)说明即使逐点最优决策唯一，反馈仍可能跳变。使用首发版 `v0.1.0` 的下游项目可按[公开依赖配置](docs/LibraryUsage.md#public-dependency)升级至 `v0.2.0`，使用第 2.5 节的接口。
 
 点击表中的理论内容可查看原书页码、Lean 证据和未完成的任务。[更新进度](docs/BookMap.md#update) · [按数学依赖组织的七阶段架构](docs/Architecture.md#migration)
 
@@ -99,14 +107,16 @@ rev = "v0.2.0"
 
 ## 理论库结构
 
-[完整架构设计方案](docs/Architecture.md)说明模块依赖和七阶段路线。`v0.2.0` 主库收录 45 个专题模块和 155 条公开定理与引理。式 (2.20) 的有限时域安全性与[采样执行](docs/Architecture.md#sampled)共用[任意起点的区间安全判据](docs/TheoremIndex.md#cbf-006)。式 (2.21) 的逐点最优性、[连续反馈下的跟踪](docs/Architecture.md#relaxed)和保持期间的安全性各有独立条件。
+[完整架构设计方案](docs/Architecture.md)说明模块依赖和七阶段路线。开发工作区主库收录 47 个专题模块、170 条公开定理与引理，测试累计覆盖 33 个编号反例。式 (2.20) 的有限时域安全性与[采样执行](docs/Architecture.md#sampled)共用[任意起点的区间安全判据](docs/TheoremIndex.md#cbf-006)。式 (2.21) 的逐点最优性、[连续反馈下的跟踪](docs/Architecture.md#relaxed)和保持期间的安全性各有独立条件。
 
-使用 `import ILeanSafeAutonomyCBF` 即可访问主库的全部公开声明，命名空间为 `SafeAutonomyCBF`。[总入口](ILeanSafeAutonomyCBF.lean)直接公开导入以下十一个模块，也可按需单独导入。
+使用 `import ILeanSafeAutonomyCBF` 即可访问主库的全部公开声明，命名空间为 `SafeAutonomyCBF`。[总入口](ILeanSafeAutonomyCBF.lean)在开发工作区直接公开导入以下十三个模块，也可按需单独导入。
 
 ```lean
 import ILeanSafeAutonomyCBF.CBF.ForwardInvariance
+import ILeanSafeAutonomyCBF.CBF.Violation
 import ILeanSafeAutonomyCBF.CLF.ExponentialStability
 import ILeanSafeAutonomyCBF.Constraints.JointFeasibility
+import ILeanSafeAutonomyCBF.Dynamics.RelativeDegree
 import ILeanSafeAutonomyCBF.Invariance.Intersection
 import ILeanSafeAutonomyCBF.Invariance.Nagumo
 import ILeanSafeAutonomyCBF.OptimalControl.Feasibility
@@ -165,6 +175,8 @@ lean --run scripts/Roadmap.lean --check
 
 | 想核对的内容 | 可运行的文件 |
 | --- | --- |
+| 如何验证相对阶和沿解的实际导数 | [时变全导数](Tests/TotalDerivative.lean)检验闭区间端点。[相对阶测试](Tests/RelativeDegree.lean)检验两个积分器、区域限制和显式轨迹。 |
+| 单点的判据和受限输入能推出什么 | [退化点与变阶](Tests/Counterexamples/RelativeDegree.lean)检验有限阶和轨迹条件。[单点输入集](Tests/Counterexamples/RestrictedInputs.lean)检验输入能否改变导数。 |
 | 同一条闭环解是否安全且收敛 | [单积分器](Examples/SingleIntegrator.lean)给出具体证明，[组合示例](Examples/SafeAndConvergent.lean)给出通用推导，[第 2 章测试](Tests/Chapter2.lean)将两者结合并保留定理 2.1、2.2 的两个反例。 |
 | 公开接口和基础估计能否独立调用 | [公共接口](Tests/PublicAPI.lean)只导入主库总入口，[基础引理](Tests/Foundations.lean)检查区间解和标量指数估计。 |
 | 保持安全集是否就能满足状态约束 | [两种调用方式](docs/LibraryUsage.md#state-domain)及[有界状态域测试](Tests/StateDomain.lean)给出所需条件。[越界反例](Tests/Counterexamples/StateDomain.lean#L45)检验其适用范围。 |

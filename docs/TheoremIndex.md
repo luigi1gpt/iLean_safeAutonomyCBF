@@ -6,6 +6,10 @@
 
 | 想证明什么 | 选用哪条结果 |
 | --- | --- |
+| 时变输出和状态输出如何沿解求导 | [全导数分解 DYN-005](#dyn-005) · [时变输出 DYN-006](#dyn-006) · [闭环状态输出 DYN-007](#dyn-007) |
+| 定义 3.1 的输入项何时首次出现 | [零阶 RD-001](#rd-001) · [递推 RD-002](#rd-002) · [输入依赖 RD-003](#rd-003) · [一阶判据 RD-004](#rd-004) · [首次非零 RD-006](#rd-006) |
+| 换一个区域，相对阶是否改变 | [限制 RD-005](#rd-005) · [相交区域 RD-007](#rd-007) · [唯一性 RD-008](#rd-008) |
+| 如何得到输出沿解的高阶导数 | [低阶漂移项 RD-009](#rd-009) · [末个漂移项 RD-010](#rd-010) · [低阶导数 RD-011](#rd-011) · [第 $m$ 阶导数 RD-012](#rd-012) |
 | 上确界或下确界达标，何时能选出实际输入 | [紧集取最大值 CBF-011](#cbf-011) · [紧集取最小值 CLF-005](#clf-005) · [紧盒可行性 QP-008](#qp-008) |
 | 初值不安全时，违反量和距离会趋零吗 | [指数界 CBF-007](#cbf-007) · [违反量趋零 CBF-008](#cbf-008) · [误差界 CBF-009](#cbf-009) · [紧集条件 CBF-010](#cbf-010) |
 | 定理 2.1，闭环是否保持安全 | [状态反馈 CBF-001](#cbf-001) · [时间输入 CBF-002](#cbf-002) · [只检查零水平集 CBF-003](#cbf-003) |
@@ -2276,6 +2280,220 @@ import ILeanSafeAutonomyCBF
 | 数学结论 | 实际代价为各段控制与松弛组合代价的积分之和。 |
 | Lean 声明 | [`SafeAutonomyCBF.OCP.PiecewiseAdmissible.cbfCost_eq_sum`](../ILeanSafeAutonomyCBF/OptimalControl/PiecewiseCost.lean#L77) |
 | 适用限制 | 式 (2.20) 不含终端项。两种代价的[数值测试](../Tests/PiecewiseCost.lean#L101)只计算给定见证。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+## 第 3 章 · 时间全导数与相对阶
+
+[定义 3.1 的假设与反例](Assumptions.md#relative-degree) · [双积分器](../Examples/DoubleIntegrator.lean) · [沿解求导测试](../Tests/RelativeDegree.lean)
+
+<a id="dyn-005"></a>
+
+### DYN-005 · 时间全导数的分解
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Splitting the total derivative |
+| 来源 | [定义 3.1](BookMap.md#step-8)（印刷第 20 页，PDF 第 37 页）的求导工具 |
+| 数学假设 | 时变实值输出 $b$ 在 $(t,z)$ 处联合可微，给定速度场 $F$。 |
+| 数学结论 | $D b(t,z)(1,F(t,z))=\partial_t b(t,z)+D_x b(t,z)F(t,z)$。 |
+| Lean 声明 | [`SafeAutonomyCBF.totalDerivative_eq`](../ILeanSafeAutonomyCBF/Dynamics/TotalDerivative.lean#L25) |
+| 适用限制 | 联合可微性须单独核实。等式在给定点成立，未断言解存在。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="dyn-006"></a>
+
+### DYN-006 · 时变输出沿解的导数
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Time derivative of an output along a solution |
+| 来源 | [定义 3.1](BookMap.md#step-8)（印刷第 20 页，PDF 第 37 页）的求导工具 |
+| 数学假设 | $x$ 是 $F$ 在时间集 $T$ 上的解，$t\in T$，$b$ 在 $(t,x(t))$ 可微。 |
+| 数学结论 | $s\mapsto b(s,x(s))$ 在 $t$ 沿 $T$ 的导数可取时间全导数。 |
+| Lean 声明 | [`SafeAutonomyCBF.IsSolutionOn.hasDerivWithinAt_totalDerivative`](../ILeanSafeAutonomyCBF/Dynamics/TotalDerivative.lean#L44) |
+| 适用限制 | 结论为域内导数关系，时间集上导数未必唯一。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="dyn-007"></a>
+
+### DYN-007 · 控制仿射系统的状态输出沿解求导
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | State output derivative under feedback |
+| 来源 | [定义 3.1](BookMap.md#step-8)（印刷第 20 页，PDF 第 37 页）的求导工具 |
+| 数学假设 | $x$ 是反馈 $k$ 下的闭环解，$t\in T$，$b$ 在 $x(t)$ 可微。 |
+| 数学结论 | $b\circ x$ 在 $t$ 沿 $T$ 的导数可取 $L_f b(x(t))+L_g b(x(t))k(t,x(t))$。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.hasDerivWithinAt_output`](../ILeanSafeAutonomyCBF/Dynamics/TotalDerivative.lean#L56) |
+| 适用限制 | 使用给定解的实际输入。未推出输入满足约束。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="rd-001"></a>
+
+### RD-001 · 漂移 Lie 导数的零阶
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Zeroth drift iterate |
+| 来源 | [定义 3.1](BookMap.md#step-8)（印刷第 20 页，PDF 第 37 页）的项目推论 |
+| 数学假设 | 给定控制仿射系统与状态输出 $b$。 |
+| 数学结论 | $L_f^0 b=b$。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.iteratedLieF_zero`](../ILeanSafeAutonomyCBF/Dynamics/RelativeDegree.lean#L35) |
+| 适用限制 | 递推起点。此处的零阶不代表相对阶可以为零。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="rd-002"></a>
+
+### RD-002 · 漂移 Lie 导数的递推
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Successor drift iterate |
+| 来源 | [定义 3.1](BookMap.md#step-8)（印刷第 20 页，PDF 第 37 页）的项目推论 |
+| 数学假设 | 给定状态输出 $b$ 与自然数 $i$。 |
+| 数学结论 | $L_f^{i+1}b=L_f(L_f^i b)$。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.iteratedLieF_succ`](../ILeanSafeAutonomyCBF/Dynamics/RelativeDegree.lean#L38) |
+| 适用限制 | 这是算子的展开式。用作实际导数时仍须验证可微性。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="rd-003"></a>
+
+### RD-003 · 输入系数非零与输入依赖性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Nonzero input row and input dependence |
+| 来源 | [定义 3.1](BookMap.md#step-8)（印刷第 20 页，PDF 第 37 页）的项目推论 |
+| 数学假设 | 固定系统、状态 $z$ 与输出 $b$。 |
+| 数学结论 | $L_g b(z)\ne 0$ 当且仅当存在两个输入使 $L_f b(z)+L_g b(z)u$ 取不同值。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.lieG_ne_zero_iff_exists_inputs`](../ILeanSafeAutonomyCBF/Dynamics/RelativeDegree.lean#L53) |
+| 适用限制 | 见证取自整个输入空间，未必都在允许输入集中，见[反例三十三](Assumptions.md#restricted-inputs)。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="rd-004"></a>
+
+### RD-004 · 一阶相对阶的充要条件
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Relative degree one criterion |
+| 来源 | [定义 3.1](BookMap.md#step-8)（印刷第 20 页，PDF 第 37 页）的项目推论 |
+| 数学假设 | 给定系统、状态输出 $b$ 和状态集 $D$。 |
+| 数学结论 | 相对阶为一当且仅当 $D$ 非空，且逐点有 $b$ 可微和 $L_g b\ne0$。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.hasRelativeDegreeOn_one_iff`](../ILeanSafeAutonomyCBF/Dynamics/RelativeDegree.lean#L64) |
+| 适用限制 | 可微性在环境空间判断。输入系数只在部分状态非零还不够。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="rd-005"></a>
+
+### RD-005 · 相对阶限制到非空子集
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Restriction to a nonempty subset |
+| 来源 | [定义 3.1](BookMap.md#step-8)（印刷第 20 页，PDF 第 37 页）的项目推论 |
+| 数学假设 | $b$ 在 $D$ 上相对阶为 $m$，$\varnothing\ne D'\subseteq D$。 |
+| 数学结论 | $b$ 在 $D'$ 上相对阶仍为 $m$。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.HasRelativeDegreeOn.mono`](../ILeanSafeAutonomyCBF/Dynamics/RelativeDegree.lean#L81) |
+| 适用限制 | 不能反推更大集合也有相同相对阶。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="rd-006"></a>
+
+### RD-006 · 输入首次出现的阶次
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | First nonzero input row |
+| 来源 | [定义 3.1](BookMap.md#step-8)（印刷第 20 页，PDF 第 37 页）的项目推论 |
+| 数学假设 | $b$ 在 $D$ 上相对阶为 $m$，$z\in D$，$i<m$。 |
+| 数学结论 | $L_gL_f^i b(z)\ne0$ 当且仅当 $i+1=m$。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.HasRelativeDegreeOn.input_ne_zero_iff`](../ILeanSafeAutonomyCBF/Dynamics/RelativeDegree.lean#L87) |
+| 适用限制 | 只刻画前 $m$ 次求导的输入系数，不规定更高阶。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="rd-007"></a>
+
+### RD-007 · 相交区域的相对阶相等
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Agreement on intersecting regions |
+| 来源 | [定义 3.1](BookMap.md#step-8)（印刷第 20 页，PDF 第 37 页）的项目推论 |
+| 数学假设 | 同一系统与输出在 $D,D'$ 上的相对阶分别为 $m,n$，给定两集合公共点。 |
+| 数学结论 | $m=n$。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.HasRelativeDegreeOn.unique_of_mem`](../ILeanSafeAutonomyCBF/Dynamics/RelativeDegree.lean#L98) |
+| 适用限制 | 不要求交集是开集。对不相交的集合不作结论。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="rd-008"></a>
+
+### RD-008 · 同一区域的相对阶唯一
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Uniqueness of relative degree |
+| 来源 | [定义 3.1](BookMap.md#step-8)（印刷第 20 页，PDF 第 37 页）的项目推论 |
+| 数学假设 | 同一系统与输出在同一集合上分别有相对阶 $m,n$。 |
+| 数学结论 | $m=n$。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.HasRelativeDegreeOn.unique`](../ILeanSafeAutonomyCBF/Dynamics/RelativeDegree.lean#L108) |
+| 适用限制 | 非空性来自定义。唯一性不保证存在性，见[反例三十一](Assumptions.md#no-finite-degree)。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="rd-009"></a>
+
+### RD-009 · 低阶漂移项沿解求导
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Derivative of a lower drift iterate |
+| 来源 | [定义 3.1](BookMap.md#step-8)（印刷第 20 页，PDF 第 37 页）的项目推论 |
+| 数学假设 | 相对阶为 $m$，给定闭环解，$t\in T$，$x(t)\in D$，$i+1<m$。 |
+| 数学结论 | $L_f^i b\circ x$ 在 $t$ 沿 $T$ 的导数可取 $L_f^{i+1}b(x(t))$。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.HasRelativeDegreeOn.hasDerivWithinAt_lower`](../ILeanSafeAutonomyCBF/Dynamics/RelativeDegree.lean#L116) |
+| 适用限制 | 只对当前漂移项求一次导数。实际输出的多次求导见 [RD-011](#rd-011)。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="rd-010"></a>
+
+### RD-010 · 末个漂移项沿解求导
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Derivative of the last drift iterate |
+| 来源 | [定义 3.1](BookMap.md#step-8)（印刷第 20 页，PDF 第 37 页）的项目推论 |
+| 数学假设 | 相对阶为 $m$，给定反馈 $k$ 的闭环解，$t\in T$，$x(t)\in D$。 |
+| 数学结论 | $L_f^{m-1} b\circ x$ 在 $t$ 沿 $T$ 的导数可取 $L_f^m b(x(t))+L_gL_f^{m-1}b(x(t))k(t,x(t))$。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.HasRelativeDegreeOn.hasDerivWithinAt_leading`](../ILeanSafeAutonomyCBF/Dynamics/RelativeDegree.lean#L125) |
+| 适用限制 | 此处求导对象是漂移项。单点判据不足以直接识别输出的第 $m$ 阶导数。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="rd-011"></a>
+
+### RD-011 · 输出沿解的低阶导数
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Lower output derivatives along a solution |
+| 来源 | [定义 3.1](BookMap.md#step-8)（印刷第 20 页，PDF 第 37 页）的项目推论 |
+| 数学假设 | 相对阶为 $m$，给定闭环解，$x(T)\subseteq D$，时间集满足 $\mathrm{UniqueDiffOn}$，$i<m$。 |
+| 数学结论 | 在 $T$ 上，$b\circ x$ 的第 $i$ 阶域内导数等于 $L_f^i b\circ x$。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.HasRelativeDegreeOn.iteratedDerivWithin_eq`](../ILeanSafeAutonomyCBF/Dynamics/RelativeDegree.lean#L135) |
+| 适用限制 | 轨迹在所取时间集内都须满足区域条件。含 $i=0$。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="rd-012"></a>
+
+### RD-012 · 输出沿解的第 m 阶导数
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Leading output derivative along a solution |
+| 来源 | [定义 3.1](BookMap.md#step-8)（印刷第 20 页，PDF 第 37 页）的项目推论 |
+| 数学假设 | 相对阶为 $m$，给定反馈 $k$ 的闭环解，$x(T)\subseteq D$，时间集满足 $\mathrm{UniqueDiffOn}$，$t\in T$。 |
+| 数学结论 | $b\circ x$ 在 $t$ 沿 $T$ 的第 $m$ 阶导数为 $L_f^m b(x(t))+L_gL_f^{m-1}b(x(t))k(t,x(t))$。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.HasRelativeDegreeOn.iteratedDerivWithin_leading`](../ILeanSafeAutonomyCBF/Dynamics/RelativeDegree.lean#L152) |
+| 适用限制 | 无需对控制律求导。不能只验证 $x(t)\in D$，见[反例三十二](Assumptions.md#isolated-degree)。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
 <a id="maintenance"></a>

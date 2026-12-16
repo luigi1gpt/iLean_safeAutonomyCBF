@@ -23,6 +23,7 @@
 | 两次更新之间怎样保证安全？ | [采样控制示例](#sampled)以保持执行和整段证书为前提。[反例十八](Assumptions.md#sampled)检验只看采样状态与输入的局限。 |
 | 各状态都有唯一解，可以直接调用反馈安全定理吗？ | 检查实际控制律的局部 Lipschitz 性。参见[反馈定理的使用条件](#feedback)和[反例三十](Assumptions.md#jumping-feedback)。 |
 | 如何从逐点可行决策得到闭环安全和目标跟踪？ | [连续反馈示例](#feedback)用同一条轨迹说明各自所需条件。[反例十五](Assumptions.md#feedback)说明正松弛罚权和唯一最优性仍不足以保证收敛。 |
+| 控制输入首次显式出现在哪一阶输出导数中？ | 开发工作区的[定义 3.1](#relative-degree)给出指定状态集上的相对阶判据。[沿解公式](TheoremIndex.md#rd-012)可用于始终留在该集合中的轨迹段。 |
 | 能否直接验证 HOCBF 或 AdaCBF？ | 一般高阶与自适应定理仍在[路线 8](BookMap.md#step-8) 和[路线 10](BookMap.md#step-10)中。现阶段可以复用已有基础定义与引理。 |
 
 最新验收状态见 [README 进度表](../README.md#形式化路线)，各个版本的量词、解的存在性和适用限制见[假设与反例记录](Assumptions.md)。下文用一个完整例子说明怎样把安全性、稳定性和解的存在性用于同一条闭环轨迹。
@@ -368,6 +369,35 @@ example : (∀ t ≥ 0, (grid 2 zero_lt_two).stitch (piece 2 0) t = 0) ∧
 | 同一周期能否保证所有非负初值安全 | [`safe_period_iff`](../Examples/SampledIntegrator.lean#L180) 给出 $T\le1$，严格正性已由参数提供 |
 
 改变输入限幅、增益或采样方式后需要重新推导。详见[分段公式与边界情形](Assumptions.md#sampled-integrator)和[两秒保持反例](../Tests/Counterexamples/SampledData.lean#L123)。
+
+<a id="relative-degree"></a>
+
+### 从定义 3.1 推导沿轨迹的输出导数
+
+**以下接口仅在开发工作区可用。** 已发布的稳定标签 `v0.2.0` 不含第 3 章。先在开发工作区运行 `lake build`，再将下例保存为 Lean 文件并用 `lake env lean` 检查。
+
+用 [`S.iteratedLieF b i`](../ILeanSafeAutonomyCBF/Dynamics/RelativeDegree.lean) 表示 $L_f^i b$。证明 `hb : S.HasRelativeDegreeOn b D 2` 时，需给出非空状态集 $D$，并逐点验证 $b$ 和 $L_f b$ 可微、$L_g b=0$ 且 $L_g L_f b\ne 0$。这里的非零指输入空间上的线性映射非零，允许输入集内能否改变该项的值还要另查。
+
+给定闭环解 `hx`，用 `hD` 证明整个时间段上的状态都在 $D$ 中，用 `hT` 保证沿时间集求导的唯一性。下面同时得到一阶和二阶导数，实际反馈值首次显式出现在第二个等式中。
+
+```lean
+import ILeanSafeAutonomyCBF
+open Set SafeAutonomyCBF
+
+example {E U : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup U] [NormedSpace ℝ U]
+    {S : ControlAffineSystem E U} {b : E → ℝ} {D : Set E}
+    {k : ℝ × E → U} {x : ℝ → E} {T : Set ℝ} {t : ℝ}
+    (hb : S.HasRelativeDegreeOn b D 2) (hx : IsSolutionOn (S.closedLoop k) x T)
+    (hD : MapsTo x T D) (hT : UniqueDiffOn ℝ T) (ht : t ∈ T) :
+    iteratedDerivWithin 1 (b ∘ x) T t = S.lieF b (x t) ∧
+    iteratedDerivWithin 2 (b ∘ x) T t =
+      S.lieF (S.lieF b) (x t) + S.lieG (S.lieF b) (x t) (k (t, x t)) :=
+  ⟨hb.iteratedDerivWithin_eq hx hD hT (show 1 < 2 by decide) ht,
+   hb.iteratedDerivWithin_leading hx hD hT ht⟩
+```
+
+若只有 `x t ∈ D`，可调用 `hb.hasDerivWithinAt_leading hx ht` 并补上该点的成员证明，得到 $L_f b$ 沿解的一阶导数。将它认作 $b\circ x$ 的二阶导数还需要额外依据。[反例三十二](Assumptions.md#isolated-degree)中，这两个值分别为 $4$ 和 $8$。
 
 <a id="research"></a>
 

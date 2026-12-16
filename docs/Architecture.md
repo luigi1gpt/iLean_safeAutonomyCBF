@@ -2,7 +2,9 @@
 
 [查看当前进度](../README.md#形式化路线) · [按原书逐项验收](BookMap.md) · [数学假设与反例](Assumptions.md)　本文的七个阶段按数学依赖划分。路线表按原书编号列出研究任务，每项注明所属的架构阶段。
 
-**架构与实施进度 · 2026-12-16**　第一阶段的 14 个专题模块已随 `v0.1.0` 发布。[`v0.2.0`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/releases/tag/v0.2.0) 发布了第二阶段新增的 31 个模块，其中包括[式 (2.6) 的正则边界充要条件](Assumptions.md#nagumo)和[有限分段 OCP](#piecewise)。[路线 7 · 第 2.5 节](BookMap.md#step-7)已完成 5/5，包括点态联合可行性、[有限时域问题](#ocp)、[逐点优化](#pointwise)、[可行反馈安全](#feedback)与[松弛 CLF 估计](#relaxed)，以及[区间不变性](#interval)与[采样执行](#sampled)。主库现有 [45 个专题模块](#migration)和[155 条公开定理与引理](TheoremIndex.md)，[附录](#modules)另列 40 个规划模块。当前实现止于第 2 章。
+**开发线进度 · 2026-12-16**　第三阶段已完成[定义 3.1 · 相对阶](#relative-degree)，对应[路线 8](BookMap.md#step-8)的第一项。主库有 [47 个专题模块](#migration)、72 条项目内直接依赖和[170 条公开定理与引理](TheoremIndex.md)。[附录](#modules)另列 38 个规划模块。定义 3.2 和定理 3.1 尚未启动。
+
+**稳定基线**　第一阶段的 14 个专题模块已随 `v0.1.0` 发布。[`v0.2.0`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/releases/tag/v0.2.0) 发布了第二阶段新增的 31 个模块，其中包括[式 (2.6) 的正则边界充要条件](Assumptions.md#nagumo)和[有限分段 OCP](#piecewise)。[路线 7 · 第 2.5 节](BookMap.md#step-7)已完成 5/5，包括点态联合可行性、[有限时域问题](#ocp)、[逐点优化](#pointwise)、[可行反馈安全](#feedback)与[松弛 CLF 估计](#relaxed)，以及[区间不变性](#interval)与[采样执行](#sampled)。`v0.2.0` 共包含 45 个专题模块和 155 条公开定理与引理。
 
 **核心决策**　以 Xiao、Cassandras、Belta 的 *Safe Autonomy with Control Barrier Functions: Theory and Applications* 为阅读主线。Lean 代码按证明实际需要的定义与引理拆分。保留库入口 `ILeanSafeAutonomyCBF` 和命名空间 `SafeAutonomyCBF`。研究人员应当可以只使用高阶不变性证明，无须引入二次规划、机器学习或交通模型。
 
@@ -221,7 +223,32 @@ $$
 
 **时变参考留待后续。** 若目标为可微的 $K(t)$ 且候选函数为 $V(t,e)$，需要对 $\partial_t V+D_eV\,(F(t,x)-\dot K(t))$ 核实下降式。常目标跟踪定理未覆盖这一项。
 
-### 3. 高阶不变性的公共证明
+### 3. 相对阶与高阶不变性
+
+<a id="relative-degree"></a>
+
+#### 定义 3.1 · 状态输出的相对阶（已实现）
+
+[全导数模块](../ILeanSafeAutonomyCBF/Dynamics/TotalDerivative.lean)将时变输出沿向量场 $F$ 的全导数定义为 $Db(t,x)(1,F(t,x))$。在联合可微的点，它等于 $\partial_t b+D_x b\,F$。沿给定解，链式法则给出时间域内的导数，包括区间端点的单侧导数。对式 (2.11) 的状态输出 $b(x)$，沿闭环解得到 $L_f b+L_g b\,u$，其中 $u=k(t,x(t))$。
+
+[相对阶模块](../ILeanSafeAutonomyCBF/Dynamics/RelativeDegree.lean)处理原书定义 3.1（印刷第 20 页，PDF 第 37 页）的状态输出。记 $b_0=b$、$b_{i+1}=L_f b_i$。在非空区域 $D$ 上，`S.HasRelativeDegreeOn b D m` 要求 $m>0$，每个 $b_i$（$0\le i<m$）在 $D$ 的每一点可微，且对每个 $x\in D$ 都有
+
+$$
+L_g b_i(x)=0\quad(0\le i<m-1),\qquad L_g b_{m-1}(x)\ne 0.
+$$
+
+可微性在整个状态空间的意义下判定，避免借用 `fderiv` 在不可微点的默认值。末行非零指它作为输入空间上的线性映射非零，等价于仿射表达式能区分该空间中的两个输入。这一结论未要求这两个输入都属于 `S.inputs`。证书可以限制到任意非空子集，两个区域只要有公共点，证书给出的阶数就相同。
+
+**从结构到沿解导数**　若给定解在 $t\in T$ 时满足 $x(t)\in D$，可直接对 $b_i\circ x$（$0\le i<m$）使用链式法则。要把这些等式逐阶接成输出 $y=b\circ x$ 的实际时间导数，库中要求整段解满足 `MapsTo x T D`，且时间域满足 `UniqueDiffOn ℝ T`。此时对 $t\in T$，`iteratedDerivWithin` 给出
+
+$$
+y^{(i)}(t)=b_i(x(t))\quad(0\le i<m),\qquad
+y^{(m)}(t)=b_m(x(t))+L_g b_{m-1}(x(t))\,k(t,x(t)).
+$$
+
+这里无需对反馈律求导。仅在某个时刻落入 $D$ 时，逐阶代入可能失败，见[反例三十二](../Tests/Counterexamples/RelativeDegree.lean#L144)。
+
+#### 高阶不变性的公共证明（规划）
 
 沿轨迹取 $y_i(t)=\psi_i(t,x(t))$。在 $m\ge1$ 时，定义
 
@@ -417,7 +444,7 @@ $$
 
 ```text
 iLean_safeAutonomyCBF/
-├─ ILeanSafeAutonomyCBF.lean             # 库总入口，导出控制、优化、连续反馈与采样安全结论
+├─ ILeanSafeAutonomyCBF.lean             # 库总入口，导出控制、优化、采样安全与相对阶结论
 ├─ ILeanSafeAutonomyCBF/
 │  ├─ Foundations/{ClassK, ExponentialBound, Nonnegative, RelaxedBound, TrackingBound, Comparison}
 │  ├─ Dynamics/
@@ -454,7 +481,7 @@ iLean_safeAutonomyCBF/
 │  ├─ SingleIntegrator.lean             # 单积分器模型、证书与显式解
 │  ├─ SafeAndConvergent.lean            # 同一条解上的安全性与收敛性
 │  ├─ SampledIntegrator.lean            # 采样单积分器的执行与精确周期界
-│  ├─ DoubleIntegrator.lean
+│  ├─ DoubleIntegrator.lean             # 位置二阶、速度一阶与沿解求导
 │  └─ AdaptiveCruiseControl.lean
 ├─ Tests/
 │  ├─ Chapter2.lean                     # 实例调用、组合回归与原有两个反例
@@ -472,6 +499,8 @@ iLean_safeAutonomyCBF/
 │  ├─ FeedbackSafety.lean               # 零松弛与安全集交集
 │  ├─ RelaxedCLF.lean                   # 连续反馈与松弛下降估计
 │  ├─ SampledData.lean                  # 零阶保持、时间覆盖与分段安全
+│  ├─ TotalDerivative.lean              # 时变输出的两项导数与端点
+│  ├─ RelativeDegree.lean               # 相对阶、输入依赖与实际轨迹
 │  ├─ PublicAPI.lean                    # 仅从总入口检验公开声明
 │  ├─ Foundations.lean                  # 直接导入轨迹与指数估计模块
 │  ├─ HighOrder.lean                    # 二阶、时变与多输入测试
@@ -481,7 +510,8 @@ iLean_safeAutonomyCBF/
 │     ├─ {OCP, CBFExtension, FiniteEscape, Pointwise}
 │     ├─ {RelaxedCLF, OptimalRelaxation, SampledData}
 │     ├─ {DegenerateBoundary, InitialTime, StateDomain, Piecewise, ReversedInterval}
-│     └─ {BarrierDistance, AsymptoticEntry, Unattained, JumpingFeedback}
+│     ├─ {BarrierDistance, AsymptoticEntry, Unattained, JumpingFeedback}
+│     └─ {RelativeDegree, RestrictedInputs}
 ├─ integration/Downstream/              # 独立 Lake 下游工程与水箱模型
 ├─ docs/
 │  ├─ Architecture.md                   # 模块职责与导入方向
@@ -512,7 +542,9 @@ iLean_safeAutonomyCBF/
 
 ### 导入规则
 
-- [总入口](../ILeanSafeAutonomyCBF.lean)通过 `public import` 导出 `CBF.ForwardInvariance`、`CBF.Violation`、`CLF.ExponentialStability`、`Invariance.Intersection`、`Constraints.JointFeasibility`、`OptimalControl.Feasibility`、`Synthesis.CBFQP`、`Synthesis.FeedbackTracking` 和 `Synthesis.HeldCBF`。使用 `import ILeanSafeAutonomyCBF` 即可访问全部公开声明。只需约束几何时可单独导入 `Constraints.InputBox` 或 `Constraints.JointFeasibility`，后者公开导入 `Constraints.Affine`。使用 `Constraints.BarrierRows` 可在不引入积分代价的情况下核对两条仿射约束。
+- [总入口](../ILeanSafeAutonomyCBF.lean)通过 `public import` 导出 `CBF.ForwardInvariance`、`CBF.Violation`、`CLF.ExponentialStability`、`Constraints.JointFeasibility`、`Dynamics.RelativeDegree`、`Invariance.Intersection`、`Invariance.Nagumo`、`OptimalControl.Feasibility`、`OptimalControl.PiecewiseClassical`、`OptimalControl.PiecewiseCost`、`Synthesis.CBFQP`、`Synthesis.FeedbackTracking` 和 `Synthesis.HeldCBF`。使用 `import ILeanSafeAutonomyCBF` 即可访问全部公开声明。
+- [定义 3.1](#relative-degree)可单独导入 `ILeanSafeAutonomyCBF.Dynamics.RelativeDegree`。它公开导入 `Dynamics.TotalDerivative`，后者复用 `Dynamics.LieDerivative` 和 `Dynamics.Trajectory`。这条分支不依赖 CBF、CLF 或优化模块。
+- 只需约束几何时可单独导入 `Constraints.InputBox` 或 `Constraints.JointFeasibility`，后者公开导入 `Constraints.Affine`。使用 `Constraints.BarrierRows` 可在不引入积分代价的情况下核对两条仿射约束。
 - 逐点优化可单独导入 `Optimization.QuadraticProgram`，不依赖动力学。只需平方代价的凸性时导入 `Optimization.QuadraticCost`，只需输入盒和半空间的几何结论时导入 `Constraints.InputGeometry`。`Synthesis.CBFQP` 汇合这些分支，并公开导入 `OptimalControl.CBF` 和 [Constraints.Attainment](#attainment)。
 - 给定一条解时，可单独导入 `CLF.Relaxed` 或 `CLF.Tracking`，两者都不依赖优化问题。只需从式 (2.21) 导出安全性时导入 `Synthesis.FeedbackSafety`。`Synthesis.FeedbackTracking` 公开导入后者、`CLF.Tracking` 和 `OptimalControl.QuadraticBounds`，把两种时域上的可行解接到同一套估计。
 - [区间模块](#interval)可单独导入 `Invariance.Interval`。[采样分支](#sampled)的 `SampledData.Schedule` 只依赖轨迹与控制仿射系统，`SampledData.IntervalSafety` 再引入区间不变性。`Synthesis.HeldCBF` 将 `CBF.Interval` 中的轨迹安全判据应用于保持执行，这些模块均不要求先建立优化问题。
@@ -538,7 +570,9 @@ iLean_safeAutonomyCBF/
 | [`Dynamics.ControlAffine`](../ILeanSafeAutonomyCBF/Dynamics/ControlAffine.lean) | 控制仿射系统与闭环向量场 | `ControlAffineSystem`、`closedLoop` |
 | [`Dynamics.ClosedLoop`](../ILeanSafeAutonomyCBF/Dynamics/ClosedLoop.lean) | 闭环局部 Lipschitz 性 | `locallyLipschitz_closedLoop` |
 | [`Dynamics.Trajectory`](../ILeanSafeAutonomyCBF/Dynamics/Trajectory.lean) | 时间域上的解、限制与前向完备性 | `IsSolutionOn`、`IsSolutionOn.mono`、`IsSolutionFrom`、`IsSolution`、`IsSolution.fromTime`、`IsForwardComplete` |
-| [`Dynamics.LieDerivative`](../ILeanSafeAutonomyCBF/Dynamics/LieDerivative.lean) | 两条分支共用的 Lie 导数 | `lieF`、`lieG` |
+| [`Dynamics.LieDerivative`](../ILeanSafeAutonomyCBF/Dynamics/LieDerivative.lean) | CBF、CLF 和相对阶共用的 Lie 导数 | `lieF`、`lieG` |
+| [`Dynamics.TotalDerivative`](../ILeanSafeAutonomyCBF/Dynamics/TotalDerivative.lean) | 时变全导数、链式法则与状态输出的仿射导数 | `totalDerivative`、`totalDerivative_eq`、`IsSolutionOn.hasDerivWithinAt_totalDerivative`、`hasDerivWithinAt_output` |
+| [`Dynamics.RelativeDegree`](../ILeanSafeAutonomyCBF/Dynamics/RelativeDegree.lean) | 定义 3.1、区域限制、唯一性及沿解高阶导数 | `iteratedLieF`、`iteratedLieF_zero`、`iteratedLieF_succ`、`lieG_ne_zero_iff_exists_inputs`、`hasRelativeDegreeOn_one_iff`、`HasRelativeDegreeOn` 及其 `mono`、`input_ne_zero_iff`、`unique_of_mem`、`unique`、`hasDerivWithinAt_lower`、`hasDerivWithinAt_leading`、`iteratedDerivWithin_eq`、`iteratedDerivWithin_leading` |
 | [`Invariance.Basic`](../ILeanSafeAutonomyCBF/Invariance/Basic.lean) | 安全集、前向不变性、沿解的状态约束及安全解存在性 | `safeSet`、`IsForwardInvariant`、`IsForwardInvariant.mem_of_subset`、`IsForwardInvariant.exists_safe_solution` |
 | [`Invariance.Intersection`](../ILeanSafeAutonomyCBF/Invariance/Intersection.lean) | 同一向量场下的二元交与任意交 | `IsForwardInvariant.inter`、`IsForwardInvariant.iInter` |
 | [`Invariance.Interval`](../ILeanSafeAutonomyCBF/Invariance/Interval.lean) | 区间与半轴不变性、解的限制、两段合并与延拓 | `IsForwardInvariantOn`、`IsForwardInvariantFrom`、`isForwardInvariantFrom_zero_iff`、`isForwardInvariantOn_self`、`IsForwardInvariantOn.restrict_solution`、`IsForwardInvariantOn.trans`、`isForwardInvariantFrom_of_forall_on`、`IsForwardInvariantFrom.on_of_extension` |
@@ -582,7 +616,7 @@ iLean_safeAutonomyCBF/
 |---|---|---|
 | 1 模块拆分与基础完善 | 分离数学基础、解、正则边界、交集、CBF 与 CLF | 保留原有声明和两个反例，验证任意交、两个独立示例及两个新增反例。统一测试并审查公理依赖 |
 | 2 补齐第 2.5 节（已完成，5/5） | 共同输入、有限时域与逐点问题、松弛估计、跟踪与分段执行 | 完成联合可行性、式 (2.17)–(2.21)、连续反馈安全、常目标跟踪与采样执行。证明区间安全拼接及单积分器的精确周期界，验证两秒保持反例 |
-| 3 第 3 章 | 标量递推、HOBF、相对阶、HOCBF、增广与投影 | 先证线性增益的二阶双积分器，再推广到一般阶。验证一阶特例的条件、时变混合项、多控制通道和 ACC |
+| 3 第 3 章（定义 3.1 已完成） | 相对阶、标量递推、HOBF、HOCBF、增广与投影 | 已验证双积分器的相对阶和沿解导数。后续再处理线性增益的二阶案例、一般阶递推、一阶特例、时变混合项、多控制通道和 ACC |
 | 4 第 4–5 章 | 联合可行性、可行域不变性、后继保持、学习区域 | 用输入盒、相互冲突的两行、已知内近似分别测试。写明定理 5.1 使用的分类正确性假设 |
 | 5 第 6–7 章 | 参数与松弛自适应、误差界和事件触发 | 验证辅助变量非负与联合输入。事件触发独立提供区间安全和时间覆盖条件，两支可分开实现 |
 | 6 第 8 章 | 分层规划、跟踪与越界恢复 | 给定参考轨迹，证明适用的硬约束结论及含松弛项的跟踪估计。单列恢复时间界。其研究可在阶段 3 后提前开展 |
@@ -595,7 +629,10 @@ iLean_safeAutonomyCBF/
 [发布预检](Release.md)在主库依赖图之外。工具链变更走常规 CI，独立的 `release-check-tests` 任务使用只读权限演练发布条件。维护者从默认分支手动运行预检，核对通过 CI 的完整提交号。此工作流不创建标签或 Release。
 
 - [单积分器](../Examples/SingleIntegrator.lean)提供模型与证书，[组合示例](../Examples/SafeAndConvergent.lean)证明同一条解的安全性与收敛性。[第 2 章测试](../Tests/Chapter2.lean)调用两个示例，保留 `path_only_counterexample` 和 `inf_only_counterexample`，并用[定义 2.1 的边界测试](Assumptions.md#class-k-zero)核对一般集合上的零点条件。
-- [PublicAPI.lean](../Tests/PublicAPI.lean) 仅导入总入口，以八个例子检验公开接口，包含定理 2.2 时间输入版对任意初始时刻和每条解的量词。
+- [PublicAPI.lean](../Tests/PublicAPI.lean) 仅导入总入口，检验公开接口，包含定理 2.2 时间输入版对任意初始时刻和每条解的量词。
+- [全导数测试](../Tests/TotalDerivative.lean)取 $b(t,x)=tx$、$\dot x=1$，验证全导数为 $x+t$，并检验闭区间两端。[双积分器](../Examples/DoubleIntegrator.lean)证明速度一阶、位置二阶。[相对阶测试](../Tests/RelativeDegree.lean)检验单积分器、区域限制、阶数唯一性及输入依赖，并沿 $x(t)=(t^2,2t)$ 在半轴上验证位置的两阶导数。
+- [反例三十一、三十二](../Tests/Counterexamples/RelativeDegree.lean)分别检验有限阶的存在性和沿解公式的区域条件。对 $\dot x=1+xu$、$b=x$，在零点所有输入项都消失。对 $\dot x=1+u$、$b=x^2$，单点集 $\{0\}$ 上有二阶证书，但取 $u=1$、$x(t)=2t$ 时，原点处的实际二阶导数为 $8$，直接代入末级仿射式只得 $4$。
+- [反例三十三](../Tests/Counterexamples/RestrictedInputs.lean)将单积分器的允许输入集缩为 $\{0\}$。状态输出仍为一阶，但找不到两个使输出导数不同的允许输入。
 - [水箱下游工程](../integration/Downstream/Tank.lean)独立构建，按本地路径依赖主库。示例只导入主库总入口，证明有界输入下的安全性与全局解存在性。[第 2.5 节采样用例](LibraryUsage.md#tank-sampled)复用同一模型，依次核对逐点约束、最优决策、零阶保持及显式解的分段安全。下游工程、检查程序和编号历史均在主库依赖图之外。
 - [Foundations.lean](../Tests/Foundations.lean) 仅导入轨迹与指数估计模块，检验解的区间限制和两个标量估计，避免基础层依赖 CBF 或 CLF。
 - [交集测试](../Tests/Intersection.lean)通过总入口检验二元交、一般指标族与空族。[交集反例](../Tests/Counterexamples/Intersection.lean)和[输入限幅反例](../Tests/Counterexamples/BoundedCLF.lean)检验两个容易误用的推断。它们不涉及 §2.5 的优化问题。
@@ -636,7 +673,7 @@ lean --run scripts/Roadmap.lean --check
 
 ## 附录　逐文件依赖清单
 
-下表按拓扑顺序列出 **85 个模块和 149 条直接依赖**，不计 Mathlib、总入口、脚本、案例和测试。第 1 组的 14 个模块和第 2 组的 31 个模块已实现，共 45 个专题模块、69 条直接依赖。其余 40 个模块仍在规划中。各行右侧的依赖均在该行之前出现，路径省略库前缀和 `.lean`。标为“仅 Mathlib”的模块不依赖其他项目内模块。后续导入将随具体证明调整。
+下表按拓扑顺序列出 **85 个模块和 149 条直接依赖**，不计 Mathlib、总入口、脚本、案例和测试。`v0.2.0` 包含第 1 组的 14 个模块和第 2 组的 31 个模块，共 45 个专题模块、69 条直接依赖。开发线新增第 3 组的两个动力系统模块和 3 条直接依赖，已实现 **47 个专题模块、72 条直接依赖**。其余 38 个模块仍在规划中。各行右侧的依赖均在该行之前出现，路径省略库前缀和 `.lean`。标为“仅 Mathlib”的模块不依赖其他项目内模块。后续导入将随具体证明调整。
 
 清单已检查模块重名、悬空引用、拓扑顺序、顶层目录环路与阶段倒置。另核对高阶不变性不依赖一阶定理 2.1 或 QP，第 8 章的 OCBF 不依赖第 4–7 章的专门定理。这些检查针对设计清单，未编译规划中的模块。
 
@@ -700,8 +737,8 @@ lean --run scripts/Roadmap.lean --check
 | 目标文件 | 职责 | 项目内直接依赖 |
 |---|---|---|
 | `Foundations/Comparison` | 在明确的定义域及比较假设下保持非负 | `Foundations/ClassK`、`Foundations/Nonnegative` |
-| `Dynamics/TotalDerivative` | 时间偏导、状态导数与链式法则 | `Dynamics/LieDerivative`、`Dynamics/Trajectory` |
-| `Dynamics/RelativeDegree` | 指定区域内低阶项消失、首个非零输入项与分通道阶数 | `Dynamics/TotalDerivative` |
+| `Dynamics/TotalDerivative` | 已实现时间偏导、状态导数分解与沿解链式法则 | `Dynamics/LieDerivative`、`Dynamics/Trajectory` |
+| `Dynamics/RelativeDegree` | 已实现定义 3.1、首个非零输入项及沿解高阶导数。分通道阶数留待后续 | `Dynamics/TotalDerivative` |
 | `Dynamics/Augmentation` | 联合解到原系统解的投影 | `Dynamics/ControlAffine`、`Dynamics/Trajectory` |
 | `Invariance/TimeVarying` | 时变安全集、有限交与初始时刻 | `Invariance/Basic` |
 | `HOCBF/Chain` | 从最高阶条件逐级推出各层非负 | `Foundations/Comparison` |

@@ -1,5 +1,15 @@
 # 版本记录
 
+## 未发布
+
+### 第 3 章 · 定义 3.1（相对阶）
+
+以 `v0.2.0` 为稳定基线。开发工作区新增 2 个专题模块、15 条公开定理与引理及 3 个编号反例。保留第 2 章的接口、工具链与版本标签。
+
+- [时间全导数](ILeanSafeAutonomyCBF/Dynamics/TotalDerivative.lean)给出时变输出的求导分解与沿解链式法则，登记 [DYN-005 至 DYN-007](docs/TheoremIndex.md#dyn-005)。
+- [相对阶](ILeanSafeAutonomyCBF/Dynamics/RelativeDegree.lean)定义漂移 Lie 导数迭代和区域相对阶，证明首次非零、子集限制、唯一性及实际输出的迭代导数公式，登记 [RD-001 至 RD-012](docs/TheoremIndex.md#rd-001)。
+- [单积分器和双积分器测试](Tests/RelativeDegree.lean)验证一阶、二阶和区间端点。[反例三十一至三十三](docs/Assumptions.md#relative-degree)分别检验退化点、单点条件与允许输入集。第 3 章其余验收项仍待开展。
+
 ## v0.2.0 · 2026-12-16
 
 [GitHub Release](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/releases/tag/v0.2.0) · [提交 `b9c2037`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/b9c20371d8313f1d5cbcdbe2fb20682b1b81d377) · [发布验证记录](docs/Release.md#v0-2-0)
