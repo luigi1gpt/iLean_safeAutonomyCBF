@@ -1709,7 +1709,7 @@ $$
 
 [完整定义](../ILeanSafeAutonomyCBF/HOCBF/Integral.lean#L132)在给定通道分组及状态、输入类型下对阶数、增广系统与增益取存在量词，检查原方向、最大阶、阶差与重构。[固定证书](../ILeanSafeAutonomyCBF/HOCBF/Integral.lean#L66)保留具体的辅助系统和增益，直接验证增广主链与所有边界链。项目的全局证书沿用定义 3.3 的全空间正则性、正相对阶和递推输入行条件。角度或距离奇点需另做区域或沿解论证。
 
-[式 (3.17)–(3.18)](../ILeanSafeAutonomyCBF/HOCBF/AuxiliaryBounds.lean#L37)对每个辅助通道分别构造下界和上界两条链。$U_a$ 是同一个辅助控制同时通过全部末级不等式并满足辅助输入域的集合。若 $\dot z=\nu$，两侧用单位增益，原界为 $[l,h]$，则[辅助允许区间](../Examples/IntegralBounds.lean)恰为 $[l-z,h-z]$。
+[式 (3.17)–(3.18)](../ILeanSafeAutonomyCBF/HOCBF/AuxiliaryBounds.lean#L37)对每个辅助通道分别构造下界和上界两条链。[辅助允许集](../ILeanSafeAutonomyCBF/HOCBF/AuxiliaryBounds.lean#L50)要求同一个辅助控制属于辅助系统 $A$ 的输入域，并同时通过全部末级不等式。对单积分器 $\dot z=\nu$，若原界为 $[l,h]$、两侧均用单位增益，则 $U_a(z)=A.\mathrm{inputs}\cap[l-z,h-z]$。项目示例取[全实数输入域](../Examples/SingleIntegrator.lean#L29)，因此[辅助允许区间](../Examples/IntegralBounds.lean#L96)恰为 $[l-z,h-z]$。
 
 [式 (3.19) 的量词对照](Chapter3Coverage.md#quantifiers)区分证书、决策与原解投影。式 (3.19) 在每个主交集点对 $U_n\times U_a(z)$ 取扩展实数上确界。空集上确界为负无穷。实际联合选择能推出这个条件，反向在[当前域紧](TheoremIndex.md#ihocbf-008)时可取到最大值。仅凭上确界非负不能把任意控制代入安全定理。逐点选择也不产生反馈正则性、闭环解存在性或全局完备性。关于上确界不取到的一般风险，参见[反例三十八](../Tests/Counterexamples/Unattained.lean#L174)。
 
@@ -1893,8 +1893,8 @@ $$
 
 1. 主链调用定理 3.2 的递推版本，保持 $\psi_0,\ldots,\psi_{\bar m-1}$ 全部非负。
 2. 辅助链用式 (3.18) 及各自初值保持式 (3.17)。要求双侧增益同样满足比较条件。得到[联合交集不变](TheoremIndex.md#ihocbf-012)。
-3. [投影定理](TheoremIndex.md#ihocbf-013)将增广解分成两条兼容的分量解，用零阶主约束得到 $b(x(t))\ge0$，用重构假设得到 $u(t)\in U$。
-4. 对一个独立指定的原反馈，若从 $C_1$ 出发的**每条**原解均能提升为兼容的联合初值解，并且全程重构相同的控制，则[原系统的整个安全集前向不变](TheoremIndex.md#ihocbf-014)。仅有一条解的投影无法得到这个量词。
+3. **分解与单解投影。** [DYN-008](TheoremIndex.md#dyn-008) 说明 $y=(x,z)$ 是增广解，当且仅当 $x,z$ 满足同一反馈下的两条分量方程。单独提取辅助方程可用 [DYN-010](TheoremIndex.md#dyn-010)。给定固定证书和主辅增益的比较条件，若增广解满足联合初值且实际决策沿解全程合格，则 [IHOCBF-013](TheoremIndex.md#ihocbf-013) 保证 $x$ 在重构控制下满足原方程，且对所有 $t\ge a$ 有 $b(x(t))\ge0$ 和 $Rn(t)+Jz(t)\in U$。
+4. **逐解提升。** 在增广系统 $W$ 的固定证书和主辅增益比较条件下，独立指定原反馈 $u$。[IHOCBF-014](TheoremIndex.md#ihocbf-014) 要求从 $C_1$ 出发的**每条**原闭环解 $x$ 都有满足联合初值的增广闭环解 $y$。对每个 $t\ge a$，须有 $y(t)=(x(t),z(t))$、$Rn(t)+Jz(t)=u(t,x(t))$，且实际决策 $(n(t),\nu(t))=k(t,y(t))$ 属于[联合允许集](../ILeanSafeAutonomyCBF/HOCBF/Integral.lean#L60) `W.inputs b α m (t, y t)`。由此得到原安全集前向不变，且原控制沿所有此类解合法。仅有一条解的投影无法得到这个量词。
 
 **可实现正例。** [混合阶次系统](../Examples/IntegralBarrier.lean)取 $\dot q=p+z,\ \dot p=n$，$0\le z\le1$，$b=q$。输入 $(n,z)$ 的阶次为 $(2,1)$，增广 $\dot z=\nu$。反馈 $n=-2p-z-q,\ \nu=-z$ 处处满足 $n+\nu+2(p+z)+q=0$ 和 $-z\le\nu\le1-z$。[完整定义和投影测试](../Tests/IntegralBarrier.lean#L57)给出实际轨迹 $(q,p,z)=(e^{-t},-2e^{-t},e^{-t})$。
 
@@ -2006,7 +2006,7 @@ $$
 
 这些条件约束导数。要在[整段执行中保持物理界](../Examples/RobotLimits.lean)，需给出解、合法的初始 $v,\phi$ 以及沿段可行的决策。增广时还要检查初始力和初始 $v+s/M$ 的界。避障需另验主链初值和沿解比较条件。
 
-**优化结论的适用范围。** 固定域有有限仿射表示、附加行有限且输入代价二次时，可以使用[有限 QP 判据](TheoremIndex.md#hqp-013)。凸域给出可行集凸性。硬输入集非空紧、输入代价连续时，可以先对每个输入取 $d=\max(0,\text{残差})$，再在紧集上[取得最小值](TheoremIndex.md#hqp-017)。若固定域上输入代价严格凸且罚权为正，则[完整决策唯一](TheoremIndex.md#hqp-021)。这些结论不保证反馈正则性或未来的可行性。
+**优化结论的适用范围。** [有限 QP 判据 HQP-013](TheoremIndex.md#hqp-013) 要求输入空间为有限维实向量空间，固定输入域可由有限条仿射不等式描述，附加硬行有限，且输入代价至多二次。凸域给出可行集凸性。硬输入集非空紧、输入代价连续时，可以先对每个输入取 $d=\max(0,\text{残差})$，再在紧集上[取得最小值](TheoremIndex.md#hqp-017)。若固定域上输入代价严格凸且罚权为正，则[完整决策唯一](TheoremIndex.md#hqp-021)。这些结论不保证反馈正则性或未来的可行性。
 
 **转向为什么可能为零。** 在当前角速度合法、软行与 $w$ 无关、固定第二分量时非零转向严格增费的条件下，把 $w$ 改为零仍可行且能降低代价，故[普通最优决策必取零转向](../Examples/RobotSteering.lean#L51)。增广问题还可加上 $vK=0$ 得到同样结论。去掉软行条件，给定 $w+d\ge0.2$ 并最小化决策两分量与松弛量的平方和，两套 QP 在书中起点都有[唯一最优决策](../Tests/RobotTurn.lean#L52) $(0.1,0,0.1)$。这条人为指定的软行只检验逻辑推断。普通障碍行不含 $w$，本身无法推出图中全程零转向或无法到达。
 

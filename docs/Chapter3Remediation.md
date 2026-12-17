@@ -1,8 +1,8 @@
 # 第 3 章审查整改清单
 
-[项目首页](../README.md#chapter3-review) · [第 3 章覆盖表](Chapter3Coverage.md) · [路线第 8 项](BookMap.md#step-8) · [只读审查报告](第3章_HOCBF理论库只读审查报告_763f844.pdf) · [更新规则](#update)
+[项目首页](../README.md#chapter3-review) · [第 3 章覆盖表](Chapter3Coverage.md) · [路线第 8 项](BookMap.md#step-8) · [初审报告](第3章_HOCBF理论库只读审查报告_763f844.pdf) · [最终复审报告](第3章_最终复审与版本发布条件核查_a4645ac.pdf) · [复审修订记录](#final-review) · [更新规则](#update)
 
-**已验收 16 / 16 项。** P1 已完成 3 / 3，P2 已完成 10 / 10，P3 已完成 3 / 3。[P2-01 至 P2-04](#p2-checkpoint)、[P2-05 至 P2-07](#p2-sampling-checkpoint)、[P2-08 至 P2-10](#p2-final-checkpoint) 分别对应 `b5776f4`、`933a0b4`、`71f6b9a`。[P3-01 至 P3-03](#p3-checkpoint)在 `71f6b9a` 基础上联合验收。第 3 章路线 7 / 7 与整改分别计数。尚未进行本章最终复审或发布。
+**已验收 16 / 16 项。** P1 已完成 3 / 3，P2 已完成 10 / 10，P3 已完成 3 / 3。[P2-01 至 P2-04](#p2-checkpoint)、[P2-05 至 P2-07](#p2-sampling-checkpoint)、[P2-08 至 P2-10](#p2-final-checkpoint) 分别对应 `b5776f4`、`933a0b4`、`71f6b9a`。[P3-01 至 P3-03](#p3-checkpoint)合并形成 `a4645ac`。第 3 章路线 7 / 7 与整改分别计数。[最终复审](#final-review)新增的五项说明修订和两项版本准备已完成。
 
 审查基线为 [763f844](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/tree/763f844e9426d3060e5c3f3fefa32f916e725ad7)。[PR #20](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/pull/20) 仅归档报告，合并形成 [db7fa68](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/db7fa684e5d0d761002c8352e09929f13d1590b9)。[分支](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/49870374654)、[合并请求](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/49870449135)及[主分支](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/49871805373)的 `build` 和 `release-check-tests` 均通过。以上记录只覆盖报告检查点，后续整改单独复验。
 
@@ -419,7 +419,7 @@
 
 ### P3-01 至 P3-03 联合验收
 
-**范围**　[基线 `71f6b9a`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/71f6b9abcc6c0a78d272da70fbab500bf4aa5b45)以来新增 4 条公开定理，均来自 P3-02。P3-01 核对两条安全定理的直接返回值，P3-03 补充 3 条测试定理。57 个编号反例均保留。本组完成第 3 章全部 16 项整改，最终复审和版本发布另行安排。
+**范围**　[基线 `71f6b9a`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/71f6b9abcc6c0a78d272da70fbab500bf4aa5b45)以来新增 4 条公开定理，均来自 P3-02。P3-01 核对两条安全定理的直接返回值，P3-03 补充 3 条测试定理。57 个编号反例均保留。本组完成第 3 章初审的全部 16 项整改。
 
 | 检查 | 本地结果 |
 | --- | --- |
@@ -428,7 +428,23 @@
 | 专项复核 | 核查 67 条具名定理的公理依赖与 44 处直接调用。独立下游仅通过公开入口使用上游库，5 组文档调用通过严格编译。 |
 | 文档与工程 | 40 个原书编号对象、140 组索引双向引用、反例 31–57 和 16 个整改编号逐项核对。全书路线仍为 8 / 15。13 项发布检查单元测试通过。 |
 
-**远程验证**　统一使用 `codex/chapter3-p3-checkpoint` 分支提交[合并请求](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/pulls?q=is%3Apr+head%3Acodex%2Fchapter3-p3-checkpoint)。[Lean Action CI](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/workflows/lean_action_ci.yml) 分别对整改分支、合并请求和合并后的 `master` 运行 `build` 和 `release-check-tests`。
+**远程验证**　[PR #25](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/pull/25) 的[整改分支](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/50133193957)、[合并请求](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/50133281439)和[合并后的主分支](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/50134859564)均通过 `build` 与 `release-check-tests`。主分支提交 [`a4645ac`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/a4645ac902df58bf9b321233ea7b6de544bf4aa8) 是最终复审的基线。
+
+<a id="final-review"></a>
+
+## 最终复审与 v0.3.0 发布准备
+
+**2026 年 12 月 18 日**　[最终复审报告](第3章_最终复审与版本发布条件核查_a4645ac.pdf)按原审查范围给出有条件通过的结论。复审未发现 P0 或 P1。第 9–10 页的五项说明已对照 Lean 声明修订，保留全部定理类型、证明和反例编号。下表的 R 编号独立于初审的 16 项。
+
+| 复审号 | 已修订的内容 | 复核依据 |
+| --- | --- | --- |
+| R-P2-01 | 从第 $i$ 层推到下一层使用原书 $\alpha_{i+1}$，对应 Lean 的 `α i`。两层线性增益斜率依次为 1、2 时，第 1 层的指数下界可用 $L=2$，不能用 $L=1$。 | [HOBF-016 至 018](TheoremIndex.md#hobf-016)、[HOBF-024](TheoremIndex.md#hobf-024)、[斜率条件](../ILeanSafeAutonomyCBF/HOCBF/Strict.lean#L126) |
+| R-P3-01 | 每个受约束层的时空函数在闭段上每个轨迹点满足 `DifferentiableAt`。仅求复合路径的一元导数不够。 | [HOCBF-035 至 037](TheoremIndex.md#hocbf-035)、[HSD-004](TheoremIndex.md#hsd-004) |
+| R-P3-02 | 分开说明增广解的分量方程、单解安全投影与全体原解的提升。每条提升还要全程满足实际决策属于联合允许集的条件。 | [DYN-008](TheoremIndex.md#dyn-008)、[DYN-010](TheoremIndex.md#dyn-010)、[IHOCBF-013](TheoremIndex.md#ihocbf-013)、[IHOCBF-014](TheoremIndex.md#ihocbf-014) |
+| R-P3-03 | 双侧单位增益下，辅助单积分器要将区间 $[l-z,h-z]$ 与辅助输入域取交。示例使用全实数域。 | [辅助允许集](../ILeanSafeAutonomyCBF/HOCBF/AuxiliaryBounds.lean#L50)、[区间特例](../Examples/IntegralBounds.lean#L96) |
+| R-P3-04 | 有限 QP 判据要求有限维实输入空间、固定域的有限仿射表示、有限条附加硬约束和至多二次的输入代价。 | [优化假设](Assumptions.md#hocbf-qp)、[HQP-013](TheoremIndex.md#hqp-013) |
+
+报告第 18 页的两项版本缺口针对复审时的快照。V-01 已将 [Lake 顶层版本](../lakefile.toml)更新为 `0.3.0`，V-02 已整理[带日期的候选变更说明](../CHANGELOG.md)。[定理历史](TheoremHistory.tsv)保留 227 行 `v0.3.0-dev` 新增记录。[候选版本预检](Release.md#candidate-v0-3-0)须核对新合并提交与同一提交的主分支 CI。
 
 <a id="update"></a>
 
