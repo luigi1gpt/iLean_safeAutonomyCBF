@@ -41,7 +41,7 @@ structure HasChannelDegreeOn (S : ControlAffineSystem E U) (b : E → ℝ)
 
 /-- Definition 3.4 for the specified family of input directions. A subfamily
 can describe selected controls. To recover Definition 3.1 from the minimum,
-one must check that the directions detect the whole input row. -/
+the directions must detect the whole row. An empty family imposes no conditions. -/
 def HasRelativeDegreeSetOn (S : ControlAffineSystem E U) (b : E → ℝ)
     (D : Set E) (dirs : ι → U) (orders : ι → ℕ) : Prop :=
   ∀ j, S.HasChannelDegreeOn b D (dirs j) (orders j)
@@ -211,6 +211,23 @@ theorem auxiliary_depth {M : ℕ} (h : S.HasRelativeDegreeSetOn b D dirs orders)
   have hj := (h j).pos
   have hle := hmax.2 (mem_range_self j)
   omega
+
+/-- With no labels the channel condition is vacuous, even on the empty region. -/
+theorem of_isEmpty [IsEmpty ι] : S.HasRelativeDegreeSetOn b D dirs orders :=
+  fun j ↦ isEmptyElim j
+
+/-- A channel certificate witnesses a nonempty region as soon as a label exists. -/
+theorem region_nonempty [Nonempty ι] (h : S.HasRelativeDegreeSetOn b D dirs orders) :
+    D.Nonempty := by
+  obtain ⟨j⟩ := ‹Nonempty ι›
+  exact (h j).nonempty
+
+/-- Positivity for any attained order, including a minimum or a maximum.
+The membership witness supplies a label without a separate nonemptiness assumption. -/
+theorem order_pos (h : S.HasRelativeDegreeSetOn b D dirs orders) (hm : m ∈ range orders) :
+    0 < m := by
+  obtain ⟨j, rfl⟩ := hm
+  exact (h j).pos
 
 end HasRelativeDegreeSetOn
 

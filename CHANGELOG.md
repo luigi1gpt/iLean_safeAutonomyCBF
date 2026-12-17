@@ -2,7 +2,7 @@
 
 ## 未发布
 
-以 `v0.2.0` 为稳定基线，开发工作区累计新增 36 个专题模块、223 条公开定理与引理及 27 个编号反例。保留第 2 章的接口、工具链与版本标签。
+以 `v0.2.0` 为稳定基线，开发工作区累计新增 36 个专题模块、227 条公开定理与引理及 27 个编号反例。保留第 2 章的接口、工具链与版本标签。
 
 ### 第 3 章 · 只读审查与整改
 
@@ -20,6 +20,9 @@
 - [P2-08](docs/Chapter3Remediation.md#p2-08-evidence) 证明 ACC 的[严格正速度下界和联合可行条件](docs/Assumptions.md#acc-speed)。在原书初态对照[连续反馈](Tests/ACCSpeed.lean#L59)与[反例 56](Tests/Counterexamples/ACCSpeed.lean#L142)的最大制动，验证同时满足两种车距条件仍可能停车。新增 2 个示例模块和 2 个测试模块，主库接口与定理编号不变。
 - [P2-09](docs/Chapter3Remediation.md#p2-09-evidence) 为 IHOCBF-008、IHOCBF-014 和 HSD-008 分别增加[库内及独立下游调用](docs/Chapter3Coverage.md#integral-witnesses)。验证联合最大点、全体安全初值解的兼容提升及切换前后的动力学。新增 1 个示例模块、2 个测试模块和独立 Lake 目标 [`IntegralDemo`](docs/LibraryUsage.md#integral-demo)，纳入默认下游构建及 CI 内核重放。保留水箱目标、反例 43、56 和全部主库编号。
 - [P2-10](docs/Chapter3Remediation.md#p2-10-evidence) 登记 HOBF-016 至 HOBF-026，证明[逐层增益选择和零值限制](docs/Chapter3Coverage.md#note-3-1)、[严格正初值的指数下界和交集保持](docs/Assumptions.md#hobf-strict)。新增[反例 57](docs/Chapter3Coverage.md#ce-57)，完成 [P2-08 至 P2-10 联合验收](docs/Chapter3Remediation.md#p2-final-checkpoint)。
+- [P3-01](docs/Chapter3Remediation.md#p3-01-evidence) 修订 [HSD-007](docs/TheoremIndex.md#hsd-007) 和 [HSD-010](docs/TheoremIndex.md#hsd-010) 的结论说明。在[库内](Tests/HeldSafety.lean)和[独立下游](integration/Downstream/IntegralDemo/Margins.lean)分别检验拼接交集保持、逐行非负及输入成员关系。主库签名、编号和反例数量保持不变。
+- [P3-02](docs/Chapter3Remediation.md#p3-02-evidence) 保留定义 3.4 的全称量词，新增 [RD-025 至 RD-027](docs/Assumptions.md#channel-family) 及 [IHOCBF-042](docs/TheoremIndex.md#ihocbf-042)。证明原系统最大阶由直达通道取得，并在[独立下游](integration/Downstream/IntegralDemo/ChannelFamily.lean)区分固定增广证书与原系统的通道要求。
+- [P3-03](docs/Chapter3Remediation.md#p3-03-evidence) 核对跨章引用、注 3.3 的等价范围和图 3.1–3.3 的参数来源。新增[双积分器增益次序测试](Tests/LinearGainOrder.lean)，验证相同输入约束下初始交集仍可能不同。[第 3 章 16 项整改](docs/Chapter3Remediation.md#p3-checkpoint)均已验收。
 
 ### 第 3 章 · 第 3.5 节高阶 QP 与机器人控制
 

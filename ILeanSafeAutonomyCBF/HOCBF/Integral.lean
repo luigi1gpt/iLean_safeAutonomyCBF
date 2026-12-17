@@ -141,4 +141,23 @@ def ControlAffineSystem.IsIHOCBF (S : ControlAffineSystem E U)
     (∀ z, W.J z = ∑ j, W.bounds.coord j z • dirs (.inr j)) ∧
     W.IsIHOCBFWith b α m a
 
+/-- In the original channel family of Definition 3.5 the maximum is attained.
+An integrated channel has a positive auxiliary order, so the maximum must be
+attained by a direct channel. This does not assert that its direction is
+retained by the chosen reconstruction. -/
+theorem ControlAffineSystem.IsIHOCBF.exists_direct_channel
+    {S : ControlAffineSystem E U} {Z N V : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z]
+    [NormedAddCommGroup N] [NormedSpace ℝ N] [NormedAddCommGroup V] [NormedSpace ℝ V]
+    {κ ι : Type*} [Fintype κ] [Fintype ι]
+    {b : E → ℝ} {D : Set E} {dirs : κ ⊕ ι → U} {m : ℕ} {a : ℝ}
+    (h : S.IsIHOCBF Z N V b D dirs m a) :
+    ∃ j : κ, S.HasChannelDegreeOn b D (dirs (.inl j)) m := by
+  obtain ⟨r, W, _, hd, hmax, _, hdepth, _, _, hc⟩ := h
+  obtain ⟨j, hj⟩ := hmax.1
+  cases j with
+  | inl j => exact ⟨j, hj ▸ hd (.inl j)⟩
+  | inr j =>
+    have hpos := (hc.bounds j false).degree.pos
+    exact False.elim ((Nat.lt_add_of_pos_right hpos).ne ((hdepth j).trans hj.symm).symm)
+
 end SafeAutonomyCBF

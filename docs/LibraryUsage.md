@@ -12,6 +12,7 @@
 | --- | --- |
 | 采样控制下怎样从高阶交集确认输出安全和实际输入合法？ | [正阶输出与带时间覆盖的投影](#covered-projection)检验阶数、活动区间及切换时的新决策。 |
 | 如何把高阶约束接入 QP 并验证数字控制器？ | [高阶逐点问题与保持段](#hocbf-qp)分别检查实际决策、当前增广状态和两次更新之间的约束。 |
+| 怎样分别取得采样间安全与逐段输入条件？ | [按返回类型选择接口](#margin-results)，再看[标量下游调用](#margin-demo)在切换点如何取值。 |
 | 给定反馈能否保持安全集？ | [定理 2.1 的形式化版本](../ILeanSafeAutonomyCBF/CBF/ForwardInvariance.lean)支持状态反馈和时间输入。需验证所选输入满足安全约束以及相应的正则性。 |
 | 初值在安全集外，式 (2.9) 能否保证接近安全集？ | [违反量与集合距离](#violation)分别处理标量衰减、误差界和轨迹最终留在紧集内的情形。 |
 | 如何由安全性验证状态约束？ | [集合包含和交集的两种用法](#state-domain)适用于不同初值条件。 |
@@ -26,6 +27,7 @@
 | 各状态都有唯一解，可以直接调用反馈安全定理吗？ | 检查实际控制律的局部 Lipschitz 性。参见[反馈定理的使用条件](#feedback)和[反例三十](Assumptions.md#jumping-feedback)。 |
 | 如何从逐点可行决策得到闭环安全和目标跟踪？ | [连续反馈示例](#feedback)用同一条轨迹说明各自所需条件。[反例十五](Assumptions.md#feedback)说明正松弛罚权和唯一最优性仍不足以保证收敛。 |
 | 怎样独立复用 iHOCBF 的取值、提升和采样投影定理？ | [`IntegralDemo`](#integral-demo) 从标量动力学建立证书，分别调用三条定理。见[库内对照](Chapter3Coverage.md#integral-witnesses)。 |
+| 空方向族能证明什么，怎样取得实际通道？ | [定义 3.4 的量词](#channel-family)区分逐项条件和指标见证。[独立下游例子](#channel-family-demo)对照空族、单通道与固定扩展。 |
 | 控制输入首次显式出现在哪一阶输出导数中？ | 开发工作区的[定义 3.1](#relative-degree)给出指定状态集上的相对阶判据。[沿解公式](TheoremIndex.md#rd-012)可用于始终留在该集合中的轨迹段。 |
 | 给定向量场和高阶障碍函数，如何证明时变集合交保持不变？ | 开发工作区的[定义 3.2 与定理 3.1](#hobf)提供沿解和边界两种证明方法。只在交集内验证最高阶非负仍可能离开交集。 |
 | 各层初值严格为正时能保持多大余量？怎样选取初始增益？ | [严格初值与增益选择](#strict-initial)给出沿解的逐层指数下界，并说明何时可以对给定初值逐层选取正斜率。 |
@@ -577,6 +579,8 @@ example {E U : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 [双积分器正例](../Tests/HOCBFDoubleIntegrator.lean)以 $b=q$ 和正线性增益 $k_1,k_2$ 验证式 (3.8)–(3.9)。此时 $\psi_1=v+k_1q$，两种展开都给出 $u+(k_1+k_2)v+k_1k_2q$。输入无限制时，取 $u=-(k_1+k_2)v-k_1k_2q$ 即可使该式处处为零。`HOCBFDoubleIntegrator.safe` 证明，若初始时刻 $q\ge 0$ 且 $v+k_1q\ge 0$，这两个不等式沿给定闭环解持续成立。
 
+**复用前请先检查初值。** [`inputs_equal`](../Tests/HOCBFDoubleIntegrator.lean#L111)比较同一组斜率的印刷行和递推行。换成另一组斜率后，即使两者给出同一可行输入集，仍须重新核对 $v+k_1q\ge0$。参见[交换斜率的 Lean 测试](../Tests/LinearGainOrder.lean#L32)和[注 3.3 的等价范围](Assumptions.md#ecbf-scope)。
+
 <a id="book-inputs-from"></a>
 
 ### 定理 3.2 · 对所有合格初值出发的解检查式 (3.7)
@@ -691,13 +695,78 @@ example {vp lo hi κ a t : ℝ} {k : ℝ × ℝ × ℝ → ℝ} {x : ℝ → ℝ
 
 若选用一种车距增益，改用 [`linear_speed_feasible_iff`](../Examples/ACCSpeedFeasibility.lean#L39) 或 [`quadratic_speed_feasible_iff`](../Examples/ACCSpeedFeasibility.lean#L49)。只需速度正性时可直接调用 [`positiveSpeed_on`](../Examples/ACCSpeed.lean#L51) 或 [`positiveSpeed_from`](../Examples/ACCSpeed.lean#L61)。车距安全仍需要相应高阶初值和沿解输入证明。参见[同一反馈的两项保证](../Tests/ACCSpeed.lean#L59)与[停车前的输入对照](../Tests/ACCSpeed.lean#L81)。
 
+<a id="channel-family"></a>
+
+### 定义 3.4 · 从方向族证书读取区域与阶数
+
+`S.HasRelativeDegreeSetOn b D dirs r` 表示给定的每个方向都有对应的阶。调用前先看手里有哪些见证。
+
+| 可用证据 | 可取得的结论 |
+| --- | --- |
+| `IsEmpty ι` | [RD-025](TheoremIndex.md#rd-025) 证明全称条件，即使 $D=\varnothing$。没有可选出的方向。 |
+| 方向族证书 `h` 和 `Nonempty ι` | [RD-026](TheoremIndex.md#rd-026) 的 `h.region_nonempty` 给出 `D.Nonempty`。 |
+| `h` 和一个指标 `j` | `(h j).pos` 给出 `0 < r j`。知道 `hm : m ∈ Set.range r` 时可直接用 [RD-027](TheoremIndex.md#rd-027) 的 `h.order_pos hm`。 |
+| `h` 和 `hmax : IsGreatest (Set.range r) m` | `hmax.1` 提供某个指标及该阶数的等式。仅有 `∀ j, r j ≤ m` 无法提取这个指标。 |
+
+下面用公开总入口检查空区域、最大元以及定义 3.5 的直达通道。第二个例子无需预设 `Nonempty ι`。
+
+```lean
+import ILeanSafeAutonomyCBF
+
+open Set SafeAutonomyCBF SafeAutonomyCBF.ControlAffineSystem
+
+variable {S : ControlAffineSystem ℝ ℝ} {b : ℝ → ℝ} {D : Set ℝ} {m : ℕ}
+
+example (dirs : Empty → ℝ) (r : Empty → ℕ) :
+    S.HasRelativeDegreeSetOn b ∅ dirs r :=
+  HasRelativeDegreeSetOn.of_isEmpty
+
+example {ι : Type} {dirs : ι → ℝ} {r : ι → ℕ}
+    (h : S.HasRelativeDegreeSetOn b D dirs r) (hmax : IsGreatest (range r) m) :
+    Nonempty ι ∧ D.Nonempty ∧ 0 < m := by
+  obtain ⟨j, _⟩ := hmax.1
+  have : Nonempty ι := ⟨j⟩
+  exact ⟨this, h.region_nonempty, h.order_pos hmax.1⟩
+
+example {κ ι : Type} [Fintype κ] [Fintype ι] {dirs : κ ⊕ ι → ℝ} {a : ℝ}
+    (h : S.IsIHOCBF ℝ ℝ ℝ b D dirs m a) :
+    ∃ j : κ, S.HasChannelDegreeOn b D (dirs (.inl j)) m :=
+  h.exists_direct_channel
+```
+
+最后一个例子用 [IHOCBF-042](TheoremIndex.md#ihocbf-042) 取得原系统的一个最高阶直达方向。若持有 `IsChannelPreservingIHOCBF`，可用 `h.toIsIHOCBF.exists_direct_channel`。验证给定扩展确实保留指定方向，仍需[逐列核对重构](#direct-channels)。
+
+<a id="channel-family-demo"></a>
+
+#### 独立下游 · 空族、单通道与固定扩展
+
+[标量模型](../integration/Downstream/IntegralDemo/ChannelFamily.lean)中 $\dot x=u$、$b(x)=x$，唯一方向 $1$ 张成输入空间，最小和最大通道阶均为 1。把 $u$ 作为辅助状态 $z$ 并设 $\dot z=\nu$，固定扩展有二阶证书。若方向族只含一个积分指标，便没有能取得原系统最大阶的直达指标。以下均可在[独立下游工程](../README.md#独立下游验证)运行。
+
+```lean
+import IntegralDemo.ChannelFamily
+
+open Set IntegralDemo
+
+example (r : Empty → ℕ) :
+    range r = ∅ ∧ ∀ m, ¬ IsLeast (range r) m ∧ ¬ IsGreatest (range r) m :=
+  ChannelFamily.empty_orders r
+
+example : plant.HasRelativeDegreeOn id univ 1 :=
+  ChannelFamily.full_row
+
+example (dirs : Empty ⊕ Unit → ℝ) (a : ℝ) :
+    W.IsIHOCBFWith id gains 2 a ∧ ¬ plant.IsIHOCBF ℝ ℝ ℝ id univ dirs 2 a := by
+  obtain ⟨hc, hn, _⟩ := ChannelFamily.extension_only dirs a
+  exact ⟨hc, hn⟩
+```
+
 <a id="ihocbf"></a>
 
 ### 多输入与积分型高阶控制障碍函数
 
 开发工作区的总入口提供定义 3.4、3.5 和定理 3.3 的条件版。稳定版 `v0.2.0` 仍只含第 2 章。独立项目可用[本地路径依赖](#public-dependency)检查下例。需要完整的紧域和全体原解提升见证时，参见[独立下游实例](#integral-demo)。
 
-1. 用 [`HasRelativeDegreeSetOn`](../ILeanSafeAutonomyCBF/Dynamics/ChannelDegree.lean#L45) 指定每个输入方向、阶数及有效区域。分通道阶数需要保留输入顺序。对最小阶和整行相对阶的关系，先验证方向族张成输入空间。
+1. 用 [`HasRelativeDegreeSetOn`](../ILeanSafeAutonomyCBF/Dynamics/ChannelDegree.lean#L45) 指定每个输入方向、阶数及有效区域。分通道阶数需要保留输入顺序。要取得最小与最大阶并由最小阶恢复整行相对阶，可用 [RD-023](TheoremIndex.md#rd-023)，先核对[有限、非空和张成条件](#channel-family)。
 2. 在 [`IntegralExtension`](../ILeanSafeAutonomyCBF/HOCBF/Integral.lean#L29) 中指定辅助动力学、重构映射和原输入界。构造完整定义时参考[混合阶次正例](../Tests/IntegralBarrier.lean#L57)。调用安全定理时保留同一增广系统、辅助链和主增益。
 3. `W.domain` 检查直达输入及辅助允许集，`W.inputs` 还要检验主约束。定义 3.5 的上确界本身不提供实际选择。紧域下可用 [IHOCBF-008](TheoremIndex.md#ihocbf-008) 取得逐点最大值。
 4. 用 `W.jointRegion` 初始化主链及每个辅助通道的上下界链。在已知半轴解上，`h.project` 返回原系统解和全程安全、输入合法两部分结论。
@@ -853,8 +922,68 @@ example {a d : ℝ} {r : ℝ → ℝ} (h : SampledData.HasHoldMargin a d r)
 
 - **组装约束。** 示例的 `Empty.elim` 表示没有额外硬行。需要限制转向、速度或其他输出时，换成同一输入空间上的仿射行族。软行用 `relaxedCLFRow V c x 0`，避免重复加入松弛量。若只需可行性，用 [HQP-006](TheoremIndex.md#hqp-006)。若还要存在唯一最优解，另查 [HQP-021](TheoremIndex.md#hqp-021) 的紧性、凸性及罚权条件。
 - **积分型控制。** 在 `W.ihocbfQP` 中输入原状态上的输出函数。用 [HQP-008](TheoremIndex.md#hqp-008) 提取同一对决策满足的主行、双侧辅助行及附加行。重构原输入前须另证当前辅助状态在盒内。可运行 `lake build Tests.HOCBFQP Tests.Robot` 检验[两类接口](../Tests/HOCBFQP.lean)和[机器人控制](../Tests/Robot.lean)。
-- **逐段执行。** [普通链](TheoremIndex.md#hsd-007)需要完整初值、覆盖时间域的保持执行、传播条件及逐段裕度。[增广链](TheoremIndex.md#hsd-010)还要给每个辅助上下界分别留出裕度。[可运行示例](../Tests/HeldSafety.lean#L118)展示主、辅链同时成立且切换后重构物理输入合法。用其他硬行处理的速度等约束仍需单独验证。
+- **逐段执行。** [普通链](TheoremIndex.md#hsd-007)需要完整初值、覆盖时间域的保持执行、传播条件及逐段裕度。[增广链](TheoremIndex.md#hsd-010)还要给每个辅助上下界分别留出裕度。[可运行示例](../Tests/HeldSafety.lean#L179)展示主、辅链同时成立且切换后重构物理输入合法。用其他硬行处理的速度等约束仍需单独验证。
 - **比较目标。** [ACC 的首个最优解](../Examples/ACCHeldQP.lean#L129)以速度误差为软目标。[机器人积分代价](../Examples/RobotCost.lean#L65)计算保持期间的真实能量。将终端位置误差作为软目标时，先检查导数是否能影响决策，见[反例四十五](Assumptions.md#robot-objective)。
+
+<a id="margin-results"></a>
+
+### 第 3.5 节 · 从采样裕度分别取得状态和输入结论
+
+先确定要证明的是拼接状态在时刻 $t$ 的性质，还是第 $n$ 段保持决策的性质。前者需要时间覆盖和逐段比较，后者可以在闭段内直接检查。
+
+| 目标 | 使用的证据 | Lean 调用 |
+| --- | --- | --- |
+| 拼接状态属于主链交集 | 合法执行、覆盖、主链初值、逐段比较和三项采样估计 | [HSD-007](TheoremIndex.md#hsd-007) 返回 `∀ t ∈ I, τ.stitch x t ∈ S.hocbfRegion b α m t` |
+| 拼接增广状态属于联合交集 | 合法增广执行、覆盖、联合初值、主链比较、辅助链证书与符号条件、主行和双侧辅助行各自的裕度 | [HSD-010](TheoremIndex.md#hsd-010) 返回 `∀ t ∈ I, τ.stitch y t ∈ W.jointRegion g α m t` |
+| 第 $n$ 段某行非负 | 该行的 `HasHoldMargin` 与闭段成员关系 `ht` | [HSD-002](TheoremIndex.md#hsd-002) 的 `h.nonneg ht` |
+| 第 $n$ 段决策属于输入集合 | 合法执行的 `hx.inputs n` 加相应各行非负 | 组装 [`S.hocbfInputs`](../Tests/HeldSafety.lean#L149) 或 [`W.inputs`](../Tests/HeldSafety.lean#L153) |
+
+HSD-007 将下降率非负、初始裕度和下降界分开接收。要保留每行的非负证明，可把这三项估计打包后直接调用 HSD-002。下面只导入主库总入口，证明过程中无需拼接安全结论。
+
+```lean
+import ILeanSafeAutonomyCBF
+
+open Set SafeAutonomyCBF SafeAutonomyCBF.SampledData
+
+example {a d L t : ℝ} {row : ℝ → ℝ} (hL : 0 ≤ L)
+    (reserve : L * (d - a) ≤ row a)
+    (drop : ∀ s ∈ Icc a d, row a - L * (s - a) ≤ row s)
+    (ht : t ∈ Icc a d) : 0 ≤ row t := by
+  have hm : HasHoldMargin a d row := ⟨L, hL, reserve, drop⟩
+  exact hm.nonneg ht
+```
+
+HSD-010 已将主行和辅助行裕度分别作为假设。对同一保持决策，在同一个 `ht` 上用 `(hmain n).nonneg ht` 和 `(haux n j side).nonneg ht`。再取 `(hx.inputs n).1` 和 `(hx.inputs n).2`，分别得到直达输入、辅助控制的基本约束。这样得到的 `W.inputs` 仍是增广决策的条件，重构物理输入时另查[正阶与执行投影](#covered-projection)。
+
+<a id="margin-demo"></a>
+
+#### 在独立下游检查同一段的三类证据
+
+[下游模块](../integration/Downstream/IntegralDemo/Margins.lean)沿用 `IntegralDemo.Held` 的标量模型 $\dot x=z,\ \dot z=\nu$。主行为 $\nu+2z+x$，在每段上不减，下降率可取零。辅助行是 $z+\nu$ 和 $1-z-\nu$。首段 $z=t/2,\ \nu=1/2$，上界行 $(1-t)/2$ 在右端点恰好为零。下一段取 $\nu=0$，同一状态下上界行变成 $1/2$。闭段估计覆盖两端，执行信号在切换时取新决策。
+
+按[独立下游验证](../README.md#独立下游验证)构建后，在该工程中可分别调用以下结果。前两例使用两条安全定理的返回值，后两例分别读取裕度和输入条件。
+
+```lean
+import IntegralDemo.Margins
+
+open Set SafeAutonomyCBF IntegralDemo IntegralDemo.Held
+
+example : ∀ t ∈ Ici (clock.tick 0),
+    clock.stitch piece t ∈ W.system.hocbfRegion (integralOutput id) gains 2 t :=
+  Margins.main_region
+
+example : ∀ t ∈ Ici (clock.tick 0), clock.stitch piece t ∈ W.jointRegion id gains 2 t :=
+  Margins.joint_region
+
+example (n : ℕ) (side : Bool) (t : ℝ)
+    (ht : t ∈ Icc (clock.tick n) (clock.tick (n + 1))) :
+    0 ≤ Margins.auxRow n () side t :=
+  (Margins.aux_margin n () side).nonneg ht
+
+example (n : ℕ) (t : ℝ) (ht : t ∈ Icc (clock.tick n) (clock.tick (n + 1))) :
+    cmd n ∈ W.inputs id gains 2 (t, piece n t) :=
+  Margins.joint_inputs n t ht
+```
 
 <a id="scalar-projection"></a>
 

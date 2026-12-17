@@ -1271,6 +1271,21 @@ $$
 
 **正例。** 在[自治双积分器](../Tests/HOCBFDoubleIntegrator.lean#L35)上取 $b=q$、$\alpha_i(r)=k_i r$、$k_i>0$。此时 $C=\{q\ge0,\ v+k_1q\ge0\}$ 且 $P_2=R_2=u+(k_1+k_2)v+k_1k_2q$。输入集为整个实轴，可用反馈 $u=-(k_1+k_2)v-k_1k_2q$ 逐点取等号。[两条证明](../Tests/HOCBFDoubleIntegrator.lean#L169)分别走递推接口和印刷式接口。若另加输入界，须重新核对反馈可行性。
 
+<a id="ecbf-scope"></a>
+
+### 注 3.3 · 相同的末行对初值有什么要求
+
+原书印刷第 22 页（PDF 第 39 页）在注 3.3 中引用定义 3.2 和文献 [43]。定义 3.2 给出 HOBF 的递推背景，转到受控系统时还要核对定义 3.3 的输入条件。[式 (3.9)](Chapter3Coverage.md#eq-3-9) 对每层选取正线性增益。[HOCBF-013](TheoremIndex.md#hocbf-013) 在自治漂移方向上化简一层，Lean 的 `k i` 对应书中 $k_{i+1}$。该代数等式允许任意实系数，作为 K 类函数时要求斜率严格为正。
+
+在双积分器上，[印刷输入集与递推输入集相等](../Tests/HOCBFDoubleIntegrator.lean#L111)。另一个问题是交换两层斜率会改变什么。末行只依赖 $k_1+k_2$ 与 $k_1k_2$，所以任意状态和时刻的[末行值](../Tests/LinearGainOrder.lean#L18)与[可行输入集](../Tests/LinearGainOrder.lean#L24)都不变。[初始交集](../Tests/HOCBFDoubleIntegrator.lean#L43)还包含第一层条件 $v+k_1q\ge0$。取 $q=1,\ v=-3/2$ 得到以下[同一点对照](../Tests/LinearGainOrder.lean#L32)。
+
+| 斜率次序 $(k_1,k_2)$ | 末行 | 可行输入 | $\psi_1$ | 是否属于初始交集 |
+| --- | --- | --- | --- | --- |
+| $(1,2)$ | $u-5/2$ | $u\ge5/2$ | $-1/2$ | 否 |
+| $(2,1)$ | $u-5/2$ | $u\ge5/2$ | $1/2$ | 是 |
+
+两者都允许 $u=5/2$。只凭相同的末行，无法把一组增益的沿解保证直接用于另一组的全部初值。若要与指数控制障碍函数（ECBF）建立一般等价，还要逐项匹配输入输出线性化的适用域与相对阶、极点与系数、允许输入及高阶初值域。本库未证明一般等价，上述对照也没有否定在匹配条件下的等价。
+
 <a id="hocbf-exit"></a>
 
 ### 反例三十七 · 整条轨迹满足印刷式控制约束，交集仍失去不变性
@@ -1420,12 +1435,12 @@ $$
 
 | 原书位置（印刷页 / PDF 页） | 形式化内容 |
 | --- | --- |
-| 例 2.1，式 (2.8)（9 / 26） | [动力学](../Examples/AdaptiveCruiseControl.lean#L59)按 $x=(v,z)$ 排列，自车速度为 $v$，与前车的纵向距离为 $z$，前车保持恒定速度 $v_p$。令 $\dot v=u$、$\dot z=v_p-v$。 |
+| 例 2.1，式 (2.8)（9 / 26） | 原书按 $(z,v)$ 排列，$\dot z=v_p-v$、$\dot v=u$，$v,v_p>0$，前车恒速，$u\in\mathbb R$。例 3.1 和 [Lean 动力学](../Examples/AdaptiveCruiseControl.lean#L59)改按 $(v,z)$ 排列。第 3.3 节另加加速度界。 |
 | 例 3.1，式 (3.1)–(3.2)（19 / 36） | [安全集](../Examples/AdaptiveCruiseControl.lean#L64)由 $b=z-\delta\ge0$ 描述。第 2 章中的最小距离 $l_0$ 在这里记作 $\delta$。取恒等增益时，[一阶式](../Examples/AdaptiveCruiseControl.lean#L90)为 $v_p-v+b\ge0$。 |
 | 例 3.2，式 (3.10)（22 / 39） | [相对阶为 2](../Examples/AdaptiveCruiseControl.lean#L101)。两层都取 $\alpha(r)=r^2$。[展开等式](../Examples/AdaptiveCruiseControl.lean#L241)对所有状态和输入成立。 |
 | 第 3.3 节，图 3.1（23 / 40） | 按该节的加权递推，线性增益取 $p=1$，二次增益取 $p=0.02$。检验图中两层约束的数学含义、初值及输入限制。书中步长 $\Delta t=0.1$ 作为参数登记，未据此推断采样间安全。 |
 
-系统在环境平面 $\mathbb R^2$ 上定义，便于使用环境导数。物理速度正值由[独立的沿解条件](#acc-speed)保证。记 $w=v_p-v$。由[间距导数](../Examples/AdaptiveCruiseControl.lean#L128)和[相对速度导数](../Examples/AdaptiveCruiseControl.lean#L135)可得 $\dot b=w$、$\dot w=-u$。因 $L_g b=0$，任何加速度对式 (3.2) 左侧的即时值都没有影响，[一阶边界正则性失败](../Examples/AdaptiveCruiseControl.lean#L96)。又因 $L_gL_f b=-1$，加速度在下一层出现。固定前车速度是此处的关键假设。
+系统在环境平面 $\mathbb R^2$ 上定义，便于使用环境导数。物理速度正值由[独立的沿解条件](#acc-speed)保证。记 $w=v_p-v$。由[间距导数](../Examples/AdaptiveCruiseControl.lean#L128)和[相对速度导数](../Examples/AdaptiveCruiseControl.lean#L135)可得 $\dot b=w$、$\dot w=-u$。因 $L_g b=0$，任何加速度对式 (3.2) 左侧的即时值都没有影响，[一阶边界正则性失败](../Examples/AdaptiveCruiseControl.lean#L96)。若 $w+b\ge0$，所有允许输入都满足该行。若 $w+b<0$，没有输入能使该行成立。又因 $L_gL_f b=-1$，加速度在下一层出现。固定前车速度是此处的关键假设。
 
 例 3.2 中 $\psi_1=w+b^2$。由 $\dot\psi_1=-u+2bw$ 得
 
@@ -1434,6 +1449,14 @@ $$
 $$
 
 这里障碍函数不显含时间，[印刷式和全导数递推值相同](../Examples/AdaptiveCruiseControl.lean#L179)。第 3.3 节把权重放在每一级增益之前，因此平方项为 $p(w+p b^2)^2$。直接把式 (3.10) 整体乘 $p$ 会改变系数。
+
+**图 3.1 的参数来源。** 二次增益的两层权重均为 $p$，得到 $\psi_1=w+pb^2$、$\psi_2=-u+2pbw+p(w+pb^2)^2$。例 3.2 的 (3.10) 对应 $p=1$，图中二次曲线取 $1/50$。原文用 $v_0(t)$ 记给定的前车速度，此处沿用式 (2.8) 的 $v_p$。
+
+| 来源 | 数据及可核验结论 |
+| --- | --- |
+| 印刷第 23 页 / PDF 第 40 页 | $v(t_0)=20$、$v_p=13.89$、$v_d=24$（m/s），$z(t_0)=100$、$\delta=10$（m），$g=9.81$ m/s²，输入界 $\pm0.4g$。MATLAB 用 `quadprog` 解 QP、`ode45` 积分，采样步长 $0.1$ 秒。 |
+| 代入原书参数 | [初值核算](../Tests/ACC.lean#L21)给出 $b_0=90$、$w_0=-6.11$。[线性](../Tests/ACC.lean#L26)和[二次](../Tests/ACC.lean#L34)两条 $\psi_1$ 的初值分别为 $83.89$ 与 $155.89$。[首点可行集](../Tests/ACC.lean#L43)均为整个 $[-3.924,3.924]$。 |
+| 项目另选 | [显式连续反馈](#acc-trajectory)与[首段 QP](../Examples/ACCHeldQP.lean#L129)是两组独立检验。后者取跟踪率和松弛罚权均为 1，证明[首段安全](../Examples/ACCHeldQP.lean#L136)。两者均未复现图 3.1 的完整曲线。 |
 
 <a id="acc-comparison"></a>
 
@@ -1600,9 +1623,37 @@ L_gL_f^i b(x)e_j=0\quad(i+1<r_j),\qquad
 L_gL_f^{r_j-1}b(x)e_j\ne0.
 $$
 
-[分通道证书](../ILeanSafeAutonomyCBF/Dynamics/ChannelDegree.lean#L34)用带索引的函数保存方向和阶次。两个通道同阶仍保留两个条目。恒不出现的方向不分配虚拟阶数。方向族张成输入空间时，[整行首次非零的阶数恰为最小通道阶](TheoremIndex.md#rd-022)。有限非空时可取最大阶 $\bar m$，按 $\bar m-r_j$ 规划积分深度。此差值只决定候选增广结构。
+[分通道证书](../ILeanSafeAutonomyCBF/Dynamics/ChannelDegree.lean#L34)用带索引的函数保存方向和阶次。两个通道同阶仍保留两个条目。恒不出现的方向不分配虚拟阶数。非空方向族张成输入空间时，[整行首次非零的阶数恰为最小通道阶](TheoremIndex.md#rd-022)。有限非空时可取最大阶 $\bar m$，按 $\bar m-r_j$ 规划积分深度。此差值只决定候选增广结构。
 
 [隔离方向的沿解公式](TheoremIndex.md#rd-019)只激活该方向。在多通道同时工作时，先出现的控制及其导数可能进入后续的全导数。[回归测试](../Tests/ChannelDegree.lean)分别检查非张成族、同阶、缺失通道和混合输入。对实际的增广系统仍需重新证明相对阶。
+
+<a id="channel-family"></a>
+
+### 定义 3.4–3.5 · 空方向族、阶数值域与最大阶见证
+
+原书定义 3.4（印刷第 24 页，PDF 第 41 页）按控制分量记录首次出现的阶数。项目允许只选择部分方向。设 $J$ 为所选指标类型，$e:J\to U$ 为控制方向，$r:J\to\mathbb N$ 为阶数。这里的“空族”指 $J$ 中没有指标。选中了一个零方向仍有指标，须核验其分通道条件。
+
+[方向族证书](../ILeanSafeAutonomyCBF/Dynamics/ChannelDegree.lean#L45)是全称命题
+
+$$
+\forall j\in J,\quad \operatorname{HasChannelDegreeOn}(S,b,D,e_j,r_j).
+$$
+
+若 $J$ 为空，没有需要逐个验证的通道。因此即使 $D=\varnothing$，证书也成立（[RD-025](TheoremIndex.md#rd-025)）。若 $J$ 非空，从任一指标的单通道证书可取出 $D\ne\varnothing$（[RD-026](TheoremIndex.md#rd-026)）。所以当且仅当 $J$ 为空，给定方向和阶数函数在空状态域上满足这项定义，见[空域测试](../Tests/ChannelFamily.lean#L63)。对任意已取到的阶 $m\in\operatorname{range}(r)$，有 $m>0$（[RD-027](TheoremIndex.md#rd-027)）。这个条件在空族上也成立，但此时没有可选出的阶数。
+
+| 已有结论 | 空族的含义 | 非空实例 |
+| --- | --- | --- |
+| [RD-021](TheoremIndex.md#rd-021) 唯一性 | [两个空函数相等](../Tests/ChannelFamily.lean#L25)，不产生通道 | 对同一对坐标方向，阶数函数[唯一](../Tests/ChannelFamily.lean#L74) |
+| [RD-022](TheoremIndex.md#rd-022) 整行阶与最小元等价 | 空族张成零子空间。输入空间[非平凡](../Tests/ChannelFamily.lean#L37)时不满足张成假设。[平凡](../Tests/ChannelFamily.lean#L44)时两侧均为假 | 两坐标方向张成平面，整行阶为 1。只选[第二轴](../Tests/ChannelFamily.lean#L105)时，通道阶 2 不能代表整行 |
+| [RD-023](TheoremIndex.md#rd-023) 极值 | 需要有限、非空、张成三个条件。空族即使有限也[没有最小元和最大元](../Tests/ChannelFamily.lean#L29) | [两个通道](../Tests/ChannelFamily.lean#L86)分别取得最小阶 1、最大阶 2 |
+| [RD-024](TheoremIndex.md#rd-024) 积分深度 | 既要最大元见证，又要具体指标。空族无法提供两者 | 取 $M=2$，[补阶深度](../Tests/ChannelFamily.lean#L100)分别为 1 和 0 |
+
+**定义 3.5 中的两步排除。** 原书在式 (3.15) 之前选取最大阶，在定义 3.5 中给出增广条件。项目的原系统接口 `IsIHOCBF` 使用直达指标 $\kappa$ 和积分指标 $\iota$，总指标类型为 $\kappa\oplus\iota$。
+
+1. 最大元要求 $M\in\operatorname{range}(r)$ 且 $\forall j,\ r_j\le M$。后者单独对空族成立，前者给出 $r_j=M$ 的指标。这一步已能推出[总指标非空、状态域非空、最大阶为正](../Tests/ChannelMaximum.lean#L26)。加强版本通过 `toIsIHOCBF` 复用同一结论。
+2. 若达到最大阶的是积分通道 $j$，阶差条件给出 $r_j+d_j=M$，而辅助链证书给出 $d_j>0$。这与 $r_j=M$ 矛盾。因此必有[原系统最高阶直达通道](TheoremIndex.md#ihocbf-042)。这一推论同时使用最大元、阶差等式和辅助阶正性。它不要求积分指标非空，也不保证选定的重构能保留每个原方向，见[丢列对照](../Tests/ChannelMaximum.lean#L66)。
+
+**固定扩展的证书。** `W.IsIHOCBFWith` 只针对已给定的扩展、增益、阶数与起始时刻。独立下游的 $\dot x=u,\ b=x$ 有一阶方向 1。取 $\dot x=z,\ \dot z=\nu$ 后有二阶增广证书，即使给原系统指定 `Empty ⊕ Unit` 作为通道指标，固定扩展证书仍成立。原系统的两个存在式接口则均不成立，见[下游验证](../integration/Downstream/IntegralDemo/ChannelFamily.lean#L76)。这些差别来自各接口量化的对象，不能据此否定积分增广方法。
 
 <a id="ihocbf-derivative"></a>
 
@@ -1916,7 +1967,13 @@ $t=1$ 的状态由两段共享，保持决策已切换。辅助状态 $z$ 的[�
 
 ### 机器人初值与相对阶退化
 
-[机器人参数](../Examples/Robot.lean)采用 $M=1650$、半径 $r=5$、初始位置 $(5,15)$、目标 $(65,15)$、初始速度、方向角和角速度均为零，期望速度为 $5$，步长为 $0.1$ 秒。障碍圆心 $(40,15)$ 据图 3.2 估读。增广初始力另取 $s_0=0$。普通输入为角加速度 $w=u_1$ 和力 $s=u_2$。图 3.3(b) 纵轴 $s/M$ 是加速度。增广决策为 $(w,\nu)$，其中 $\dot s=\nu$。
+| 数据来源 | 机器人算例采用的值 |
+| --- | --- |
+| 印刷第 28 页 / PDF 第 45 页 | [原书参数](../Examples/Robot.lean#L22)为 $M=1650$ kg、半径 $r=5$ m、初始位置 $(5,15)$ m、目标 $(65,15)$ m，初始速度、方向角和角速度均为零。期望速度为 $5$ m/s，步长为 $0.1$ 秒。 |
+| 图 3.2 估读 | [障碍圆心](../Examples/Robot.lean#L33)取 $(40,15)$ m。[初始状态](../Examples/Robot.lean#L51)在圆心坐标系中的位置为 $(-35,0)$ m。 |
+| 项目另选 | [初始力](../Examples/Robot.lean#L37)取 $s_0=0$。单位增益和松弛罚权的具体选择仅适用于相应测试。 |
+
+第 28 页末把轨迹指向图 3.3a–b。按第 29 页（PDF 第 46 页）的图题，图 3.2 才是平面轨迹。图 3.3(a) 是角加速度 $w=u_1$（rad/s²）。图 3.3(b) 的轴标写作 $u_2(t)$，单位是 m/s²，按子图题 $u_2/M$ 读作线加速度 $s/M$，界为 $\pm3$ m/s²。驱动力 $s=u_2$ 的界为 $\pm3M=\pm4950$ N。增广决策中的 $\nu=\dot s$ 单位为 N/s。图示时间范围不能确定优化问题的终端时间。
 
 原文约束 2 要求 $\phi_{\min}\ge0$，与数值设定 $\phi_{\min}=-0.6981$ 冲突。[数值检验](../Examples/Robot.lean#L49)采用双向角速度界 $|\phi|\le0.6981$。其余界为 $0\le v\le5$、$|w|\le0.3491$ 和 $|s|\le3M$。若坚持非负下界，应另建模型并重新核查转向。
 
@@ -2091,7 +2148,18 @@ $$
 r(a)\ge L(d-a),\qquad r(t)\ge r(a)-L(t-a)\quad (a\le t\le d),
 $$
 
-则 $r(t)\ge0$。可用[沿解的时间 Lipschitz 界](TheoremIndex.md#hsd-001)证明第二式。再结合完整初值、分段解的衔接、时间覆盖和沿段比较，得到[普通采样间安全](TheoremIndex.md#hsd-007)。[增广版本](TheoremIndex.md#hsd-010)对主行及每条双侧辅助行分别验证，其他硬约束也要给出保持证明。实际信号在半开区间保持 $(w,\nu)$，物理力随时间积分，切换时使用新决策和连续的辅助状态。[两段切换测试](../Tests/HeldSafety.lean#L118)中，第一段的辅助上界行值从 $1/2$ 降至零，随后在新输入下保持安全。
+则 $r(t)\ge r(a)-L(t-a)\ge L(d-t)\ge0$。可用[沿解的时间 Lipschitz 界](TheoremIndex.md#hsd-001)证明下降界。该估计必须独立验证，不能预设本段一直安全。
+
+<a id="margin-results"></a>
+
+**采样裕度的两种用法（P3-01）。** 同一段的估计可以用于两个不同目标。给定第 $n$ 段的闭区间成员关系，已知的每条裕度本身就足以由 [HSD-002](TheoremIndex.md#hsd-002) 推出该行非负。这一步无需时间覆盖、初值或比较规则。若要断言输入合法，还需从保持执行中取得基本输入约束。普通情形要求保持输入属于系统输入域，增广情形还须对同一决策验证直达输入、辅助控制以及所有通道的上、下界行。详见[逐行提取](../Tests/HeldSafety.lean#L138)及[联合输入的组装](../Tests/HeldSafety.lean#L153)。
+
+| 定理 | 在逐行估计之外使用的条件 | 对目标时间集 $I$ 的直接结论 |
+| --- | --- | --- |
+| [HSD-007](TheoremIndex.md#hsd-007) | 各段解合法衔接、时钟覆盖、主链完整初值与逐段比较 | [拼接状态属于主链交集](../Tests/HeldSafety.lean#L172) |
+| [HSD-010](TheoremIndex.md#hsd-010) | 增广执行与覆盖、联合初值、主链逐段比较、辅助链证书及其符号条件 | [拼接增广状态属于联合交集](../Tests/HeldSafety.lean#L179) |
+
+**切换点。** 闭段证明按各自的保持决策检查同一端点。实际信号在半开段上取值，切换时采用新决策，辅助状态连续。[库内两段测试](../Tests/HeldSafety.lean#L159)和[标量下游测试](../integration/Downstream/IntegralDemo/Margins.lean#L90)均在 $t=1$ 得到旧段上界行等于零、新段上界行等于 $1/2$。行值依赖决策，仅知道拼接状态属于交集并未给出两行的数值。原输入的合法性需另用[投影条件](LibraryUsage.md#covered-projection)。
 
 <a id="held-comparison-54"></a>
 

@@ -14,7 +14,7 @@
 
 ## 当前进度 · 第 3 章审查整改
 
-**已验收 [13 / 16 项](docs/Chapter3Remediation.md)。** 未发现 P0。P1 已全部完成（3 / 3），P2 已全部完成（10 / 10），P3 为 0 / 3。
+**已验收 [16 / 16 项](docs/Chapter3Remediation.md)。** 未发现 P0。P1（3 / 3）、P2（10 / 10）、P3（3 / 3）均已完成。
 
 [P2-01](docs/Chapter3Remediation.md#p2-01-evidence) 区分有限段保持、全局安全解和延拓。[P2-02](docs/Chapter3Remediation.md#p2-02-evidence) 已验证反例 37 的加强版。[P2-03](docs/Chapter3Remediation.md#p2-03-evidence) 已验证高阶初值正例、内部状态无界反例及完整状态有界的充分条件。[P2-04](docs/Chapter3Remediation.md#p2-04-evidence) 已验证正阶输出提取、时间覆盖与增广执行投影。
 
@@ -30,15 +30,23 @@
 
 **[P2-10 已验收](docs/Chapter3Remediation.md#p2-10-evidence)。** 在指定点逐层选择增益。[反例 57](docs/Assumptions.md#initial-gains-57)说明同一组增益未必覆盖所有正初值。给定 HOBF 证书和已有解，各层初值严格正可推出[有限段指数下界和严格交集保持](docs/LibraryUsage.md#strict-initial)。
 
-[P2-08 至 P2-10 联合验收](docs/Chapter3Remediation.md#p2-final-checkpoint)以 `933a0b4` 为基线。余下三项 [P3](docs/Chapter3Remediation.md#p3) 尚未开展。
+[P2-08 至 P2-10 联合验收](docs/Chapter3Remediation.md#p2-final-checkpoint)合入 [PR #24](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/pull/24)，形成[检查点 `71f6b9a`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/71f6b9abcc6c0a78d272da70fbab500bf4aa5b45)。[主分支验证](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/50120601439)覆盖至 P2-10。
+
+**[P3-01 已验收](docs/Chapter3Remediation.md#p3-01-evidence)。** [HSD-007](docs/TheoremIndex.md#hsd-007) 和 [HSD-010](docs/TheoremIndex.md#hsd-010) 直接返回拼接状态的交集成员关系。[逐行非负与输入条件](docs/LibraryUsage.md#margin-results)已分别在库内和独立下游验证。
+
+**[P3-02 已验收](docs/Chapter3Remediation.md#p3-02-evidence)。** [空方向族](docs/Assumptions.md#channel-family)满足逐通道全称条件，但没有最小或最大阶。非空族证书保证区域非空，各个通道的阶均为正。对原系统的定义 3.5，已证明[最大阶由直达通道取得](docs/TheoremIndex.md#ihocbf-042)。见[独立下游验证](docs/LibraryUsage.md#channel-family-demo)。
+
+**[P3-03 已验收](docs/Chapter3Remediation.md#p3-03-evidence)。** 核对[四个例、四条注记](docs/Chapter3Coverage.md#examples)和[三幅图](docs/Chapter3Coverage.md#figures)。[双积分器的 Lean 测试](Tests/LinearGainOrder.lean#L32)验证，交换两层线性增益可保留末行和可行输入集，同时改变初始交集。详见[一般 ECBF 等价的条件](docs/Assumptions.md#ecbf-scope)。
+
+[P3 联合验收](docs/Chapter3Remediation.md#p3-checkpoint)覆盖全部 221 个项目模块和 5 个独立下游模块。第 3 章最终复审与版本发布另行安排。
 
 已完成的三项 P1 包括[原书逐式覆盖](docs/Chapter3Remediation.md#p1-01)、[指定直达通道的保留](docs/Chapter3Remediation.md#p1-02)和[二阶直达系数核查](docs/Chapter3Remediation.md#p1-03)。
 
-[只读审查报告（PDF）](docs/第3章_HOCBF理论库只读审查报告_763f844.pdf) · [P1 检查点 1d8f763](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/50047109748) · [P2-01 至 P2-04 联合验收](docs/Chapter3Remediation.md#p2-checkpoint) · [检查点 b5776f4](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/50074835039) · [检查点 933a0b4](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/50100746089) · [原书覆盖表](docs/Chapter3Coverage.md) · [式 (3.19) 与定理 3.3 的量词](docs/Chapter3Coverage.md#quantifiers) · [反例 31–57](docs/Chapter3Coverage.md#limits)
+[只读审查报告（PDF）](docs/第3章_HOCBF理论库只读审查报告_763f844.pdf) · [P1 检查点 1d8f763](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/50047109748) · [P2-01 至 P2-04 联合验收](docs/Chapter3Remediation.md#p2-checkpoint) · [检查点 b5776f4](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/50074835039) · [检查点 933a0b4](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/50100746089) · [P2-08 至 P2-10 检查点 71f6b9a](docs/Chapter3Remediation.md#p2-final-checkpoint) · [P3 联合验收](docs/Chapter3Remediation.md#p3-checkpoint) · [原书覆盖表](docs/Chapter3Coverage.md) · [式 (3.19) 与定理 3.3 的量词](docs/Chapter3Coverage.md#quantifiers) · [反例 31–57](docs/Chapter3Coverage.md#limits)
 
 ### 第 3.5 节高阶 QP、采样间安全与机器人控制
 
-**第 3 章的 [7 / 7 项路线任务](docs/BookMap.md#step-8)已完成。** 新增 [HOCBF-QP 和 iHOCBF-QP](ILeanSafeAutonomyCBF/Synthesis/HOCBFQP.lean)、[最优解存在与唯一性](ILeanSafeAutonomyCBF/Synthesis/HOCBFQPGeometry.lean)和[保持区间安全判据](ILeanSafeAutonomyCBF/Synthesis/HeldSafety.lean)。第 3 章成果尚未发布，稳定基线仍为 `v0.2.0`。当前优先完成第 3 章整改和复审。
+**第 3 章的 [7 / 7 项路线任务](docs/BookMap.md#step-8)已完成。** 新增 [HOCBF-QP 和 iHOCBF-QP](ILeanSafeAutonomyCBF/Synthesis/HOCBFQP.lean)、[最优解存在与唯一性](ILeanSafeAutonomyCBF/Synthesis/HOCBFQPGeometry.lean)和[保持区间安全判据](ILeanSafeAutonomyCBF/Synthesis/HeldSafety.lean)。第 3 章成果尚未发布，稳定基线仍为 `v0.2.0`。第 3 章已完成整改，下一步为最终复审。
 
 | 需要核对的问题 | Lean 验证结果 |
 | --- | --- |
@@ -147,7 +155,7 @@ rev = "v0.2.0"
 
 ## 理论库结构
 
-[完整架构设计方案](docs/Architecture.md)说明模块依赖和七阶段路线。开发工作区主库收录 81 个专题模块、378 条公开定理与引理，测试累计覆盖 57 个编号反例。式 (2.20) 的有限时域安全性与[采样执行](docs/Architecture.md#sampled)共用[任意起点的区间安全判据](docs/TheoremIndex.md#cbf-006)。式 (2.21) 的逐点最优性、[连续反馈下的跟踪](docs/Architecture.md#relaxed)和保持期间的安全性各有独立条件。
+[完整架构设计方案](docs/Architecture.md)说明模块依赖和七阶段路线。开发工作区主库收录 81 个专题模块、382 条公开定理与引理，测试累计覆盖 57 个编号反例。式 (2.20) 的有限时域安全性与[采样执行](docs/Architecture.md#sampled)共用[任意起点的区间安全判据](docs/TheoremIndex.md#cbf-006)。式 (2.21) 的逐点最优性、[连续反馈下的跟踪](docs/Architecture.md#relaxed)和保持期间的安全性各有独立条件。
 
 使用 `import ILeanSafeAutonomyCBF` 即可访问主库的全部公开声明，命名空间为 `SafeAutonomyCBF`。[总入口](ILeanSafeAutonomyCBF.lean)在开发工作区直接公开导入以下二十一个模块，也可按需单独导入。
 
@@ -226,7 +234,8 @@ lean --run scripts/Roadmap.lean --check
 [下游工程](integration/Downstream/lakefile.toml)有独立的 Lake 配置，按本地路径引入主库并复用已下载的依赖，默认构建两个目标。
 
 - [`Tank`](integration/Downstream/Tank.lean) 只导入主库总入口，证明恒定满流量下每个非负初值都存在全局非负解。[第 2.5 节采样用例](docs/LibraryUsage.md#tank-sampled)进一步验证逐点优化、零阶保持和采样间安全。
-- [`IntegralDemo`](docs/LibraryUsage.md#integral-demo) 使用开发工作区的主库总入口及 Mathlib。[标量积分扩展](integration/Downstream/IntegralDemo/Model.lean)验证紧域取值与全体原解提升，[采样执行](integration/Downstream/IntegralDemo/Held.lean)验证段内动力学与切换。
+- [`IntegralDemo`](docs/LibraryUsage.md#integral-demo) 使用开发工作区的主库总入口及 Mathlib。[标量积分扩展](integration/Downstream/IntegralDemo/Model.lean)验证紧域取值与全体原解提升，[采样执行](integration/Downstream/IntegralDemo/Held.lean)验证段内动力学与切换，[逐行裕度](integration/Downstream/IntegralDemo/Margins.lean)分别验证拼接交集保持与闭段输入条件。
+- [`IntegralDemo.ChannelFamily`](integration/Downstream/IntegralDemo/ChannelFamily.lean) 在同一目标中验证空族、单通道与固定扩展。它只导入下游自身的 `IntegralDemo.Model`。
 
 这里验证本地路径依赖。要从 Git 标签安装，请参阅[跨项目使用](docs/LibraryUsage.md#package)。稳定版 `v0.2.0` 尚不含第 3 章。
 

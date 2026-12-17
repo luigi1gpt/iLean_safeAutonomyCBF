@@ -139,6 +139,8 @@ lean --run scripts/Roadmap.lean --check
 | 连续时间证明能否用于零阶保持？ | [区间测试](../Tests/Interval.lean)核对解的时域与延拓。[采样测试](../Tests/SampledData.lean)分别核对保持输入、左右导数、端点衔接、时间覆盖和行值裕度。[采样示例](../Examples/SampledIntegrator.lean#L180)提供模型专用的精确周期界。[调用测试与反例](../Tests/Counterexamples/SampledData.lean)覆盖阈值等号、初值零、采样状态安全但段内越界等情形。 |
 | 增广系统中的取值、提升和半开段动力学能否实际复用？ | [P2-09 的三项调用](Chapter3Coverage.md#integral-witnesses)逐条对应库内实例与下游实例。核查联合最大点、每条原解的兼容提升、保持期间变化的物理输入和切换点单侧导数。 |
 | 初值构造与沿解保持能否衔接？ | [P2-10](Chapter3Remediation.md#p2-10-evidence) 分别核查逐点选择、统一选择和同一组增益的 HOBF 证书。检查索引是否包含最高层、零值障碍和[反例 57](Chapter3Coverage.md#ce-57)的量词。 |
+| 索引中的数学结论是否与 Lean 返回类型一致？ | [P3-01](Chapter3Remediation.md#p3-01-evidence) 将 HSD-007、HSD-010 直接返回的集合成员关系放在“数学结论”栏。将证明用到的逐行符号和输入条件另列为“中间事实”，注明提取接口和额外假设，分别用库内及独立下游调用核验。 |
+| 全称条件能否提供所需的存在见证？ | [P3-02](Chapter3Remediation.md#p3-02-evidence) 分别测试空指标类型和非空实例。检查极值假设是否包含取到极值的指标，并区分给定扩展的证书与原系统的方向族条件。见[量词对照](Assumptions.md#channel-family)。 |
 
 <a id="record"></a>
 
