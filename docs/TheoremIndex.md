@@ -1,8 +1,10 @@
 # CBF 理论库定理索引
 
-[项目首页](../README.md) · [按原书查进度](BookMap.md) · [假设与反例](Assumptions.md) · [调用示例](LibraryUsage.md) · [定理入库标准](TheoremAdmission.md) · [维护规则](#maintenance)
+[项目首页](../README.md) · [按原书查进度](BookMap.md) · [第 3 章覆盖表](Chapter3Coverage.md) · [假设与反例](Assumptions.md) · [调用示例](LibraryUsage.md) · [定理入库标准](TheoremAdmission.md) · [维护规则](#maintenance)
 
 每条主库公开具名定理或引理都有独立编号。按下表选择要证明的结论，也可用 Ctrl+F 搜索中文、英文、编号或 Lean 名称。条目中的完整声明名链接到源码对应行，复制名称即可在 Lean 中查询。
+
+**按第 3 章原书编号反查**　[公式](Chapter3Coverage.md#formulas) · [定义](Chapter3Coverage.md#definitions) · [三条定理](Chapter3Coverage.md#theorems) · [式 (3.19) 的量词](Chapter3Coverage.md#quantifiers) · [例与注记](Chapter3Coverage.md#examples) · [无编号主张](Chapter3Coverage.md#applications) · [图示](Chapter3Coverage.md#figures) · [反例](Chapter3Coverage.md#limits)。相关条目的“来源”栏可直接返回对应行。
 
 | 想证明什么 | 选用哪条结果 |
 | --- | --- |
@@ -13,6 +15,8 @@
 | 如何把原系统和辅助系统合并 | [增广方程 DYN-008](#dyn-008) · [输入重构 DYN-011](#dyn-011) · [非仿射扩展 DYN-012](#dyn-012) |
 | 原输入的上下界如何保持 | [一阶 IHOCBF-002](#ihocbf-002) · [高阶 IHOCBF-004](#ihocbf-004) · [反例四十二](Assumptions.md#ihocbf-box) |
 | 如何构造定义 3.5 的证书 | [控制分解 IHOCBF-006](#ihocbf-006) · [实际选择 IHOCBF-007](#ihocbf-007) · [紧域取值 IHOCBF-008](#ihocbf-008) |
+| 每个指定直达通道都还起作用吗 | [逐列相对阶 IHOCBF-017](#ihocbf-017) · [递推行 IHOCBF-018](#ihocbf-018) · [域内变化 IHOCBF-020](#ihocbf-020) · [反例四十七](Assumptions.md#dropped-direct-channel) |
+| 原漂移的二阶直达系数何时准确 | [系数差 IHOCBF-023](#ihocbf-023) · [域上判据 IHOCBF-025](#ihocbf-025) · [比较值 IHOCBF-027](#ihocbf-027) · [余项 IHOCBF-028](#ihocbf-028) · [反例四十八](Assumptions.md#direct-coefficient) |
 | 定理 3.3 对哪些解成立 | [主交集 IHOCBF-010](#ihocbf-010) · [联合不变性 IHOCBF-012](#ihocbf-012) · [投影 IHOCBF-013](#ihocbf-013) · [原系统 IHOCBF-014](#ihocbf-014) |
 | ACC 的二次增益如何保号 | [有限区间 FND-014](#fnd-014) · [全局界 FND-015](#fnd-015) · [负值侧 FND-016](#fnd-016) · [比较引理 FND-017](#fnd-017) |
 | 有界加速度与 HOCBF 能否同时满足 | [联合可行 CON-016](#con-016) · [输入区间 CON-017](#con-017) · [上确界 CON-018](#con-018) · [ACC 参数与两个反例](Assumptions.md#acc-feasibility) |
@@ -2428,7 +2432,7 @@ import ILeanSafeAutonomyCBF
 | 属性 | 内容 |
 | --- | --- |
 | 英文名称 | First nonzero input row |
-| 来源 | [定义 3.1](BookMap.md#step-8)（印刷第 20 页，PDF 第 37 页）的项目推论 |
+| 来源 | [定义 3.1](BookMap.md#step-8)（印刷第 20 页，PDF 第 37 页）的项目推论 · 覆盖 [定义 3.1](Chapter3Coverage.md#def-3-1) |
 | 数学假设 | $b$ 在 $D$ 上相对阶为 $m$，$z\in D$，$i<m$。 |
 | 数学结论 | $L_gL_f^i b(z)\ne0$ 当且仅当 $i+1=m$。 |
 | Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.HasRelativeDegreeOn.input_ne_zero_iff`](../ILeanSafeAutonomyCBF/Dynamics/RelativeDegree.lean#L87) |
@@ -2456,7 +2460,7 @@ import ILeanSafeAutonomyCBF
 | 属性 | 内容 |
 | --- | --- |
 | 英文名称 | Uniqueness of relative degree |
-| 来源 | [定义 3.1](BookMap.md#step-8)（印刷第 20 页，PDF 第 37 页）的项目推论 |
+| 来源 | [定义 3.1](BookMap.md#step-8)（印刷第 20 页，PDF 第 37 页）的项目推论 · 覆盖 [定义 3.1](Chapter3Coverage.md#def-3-1) |
 | 数学假设 | 同一系统与输出在同一集合上分别有相对阶 $m,n$。 |
 | 数学结论 | $m=n$。 |
 | Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.HasRelativeDegreeOn.unique`](../ILeanSafeAutonomyCBF/Dynamics/RelativeDegree.lean#L108) |
@@ -2512,7 +2516,7 @@ import ILeanSafeAutonomyCBF
 | 属性 | 内容 |
 | --- | --- |
 | 英文名称 | Leading output derivative along a solution |
-| 来源 | [定义 3.1](BookMap.md#step-8)（印刷第 20 页，PDF 第 37 页）的项目推论 |
+| 来源 | [定义 3.1](BookMap.md#step-8)（印刷第 20 页，PDF 第 37 页）的项目推论 · 覆盖 [定义 3.1](Chapter3Coverage.md#def-3-1) |
 | 数学假设 | 相对阶为 $m$，给定反馈 $k$ 的闭环解，$x(T)\subseteq D$，时间集满足 $\mathrm{UniqueDiffOn}$，$t\in T$。 |
 | 数学结论 | $b\circ x$ 在 $t$ 沿 $T$ 的第 $m$ 阶导数为 $L_f^m b(x(t))+L_gL_f^{m-1}b(x(t))k(t,x(t))$。 |
 | Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.HasRelativeDegreeOn.iteratedDerivWithin_leading`](../ILeanSafeAutonomyCBF/Dynamics/RelativeDegree.lean#L152) |
@@ -2670,7 +2674,7 @@ import ILeanSafeAutonomyCBF
 | 属性 | 内容 |
 | --- | --- |
 | 英文名称 | One step of the HOBF recursion |
-| 来源 | [第 3.1 节](BookMap.md#step-8)（印刷第 20 页，PDF 第 37 页），定义 3.2 与式 (3.3)–(3.5) |
+| 来源 | [第 3.1 节](BookMap.md#step-8)（印刷第 20 页，PDF 第 37 页），定义 3.2 与式 (3.3)–(3.5) · 覆盖 [式 (3.3)](Chapter3Coverage.md#eq-3-3) |
 | 数学假设 | 给定时空输出和自然数 $i$。 |
 | 数学结论 | $\psi_{i+1}=D\psi_i(1,F)+\alpha_{i+1}(\psi_i)$。 |
 | Lean 声明 | [`SafeAutonomyCBF.hobfPsi_succ`](../ILeanSafeAutonomyCBF/HOCBF/HOBF.lean#L69) |
@@ -2684,7 +2688,7 @@ import ILeanSafeAutonomyCBF
 | 属性 | 内容 |
 | --- | --- |
 | 英文名称 | Membership in the HOBF intersection |
-| 来源 | [第 3.1 节](BookMap.md#step-8)（印刷第 20 页，PDF 第 37 页），定义 3.2 与式 (3.3)–(3.5) |
+| 来源 | [第 3.1 节](BookMap.md#step-8)（印刷第 20 页，PDF 第 37 页），定义 3.2 与式 (3.3)–(3.5) · 覆盖 [式 (3.4)](Chapter3Coverage.md#eq-3-4) |
 | 数学假设 | 指定时刻 $t$、状态 $z$ 和同一组增益。 |
 | 数学结论 | $z\in C(t)$ 当且仅当所有 $0\le i<m$ 都满足 $\psi_i(z,t)\ge0$。 |
 | Lean 声明 | [`SafeAutonomyCBF.mem_hobfIntersection_iff`](../ILeanSafeAutonomyCBF/HOCBF/HOBF.lean#L73) |
@@ -2698,7 +2702,7 @@ import ILeanSafeAutonomyCBF
 | 属性 | 内容 |
 | --- | --- |
 | 英文名称 | Original constraint from intersection membership |
-| 来源 | [第 3.1 节](BookMap.md#step-8)（印刷第 20 页，PDF 第 37 页），定义 3.2 与式 (3.3)–(3.5) |
+| 来源 | [第 3.1 节](BookMap.md#step-8)（印刷第 20 页，PDF 第 37 页），定义 3.2 与式 (3.3)–(3.5) · 覆盖 [式 (3.4)](Chapter3Coverage.md#eq-3-4) |
 | 数学假设 | $m>0$ 且 $z\in C(t)$。 |
 | 数学结论 | $b(z,t)\ge0$。 |
 | Lean 声明 | [`SafeAutonomyCBF.hobf_nonneg_of_mem`](../ILeanSafeAutonomyCBF/HOCBF/HOBF.lean#L77) |
@@ -2712,7 +2716,7 @@ import ILeanSafeAutonomyCBF
 | 属性 | 内容 |
 | --- | --- |
 | 英文名称 | Normalization of the HOBF gains |
-| 来源 | [第 3.1 节](BookMap.md#step-8)（印刷第 20 页，PDF 第 37 页），定义 3.2 与式 (3.3)–(3.5) |
+| 来源 | [第 3.1 节](BookMap.md#step-8)（印刷第 20 页，PDF 第 37 页），定义 3.2 与式 (3.3)–(3.5) · 覆盖 [注 3.1](Chapter3Coverage.md#note-3-1) |
 | 数学假设 | 已有 `IsHOBFWith` 证书，$i<m$。 |
 | 数学结论 | $\alpha_{i+1}(0)=0$。 |
 | Lean 声明 | [`SafeAutonomyCBF.IsHOBFWith.gain_zero`](../ILeanSafeAutonomyCBF/HOCBF/HOBF.lean#L83) |
@@ -2726,7 +2730,7 @@ import ILeanSafeAutonomyCBF
 | 属性 | 内容 |
 | --- | --- |
 | 英文名称 | HOBF chain rule along a solution |
-| 来源 | [第 3.1 节](BookMap.md#step-8)（印刷第 20 页，PDF 第 37 页），定义 3.2 与式 (3.3)–(3.5) |
+| 来源 | [第 3.1 节](BookMap.md#step-8)（印刷第 20 页，PDF 第 37 页），定义 3.2 与式 (3.3)–(3.5) · 覆盖 [式 (3.3)](Chapter3Coverage.md#eq-3-3) |
 | 数学假设 | 已有 HOBF 证书、时间集 $T$ 上的解和 $t\in T$，$t\ge a$，$i<m$。 |
 | 数学结论 | 沿解 $y_i(t)=\psi_i(x(t),t)$ 的域内导数可取 $y_{i+1}(t)-\alpha_{i+1}(y_i(t))$。 |
 | Lean 声明 | [`SafeAutonomyCBF.IsHOBFWith.hasDerivWithinAt`](../ILeanSafeAutonomyCBF/HOCBF/HOBF.lean#L89) |
@@ -2740,7 +2744,7 @@ import ILeanSafeAutonomyCBF
 | 属性 | 内容 |
 | --- | --- |
 | 英文名称 | Preservation on a finite solution segment |
-| 来源 | [第 3.1 节](BookMap.md#step-8)（印刷第 20 页，PDF 第 37 页），定理 3.1 的项目条件版 |
+| 来源 | [第 3.1 节](BookMap.md#step-8)（印刷第 20 页，PDF 第 37 页），定理 3.1 的项目条件版 · 覆盖 [定理 3.1](Chapter3Coverage.md#thm-3-1) |
 | 数学假设 | HOBF 证书从 $a$ 起有效，给定 $[t,u]$ 上的解，$a\le t$，初始成员条件在 $t$ 成立。实际遇到负值时相应增益非正，整段 $\psi_m\ge0$。 |
 | 数学结论 | 每个 $s\in[t,u]$ 均有 $x(s)\in C(s)$。 |
 | Lean 声明 | [`SafeAutonomyCBF.IsHOBFWith.mem_on`](../ILeanSafeAutonomyCBF/HOCBF/HOBF.lean#L98) |
@@ -2754,7 +2758,7 @@ import ILeanSafeAutonomyCBF
 | 属性 | 内容 |
 | --- | --- |
 | 英文名称 | Whole-trajectory sufficient condition for Theorem 3.1 |
-| 来源 | [第 3.1 节](BookMap.md#step-8)（印刷第 20 页，PDF 第 37 页），定理 3.1 的项目条件版 |
+| 来源 | [第 3.1 节](BookMap.md#step-8)（印刷第 20 页，PDF 第 37 页），定理 3.1 的项目条件版 · 覆盖 [定理 3.1](Chapter3Coverage.md#thm-3-1) |
 | 数学假设 | HOBF 证书，各增益对负值非正。从初始交集出发的每条半轴解均全程满足 $\psi_m\ge0$。 |
 | 数学结论 | 时变交集前向不变。 |
 | Lean 声明 | [`SafeAutonomyCBF.IsHOBFWith.forwardInvariant_of_along`](../ILeanSafeAutonomyCBF/HOCBF/HOBF.lean#L111) |
@@ -2768,7 +2772,7 @@ import ILeanSafeAutonomyCBF
 | 属性 | 内容 |
 | --- | --- |
 | 英文名称 | Equivalence with the top inequality along solutions |
-| 来源 | [第 3.1 节](BookMap.md#step-8)（印刷第 20 页，PDF 第 37 页），定理 3.1 的项目条件版 |
+| 来源 | [第 3.1 节](BookMap.md#step-8)（印刷第 20 页，PDF 第 37 页），定理 3.1 的项目条件版 · 覆盖 [定理 3.1](Chapter3Coverage.md#thm-3-1) |
 | 数学假设 | HOBF 证书和全部增益的负值非正延拓。 |
 | 数学结论 | 交集前向不变当且仅当从初始交集出发的每条解全程满足 $\psi_m\ge0$。 |
 | Lean 声明 | [`SafeAutonomyCBF.IsHOBFWith.forwardInvariant_iff_along`](../ILeanSafeAutonomyCBF/HOCBF/HOBF.lean#L122) |
@@ -2796,7 +2800,7 @@ import ILeanSafeAutonomyCBF
 | 属性 | 内容 |
 | --- | --- |
 | 英文名称 | Tangency criterion for Theorem 3.1 |
-| 来源 | [第 3.1 节](BookMap.md#step-8)（印刷第 20 页，PDF 第 37 页），定理 3.1 的项目条件版 |
+| 来源 | [第 3.1 节](BookMap.md#step-8)（印刷第 20 页，PDF 第 37 页），定理 3.1 的项目条件版 · 覆盖 [定理 3.1](Chapter3Coverage.md#thm-3-1) |
 | 数学假设 | 有 HOBF 证书，$\alpha_1,\ldots,\alpha_{m-1}$ 在负值处非正。 |
 | 数学结论 | 交集前向不变当且仅当从初始交集出发的每条解，在交集内每个 $\psi_{m-1}=\psi_m=0$ 的时刻起，$\psi_{m-1}$ 都能向右保持非负一段正时长。 |
 | Lean 声明 | [`SafeAutonomyCBF.IsHOBFWith.forwardInvariant_iff_tangency`](../ILeanSafeAutonomyCBF/HOCBF/HOBF.lean#L170) |
@@ -2810,7 +2814,7 @@ import ILeanSafeAutonomyCBF
 | 属性 | 内容 |
 | --- | --- |
 | 英文名称 | Strict entry at the last active constraint |
-| 来源 | [第 3.1 节](BookMap.md#step-8)（印刷第 20 页，PDF 第 37 页），定理 3.1 的项目条件版 |
+| 来源 | [第 3.1 节](BookMap.md#step-8)（印刷第 20 页，PDF 第 37 页），定理 3.1 的项目条件版 · 覆盖 [定理 3.1](Chapter3Coverage.md#thm-3-1) |
 | 数学假设 | HOBF 证书与低层增益符号同 [HOBF-013](#hobf-013)。在交集内每当 $\psi_{m-1}=0$ 都有 $\psi_m>0$。 |
 | 数学结论 | 时变交集前向不变。 |
 | Lean 声明 | [`SafeAutonomyCBF.IsHOBFWith.forwardInvariant_of_strict`](../ILeanSafeAutonomyCBF/HOCBF/HOBF.lean#L211) |
@@ -2824,7 +2828,7 @@ import ILeanSafeAutonomyCBF
 | 属性 | 内容 |
 | --- | --- |
 | 英文名称 | Forward neighborhood condition at tangencies |
-| 来源 | [第 3.1 节](BookMap.md#step-8)（印刷第 20 页，PDF 第 37 页），定理 3.1 的项目条件版 |
+| 来源 | [第 3.1 节](BookMap.md#step-8)（印刷第 20 页，PDF 第 37 页），定理 3.1 的项目条件版 · 覆盖 [定理 3.1](Chapter3Coverage.md#thm-3-1) |
 | 数学假设 | 有 HOBF 证书，各增益对负值非正。在交集内每个 $\psi_{m-1}=\psi_m=0$ 的点 $(t,z)$ 存在时空邻域，在其中所有时刻不早于 $t$ 的点都满足 $\psi_m\ge0$。 |
 | 数学结论 | 时变交集前向不变。 |
 | Lean 声明 | [`SafeAutonomyCBF.IsHOBFWith.forwardInvariant_of_local`](../ILeanSafeAutonomyCBF/HOCBF/HOBF.lean#L223) |
@@ -2898,7 +2902,7 @@ import ILeanSafeAutonomyCBF
 | 属性 | 内容 |
 | --- | --- |
 | 英文名称 | Autonomous specialization of time-dependent relative degree |
-| 来源 | [第 3.2 节](BookMap.md#step-8)（印刷第 21–22 页，PDF 第 38–39 页），时变相对阶的项目引理 |
+| 来源 | [第 3.2 节](BookMap.md#step-8)（印刷第 21–22 页，PDF 第 38–39 页），时变相对阶的项目引理 · 覆盖 [注 3.2](Chapter3Coverage.md#note-3-2) |
 | 数学假设 | $b(t,z)=c(z)$，时空区域为 $D$。 |
 | 数学结论 | 在 $D$ 上的时变相对阶证书等价于在状态投影上的自治相对阶证书。 |
 | Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.hasTimeRelativeDegreeOn_autonomous_iff`](../ILeanSafeAutonomyCBF/Dynamics/TimeVaryingRelativeDegree.lean#L95) |
@@ -3010,7 +3014,7 @@ import ILeanSafeAutonomyCBF
 | 属性 | 内容 |
 | --- | --- |
 | 英文名称 | Recursive control admissibility |
-| 来源 | [第 3.2 节](BookMap.md#step-8)（印刷第 21–22 页，PDF 第 38–39 页），定义 3.3 的递推版本 |
+| 来源 | [第 3.2 节](BookMap.md#step-8)（印刷第 21–22 页，PDF 第 38–39 页），定义 3.3 的递推版本 · 覆盖 [式 (3.7)](Chapter3Coverage.md#eq-3-7) |
 | 数学假设 | 指定时空点和控制 $u$。 |
 | 数学结论 | 属于递推输入集等价于 $u\in U$ 且 $R_m\ge0$。 |
 | Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.mem_hocbfInputs_iff`](../ILeanSafeAutonomyCBF/HOCBF/Basic.lean#L90) |
@@ -3052,7 +3056,7 @@ import ILeanSafeAutonomyCBF
 | 属性 | 内容 |
 | --- | --- |
 | 英文名称 | Attainment of the recursive maximum |
-| 来源 | [第 3.2 节](BookMap.md#step-8)（印刷第 21–22 页，PDF 第 38–39 页），定义 3.3 的递推版本 |
+| 来源 | [第 3.2 节](BookMap.md#step-8)（印刷第 21–22 页，PDF 第 38–39 页），定义 3.3 的递推版本 · 覆盖 [定义 3.3](Chapter3Coverage.md#def-3-3) |
 | 数学假设 | 递推证书，输入集紧，$t\ge a$ 且 $z\in C(t)$。 |
 | 数学结论 | 存在递推允许输入，在 $U$ 上最大化 $R_m$。 |
 | Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.IsHOCBFWith.exists_isMaxOn`](../ILeanSafeAutonomyCBF/HOCBF/Basic.lean#L109) |
@@ -3108,7 +3112,7 @@ import ILeanSafeAutonomyCBF
 | 属性 | 内容 |
 | --- | --- |
 | 英文名称 | First-order agreement for time-dependent outputs |
-| 来源 | [第 3.2 节](BookMap.md#step-8)（印刷第 21–22 页，PDF 第 38–39 页），式 (3.6) 与全导数比较 |
+| 来源 | [第 3.2 节](BookMap.md#step-8)（印刷第 21–22 页，PDF 第 38–39 页），式 (3.6) 与全导数比较 · 覆盖 [式 (3.6)](Chapter3Coverage.md#eq-3-6) |
 | 数学假设 | $b$ 在考察点可微。 |
 | 数学结论 | 同一控制下 $R_1=P_1$。 |
 | Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.hocbfValue_one_eq_bookValue`](../ILeanSafeAutonomyCBF/HOCBF/Expansion.lean#L77) |
@@ -3122,7 +3126,7 @@ import ILeanSafeAutonomyCBF
 | 属性 | 内容 |
 | --- | --- |
 | 英文名称 | Two mixed terms in the second-order discrepancy |
-| 来源 | [第 3.2 节](BookMap.md#step-8)（印刷第 21–22 页，PDF 第 38–39 页），式 (3.6) 与全导数比较 |
+| 来源 | [第 3.2 节](BookMap.md#step-8)（印刷第 21–22 页，PDF 第 38–39 页），式 (3.6) 与全导数比较 · 覆盖 [式 (3.6)](Chapter3Coverage.md#eq-3-6) |
 | 数学假设 | $b$ 处处可微，$\partial_t b,L_f b,\alpha_1\circ b$ 在考察点可微，$L_g\psi_1=L_gL_f b$。 |
 | 数学结论 | $R_2=P_2+\partial_t(L_f b)+L_f(\partial_t b)$。 |
 | Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.hocbfValue_two_eq_bookValue_add_mixed`](../ILeanSafeAutonomyCBF/HOCBF/Expansion.lean#L88) |
@@ -3136,7 +3140,7 @@ import ILeanSafeAutonomyCBF
 | 属性 | 内容 |
 | --- | --- |
 | 英文名称 | Linear gains in the autonomous recursion |
-| 来源 | [第 3.2 节](BookMap.md#step-8)（印刷第 21–22 页，PDF 第 38–39 页），注 3.3 和式 (3.9) |
+| 来源 | [第 3.2 节](BookMap.md#step-8)（印刷第 21–22 页，PDF 第 38–39 页），注 3.3 和式 (3.9) · 覆盖 [式 (3.9)](Chapter3Coverage.md#eq-3-9) |
 | 数学假设 | 取 $\alpha_{i+1}(r)=k_i r$。 |
 | 数学结论 | 下一漂移层为 $L_f\psi_i+k_i\psi_i$。 |
 | Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.autonomousPsi_linear_succ`](../ILeanSafeAutonomyCBF/HOCBF/Expansion.lean#L126) |
@@ -3164,7 +3168,7 @@ import ILeanSafeAutonomyCBF
 | 属性 | 内容 |
 | --- | --- |
 | 英文名称 | Reduction of the printed expression to the autonomous form |
-| 来源 | [第 3.2 节](BookMap.md#step-8)（印刷第 21–22 页，PDF 第 38–39 页），注 3.2 和式 (3.8) |
+| 来源 | [第 3.2 节](BookMap.md#step-8)（印刷第 21–22 页，PDF 第 38–39 页），注 3.2 和式 (3.8) · 覆盖 [式 (3.8)](Chapter3Coverage.md#eq-3-8) |
 | 数学假设 | 输出自治，$m>0$。 |
 | 数学结论 | 所有正阶纯时间项消失，式 (3.6) 的被取上确界函数化为式 (3.8)。 |
 | Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.bookValue_autonomous`](../ILeanSafeAutonomyCBF/HOCBF/Expansion.lean#L162) |
@@ -3192,7 +3196,7 @@ import ILeanSafeAutonomyCBF
 | 属性 | 内容 |
 | --- | --- |
 | 英文名称 | Agreement of autonomous control expressions |
-| 来源 | [第 3.2 节](BookMap.md#step-8)（印刷第 21–22 页，PDF 第 38–39 页），注 3.2 和式 (3.8) |
+| 来源 | [第 3.2 节](BookMap.md#step-8)（印刷第 21–22 页，PDF 第 38–39 页），注 3.2 和式 (3.8) · 覆盖 [式 (3.8)](Chapter3Coverage.md#eq-3-8) |
 | 数学假设 | 自治输出，$m>0$，满足 [HOCBF-016](#hocbf-016) 的可微性及末层输入系数等于 $L_g L_f^{m-1}c$。 |
 | 数学结论 | 对每个输入有 $R_m=P_m$。 |
 | Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.hocbfValue_autonomous_eq_bookValue`](../ILeanSafeAutonomyCBF/HOCBF/Expansion.lean#L213) |
@@ -3206,7 +3210,7 @@ import ILeanSafeAutonomyCBF
 | 属性 | 内容 |
 | --- | --- |
 | 英文名称 | Membership in the printed control set |
-| 来源 | [第 3.2 节](BookMap.md#step-8)（印刷第 21–22 页，PDF 第 38–39 页），定义 3.3 和式 (3.6)–(3.7) |
+| 来源 | [第 3.2 节](BookMap.md#step-8)（印刷第 21–22 页，PDF 第 38–39 页），定义 3.3 和式 (3.6)–(3.7) · 覆盖 [式 (3.7)](Chapter3Coverage.md#eq-3-7) |
 | 数学假设 | 指定时空点、增益和输入。 |
 | 数学结论 | 属于印刷输入集等价于 $u\in U$ 且 $P_m\ge0$。 |
 | Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.mem_bookInputs_iff`](../ILeanSafeAutonomyCBF/HOCBF/Book.lean#L63) |
@@ -3234,7 +3238,7 @@ import ILeanSafeAutonomyCBF
 | 属性 | 内容 |
 | --- | --- |
 | 英文名称 | Attainment of the printed maximum |
-| 来源 | [第 3.2 节](BookMap.md#step-8)（印刷第 21–22 页，PDF 第 38–39 页），定义 3.3 和式 (3.6)–(3.7) |
+| 来源 | [第 3.2 节](BookMap.md#step-8)（印刷第 21–22 页，PDF 第 38–39 页），定义 3.3 和式 (3.6)–(3.7) · 覆盖 [定义 3.3](Chapter3Coverage.md#def-3-3) |
 | 数学假设 | 有印刷证书，输入集紧，$t\ge a$ 且 $z\in C(t)$。 |
 | 数学结论 | 存在式 (3.7) 的输入，在 $U$ 上最大化 $P_m$。 |
 | Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.IsBookHOCBFWith.exists_isMaxOn`](../ILeanSafeAutonomyCBF/HOCBF/Book.lean#L78) |
@@ -3248,7 +3252,7 @@ import ILeanSafeAutonomyCBF
 | 属性 | 内容 |
 | --- | --- |
 | 英文名称 | Equality of input sets from matching values |
-| 来源 | [第 3.2 节](BookMap.md#step-8)（印刷第 21–22 页，PDF 第 38–39 页），定义 3.3 和式 (3.6)–(3.7) |
+| 来源 | [第 3.2 节](BookMap.md#step-8)（印刷第 21–22 页，PDF 第 38–39 页），定义 3.3 和式 (3.6)–(3.7) · 覆盖 [式 (3.7)](Chapter3Coverage.md#eq-3-7) |
 | 数学假设 | 在给定时空点，对每个 $u\in U$ 有 $P_m=R_m$。 |
 | 数学结论 | 两种允许输入集相等。 |
 | Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.bookInputs_eq_hocbfInputs_of_eq`](../ILeanSafeAutonomyCBF/HOCBF/Book.lean#L92) |
@@ -3276,7 +3280,7 @@ import ILeanSafeAutonomyCBF
 | 属性 | 内容 |
 | --- | --- |
 | 英文名称 | First-order printed expression as a CBF value |
-| 来源 | [第 3.2 节](BookMap.md#step-8)（印刷第 21–22 页，PDF 第 38–39 页），与定义 2.3 的联系 |
+| 来源 | [第 3.2 节](BookMap.md#step-8)（印刷第 21–22 页，PDF 第 38–39 页），与定义 2.3 的联系 · 覆盖 [式 (3.8)](Chapter3Coverage.md#eq-3-8) |
 | 数学假设 | 自治输出 $c$，阶数为 1。 |
 | 数学结论 | $P_1$ 与增益 $\alpha_1$ 的第 2 章 CBF 表达式相同。 |
 | Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.bookValue_one_autonomous`](../ILeanSafeAutonomyCBF/HOCBF/Book.lean#L110) |
@@ -3360,7 +3364,7 @@ import ILeanSafeAutonomyCBF
 | 属性 | 内容 |
 | --- | --- |
 | 英文名称 | High order safety on a finite interval |
-| 来源 | [第 3.2 节](BookMap.md#step-8)（印刷第 21–22 页，PDF 第 38–39 页），定理 3.2 的沿解引理 |
+| 来源 | [第 3.2 节](BookMap.md#step-8)（印刷第 21–22 页，PDF 第 38–39 页），定理 3.2 的沿解引理 · 覆盖 [定理 3.2](Chapter3Coverage.md#thm-3-2) |
 | 数学假设 | 递推链证书，$[t,d]$ 上有解，$t\ge a$ 且初态属于 $C(t)$。各层取负时对应增益非正，末约束层取负时 $R_m\ge0$。 |
 | 数学结论 | 对每个 $s\in[t,d]$ 有 $x(s)\in C(s)$。 |
 | Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.HasHOCBFChain.mem_on`](../ILeanSafeAutonomyCBF/HOCBF/ForwardInvariance.lean#L63) |
@@ -3374,7 +3378,7 @@ import ILeanSafeAutonomyCBF
 | 属性 | 内容 |
 | --- | --- |
 | 英文名称 | Recursive invariance along safe-start solutions |
-| 来源 | [第 3.2 节](BookMap.md#step-8)（印刷第 21–22 页，PDF 第 38–39 页），定理 3.2 的项目条件版 |
+| 来源 | [第 3.2 节](BookMap.md#step-8)（印刷第 21–22 页，PDF 第 38–39 页），定理 3.2 的项目条件版 · 覆盖 [定理 3.2](Chapter3Coverage.md#thm-3-2) |
 | 数学假设 | 递推链证书，增益在负半轴非正。每条从 $C(a)$ 出发的已有闭环解在所有 $s\ge a$ 上都取递推允许输入。 |
 | 数学结论 | 时变交集 $C(t)$ 前向不变。 |
 | Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.HasHOCBFChain.forwardInvariant`](../ILeanSafeAutonomyCBF/HOCBF/ForwardInvariance.lean#L95) |
@@ -3402,7 +3406,7 @@ import ILeanSafeAutonomyCBF
 | 属性 | 内容 |
 | --- | --- |
 | 英文名称 | Along-solution characterization for region-admissible feedback |
-| 来源 | [第 3.2 节](BookMap.md#step-8)（印刷第 21–22 页，PDF 第 38–39 页），定理 3.2 的项目条件版 |
+| 来源 | [第 3.2 节](BookMap.md#step-8)（印刷第 21–22 页，PDF 第 38–39 页），定理 3.2 的项目条件版 · 覆盖 [定理 3.2](Chapter3Coverage.md#thm-3-2) |
 | 数学假设 | 递推链证书，增益负侧非正，反馈在每个 $C(s)$ 内取递推允许输入。 |
 | 数学结论 | 交集不变等价于每条合格初值的已有解全程取递推允许输入。 |
 | Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.HasHOCBFChain.forwardInvariant_iff_along`](../ILeanSafeAutonomyCBF/HOCBF/ForwardInvariance.lean#L114) |
@@ -3416,7 +3420,7 @@ import ILeanSafeAutonomyCBF
 | 属性 | 内容 |
 | --- | --- |
 | 英文名称 | Invariance by comparison with the printed constraint |
-| 来源 | [第 3.2 节](BookMap.md#step-8)（印刷第 21–22 页，PDF 第 38–39 页），定理 3.2 的项目条件版 |
+| 来源 | [第 3.2 节](BookMap.md#step-8)（印刷第 21–22 页，PDF 第 38–39 页），定理 3.2 的项目条件版 · 覆盖 [定理 3.2](Chapter3Coverage.md#thm-3-2) |
 | 数学假设 | 印刷证书，增益负侧非正。每条合格初值的已有解全程采用印刷允许输入，且对这些实际输入逐时有 $P_m\le R_m$。 |
 | 数学结论 | 时变交集前向不变。 |
 | Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.IsBookHOCBFWith.forwardInvariant_of_le`](../ILeanSafeAutonomyCBF/HOCBF/ForwardInvariance.lean#L124) |
@@ -3430,7 +3434,7 @@ import ILeanSafeAutonomyCBF
 | 属性 | 内容 |
 | --- | --- |
 | 英文名称 | Invariance for state outputs under the printed constraint |
-| 来源 | [第 3.2 节](BookMap.md#step-8)（印刷第 21–22 页，PDF 第 38–39 页），定理 3.2 的项目条件版 |
+| 来源 | [第 3.2 节](BookMap.md#step-8)（印刷第 21–22 页，PDF 第 38–39 页），定理 3.2 的项目条件版 · 覆盖 [定理 3.2](Chapter3Coverage.md#thm-3-2) |
 | 数学假设 | 印刷证书、输出自治、增益负侧非正。每条合格初值的已有解全程采用印刷允许输入。 |
 | 数学结论 | 任意正阶的交集前向不变。所需的逐项可微性与输入系数一致性由证书给出。 |
 | Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.IsBookHOCBFWith.forwardInvariant_autonomous`](../ILeanSafeAutonomyCBF/HOCBF/ForwardInvariance.lean#L140) |
@@ -3490,7 +3494,7 @@ import ILeanSafeAutonomyCBF
 | 属性 | 内容 |
 | --- | --- |
 | 英文名称 | Nonnegativity under a quadratic differential inequality |
-| 来源 | [例 3.2 与第 3.3 节](BookMap.md#step-8)（印刷第 22–23 页，PDF 第 39–40 页），项目比较引理 |
+| 来源 | [例 3.2 与第 3.3 节](BookMap.md#step-8)（印刷第 22–23 页，PDF 第 39–40 页），项目比较引理 · 覆盖 [例 3.2](Chapter3Coverage.md#ex-3-2) |
 | 数学假设 | 闭区间 $[a,d]$ 上 $y$ 具有域内导数 $v$，$y(a)\ge0$ 且全段 $v+p y^2\ge0$，$p$ 为实常数。 |
 | 数学结论 | 全段 $y\ge0$。在该段为 $py$ 取常数下界 $c$，对 $e^{ct}y$ 应用负值处的导数判据。 |
 | Lean 声明 | [`SafeAutonomyCBF.nonneg_of_quadratic_deriv`](../ILeanSafeAutonomyCBF/Foundations/QuadraticComparison.lean#L58) |
@@ -3504,7 +3508,7 @@ import ILeanSafeAutonomyCBF
 | 属性 | 内容 |
 | --- | --- |
 | 英文名称 | Joint feasibility of scalar upper bounds on an interval |
-| 来源 | [例 3.2 与第 3.3 节](BookMap.md#step-8)（印刷第 22–23 页，PDF 第 39–40 页），项目可行性引理 |
+| 来源 | [例 3.2 与第 3.3 节](BookMap.md#step-8)（印刷第 22–23 页，PDF 第 39–40 页），项目可行性引理 · 覆盖 [ACC 输入](Chapter3Coverage.md#acc-inputs) |
 | 数学假设 | 输入区间为 $[\ell,h]$，各行要求 $u\le B_i$。 |
 | 数学结论 | 共同输入存在当且仅当 $\ell\le h$ 且对每个 $i$ 都有 $\ell\le B_i$。可取 $u=\ell$。 |
 | Lean 声明 | [`SafeAutonomyCBF.isJointlyFeasible_Icc_upper_iff`](../ILeanSafeAutonomyCBF/Constraints/ScalarBounds.lean#L25) |
@@ -3518,7 +3522,7 @@ import ILeanSafeAutonomyCBF
 | 属性 | 内容 |
 | --- | --- |
 | 英文名称 | Exact intersection of one upper bound and an input interval |
-| 来源 | [例 3.2 与第 3.3 节](BookMap.md#step-8)（印刷第 22–23 页，PDF 第 39–40 页），项目可行性引理 |
+| 来源 | [例 3.2 与第 3.3 节](BookMap.md#step-8)（印刷第 22–23 页，PDF 第 39–40 页），项目可行性引理 · 覆盖 [ACC 输入](Chapter3Coverage.md#acc-inputs) |
 | 数学假设 | 约束函数对每个标量 $u$ 均满足 $F(u)=B-u$。 |
 | 数学结论 | 在 $[\ell,h]$ 上满足 $F(u)\ge0$ 的集合恰为 $[\ell,\min(h,B)]$。 |
 | Lean 声明 | [`SafeAutonomyCBF.inputs_sub_nonneg_Icc`](../ILeanSafeAutonomyCBF/Constraints/ScalarBounds.lean#L36) |
@@ -3532,7 +3536,7 @@ import ILeanSafeAutonomyCBF
 | 属性 | 内容 |
 | --- | --- |
 | 英文名称 | Exact extended-real supremum of a decreasing affine row |
-| 来源 | [例 3.2 与第 3.3 节](BookMap.md#step-8)（印刷第 22–23 页，PDF 第 39–40 页），项目可行性引理 |
+| 来源 | [例 3.2 与第 3.3 节](BookMap.md#step-8)（印刷第 22–23 页，PDF 第 39–40 页），项目可行性引理 · 覆盖 [ACC 输入](Chapter3Coverage.md#acc-inputs) |
 | 数学假设 | $\ell\le h$，对所有 $u$ 有 $F(u)=B-u$。 |
 | 数学结论 | 在 $[\ell,h]$ 上，$F$ 的扩展实数上确界为 $B-\ell$，在下端点取到。 |
 | Lean 声明 | [`SafeAutonomyCBF.iSup_sub_input_Icc`](../ILeanSafeAutonomyCBF/Constraints/ScalarBounds.lean#L43) |
@@ -3574,7 +3578,7 @@ import ILeanSafeAutonomyCBF
 | 属性 | 内容 |
 | --- | --- |
 | 英文名称 | High order segment safety with literal quadratic gains |
-| 来源 | [例 3.2 与第 3.3 节](BookMap.md#step-8)（印刷第 22–23 页，PDF 第 39–40 页），项目沿解安全性定理 |
+| 来源 | [例 3.2 与第 3.3 节](BookMap.md#step-8)（印刷第 22–23 页，PDF 第 39–40 页），项目沿解安全性定理 · 覆盖 [例 3.2](Chapter3Coverage.md#ex-3-2) |
 | 数学假设 | 解、初值、沿解可微性、输入系数和实际选择同 [HOCBF-035](#hocbf-035)。各层增益为 $\alpha_{i+1}(r)=p_i r^2$，系数可以不同。 |
 | 数学结论 | 由 [FND-017](#fnd-017) 自末约束层向下递推，所有约束层在整段保持非负。 |
 | Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.hocbf_mem_on_quadratic`](../ILeanSafeAutonomyCBF/HOCBF/AlongSolution.lean#L87) |
@@ -3590,7 +3594,7 @@ import ILeanSafeAutonomyCBF
 | 属性 | 内容 |
 | --- | --- |
 | 英文名称 | Joint dynamics and the two component equations |
-| 来源 | [式 (3.15)–(3.18)](BookMap.md#step-8)（印刷第 25–26 页，PDF 第 42–43 页）的项目推论 |
+| 来源 | [式 (3.15)–(3.18)](BookMap.md#step-8)（印刷第 25–26 页，PDF 第 42–43 页）的项目推论 · 覆盖 [式 (3.15)](Chapter3Coverage.md#eq-3-15) |
 | 数学假设 | 给定原系统、辅助系统、重构映射 $R,J$、同一反馈 $k$ 和曲线 $y=(x,z)$。 |
 | 数学结论 | 在时间集 $T$ 上，$y$ 是增广解当且仅当 $x$ 在 $u=R u_n+Jz$ 下满足原方程，且 $z$ 在 $\nu$ 下满足辅助方程，$(u_n,\nu)=k(t,y(t))$。 |
 | Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.solutionOn_augment_iff`](../ILeanSafeAutonomyCBF/Dynamics/Augmentation.lean#L95) |
@@ -3646,7 +3650,7 @@ import ILeanSafeAutonomyCBF
 | 属性 | 内容 |
 | --- | --- |
 | 英文名称 | Solution equivalence for non-affine augmentation |
-| 来源 | [注 3.4、式 (3.21)](BookMap.md#step-8)（印刷第 28 页，PDF 第 45 页）的项目推论 |
+| 来源 | [注 3.4、式 (3.21)](BookMap.md#step-8)（印刷第 28 页，PDF 第 45 页）的项目推论 · 覆盖 [式 (3.21)](Chapter3Coverage.md#eq-3-21) |
 | 数学假设 | 原方程为 $\dot x=F(x,u)$，$F$ 局部 Lipschitz，给定辅助控制仿射系统、反馈和成对曲线 $(x,u)$。 |
 | 数学结论 | 这对曲线满足式 (3.21) 当且仅当 $x$ 以 $u$ 为输入满足原方程，且 $u$ 按同一反馈满足辅助方程。 |
 | Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.solutionOn_augmentNonAffine_iff`](../ILeanSafeAutonomyCBF/Dynamics/Augmentation.lean#L141) |
@@ -3786,7 +3790,7 @@ import ILeanSafeAutonomyCBF
 | 属性 | 内容 |
 | --- | --- |
 | 英文名称 | Full row degree and the least channel degree |
-| 来源 | [定义 3.4](BookMap.md#step-8)（印刷第 24 页，PDF 第 41 页）的项目推论 |
+| 来源 | [定义 3.4](BookMap.md#step-8)（印刷第 24 页，PDF 第 41 页）的项目推论 · 覆盖 [定义 3.4](Chapter3Coverage.md#def-3-4) |
 | 数学假设 | 各方向 $e_j$ 的阶为 $m_j$，且方向族张成整个输入空间。 |
 | 数学结论 | 定义 3.1 的相对阶为 $m$ 当且仅当 $m$ 是 $\{m_j\}$ 的最小元。 |
 | Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.HasRelativeDegreeSetOn.hasRelativeDegreeOn_iff_isLeast`](../ILeanSafeAutonomyCBF/Dynamics/ChannelDegree.lean#L165) |
@@ -3800,7 +3804,7 @@ import ILeanSafeAutonomyCBF
 | 属性 | 内容 |
 | --- | --- |
 | 英文名称 | Extrema of a finite spanning family |
-| 来源 | [定义 3.4](BookMap.md#step-8)（印刷第 24 页，PDF 第 41 页）的项目推论 |
+| 来源 | [定义 3.4](BookMap.md#step-8)（印刷第 24 页，PDF 第 41 页）的项目推论 · 覆盖 [定义 3.4](Chapter3Coverage.md#def-3-4) |
 | 数学假设 | 通道指标有限非空，方向族张成输入空间，每一通道都有统一的有限阶。 |
 | 数学结论 | 存在指标 $l,r$，使整行相对阶为 $m_l$，且 $m_l,m_r$ 分别是所有通道阶的最小元和最大元。 |
 | Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.HasRelativeDegreeSetOn.extrema`](../ILeanSafeAutonomyCBF/Dynamics/ChannelDegree.lean#L190) |
@@ -3814,7 +3818,7 @@ import ILeanSafeAutonomyCBF
 | 属性 | 内容 |
 | --- | --- |
 | 英文名称 | Integrator depth from channel degree gaps |
-| 来源 | [定义 3.4 与式 (3.15)](BookMap.md#step-8)（印刷第 24–25 页，PDF 第 41–42 页）的项目推论 |
+| 来源 | [定义 3.4 与式 (3.15)](BookMap.md#step-8)（印刷第 24–25 页，PDF 第 41–42 页）的项目推论 · 覆盖 [式 (3.15)](Chapter3Coverage.md#eq-3-15) |
 | 数学假设 | 各通道阶为 $m_j$，$M$ 是它们的最大元，给定指标 $j$。 |
 | 数学结论 | 取 $d_j=M-m_j$，则 $m_j+d_j=M$，$d_j<M$，且 $d_j>0$ 当且仅当 $m_j<M$。 |
 | Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.HasRelativeDegreeSetOn.auxiliary_depth`](../ILeanSafeAutonomyCBF/Dynamics/ChannelDegree.lean#L207) |
@@ -3828,7 +3832,7 @@ import ILeanSafeAutonomyCBF
 | 属性 | 内容 |
 | --- | --- |
 | 英文名称 | Auxiliary intersection implies input bounds |
-| 来源 | [第 3.4 节](BookMap.md#step-8)，式 (3.17)–(3.18)（印刷第 26 页，PDF 第 43 页） |
+| 来源 | [第 3.4 节](BookMap.md#step-8)，式 (3.17)–(3.18)（印刷第 26 页，PDF 第 43 页） · 覆盖 [式 (3.17)](Chapter3Coverage.md#eq-3-17) |
 | 数学假设 | 各通道阶数均为正，辅助状态属于双侧初始交集。 |
 | 数学结论 | 所有被积分的原输入落在各自闭区间中。 |
 | Lean 声明 | [`SafeAutonomyCBF.AuxiliaryBounds.region_subset_box`](../ILeanSafeAutonomyCBF/HOCBF/AuxiliaryBounds.lean#L65) |
@@ -3842,7 +3846,7 @@ import ILeanSafeAutonomyCBF
 | 属性 | 内容 |
 | --- | --- |
 | 英文名称 | First-order auxiliary region equals the box |
-| 来源 | [第 3.4 节](BookMap.md#step-8)，式 (3.17)–(3.18)（印刷第 26 页，PDF 第 43 页） |
+| 来源 | [第 3.4 节](BookMap.md#step-8)，式 (3.17)–(3.18)（印刷第 26 页，PDF 第 43 页） · 覆盖 [式 (3.17)](Chapter3Coverage.md#eq-3-17) |
 | 数学假设 | 每个辅助通道的阶数均为一。 |
 | 数学结论 | 任意时刻的双侧交集恰是各原始输入上下界的原像。 |
 | Lean 声明 | [`SafeAutonomyCBF.AuxiliaryBounds.region_eq_box_of_one`](../ILeanSafeAutonomyCBF/HOCBF/AuxiliaryBounds.lean#L71) |
@@ -3856,7 +3860,7 @@ import ILeanSafeAutonomyCBF
 | 属性 | 内容 |
 | --- | --- |
 | 英文名称 | Preservation of both auxiliary chains |
-| 来源 | [第 3.4 节](BookMap.md#step-8)，式 (3.17)–(3.18)（印刷第 26 页，PDF 第 43 页） |
+| 来源 | [第 3.4 节](BookMap.md#step-8)，式 (3.17)–(3.18)（印刷第 26 页，PDF 第 43 页） · 覆盖 [式 (3.18)](Chapter3Coverage.md#eq-3-18) |
 | 数学假设 | 辅助链有效，增益在负值侧非正。给定半轴解满足全层初值，同一控制始终满足两侧末级条件。 |
 | 数学结论 | 每个通道上下两条链的所有受约束层始终非负。 |
 | Lean 声明 | [`SafeAutonomyCBF.AuxiliaryBounds.HasChains.stays`](../ILeanSafeAutonomyCBF/HOCBF/AuxiliaryBounds.lean#L82) |
@@ -3870,7 +3874,7 @@ import ILeanSafeAutonomyCBF
 | 属性 | 内容 |
 | --- | --- |
 | 英文名称 | Preservation of original actuator limits |
-| 来源 | [第 3.4 节](BookMap.md#step-8)，式 (3.17)–(3.18)（印刷第 26 页，PDF 第 43 页） |
+| 来源 | [第 3.4 节](BookMap.md#step-8)，式 (3.17)–(3.18)（印刷第 26 页，PDF 第 43 页） · 覆盖 [式 (3.18)](Chapter3Coverage.md#eq-3-18) |
 | 数学假设 | 同 [IHOCBF-003](#ihocbf-003)，对固定辅助解验证式 (3.18)。 |
 | 数学结论 | 所有时刻满足式 (3.17)。 |
 | Lean 声明 | [`SafeAutonomyCBF.AuxiliaryBounds.HasChains.bounds`](../ILeanSafeAutonomyCBF/HOCBF/AuxiliaryBounds.lean#L92) |
@@ -3898,7 +3902,7 @@ import ILeanSafeAutonomyCBF
 | 属性 | 内容 |
 | --- | --- |
 | 英文名称 | Affine split of the augmented terminal row |
-| 来源 | [第 3.4 节](BookMap.md#step-8)，定义 3.5 及式 (3.16)–(3.19)（印刷第 26–27 页，PDF 第 43–44 页） |
+| 来源 | [第 3.4 节](BookMap.md#step-8)，定义 3.5 及式 (3.16)–(3.19)（印刷第 26–27 页，PDF 第 43–44 页） · 覆盖 [式 (3.16)](Chapter3Coverage.md#eq-3-16) |
 | 数学假设 | 给定增广系统、输出、递推数据、当前点与两组决策。 |
 | 数学结论 | 末级值为漂移递推值、直达输入项和辅助控制项之和。 |
 | Lean 声明 | [`SafeAutonomyCBF.IntegralExtension.value_split`](../ILeanSafeAutonomyCBF/HOCBF/Integral.lean#L84) |
@@ -3912,7 +3916,7 @@ import ILeanSafeAutonomyCBF
 | 属性 | 内容 |
 | --- | --- |
 | 英文名称 | Integral certificate from pointwise witnesses |
-| 来源 | [第 3.4 节](BookMap.md#step-8)，定义 3.5 及式 (3.16)–(3.19)（印刷第 26–27 页，PDF 第 43–44 页） |
+| 来源 | [第 3.4 节](BookMap.md#step-8)，定义 3.5 及式 (3.16)–(3.19)（印刷第 26–27 页，PDF 第 43–44 页） · 覆盖 [式 (3.19)](Chapter3Coverage.md#eq-3-19) |
 | 数学假设 | 主链与两侧辅助链满足相对阶和正则性条件，辅助阶较小，主交集上每点都有联合可行决策。 |
 | 数学结论 | 得到指定增广系统与增益的定义 3.5 证书。 |
 | Lean 声明 | [`SafeAutonomyCBF.IntegralExtension.isIHOCBFWith_of_inputs`](../ILeanSafeAutonomyCBF/HOCBF/Integral.lean#L94) |
@@ -3926,7 +3930,7 @@ import ILeanSafeAutonomyCBF
 | 属性 | 内容 |
 | --- | --- |
 | 英文名称 | Attainment on a compact joint decision domain |
-| 来源 | [第 3.4 节](BookMap.md#step-8)，定义 3.5 及式 (3.16)–(3.19)（印刷第 26–27 页，PDF 第 43–44 页） |
+| 来源 | [第 3.4 节](BookMap.md#step-8)，定义 3.5 及式 (3.16)–(3.19)（印刷第 26–27 页，PDF 第 43–44 页） · 覆盖 [式 (3.19)](Chapter3Coverage.md#eq-3-19) |
 | 数学假设 | 定义 3.5 的固定证书，时刻在起点之后或等于起点，状态属于主交集，当前决策域紧。 |
 | 数学结论 | 存在联合可行决策且在该域取得最大值。 |
 | Lean 声明 | [`SafeAutonomyCBF.IntegralExtension.IsIHOCBFWith.exists_isMaxOn`](../ILeanSafeAutonomyCBF/HOCBF/Integral.lean#L105) |
@@ -3954,7 +3958,7 @@ import ILeanSafeAutonomyCBF
 | 属性 | 内容 |
 | --- | --- |
 | 英文名称 | Invariance of the main augmented intersection |
-| 来源 | [第 3.4 节](BookMap.md#step-8)，定理 3.3（印刷第 27 页，PDF 第 44 页）的条件版 |
+| 来源 | [第 3.4 节](BookMap.md#step-8)，定理 3.3（印刷第 27 页，PDF 第 44 页）的条件版 · 覆盖 [定理 3.3](Chapter3Coverage.md#thm-3-3) |
 | 数学假设 | 固定 iHOCBF 证书，主增益负侧非正。每条主交集出发的给定半轴解全程满足实际联合约束。 |
 | 数学结论 | 增广主交集对给定控制器前向不变。 |
 | Lean 声明 | [`SafeAutonomyCBF.IntegralExtension.IsIHOCBFWith.forwardInvariant`](../ILeanSafeAutonomyCBF/HOCBF/IntegralSafety.lean#L43) |
@@ -3968,7 +3972,7 @@ import ILeanSafeAutonomyCBF
 | 属性 | 内容 |
 | --- | --- |
 | 英文名称 | Joint safety along an augmented solution |
-| 来源 | [第 3.4 节](BookMap.md#step-8)，定理 3.3（印刷第 27 页，PDF 第 44 页）的条件版 |
+| 来源 | [第 3.4 节](BookMap.md#step-8)，定理 3.3（印刷第 27 页，PDF 第 44 页）的条件版 · 覆盖 [定理 3.3](Chapter3Coverage.md#thm-3-3) |
 | 数学假设 | 给定 iHOCBF 证书、两类增益保号、联合全层初值和半轴解，实际控制沿该解满足联合约束。 |
 | 数学结论 | 主交集及辅助交集在整条轨迹上同时保持。 |
 | Lean 声明 | [`SafeAutonomyCBF.IntegralExtension.IsIHOCBFWith.stays`](../ILeanSafeAutonomyCBF/HOCBF/IntegralSafety.lean#L53) |
@@ -3982,7 +3986,7 @@ import ILeanSafeAutonomyCBF
 | 属性 | 内容 |
 | --- | --- |
 | 英文名称 | Invariance with the auxiliary chains |
-| 来源 | [第 3.4 节](BookMap.md#step-8)，定理 3.3（印刷第 27 页，PDF 第 44 页）的条件版 |
+| 来源 | [第 3.4 节](BookMap.md#step-8)，定理 3.3（印刷第 27 页，PDF 第 44 页）的条件版 · 覆盖 [定理 3.3](Chapter3Coverage.md#thm-3-3) |
 | 数学假设 | 证书及保号条件同 [IHOCBF-011](#ihocbf-011)，实际控制对所有联合初值出发的半轴解均合格。 |
 | 数学结论 | 主交集与辅助交集在增广空间中的联合区域前向不变。 |
 | Lean 声明 | [`SafeAutonomyCBF.IntegralExtension.IsIHOCBFWith.jointInvariant`](../ILeanSafeAutonomyCBF/HOCBF/IntegralSafety.lean#L69) |
@@ -3996,7 +4000,7 @@ import ILeanSafeAutonomyCBF
 | 属性 | 内容 |
 | --- | --- |
 | 英文名称 | Projection to a safe admissible plant solution |
-| 来源 | [第 3.4 节](BookMap.md#step-8)，定理 3.3（印刷第 27 页，PDF 第 44 页）的条件版 |
+| 来源 | [第 3.4 节](BookMap.md#step-8)，定理 3.3（印刷第 27 页，PDF 第 44 页）的条件版 · 覆盖 [定理 3.3](Chapter3Coverage.md#thm-3-3) |
 | 数学假设 | 同 [IHOCBF-011](#ihocbf-011)，重构映射与原输入域相容。 |
 | 数学结论 | 原分量满足原动力学，且全部时刻原输出非负、重构控制属于原输入集。 |
 | Lean 声明 | [`SafeAutonomyCBF.IntegralExtension.IsIHOCBFWith.project`](../ILeanSafeAutonomyCBF/HOCBF/IntegralSafety.lean#L78) |
@@ -4010,11 +4014,235 @@ import ILeanSafeAutonomyCBF
 | 属性 | 内容 |
 | --- | --- |
 | 英文名称 | Plant invariance under compatible solution lifts |
-| 来源 | [第 3.4 节](BookMap.md#step-8)，定理 3.3（印刷第 27 页，PDF 第 44 页）的条件版 |
+| 来源 | [第 3.4 节](BookMap.md#step-8)，定理 3.3（印刷第 27 页，PDF 第 44 页）的条件版 · 覆盖 [定理 3.3](Chapter3Coverage.md#thm-3-3) |
 | 数学假设 | 证书和增益满足比较条件。固定原反馈的每条安全初值解均有满足联合初值、控制一致和实际约束的增广提升。 |
 | 数学结论 | 原安全集前向不变，且原控制沿全部此类解合法。 |
 | Lean 声明 | [`SafeAutonomyCBF.IntegralExtension.IsIHOCBFWith.forwardInvariant_of_lifts`](../ILeanSafeAutonomyCBF/HOCBF/IntegralSafety.lean#L94) |
 | 适用限制 | 提升为充分条件。未由单向投影推断覆盖，见[反例四十三](Assumptions.md#ihocbf-lift)。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="ihocbf-015"></a>
+
+### IHOCBF-015 · 增广直达系数的自治与时变表示
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Autonomous and time-dependent direct rows |
+| 来源 | [第 3.4 节](BookMap.md#step-8)，定义 3.5（印刷第 27 页，PDF 第 44 页）的项目加强条件 · 覆盖 [指定直达通道](Chapter3Coverage.md#direct-channels) |
+| 数学假设 | 给定扩展、输出、阶数 m、时刻、增广状态和直达方向 n。 |
+| 数学结论 | 自治输出沿增广漂移迭代 m−1 次后在 (n,0) 上的输入系数，等于时变接口在同一状态和时刻算出的值。 |
+| Lean 声明 | [`SafeAutonomyCBF.IntegralExtension.directRow_eq`](../ILeanSafeAutonomyCBF/HOCBF/DirectChannels.lean#L43) |
+| 适用限制 | 仅改写同一增广系统的表示。未比较原系统与增广系统的系数。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="ihocbf-016"></a>
+
+### IHOCBF-016 · 直达决策沿提升方向的重构增量
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Physical increment along a lifted direction |
+| 来源 | [第 3.4 节](BookMap.md#step-8)，定义 3.5（印刷第 27 页，PDF 第 44 页）的项目加强条件 · 覆盖 [指定直达通道](Chapter3Coverage.md#direct-channels) |
+| 数学假设 | 固定扩展满足指定通道保留条件，指定方向为 dⱼ，提升为 ℓⱼ。 |
+| 数学结论 | 把 n 改为 n+cℓⱼ 且固定辅助状态 z，重构输入 Rn+Jz 的增量恰为 cdⱼ。 |
+| Lean 声明 | [`SafeAutonomyCBF.IntegralExtension.PreservesDirectChannels.reconstruct_add`](../ILeanSafeAutonomyCBF/HOCBF/DirectChannels.lean#L53) |
+| 适用限制 | 只使用保留条件中的重构等式。扰动前后的输入合法性另证。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="ihocbf-017"></a>
+
+### IHOCBF-017 · 每个保留方向的增广相对阶
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Augmented degree of each preserved channel |
+| 来源 | [第 3.4 节](BookMap.md#step-8)，定义 3.5（印刷第 27 页，PDF 第 44 页）的项目加强条件 · 覆盖 [指定直达通道](Chapter3Coverage.md#direct-channels) |
+| 数学假设 | 同一扩展有 m 阶固定证书，且各指定方向有提升，增广末级系数处处非零。 |
+| 数学结论 | 增广输出沿每个 (ℓⱼ,0) 在全空间的通道相对阶为 m，低阶消失和可微性来自公共主链。 |
+| Lean 声明 | [`SafeAutonomyCBF.IntegralExtension.PreservesDirectChannels.channelDegree`](../ILeanSafeAutonomyCBF/HOCBF/DirectChannels.lean#L60) |
+| 适用限制 | 必须检查各列的末级系数。只检查整行无法推出，见[反例四十七](Assumptions.md#dropped-direct-channel)。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="ihocbf-018"></a>
+
+### IHOCBF-018 · 保留方向在递推末层首次出现
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | First nonzero recursive row on a lifted channel |
+| 来源 | [第 3.4 节](BookMap.md#step-8)，定义 3.5（印刷第 27 页，PDF 第 44 页）的项目加强条件 · 覆盖 [指定直达通道](Chapter3Coverage.md#direct-channels) |
+| 数学假设 | 固定证书与保留条件作用于同一扩展和输出。时刻 t ≥ a，层号 i < m。 |
+| 数学结论 | 递推函数 ψᵢ 的输入行在 (ℓⱼ,0) 上非零，当且仅当 i+1=m。 |
+| Lean 声明 | [`SafeAutonomyCBF.IntegralExtension.PreservesDirectChannels.recursive_ne_zero_iff`](../ILeanSafeAutonomyCBF/HOCBF/DirectChannels.lean#L75) |
+| 适用限制 | 逐列判定灵敏度，未给出其符号、统一下界或印刷式的系数。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="ihocbf-019"></a>
+
+### IHOCBF-019 · 不同直达扰动产生不同末级值
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Distinct terminal values under direct perturbations |
+| 来源 | [第 3.4 节](BookMap.md#step-8)，定义 3.5（印刷第 27 页，PDF 第 44 页）的项目加强条件 · 覆盖 [指定直达通道](Chapter3Coverage.md#direct-channels) |
+| 数学假设 | 同一扩展满足固定证书与保留条件。固定 t ≥ a、状态、基准决策及辅助控制，两个标量不同。 |
+| 数学结论 | 沿同一提升方向施加这两个标量扰动，实际增广递推的末级值不同。 |
+| Lean 声明 | [`SafeAutonomyCBF.IntegralExtension.PreservesDirectChannels.value_ne`](../ILeanSafeAutonomyCBF/HOCBF/DirectChannels.lean#L89) |
+| 适用限制 | 在决策空间上比较，未要求两点位于允许域。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="ihocbf-020"></a>
+
+### IHOCBF-020 · 允许域内的直达变化
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Direct variation within the joint decision domain |
+| 来源 | [第 3.4 节](BookMap.md#step-8)，定义 3.5（印刷第 27 页，PDF 第 44 页）的项目加强条件 · 覆盖 [指定直达通道](Chapter3Coverage.md#direct-channels) |
+| 数学假设 | 固定证书与保留条件成立，t ≥ a。基点属于 W.domain，存在非零步长使直达扰动留在 W.direct。 |
+| 数学结论 | 可保持辅助决策不变，在同一联合域内找到沿指定提升方向的另一决策，其实际末级值不同。 |
+| Lean 声明 | [`SafeAutonomyCBF.IntegralExtension.PreservesDirectChannels.exists_domain_variation`](../ILeanSafeAutonomyCBF/HOCBF/DirectChannels.lean#L103) |
+| 适用限制 | 未要求两点都通过主行。W.domain 与 W.inputs 的差别见[调用示例](LibraryUsage.md#direct-channels)。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="ihocbf-021"></a>
+
+### IHOCBF-021 · 保留直达通道的加强版蕴含通用定义
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Forgetting direct-channel evidence |
+| 来源 | [第 3.4 节](BookMap.md#step-8)，定义 3.5（印刷第 27 页，PDF 第 44 页）的项目加强条件 · 覆盖 [指定直达通道](Chapter3Coverage.md#direct-channels) |
+| 数学假设 | 给定相同的状态、决策和辅助空间，指定方向、区域、阶数与起始时刻满足加强版定义。 |
+| 数学结论 | 沿用同一组阶数、扩展和增益，得到通用的 IsIHOCBF。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.IsChannelPreservingIHOCBF.toIsIHOCBF`](../ILeanSafeAutonomyCBF/HOCBF/DirectChannels.lean#L133) |
+| 适用限制 | 反向一般不成立，见[一维决策空间的严格性证明](../Tests/DirectChannels.lean#L18)。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="ihocbf-022"></a>
+
+### IHOCBF-022 · 增广漂移对原输出的一次作用
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Projected drift for a scalar auxiliary state |
+| 来源 | [第 3.4 节](BookMap.md#step-8)，式 (3.16)、(3.19)（印刷第 26–27 页，PDF 第 43–44 页）的二阶核查 · 覆盖 [直达系数](Chapter3Coverage.md#direct-coefficient) |
+| 数学假设 | 扩展的辅助状态为实数，原输出 b 在全空间可微。 |
+| 数学结论 | 令 H(x) 为原输出沿 J(1) 方向的输入系数。增广漂移作用于提升输出得到原漂移导数加 sH(x)。 |
+| Lean 声明 | [`SafeAutonomyCBF.IntegralExtension.lieF_integralOutput`](../ILeanSafeAutonomyCBF/HOCBF/DirectCoefficient.lean#L53) |
+| 适用限制 | 使用重构的线性性，不要求辅助动力学是积分器。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="ihocbf-023"></a>
+
+### IHOCBF-023 · 二阶直达系数的混合导数修正
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Mixed derivative correction to the second-order direct coefficient |
+| 来源 | [第 3.4 节](BookMap.md#step-8)，式 (3.16)、(3.19)（印刷第 26–27 页，PDF 第 43–44 页）的二阶核查 · 覆盖 [直达系数](Chapter3Coverage.md#direct-coefficient) |
+| 数学假设 | 标量辅助状态。原输出在全空间可微，原漂移导数与短通道系数 H 在 x 可微。 |
+| 数学结论 | 沿决策方向 n，增广漂移算出的系数等于原漂移系数加 s 倍的混合 Lie 导数。 |
+| Lean 声明 | [`SafeAutonomyCBF.IntegralExtension.augmentedDirect_eq`](../ILeanSafeAutonomyCBF/HOCBF/DirectCoefficient.lean#L64) |
+| 适用限制 | 这里计算漂移迭代的输入行。递推行的对应还需 [IHOCBF-026](#ihocbf-026) 的条件。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="ihocbf-024"></a>
+
+### IHOCBF-024 · 给定状态与方向的系数相等判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Pointwise equality of direct coefficients |
+| 来源 | [第 3.4 节](BookMap.md#step-8)，式 (3.16)、(3.19)（印刷第 26–27 页，PDF 第 43–44 页）的二阶核查 · 覆盖 [直达系数](Chapter3Coverage.md#direct-coefficient) |
+| 数学假设 | 满足 [IHOCBF-023](#ihocbf-023) 的可微性条件，固定 x、辅助状态 s 与直达方向 n。 |
+| 数学结论 | 两系数在 n 上相等，当且仅当 s 为零或 H 沿物理直达方向 Rn 的 Lie 导数为零。 |
+| Lean 声明 | [`SafeAutonomyCBF.IntegralExtension.augmentedDirect_eq_original_iff`](../ILeanSafeAutonomyCBF/HOCBF/DirectCoefficient.lean#L80) |
+| 适用限制 | 一个方向的相等不能代替整行相等。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="ihocbf-025"></a>
+
+### IHOCBF-025 · 辅助状态集合上的系数相等判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Equality across a set of auxiliary states |
+| 来源 | [第 3.4 节](BookMap.md#step-8)，式 (3.16)、(3.19)（印刷第 26–27 页，PDF 第 43–44 页）的二阶核查 · 覆盖 [直达系数](Chapter3Coverage.md#direct-coefficient) |
+| 数学假设 | 满足 [IHOCBF-023](#ihocbf-023) 的可微性条件。固定原状态和方向，辅助状态集合含至少一个非零值。 |
+| 数学结论 | 两系数在集合中每个辅助状态都相等，当且仅当该方向的混合导数为零。 |
+| Lean 声明 | [`SafeAutonomyCBF.IntegralExtension.augmentedDirect_eq_original_on_iff`](../ILeanSafeAutonomyCBF/HOCBF/DirectCoefficient.lean#L88) |
+| 适用限制 | 集合为空或只含零时，处处相等不要求混合导数消失。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="ihocbf-026"></a>
+
+### IHOCBF-026 · 二阶递推直达行与增广漂移行一致
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Recursive direct row from the augmented drift |
+| 来源 | [第 3.4 节](BookMap.md#step-8)，式 (3.16)、(3.19)（印刷第 26–27 页，PDF 第 43–44 页）的二阶核查 · 覆盖 [直达系数](Chapter3Coverage.md#direct-coefficient) |
+| 数学假设 | 增广系统对提升输出具有起始于 a 的二阶主链，时刻 t ≥ a。 |
+| 数学结论 | 递推函数 ψ₁ 的输入行在 (n,0) 上等于全增广漂移给出的直达系数。 |
+| Lean 声明 | [`SafeAutonomyCBF.IntegralExtension.recursiveDirect_eq`](../ILeanSafeAutonomyCBF/HOCBF/DirectCoefficient.lean#L99) |
+| 适用限制 | 使用链的末行一致性。未由原通道阶数直接推得此条件。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="ihocbf-027"></a>
+
+### IHOCBF-027 · 固定同一决策的二阶末级值差
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Pointwise gap after replacing only the direct coefficient |
+| 来源 | [第 3.4 节](BookMap.md#step-8)，式 (3.16)、(3.19)（印刷第 26–27 页，PDF 第 43–44 页）的二阶核查 · 覆盖 [直达系数](Chapter3Coverage.md#direct-coefficient) |
+| 数学假设 | 满足 [IHOCBF-023](#ihocbf-023) 的可微性条件和 [IHOCBF-026](#ihocbf-026) 的主链与时间条件。 |
+| 数学结论 | 固定状态、时刻与辅助控制，保留 n=0 的实际行值，仅改用原漂移直达系数。实际值减比较值得到 s 倍的方向混合导数。 |
+| Lean 声明 | [`SafeAutonomyCBF.IntegralExtension.value_sub_originalDirectValue`](../ILeanSafeAutonomyCBF/HOCBF/DirectCoefficient.lean#L107) |
+| 适用限制 | 比较值只隔离系数变化。该结论不确定未写明的其余项，也不比较上确界。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="ihocbf-028"></a>
+
+### IHOCBF-028 · 受限决策域内存在独立余项的判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Direct-independent remainder on a restricted set |
+| 来源 | [第 3.4 节](BookMap.md#step-8)，式 (3.16)、(3.19)（印刷第 26–27 页，PDF 第 43–44 页）的二阶核查 · 覆盖 [直达系数](Chapter3Coverage.md#direct-coefficient) |
+| 数学假设 | 满足 [IHOCBF-027](#ihocbf-027) 的条件。固定辅助控制和直达决策集合中的一个基点。 |
+| 数学结论 | 存在与 n 无关的余项，使原漂移直达项加该余项在集合内处处还原实际值，当且仅当修正项在集合内恒等于基点处的值。 |
+| Lean 声明 | [`SafeAutonomyCBF.IntegralExtension.exists_directIndependentOn_iff`](../ILeanSafeAutonomyCBF/HOCBF/DirectCoefficient.lean#L120) |
+| 适用限制 | 基点不必为零。单点集合上可吸收非零修正，见[单点测试](../Tests/Counterexamples/DirectCoefficient.lean#L101)。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="ihocbf-029"></a>
+
+### IHOCBF-029 · 全决策空间中存在独立余项的判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Direct-independent remainder on the whole decision space |
+| 来源 | [第 3.4 节](BookMap.md#step-8)，式 (3.16)、(3.19)（印刷第 26–27 页，PDF 第 43–44 页）的二阶核查 · 覆盖 [直达系数](Chapter3Coverage.md#direct-coefficient) |
+| 数学假设 | 满足 [IHOCBF-027](#ihocbf-027) 的条件。在给定状态、时刻与辅助控制下量化所有直达决策。 |
+| 数学结论 | 存在统一的实数余项使原漂移直达项还原实际值，当且仅当修正项对每个直达方向均为零。 |
+| Lean 声明 | [`SafeAutonomyCBF.IntegralExtension.exists_directIndependent_iff`](../ILeanSafeAutonomyCBF/HOCBF/DirectCoefficient.lean#L140) |
+| 适用限制 | 余项可以依赖状态、时间和辅助控制。允许它依赖直达决策时，本判据不适用。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="ihocbf-030"></a>
+
+### IHOCBF-030 · 短通道系数恒定时的末级值一致性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Exact value for a constant short-channel gain |
+| 来源 | [第 3.4 节](BookMap.md#step-8)，式 (3.16)、(3.19)（印刷第 26–27 页，PDF 第 43–44 页）的二阶核查 · 覆盖 [直达系数](Chapter3Coverage.md#direct-coefficient) |
+| 数学假设 | 原输出全空间可微，原漂移导数在 x 可微，H 全局恒定。二阶增广主链成立且 t ≥ a。 |
+| 数学结论 | 对任意直达与辅助决策，实际末级值等于固定零输入截距、采用原漂移直达系数的比较值。 |
+| Lean 声明 | [`SafeAutonomyCBF.IntegralExtension.value_eq_of_shortGain_const`](../ILeanSafeAutonomyCBF/HOCBF/DirectCoefficient.lean#L155) |
+| 适用限制 | 恒定是充分条件。[反例四十八](Assumptions.md#direct-coefficient)说明状态相关系数可能改变同一决策的判定。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
 ## 高阶障碍条件与逐点二次规划
@@ -4054,7 +4282,7 @@ import ILeanSafeAutonomyCBF
 | 属性 | 内容 |
 | --- | --- |
 | 英文名称 | Affine row for the final HOCBF inequality |
-| 来源 | [第 3.5 节](BookMap.md#step-8)（印刷第 28–29 页，PDF 第 45–46 页）的项目推论 |
+| 来源 | [第 3.5 节](BookMap.md#step-8)（印刷第 28–29 页，PDF 第 45–46 页）的项目推论 · 覆盖 [高阶 OCP](Chapter3Coverage.md#ocp) |
 | 数学假设 | 固定时刻、状态、阶数和增益族，按完整递推计算末级控制系数。 |
 | 数学结论 | 输入满足该仿射行，当且仅当 hocbfValue 非负。 |
 | Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.mem_hocbfRow_iff`](../ILeanSafeAutonomyCBF/Synthesis/HOCBFQP.lean#L76) |
@@ -4082,7 +4310,7 @@ import ILeanSafeAutonomyCBF
 | 属性 | 内容 |
 | --- | --- |
 | 英文名称 | HOCBF decision characterization |
-| 来源 | [第 3.5 节](BookMap.md#step-8)（印刷第 28–29 页，PDF 第 45–46 页）的项目推论 |
+| 来源 | [第 3.5 节](BookMap.md#step-8)（印刷第 28–29 页，PDF 第 45–46 页）的项目推论 · 覆盖 [高阶 OCP](Chapter3Coverage.md#ocp) |
 | 数学假设 | 指定主障碍、额外硬行与一条软行。 |
 | 数学结论 | (u, δ) 可行，当且仅当 u 在 hocbfInputs 中、满足全部额外硬行且软行残差不超过 δ。 |
 | Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.hocbfQP_feasible_iff`](../ILeanSafeAutonomyCBF/Synthesis/HOCBFQP.lean#L91) |
@@ -4124,7 +4352,7 @@ import ILeanSafeAutonomyCBF
 | 属性 | 内容 |
 | --- | --- |
 | 英文名称 | Integral HOCBF decision characterization |
-| 来源 | [第 3.5 节](BookMap.md#step-8)（印刷第 28–29 页，PDF 第 45–46 页）的项目推论 |
+| 来源 | [第 3.5 节](BookMap.md#step-8)（印刷第 28–29 页，PDF 第 45–46 页）的项目推论 · 覆盖 [逐点取优](Chapter3Coverage.md#qp) |
 | 数学假设 | 指定主障碍、全部辅助界、额外硬行和一条软行。 |
 | 数学结论 | ((n, ν), δ) 可行，当且仅当 (n, ν) 属于 W.inputs，满足额外硬行且软行残差不超过 δ。 |
 | Lean 声明 | [`SafeAutonomyCBF.IntegralExtension.ihocbfQP_feasible_iff`](../ILeanSafeAutonomyCBF/Synthesis/HOCBFQP.lean#L153) |
@@ -4194,7 +4422,7 @@ import ILeanSafeAutonomyCBF
 | 属性 | 内容 |
 | --- | --- |
 | 英文名称 | Quadratic program on a polyhedral domain |
-| 来源 | [第 3.5 节](BookMap.md#step-8)（印刷第 28–29 页，PDF 第 45–46 页）的项目推论 |
+| 来源 | [第 3.5 节](BookMap.md#step-8)（印刷第 28–29 页，PDF 第 45–46 页）的项目推论 · 覆盖 [逐点取优](Chapter3Coverage.md#qp) |
 | 数学假设 | 输入空间有限维，D 有有限仿射描述，额外硬行有限，输入代价至多二次。 |
 | 数学结论 | 合并域约束、硬行与软行后，得到有限维二次规划。 |
 | Lean 声明 | [`SafeAutonomyCBF.BarrierQP.isQP`](../ILeanSafeAutonomyCBF/Synthesis/HOCBFQPGeometry.lean#L62) |
@@ -4250,7 +4478,7 @@ import ILeanSafeAutonomyCBF
 | 属性 | 内容 |
 | --- | --- |
 | 英文名称 | Attainment on compact hard inputs |
-| 来源 | [第 3.5 节](BookMap.md#step-8)（印刷第 28–29 页，PDF 第 45–46 页）的项目推论 |
+| 来源 | [第 3.5 节](BookMap.md#step-8)（印刷第 28–29 页，PDF 第 45–46 页）的项目推论 · 覆盖 [逐点取优](Chapter3Coverage.md#qp) |
 | 数学假设 | 硬约束输入集紧，问题可行，输入代价连续，罚权非负。 |
 | 数学结论 | 完整问题存在全局最优决策，即使固定域无界。 |
 | Lean 声明 | [`SafeAutonomyCBF.BarrierQP.hasOptimum_of_compact_hard`](../ILeanSafeAutonomyCBF/Synthesis/HOCBFQPGeometry.lean#L114) |
@@ -4306,7 +4534,7 @@ import ILeanSafeAutonomyCBF
 | 属性 | 内容 |
 | --- | --- |
 | 英文名称 | Unique optimum on compact hard inputs |
-| 来源 | [第 3.5 节](BookMap.md#step-8)（印刷第 28–29 页，PDF 第 45–46 页）的项目推论 |
+| 来源 | [第 3.5 节](BookMap.md#step-8)（印刷第 28–29 页，PDF 第 45–46 页）的项目推论 · 覆盖 [逐点取优](Chapter3Coverage.md#qp) |
 | 数学假设 | 硬约束输入集紧且问题可行，输入代价连续、在 D 上严格凸，罚权为正。 |
 | 数学结论 | 存在唯一全局最优决策，允许固定输入域无界。 |
 | Lean 声明 | [`SafeAutonomyCBF.BarrierQP.hasUniqueOptimum_of_compact_hard`](../ILeanSafeAutonomyCBF/Synthesis/HOCBFQPGeometry.lean#L167) |
@@ -4420,7 +4648,7 @@ import ILeanSafeAutonomyCBF
 | 属性 | 内容 |
 | --- | --- |
 | 英文名称 | HOCBF safety from per-step reserves |
-| 来源 | [第 3.5 节](BookMap.md#step-8)采样执行的项目补充判据 |
+| 来源 | [第 3.5 节](BookMap.md#step-8)采样执行的项目补充判据 · 覆盖 [采样执行](Chapter3Coverage.md#sampling) |
 | 数学假设 | 合法保持执行、时钟覆盖、完整初值与逐段比较规则。每段末级行在采样时至少留出 $L_n\Delta t_n$，全段下降量不超过 $L_n(t-t_n)$，其中 $L_n\ge0$。 |
 | 数学结论 | 保持段内末级行始终非负，拼接状态保持全部低层条件。 |
 | Lean 声明 | [`SafeAutonomyCBF.SampledData.IsHeldExecution.safe_of_hocbf_margin`](../ILeanSafeAutonomyCBF/Synthesis/HeldSafety.lean#L113) |
@@ -4434,7 +4662,7 @@ import ILeanSafeAutonomyCBF
 | 属性 | 内容 |
 | --- | --- |
 | 英文名称 | Projection of held augmented dynamics |
-| 来源 | [第 3.5 节](BookMap.md#step-8)采样执行的项目补充判据 |
+| 来源 | [第 3.5 节](BookMap.md#step-8)采样执行的项目补充判据 · 覆盖 [采样执行](Chapter3Coverage.md#sampling) |
 | 数学假设 | 给定增广保持执行，直接控制与辅助控制在每段内固定。 |
 | 数学结论 | 在每个左闭右开区间，原分量满足输入 $R u_n+Jz(t)$ 下的原系统方程，辅助分量满足保持辅助控制下的辅助方程。 |
 | Lean 声明 | [`SafeAutonomyCBF.SampledData.IsHeldExecution.solution_hold_project`](../ILeanSafeAutonomyCBF/Synthesis/HeldSafety.lean#L136) |
@@ -4462,7 +4690,7 @@ import ILeanSafeAutonomyCBF
 | 属性 | 内容 |
 | --- | --- |
 | 英文名称 | Separate reserves for main and auxiliary rows |
-| 来源 | [第 3.5 节](BookMap.md#step-8)采样执行的项目补充判据 |
+| 来源 | [第 3.5 节](BookMap.md#step-8)采样执行的项目补充判据 · 覆盖 [采样执行](Chapter3Coverage.md#sampling) |
 | 数学假设 | 同 [HSD-009](#hsd-009) 的执行、初值与比较条件。主行和每个通道两侧的辅助行分别满足 [HSD-002](#hsd-002) 的裕度条件。 |
 | 数学结论 | 所有保持段均满足联合输入条件，拼接状态保持联合交集。 |
 | Lean 声明 | [`SafeAutonomyCBF.SampledData.IsHeldExecution.safe_of_ihocbf_margin`](../ILeanSafeAutonomyCBF/Synthesis/HeldSafety.lean#L162) |
@@ -4476,7 +4704,7 @@ import ILeanSafeAutonomyCBF
 | 属性 | 内容 |
 | --- | --- |
 | 英文名称 | Output safety and admissibility of reconstructed controls |
-| 来源 | [第 3.5 节](BookMap.md#step-8)采样执行的项目补充判据 |
+| 来源 | [第 3.5 节](BookMap.md#step-8)采样执行的项目补充判据 · 覆盖 [采样执行](Chapter3Coverage.md#sampling) |
 | 数学假设 | 给定增广保持执行，主链和各辅助链均为正阶，拼接状态在目标时间集上位于联合交集，通道重构与输入界相容。 |
 | 数学结论 | 原状态满足 $b(x)\ge0$，重构控制 $R u_n+Jz(t)$ 属于原输入集，切换时使用新决策。 |
 | Lean 声明 | [`SafeAutonomyCBF.SampledData.IsHeldExecution.project_safe`](../ILeanSafeAutonomyCBF/Synthesis/HeldSafety.lean#L178) |
@@ -4490,7 +4718,7 @@ import ILeanSafeAutonomyCBF
 1. **确定范围。** 收录 `ILeanSafeAutonomyCBF` 主库中公开具名的定理和引理。定义与结构见[现有声明的归属](Architecture.md#migration)，示例和反例见[使用指南](LibraryUsage.md)和[假设清单](Assumptions.md)。私有证明、结构投影和 Lean 自动生成的辅助声明不单列。
 2. **分配编号。** 在对应主题内顺延编号，采用大写字母、短横线和至少三位数字。一个声明一个编号，原书同一命题的不同版本各有编号。新增主题可用新前缀。编号用于稳定引用，不替代原书编号。
 3. **登记与修订。** 复制同类条目的锚点、三级标题和表格，更新页首导航。锚点为编号的小写形式。改名或移动时保留编号，同步更新完整声明名和源码行链接。删除或合并时移除旧条目和失效链接，在[变更记录](#history)中注明去向，已使用编号不再分配。
-4. **验收。** 按[定理入库流程](TheoremAdmission.md#verify)运行 `lake test`、内核重放和下游验证。自动检查核对声明覆盖、编号与声明唯一性、锚点、条目字段、源码位置、总入口可见性和编号历史。遇到漏登或行号变化时，检查输出会给出应填写的 Lean 声明行。由研究者复核名称、来源、假设、结论、适用限制与验证状态。涉及原书进度时同步[验收清单](BookMap.md#update)。
+4. **验收。** 按[定理入库流程](TheoremAdmission.md#verify)运行 `lake test`、内核重放和下游验证。自动检查核对声明覆盖、编号与声明唯一性、锚点、条目字段、源码位置、总入口可见性和编号历史。遇到漏登或行号变化时，检查输出会给出应填写的 Lean 声明行。由研究者复核名称、来源、假设、结论、适用限制与验证状态。涉及原书进度时同步[验收清单](BookMap.md#update)。按[第 3 章维护规则](Chapter3Coverage.md#update)逐行核对覆盖表中的公开编号与本索引“来源”栏的反向链接。
 
 <a id="history"></a>
 

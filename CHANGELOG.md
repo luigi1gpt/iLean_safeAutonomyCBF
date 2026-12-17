@@ -2,11 +2,18 @@
 
 ## 未发布
 
-以 `v0.2.0` 为稳定基线，开发工作区累计新增 22 个专题模块、154 条公开定理与引理及 16 个编号反例。保留第 2 章的接口、工具链与版本标签。
+以 `v0.2.0` 为稳定基线，开发工作区累计新增 24 个专题模块、170 条公开定理与引理及 18 个编号反例。保留第 2 章的接口、工具链与版本标签。
+
+### 第 3 章 · 只读审查与整改
+
+- 以 `763f844` 为基线完成[只读审查](docs/第3章_HOCBF理论库只读审查报告_763f844.pdf)，报告随 [PR #20](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/pull/20) 归档。新增[整改清单](docs/Chapter3Remediation.md)，与路线进度分别计数。
+- P1-01 建立[第 3 章原书覆盖表](docs/Chapter3Coverage.md)，登记 40 个编号对象，补充定理索引反查和[式 (3.19) 的量词核对](docs/Chapter3Coverage.md#quantifiers)。同步例 2.1 的现有证据。本项不新增 Lean 声明。
+- [P1-02](docs/Chapter3Remediation.md#p1-02) 为定义 3.5 增加[直达通道保留条件](ILeanSafeAutonomyCBF/HOCBF/DirectChannels.lean)，保留现有接口。登记 [IHOCBF-015 至 IHOCBF-021](docs/Chapter3Coverage.md#direct-channels)，该阶段结束时主库累计 316 条公开定理与引理。[反例 47](docs/Assumptions.md#dropped-direct-channel)区分固定扩展丢列、存在量词的反向推论和输入域限制。
+- [P1-03](docs/Chapter3Remediation.md#p1-03) 新增[二阶直达系数](ILeanSafeAutonomyCBF/HOCBF/DirectCoefficient.lean)的混合项公式、相等条件和独立余项判据。登记 [IHOCBF-022 至 IHOCBF-030](docs/Chapter3Coverage.md#direct-coefficient)。用[常系数正例](Tests/DirectCoefficient.lean)和[反例 48](Tests/Counterexamples/DirectCoefficient.lean)区分同一决策与上确界。三项 P1 全部完成，主库累计 325 条公开定理与引理。
 
 ### 第 3 章 · 第 3.5 节高阶 QP 与机器人控制
 
-- 新增 [HOCBF-QP 和 iHOCBF-QP](ILeanSafeAutonomyCBF/Synthesis/HOCBFQP.lean)、[凸性和取优条件](ILeanSafeAutonomyCBF/Synthesis/HOCBFQPGeometry.lean)及[高阶采样间安全](ILeanSafeAutonomyCBF/Synthesis/HeldSafety.lean)。登记 HQP-001 至 HQP-022、HSD-001 至 HSD-011。主库累计 309 条公开定理与引理。
+- 新增 [HOCBF-QP 和 iHOCBF-QP](ILeanSafeAutonomyCBF/Synthesis/HOCBFQP.lean)、[凸性和取优条件](ILeanSafeAutonomyCBF/Synthesis/HOCBFQPGeometry.lean)及[高阶采样间安全](ILeanSafeAutonomyCBF/Synthesis/HeldSafety.lean)。登记 HQP-001 至 HQP-022、HSD-001 至 HSD-011。该阶段结束时主库累计 309 条公开定理与引理。
 - 检验[机器人相对阶](Examples/Robot.lean)、[两套硬约束](Examples/RobotQP.lean)、[零转向条件](Examples/RobotSteering.lean)及[保持段积分](Examples/RobotCost.lean)。[反例四十四至四十六](docs/Assumptions.md#hocbf-qp)检验采样间越界、逐点目标与终端代价、遗漏辅助行。
 - 验证[ACC 首个采样区间](Examples/ACCHeldQP.lean)、[机器人可行运动](Examples/RobotHold.lean)及[增广控制切换](Tests/HeldSafety.lean)。[第 3 章路线](docs/BookMap.md#step-8)完成 7/7 项，暂未发布。
 

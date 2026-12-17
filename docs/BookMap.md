@@ -1,6 +1,6 @@
 # 按原书推进的 Lean 4 形式化清单
 
-[返回进度总表](../README.md#形式化路线) · [第 2 章整改](Chapter2Remediation.md) · [逐式覆盖表](Chapter2Coverage.md) · [第 2 章](#step-1) · [第 3 章](#step-8) · [可行性与学习](#step-9) · [自适应与事件触发](#step-10) · [最优控制与应用](#step-12) · [更新方法](#update)
+[返回进度总表](../README.md#形式化路线) · [第 2 章整改](Chapter2Remediation.md) · [第 2 章覆盖](Chapter2Coverage.md) · [第 3 章整改](Chapter3Remediation.md) · [第 3 章覆盖](Chapter3Coverage.md) · [第 2 章](#step-1) · [第 3 章](#step-8) · [可行性与学习](#step-9) · [自适应与事件触发](#step-10) · [最优控制与应用](#step-12) · [更新方法](#update)
 
 按研究问题查找已证明的结果，请打开[定理索引](TheoremIndex.md)。本清单按原书推进，先完成第 2、3 章的核心理论，让一阶和高阶安全性证明都能单独复用。之后研究如何在输入受限、采样和模型不确定时保持安全，再把结果用于交通和机器人。
 
@@ -10,7 +10,7 @@
 
 ## 第 2 章的基础库补充
 
-第 2 章路线 1–7 的 19 项验收已完成，原审查的 15 项整改均已验收，并已通过[最终复审](Chapter2Remediation.md#final-review)。第 2 章核心成果已随 [`v0.2.0`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/releases/tag/v0.2.0) 发布。开发工作区已完成[第 3 章的七项验收](#step-8)，包括定义 3.1–3.5、定理 3.1–3.3 的条件版及对应反例、第 3.3 节 ACC、第 3.4 节积分型高阶控制障碍函数和第 3.5 节的逐点优化、采样与机器人案例。原书逐式覆盖、尚缺的证明与未纳入核心库的理由见[覆盖表](Chapter2Coverage.md#decisions)。下列补充结果不另计路线项，具体条件与反例见[数学假设清单](Assumptions.md)。
+第 2 章路线 1–7 的 19 项验收已完成，原审查的 15 项整改均已验收，并已通过[最终复审](Chapter2Remediation.md#final-review)。第 2 章核心成果已随 [`v0.2.0`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/releases/tag/v0.2.0) 发布。开发工作区已完成[第 3 章的七项验收](#step-8)，包括定义 3.1–3.5、定理 3.1–3.3 的条件版及对应反例、第 3.3 节 ACC、第 3.4 节积分型高阶控制障碍函数和第 3.5 节的逐点优化、采样与机器人案例。逐式范围与尚缺的证明分别见[第 2 章](Chapter2Coverage.md#decisions)及[第 3 章](Chapter3Coverage.md#decisions)覆盖表。下列补充结果不另计路线项，具体条件与反例见[数学假设清单](Assumptions.md)。
 
 * [组合示例](../Examples/SafeAndConvergent.lean)在同一解上证明安全与收敛。[单积分器](../Examples/SingleIntegrator.lean)给出具体系统，[第 2 章测试](../Tests/Chapter2.lean)核对两者的组合。
 * [式 (2.6) 的正则边界判据](../ILeanSafeAutonomyCBF/Invariance/Nagumo.lean)分别给出[自治场](TheoremIndex.md#inv-016)和[时变场](TheoremIndex.md#inv-015)的充要条件。[调用测试](../Tests/Nagumo.lean)与[反例二十、二十一](Assumptions.md#nagumo)检验正则性、可解性和起始时刻。
@@ -181,6 +181,12 @@
 
 **验收边界**　完成路线 8 的七项形式化任务。第 3.5 节验证了给定条件下的数学结论和解析轨迹。未证明原书仿真的全程到达、任意初值下的可行性或闭环全局最优性。第 3 章仍在开发工作区，章节复审与版本发布另计。
 
+**第 3 章审查**　[初审报告](第3章_HOCBF理论库只读审查报告_763f844.pdf)已归档。见[逐式覆盖表](Chapter3Coverage.md)、[三条定理的适用范围](Chapter3Coverage.md#theorems)、[图示与数值复现边界](Chapter3Coverage.md#figures)和[整改进度](Chapter3Remediation.md)。整改不追加路线复选框。
+
+**定义 3.5 的补充验收 · P1-02**　[指定直达通道](Chapter3Coverage.md#direct-channels)登记 IHOCBF-015 至 IHOCBF-021。保留通用版，另证[标准嵌入](../Examples/DirectChannels.lean#L194)满足加强版。[反例 47](Assumptions.md#dropped-direct-channel)覆盖[丢列](../Tests/Counterexamples/DirectChannels.lean#L55)、[一维决策的严格性](../Tests/DirectChannels.lean#L18)和[直达域限制](../Tests/DirectChannels.lean#L98)。
+
+**式 (3.16) 与 (3.19) 的补充验收 · P1-03**　[二阶直达系数](Chapter3Coverage.md#direct-coefficient)登记 IHOCBF-022 至 IHOCBF-030。对标量辅助状态证明混合项恒等式及独立余项判据。核实[常系数情形](../Tests/DirectCoefficient.lean#L67)与[反例 48](../Tests/Counterexamples/DirectCoefficient.lean#L75)，分别检验同一决策和[该状态的两个上确界](../Tests/Counterexamples/DirectCoefficient.lean#L110)。一般阶沿用实际递推。[三项 P1](Chapter3Remediation.md#p1) 已验收。
+
 ## 第 4–7 章 · 可行性、学习与不确定性
 
 <a id="step-9"></a>
@@ -267,7 +273,7 @@ lean --run scripts/Roadmap.lean
 lean --run scripts/Roadmap.lean --check
 ```
 
-脚本只更新 README 中两条路线标记之间的内容。“下一步”取全书路线中首个未勾选任务。审查期间的实际优先顺序见[整改清单](Chapter2Remediation.md#update)，单独维护。
+脚本只更新 README 中两条路线标记之间的内容。“下一步”取全书路线中首个未勾选任务。审查期间的实际优先顺序由各章整改清单单独维护，见[第 2 章](Chapter2Remediation.md#update)和[第 3 章](Chapter3Remediation.md#update)。
 
 <a id="evidence"></a>
 

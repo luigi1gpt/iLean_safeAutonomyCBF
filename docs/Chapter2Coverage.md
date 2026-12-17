@@ -14,7 +14,7 @@
 | --- | --- | --- |
 | 核心理论 | 安全集、解与不变性、标量比较、CBF 与 CLF、约束可行性、有限时域与逐点优化、给定采样执行的安全性。它们构成从系统假设到沿解结论的共同依赖。 | [P1-02](Chapter2Remediation.md#p1-02) 已补齐正则边界判据的必要性及充要条件。[P1-03](Chapter2Remediation.md#p1-03) 已补齐状态域的沿解保证。[P1-04](Chapter2Remediation.md#p1-04) 已给出有限分段执行、经典解的转换条件和两种目标的分段加和。 |
 | 扩展理论 | 一般非仿射控制模型、倒数型 CBF、违反量到距离的比较、跨时刻可行性与具体事件触发保证。它们需要额外的模型、定义域或比较假设。 | 不作为现有核心定理的默认结论。[P2-01](Chapter2Remediation.md#p2-01) 已验证[误差界与紧集两种条件](Assumptions.md#violation)下的距离收敛。其余待专项立项，保留可复用的中间结果。 |
-| 应用示例 | 例 2.1、2.2 的自适应巡航控制（ACC）。具体车距、速度和输入界属于实例参数。 | 两例均待实现。将来以同一动力学对照两种安全函数，验收 Lie 导数、输入约束及可行域。通用模型的存在不能替代专例验证。 |
+| 应用示例 | 例 2.1、2.2 的自适应巡航控制（ACC）。具体车距、速度和输入界属于实例参数。 | 第 2 章发布时两例均未单独实现。第 3 章已核对[例 2.1 的定距模型](Chapter3Coverage.md#ex-3-1)。例 2.2 采用速度相关车距，仍待单独验证。 |
 | 研究背景 | 式 (2.1)–(2.3) 的优化障碍引例、随机系统的背景介绍、模型范围说明与 MPC 比较。 | 本阶段只解释其动机和限制。扩展实值优化、障碍法极限和数值求解性能需要独立的理论或实验依据，本章核心证明链没有这些依赖。 |
 
 **覆盖类别**沿用审查报告，与用途独立。A 表示定义或命题直接对应，B 表示明确条件或收窄范围后已有对应，C 表示现有通用接口可以特化。D 只标记被反例否定的特定读法，见[下表](#limits)。E 表示缺少专门形式化，F 表示背景或当前范围外的讨论。B、C 行只承认所列条件下的成果，E 行依用途区分待实现与本阶段排除。
@@ -34,7 +34,7 @@
 | (2.5) | 8 / 25 | 核心 · A | [`safeSet`](../ILeanSafeAutonomyCBF/Invariance/Basic.lean#L27) 表达 $b(x)\ge0$。光滑性在使用导数的判据中另给。 |
 | (2.6) | 8 / 25 | 核心 · B | [单条解的必要性](TheoremIndex.md#inv-011)要求零水平点可微、解在右邻域安全。局部 Lipschitz 向量场、$C^1$ 障碍及严格上升方向下，边界导数非负给出[充分性](TheoremIndex.md#inv-004)。补上零水平点的半轴解后得到[自治场充要条件](TheoremIndex.md#inv-016)，[时变场](TheoremIndex.md#inv-015)还须对每个起始时刻量化。[假设与反例](Assumptions.md#nagumo)说明此处的 B 类限制。 |
 | (2.7) | 9 / 26 | 扩展 · B | 已给定反馈时可把 $F(t,x)=f(x,k(t,x))$ 代入[轨迹接口](../ILeanSafeAutonomyCBF/Dynamics/Trajectory.lean#L20)。专用控制接口限于仿射系统，未提供一般非仿射的输入选择理论。 |
-| (2.8) | 9 / 26 | 示例 · E | ACC 的 $\dot z=v_p-v,\ \dot v=u$ 可用[控制仿射结构](../ILeanSafeAutonomyCBF/Dynamics/ControlAffine.lean#L17)表达。尚无该实例及其两种车距约束的专门证明。 |
+| (2.8) | 9 / 26 | 示例 · B | 第 3 章的 [ACC 动力学](../Examples/AdaptiveCruiseControl.lean#L59)取状态 $(v,z)$，对应 $\dot z=v_p-v,\ \dot v=u$。原书要求的速度正值域仍需另证，见 [P2-08](Chapter3Remediation.md#p2-08)。 |
 | (2.9) | 10 / 27 | 核心 · C | 令 $\varepsilon>0$、$\alpha(r)=\varepsilon r$。安全起点、给定闭区间解、$C^1$ 障碍和整段实际行成立时可用 [CBF-006](TheoremIndex.md#cbf-006)。标量保号见 [FND-011](TheoremIndex.md#fnd-011)。集外起点的半轴估计需在集外也验证式 (2.9)，见 [CBF-007](TheoremIndex.md#cbf-007)。 |
 | (2.10) | 10 / 27 | 核心 · B | 代入 $V=-b$ 后，[FND-003](TheoremIndex.md#fnd-003) 给半轴上的标量指数上界。取正部后，[CBF-008](TheoremIndex.md#cbf-008) 给出正衰减率下违反量趋零。[误差界](TheoremIndex.md#cbf-009)或[紧集条件](TheoremIndex.md#cbf-010)可推出安全集距离趋零。分数次幂与有限进入时间界未机证。 |
 
@@ -78,7 +78,7 @@
 
 | 原书对象 | 页码 | 用途 · 类别 | 现有证据、验收目标或保留理由 |
 | --- | --- | --- | --- |
-| 例 2.1 | 9–10 / 26–27 | 示例 · E | 定距 $b=z-\ell_0$ 的一阶导数为 $v_p-v$，不显含 $u$。待在式 (2.8) 实例中证明，并检验在边界上改变输入能否立即改变导数。 |
+| 例 2.1 | 9–10 / 26–27 | 示例 · B | [定距输出沿解求导](../Examples/AdaptiveCruiseControl.lean#L128)得到 $v_p-v$。[一阶输入行](../Examples/AdaptiveCruiseControl.lean#L73)在边界也为零。第 3 章以 $\delta=\ell_0$ 复用这一实例，见[式 (3.1)](Chapter3Coverage.md#eq-3-1)。 |
 | 注 2.1 | 12 / 29 | 核心 · B | [`IsCBFWith` 与 `IsCBF`](../ILeanSafeAutonomyCBF/CBF/Basic.lean#L47) 区分给定见证与存在某个见证。仅给出候选函数 $b$ 不提供任一证书。自动寻找 $\alpha$ 和扰动鲁棒性留作扩展。 |
 | 例 2.2 | 12–13 / 29–30 | 示例 · E | 速度相关车距 $b=z-1.8v-\ell_0$ 的待验收行是 $v_p-v-1.8u+\alpha(b)\ge0$。除推导行以外，还应区分无界输入解与加入输入盒后的可行性。 |
 | 原 OCP 问题框 | 14 / 31 | 核心 · B | [`OCP.IsOptimal`](../ILeanSafeAutonomyCBF/OptimalControl/Problem.lean#L68) 给出在可积可行域内取到最小值的定义。[具体见证](../Tests/OptimalControl.lean)只说明特例，不提供一般存在性。 |

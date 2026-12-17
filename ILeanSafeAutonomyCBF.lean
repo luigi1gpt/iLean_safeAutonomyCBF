@@ -7,6 +7,8 @@ public import ILeanSafeAutonomyCBF.Constraints.JointFeasibility
 public import ILeanSafeAutonomyCBF.Constraints.ScalarBounds
 public import ILeanSafeAutonomyCBF.Dynamics.RelativeDegree
 public import ILeanSafeAutonomyCBF.HOCBF.AlongSolution
+public import ILeanSafeAutonomyCBF.HOCBF.DirectChannels
+public import ILeanSafeAutonomyCBF.HOCBF.DirectCoefficient
 public import ILeanSafeAutonomyCBF.HOCBF.ForwardInvariance
 public import ILeanSafeAutonomyCBF.HOCBF.HOBF
 public import ILeanSafeAutonomyCBF.HOCBF.IntegralSafety
