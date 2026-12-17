@@ -2,7 +2,17 @@
 
 ## 未发布
 
-以 `v0.2.0` 为稳定基线，开发工作区累计新增 36 个专题模块、227 条公开定理与引理及 27 个编号反例。保留第 2 章的接口、工具链与版本标签。
+下方日期为候选版本整理日期。正式标签和发布状态以 [GitHub Releases](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/releases) 为准。
+
+## v0.3.0 · 2026-12-18
+
+第 3 章高阶控制障碍函数理论库覆盖相对阶、HOBF、HOCBF、积分型 HOCBF、逐点优化和采样执行。相对 `v0.2.0`，专题模块从 45 个增至 81 个，公开定理与引理从 155 条增至 382 条，编号反例从 30 个增至 57 个。保留原有接口、编号和 Lean 与 Mathlib `v4.37.0-rc2` 工具链。
+
+### 第 3 章 · 最终复审与引用
+
+- [最终复审报告](docs/第3章_最终复审与版本发布条件核查_a4645ac.pdf)核对了 [40 个原书编号对象](docs/Chapter3Coverage.md)和[反例 31–57](docs/Chapter3Coverage.md#limits)。定理 3.1–3.3 的适用条件见[逐条对照](docs/Chapter3Coverage.md#theorems)。三幅图核对参数与数学主张，未复现完整数值曲线。
+- [复审修订记录](docs/Chapter3Remediation.md#final-review)逐项说明增益下标、时空可微性、解的投影与提升、辅助输入域及有限维 QP 条件。修订保留 Lean 声明和编号历史。
+- [独立下游](docs/LibraryUsage.md#integral-demo)通过主库总入口验证联合取优、逐解提升、采样投影、裕度提取和通道阶数。使用条件与复现方法见[跨项目引用](docs/LibraryUsage.md#public-dependency)。
 
 ### 第 3 章 · 只读审查与整改
 
@@ -28,7 +38,7 @@
 
 - 新增 [HOCBF-QP 和 iHOCBF-QP](ILeanSafeAutonomyCBF/Synthesis/HOCBFQP.lean)、[凸性和取优条件](ILeanSafeAutonomyCBF/Synthesis/HOCBFQPGeometry.lean)及[高阶采样间安全](ILeanSafeAutonomyCBF/Synthesis/HeldSafety.lean)。登记 HQP-001 至 HQP-022、HSD-001 至 HSD-011。该阶段结束时主库累计 309 条公开定理与引理。
 - 检验[机器人相对阶](Examples/Robot.lean)、[两套硬约束](Examples/RobotQP.lean)、[零转向条件](Examples/RobotSteering.lean)及[保持段积分](Examples/RobotCost.lean)。[反例四十四至四十六](docs/Assumptions.md#hocbf-qp)检验采样间越界、逐点目标与终端代价、遗漏辅助行。
-- 验证[ACC 首个采样区间](Examples/ACCHeldQP.lean)、[机器人可行运动](Examples/RobotHold.lean)及[增广控制切换](Tests/HeldSafety.lean)。[第 3 章路线](docs/BookMap.md#step-8)完成 7/7 项，暂未发布。
+- 验证[ACC 首个采样区间](Examples/ACCHeldQP.lean)、[机器人可行运动](Examples/RobotHold.lean)及[增广控制切换](Tests/HeldSafety.lean)。[第 3 章路线](docs/BookMap.md#step-8)完成 7/7 项。
 
 ### 第 3 章 · 多输入系统与积分型高阶控制障碍函数
 

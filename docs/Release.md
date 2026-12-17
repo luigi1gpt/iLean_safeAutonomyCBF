@@ -11,6 +11,16 @@
 
 正式项目标签采用 `vX.Y.Z`。工具链使用自己的版本号。例如，`v0.1.0` 和 `v0.2.0` 均使用 Lean 与 Mathlib `v4.37.0-rc2`。定理历史的 `v0.2.0-dev` 标记保留了开发阶段的新增记录。使用已发布的代码时，请引用正式版本标签。
 
+<a id="candidate-v0-3-0"></a>
+
+## v0.3.0 候选版本
+
+第 3 章[最终复审](第3章_最终复审与版本发布条件核查_a4645ac.pdf)的基线为 [`a4645ac`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/a4645ac902df58bf9b321233ea7b6de544bf4aa8)。本次准备将 [Lake 顶层版本](../lakefile.toml)设为 `0.3.0`，整理 [2026 年 12 月 18 日的版本记录](../CHANGELOG.md)，并落实[五项说明修订](Chapter3Remediation.md#final-review)。前一正式标签为 `v0.2.0`。其 155 条公开定理与引理保留，新增 227 条，编号历史沿用 `v0.3.0-dev`。
+
+预检须使用**发布准备 PR 合入后**的 `master` 完整提交号。确认该提交的推送 CI 通过后，按下文运行只读预检，输入 `tag = v0.3.0`，`commit` 填该提交号。复审基线的 CI、PR 的检查和脚本单元测试都无法代替这次预检。
+
+正式发布另行决定。标签创建前可按[复审快照](LibraryUsage.md#public-dependency)复用第 3 章的 Lean 接口。当前下游构建验证本地路径依赖，按公开标签安装的验证留到创建标签后进行。
+
 <a id="v0-2-0"></a>
 
 ## v0.2.0 发布验证记录

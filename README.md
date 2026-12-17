@@ -12,7 +12,14 @@
 
 <a id="chapter3-review"></a>
 
-## 当前进度 · 第 3 章审查整改
+## 当前进度 · v0.3.0 发布准备
+
+**第 3 章已完成最终复审，`v0.3.0` 尚未正式发布。** [最终复审报告（PDF）](docs/第3章_最终复审与版本发布条件核查_a4645ac.pdf)以 [`a4645ac`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/a4645ac902df58bf9b321233ea7b6de544bf4aa8) 为基线，结论为有条件通过。复审新增的 1 项 P2 和 4 项 P3 已在[复审修订记录](docs/Chapter3Remediation.md#final-review)逐项核对。项目版本和[变更说明](CHANGELOG.md)已按候选版本整理，正式发布前须对合并后的同一提交核对[主分支 CI 和发布预检](docs/Release.md#candidate-v0-3-0)。
+
+候选版本包含 **81 个专题模块、382 条公开定理与引理和 57 个编号反例**。复用第 3 章时，请先核对[定理 3.1–3.3 的条件](docs/Chapter3Coverage.md#theorems)，再按[固定提交引用方法](docs/LibraryUsage.md#public-dependency)复现。当前正式版 `v0.2.0` 只包含前两章的成果。
+
+<details>
+<summary>展开第 3 章初审的 16 项整改与验证记录</summary>
 
 **已验收 [16 / 16 项](docs/Chapter3Remediation.md)。** 未发现 P0。P1（3 / 3）、P2（10 / 10）、P3（3 / 3）均已完成。
 
@@ -38,15 +45,17 @@
 
 **[P3-03 已验收](docs/Chapter3Remediation.md#p3-03-evidence)。** 核对[四个例、四条注记](docs/Chapter3Coverage.md#examples)和[三幅图](docs/Chapter3Coverage.md#figures)。[双积分器的 Lean 测试](Tests/LinearGainOrder.lean#L32)验证，交换两层线性增益可保留末行和可行输入集，同时改变初始交集。详见[一般 ECBF 等价的条件](docs/Assumptions.md#ecbf-scope)。
 
-[P3 联合验收](docs/Chapter3Remediation.md#p3-checkpoint)覆盖全部 221 个项目模块和 5 个独立下游模块。第 3 章最终复审与版本发布另行安排。
+[P3 联合验收](docs/Chapter3Remediation.md#p3-checkpoint)覆盖全部 221 个项目模块和 5 个独立下游模块。[PR #25](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/pull/25) 合并后，[主分支 CI](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/50134859564) 验证了复审基线。
 
 已完成的三项 P1 包括[原书逐式覆盖](docs/Chapter3Remediation.md#p1-01)、[指定直达通道的保留](docs/Chapter3Remediation.md#p1-02)和[二阶直达系数核查](docs/Chapter3Remediation.md#p1-03)。
 
 [只读审查报告（PDF）](docs/第3章_HOCBF理论库只读审查报告_763f844.pdf) · [P1 检查点 1d8f763](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/50047109748) · [P2-01 至 P2-04 联合验收](docs/Chapter3Remediation.md#p2-checkpoint) · [检查点 b5776f4](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/50074835039) · [检查点 933a0b4](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/50100746089) · [P2-08 至 P2-10 检查点 71f6b9a](docs/Chapter3Remediation.md#p2-final-checkpoint) · [P3 联合验收](docs/Chapter3Remediation.md#p3-checkpoint) · [原书覆盖表](docs/Chapter3Coverage.md) · [式 (3.19) 与定理 3.3 的量词](docs/Chapter3Coverage.md#quantifiers) · [反例 31–57](docs/Chapter3Coverage.md#limits)
 
+</details>
+
 ### 第 3.5 节高阶 QP、采样间安全与机器人控制
 
-**第 3 章的 [7 / 7 项路线任务](docs/BookMap.md#step-8)已完成。** 新增 [HOCBF-QP 和 iHOCBF-QP](ILeanSafeAutonomyCBF/Synthesis/HOCBFQP.lean)、[最优解存在与唯一性](ILeanSafeAutonomyCBF/Synthesis/HOCBFQPGeometry.lean)和[保持区间安全判据](ILeanSafeAutonomyCBF/Synthesis/HeldSafety.lean)。第 3 章成果尚未发布，稳定基线仍为 `v0.2.0`。第 3 章已完成整改，下一步为最终复审。
+**第 3 章的 [7 / 7 项路线任务](docs/BookMap.md#step-8)已完成。** 新增 [HOCBF-QP 和 iHOCBF-QP](ILeanSafeAutonomyCBF/Synthesis/HOCBFQP.lean)、[最优解存在与唯一性](ILeanSafeAutonomyCBF/Synthesis/HOCBFQPGeometry.lean)和[保持区间安全判据](ILeanSafeAutonomyCBF/Synthesis/HeldSafety.lean)。
 
 | 需要核对的问题 | Lean 验证结果 |
 | --- | --- |
@@ -99,7 +108,7 @@ rev = "v0.2.0"
 全书路线已完成前 **8 / 15** 项，对应第 2 章的 **19 / 19** 个验收任务和第 3 章的 **7 / 7** 个验收任务。逐式范围见[第 2 章覆盖表](docs/Chapter2Coverage.md#decisions)和[第 3 章覆盖表](docs/Chapter3Coverage.md#decisions)。全书路线和审查整改分别计数，整改不改变既有路线编号。
 
 <details>
-<summary>展开全书路线。表内“下一步”指首个未完成的理论主题。当前工作按第 3 章整改清单推进。</summary>
+<summary>展开全书路线。表内“下一步”指首个未完成的理论主题。当前正在准备 v0.3.0。</summary>
 
 <!-- roadmap:start -->
 

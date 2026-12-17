@@ -3138,7 +3138,7 @@ import ILeanSafeAutonomyCBF
 | --- | --- |
 | 英文名称 | Dependence on the gain prefix |
 | 来源 | [第 3.1 节](BookMap.md#step-8)（印刷第 20–21 页，PDF 第 37–38 页），逐层选增益的项目推论 · 覆盖 [注 3.1](Chapter3Coverage.md#note-3-1) |
-| 数学假设 | 两组增益在所有 $j<i$ 上作为函数相等，向量场和输出相同。 |
+| 数学假设 | 向量场和输出相同。两组增益的前 $i$ 项逐项作为函数相等，即对每个 $0\le j<i$ 有 $\alpha_{j+1}=\beta_{j+1}$（Lean 中的 `α j = β j`）。 |
 | 数学结论 | 两组递推所得的 $\psi_i$ 作为时空函数相等。 |
 | Lean 声明 | [`SafeAutonomyCBF.hobfPsi_congr_of_lt`](../ILeanSafeAutonomyCBF/HOCBF/InitialGains.lean#L28) |
 | 适用限制 | 仅在指定点处增益值相等，未必保持下一次求导所需的函数一致性。 |
@@ -3152,7 +3152,7 @@ import ILeanSafeAutonomyCBF
 | --- | --- |
 | 英文名称 | Recursion at a zero level |
 | 来源 | [第 3.1 节](BookMap.md#step-8)（印刷第 20–21 页，PDF 第 37–38 页），逐层选增益的项目推论 · 覆盖 [注 3.1](Chapter3Coverage.md#note-3-1) |
-| 数学假设 | $\psi_i(p)=0$，且 $\alpha_i(0)=0$（Lean 从零给增益编号）。 |
+| 数学假设 | $\psi_i(p)=0$，且 $\alpha_{i+1}(0)=0$。从第 $i$ 层递推到下一层用原书的 $\alpha_{i+1}$，对应 Lean 中的 `α i`。 |
 | 数学结论 | $\psi_{i+1}(p)=D_F\psi_i(p)$。 |
 | Lean 声明 | [`SafeAutonomyCBF.hobfPsi_succ_of_eq_zero`](../ILeanSafeAutonomyCBF/HOCBF/InitialGains.lean#L37) |
 | 适用限制 | 把全导数解释为沿解导数还要有相应可微性和解方程。 |
@@ -3166,7 +3166,7 @@ import ILeanSafeAutonomyCBF
 | --- | --- |
 | 英文名称 | Negative derivative obstruction at a zero level |
 | 来源 | [第 3.1 节](BookMap.md#step-8)（印刷第 20–21 页，PDF 第 37–38 页），逐层选增益的项目推论 · 覆盖 [注 3.1](Chapter3Coverage.md#note-3-1) |
-| 数学假设 | $i+1<m$，$\psi_i(t,z)=0$，$\alpha_i(0)=0$ 且 $D_F\psi_i(t,z)<0$。 |
+| 数学假设 | $i+1<m$，$\psi_i(t,z)=0$，$\alpha_{i+1}(0)=0$ 且 $D_F\psi_i(t,z)<0$。原书的 $\alpha_{i+1}$ 对应 Lean 中的 `α i`。 |
 | 数学结论 | $z$ 不属于时刻 $t$ 的非负交集。 |
 | Lean 声明 | [`SafeAutonomyCBF.notMem_hobfIntersection_of_zero_of_neg`](../ILeanSafeAutonomyCBF/HOCBF/InitialGains.lean#L43) |
 | 适用限制 | 若 $i=m-1$，下一层不在初始条件中。此时检查的是式 (3.5)。 |
@@ -3250,10 +3250,10 @@ import ILeanSafeAutonomyCBF
 | --- | --- |
 | 英文名称 | Exponential lower bound with a supplied gain bound |
 | 来源 | [第 3.1 节](BookMap.md#step-8)（印刷第 20 页，PDF 第 37 页），严格正初值的项目推论 · 覆盖 [定理 3.1](Chapter3Coverage.md#thm-3-1) |
-| 数学假设 | 同 HOBF-023，$i<m$、$L>0$，沿段 $\alpha_i(y_i(s))\le L y_i(s)$，其中 $y_i(s)=\psi_i(s,x(s))$。 |
+| 数学假设 | 同 HOBF-023，$i<m$、$L>0$。按 Lean 的参数顺序记 $y_i(s)=\psi_i(s,x(s))$，对每个 $s\in[t,u]$ 要求 $\alpha_{i+1}(y_i(s))\le L y_i(s)$。原书的 $\alpha_{i+1}$ 对应 Lean 中的 `α i`。 |
 | 数学结论 | 对 $s\in[t,u]$ 有 $y_i(s)\ge e^{-L(s-t)}y_i(t)$。 |
 | Lean 声明 | [`SafeAutonomyCBF.IsHOBFWith.exp_lower_on`](../ILeanSafeAutonomyCBF/HOCBF/Strict.lean#L126) |
-| 适用限制 | 线性增益可用其斜率。该估计不提供无限时域上一致的正裕度。 |
+| 适用限制 | 线性增益可用相应斜率。例如 $m=2$、$t\le u$，取 $\alpha_1(r)=r$、$\alpha_2(r)=2r$，则第 0 层可取 $L=1$，第 1 层须取 $L\ge2$。该估计不提供无限时域上一致的正裕度。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
 <a id="hobf-025"></a>
@@ -4084,10 +4084,10 @@ import ILeanSafeAutonomyCBF
 | --- | --- |
 | 英文名称 | High order safety from levelwise comparison along a solution |
 | 来源 | [例 3.2 与第 3.3 节](BookMap.md#step-8)（印刷第 22–23 页，PDF 第 39–40 页），项目沿解安全性定理 |
-| 数学假设 | 给定闭区间上的闭环解和交集初值。各约束层在轨迹上可微，末级之前的输入系数沿解消失。每层满足标量保号原理，实际输入全段属于递推输入集。 |
+| 数学假设 | 给定闭区间 $[a,d]$ 上的闭环解和交集初值。对每个 $i<m$ 和 $t\in[a,d]$，时空函数 $\psi_i$ 在 $(t,x(t))$ 处可微（`DifferentiableAt`）。当 $i+1<m$ 时，该层输入系数沿解为零。每层满足标量保号原理，实际输入全段属于递推输入集。 |
 | 数学结论 | 在整段解上维持所有受约束层的非负性。 |
 | Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.hocbf_mem_on_of_comparison`](../ILeanSafeAutonomyCBF/HOCBF/AlongSolution.lean#L31) |
-| 适用限制 | 无需全状态证书，不从该结论推断区域内其他状态存在允许输入。标量原理须独立证明。 |
+| 适用限制 | 仅验证复合函数 $t\mapsto\psi_i(t,x(t))$ 的一元可微性不够。无需全状态证书，不从该结论推断区域内其他状态存在允许输入。标量原理须独立证明。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
 <a id="hocbf-036"></a>
@@ -4098,7 +4098,7 @@ import ILeanSafeAutonomyCBF
 | --- | --- |
 | 英文名称 | Segment safety for gains nonpositive on negative inputs |
 | 来源 | [例 3.2 与第 3.3 节](BookMap.md#step-8)（印刷第 22–23 页，PDF 第 39–40 页），项目沿解安全性定理 |
-| 数学假设 | 解、初值、沿解可微性、输入系数和实际选择同 [HOCBF-035](#hocbf-035)。各层增益对任何负值非正。 |
+| 数学假设 | 解、初值、输入系数和实际选择同 [HOCBF-035](#hocbf-035)。对每个 $i<m$ 和 $t\in[a,d]$，时空函数 $\psi_i$ 在 $(t,x(t))$ 处可微（`DifferentiableAt`）。各层增益对任何负值非正。 |
 | 数学结论 | 约束交集在给定解的整个闭区间上保持。 |
 | Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.hocbf_mem_on_of_sign`](../ILeanSafeAutonomyCBF/HOCBF/AlongSolution.lean#L72) |
 | 适用限制 | 此符号条件适用于正线性增益，不能直接用于全实轴上的正系数平方函数。 |
@@ -4112,7 +4112,7 @@ import ILeanSafeAutonomyCBF
 | --- | --- |
 | 英文名称 | High order segment safety with literal quadratic gains |
 | 来源 | [例 3.2 与第 3.3 节](BookMap.md#step-8)（印刷第 22–23 页，PDF 第 39–40 页），项目沿解安全性定理 · 覆盖 [例 3.2](Chapter3Coverage.md#ex-3-2) |
-| 数学假设 | 解、初值、沿解可微性、输入系数和实际选择同 [HOCBF-035](#hocbf-035)。各层增益为 $\alpha_{i+1}(r)=p_i r^2$，系数可以不同。 |
+| 数学假设 | 解、初值、输入系数和实际选择同 [HOCBF-035](#hocbf-035)。对每个 $i<m$ 和 $t\in[a,d]$，时空函数 $\psi_i$ 在 $(t,x(t))$ 处可微（`DifferentiableAt`）。各层增益为 $\alpha_{i+1}(r)=p_i r^2$，系数可以不同。 |
 | 数学结论 | 由 [FND-017](#fnd-017) 自末约束层向下递推，所有约束层在整段保持非负。 |
 | Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.hocbf_mem_on_quadratic`](../ILeanSafeAutonomyCBF/HOCBF/AlongSolution.lean#L87) |
 | 适用限制 | 仅为沿解结论，既不要求也不推出全交集的上确界条件。作为 K 类使用时还须核对正系数和取值范围。 |
@@ -5380,7 +5380,7 @@ import ILeanSafeAutonomyCBF
 | --- | --- |
 | 英文名称 | Local comparison on held trajectories |
 | 来源 | [第 3.5 节](BookMap.md#step-8)采样执行的项目补充判据 |
-| 数学假设 | 给定合法保持执行。各低层递推函数沿段可微，末级之前的输入系数为零，增益在负半轴非正。 |
+| 数学假设 | 给定合法保持执行。对每个保持段 $n$、每个 $i<m$ 和 $t\in[t_n,t_{n+1}]$，时空函数 $\psi_i$ 在 $(t,x_n(t))$ 处可微（`DifferentiableAt`）。当 $i+1<m$ 时，该层输入系数在这些点为零。各层增益在负半轴非正。 |
 | 数学结论 | 每段从完整交集出发并沿段满足 HOCBF 允许输入条件，即可保持完整交集。 |
 | Lean 声明 | [`SafeAutonomyCBF.SampledData.PreservesHOCBF.of_sign`](../ILeanSafeAutonomyCBF/Synthesis/HeldSafety.lean#L83) |
 | 适用限制 | 末级输入系数允许退化。该比较结果不保证退化点存在可行输入。 |

@@ -393,7 +393,7 @@ example : (∀ t ≥ 0, (grid 2 zero_lt_two).stitch (piece 2 0) t = 0) ∧
 
 ### 从定义 3.1 推导沿轨迹的输出导数
 
-**以下接口仅在开发工作区可用。** 已发布的稳定标签 `v0.2.0` 不含第 3 章。先在开发工作区运行 `lake build`，再将下例保存为 Lean 文件并用 `lake env lean` 检查。
+**以下接口可在当前工作区或[第 3 章复审快照](#public-dependency)中使用。** 已发布的稳定标签 `v0.2.0` 不含第 3 章。先运行 `lake build`，再将下例保存为 Lean 文件并用 `lake env lean` 检查。
 
 用 [`S.iteratedLieF b i`](../ILeanSafeAutonomyCBF/Dynamics/RelativeDegree.lean) 表示 $L_f^i b$。证明 `hb : S.HasRelativeDegreeOn b D 2` 时，需给出非空状态集 $D$，并逐点验证 $b$ 和 $L_f b$ 可微、$L_g b=0$ 且 $L_g L_f b\ne 0$。这里的非零指输入空间上的线性映射非零，允许输入集内能否改变该项的值还要另查。
 
@@ -1218,6 +1218,9 @@ Lean 检查形式化模型下的数学推断。MATLAB、Simulink 或 Python 可�
 | 首发版的 23 条公开定理与引理，包括定理 2.1、2.2 和[组合证明](../Examples/SafeAndConvergent.lean)所用的结论 | `"v0.1.0"` | [`b2a4970`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/b2a4970ccb94db99be8af383ce5040413f3b1093) |
 | 第 2 章 P2 整改完成时的历史快照 | `"5f1059484325c9cfd6cbd50758763903ee080710"` | [`5f10594`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/5f1059484325c9cfd6cbd50758763903ee080710) |
 | [第 2 章最终复审](Chapter2Remediation.md#final-review)所用的历史快照 | `"91edd4980c509e8ee6bf5263a23c917f732d9078"` | [`91edd49`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/91edd4980c509e8ee6bf5263a23c917f732d9078) |
+| [第 3 章最终复审](Chapter3Remediation.md#final-review)所用快照，含 382 条公开定理与引理 | `"a4645ac902df58bf9b321233ea7b6de544bf4aa8"` | [`a4645ac`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/a4645ac902df58bf9b321233ea7b6de544bf4aa8) |
+
+**复用第 3 章**　正式标签建立前，请将下方 `rev` 改为表中第 3 章快照的完整提交号。该快照与 [`v0.3.0` 发布准备](Release.md#candidate-v0-3-0)使用相同的 Lean 源码。增益下标与调用条件请参阅[修订记录](Chapter3Remediation.md#final-review)和当前[定理索引](TheoremIndex.md)。
 
 以上提交使用相同的 [Lean 工具链](../lean-toolchain) `leanprover/lean4:v4.37.0-rc2` 和 Mathlib `v4.37.0-rc2`。先核对下游项目的工具链和直接依赖的 Mathlib 版本。引用 `v0.2.0` 时，将以下配置加入下游项目的 `lakefile.toml`。
 

@@ -179,9 +179,9 @@
 
 **第 3.5 节阶段复验**　以 `v0.2.0` 为稳定基线，从 `9400523` 增量开发。分别以这两个提交为历史基线，全库测试通过。公理审查覆盖 158 个模块、3,343 项声明（含自动生成项）。309 条公开定理与引理通过索引、总入口和编号历史核查。主库含入口 68 个模块、示例 23 个、测试 67 个全部通过 Lean 内核重放。独立下游水箱工程构建及重放通过，高阶 QP 调用示例在本地和下游通过严格编译。
 
-**验收边界**　完成路线 8 的七项形式化任务。第 3.5 节验证了给定条件下的数学结论和解析轨迹。未证明原书仿真的全程到达、任意初值下的可行性或闭环全局最优性。第 3 章仍在开发工作区，章节复审与版本发布另计。
+**验收边界**　完成路线 8 的七项形式化任务。第 3.5 节验证了给定条件下的数学结论和解析轨迹。未证明原书仿真的全程到达、任意初值下的可行性或闭环全局最优性。章节复审与版本发布另计。
 
-**第 3 章审查**　[初审报告](第3章_HOCBF理论库只读审查报告_763f844.pdf)已归档。见[逐式覆盖表](Chapter3Coverage.md)、[三条定理的适用范围](Chapter3Coverage.md#theorems)、[图示与数值复现边界](Chapter3Coverage.md#figures)和[整改进度](Chapter3Remediation.md)。整改不追加路线复选框。
+**第 3 章审查**　[初审报告](第3章_HOCBF理论库只读审查报告_763f844.pdf)的 16 项整改已验收。[最终复审报告](第3章_最终复审与版本发布条件核查_a4645ac.pdf)以 `a4645ac` 为基线，[五项说明修订](Chapter3Remediation.md#final-review)已纳入 [`v0.3.0` 发布准备](Release.md#candidate-v0-3-0)。见[逐式覆盖表](Chapter3Coverage.md)、[三条定理的适用范围](Chapter3Coverage.md#theorems)和[图示与数值复现边界](Chapter3Coverage.md#figures)。整改不追加路线复选框。
 
 **定义 3.5 的补充验收 · P1-02**　[指定直达通道](Chapter3Coverage.md#direct-channels)登记 IHOCBF-015 至 IHOCBF-021。保留通用版，另证[标准嵌入](../Examples/DirectChannels.lean#L194)满足加强版。[反例 47](Assumptions.md#dropped-direct-channel)覆盖[丢列](../Tests/Counterexamples/DirectChannels.lean#L55)、[一维决策的严格性](../Tests/DirectChannels.lean#L18)和[直达域限制](../Tests/DirectChannels.lean#L98)。
 
