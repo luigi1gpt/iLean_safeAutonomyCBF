@@ -2,7 +2,7 @@
 
 [查看当前进度](../README.md#形式化路线) · [按原书逐项验收](BookMap.md) · [数学假设与反例](Assumptions.md)　本文的七个阶段按数学依赖划分。路线表按原书编号列出研究任务，每项注明所属的架构阶段。
 
-**开发线进度 · 2026-12-17**　[路线 8](BookMap.md#step-8)已完成 7/7 项，覆盖[定义 3.1 · 相对阶](#relative-degree)、[定义 3.2 · HOBF](#hobf)、[定义 3.3 · HOCBF](#hocbf)、[第 3.3 节 ACC](#acc)、[定义 3.4–3.5 · 分通道相对阶和 iHOCBF](#ihocbf)与[第 3.5 节 · 高阶 QP、采样间安全和机器人案例](#hocbf-qp)。定理 3.1–3.3 均有条件证明。第 3.5 节新增 3 个专题模块、33 条公开定理与引理。主库共 [67 个专题模块](#migration)、107 条项目内直接依赖和 [309 条公开定理与引理](TheoremIndex.md)。[附录](#modules)另列 27 个规划模块。
+**开发线进度 · 2026-12-17**　[路线 8](BookMap.md#step-8)已完成 7/7 项，覆盖[定义 3.1 · 相对阶](#relative-degree)、[定义 3.2 · HOBF](#hobf)、[定义 3.3 · HOCBF](#hocbf)、[第 3.3 节 ACC](#acc)、[定义 3.4–3.5 · 分通道相对阶和 iHOCBF](#ihocbf)与[第 3.5 节 · 高阶 QP、采样间安全和机器人案例](#hocbf-qp)。定理 3.1–3.3 均有条件证明。第 3.5 节新增 3 个专题模块、33 条公开定理与引理。[P1-02](Chapter3Remediation.md#p1-02) 为定义 3.5 增加[直达通道保留条件](#direct-channels)及 7 条公开定理。[P1-03](Chapter3Remediation.md#p1-03) 补充[二阶直达系数](#direct-coefficient)的 9 条公开定理。主库共 [69 个专题模块](#migration)、109 条项目内直接依赖和 [325 条公开定理与引理](TheoremIndex.md)。[附录](#modules)另列 27 个规划模块。
 
 **稳定基线**　第一阶段的 14 个专题模块已随 `v0.1.0` 发布。[`v0.2.0`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/releases/tag/v0.2.0) 发布了第二阶段新增的 31 个模块，其中包括[式 (2.6) 的正则边界充要条件](Assumptions.md#nagumo)和[有限分段 OCP](#piecewise)。[路线 7 · 第 2.5 节](BookMap.md#step-7)已完成 5/5，包括点态联合可行性、[有限时域问题](#ocp)、[逐点优化](#pointwise)、[可行反馈安全](#feedback)与[松弛 CLF 估计](#relaxed)，以及[区间不变性](#interval)与[采样执行](#sampled)。`v0.2.0` 共包含 45 个专题模块和 155 条公开定理与引理。
 
@@ -369,6 +369,8 @@ flowchart LR
   C --> I["HOCBF.Integral"]
   A --> I
   B --> I
+  I --> D["HOCBF.DirectChannels"]
+  D --> K["HOCBF.DirectCoefficient"]
   I --> S["HOCBF.IntegralSafety"]
 ```
 
@@ -389,6 +391,32 @@ $$
 | `AuxiliaryBounds.inputs` 与 `IntegralExtension.domain` | 同一 $\nu$ 必须落在辅助系统固定输入集内，且通过所有式 (3.18)。式 (3.19) 的决策域为 $U_n\times U_a(z)$，随辅助状态变化。 |
 | `IntegralExtension.inputs` 与 `IsIHOCBFWith` | [定义 3.5](../ILeanSafeAutonomyCBF/HOCBF/Integral.lean)在增广场上计算完整递推值。`inputs` 检查实际选择的 $(n,\nu)$，证书检查主链、辅助链、阶数限制和上确界。若该点的决策域紧，则能从上确界条件取得可行最大点。 |
 | `ControlAffineSystem.IsIHOCBF` | 对通道阶、增广配置和增益作存在量化，核对最大阶、直接通道与积分通道的阶数差、输入重组及证书。调用安全定理时固定这些见证。 |
+
+<a id="direct-channels"></a>
+
+**定义 3.5 的加强条件。** 原接口要求 $Rn$ 是指定直达方向 $d_j$ 的线性组合，允许某个方向的系数恒为零。[直达通道模块](../ILeanSafeAutonomyCBF/HOCBF/DirectChannels.lean)在同一个增广配置 $W$ 上用 `PreservesDirectChannels` 为每个 $d_j$ 指定提升 $\ell_j$。记增广漂移与控制场为 $\tilde f,\tilde g$，输出为 $\tilde b(x,z)=b(x)$，要求
+
+$$
+R\ell_j=d_j,\qquad
+L_{\tilde g}L_{\tilde f}^{m-1}\tilde b(y)(\ell_j,0)\ne0
+\quad (y\in E\times Z).
+$$
+
+结合 $W$ 的 `IsIHOCBFWith` 证书，主链给出低阶行消失，从而每个提升方向的相对阶均为 $m$，递推输入行也恰在末层首次非零。`IsChannelPreservingIHOCBF` 将这些条件与原有见证一起量化，可由 `toIsIHOCBF` 沿用原接口。
+
+取 $t\ge a$，设 $(n,\nu)$ 属于式 (3.19) 的决策域。若直达输入域允许从 $n$ 沿 $\ell_j$ 移动非零步长，保持 $\nu$ 不变即可在域内得到不同的末级值。两组决策是否满足主约束还须分别检查。
+
+<a id="direct-coefficient"></a>
+
+**式 (3.16) 的二阶直达系数。** [直达系数模块](../ILeanSafeAutonomyCBF/HOCBF/DirectCoefficient.lean)限定辅助状态 $s\in\mathbb R$，重构为 $Rn+Js$。令短通道增益 $h(x)=L_g b(x)(J1)$，沿原漂移得到的直达项为 $A_0(x)n=L_gL_f b(x)(Rn)$。设 $b$ 可微，$L_f b$ 与 $h$ 在 $x$ 可微。对增广漂移的一阶结果 $L_f b(x)+s h(x)$ 沿直达方向求导，得到
+
+$$
+A_{\mathrm{aug}}(x,s)n-A_0(x)n=s\,L_g h(x)(Rn).
+$$
+
+固定 $x,n$，两种直达系数沿该方向相等，当且仅当 $s=0$ 或混合导数为零。若要求在包含非零值的辅助状态集合上处处相等，条件化为 $L_g h(x)(Rn)=0$。这个计算不要求每一列都非零。
+
+有二阶 `HasHOCBFChain` 且 $t\ge a$ 时，`recursiveDirect_eq` 给出实际递推行沿直达方向的系数。固定 $t,x,s,\nu$，`originalDirectValue` 保留 $n=0$ 时的真实末级值，只把直达项换成 $A_0(x)n$。要在非空决策集合上将实际末级值写成 $r+A_0(x)n$ 且保持 $r$ 与 $n$ 无关，充要条件是修正项在该集合上为常数。在整个决策空间上，这等价于修正项恒为零。允许余项依赖 $n$ 时可把修正项计入其中。一般阶仍按 `IntegralExtension.value_split` 使用完整增广递推。
 
 **定理 3.3 的条件版。** [安全性模块](../ILeanSafeAutonomyCBF/HOCBF/IntegralSafety.lean)复用定理 3.2 的逐层比较证明。在所用链的增益满足负值侧符号条件、实际控制沿有关解全程通过联合约束时，按以下范围给出结论。
 
@@ -618,7 +646,7 @@ iLean_safeAutonomyCBF/
 │  ├─ HOCBF/
 │  │  ├─ {Chain, HOBF, Basic, Expansion}
 │  │  ├─ {Book, ForwardInvariance, AlongSolution}
-│  │  └─ {AuxiliaryBounds, Integral, IntegralSafety}
+│  │  └─ {AuxiliaryBounds, Integral, DirectChannels, DirectCoefficient, IntegralSafety}
 │  ├─ Constraints/
 │  │  ├─ {Affine, JointFeasibility, ScalarBounds, InputBox}
 │  │  └─ {InputGeometry, Attainment, BarrierRows, BoxSupport}
@@ -657,6 +685,8 @@ iLean_safeAutonomyCBF/
 │  ├─ UnicycleSafety.lean               # 距离奇点、沿解安全与力界保持
 │  ├─ IntegralBounds.lean               # 一阶辅助系统的双边界与允许输入
 │  ├─ IntegralBarrier.lean              # 混合相对阶系统、实际选择与联合不变性
+│  ├─ DirectChannels.lean               # 两个直达通道的标准嵌入与加强证书
+│  ├─ ShortChannel.lean                 # 状态相关的短通道增益与实际二阶递推
 │  ├─ ACCHeldQP.lean                   # ACC 的逐点决策与保持段
 │  ├─ Robot.lean                       # 第 3.5 节初态、相对阶退化与避障行
 │  ├─ RobotQP.lean                     # 原系统与增广系统的仿射行
@@ -697,6 +727,8 @@ iLean_safeAutonomyCBF/
 │  ├─ ChannelDegree.lean                # 通道重复、缺失与沿解导数
 │  ├─ Augmentation.lean                 # 增广解分量与非仿射系统投影
 │  ├─ IntegralBarrier.lean              # 定义 3.5 的见证与定理 3.3 的应用
+│  ├─ DirectChannels.lean               # 直达方向的提升、通道阶与末级响应
+│  ├─ DirectCoefficient.lean            # 常增益下的直达系数与联合决策对照
 │  ├─ HOCBFQP.lean                     # 高阶硬约束、松弛与二次规划
 │  ├─ HeldSafety.lean                  # 采样间主行与辅助行的独立裕度
 │  ├─ ACCHeldQP.lean                   # ACC 的高阶 QP 调用
@@ -712,7 +744,7 @@ iLean_safeAutonomyCBF/
 │     ├─ {DegenerateBoundary, InitialTime, StateDomain, Piecewise, ReversedInterval}
 │     ├─ {BarrierDistance, AsymptoticEntry, Unattained, JumpingFeedback}
 │     ├─ {RelativeDegree, RestrictedInputs, HOBF, HOCBF, ACC}
-│     ├─ {Unicycle, AuxiliaryBounds, IntegralProjection}
+│     ├─ {Unicycle, AuxiliaryBounds, IntegralProjection, DirectChannels, DirectCoefficient}
 │     └─ {HeldHOCBF, RobotObjective, HOCBFQP}
 ├─ integration/Downstream/              # 独立 Lake 下游工程与水箱模型
 ├─ docs/
@@ -744,12 +776,12 @@ iLean_safeAutonomyCBF/
 
 ### 导入规则
 
-- [总入口](../ILeanSafeAutonomyCBF.lean)通过 `public import` 导出 `CBF.ForwardInvariance`、`CBF.Violation`、`CLF.ExponentialStability`、`Constraints.JointFeasibility`、`Constraints.ScalarBounds`、`Dynamics.RelativeDegree`、`HOCBF.AlongSolution`、`HOCBF.ForwardInvariance`、`HOCBF.HOBF`、`HOCBF.IntegralSafety`、`Invariance.Intersection`、`Invariance.Nagumo`、`OptimalControl.Feasibility`、`OptimalControl.PiecewiseClassical`、`OptimalControl.PiecewiseCost`、`Synthesis.CBFQP`、`Synthesis.FeedbackTracking`、`Synthesis.HeldCBF`、`Synthesis.HeldSafety`、`Synthesis.HOCBFQP` 和 `Synthesis.HOCBFQPGeometry`。使用 `import ILeanSafeAutonomyCBF` 即可访问全部公开声明。
+- [总入口](../ILeanSafeAutonomyCBF.lean)通过 `public import` 导出 `CBF.ForwardInvariance`、`CBF.Violation`、`CLF.ExponentialStability`、`Constraints.JointFeasibility`、`Constraints.ScalarBounds`、`Dynamics.RelativeDegree`、`HOCBF.AlongSolution`、`HOCBF.DirectChannels`、`HOCBF.DirectCoefficient`、`HOCBF.ForwardInvariance`、`HOCBF.HOBF`、`HOCBF.IntegralSafety`、`Invariance.Intersection`、`Invariance.Nagumo`、`OptimalControl.Feasibility`、`OptimalControl.PiecewiseClassical`、`OptimalControl.PiecewiseCost`、`Synthesis.CBFQP`、`Synthesis.FeedbackTracking`、`Synthesis.HeldCBF`、`Synthesis.HeldSafety`、`Synthesis.HOCBFQP` 和 `Synthesis.HOCBFQPGeometry`。使用 `import ILeanSafeAutonomyCBF` 即可访问全部公开声明。
 - [定义 3.1](#relative-degree)可单独导入 `ILeanSafeAutonomyCBF.Dynamics.RelativeDegree`。它公开导入 `Dynamics.TotalDerivative`，后者复用 `Dynamics.LieDerivative` 和 `Dynamics.Trajectory`。这条分支不依赖 CBF、CLF 或优化模块。
 - [定义 3.2 与定理 3.1](#hobf)可单独导入 `ILeanSafeAutonomyCBF.HOCBF.HOBF`。它公开导入 `Dynamics.TotalDerivative`、`HOCBF.Chain` 与 `Invariance.TimeVarying`。只需标量递推时导入 `HOCBF.Chain` 即可，无需引入具体向量场或相对阶。
 - [定义 3.3 与定理 3.2](#hocbf)可单独导入 `ILeanSafeAutonomyCBF.HOCBF.ForwardInvariance`，它依次经 `HOCBF.Book`、`HOCBF.Expansion` 导出 `HOCBF.Basic`。后者只依赖 `Dynamics.TimeVaryingRelativeDegree` 与 `HOCBF.HOBF` 两个项目内模块。只检验混合项时可直接导入 `HOCBF.Expansion`。`HOCBF.Book` 另导入 `CBF.Basic`，用于一阶自治特例。
 - [第 3.3 节](#acc)复用三个通用模块。`HOCBF.AlongSolution` 只依赖 `HOCBF.Basic` 和 `Foundations.QuadraticComparison`。只需比较二次增益时可以直接导入后者。`Constraints.ScalarBounds` 只依赖 `Constraints.JointFeasibility`，不依赖具体的 ACC 动力学。
-- [第 3.4 节](#ihocbf)只为总入口增加 `ILeanSafeAutonomyCBF.HOCBF.IntegralSafety`。它公开导入 `HOCBF.Integral`，后者汇合 `Dynamics.ChannelDegree`、`Dynamics.Augmentation` 和 `HOCBF.AuxiliaryBounds`。按需导入这三个分支即可分别处理分通道相对阶、解的投影和辅助输入界，无需依赖优化模块或具体模型。
+- [第 3.4 节](#ihocbf)中，`HOCBF.DirectChannels` 检查指定直达通道，`HOCBF.IntegralSafety` 证明定理 3.3 的条件版。二者各自只公开导入 `HOCBF.Integral`，后者汇合 `Dynamics.ChannelDegree`、`Dynamics.Augmentation` 和 `HOCBF.AuxiliaryBounds`。`HOCBF.DirectCoefficient` 只从 `HOCBF.DirectChannels` 导入项目内声明，复用 `directRow_eq` 衔接自治行与时变递推。按需导入上述模块即可分别处理分通道相对阶、解的投影和辅助输入界，无需依赖优化模块或具体模型。
 - [第 3.5 节](#hocbf-qp)中，构造高阶决策只需导入 `Synthesis.HOCBFQP`。证明有限行表示、凸性及最优性时可导入 `Synthesis.HOCBFQPGeometry`，它公开导入前者。`Synthesis.HeldSafety` 只依赖 `HOCBF.AlongSolution`、`HOCBF.IntegralSafety` 和 `SampledData.IntervalSafety`，无需导入 QP 模块。
 - 只需约束几何时可单独导入 `Constraints.InputBox` 或 `Constraints.JointFeasibility`，后者公开导入 `Constraints.Affine`。使用 `Constraints.BarrierRows` 可在不引入积分代价的情况下核对两条仿射约束。
 - 逐点优化可单独导入 `Optimization.QuadraticProgram`，不依赖动力学。只需平方代价的凸性时导入 `Optimization.QuadraticCost`，只需输入盒和半空间的几何结论时导入 `Constraints.InputGeometry`。`Synthesis.CBFQP` 汇合这些分支，并公开导入 `OptimalControl.CBF` 和 [Constraints.Attainment](#attainment)。
@@ -806,6 +838,8 @@ iLean_safeAutonomyCBF/
 | [`HOCBF.AuxiliaryBounds`](../ILeanSafeAutonomyCBF/HOCBF/AuxiliaryBounds.lean) | 式 (3.17)–(3.18) 的双边约束与保持（IHOCBF-001–004） | `AuxiliaryBounds` 及其 `box`、`margin`、`region`、`inputs`、`HasChains`、`SignCondition`、`region_subset_box`、`region_eq_box_of_one`、`HasChains.stays`、`HasChains.bounds` |
 | [`HOCBF.Integral`](../ILeanSafeAutonomyCBF/HOCBF/Integral.lean) | 定义 3.5、动态决策域、上确界与实际选择（IHOCBF-005–009） | `integralOutput`、`IsIHOCBF`、`IntegralExtension` 及其 `system`、`domain`、`inputs`、`inputs_subset`、`value_split`、`IsIHOCBFWith`、`isIHOCBFWith_of_inputs`、`IsIHOCBFWith.exists_isMaxOn`、`IsIHOCBFWith.toHOCBFWith` |
 | [`HOCBF.IntegralSafety`](../ILeanSafeAutonomyCBF/HOCBF/IntegralSafety.lean) | 定理 3.3 的条件版、联合不变性、安全投影及解的提升（IHOCBF-010–014） | `IntegralExtension.region`、`IntegralExtension.jointRegion`，`IntegralExtension.IsIHOCBFWith` 的 `forwardInvariant`、`stays`、`jointInvariant`、`project`、`forwardInvariant_of_lifts` |
+| [`HOCBF.DirectChannels`](../ILeanSafeAutonomyCBF/HOCBF/DirectChannels.lean) | 指定直达方向的提升、逐列相对阶和决策域内的变化（IHOCBF-015–021） | `IntegralExtension.directRow_eq`，`IntegralExtension.PreservesDirectChannels` 及其 `reconstruct_add`、`channelDegree`、`recursive_ne_zero_iff`、`value_ne`、`exists_domain_variation`，`ControlAffineSystem.IsChannelPreservingIHOCBF` 及其 `toIsIHOCBF` |
+| [`HOCBF.DirectCoefficient`](../ILeanSafeAutonomyCBF/HOCBF/DirectCoefficient.lean) | 二阶直达系数、混合导数修正和独立余项条件（IHOCBF-022–030） | `IntegralExtension` 下的 `shortGain`、`originalDirect`、`mixedDirect`、`augmentedDirect`、`originalDirectValue`、`lieF_integralOutput`、`augmentedDirect_eq`、`augmentedDirect_eq_original_iff`、`augmentedDirect_eq_original_on_iff`、`recursiveDirect_eq`、`value_sub_originalDirectValue`、`exists_directIndependentOn_iff`、`exists_directIndependent_iff`、`value_eq_of_shortGain_const` |
 | [`CLF.Basic`](../ILeanSafeAutonomyCBF/CLF/Basic.lean) | 控制 Lyapunov 函数与下降输入集 | `clfValue`、`clfInputs`、`IsCLFWith`、`IsCLF` |
 | [`CLF.ExponentialStability`](../ILeanSafeAutonomyCBF/CLF/ExponentialStability.lean) | 定理 2.2 的轨迹估计、反馈版与时间信号版 | `IsCLFWith` 的 `value_le_exp`、`norm_le_exp`、`exponentiallyStable`、`exponentiallyStable_input` |
 | [`CLF.Relaxed`](../ILeanSafeAutonomyCBF/CLF/Relaxed.lean) | 任意时间集上的松弛下降式、链式法则与函数值估计 | `IsCLFWith.relaxedAlong_zero`，`RelaxedAlong` 及其 `hasDerivWithinAt`、`value_le`、`value_le_exp`、`tendsto_value_zero` |
@@ -872,6 +906,8 @@ iLean_safeAutonomyCBF/
 - [分段执行测试](../Tests/HeldSafety.lean)让混合系统从 $(q,p,z)=(1,0,0)$ 出发，首段保持 $(n,\nu)=(-1/2,1/2)$。辅助上界行 $(1-t)/2$ 在 $t=1$ 时恰好耗尽初始裕度，随后两项决策均切换成零。分别由实际 QP 行和逐行裕度证明联合安全，并检验原输入界。
 - [机器人测试](../Tests/Robot.lean)覆盖[第 3.5 节](#hocbf-qp)的模型与约束。另选软行 $w+\delta\ge0.2$ 与决策平方代价时，两种问题在静止初态上的最优角加速度均为 $0.1$。此项专门检验软行依赖转向的影响。选 $w=0,\nu=M$ 时，首段 $0\le t\le1/10$ 的实际力为 $Mt$，距离余量为 $30-t^3/6\ge 30-1/6000$。
 - [反例四十四](../Tests/Counterexamples/HeldHOCBF.lean)的所有采样状态都满足两层条件，采样决策也都最优，但 $t=1/20$ 时输出为 $-1/6400$。[反例四十五](../Tests/Counterexamples/RobotObjective.lean)取初始力为 $1$，冻结力的目标同时允许 $\nu=0,-2$ 两个最优选择，变化率平方代价排除后者，单段积分代价排除前者。另取初始力为零，证明终端权重 $p>2M^2$ 时逐点最优的等待方案在有限时域上并非最优。[反例四十六](../Tests/Counterexamples/HOCBFQP.lean)的混合系统位于原点，$(n,\nu)=(0,2)$ 满足主行却违反辅助上界 $\nu\le1$，任意松弛量均无法修复这对决策。
+- [反例四十七](../Tests/Counterexamples/DirectChannels.lean)取通道阶 $(2,2,1)$。重构 $R(n_1,n_2)=(n_1,0,0)$ 通过原证书，但末级行 $(1,0,1)$ 忽略第二个直达决策。同一系统在二维决策空间上有保留两条方向的[标准嵌入](../Examples/DirectChannels.lean)。[直达通道测试](../Tests/DirectChannels.lean)还证明，若将直达决策空间固定为一维，原证书仍存在，但任何线性重构都无法同时实现两条独立的物理方向。
+- [反例四十八](../Tests/Counterexamples/DirectCoefficient.lean)采用[状态相关短通道](../Examples/ShortChannel.lean) $\dot q=p+(1+p+p^2)s$、$\dot p=n$、$\dot s=\nu$，输出 $b=q$。取单位增益，在 $q=p=0$、$s=1/2$ 时，决策 $(n,\nu)=(-3/4,0)$ 属于联合域。沿原漂移写直达系数、保持零直达输入时的常数项，末级值为 $1/4$，实际递推值为 $-1/8$。这会改变同一决策的可接受性。在式 (3.19) 的联合域上，令 $\nu=0$ 且 $n$ 无界，两种末级值的上确界却同为 $+\infty$。[常增益对照](../Tests/DirectCoefficient.lean)则验证两种判定一致。
 - [水箱下游工程](../integration/Downstream/Tank.lean)独立构建，按本地路径依赖主库。示例只导入主库总入口，证明有界输入下的安全性与全局解存在性。[第 2.5 节采样用例](LibraryUsage.md#tank-sampled)复用同一模型，依次核对逐点约束、最优决策、零阶保持及显式解的分段安全。下游工程、检查程序和编号历史均在主库依赖图之外。
 - [Foundations.lean](../Tests/Foundations.lean) 仅导入轨迹与指数估计模块，检验解的区间限制和两个标量估计，避免基础层依赖 CBF 或 CLF。
 - [交集测试](../Tests/Intersection.lean)通过总入口检验二元交、一般指标族与空族。[交集反例](../Tests/Counterexamples/Intersection.lean)和[输入限幅反例](../Tests/Counterexamples/BoundedCLF.lean)检验两个容易误用的推断。它们不涉及 §2.5 的优化问题。
@@ -912,7 +948,7 @@ lean --run scripts/Roadmap.lean --check
 
 ## 附录　逐文件依赖清单
 
-下表按拓扑顺序列出 **94 个模块和 161 条直接依赖**，不计 Mathlib、总入口、脚本、案例和测试。`v0.2.0` 包含第 1 组的 14 个模块和第 2 组的 31 个模块，共 45 个专题模块、69 条直接依赖。开发线新增第 3 组的 22 个模块和 38 条直接依赖，已实现 **67 个专题模块、107 条直接依赖**。其余 27 个模块仍在规划中。各行右侧的依赖均在该行之前出现，路径省略库前缀和 `.lean`。标为“仅 Mathlib”的模块不依赖其他项目内模块。后续导入将随具体证明调整。
+下表按拓扑顺序列出 **96 个模块和 163 条直接依赖**，不计 Mathlib、总入口、脚本、案例和测试。`v0.2.0` 包含第 1 组的 14 个模块和第 2 组的 31 个模块，共 45 个专题模块、69 条直接依赖。开发线新增第 3 组的 24 个模块和 40 条直接依赖，已实现 **69 个专题模块、109 条直接依赖**。其余 27 个模块仍在规划中。各行右侧的依赖均在该行之前出现，路径省略库前缀和 `.lean`。标为“仅 Mathlib”的模块不依赖其他项目内模块。后续导入将随具体证明调整。
 
 清单已检查模块重名、悬空引用、拓扑顺序、顶层目录环路与阶段倒置。另核对高阶不变性不依赖一阶定理 2.1 或 QP，第 8 章的 OCBF 不依赖第 4–7 章的专门定理。这些检查针对设计清单，未编译规划中的模块。
 
@@ -993,6 +1029,8 @@ lean --run scripts/Roadmap.lean --check
 | `HOCBF/ForwardInvariance` | 已实现沿解的交集不变性及保留式 (3.7) 的充分条件 | `HOCBF/Book` |
 | `HOCBF/AuxiliaryBounds` | 已实现双边辅助条件及输入界保持 | `HOCBF/ForwardInvariance` |
 | `HOCBF/Integral` | 已实现定义 3.5、增广输出与状态相关的决策域 | `Dynamics/Augmentation`、`Dynamics/ChannelDegree`、`HOCBF/AuxiliaryBounds` |
+| `HOCBF/DirectChannels` | 已实现指定直达通道的保留条件、逐列相对阶与末级响应 | `HOCBF/Integral` |
+| `HOCBF/DirectCoefficient` | 已实现二阶直达系数差值、相等判据与余项独立条件 | `HOCBF/DirectChannels` |
 | `HOCBF/IntegralSafety` | 已实现定理 3.3 的条件版、联合不变性、安全投影及提升判据 | `HOCBF/Integral` |
 | `Synthesis/HOCBFQP` | 已实现高阶主行、辅助硬行和共同输入的可行性判据 | `HOCBF/Integral`、`Constraints/BarrierRows`、`Constraints/InputGeometry`、`Optimization/QuadraticProgram` |
 | `Synthesis/HOCBFQPGeometry` | 已实现高阶逐点问题的 QP 表示、凸性和最优解条件 | `Synthesis/HOCBFQP` |

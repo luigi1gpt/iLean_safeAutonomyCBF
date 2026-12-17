@@ -28,6 +28,8 @@
 | 给定向量场和高阶障碍函数，如何证明时变集合交保持不变？ | 开发工作区的[定义 3.2 与定理 3.1](#hobf)提供沿解和边界两种证明方法。只在交集内验证最高阶非负仍可能离开交集。 |
 | 怎样用 HOCBF 验证给定反馈的安全性？ | 开发工作区的[定义 3.3 与定理 3.2](#hocbf)区分全导数递推与式 (3.6) 的纯导数展开，提供带补充条件的前向不变性定理。 |
 | 自适应巡航控制中，如何检验加速度限制和高阶安全性？ | 开发工作区的 [ACC 案例](#acc)给出有界输入的联合可行性判据，以及二次增益下的沿解证明。 |
+| 何时可直接使用原漂移的二阶系数？ | [直达系数示例](#direct-coefficient)核实对整个辅助区间成立的充要条件。 |
+| 如何检查增广后指定直达输入的相对阶？ | [通道保留示例](#direct-channels)在同一扩展上配对提升与主链证书。 |
 | 直达控制与积分控制共存时，如何证明状态安全且原输入合法？ | [iHOCBF 示例](#ihocbf)区分增广交集、实际选择、输入界和投影范围。 |
 | 能否直接验证 AdaCBF？ | 见[路线 10](BookMap.md#step-10)。现阶段可以复用已有基础定义与引理。 |
 
@@ -558,6 +560,56 @@ example (h : W.IsIHOCBFWith b α m a)
 若需证明给定原反馈对所有安全初值都有效，可用 [IHOCBF-014](TheoremIndex.md#ihocbf-014)，补充每条原解都能与兼容的辅助轨迹配对的证明。[反例四十三](Assumptions.md#ihocbf-lift)说明单向投影的局限。
 
 **核对原书例 3.3 与例 3.4。** 在仓库中运行 `lake build Tests.Counterexamples.Unicycle`，查看[实际三阶导数](../Tests/Counterexamples/Unicycle.lean#L109)、[控制决策对照](../Tests/Counterexamples/Unicycle.lean#L136)和[独轮车投影](../Examples/UnicycleSafety.lean#L134)。距离函数在圆心不可微，宜使用该例的沿解证明。[完整推导](Assumptions.md#ihocbf)说明适用区域与补充条件。示例和反例由测试目标构建，不经主库总入口导出。
+
+<a id="direct-channels"></a>
+
+### 定义 3.5 · 逐个检查直达通道
+
+当控制律需要使用某个物理输入时，先固定扩展 `W`。[通道保留条件](../ILeanSafeAutonomyCBF/HOCBF/DirectChannels.lean#L33)要求给出提升 `lift j`，证明它能重构物理方向 `d j`，且在实际增广末级行上系数非零。下面取两个直达方向、一个一阶辅助通道。把同一扩展的主链证书传给 [IHOCBF-017](TheoremIndex.md#ihocbf-017) 即可得到各通道的二阶相对阶。
+
+```lean
+import ILeanSafeAutonomyCBF
+
+open SafeAutonomyCBF Set
+
+example {S : ControlAffineSystem (ℝ × ℝ) ((ℝ × ℝ) × ℝ)}
+    {W : IntegralExtension S ℝ (ℝ × ℝ) ℝ Unit}
+    {b : ℝ × ℝ → ℝ} {α : ℕ → ℝ → ℝ} {a : ℝ}
+    {d : Bool → (ℝ × ℝ) × ℝ} {lift : Bool → ℝ × ℝ}
+    (hc : W.IsIHOCBFWith b α 2 a)
+    (hp : W.PreservesDirectChannels b d lift 2) (j : Bool) :
+    W.system.HasChannelDegreeOn (b ∘ Prod.fst) univ (lift j, 0) 2 :=
+  hp.channelDegree hc j
+```
+
+要比较不同扰动下的实际末级值，用 `hp.value_ne`。若只允许在 `W.domain` 中调整直达输入，还须提供允许的非零步长，见 [IHOCBF-020](TheoremIndex.md#ihocbf-020)。即使保留两列，也可能[只能取第二个分量为零](../Tests/DirectChannels.lean#L98)。要获得属于 `W.inputs` 的决策，仍须验证主行非负。仅需通用接口时，对加强版使用 `.toIsIHOCBF`。
+
+运行 `lake build Tests.DirectChannels Tests.Counterexamples.DirectChannels`，可对照[标准嵌入](../Examples/DirectChannels.lean#L194)、[丢列反例](../Tests/Counterexamples/DirectChannels.lean#L55)与[一维决策空间](../Tests/DirectChannels.lean#L18)。加强条件及上述声明仅在开发工作区提供。
+
+<a id="direct-coefficient"></a>
+
+### 式 (3.16) · 检查二阶直达系数
+
+对具有一个实数辅助状态的扩展，指定原状态 `x` 与方向 `n`。下例调用 [IHOCBF-025](TheoremIndex.md#ihocbf-025)，用区间中的非零点 1 将全区间系数相等归结为一次混合导数检验。
+
+```lean
+import ILeanSafeAutonomyCBF
+
+open SafeAutonomyCBF
+
+example {S : ControlAffineSystem (ℝ × ℝ) (ℝ × ℝ)}
+    (W : IntegralExtension S ℝ ℝ ℝ Unit) {b : ℝ × ℝ → ℝ} {x : ℝ × ℝ}
+    (hb : Differentiable ℝ b) (hf : DifferentiableAt ℝ (S.lieF b) x)
+    (hs : DifferentiableAt ℝ (W.shortGain b) x) (n : ℝ) :
+    (∀ s ∈ Set.Icc (0 : ℝ) 1, W.augmentedDirect b x s n = W.originalDirect b x n) ↔
+      W.mixedDirect b x n = 0 :=
+  W.augmentedDirect_eq_original_on_iff (D := Set.Icc 0 1) hb hf hs
+    ⟨1, ⟨zero_le_one, le_rfl⟩, one_ne_zero⟩ n
+```
+
+若只比较一个辅助状态，用 `W.augmentedDirect_eq_original_iff`。对实际末级不等式，还需给出同一扩展的二阶主链和时间条件，调用 `W.value_sub_originalDirectValue`。比较决策受限时，用 [IHOCBF-028](TheoremIndex.md#ihocbf-028) 选取域内基点。真正判断安全约束时仍使用 `W.inputs`。
+
+运行 `lake build Tests.DirectCoefficient Tests.Counterexamples.DirectCoefficient`，对照[短通道恒定时的联合判据](../Tests/DirectCoefficient.lean#L67)与[状态相关时的反向判定](../Tests/Counterexamples/DirectCoefficient.lean#L75)。两者使用相同的积分器模型，后者在该状态上[两个上确界相同](../Tests/Counterexamples/DirectCoefficient.lean#L110)。
 
 <a id="hocbf-qp"></a>
 

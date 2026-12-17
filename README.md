@@ -10,12 +10,22 @@
 
 定理索引按研究问题组织，可按中英文名称、稳定编号或 Lean 声明名检索。常用入口包括[定理 2.1 的状态反馈版](docs/TheoremIndex.md#cbf-001)、[定理 2.2 的状态反馈版](docs/TheoremIndex.md#clf-001)和[交集不变性](docs/TheoremIndex.md#inv-002)。
 
-## 当前进度 · 第 3.5 节高阶 QP、采样间安全与机器人控制
+<a id="chapter3-review"></a>
 
-**第 3 章的 [7 / 7 项路线任务](docs/BookMap.md#step-8)已完成。** 新增 [HOCBF-QP 和 iHOCBF-QP](ILeanSafeAutonomyCBF/Synthesis/HOCBFQP.lean)、[最优解存在与唯一性](ILeanSafeAutonomyCBF/Synthesis/HOCBFQPGeometry.lean)和[保持区间安全判据](ILeanSafeAutonomyCBF/Synthesis/HeldSafety.lean)。第 3 章成果尚未发布，稳定基线仍为 `v0.2.0`。本次工作止于第 3.5 节。
+## 当前进度 · 第 3 章审查整改
+
+**已验收 [3 / 16 项](docs/Chapter3Remediation.md)。** 未发现 P0。P1 已全部完成（3 / 3），P2 为 0 / 10，P3 为 0 / 3。三项 P1 分别是[原书逐式覆盖](docs/Chapter3Remediation.md#p1-01)、[指定直达通道的保留](docs/Chapter3Remediation.md#p1-02)和[二阶直达系数核查](docs/Chapter3Remediation.md#p1-03)。下一项是 [P2-01 已有解、有限段保持与延拓条件](docs/Chapter3Remediation.md#p2-01)。
+
+[只读审查报告（PDF）](docs/第3章_HOCBF理论库只读审查报告_763f844.pdf) · [主分支检查点 db7fa68](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/49871805373) · [原书覆盖表](docs/Chapter3Coverage.md) · [式 (3.19) 与定理 3.3 的量词](docs/Chapter3Coverage.md#quantifiers) · [反例 31–48](docs/Chapter3Coverage.md#limits)
+
+### 第 3.5 节高阶 QP、采样间安全与机器人控制
+
+**第 3 章的 [7 / 7 项路线任务](docs/BookMap.md#step-8)已完成。** 新增 [HOCBF-QP 和 iHOCBF-QP](ILeanSafeAutonomyCBF/Synthesis/HOCBFQP.lean)、[最优解存在与唯一性](ILeanSafeAutonomyCBF/Synthesis/HOCBFQPGeometry.lean)和[保持区间安全判据](ILeanSafeAutonomyCBF/Synthesis/HeldSafety.lean)。第 3 章成果尚未发布，稳定基线仍为 `v0.2.0`。当前优先完成第 3 章整改和复审。
 
 | 需要核对的问题 | Lean 验证结果 |
 | --- | --- |
+| 式 (3.16) 的直达系数何时与实际递推一致？ | [二阶判据](docs/Chapter3Coverage.md#direct-coefficient)检查混合导数。[反例四十八](docs/Assumptions.md#direct-coefficient)中同一决策得到相反判定，两个上确界仍相同。 |
+| 增广后，每个直达输入都还能起作用吗？ | [反例四十七](docs/Assumptions.md#dropped-direct-channel)说明整行非零仍可能丢列。[加强版](docs/Chapter3Coverage.md#direct-channels)逐列核查提升和相对阶，[域内可调性](docs/LibraryUsage.md#direct-channels)还需允许的非零步长。 |
 | 静止起步时，转向能直接影响避障行吗？ | [原书初值](Examples/Robot.lean)处的转向系数为零，驱动力或其变化率仍有效。[另一边界点](Tests/Robot.lean)上两套 QP 仍可行，整行控制系数却都消失。 |
 | 如何选择增广控制代价？ | [反例四十五](docs/Assumptions.md#robot-objective)区分当前力、力变化率和整段真实输入能量。在同一可行集上，三者可给出不同的最优解集。终端距离也会改变轨迹的优劣。 |
 | 每次更新时都取到最优解，能保证连续安全吗？ | [反例四十四](docs/Assumptions.md#held-hocbf)在每个采样点都满足两层条件且取到最优解，首段中点却越界。[反例四十六](docs/Assumptions.md#auxiliary-qp)说明增广主行也不能替代辅助输入界。 |
@@ -54,10 +64,10 @@ rev = "v0.2.0"
 
 ## 形式化路线
 
-全书路线已完成前 **8 / 15** 项，对应第 2 章的 **19 / 19** 个验收任务和第 3 章的 **7 / 7** 个验收任务。原书逐式覆盖另见[范围决定](docs/Chapter2Coverage.md#decisions)。全书路线和审查整改分别计数，整改不改变既有路线编号。
+全书路线已完成前 **8 / 15** 项，对应第 2 章的 **19 / 19** 个验收任务和第 3 章的 **7 / 7** 个验收任务。逐式范围见[第 2 章覆盖表](docs/Chapter2Coverage.md#decisions)和[第 3 章覆盖表](docs/Chapter3Coverage.md#decisions)。全书路线和审查整改分别计数，整改不改变既有路线编号。
 
 <details>
-<summary>展开全书路线。表内“下一步”指首个未完成的理论主题。第 3 章按验收项计数。</summary>
+<summary>展开全书路线。表内“下一步”指首个未完成的理论主题。当前工作按第 3 章整改清单推进。</summary>
 
 <!-- roadmap:start -->
 
@@ -113,7 +123,7 @@ rev = "v0.2.0"
 
 ## 理论库结构
 
-[完整架构设计方案](docs/Architecture.md)说明模块依赖和七阶段路线。开发工作区主库收录 67 个专题模块、309 条公开定理与引理，测试累计覆盖 46 个编号反例。式 (2.20) 的有限时域安全性与[采样执行](docs/Architecture.md#sampled)共用[任意起点的区间安全判据](docs/TheoremIndex.md#cbf-006)。式 (2.21) 的逐点最优性、[连续反馈下的跟踪](docs/Architecture.md#relaxed)和保持期间的安全性各有独立条件。
+[完整架构设计方案](docs/Architecture.md)说明模块依赖和七阶段路线。开发工作区主库收录 69 个专题模块、325 条公开定理与引理，测试累计覆盖 48 个编号反例。式 (2.20) 的有限时域安全性与[采样执行](docs/Architecture.md#sampled)共用[任意起点的区间安全判据](docs/TheoremIndex.md#cbf-006)。式 (2.21) 的逐点最优性、[连续反馈下的跟踪](docs/Architecture.md#relaxed)和保持期间的安全性各有独立条件。
 
 使用 `import ILeanSafeAutonomyCBF` 即可访问主库的全部公开声明，命名空间为 `SafeAutonomyCBF`。[总入口](ILeanSafeAutonomyCBF.lean)在开发工作区直接公开导入以下二十一个模块，也可按需单独导入。
 
@@ -161,6 +171,8 @@ lean --run scripts/Roadmap.lean --check
 `lake test` 还会将主库公开具名定理和引理与[定理索引](docs/TheoremIndex.md)逐条比对，核对编号锚点及“Lean 声明”栏的全名、源码文件与行号，在只导入总入口的环境中核实可见性，并重放[定理编号历史](docs/TheoremHistory.tsv)。漏登、声明链接过期、漏导出、旧编号重用和未登记的命题类型变化都会使检查失败。数学含义和适用限制仍须人工复核。
 
 随后三条 `leanchecker` 命令让 Lean 内核分别重放主库、示例与测试。最后一条命令核对本页路线表与清单是否同步，并检查已勾选项中的 Lean 文件路径。清单里的声明名、行号和定理编号需[另行复核](docs/BookMap.md#evidence)。[持续集成](.github/workflows/lean_action_ci.yml)使用同一套检查。
+
+若内核重放时内存占用过高，可在单独的 PowerShell 会话中先运行 `$env:LEAN_NUM_THREADS = "2"`，再依次执行上述三条 `leanchecker` 命令。此设置限制并发数，检查范围不变。
 
 如果本地曾构建过旧版，可在上述命令前运行 `lake clean iLean_safeAutonomyCBF`，清理本项目残留的编译产物，保留 Mathlib 的构建缓存。
 

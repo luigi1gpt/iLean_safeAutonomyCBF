@@ -1,12 +1,12 @@
 # 数学假设与反例清单
 
-[返回项目首页](../README.md) · [定理索引](TheoremIndex.md) · [按原书查进度](BookMap.md) · [调用示例](LibraryUsage.md) · [定理入库标准](TheoremAdmission.md)
+[返回项目首页](../README.md) · [定理索引](TheoremIndex.md) · [按原书查进度](BookMap.md) · [第 3 章覆盖表](Chapter3Coverage.md) · [调用示例](LibraryUsage.md) · [定理入库标准](TheoremAdmission.md)
 
 使用定理前，先对照这里的量词、输入集和解的时间域，再核对链接中的 Lean 声明。页码按[原书清单](BookMap.md)计，PDF 从封面起算。反例检验特定的弱化或推广，不能据此断言原书在所有解释下都有误。
 
 [式 (2.6) 与反例二十、二十一](#nagumo) · [式 (2.11) 的状态域与反例二十二、二十三](#state-domain) · [有限分段 OCP 与反例二十四](#piecewise) · [松弛估计的时间方向与反例二十五](#time-order) · [式 (2.9)–(2.10) 与反例二十六、二十七](#violation) · [输入极值与反例二十八、二十九](#attainment) · [逐点唯一性与反例三十](#jumping-feedback) · [相对阶与反例三十一至三十三](#relative-degree) · [HOBF、定理 3.1 与反例三十四至三十六](#hobf) · [HOCBF、定理 3.2 与反例三十七、三十八](#hocbf) · [ACC 比较证明](#acc) · [反例三十九、四十](#acc-feasibility) · [连续时间正例](#acc-trajectory) · [速度目标](#acc-tracking)
 
-[分通道相对阶和 iHOCBF](#ihocbf) · [反例四十一](#ihocbf-derivative) · [反例四十二](#ihocbf-box) · [定理 3.3 与反例四十三](#ihocbf-lift)
+[分通道相对阶和 iHOCBF](#ihocbf) · [反例四十一](#ihocbf-derivative) · [反例四十二](#ihocbf-box) · [定理 3.3 与反例四十三](#ihocbf-lift) · [指定直达通道](#direct-channels) · [反例四十七](#dropped-direct-channel) · [二阶直达系数与反例四十八](#direct-coefficient)
 
 [高阶 QP 与机器人](#hocbf-qp) · [反例四十四 · 采样](#held-hocbf) · [反例四十五 · 代价](#robot-objective) · [反例四十六 · 辅助行](#auxiliary-qp)
 
@@ -1325,7 +1325,7 @@ Lean 验证了[反馈 Lipschitz 性](../Tests/ACCTrajectory.lean#L33)、[初值]
 
 ## 第 3.4 节 · 多输入系统与积分型高阶控制障碍函数
 
-原书印刷第 23–28 页，PDF 第 40–45 页，范围止于注 3.4。定理 3.3 采用[条件版](TheoremIndex.md#ihocbf-010)。三个反例分别涉及[导数展开](#ihocbf-derivative)、[辅助初值](#ihocbf-box)和[原系统初值范围](#ihocbf-lift)。
+原书印刷第 23–28 页，PDF 第 40–45 页，范围止于注 3.4。定理 3.3 采用[条件版](TheoremIndex.md#ihocbf-010)。审查基线中的三个反例分别涉及[导数展开](#ihocbf-derivative)、[辅助初值](#ihocbf-box)和[原系统初值范围](#ihocbf-lift)。[整改 P1-02](Chapter3Remediation.md#p1-02) 补充了[丢列反例](#dropped-direct-channel)。[整改 P1-03](Chapter3Remediation.md#p1-03) 检查[二阶直达系数](#direct-coefficient)。
 
 ### 定义 3.4 · 在指定区域记录每个方向
 
@@ -1396,7 +1396,80 @@ $$
 
 [式 (3.17)–(3.18)](../ILeanSafeAutonomyCBF/HOCBF/AuxiliaryBounds.lean#L37)对每个辅助通道分别构造下界和上界两条链。$U_a$ 是同一个辅助控制同时通过全部末级不等式并满足辅助输入域的集合。若 $\dot z=\nu$，两侧用单位增益，原界为 $[l,h]$，则[辅助允许区间](../Examples/IntegralBounds.lean)恰为 $[l-z,h-z]$。
 
-式 (3.19) 在每个主交集点对 $U_n\times U_a(z)$ 取扩展实数上确界。空集上确界为负无穷。实际联合选择能推出这个条件，反向在[当前域紧](TheoremIndex.md#ihocbf-008)时可取到最大值。仅凭上确界非负不能把任意控制代入安全定理。逐点选择也不产生反馈正则性、闭环解存在性或全局完备性。关于上确界不取到的一般风险，参见[反例三十八](../Tests/Counterexamples/Unattained.lean#L174)。
+[式 (3.19) 的量词对照](Chapter3Coverage.md#quantifiers)区分证书、决策与原解投影。式 (3.19) 在每个主交集点对 $U_n\times U_a(z)$ 取扩展实数上确界。空集上确界为负无穷。实际联合选择能推出这个条件，反向在[当前域紧](TheoremIndex.md#ihocbf-008)时可取到最大值。仅凭上确界非负不能把任意控制代入安全定理。逐点选择也不产生反馈正则性、闭环解存在性或全局完备性。关于上确界不取到的一般风险，参见[反例三十八](../Tests/Counterexamples/Unattained.lean#L174)。
+
+<a id="direct-channels"></a>
+
+### 定义 3.5 的加强条件 · 指定方向的保留
+
+通用版要求 $Rn=\sum_j c_j(n)d_j$，允许某个 $c_j$ 恒为零。[固定扩展上的通道条件](../ILeanSafeAutonomyCBF/HOCBF/DirectChannels.lean#L33)对每个指定直达方向 $d_j$ 给出决策提升 $\ell_j$。设增广漂移和输入映射为 $F,G$，输出为 $\bar b(x,z)=b(x)$。在同一扩展上另外核实
+
+$$
+R\ell_j=d_j,\qquad
+\big(L_G L_F^{m-1}\bar b\big)(y)(\ell_j,0)\ne 0
+\quad\text{对所有增广状态 } y.
+$$
+
+第二个条件是逐列假设。固定证书给出 $m>0$、可微性、低层消失和递推末行与增广漂移迭代所得输入行的一致性。结合两者，[每个提升方向的相对阶](TheoremIndex.md#ihocbf-017)均为 $m$。在 $t\ge a$ 和 $i<m$ 时，$\psi_i$ 的输入行在该方向上[恰在 $i=m-1$ 时非零](TheoremIndex.md#ihocbf-018)。这一步未比较原系统与增广系统的系数，见 [P1-03](Chapter3Remediation.md#p1-03)。
+
+沿 $\ell_j$ 扰动只使物理输入增加 $c d_j$。固定辅助控制，不同标量产生[不同的实际末级值](TheoremIndex.md#ihocbf-019)。要在允许域内实现这种变化，[还须有非零的允许步长](TheoremIndex.md#ihocbf-020)。即便如此，也要另查扰动后的主行是否非负。没有要求 $R$ 满射到全部输入空间，也没有假定指定方向彼此线性无关。
+
+<a id="dropped-direct-channel"></a>
+
+### 反例四十七 · 通用重构可以丢失指定直达方向
+
+[模型与逐通道阶数](../Examples/DirectChannels.lean#L40)取 $\dot q=p+s$、$\dot p=u_1+u_2$、$b=q$，原输入 $(u_1,u_2,s)\in\mathbb R^2\times[0,1]$。三个标准基方向的阶数依次为 $(2,2,1)$。令 $s=z$、$\dot z=\nu$，取单位增益，$\psi_1=p+z+q$，辅助允许区间为 $[-z,1-z]$。
+
+| 直达决策与重构 | 末级输入行 | Lean 验证的结论 |
+| --- | --- | --- |
+| $R(n_1,n_2)=(n_1,0,0)$ | $(1,0,1)$ | [通用证书存在](../Tests/Counterexamples/DirectChannels.lean#L55)，[整行非零](../Tests/Counterexamples/DirectChannels.lean#L35)，却[无法提升第二个方向](../Tests/Counterexamples/DirectChannels.lean#L23)。 |
+| $R(n_1,n_2)=(n_1,n_2,0)$ | $(1,1,1)$ | 同一原系统和决策空间的[标准嵌入](../Examples/DirectChannels.lean#L194)满足加强版，两个方向在[允许域内均可调整](../Tests/DirectChannels.lean#L59)，调用 `exists_domain_variation`。 |
+| 同一标准嵌入，直达域缩为 $\mathbb R\times\{0\}$ | $(1,1,1)$ | [固定证书与两列都保留](../Tests/DirectChannels.lean#L98)，第二个方向没有允许的非零步长。 |
+
+第一行对应审查报告第 16 页。实际主行值为 $R_2=n_1+\nu+2(p+z)+q$，与 $n_2$ [无关](../Tests/Counterexamples/DirectChannels.lean#L27)。取 $\nu=-z$、$n_1=-2p-z-q$，任意 $n_2$ 都[满足联合约束且 $R_2=0$](../Tests/Counterexamples/DirectChannels.lean#L67)。两个物理方向在该模型中对 $\dot p$ 作用相同。丢列只说明指定物理方向无法重构，不能据此断言状态不安全。
+
+**存在量词的反向推论。** 由第二行可见，一组失败的见证不能排除另一组成功的见证。进一步固定直达决策空间为 $\mathbb R$，取 $Rn=(n,0,0)$ 仍有通用证书。若任一线性重构同时满足 $Rr_1=e_1$、$Rr_2=e_2$，则 $r_2e_1=R(r_2r_1)=r_1e_2$。比较第一坐标得到 $r_2=0$，与 $Rr_2=e_2$ 矛盾。[严格性证明](../Tests/DirectChannels.lean#L18)排除了该空间上的全部加强版见证。因此[加强版蕴含通用版](TheoremIndex.md#ihocbf-021)，反向一般不成立。
+
+<a id="direct-coefficient"></a>
+
+### 式 (3.16)、(3.19) · 为什么二阶直达系数可能改变
+
+记原输入为 $Rn+Js$，其中 $s$ 为一个实数辅助状态。令 $g_s(x)=g(x)J(1)$，选定直达方向 $n$ 后记 $g_n(x)=g(x)Rn$。定义 $H(x)=L_{g_s}b(x)$，提升输出为 $\bar b(x,s)=b(x)$。固定方向 $n$ 时，下式的系数均表示该行作用于 $n$ 后的值。标量直达输入时取 $n=1$ 即得标量系数。
+
+假设 $b$ 在全空间可微，$L_fb$ 和 $H$ 在考察点 $x$ 可微。增广漂移 $F$ 在原状态上的分量是 $f(x)+s g_s(x)$。沿直达输入方向 $(g_n(x),0)$ 求导，得到
+
+$$
+\begin{aligned}
+L_F\bar b(x,s)&=L_fb(x)+sH(x),\\
+A_{\rm aug}(n)&=L_{g_n}L_fb(x)+sL_{g_n}H(x),\\
+A_{\rm aug}(n)-A_{\rm orig}(n)&=sL_{g_n}L_{g_s}b(x).
+\end{aligned}
+$$
+
+[乘积法则](TheoremIndex.md#ihocbf-023)表明，保持辅助状态不变仍须对 $H$ 关于原状态的依赖求导。给定 $s$，两系数[相等当且仅当](TheoremIndex.md#ihocbf-024) $s=0$ 或该方向的混合导数为零。若要求在一个含非零值的辅助集合上处处相等，[混合导数必须为零且这也足够](TheoremIndex.md#ihocbf-025)。要比较整行，须量化所有直达方向。
+
+**递推与余项。** 使用同一扩展的二阶主链，在其起始时刻以后的任一时刻（含起点），[递推行](TheoremIndex.md#ihocbf-026)等于上述增广行。固定时间、状态与 $\nu$，将实际末级值记为 $R_2(n)$。对照值取 $R_2(0)+A_{\rm orig}(n)$，只替换直达系数。由[末级值差公式](TheoremIndex.md#ihocbf-027)，两值之差恰为修正项。这里的零输入用于计算仿射截距，即便零不在允许域内也可计算。
+
+- 若其余项总和可以依赖 $n$，就能把修正项并入其中。此时须合并全部含 $n$ 的贡献才能读出直达系数。
+- 若要求存在与 $n$ 无关的实数 $r$ 使 $R_2(n)=r+A_{\rm orig}(n)$，则修正项须在所选的[非空决策域内恒定](TheoremIndex.md#ihocbf-028)，且此条件充分。域含零时，常数只能是零。在[整个决策空间](TheoremIndex.md#ihocbf-029)上，这要求每个方向的修正项都为零。
+- [常系数正例](../Tests/DirectCoefficient.lean#L62)取 $\dot q=p+s$、$\dot p=n$、$\dot s=\nu$、$b=q$。此时 $H=1$，实际值与对照值对任一决策相等。[联合决策判据](../Tests/DirectCoefficient.lean#L67)也相同。短通道系数恒定只是充分条件。
+
+### 反例四十八 · 同一决策得到相反的主行判定
+
+[状态相关模型](../Examples/ShortChannel.lean#L40)取 $\dot q=p+h(p)s$、$\dot p=n$、$\dot s=\nu$、$b=q$，其中 $h(p)=1+p+p^2\ge 3/4$。原通道的[相对阶](../Examples/ShortChannel.lean#L91)为 $(2,1)$。用单位增益，$\psi_1=p+h(p)s+q$，从增广动力学得到[实际末级值](../Examples/ShortChannel.lean#L161)
+
+$$
+R_2(n,\nu)=[1+s(1+2p)]n+h(p)\nu+2[p+h(p)s]+q.
+$$
+
+取 $q=p=0$、$s=1/2$。此时 $b=0$，$\psi_1=1/2$，[主交集与物理界成立](../Tests/Counterexamples/DirectCoefficient.lean#L50)。取 $\nu=0$，它属于[辅助允许区间](../Examples/ShortChannel.lean#L74) $[-1/2,1/2]$，直达输入 $n$ 无界。
+
+| 计算方式 | 对 $n$ 的系数 | $n=0$ | $n=-3/4$ | 判定 |
+| --- | ---: | ---: | ---: | --- |
+| 固定截距，采用原漂移系数 | $1$ | $1$ | $1/4$ | 通过 |
+| 完整增广递推 | $3/2$ | $1$ | $-1/8$ | 拒绝 |
+
+[相反判定](../Tests/Counterexamples/DirectCoefficient.lean#L75)针对同一个允许决策。即便只要求匹配 $n=0$ 和 $n=-3/4$ 两点，也[不存在统一的独立余项](../Tests/Counterexamples/DirectCoefficient.lean#L91)。在该状态，两种行只用 $\nu=0$ 就能取到任意实数，所以式 (3.19) 的两个[上确界均为正无穷](../Tests/Counterexamples/DirectCoefficient.lean#L110)。此例没有证明全局联合可行或发生安全失效。一般阶继续采用完整增广递推。
 
 <a id="ihocbf-box"></a>
 

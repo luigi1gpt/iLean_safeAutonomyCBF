@@ -308,3 +308,19 @@ v0.3.0-dev	HSD-008	add	SafeAutonomyCBF.SampledData.IsHeldExecution.solution_hold
 v0.3.0-dev	HSD-009	add	SafeAutonomyCBF.SampledData.IsHeldExecution.safe_of_ihocbf	3639264895691247886	iHOCBF 主链与辅助链联合采样间安全
 v0.3.0-dev	HSD-010	add	SafeAutonomyCBF.SampledData.IsHeldExecution.safe_of_ihocbf_margin	2797469468090097707	主行与双侧辅助行分别预留裕度
 v0.3.0-dev	HSD-011	add	SafeAutonomyCBF.SampledData.IsHeldExecution.project_safe	5789691830393513834	增广保持执行的输出安全与原输入合法性
+v0.3.0-dev	IHOCBF-015	add	SafeAutonomyCBF.IntegralExtension.directRow_eq	15224085838329361561	增广直达系数的自治与时变表示
+v0.3.0-dev	IHOCBF-016	add	SafeAutonomyCBF.IntegralExtension.PreservesDirectChannels.reconstruct_add	3007581084463577201	直达决策沿提升方向的重构增量
+v0.3.0-dev	IHOCBF-017	add	SafeAutonomyCBF.IntegralExtension.PreservesDirectChannels.channelDegree	2585333070753647869	每个保留方向的增广相对阶
+v0.3.0-dev	IHOCBF-018	add	SafeAutonomyCBF.IntegralExtension.PreservesDirectChannels.recursive_ne_zero_iff	15048549318666077374	保留方向在递推末层首次出现
+v0.3.0-dev	IHOCBF-019	add	SafeAutonomyCBF.IntegralExtension.PreservesDirectChannels.value_ne	1871502155984013131	不同直达扰动产生不同末级值
+v0.3.0-dev	IHOCBF-020	add	SafeAutonomyCBF.IntegralExtension.PreservesDirectChannels.exists_domain_variation	8977569390599756235	允许域内的直达变化
+v0.3.0-dev	IHOCBF-021	add	SafeAutonomyCBF.ControlAffineSystem.IsChannelPreservingIHOCBF.toIsIHOCBF	11497305909120301872	保留直达通道的加强版蕴含通用定义
+v0.3.0-dev	IHOCBF-022	add	SafeAutonomyCBF.IntegralExtension.lieF_integralOutput	4855305851065475407	增广漂移对原输出的一次作用
+v0.3.0-dev	IHOCBF-023	add	SafeAutonomyCBF.IntegralExtension.augmentedDirect_eq	1598557120328174803	二阶直达系数的混合导数修正
+v0.3.0-dev	IHOCBF-024	add	SafeAutonomyCBF.IntegralExtension.augmentedDirect_eq_original_iff	13683672257469280561	给定状态与方向的系数相等判据
+v0.3.0-dev	IHOCBF-025	add	SafeAutonomyCBF.IntegralExtension.augmentedDirect_eq_original_on_iff	13665905874763898485	辅助状态集合上的系数相等判据
+v0.3.0-dev	IHOCBF-026	add	SafeAutonomyCBF.IntegralExtension.recursiveDirect_eq	12158710964306721609	二阶递推直达行与增广漂移行一致
+v0.3.0-dev	IHOCBF-027	add	SafeAutonomyCBF.IntegralExtension.value_sub_originalDirectValue	4574173381744403730	固定同一决策的二阶末级值差
+v0.3.0-dev	IHOCBF-028	add	SafeAutonomyCBF.IntegralExtension.exists_directIndependentOn_iff	9103885080481714032	受限决策域内存在独立余项的判据
+v0.3.0-dev	IHOCBF-029	add	SafeAutonomyCBF.IntegralExtension.exists_directIndependent_iff	11852401255887557526	全决策空间中存在独立余项的判据
+v0.3.0-dev	IHOCBF-030	add	SafeAutonomyCBF.IntegralExtension.value_eq_of_shortGain_const	8608451549448223974	短通道系数恒定时的末级值一致性
