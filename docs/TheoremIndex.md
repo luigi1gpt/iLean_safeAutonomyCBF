@@ -12,6 +12,9 @@
 | 式 (3.7) 在每条解上都成立，仍然可能越界吗 | [全称条件 HOCBF-038](#hocbf-038) · [定位两行分歧 HOCBF-039](#hocbf-039) · [反例五十](Assumptions.md#all-solutions-50) |
 | 已有解安全能否保证持续运行 | [同初值安全解 INV-025](#inv-025) · [终点延拓 DYN-016](#dyn-016) · [统一 Lipschitz 条件 DYN-018](#dyn-018) · [反例四十九](Assumptions.md#finite-escape-49) |
 | 如何建立高阶逐点 QP | [软行 HQP-004](#hqp-004) · [HOCBF HQP-005](#hqp-005) · [iHOCBF HQP-008](#hqp-008) · [输入重构 HQP-010](#hqp-010) |
+| 标量跟踪 QP 能否直接写出解 | [区间投影 OPT-014](#opt-014) · [正罚权下的唯一决策 OPT-015](#opt-015) · [连续与采样反例 54](Assumptions.md#held-comparison-54) |
+| 机器人段能量最优时，保持的决策能一直满足硬约束吗 | [反例 45 的代价对照](Assumptions.md#robot-objective) · [反例 55 的保持段核验](Chapter3Coverage.md#robot-effort-55) · [直行可行区间](../Tests/Counterexamples/RobotEffortFeasibility.lean#L72) |
+| 哪些条件保证机器人始终直行且无法安全到达目标 | [普通模型](../Examples/RobotSampled.lean#L125) · [增广模型](../Examples/RobotSampled.lean#L135) · [打破对称的正例](../Tests/RobotTurn.lean#L52) · [条件与范围](Chapter3Coverage.md#robot-symmetry) |
 | 何时是有限二次规划及何时有唯一解 | [有限行 HQP-013](#hqp-013) · [存在 HQP-017](#hqp-017) · [严格凸 HQP-020](#hqp-020) · [唯一 HQP-021](#hqp-021) |
 | 如何从高阶交集得到输出安全 | [正阶 HOCBF-041](#hocbf-041) · [整段 HOCBF-042](#hocbf-042) · [半轴 HOCBF-043](#hocbf-043) · [零阶反例](Assumptions.md#zero-order-52) |
 | 某个时刻确实有控制在执行吗 | [唯一活动段 SD-026](#sd-026) · [延拓无关性 SD-028](#sd-028) · [切换点 HSD-013](#hsd-013) · [带覆盖投影 HSD-014](#hsd-014) |
@@ -1160,6 +1163,34 @@ import ILeanSafeAutonomyCBF
 | 数学结论 | 加上 $p\delta^2$ 后的联合目标仍满足 `IsQuadraticObjective`。 |
 | Lean 声明 | [`SafeAutonomyCBF.PointProblem.quadratic_cost`](../ILeanSafeAutonomyCBF/Optimization/QuadraticProgram.lean#L158) |
 | 适用限制 | 二次表示本身没有给出正定性或凸性。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="opt-014"></a>
+
+### OPT-014 · 标量区间投影给出零松弛最优解
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | An optimal zero-slack pair by projection onto a scalar interval |
+| 来源 | 第 3.5 节的项目补充，提炼自[反例 54 的逐点优化](Chapter3Coverage.md#held-comparison-54) |
+| 数学假设 | `PointProblem ℝ` 的硬输入集为 $[l,h]$，$l\le h$，硬可行输入上的代价为 $(u-r)^2$，结构已要求松弛罚权非负。令 $p=\max(l,\min(h,r))$，软行残差在 $p$ 处非正。 |
+| 数学结论 | 完整决策 $(p,0)$ 是全局最优解。 |
+| Lean 声明 | [`SafeAutonomyCBF.PointProblem.isOptimal_project_Icc`](../ILeanSafeAutonomyCBF/Optimization/ScalarInterval.lean#L40) |
+| 适用限制 | 只需检查投影点的残差。零罚权时最优松弛量可能不唯一，见[测试](../Tests/ScalarInterval.lean#L40)。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="opt-015"></a>
+
+### OPT-015 · 正罚权下标量区间最优决策的充要条件
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Exact scalar interval optimizer with a positive slack penalty |
+| 来源 | 第 3.5 节的项目补充，提炼自[反例 54 的逐点优化](Chapter3Coverage.md#held-comparison-54) |
+| 数学假设 | 硬输入集为 $[l,h]$，硬可行输入上的代价为 $(u-r)^2$，松弛罚权严格为正，$p=\max(l,\min(h,r))$ 处的软行残差非正。无需预设 $l\le h$。 |
+| 数学结论 | 决策 $z$ 最优当且仅当 $l\le h$ 且 $z=(p,0)$。非空区间的最优决策唯一。 |
+| Lean 声明 | [`SafeAutonomyCBF.PointProblem.isOptimal_iff_project_Icc`](../ILeanSafeAutonomyCBF/Optimization/ScalarInterval.lean#L59) |
+| 适用限制 | 这是单个时刻的最优性判据。对照[反例 54](Assumptions.md#held-comparison-54)，采样后沿整段是否满足约束须另证。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
 ## CBF 与 CLF 的逐点优化

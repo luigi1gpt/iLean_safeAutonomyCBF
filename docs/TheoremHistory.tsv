@@ -364,3 +364,5 @@ v0.3.0-dev	SD-028	add	SafeAutonomyCBF.SampledData.Schedule.covers_iff_stitch_eqO
 v0.3.0-dev	HSD-012	add	SafeAutonomyCBF.SampledData.IsHeldExecution.solution_project_on	11845475889021830301	覆盖时刻所在活动段的两条投影方程
 v0.3.0-dev	HSD-013	add	SafeAutonomyCBF.SampledData.IsHeldExecution.project_at_switch	1941672981391899466	切换时用旧段末状态和新决策重构输入
 v0.3.0-dev	HSD-014	add	SafeAutonomyCBF.SampledData.IsHeldExecution.project_safe_on	4340943578656084069	带时间覆盖的增广执行安全投影
+v0.3.0-dev	OPT-014	add	SafeAutonomyCBF.PointProblem.isOptimal_project_Icc	13364084180378020564	标量区间投影给出零松弛最优解
+v0.3.0-dev	OPT-015	add	SafeAutonomyCBF.PointProblem.isOptimal_iff_project_Icc	9405682573811751692	正罚权下标量区间最优决策的充要条件

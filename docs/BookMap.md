@@ -169,12 +169,12 @@
 | 3 | HOCBF-QP | [普通逐点问题](TheoremIndex.md#hqp-005)组合实际末级行、额外硬行和可松弛行。 |
 | 4 | iHOCBF-QP | [增广逐点问题](TheoremIndex.md#hqp-008)包括所有双侧辅助行。[反例四十六](../Tests/Counterexamples/HOCBFQP.lean#L23)说明遗漏上界会放行错误决策。 |
 | 5 | QP 表示及最优性 | [通用接口测试](../Tests/HOCBFQP.lean)与[机器人紧性和严格凸性](../Examples/RobotAttainment.lean)检验最优解的存在和唯一性。 |
-| 6 | 目标一致性 | [精确积分](../Examples/RobotCost.lean#L65)与[反例四十五](../Tests/Counterexamples/RobotObjective.lean#L62)比较三种输入代价，另证[终端罚项改变轨迹优劣](../Tests/Counterexamples/RobotObjective.lean#L191)。 |
+| 6 | 目标一致性 | [精确积分](../Examples/RobotCost.lean#L65)与[反例四十五](../Tests/Counterexamples/RobotObjective.lean#L62)比较三种输入代价，另证[终端罚项改变轨迹优劣](../Tests/Counterexamples/RobotObjective.lean#L191)。[反例五十五](Chapter3Coverage.md#ce-55)检验首点取优后的整段硬约束。 |
 | 7 | 保持与投影 | [增广保持的原系统方程](TheoremIndex.md#hsd-008)使用实时辅助状态。力变化率恒定时，实际力为斜坡。 |
-| 8 | 采样最优性的局限 | [反例四十四](../Tests/Counterexamples/HeldHOCBF.lean#L126)验证每个采样点均安全且取优，但首段中点越界。 |
+| 8 | 采样最优性的局限 | [反例四十四](../Tests/Counterexamples/HeldHOCBF.lean#L126)验证每个采样点均安全且取优，但首段中点越界。[反例五十四](../Tests/Counterexamples/HeldComparison.lean#L96)以同一初态、输入盒和反馈补足连续安全对照。 |
 | 9 | 采样间安全 | [主行裕度](TheoremIndex.md#hsd-007)、[辅助行裕度](TheoremIndex.md#hsd-010)和[切换正例](../Tests/HeldSafety.lean#L118)。 |
 | 10 | ACC 回归 | [两种增益的首个最优决策](../Examples/ACCHeldQP.lean#L129)相同，[全段安全](../Examples/ACCHeldQP.lean#L136)另证。 |
-| 11 | 机器人比较 | [切向运动](../Examples/RobotQP.lean#L136)、[零转向条件](../Examples/RobotSteering.lean#L51)、[非零最优转向](../Tests/Robot.lean#L113)、[首段避障](../Examples/RobotHold.lean#L114)及[物理界](../Examples/RobotLimits.lean)。 |
+| 11 | 机器人比较 | [切向运动](../Examples/RobotQP.lean#L136)、[零转向条件](../Examples/RobotSteering.lean#L51)、[非零最优转向](../Tests/Robot.lean#L113)、[跨段对称性与不可达性](Chapter3Coverage.md#robot-symmetry)、[首段避障](../Examples/RobotHold.lean#L114)及[物理界](../Examples/RobotLimits.lean)。 |
 | 12 | 工程验收 | [入库索引](TheoremIndex.md#hqp-001)、[声明历史](TheoremHistory.tsv)、[下游调用](LibraryUsage.md#hocbf-qp)及全库验证。 |
 
 **第 3.5 节阶段复验**　以 `v0.2.0` 为稳定基线，从 `9400523` 增量开发。分别以这两个提交为历史基线，全库测试通过。公理审查覆盖 158 个模块、3,343 项声明（含自动生成项）。309 条公开定理与引理通过索引、总入口和编号历史核查。主库含入口 68 个模块、示例 23 个、测试 67 个全部通过 Lean 内核重放。独立下游水箱工程构建及重放通过，高阶 QP 调用示例在本地和下游通过严格编译。
@@ -194,6 +194,12 @@
 **式 (3.15)、(3.17)–(3.19) 和定理 3.3 的补充验收 · P2-03**　[辅助状态有界性](Chapter3Coverage.md#auxiliary-boundedness)登记 DYN-019 至 DYN-022、IHOCBF-033 至 IHOCBF-041。验证[二阶初值正例](../Tests/AuxiliaryInitial.lean#L104)和[反例 51](Assumptions.md#unbounded-51)。分别给出[有界次水平集与闭盒连续重构](Assumptions.md#auxiliary-boundedness)的充分条件，并在[原增广解](../Tests/AuxiliaryBoundedness.lean#L142)上验证物理坐标和完整辅助状态的两条推论。见[验收记录](Chapter3Remediation.md#p2-03-evidence)。
 
 **式 (3.3)–(3.4)、定理 3.2–3.3 与第 3.5 节的补充验收 · P2-04**　[正阶输出与执行投影](Chapter3Coverage.md#covered-projection)登记 HOCBF-040 至 HOCBF-043、SD-025 至 SD-028 和 HSD-012 至 HSD-014。证明[正阶交集的输出推论](../ILeanSafeAutonomyCBF/HOCBF/OutputSafety.lean#L39)、[时间覆盖的两个等价刻画](../ILeanSafeAutonomyCBF/SampledData/Coverage.lean#L39)及[带覆盖的增广投影](../ILeanSafeAutonomyCBF/Synthesis/HeldProjection.lean#L53)。核查[零阶反例 52](Assumptions.md#zero-order-52)、[有限时间累积反例 53](Assumptions.md#accumulation-53)及[切换点正例](../Tests/HeldProjection.lean#L45)。见[验收记录](Chapter3Remediation.md#p2-04-evidence)。
+
+**第 3.5 节采样执行的补充验收 · P2-05**　[标量区间投影与连续更新对照](Chapter3Coverage.md#held-comparison-54)登记 OPT-014、OPT-015。保留反例 44，证明其[原初态不可安全制动](../Tests/Counterexamples/HeldBraking.lean#L60)。[反例 54](Assumptions.md#held-comparison-54)比较同一新初态下连续求值与零阶保持的结果，分别验证[连续闭环唯一性](../Tests/Counterexamples/HeldComparisonLaw.lean#L56)、[逐次决策最优性](../Tests/Counterexamples/HeldComparison.lean#L78)与[精确越界区间](../Tests/Counterexamples/HeldComparisonSampled.lean#L126)。见[验收记录](Chapter3Remediation.md#p2-05-evidence)。
+
+**第 3.5 节机器人段代价的补充验收 · P2-06**　[反例 55](Assumptions.md#robot-effort-55)沿用反例 45 的初始推力 $1$ N 和中性软行。对同一段能量，初始 QP 唯一取 $\nu=-2$，要求整段直行保持满足全部硬约束时[唯一取 $\nu=-420/241$](../Tests/Counterexamples/RobotEffortFeasibility.lean#L96)。见[原书覆盖表](Chapter3Coverage.md#robot-effort-55)与[验收记录](Chapter3Remediation.md#p2-06-evidence)。
+
+**第 3.5 节机器人转向的补充验收 · P2-07**　[对称性保持与目标不可达](Assumptions.md#robot-symmetry)将图 3.2–3.3 的相关判断限定到给定的目标、软行、初态及执行条件。核实[两套模型的采样保持](../Examples/RobotSampled.lean#L106)、[连续安全时的几何界](../Examples/RobotReachability.lean#L50)和[转向请求下的首段正例](../Tests/RobotTurn.lean#L106)。[三项联合验收](Chapter3Remediation.md#p2-sampling-checkpoint)不改变原书路线计数。
 
 ## 第 4–7 章 · 可行性、学习与不确定性
 

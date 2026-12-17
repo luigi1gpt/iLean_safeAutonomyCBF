@@ -2,7 +2,7 @@
 
 ## 未发布
 
-以 `v0.2.0` 为稳定基线，开发工作区累计新增 33 个专题模块、210 条公开定理与引理及 23 个编号反例。保留第 2 章的接口、工具链与版本标签。
+以 `v0.2.0` 为稳定基线，开发工作区累计新增 34 个专题模块、212 条公开定理与引理及 25 个编号反例。保留第 2 章的接口、工具链与版本标签。
 
 ### 第 3 章 · 只读审查与整改
 
@@ -14,6 +14,9 @@
 - [P2-02](docs/Chapter3Remediation.md#p2-02-evidence) 保留反例 37，证明原模型无法覆盖所有合格起点解。新增[全称条件与两条公开定理](docs/Chapter3Coverage.md#book-inputs-from) HOCBF-038、HOCBF-039。[反例 50](docs/Assumptions.md#all-solutions-50)只改漂移，在全状态满足印刷式 (3.7) 的情况下验证一族解越界，同时核查沿解比较条件。
 - [P2-03](docs/Chapter3Remediation.md#p2-03-evidence) 区分物理盒保持、逐坐标有界和完整辅助状态有界。新增 [DYN-019 至 DYN-022、IHOCBF-033 至 IHOCBF-041](docs/Chapter3Coverage.md#auxiliary-boundedness)。对照[反例 42 的高阶初值正例](Tests/AuxiliaryInitial.lean#L104)与[反例 51](docs/Assumptions.md#unbounded-51)，给出配对线性增益下的闭盒连续重构条件和独立的次水平集判据。
 - [P2-04](docs/Chapter3Remediation.md#p2-04-evidence) 新增[正阶输出提取、时间覆盖判据与带覆盖的执行投影](docs/Chapter3Coverage.md#covered-projection)，登记 HOCBF-040 至 HOCBF-043、SD-025 至 SD-028 和 HSD-012 至 HSD-014。验证[零阶反例 52](docs/Assumptions.md#zero-order-52)、[有限时间累积反例 53](docs/Assumptions.md#accumulation-53)及[切换时刻的状态与输入](Tests/HeldProjection.lean#L45)。保留既有交集及投影接口。
+- [P2-05](docs/Chapter3Remediation.md#p2-05-evidence) 在 `b5776f4` 基础上证明[反例 44 原初态的制动界](Tests/Counterexamples/HeldBraking.lean#L60)。新增[标量区间投影定理](docs/Chapter3Coverage.md#held-comparison-54) OPT-014、OPT-015，独立登记[反例 54](Tests/Counterexamples/HeldComparison.lean#L96)。同一初态、输入盒和 QP 下，连续最优反馈安全，周期 0.1 秒的采样保持执行在两次采样之间越界。已验证精确越界区间及整域可行性限制。
+- [P2-06](docs/Chapter3Remediation.md#p2-06-evidence) 保留反例 45，独立登记[反例 55](Tests/Counterexamples/RobotEffort.lean#L90)。证明初始 QP 的唯一最优决策在保持期间立即违反速度下界障碍行，而物理速度仍合规，同一状态仍有可行决策。给出该直行族的[整段可行区间与最小能量决策](docs/Assumptions.md#robot-effort-55)。新增 5 个测试模块，主库接口不变。
+- [P2-07](docs/Chapter3Remediation.md#p2-07-evidence) 对普通和增广机器人证明[跨采样段对称性及连续避障条件下的目标不可达性](Examples/RobotSampled.lean#L106)，并给出[改变软行后的最优转向](Tests/RobotTurn.lean#L52)及真实首段解。新增 3 个示例和 2 个测试模块。见 [P2-05 至 P2-07 联合验收](docs/Chapter3Remediation.md#p2-sampling-checkpoint)。
 
 ### 第 3 章 · 第 3.5 节高阶 QP 与机器人控制
 

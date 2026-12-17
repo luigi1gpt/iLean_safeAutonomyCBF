@@ -1,6 +1,6 @@
 # 第 3 章原书覆盖表
 
-[项目首页](../README.md#chapter3-review) · [整改清单](Chapter3Remediation.md) · [直达通道](#direct-channels) · [直达系数](#direct-coefficient) · [路线第 8 项](BookMap.md#step-8) · [定理索引](TheoremIndex.md) · [公式](#formulas) · [定义](#definitions) · [定理](#theorems) · [式 (3.7) 的全称条件](#book-inputs-from) · [存在与延拓](#continuation) · [辅助状态有界性](#auxiliary-boundedness) · [正阶输出与执行投影](#covered-projection) · [式 (3.19) 的量词](#quantifiers) · [例与注记](#examples) · [图示](#figures) · [反例](#limits)
+[项目首页](../README.md#chapter3-review) · [整改清单](Chapter3Remediation.md) · [直达通道](#direct-channels) · [直达系数](#direct-coefficient) · [路线第 8 项](BookMap.md#step-8) · [定理索引](TheoremIndex.md) · [公式](#formulas) · [定义](#definitions) · [定理](#theorems) · [式 (3.7) 的全称条件](#book-inputs-from) · [存在与延拓](#continuation) · [辅助状态有界性](#auxiliary-boundedness) · [正阶输出与执行投影](#covered-projection) · [连续与采样对照](#held-comparison-54) · [机器人段能量与硬约束](#robot-effort-55) · [跨段转向与不可达性](#robot-symmetry) · [式 (3.19) 的量词](#quantifiers) · [例与注记](#examples) · [图示](#figures) · [反例](#limits)
 
 **路线已完成 7 / 7 项。** 本表另按原书编号登记 21 个公式、5 个定义、3 个定理、4 个例、4 条注记和 3 幅图，共 40 个查阅入口。一个定义可以复用多条公式，一幅图也可能仅有局部数学证据。登记数不折算成证明完成率。
 
@@ -195,10 +195,10 @@
 | <a id="ocp"></a>高阶 OCP | 22 / 39 | 扩展 · E | 例 3.2 后提出将 (2.20) 中的一阶行替换为 (3.8)。[一阶 OCP](../ILeanSafeAutonomyCBF/OptimalControl/CBF.lean#L26)及 [HQP-003](TheoremIndex.md#hqp-003)、[HQP-005](TheoremIndex.md#hqp-005) 的高阶逐点行可供复用。尚无一般高阶有限时域转换、全程可行性等价或最优性证明。 |
 | <a id="acc-tracking"></a>ACC 跟踪 | 23 / 40 | 示例 · B | [平方输入积分](../Examples/ACCTracking.lean#L111)和[速度跟踪量](../Examples/ACCTracking.lean#L53)分别对应 $J=\int u^2dt$、$V=(v-24)^2$。$V$ 不约束整个状态。若半轴安全且速度有极限，[极限不超过前车速度](../Examples/ACCTracking.lean#L120)。未给原 OCP 最优解。 |
 | <a id="acc-inputs"></a>ACC 输入 | 23 / 40 | 示例 · B | $v_p=13.89$，初态 $(v,z)=(20,100)$，$\delta=10$，输入盒 $[-3.924,3.924]$。[CON-016](TheoremIndex.md#con-016)、[CON-017](TheoremIndex.md#con-017)、[CON-018](TheoremIndex.md#con-018) 对应[线性](../Examples/ACCFeasibility.lean#L81)与[二次](../Examples/ACCFeasibility.lean#L105)上界。对 $u\le B$，存在可行输入当且仅当 $u_-\le\min(u_+,B)$。 |
-| <a id="robot-objective"></a>机器人目标 | 28 / 45 | 示例 · B | [实际目标](../Examples/RobotCost.lean#L28)为 $\int(w^2+s^2)dt+p\lVert x_p(t_f)-X\rVert_2$，书中 $p>0$，终端距离未平方。[精确段能量](../Examples/RobotCost.lean#L65)对变化中的推力积分。[反例 45](#ce-45) 否定若干目标的自动等价。 |
+| <a id="robot-objective"></a>机器人目标 | 28 / 45 | 示例 · B | [实际目标](../Examples/RobotCost.lean#L28)为 $\int(w^2+s^2)dt+p\lVert x_p(t_f)-X\rVert_2$，书中 $p>0$，终端距离未平方。[精确段能量](../Examples/RobotCost.lean#L65)对变化中的推力积分。[反例 45](#ce-45) 否定若干目标的自动等价。[反例 55](#ce-55)将唯一段能量最优决策代回实际动力学。 |
 | <a id="robot-limits"></a>机器人约束 | 28 / 45 | 示例 · B | [参数](../Examples/Robot.lean#L22)取 $M=1650$，$0\le v\le5$，$\lvert\phi\rvert\le0.6981$，$\lvert w\rvert\le0.3491$，$\lvert s\rvert\le3M$。核对[普通行](../Examples/RobotQP.lean#L72)、[积分行](../Examples/RobotQP.lean#L85)和[沿解物理界](../Examples/RobotLimits.lean#L82)。积分模型另需初始推力界及 $0\le v+s/M\le5$。 |
 | <a id="qp"></a>逐点取优 | 28–29 / 45–46 | 核心 · B | [HQP-008](TheoremIndex.md#hqp-008) 保留辅助硬行。[HQP-013](TheoremIndex.md#hqp-013) 给 QP 表示条件。[HQP-017](TheoremIndex.md#hqp-017)、[HQP-021](TheoremIndex.md#hqp-021) 在非空紧硬可行集、连续代价等前提下处理取优，唯一性另需凸性、严格凸性与正罚权。未给反馈正则性或下一步可行性。 |
-| <a id="sampling"></a>采样执行 | 23、28 / 40、45 | 核心 · B | 项目补充的 [HSD-007](TheoremIndex.md#hsd-007)、[HSD-010](TheoremIndex.md#hsd-010) 从各段的独立下降界和余量推出拼接交集保持。[HSD-008](TheoremIndex.md#hsd-008) 在半开段用实时辅助状态投影动力学。[HSD-011](TheoremIndex.md#hsd-011) 从正阶及联合交集提取输出安全和输入合法性。[带覆盖的投影](#covered-projection)同时确定执行段。 |
+| <a id="sampling"></a>采样执行 | 23、28 / 40、45 | 核心 · B | 项目补充的 [HSD-007](TheoremIndex.md#hsd-007)、[HSD-010](TheoremIndex.md#hsd-010) 从各段的独立下降界和余量推出拼接交集保持。[HSD-008](TheoremIndex.md#hsd-008) 在半开段用实时辅助状态投影动力学。[HSD-011](TheoremIndex.md#hsd-011) 从正阶及联合交集提取输出安全和输入合法性。[带覆盖的投影](#covered-projection)同时确定执行段。逐采样点最优的限制见[反例 54](#held-comparison-54)。 |
 
 书页 23、25 提到的 (2.5) 按上下文分别具体化为 (3.1)、(3.12)。书页 23 的前车常速记为 $v_p$。书页 28 对角速度下限的符号说明和数值不一致，[算例](../Examples/Robot.lean#L49)采用负下限。第 3.3 节及第 3.5 节的参数选取见 [ACC](Assumptions.md#acc)与[机器人条件](Assumptions.md#hocbf-qp)。
 
@@ -214,6 +214,45 @@
 | 读数是否来自实际段 | [SD-025](TheoremIndex.md#sd-025) 给出活动段，[SD-026](TheoremIndex.md#sd-026) 证明闭段覆盖等价于逐时存在唯一半开段。[SD-027](TheoremIndex.md#sd-027) 排除段外延拓影响，[SD-028](TheoremIndex.md#sd-028) 给出标量情形的逆向判据。 | [反例 53](#ce-53) 精确覆盖 $[0,1)$，遗漏累积时刻。 |
 | 怎样投影增广执行 | [HSD-012](TheoremIndex.md#hsd-012) 给出覆盖时刻所在段的两条方程，[HSD-013](TheoremIndex.md#hsd-013) 在切换时结合旧段末状态与新决策。[HSD-014](TheoremIndex.md#hsd-014) 同时返回活动段、输出安全和原输入合法性。 | [混合通道正例](../Tests/HeldProjection.lean#L39) 在整条半轴上投影，[切换检验](../Tests/HeldProjection.lean#L45)核对实时辅助状态。 |
 
+<a id="held-comparison-54"></a>
+
+### 采样执行补充 · 同一初态、输入盒与最优反馈
+
+[审查报告](第3章_HOCBF理论库只读审查报告_763f844.pdf)第 23 页的候选对照已登记为[反例 54](#ce-54)。这是针对第 3.5 节采样实施的补充。双积分器沿用反例 44 的模型，原书的机器人模型另见[应用表](#applications)。
+
+| 检验环节 | 数学条件与 Lean 证据 |
+| --- | --- |
+| 初态的选择 | [制动界](../Tests/Counterexamples/HeldBraking.lean#L34)排除原初态下的安全连续对照。将其两个分量减半，两种执行均从 $(7/12800,-1/40)$ 出发。 |
+| 最优反馈的一致性 | [OPT-014](TheoremIndex.md#opt-014) 与 [OPT-015](TheoremIndex.md#opt-015) 分别给出标量区间上的投影最优性和正罚权唯一性。[同一 QP](../Tests/Counterexamples/HeldComparison.lean#L40) 可行时最优控制为 $\max(0,-160v-6400q)$，松弛量为零。 |
+| 连续执行 | [唯一闭环解](../Tests/Counterexamples/HeldComparisonLaw.lean#L56)全程满足两层严格不等式与末级等式，控制输入[峰值](../Tests/Counterexamples/HeldComparisonFlow.lean#L47)为 $\frac32 e^{-2/3}<1$。 |
+| 离散更新 | [同一反馈](../Tests/Counterexamples/HeldComparison.lean#L75)的所有采样决策均唯一最优。[段内可行性](../Tests/Counterexamples/HeldComparison.lean#L84)在 $1/80$ 秒已失效。最低位置和精确开区间见[详细推导](Assumptions.md#held-comparison-54)。 |
+| 量词范围 | 该对照检验特定初态、增益和采样周期。交集内另有[末级最大值为负的状态](../Tests/Counterexamples/HeldBraking.lean#L96)，不足以宣称整域有界输入可行。 |
+
+<a id="robot-effort-55"></a>
+
+### 机器人首段的目标与约束（P2-06）
+
+[审查报告](第3章_HOCBF理论库只读审查报告_763f844.pdf)第 21 页的候选已单独登记为[反例 55](#ce-55)。本试验使用第 3.5 节[机器人参数](#robot-limits)与反例 45 的第一个起点。初始推力 $1$ N、中性软行及直行保持是项目设定，未复现原书图示控制器。
+
+| 核验 | 数学条件与 Lean 证据 |
+| --- | --- |
+| 初始 QP | [原可行域](../Tests/Counterexamples/RobotEffortFeasibility.lean#L45)对 $w=0$ 给出 $-2\le\nu\le4949$。精确运行能量加单位松弛平方罚的[唯一最优解](../Tests/Counterexamples/RobotEffort.lean#L25)为 $(0,-2,0)$。 |
+| 实际保持 | [轨迹](../Tests/Counterexamples/RobotEffortFlow.lean#L23)满足增广和物理动力学。速度、转向、推力、障碍净距和低阶条件[独立验证](../Tests/Counterexamples/RobotEffortRows.lean#L29)。保持的决策在 $(0,1/10]$ 仅违反速度下界行。同一状态的[零变化率决策](../Tests/Counterexamples/RobotEffort.lean#L71)仍可行。 |
+| 补充条件 | 对全部直行常值变化率，[整段硬约束](../Tests/Counterexamples/RobotEffortFeasibility.lean#L72)等价于 $-420/241\le\nu\le49490/11$。区间左端是同一段能量在该族上的[唯一最小点](../Tests/Counterexamples/RobotEffortFeasibility.lean#L96)。[推导和上界对照](Assumptions.md#robot-effort-55)说明单条速度判据的局限。 |
+
+<a id="robot-symmetry"></a>
+
+### 机器人跨段转向与目标不可达性（P2-07）
+
+[审查报告](第3章_HOCBF理论库只读审查报告_763f844.pdf)第 22 页对应原书第 3.5 节的[机器人约束](#robot-limits)及[图 3.2–3.3](#figures)。以下条件版属于示例 B。它将原书对仿真结果的解释限定到可核验的条件，未添加原书定理编号。
+
+| 环节 | 数学条件与 Lean 证据 |
+| --- | --- |
+| 采样点 | [对称状态](../Examples/RobotSymmetry.lean#L24)使增广转向系数 $vK$ 为零。状态避开圆心、软行与 $w$ 无关、非零转向严格增费且实际施加最优解时，两套 QP 都给出 $w=0$。 |
+| 跨段 | [普通执行](../Examples/RobotSampled.lean#L106)保持驱动力，[增广执行](../Examples/RobotSampled.lean#L115)保持推力变化率。初始 $Y=\theta=\phi=0$ 时，全部闭段均保持该条件。拼接信号只在[时钟覆盖的时间](../Examples/RobotSampled.lean#L50)上读取。 |
+| 几何界 | 从 $(5,15)$ 连续运动并在每一段避开圆障碍时，[两模型](../Examples/RobotSampled.lean#L125)均有 $x\le35$、目标距离至少 30 米。结论不要求也不推出最终停车。 |
+| 非零转向正例 | [中性行和转向请求](../Tests/RobotTurn.lean#L52)给出不同的唯一最优解。第二种选择下，[首段原地旋转](../Tests/RobotSampled.lean#L83)安全且保持最优，但没有向目标前进。[数学推导](Assumptions.md#robot-symmetry)另列与反例 55 的联系。 |
+
 <a id="figures"></a>
 
 ## 三幅图的可核验范围
@@ -223,14 +262,14 @@
 | 图号 | 页码 | 读图对象 | 已证的局部结论及差异 |
 | --- | --- | --- | --- |
 | <a id="fig-3-1"></a>图 3.1 | 23 / 40 | ACC 的 $b,\psi_1$ | [线性](../Examples/ACCSafety.lean#L51)和[二次](../Examples/ACCSafety.lean#L63)增益分别取 $1,0.02$。[显式反馈](../Tests/ACCTrajectory.lean#L117)为另选的连续解。[首点最优](../Examples/ACCHeldQP.lean#L129)与[首段安全](../Examples/ACCHeldQP.lean#L136)另取跟踪率和松弛罚权均为 1。该组结果只验证首个 0.1 秒段，未复现 MATLAB 曲线。 |
-| <a id="fig-3-2"></a>图 3.2 | 29 / 46 | 两种避障轨迹 | [机器人设置](../Examples/Robot.lean#L33)将障碍中心按图估为 $(40,15)$，半径 5，另选初始推力 0。[首段净距](../Examples/RobotHold.lean#L114)针对给定运动。未证明全程绕行到达或普通方法必然停车。 |
-| <a id="fig-3-3"></a>图 3.3 | 29 / 46 | (a) 角加速度与 (b) 线加速度 | [零转向条件](../Examples/RobotSteering.lean#L51)另需软行与转向无关、代价严格惩罚转向等条件。[另选软行](../Tests/Robot.lean#L113)可有非零最优转向。[切向比较](../Examples/RobotQP.lean#L136)区分两种硬行。图 (b) 的量为 $s/M$，与 $s$、$\nu=\dot s$ 分开。 |
+| <a id="fig-3-2"></a>图 3.2 | 29 / 46 | 两种避障轨迹 | [机器人设置](../Examples/Robot.lean#L33)将障碍中心按图估为 $(40,15)$，半径 5，另选初始推力 0。[首段净距](../Examples/RobotHold.lean#L114)针对给定运动。[对称性与连续避障](#robot-symmetry)给出条件不可达性，未证明全程绕行到达或普通方法必然停车。 |
+| <a id="fig-3-3"></a>图 3.3 | 29 / 46 | (a) 角加速度与 (b) 线加速度 | [零转向条件](../Examples/RobotSteering.lean#L51)另需软行与转向无关、代价严格惩罚转向等条件。[另选软行](../Tests/RobotTurn.lean#L106)可在整个首段保持非零最优转向。[切向比较](../Examples/RobotQP.lean#L136)区分两种硬行。图 (b) 的量为 $s/M$，与 $s$、$\nu=\dot s$ 分开。 |
 
 <a id="limits"></a>
 
 ## D 类证据与反例的适用范围
 
-反例 31–46 已在审查基线中验证。反例 47–51 分别为 P1-02、P1-03、P2-01、P2-02、P2-03 的新增证据。反例 52、53 对应 P2-04。点击编号可直达声明，另见[假设与反例清单](Assumptions.md#relative-degree)。下表只否定中栏推断，保留右栏限定。
+反例 31–46 已在审查基线中验证。反例 47–51 分别为 P1-02、P1-03、P2-01、P2-02、P2-03 的新增证据。反例 52、53 对应 P2-04，反例 54 对应 P2-05，反例 55 对应 P2-06。点击编号可直达声明，另见[假设与反例清单](Assumptions.md#relative-degree)。下表只否定中栏推断，保留右栏限定。
 
 | 编号 | 被否定的推断 | 见证或限制 |
 | --- | --- | --- |
@@ -247,8 +286,8 @@
 | <a id="ce-41"></a>[41](../Tests/Counterexamples/Unicycle.lean#L57) | (3.14)、(3.20) 印刷行通过就能通过实际行 | 印刷值 $881/3125$，实际值 $-719/3125$。对应轨迹[净距至少为 1](../Tests/Counterexamples/Unicycle.lean#L158)。 |
 | <a id="ce-42"></a>[42](../Tests/Counterexamples/AuxiliaryBounds.lean#L251) | 物理输入严格在盒内足以初始化高阶辅助链 | 下界中间层初值失败，两侧末行通过仍越界。同一反馈的[正例](../Tests/AuxiliaryInitial.lean#L104)补齐全部初值。 |
 | <a id="ce-43"></a>[43](../Tests/Counterexamples/IntegralProjection.lean#L59) | 增广联合不变性自动覆盖全体原安全起点 | 有原安全起点不具备兼容增广初值。 |
-| <a id="ce-44"></a>[44](../Tests/Counterexamples/HeldHOCBF.lean#L126) | 每个采样点安全且最优足以保证段内安全 | 首段中点 $q=-1/6400$。该见证没有单独隔离采样效应。 |
-| <a id="ce-45"></a>[45](../Tests/Counterexamples/RobotObjective.lean#L62) | 冻结推力、变化率与段能量给出相同决策 | 另有[轨迹对照](../Tests/Counterexamples/RobotObjective.lean#L191)否定从逐点最优推出带终端代价的整段最优。 |
+| <a id="ce-44"></a>[44](../Tests/Counterexamples/HeldHOCBF.lean#L126) | 每个采样点安全且最优足以保证段内安全 | 首段中点 $q=-1/6400$。该初态[无法连续避险](../Tests/Counterexamples/HeldBraking.lean#L60)，另见[反例 54](#ce-54)。 |
+| <a id="ce-45"></a>[45](../Tests/Counterexamples/RobotObjective.lean#L62) | 冻结推力、变化率与段能量给出相同决策 | 另有[轨迹对照](../Tests/Counterexamples/RobotObjective.lean#L191)否定从逐点最优推出带终端代价的整段最优。首段硬约束另见[反例 55](#ce-55)。 |
 | <a id="ce-46"></a>[46](../Tests/Counterexamples/HOCBFQP.lean#L23) | 增广主行可以替代辅助行 | $(0,2)$ 通过主行却违反辅助上界，软松弛无法修复。 |
 | <a id="ce-47"></a>[47](../Tests/Counterexamples/DirectChannels.lean#L55) | 通用重构和非零整行保证所有指定直达方向都保留 | [固定扩展](../Tests/Counterexamples/DirectChannels.lean#L35)的末级输入行为 $(1,0,1)$。一维直达决策下[任何扩展都无法同时提升两方向](../Tests/DirectChannels.lean#L18)。见[推导](Assumptions.md#dropped-direct-channel)。 |
 | <a id="ce-48"></a>[48](../Tests/Counterexamples/DirectCoefficient.lean#L75) | 余项独立于直达决策时，保留截距、改用原漂移系数必给出相同判定 | [系数](../Tests/Counterexamples/DirectCoefficient.lean#L43)为 $1$ 与 $3/2$，同一决策得到 $1/4$ 与 $-1/8$，两种[上确界](../Tests/Counterexamples/DirectCoefficient.lean#L110)在该点均为正无穷。 |
@@ -257,6 +296,8 @@
 | <a id="ce-51"></a>[51](../Tests/AuxiliaryBoundedness.lean#L121) | 高阶初值全部合格且物理盒与双侧末级约束全程满足，就能保证整个辅助状态有界 | [二阶系统](../Tests/Counterexamples/AuxiliaryUnbounded.lean#L32)中 $z=1+e^{-t}$、$w=t$。两侧各层均严格为正，物理量保持在 $[1,2]$，内部坐标无界。见[本例的充要条件](Assumptions.md#unbounded-51)。 |
 | <a id="ce-52"></a>[52](../Tests/Counterexamples/ZeroOrder.lean#L62) | 任意自然数阶的交集保持与末级形式行非负足以保证输出安全 | $m=0$ 时 $b=-1$ 而 $R_0=0$。[加强版](../Tests/Counterexamples/ZeroOrder.lean#L79)初始输出严格为正仍越界。两者都不满足正阶证书。 |
 | <a id="ce-53"></a>[53](../Tests/Counterexamples/AccumulatingSchedule.lean#L113) | 严格递增的无限时刻序列必然覆盖有限累积时刻，拼接值必然代表执行 | 时钟 $1-2^{-n}$ 的各有效闭段上状态恒为 1，$t=1$ 时可因段外延拓得到相反符号。未由此推出真实轨迹越界。 |
+| <a id="ce-54"></a>[54](../Tests/Counterexamples/HeldComparison.lean#L96) | 若连续最优反馈从指定初态安全，且同一反馈的每个采样点安全且最优，则零阶保持全程安全 | [同一初态对照](#held-comparison-54)中连续解严格安全，采样解在 $((4-\sqrt2)/80,(4+\sqrt2)/80)$ 上越界。未满足整段末级约束。 |
+| <a id="ce-55"></a>[55](../Tests/Counterexamples/RobotEffort.lean#L90) | 用精确段能量在初始 QP 取优即可保证所选决策全段满足硬约束 | [首段直行试验](#robot-effort-55)中 $\nu=-2$ 唯一最优，速度下界行在所有正时刻失效，物理速度合规，当前 QP 仍可行。 |
 
 <a id="update"></a>
 
