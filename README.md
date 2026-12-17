@@ -1,6 +1,6 @@
 # iLean_safeAutonomyCBF
 
-**[正式版 v0.2.0](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/releases/tag/v0.2.0)** · [版本记录](CHANGELOG.md) · [下游项目引用方法](docs/LibraryUsage.md#public-dependency) · [发布验证记录](docs/Release.md#v0-2-0)
+**[正式版 v0.3.0](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/releases/tag/v0.3.0)** · [版本记录](CHANGELOG.md) · [下游项目引用方法](docs/LibraryUsage.md#public-dependency) · [发布验证记录](docs/Release.md#v0-3-0)
 
 ## 项目定位
 
@@ -12,11 +12,24 @@
 
 <a id="chapter3-review"></a>
 
-## 当前进度 · v0.3.0 发布准备
+## 当前进度 · 第 3 章正式发布
 
-**第 3 章已完成最终复审，`v0.3.0` 尚未正式发布。** [最终复审报告（PDF）](docs/第3章_最终复审与版本发布条件核查_a4645ac.pdf)以 [`a4645ac`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/a4645ac902df58bf9b321233ea7b6de544bf4aa8) 为基线，结论为有条件通过。复审新增的 1 项 P2 和 4 项 P3 已在[复审修订记录](docs/Chapter3Remediation.md#final-review)逐项核对。项目版本和[变更说明](CHANGELOG.md)已按候选版本整理，正式发布前须对合并后的同一提交核对[主分支 CI 和发布预检](docs/Release.md#candidate-v0-3-0)。
+**[v0.3.0](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/releases/tag/v0.3.0) 已于 2026 年 12 月 18 日发布。** 本版收录第 2、3 章的核心成果，共 **81 个专题模块、382 条公开定理与引理、57 个编号反例**。附注标签指向 [`555f12d`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/555f12db485a0e396b8e9678a80b4ad92c444dc0)。复用高阶控制障碍函数时，请先核对[定理 3.1–3.3 的适用条件](docs/Chapter3Coverage.md#theorems)。
 
-候选版本包含 **81 个专题模块、382 条公开定理与引理和 57 个编号反例**。复用第 3 章时，请先核对[定理 3.1–3.3 的条件](docs/Chapter3Coverage.md#theorems)，再按[固定提交引用方法](docs/LibraryUsage.md#public-dependency)复现。当前正式版 `v0.2.0` 只包含前两章的成果。
+第 3 章[最终复审报告（PDF）](docs/第3章_最终复审与版本发布条件核查_a4645ac.pdf)以 [`a4645ac`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/a4645ac902df58bf9b321233ea7b6de544bf4aa8) 为基线。新增的 1 项 P2 和 4 项 P3 已完成[说明修订](docs/Chapter3Remediation.md#final-review)。[发布验证记录](docs/Release.md#v0-3-0)列出主分支 CI、发布预检、标签 CI 及匿名下游的验证结果。
+
+### 在下游使用 v0.3.0
+
+Lean 与 Mathlib 均使用 `v4.37.0-rc2`。在下游项目的 `lakefile.toml` 中加入以下依赖。若已配置本库，只需更新 `rev`。
+
+```toml
+[[require]]
+name = "iLean_safeAutonomyCBF"
+git = "https://github.com/luigi1gpt/iLean_safeAutonomyCBF.git"
+rev = "v0.3.0"
+```
+
+运行 `lake update iLean_safeAutonomyCBF` 和 `lake build ILeanSafeAutonomyCBF`，随后在 Lean 文件中写入 `import ILeanSafeAutonomyCBF`。详见[锁文件核对](docs/LibraryUsage.md#public-dependency)与[下游示例配置](docs/LibraryUsage.md#downstream-examples)。
 
 <details>
 <summary>展开第 3 章初审的 16 项整改与验证记录</summary>
@@ -81,16 +94,7 @@
 
 **第 2 章按既定范围通过最终复审。** 原审查的 15 / 15 项整改已验收。复审另提的注 2.2 文字建议已在[覆盖表](docs/Chapter2Coverage.md#remarks)中落实，详见[复审记录](docs/Chapter2Remediation.md#final-review)。
 
-**[v0.2.0](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/releases/tag/v0.2.0) 已于 2026 年 12 月 16 日发布。** 附注标签指向 [`b9c2037`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/b9c20371d8313f1d5cbcdbe2fb20682b1b81d377)，包含 155 条公开定理与引理、30 个编号反例。使用 Lean 和 Mathlib `v4.37.0-rc2` 的下游项目可在 `lakefile.toml` 中加入以下依赖。
-
-```toml
-[[require]]
-name = "iLean_safeAutonomyCBF"
-git = "https://github.com/luigi1gpt/iLean_safeAutonomyCBF.git"
-rev = "v0.2.0"
-```
-
-运行 `lake update iLean_safeAutonomyCBF` 和 `lake build ILeanSafeAutonomyCBF`，随后在 Lean 文件中写入 `import ILeanSafeAutonomyCBF`。详见[版本核对与水箱示例](docs/LibraryUsage.md#public-dependency)。
+**[v0.2.0](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/releases/tag/v0.2.0) 已于 2026 年 12 月 16 日发布。** 附注标签指向 [`b9c2037`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/b9c20371d8313f1d5cbcdbe2fb20682b1b81d377)，包含 155 条公开定理与引理、30 个编号反例。复现这一历史版本可固定 `rev = "v0.2.0"`，详见[第 2 章发布验证记录](docs/Release.md#v0-2-0)。
 
 ### 审查整改结果
 
@@ -108,7 +112,7 @@ rev = "v0.2.0"
 全书路线已完成前 **8 / 15** 项，对应第 2 章的 **19 / 19** 个验收任务和第 3 章的 **7 / 7** 个验收任务。逐式范围见[第 2 章覆盖表](docs/Chapter2Coverage.md#decisions)和[第 3 章覆盖表](docs/Chapter3Coverage.md#decisions)。全书路线和审查整改分别计数，整改不改变既有路线编号。
 
 <details>
-<summary>展开全书路线。表内“下一步”指首个未完成的理论主题。当前正在准备 v0.3.0。</summary>
+<summary>展开全书路线。表内“下一步”指首个未完成的理论主题。第 3 章成果已随 v0.3.0 发布。</summary>
 
 <!-- roadmap:start -->
 
@@ -138,7 +142,7 @@ rev = "v0.2.0"
 
 </details>
 
-第 2.5 节全部五项验收已完成，覆盖[点态联合可行性](docs/Assumptions.md#joint)、[有限时域 OCP 和 OCP-CBF](docs/Assumptions.md#ocp)、[逐点优化及二次规划](docs/Assumptions.md#pointwise)、[可行反馈的安全性及松弛 CLF 估计](docs/Assumptions.md#feedback)以及[采样控制与零阶保持](docs/Assumptions.md#sampled)。第 2 章共收录三十个编号反例，其中[反例三十](docs/Assumptions.md#jumping-feedback)说明即使逐点最优决策唯一，反馈仍可能跳变。使用首发版 `v0.1.0` 的下游项目可按[公开依赖配置](docs/LibraryUsage.md#public-dependency)升级至 `v0.2.0`，使用第 2.5 节的接口。
+第 2.5 节全部五项验收已完成，覆盖[点态联合可行性](docs/Assumptions.md#joint)、[有限时域 OCP 和 OCP-CBF](docs/Assumptions.md#ocp)、[逐点优化及二次规划](docs/Assumptions.md#pointwise)、[可行反馈的安全性及松弛 CLF 估计](docs/Assumptions.md#feedback)以及[采样控制与零阶保持](docs/Assumptions.md#sampled)。第 2 章共收录三十个编号反例，其中[反例三十](docs/Assumptions.md#jumping-feedback)说明即使逐点最优决策唯一，反馈仍可能跳变。使用首发版 `v0.1.0` 的下游项目可按[公开依赖配置](docs/LibraryUsage.md#public-dependency)升级至 `v0.3.0`，使用自 `v0.2.0` 起提供的第 2.5 节接口。
 
 点击表中的理论内容可查看原书页码、Lean 证据和未完成的任务。[更新进度](docs/BookMap.md#update) · [按数学依赖组织的七阶段架构](docs/Architecture.md#migration)
 
@@ -164,9 +168,12 @@ rev = "v0.2.0"
 
 ## 理论库结构
 
-[完整架构设计方案](docs/Architecture.md)说明模块依赖和七阶段路线。开发工作区主库收录 81 个专题模块、382 条公开定理与引理，测试累计覆盖 57 个编号反例。式 (2.20) 的有限时域安全性与[采样执行](docs/Architecture.md#sampled)共用[任意起点的区间安全判据](docs/TheoremIndex.md#cbf-006)。式 (2.21) 的逐点最优性、[连续反馈下的跟踪](docs/Architecture.md#relaxed)和保持期间的安全性各有独立条件。
+[完整架构设计方案](docs/Architecture.md)说明模块依赖和七阶段路线。`v0.3.0` 主库收录 81 个专题模块、382 条公开定理与引理，测试累计覆盖 57 个编号反例。式 (2.20) 的有限时域安全性与[采样执行](docs/Architecture.md#sampled)共用[任意起点的区间安全判据](docs/TheoremIndex.md#cbf-006)。式 (2.21) 的逐点最优性、[连续反馈下的跟踪](docs/Architecture.md#relaxed)和保持期间的安全性各有独立条件。
 
-使用 `import ILeanSafeAutonomyCBF` 即可访问主库的全部公开声明，命名空间为 `SafeAutonomyCBF`。[总入口](ILeanSafeAutonomyCBF.lean)在开发工作区直接公开导入以下二十一个模块，也可按需单独导入。
+使用 `import ILeanSafeAutonomyCBF` 即可访问主库的全部公开声明，命名空间为 `SafeAutonomyCBF`。在 `v0.3.0` 中，[总入口](ILeanSafeAutonomyCBF.lean)直接公开导入以下 32 个模块，也可按需单独导入。
+
+<details>
+<summary>展开 32 个模块的导入语句</summary>
 
 ```lean
 import ILeanSafeAutonomyCBF.CBF.ForwardInvariance
@@ -174,25 +181,36 @@ import ILeanSafeAutonomyCBF.CBF.Violation
 import ILeanSafeAutonomyCBF.CLF.ExponentialStability
 import ILeanSafeAutonomyCBF.Constraints.JointFeasibility
 import ILeanSafeAutonomyCBF.Constraints.ScalarBounds
+import ILeanSafeAutonomyCBF.Dynamics.GlobalExistence
 import ILeanSafeAutonomyCBF.Dynamics.RelativeDegree
 import ILeanSafeAutonomyCBF.HOCBF.AlongSolution
+import ILeanSafeAutonomyCBF.HOCBF.AuxiliaryBoundedness
+import ILeanSafeAutonomyCBF.HOCBF.DirectChannels
+import ILeanSafeAutonomyCBF.HOCBF.DirectCoefficient
 import ILeanSafeAutonomyCBF.HOCBF.ForwardInvariance
 import ILeanSafeAutonomyCBF.HOCBF.HOBF
 import ILeanSafeAutonomyCBF.HOCBF.InitialGains
 import ILeanSafeAutonomyCBF.HOCBF.IntegralSafety
+import ILeanSafeAutonomyCBF.HOCBF.Interval
+import ILeanSafeAutonomyCBF.HOCBF.OutputSafety
 import ILeanSafeAutonomyCBF.HOCBF.Strict
 import ILeanSafeAutonomyCBF.Invariance.Intersection
 import ILeanSafeAutonomyCBF.Invariance.Nagumo
+import ILeanSafeAutonomyCBF.Invariance.SafeExistence
 import ILeanSafeAutonomyCBF.OptimalControl.Feasibility
 import ILeanSafeAutonomyCBF.OptimalControl.PiecewiseClassical
 import ILeanSafeAutonomyCBF.OptimalControl.PiecewiseCost
+import ILeanSafeAutonomyCBF.Optimization.ScalarInterval
 import ILeanSafeAutonomyCBF.Synthesis.CBFQP
 import ILeanSafeAutonomyCBF.Synthesis.FeedbackTracking
 import ILeanSafeAutonomyCBF.Synthesis.HeldCBF
+import ILeanSafeAutonomyCBF.Synthesis.HeldProjection
 import ILeanSafeAutonomyCBF.Synthesis.HeldSafety
 import ILeanSafeAutonomyCBF.Synthesis.HOCBFQP
 import ILeanSafeAutonomyCBF.Synthesis.HOCBFQPGeometry
 ```
+
+</details>
 
 **旧代码迁移**　库根目录下的六个转发模块已删除。若原来直接导入 `ILeanSafeAutonomyCBF` 下的 `Basic`、`ClosedLoop`、`Invariance`、`CLF`、`Theorem21` 或 `Theorem22`，可将这些导入合并为 `import ILeanSafeAutonomyCBF`。原有定义和定理的名称、类型和调用方式保持不变。
 
@@ -243,10 +261,10 @@ lean --run scripts/Roadmap.lean --check
 [下游工程](integration/Downstream/lakefile.toml)有独立的 Lake 配置，按本地路径引入主库并复用已下载的依赖，默认构建两个目标。
 
 - [`Tank`](integration/Downstream/Tank.lean) 只导入主库总入口，证明恒定满流量下每个非负初值都存在全局非负解。[第 2.5 节采样用例](docs/LibraryUsage.md#tank-sampled)进一步验证逐点优化、零阶保持和采样间安全。
-- [`IntegralDemo`](docs/LibraryUsage.md#integral-demo) 使用开发工作区的主库总入口及 Mathlib。[标量积分扩展](integration/Downstream/IntegralDemo/Model.lean)验证紧域取值与全体原解提升，[采样执行](integration/Downstream/IntegralDemo/Held.lean)验证段内动力学与切换，[逐行裕度](integration/Downstream/IntegralDemo/Margins.lean)分别验证拼接交集保持与闭段输入条件。
+- [`IntegralDemo`](docs/LibraryUsage.md#integral-demo) 使用主库总入口及 Mathlib。[标量积分扩展](integration/Downstream/IntegralDemo/Model.lean)验证紧域取值与全体原解提升，[采样执行](integration/Downstream/IntegralDemo/Held.lean)验证段内动力学与切换，[逐行裕度](integration/Downstream/IntegralDemo/Margins.lean)分别验证拼接交集保持与闭段输入条件。
 - [`IntegralDemo.ChannelFamily`](integration/Downstream/IntegralDemo/ChannelFamily.lean) 在同一目标中验证空族、单通道与固定扩展。它只导入下游自身的 `IntegralDemo.Model`。
 
-这里验证本地路径依赖。要从 Git 标签安装，请参阅[跨项目使用](docs/LibraryUsage.md#package)。稳定版 `v0.2.0` 尚不含第 3 章。
+这里验证本地路径依赖。要从 `v0.3.0` 标签安装并重放这五个模块，请参阅[下游示例配置](docs/LibraryUsage.md#downstream-examples)。
 
 ### 示例和回归测试
 

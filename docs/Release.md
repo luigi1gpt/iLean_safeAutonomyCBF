@@ -9,17 +9,28 @@
 | Lean 或 Mathlib 升级 | [Lean 工具链](../lean-toolchain)、[Lake 依赖与锁定版本](../lake-manifest.json) | 更新依赖和下游工具链，重新运行完整 CI。单独升级不会创建项目标签或 Release。 |
 | 理论库正式发布 | [Lake 项目版本](../lakefile.toml)的顶层 `version` | 准备对应的版本记录和定理历史，在默认分支同一提交上完成预检，再由维护者单独发布。 |
 
-正式项目标签采用 `vX.Y.Z`。工具链使用自己的版本号。例如，`v0.1.0` 和 `v0.2.0` 均使用 Lean 与 Mathlib `v4.37.0-rc2`。定理历史的 `v0.2.0-dev` 标记保留了开发阶段的新增记录。使用已发布的代码时，请引用正式版本标签。
+正式项目标签采用 `vX.Y.Z`。工具链使用自己的版本号。例如，`v0.1.0`、`v0.2.0`、`v0.3.0` 均使用 Lean 与 Mathlib `v4.37.0-rc2`。定理历史的 `v0.2.0-dev` 与 `v0.3.0-dev` 标记保留了开发阶段的新增记录。使用已发布的代码时，请引用正式版本标签。
 
 <a id="candidate-v0-3-0"></a>
+<a id="v0-3-0"></a>
 
-## v0.3.0 候选版本
+## v0.3.0 发布验证记录
 
-第 3 章[最终复审](第3章_最终复审与版本发布条件核查_a4645ac.pdf)的基线为 [`a4645ac`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/a4645ac902df58bf9b321233ea7b6de544bf4aa8)。本次准备将 [Lake 顶层版本](../lakefile.toml)设为 `0.3.0`，整理 [2026 年 12 月 18 日的版本记录](../CHANGELOG.md)，并落实[五项说明修订](Chapter3Remediation.md#final-review)。前一正式标签为 `v0.2.0`。其 155 条公开定理与引理保留，新增 227 条，编号历史沿用 `v0.3.0-dev`。
+[第 3 章高阶控制障碍函数理论库](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/releases/tag/v0.3.0)于 2026 年 12 月 18 日（北京时间）正式发布。附注标签 `v0.3.0` 指向 [`555f12d`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/555f12db485a0e396b8e9678a80b4ad92c444dc0)。本版保留 `v0.2.0` 的 155 条公开定理与引理，新增 227 条。第 3 章的定理均按[列出的条件](Chapter3Coverage.md#theorems)引用。
 
-预检须使用**发布准备 PR 合入后**的 `master` 完整提交号。确认该提交的推送 CI 通过后，按下文运行只读预检，输入 `tag = v0.3.0`，`commit` 填该提交号。复审基线的 CI、PR 的检查和脚本单元测试都无法代替这次预检。
+| 核对项 | 证据 |
+| --- | --- |
+| 复审与准备 | [最终复审报告](第3章_最终复审与版本发布条件核查_a4645ac.pdf)核查了 `a4645ac`。[PR #26](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/pull/26) 完成[五项说明修订](Chapter3Remediation.md#final-review)和两项版本准备，保留 Lean 源码、工具链和定理编号历史。 |
+| 发布前验证 | [主分支 CI](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/50144736252) 和[只读预检](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/50146256225)均验证提交 `555f12db485a0e396b8e9678a80b4ad92c444dc0`。 |
+| 标签身份 | 附注标签对象为 `3812f493fb153b3c433df5bc445ebfd5c6a228ae`。解引用后的提交号与发布前验证的提交号一致。 |
+| 标签推送 | [标签 CI](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/50148849852) 的 `build` 和 `release-check-tests` 均通过，覆盖主库、示例、测试、独立下游、内核重放及 13 项发布检查测试。 |
+| 独立安装 | 新建 Lake 工程，通过匿名 HTTPS 解析 `rev = "v0.3.0"`。实测锁文件的 `inputRev` 为 `v0.3.0`，`rev` 为 `555f12db485a0e396b8e9678a80b4ad92c444dc0`。 |
 
-正式发布另行决定。标签创建前可按[复审快照](LibraryUsage.md#public-dependency)复用第 3 章的 Lean 接口。当前下游构建验证本地路径依赖，按公开标签安装的验证留到创建标签后进行。
+**下游复验**　只复用锁定的 9 个第三方依赖的本地缓存，从标签源码构建全部 82 个主库模块（含总入口）。通过总入口逐项查询 382 条公开定理与引理并核对公理依赖。3 条不依赖公理，其余声明的依赖均在项目允许的集合内。警告按错误处理，[水箱](../integration/Downstream/Tank.lean)与[积分控制示例](LibraryUsage.md#integral-demo)共 5 个下游模块均通过编译和内核重放。
+
+**调用示例**　[使用指南](LibraryUsage.md)中的 34 段 Lean 代码均已逐段编译。30 段在按标签安装并配置示例的下游工程中验证，其余 4 段依赖仓库的示例或测试模块，在本版源码仓库中验证。
+
+**复现方式**　标签快照保留发布准备时的候选说明。安装本版请按[公开依赖配置](LibraryUsage.md#public-dependency)固定标签。复现两个下游目标时请使用[标签中的示例文件](LibraryUsage.md#downstream-examples)。仓库内的路径联调用于核查当前工作区。
 
 <a id="v0-2-0"></a>
 

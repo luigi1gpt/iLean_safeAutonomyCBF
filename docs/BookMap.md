@@ -10,7 +10,7 @@
 
 ## 第 2 章的基础库补充
 
-第 2 章路线 1–7 的 19 项验收已完成，原审查的 15 项整改均已验收，并已通过[最终复审](Chapter2Remediation.md#final-review)。第 2 章核心成果已随 [`v0.2.0`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/releases/tag/v0.2.0) 发布。开发工作区已完成[第 3 章的七项验收](#step-8)，包括定义 3.1–3.5、定理 3.1–3.3 的条件版及对应反例、第 3.3 节 ACC、第 3.4 节积分型高阶控制障碍函数和第 3.5 节的逐点优化、采样与机器人案例。逐式范围与尚缺的证明分别见[第 2 章](Chapter2Coverage.md#decisions)及[第 3 章](Chapter3Coverage.md#decisions)覆盖表。下列补充结果不另计路线项，具体条件与反例见[数学假设清单](Assumptions.md)。
+第 2 章路线 1–7 的 19 项验收已完成，原审查的 15 项整改均已验收，并已通过[最终复审](Chapter2Remediation.md#final-review)。第 2 章核心成果已随 [`v0.2.0`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/releases/tag/v0.2.0) 发布。[`v0.3.0`](Release.md#v0-3-0) 收录了[第 3 章的七项验收](#step-8)，包括定义 3.1–3.5、定理 3.1–3.3 的条件版及对应反例、第 3.3 节 ACC、第 3.4 节积分型高阶控制障碍函数和第 3.5 节的逐点优化、采样与机器人案例。逐式范围与尚缺的证明分别见[第 2 章](Chapter2Coverage.md#decisions)及[第 3 章](Chapter3Coverage.md#decisions)覆盖表。下列补充结果不另计路线项，具体条件与反例见[数学假设清单](Assumptions.md)。
 
 * [组合示例](../Examples/SafeAndConvergent.lean)在同一解上证明安全与收敛。[单积分器](../Examples/SingleIntegrator.lean)给出具体系统，[第 2 章测试](../Tests/Chapter2.lean)核对两者的组合。
 * [式 (2.6) 的正则边界判据](../ILeanSafeAutonomyCBF/Invariance/Nagumo.lean)分别给出[自治场](TheoremIndex.md#inv-016)和[时变场](TheoremIndex.md#inv-015)的充要条件。[调用测试](../Tests/Nagumo.lean)与[反例二十、二十一](Assumptions.md#nagumo)检验正则性、可解性和起始时刻。
@@ -136,7 +136,7 @@
 - [x] 定义 3.4–3.5、定理 3.3（印刷第 24–28 页，PDF 第 41–45 页）。[分通道相对阶](../ILeanSafeAutonomyCBF/Dynamics/ChannelDegree.lean#L45)、[增广系统](../ILeanSafeAutonomyCBF/Dynamics/Augmentation.lean#L55)、[辅助输入界](../ILeanSafeAutonomyCBF/HOCBF/AuxiliaryBounds.lean#L50)和[iHOCBF](../ILeanSafeAutonomyCBF/HOCBF/Integral.lean#L66)已形式化。证明[条件版安全投影](../ILeanSafeAutonomyCBF/HOCBF/IntegralSafety.lean#L78)及[覆盖全体原解的充分条件](TheoremIndex.md#ihocbf-014)，核对[例 3.3、3.4](../Examples/UnicycleIntegral.lean#L120)和注 3.4。
 - [x] 第 3.5 节（印刷第 28–29 页，PDF 第 45–46 页）。组合 [HOCBF-QP 与 iHOCBF-QP](../ILeanSafeAutonomyCBF/Synthesis/HOCBFQP.lean)，验明[凸性和取优条件](../ILeanSafeAutonomyCBF/Synthesis/HOCBFQPGeometry.lean)与[保持期间安全判据](../ILeanSafeAutonomyCBF/Synthesis/HeldSafety.lean)，用 [ACC](../Examples/ACCHeldQP.lean)和[机器人](../Examples/RobotQP.lean)检验。
 
-**定义 3.1 的验证范围**　[时变输出](../Tests/TotalDerivative.lean#L30)检验全导数与区间端点。[双积分器沿解公式](../Examples/DoubleIntegrator.lean#L76)和[具体轨迹](../Tests/RelativeDegree.lean#L75)检验实际的迭代导数。[反例三十一至三十三](Assumptions.md#relative-degree)区分有限阶的存在性、单点与区域条件、输入系数与受限输入的作用。以上新增结果属于开发工作区，稳定标签 `v0.2.0` 仍只含第 2 章。
+**定义 3.1 的验证范围**　[时变输出](../Tests/TotalDerivative.lean#L30)检验全导数与区间端点。[双积分器沿解公式](../Examples/DoubleIntegrator.lean#L76)和[具体轨迹](../Tests/RelativeDegree.lean#L75)检验实际的迭代导数。[反例三十一至三十三](Assumptions.md#relative-degree)区分有限阶的存在性、单点与区域条件、输入系数与受限输入的作用。以上结果可在 [`v0.3.0` 标签](LibraryUsage.md#public-dependency)中复现。
 
 **定义 3.1 阶段复验 · 2026-12-16**　以 `v0.2.0` 为比较基线，`lake build` 与 `lake test` 均通过。公理审查覆盖 92 个模块、1,609 个声明（含自动生成项）。主库含总入口 48 个模块、示例 4 个、测试 40 个全部通过内核重放。170 条公开定理与引理通过总入口、索引和历史核对。独立下游工程通过水箱示例构建及重放，并编译通过[二阶导数调用示例](LibraryUsage.md#relative-degree)。
 
@@ -181,7 +181,7 @@
 
 **验收边界**　完成路线 8 的七项形式化任务。第 3.5 节验证了给定条件下的数学结论和解析轨迹。未证明原书仿真的全程到达、任意初值下的可行性或闭环全局最优性。章节复审与版本发布另计。
 
-**第 3 章审查**　[初审报告](第3章_HOCBF理论库只读审查报告_763f844.pdf)的 16 项整改已验收。[最终复审报告](第3章_最终复审与版本发布条件核查_a4645ac.pdf)以 `a4645ac` 为基线，[五项说明修订](Chapter3Remediation.md#final-review)已纳入 [`v0.3.0` 发布准备](Release.md#candidate-v0-3-0)。见[逐式覆盖表](Chapter3Coverage.md)、[三条定理的适用范围](Chapter3Coverage.md#theorems)和[图示与数值复现边界](Chapter3Coverage.md#figures)。整改不追加路线复选框。
+**第 3 章审查**　[初审报告](第3章_HOCBF理论库只读审查报告_763f844.pdf)的 16 项整改已验收。[最终复审报告](第3章_最终复审与版本发布条件核查_a4645ac.pdf)以 `a4645ac` 为基线，[五项说明修订](Chapter3Remediation.md#final-review)已随 [`v0.3.0`](Release.md#v0-3-0) 发布。见[逐式覆盖表](Chapter3Coverage.md)、[三条定理的适用范围](Chapter3Coverage.md#theorems)和[图示与数值复现边界](Chapter3Coverage.md#figures)。整改不追加路线复选框。
 
 **定义 3.5 的补充验收 · P1-02**　[指定直达通道](Chapter3Coverage.md#direct-channels)登记 IHOCBF-015 至 IHOCBF-021。保留通用版，另证[标准嵌入](../Examples/DirectChannels.lean#L194)满足加强版。[反例 47](Assumptions.md#dropped-direct-channel)覆盖[丢列](../Tests/Counterexamples/DirectChannels.lean#L55)、[一维决策的严格性](../Tests/DirectChannels.lean#L18)和[直达域限制](../Tests/DirectChannels.lean#L98)。
 

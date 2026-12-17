@@ -2,7 +2,7 @@
 
 [项目首页](../README.md#chapter3-review) · [第 3 章覆盖表](Chapter3Coverage.md) · [路线第 8 项](BookMap.md#step-8) · [初审报告](第3章_HOCBF理论库只读审查报告_763f844.pdf) · [最终复审报告](第3章_最终复审与版本发布条件核查_a4645ac.pdf) · [复审修订记录](#final-review) · [更新规则](#update)
 
-**已验收 16 / 16 项。** P1 已完成 3 / 3，P2 已完成 10 / 10，P3 已完成 3 / 3。[P2-01 至 P2-04](#p2-checkpoint)、[P2-05 至 P2-07](#p2-sampling-checkpoint)、[P2-08 至 P2-10](#p2-final-checkpoint) 分别对应 `b5776f4`、`933a0b4`、`71f6b9a`。[P3-01 至 P3-03](#p3-checkpoint)合并形成 `a4645ac`。第 3 章路线 7 / 7 与整改分别计数。[最终复审](#final-review)新增的五项说明修订和两项版本准备已完成。
+**已验收 16 / 16 项。** P1 已完成 3 / 3，P2 已完成 10 / 10，P3 已完成 3 / 3。[P2-01 至 P2-04](#p2-checkpoint)、[P2-05 至 P2-07](#p2-sampling-checkpoint)、[P2-08 至 P2-10](#p2-final-checkpoint) 分别对应 `b5776f4`、`933a0b4`、`71f6b9a`。[P3-01 至 P3-03](#p3-checkpoint)合并形成 `a4645ac`。第 3 章路线 7 / 7 与整改分别计数。[最终复审](#final-review)新增的五项说明修订和两项版本准备已完成，成果随 [`v0.3.0`](Release.md#v0-3-0) 发布。
 
 审查基线为 [763f844](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/tree/763f844e9426d3060e5c3f3fefa32f916e725ad7)。[PR #20](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/pull/20) 仅归档报告，合并形成 [db7fa68](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/db7fa684e5d0d761002c8352e09929f13d1590b9)。[分支](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/49870374654)、[合并请求](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/49870449135)及[主分支](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/49871805373)的 `build` 和 `release-check-tests` 均通过。以上记录只覆盖报告检查点，后续整改单独复验。
 
@@ -432,7 +432,7 @@
 
 <a id="final-review"></a>
 
-## 最终复审与 v0.3.0 发布准备
+## 最终复审与 v0.3.0 正式发布
 
 **2026 年 12 月 18 日**　[最终复审报告](第3章_最终复审与版本发布条件核查_a4645ac.pdf)按原审查范围给出有条件通过的结论。复审未发现 P0 或 P1。第 9–10 页的五项说明已对照 Lean 声明修订，保留全部定理类型、证明和反例编号。下表的 R 编号独立于初审的 16 项。
 
@@ -444,7 +444,9 @@
 | R-P3-03 | 双侧单位增益下，辅助单积分器要将区间 $[l-z,h-z]$ 与辅助输入域取交。示例使用全实数域。 | [辅助允许集](../ILeanSafeAutonomyCBF/HOCBF/AuxiliaryBounds.lean#L50)、[区间特例](../Examples/IntegralBounds.lean#L96) |
 | R-P3-04 | 有限 QP 判据要求有限维实输入空间、固定域的有限仿射表示、有限条附加硬约束和至多二次的输入代价。 | [优化假设](Assumptions.md#hocbf-qp)、[HQP-013](TheoremIndex.md#hqp-013) |
 
-报告第 18 页的两项版本缺口针对复审时的快照。V-01 已将 [Lake 顶层版本](../lakefile.toml)更新为 `0.3.0`，V-02 已整理[带日期的候选变更说明](../CHANGELOG.md)。[定理历史](TheoremHistory.tsv)保留 227 行 `v0.3.0-dev` 新增记录。[候选版本预检](Release.md#candidate-v0-3-0)须核对新合并提交与同一提交的主分支 CI。
+报告第 18 页的两项版本缺口针对复审时的快照。V-01 已将 [Lake 顶层版本](../lakefile.toml)更新为 `0.3.0`，V-02 已整理[带日期的变更说明](../CHANGELOG.md)。[定理历史](TheoremHistory.tsv)保留 227 行 `v0.3.0-dev` 新增记录。[PR #26](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/pull/26) 合并后，[`555f12d`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/555f12db485a0e396b8e9678a80b4ad92c444dc0) 通过了[主分支 CI](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/50144736252)与[发布预检](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/50146256225)。
+
+**正式发布**　附注标签 [v0.3.0](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/releases/tag/v0.3.0) 指向同一提交。[标签 CI](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/50148849852)和[独立下游验证](Release.md#v0-3-0)均已通过。复现方法见[使用指南](LibraryUsage.md#public-dependency)。
 
 <a id="update"></a>
 
