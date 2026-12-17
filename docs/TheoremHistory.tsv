@@ -366,3 +366,14 @@ v0.3.0-dev	HSD-013	add	SafeAutonomyCBF.SampledData.IsHeldExecution.project_at_sw
 v0.3.0-dev	HSD-014	add	SafeAutonomyCBF.SampledData.IsHeldExecution.project_safe_on	4340943578656084069	带时间覆盖的增广执行安全投影
 v0.3.0-dev	OPT-014	add	SafeAutonomyCBF.PointProblem.isOptimal_project_Icc	13364084180378020564	标量区间投影给出零松弛最优解
 v0.3.0-dev	OPT-015	add	SafeAutonomyCBF.PointProblem.isOptimal_iff_project_Icc	9405682573811751692	正罚权下标量区间最优决策的充要条件
+v0.3.0-dev	HOBF-016	add	SafeAutonomyCBF.hobfPsi_congr_of_lt	1732062504113629679	递推层只依赖先前增益
+v0.3.0-dev	HOBF-017	add	SafeAutonomyCBF.hobfPsi_succ_of_eq_zero	3879053905484576679	零值层的下一层恒等式
+v0.3.0-dev	HOBF-018	add	SafeAutonomyCBF.notMem_hobfIntersection_of_zero_of_neg	9796019307882901165	零值层负导数排除初始交集
+v0.3.0-dev	HOBF-019	add	SafeAutonomyCBF.linearGain_pos_iff	11394608051804140890	正值层的线性增益精确阈值
+v0.3.0-dev	HOBF-020	add	SafeAutonomyCBF.classKOn_linearGain	1883824995002715738	正斜率线性函数的 K 类性质
+v0.3.0-dev	HOBF-021	add	SafeAutonomyCBF.exists_strict_initial_gains	8007241216471687292	指定初始点的逐层正增益构造
+v0.3.0-dev	HOBF-022	add	SafeAutonomyCBF.hobfStrictIntersection_subset	10508606704460276828	严格正交集包含于非负交集
+v0.3.0-dev	HOBF-023	add	SafeAutonomyCBF.IsHOBFWith.strict_on	710487436313049478	严格正初值的有限段保持
+v0.3.0-dev	HOBF-024	add	SafeAutonomyCBF.IsHOBFWith.exp_lower_on	13400896898401332239	指定斜率上界的逐层指数下界
+v0.3.0-dev	HOBF-025	add	SafeAutonomyCBF.IsHOBFWith.exists_exp_lower_on	3290615947934655786	逐层正指数下界的存在性
+v0.3.0-dev	HOBF-026	add	SafeAutonomyCBF.IsHOBFWith.strictInvariant	18419951025520744162	严格正交集的时变前向不变性

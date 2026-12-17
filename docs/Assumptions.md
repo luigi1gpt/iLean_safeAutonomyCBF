@@ -4,9 +4,9 @@
 
 使用定理前，先对照这里的量词、输入集和解的时间域，再核对链接中的 Lean 声明。页码按[原书清单](BookMap.md)计，PDF 从封面起算。反例检验特定的弱化或推广，不能据此断言原书在所有解释下都有误。
 
-[式 (2.6) 与反例二十、二十一](#nagumo) · [式 (2.11) 的状态域与反例二十二、二十三](#state-domain) · [有限分段 OCP 与反例二十四](#piecewise) · [松弛估计的时间方向与反例二十五](#time-order) · [式 (2.9)–(2.10) 与反例二十六、二十七](#violation) · [输入极值与反例二十八、二十九](#attainment) · [逐点唯一性与反例三十](#jumping-feedback) · [相对阶与反例三十一至三十三](#relative-degree) · [解存在与延拓](#continuation) · [有限时间逃逸与反例四十九](#finite-escape-49) · [HOBF、定理 3.1 与反例三十四至三十六](#hobf) · [HOCBF、定理 3.2 与反例三十七、三十八](#hocbf) · [所有合格起点解与反例五十](#all-solutions-50) · [ACC 比较证明](#acc) · [反例三十九、四十](#acc-feasibility) · [连续时间正例](#acc-trajectory) · [速度目标](#acc-tracking)
+[式 (2.6) 与反例二十、二十一](#nagumo) · [式 (2.11) 的状态域与反例二十二、二十三](#state-domain) · [有限分段 OCP 与反例二十四](#piecewise) · [松弛估计的时间方向与反例二十五](#time-order) · [式 (2.9)–(2.10) 与反例二十六、二十七](#violation) · [输入极值与反例二十八、二十九](#attainment) · [逐点唯一性与反例三十](#jumping-feedback) · [相对阶与反例三十一至三十三](#relative-degree) · [解存在与延拓](#continuation) · [有限时间逃逸与反例四十九](#finite-escape-49) · [HOBF、定理 3.1 与反例三十四至三十六](#hobf) · [严格初值与指数下界](#hobf-strict) · [逐层选增益](#initial-gains) · [反例五十七](#initial-gains-57) · [HOCBF、定理 3.2 与反例三十七、三十八](#hocbf) · [所有合格起点解与反例五十](#all-solutions-50) · [ACC 比较证明](#acc) · [反例三十九、四十](#acc-feasibility) · [连续时间正例](#acc-trajectory) · [正速度域](#acc-speed) · [反例五十六](#acc-speed-56) · [速度目标](#acc-tracking)
 
-[分通道相对阶和 iHOCBF](#ihocbf) · [反例四十一](#ihocbf-derivative) · [反例四十二](#ihocbf-box) · [辅助状态有界性](#auxiliary-boundedness) · [反例五十一](#unbounded-51) · [定理 3.3 与反例四十三](#ihocbf-lift) · [指定直达通道](#direct-channels) · [反例四十七](#dropped-direct-channel) · [二阶直达系数与反例四十八](#direct-coefficient)
+[分通道相对阶和 iHOCBF](#ihocbf) · [反例四十一](#ihocbf-derivative) · [反例四十二](#ihocbf-box) · [辅助状态有界性](#auxiliary-boundedness) · [反例五十一](#unbounded-51) · [定理 3.3 与反例四十三](#ihocbf-lift) · [紧域取值、逐解提升与保持投影](#integral-witnesses) · [指定直达通道](#direct-channels) · [反例四十七](#dropped-direct-channel) · [二阶直达系数与反例四十八](#direct-coefficient)
 
 [高阶 QP 与机器人](#hocbf-qp) · [跨段对称性与不可达性](#robot-symmetry) · [正阶输出与执行投影](#covered-projection) · [反例五十二](#zero-order-52) · [反例五十三](#accumulation-53) · [反例四十四 · 采样](#held-hocbf) · [反例五十四 · 同一控制律](#held-comparison-54) · [反例四十五 · 代价](#robot-objective) · [反例五十五 · 段内硬约束](#robot-effort-55) · [反例四十六 · 辅助行](#auxiliary-qp)
 
@@ -21,6 +21,7 @@
 | 定义 2.4（13 / 30） | [`S.IsCLFWith V c₁ c₂ c₃`](../ILeanSafeAutonomyCBF/CLF/Basic.lean) | $V\in C^1$，三个常数严格为正，对所有状态有 $c_1\lVert x\rVert^2\le V(x)\le c_2\lVert x\rVert^2$ 和式 (2.16) 的下确界条件。目标为原点。`S.IsCLF V` 对这三个常数作存在量化。 |
 | 定义 3.1（20 / 37） | [`S.HasRelativeDegreeOn b D m`](#relative-degree) | $D$ 非空，$m$ 为正。所用漂移项逐点可微，输入系数在第 $m$ 阶首次非零。识别实际的多阶导数还要核对轨迹范围和时间集。 |
 | 定义 3.2（20 / 37） | [`IsHOBFWith F b α m a`](#hobf) | $m>0$，输出与各层按需可微。对同一组增益构造时变交集，式 (3.5) 只要求在交集内成立。定理 3.1 另需核对切触或其他充分条件。 |
+| 注 3.1（20–21 / 37–38） | [逐层选增益](#initial-gains)与[严格初值保持](#hobf-strict) | 逐点选出的增益可能随初值而变。若要证明沿解保持，须对所选的同一组增益另行验证完整证书。 |
 | 定义 3.3（21 / 38） | [`IsBookHOCBFWith` 与 `IsHOCBFWith`](#hocbf) | 核对含时相对阶、各层输入系数、增益及所需导数。式 (3.6) 分别取纯导数时须检查混合项。定理 3.2（22 / 39）还需验证实际控制沿解的条件。 |
 | 例 2.1、例 3.1–3.2 及第 3.3 节（9、19、22–23 / 26、36、39–40） | [ACC](#acc) | 前车恒速、正安全距离。区分两层初值、实际加速度界与给定闭环解全程满足的条件，核对二次增益的使用范围。 |
 | 定义 3.4（24 / 41） | [相对阶集](#ihocbf) | 每个方向均须在指定非空区域上具有固定的正阶数。 |
@@ -976,7 +977,7 @@ $$
 
 ## 定义 3.2 与定理 3.1 · 从递推到时变交集不变性
 
-**结论。** 在原书第 3.1 节（印刷第 20 页，PDF 第 37 页）列出的条件下，仅在交集内要求式 (3.5) 成立，不能保证该交集前向不变。[反例三十四](#hobf-exit)满足二阶可微性、光滑的恒等增益和完整的初值条件，向量场也有全局解。下面区分定义、附加条件下的定理和无条件推断的反例。原书注 3.1 跨至印刷第 21 页，初值要求单独核对。
+**结论。** 在原书第 3.1 节（印刷第 20 页，PDF 第 37 页）列出的条件下，仅在交集内要求式 (3.5) 成立，不能保证该交集前向不变。[反例三十四](#hobf-exit)满足二阶可微性、光滑的恒等增益和完整的非负初值条件，向量场也有全局解。若每个受约束层的初值都严格为正，[同一证书足以保证严格正性沿解保持](#hobf-strict)。原书注 3.1 跨至印刷第 21 页，[初值处的增益选择](#initial-gains)须单独核对。
 
 ### 一、定义与量词
 
@@ -1093,6 +1094,77 @@ r & r\ge0,\\
 $$
 
 在 $[0,\infty)$ 上该增益[属于 K 类](../Tests/HOBFChain.lean#L77)并且[域内可微](../Tests/HOBFChain.lean#L85)。但当 $t\ge0$ 时 $\alpha(y(t))=2t$，故 $\dot y+\alpha(y)=0$ 始终成立，仍有 $y(0)=0$、$y(1)=-1$。[完整标量反例](../Tests/HOBFChain.lean#L116)说明沿整段解检查最高阶条件时，也需明确负值侧的控制条件。该延拓在零点[并非双侧可微](../Tests/HOBFChain.lean#L102)，不适用于要求全实轴光滑增益的版本。反例三十四的恒等增益没有此问题。
+
+<a id="hobf-strict"></a>
+
+### P2-10　各层严格为正时的保持与指数下界
+
+对固定增益和正阶 $m$，定义[严格交集](../ILeanSafeAutonomyCBF/HOCBF/Strict.lean#L28)
+
+$$
+C_+(t)=\{z\mid \forall i<m,\ \psi_i(t,z)>0\}\subseteq C(t).
+$$
+
+[HOBF-022](TheoremIndex.md#hobf-022) 证明了[严格交集包含于非负交集](../ILeanSafeAutonomyCBF/HOCBF/Strict.lean#L35)。$C_+(t)$ 不约束 $\psi_m$，也不能用 $C(t)$ 的拓扑内部代替。以下两条充分条件都使用同一组增益的完整证书 `IsHOBFWith F b α m a`，严格性出现的位置不同。
+
+| 适用条件 | 严格性要求 | 保持结论 |
+| --- | --- | --- |
+| [HOBF-014](TheoremIndex.md#hobf-014) | 对所有 $t\ge a$ 和交集内的点，若 $\psi_{m-1}=0$，则 $\psi_m>0$。另需低层增益在负值处非正。 | 从整个 $C(a)$ 出发的已有半轴解保持在 $C(t)$ 中，允许初始等号。 |
+| [HOBF-023](TheoremIndex.md#hobf-023) | 在起点 $t\ge a$ 核实 $x(t)\in C_+(t)$。末级仍只要求式 (3.5)，无需额外规定增益在负值处的符号。 | 对任意[已有闭区间解](../ILeanSafeAutonomyCBF/HOCBF/Strict.lean#L90)，所有 $s\in[t,u]$ 均有 $x(s)\in C_+(s)$。 |
+
+**首次接触论证。** 记 $y_i(s)=\psi_i(s,x(s))$。若某层在 $[t,u]$ 上变为非正，有限多个连续函数的非正时刻集之并是非空紧集，有最早时刻 $\tau$。由连续性，在 $[t,\tau]$ 上各受约束层均非负，且至少一层在 $\tau$ 取零。因此式 (3.5) 在这段时间内可用。对每个 $i<m$，下一层的非负性来自交集本身，或在 $i=m-1$ 时来自式 (3.5)。
+
+K 类增益在指定非负域内满足 Lipschitz 条件且在零点归一化，可取 $L_i>0$ 使 $\alpha_{i+1}(y_i)\le L_i y_i$。于是
+
+$$
+\dot y_i+L_i y_i\ge y_{i+1}\ge0,\qquad
+y_i(s)\ge e^{-L_i(s-t)}y_i(t)>0.
+$$
+
+取 $s=\tau$ 得到矛盾。这样只在已经证明属于交集的前缀上使用式 (3.5)，不需要假设整条解都安全。
+
+[HOBF-024](TheoremIndex.md#hobf-024) 允许调用者[给定沿解的斜率上界](../ILeanSafeAutonomyCBF/HOCBF/Strict.lean#L126)，例如线性增益的正斜率。[HOBF-025](TheoremIndex.md#hobf-025) 从证书[逐层取得正的上界](../ILeanSafeAutonomyCBF/HOCBF/Strict.lean#L140)。这两条估计覆盖整个 $[t,u]$。[移动区间中线](../Tests/HOBFStrict.lean#L64)的两层初值均为 $1/2$，取 $L_i=1$ 得下界 $e^{-(s-a)}/2$。[HOBF-026](TheoremIndex.md#hobf-026) 对[已有半轴解](../ILeanSafeAutonomyCBF/HOCBF/Strict.lean#L150)逐段应用同一论证。随时间衰减的下界不保证全时域有统一正裕度，半轴解的存在性仍须[另行证明](#continuation)。
+
+**与原反例的关系。** [反例 34](#hobf-exit) 的初态虽在交集的拓扑内部且 $b>0$，却有 [$\psi_1=0$](../Tests/HOBFStrict.lean#L80)。[反例 35](#hobf-initial) 中 $\psi_1$ 初值为负，连非负初值要求也未满足。[反例 36](#hobf-extension) 从零出发。对同一增益构成的场 $\dot x=-\alpha(x)$，Lean 验证了[严格正初值保持为正](../Tests/HOBFStrict.lean#L113)，同时存在[由零出发后变负的解](../Tests/HOBFStrict.lean#L129)。
+
+<a id="initial-gains"></a>
+
+### 注 3.1　零值层的限制与逐点选择线性增益
+
+固定时空点 $p=(t,z)$，记 $y=\psi_i(p)$、$d=D\psi_i(p)(1,F(p))$。把 $d$ 解释为实际变化率时须核对该层可微。初值只检查下标小于 $m$ 的层。
+
+**若 $y=0$。** 对任意满足 $\alpha_{i+1}(0)=0$ 的增益，[HOBF-017](TheoremIndex.md#hobf-017) 给出 [$\psi_{i+1}(p)=d$](../ILeanSafeAutonomyCBF/HOCBF/InitialGains.lean#L37)。当 $i+1<m$ 且 $d<0$ 时，[HOBF-018](TheoremIndex.md#hobf-018) [排除该点的交集成员资格](../ILeanSafeAutonomyCBF/HOCBF/InitialGains.lean#L43)。若 $d=0$，下一层仍为零，可在可微的前提下继续检查其导数。只固定本层的值不能决定后续各阶导数。若 $i+1=m$，下一层涉及式 (3.5)，不计入初始交集。
+
+**若 $y>0$。** 按 Lean 中从零开始的斜率下标，取 $\alpha_{i+1}(r)=k_i r$。[HOBF-019](TheoremIndex.md#hobf-019) 给出[精确阈值](../ILeanSafeAutonomyCBF/HOCBF/InitialGains.lean#L53)
+
+$$
+k_i>\max\{0,-d/y\}
+\quad\Longleftrightarrow\quad
+k_i>0\ \land\ d+k_i y>0.
+$$
+
+正斜率保证[线性增益满足 K 类条件](../ILeanSafeAutonomyCBF/HOCBF/InitialGains.lean#L58)，见 [HOBF-020](TheoremIndex.md#hobf-020)。按照 [HOBF-016](TheoremIndex.md#hobf-016)，只要前 $i$ 个增益作为函数保持不变，[$\psi_i$ 整个函数也保持不变](../ILeanSafeAutonomyCBF/HOCBF/InitialGains.lean#L28)，故选择 $k_i$ 时无需重算当前层的导数。
+
+**有限阶构造。** [HOBF-021](TheoremIndex.md#hobf-021) 假设 $b(p)>0$，且对任意全正斜率序列、每个 $i+1<m$，相应的 $\psi_i$ 在 $p$ 可微。逐层取阈值加一，就能[选出同一组正斜率](../ILeanSafeAutonomyCBF/HOCBF/InitialGains.lean#L66)，使全部 $i<m$ 的初值严格为正。这个结论只在指定的 $p$ 处成立。若要应用 [HOBF-023](#hobf-strict)，还须为新选的增益验证全域正则性、式 (3.5) 等证书条件，并给出解。
+
+例如 $\dot x=-1$、$b=x$、$x(0)=1$。取 $k_0=1$ 时，$\psi_1=0$，任意零点归一化的第二个增益都给出 $\psi_2=-1$。该点[满足两层初值，却不满足三层初值](../Tests/InitialGains.lean#L49)。改取 $k_0=2,\ k_1=3$，则[三层初值均为 1](../Tests/InitialGains.lean#L68)。
+
+<a id="initial-gains-57"></a>
+
+### 反例 57　每个正初值都能选增益，所有正初值却没有共同增益
+
+固定任意时刻 $t$，仍取 $\dot x=-1$、$b(t,x)=x$，只考察 $m=2$ 时的两层初值。对 $\alpha_1(r)=kr$ 有 [$\psi_1(t,x)=kx-1$](../Tests/Counterexamples/InitialGains.lean#L33)。[反例 57 的 Lean 声明](../Tests/Counterexamples/InitialGains.lean#L93)同时证明下列两个命题，见[第 3 章反例登记](Chapter3Coverage.md#ce-57)。
+
+$$
+\bigl(\forall x>0,\ \exists k>0,\ kx-1>0\bigr)
+\quad\land\quad
+\neg\bigl(\exists k>0,\ \forall x>0,\ kx-1\ge0\bigr).
+$$
+
+- 先给定 $x>0$，可选 [$k=2/x$](../Tests/Counterexamples/InitialGains.lean#L49)，使 $\psi_1=1$。选定后 $k$ 是常数。
+- 先固定任意 $k>0$，取 [$x=1/(2k)>0$](../Tests/Counterexamples/InitialGains.lean#L55)，便有 $\psi_1=-1/2$。即使只要求非负，该点也在初始交集之外。
+
+若允许非线性增益，固定任意在 $[0,\infty)$ 上满足本库 K 类条件的 $\alpha_1$，由零点处的右连续性和 $\alpha_1(0)=0$，对任意 $\varepsilon>0$ 均能[找到 $0<x<\varepsilon$ 使 $\alpha_1(x)-1<0$](../Tests/Counterexamples/InitialGains.lean#L77)。若将初值限制为 $x\ge\varepsilon>0$，[统一斜率 $2/\varepsilon$](../Tests/Counterexamples/InitialGains.lean#L38) 就能令 $\psi_1\ge1$。本例检验的是注 3.1 中初值与增益的量词顺序，没有假设完整的 HOBF 证书，也不否定严格初值保持定理。
 
 <a id="hocbf"></a>
 
@@ -1353,7 +1425,7 @@ $$
 | 例 3.2，式 (3.10)（22 / 39） | [相对阶为 2](../Examples/AdaptiveCruiseControl.lean#L101)。两层都取 $\alpha(r)=r^2$。[展开等式](../Examples/AdaptiveCruiseControl.lean#L241)对所有状态和输入成立。 |
 | 第 3.3 节，图 3.1（23 / 40） | 按该节的加权递推，线性增益取 $p=1$，二次增益取 $p=0.02$。检验图中两层约束的数学含义、初值及输入限制。书中步长 $\Delta t=0.1$ 作为参数登记，未据此推断采样间安全。 |
 
-系统在环境平面 $\mathbb R^2$ 上定义，便于使用环境导数。物理速度正值另行核对。记 $w=v_p-v$。由[间距导数](../Examples/AdaptiveCruiseControl.lean#L128)和[相对速度导数](../Examples/AdaptiveCruiseControl.lean#L135)可得 $\dot b=w$、$\dot w=-u$。因 $L_g b=0$，任何加速度对式 (3.2) 左侧的即时值都没有影响，[一阶边界正则性失败](../Examples/AdaptiveCruiseControl.lean#L96)。又因 $L_gL_f b=-1$，加速度在下一层出现。固定前车速度是此处的关键假设。
+系统在环境平面 $\mathbb R^2$ 上定义，便于使用环境导数。物理速度正值由[独立的沿解条件](#acc-speed)保证。记 $w=v_p-v$。由[间距导数](../Examples/AdaptiveCruiseControl.lean#L128)和[相对速度导数](../Examples/AdaptiveCruiseControl.lean#L135)可得 $\dot b=w$、$\dot w=-u$。因 $L_g b=0$，任何加速度对式 (3.2) 左侧的即时值都没有影响，[一阶边界正则性失败](../Examples/AdaptiveCruiseControl.lean#L96)。又因 $L_gL_f b=-1$，加速度在下一层出现。固定前车速度是此处的关键假设。
 
 例 3.2 中 $\psi_1=w+b^2$。由 $\dot\psi_1=-u+2bw$ 得
 
@@ -1459,6 +1531,49 @@ $$
 Lean 验证了[反馈 Lipschitz 性](../Tests/ACCTrajectory.lean#L33)、[初值](../Tests/ACCTrajectory.lean#L44)及[闭环方程](../Tests/ACCTrajectory.lean#L55)。对每个 $t\ge0$，均有[正速度且低于目标速度](../Tests/ACCTrajectory.lean#L71)、[允许的加速度](../Tests/ACCTrajectory.lean#L76)以及[间距余量 $77.78\le b(t)\le90$](../Tests/ACCTrajectory.lean#L83)。下界是相对最小距离 $10$ 米的余量。实际车距至少为 $87.78$ 米。
 
 [线性输入条件](../Tests/ACCTrajectory.lean#L92)与[二次输入条件](../Tests/ACCTrajectory.lean#L101)沿这条解全程成立，故两套增益给出的[交集同时保持](../Tests/ACCTrajectory.lean#L117)。反例三十九、四十更换了初始状态，与本条正例相容。
+
+<a id="acc-speed"></a>
+
+### P2-08　自车速度严格为正的充分条件
+
+例 2.1（印刷第 9 页，PDF 第 26 页）约定 $v>0$、$v_p>0$。前车速度 $v_p$ 为严格正的常数，自车状态须留在[开集](../Examples/ACCSpeed.lean#L24) $\{(v,z):v>0\}$。例 3.1、例 3.2 和第 3.3 节考察的是车距。到达 $v=0$ 时已经离开正速度域，即使此时 $z>\delta$。
+
+**沿解的充分条件。** 取常数 $\kappa>0$。给定覆盖 $[a,t]$ 的闭环解，若 $v(a)>0$，实际加速度在整个区间满足[速度约束](../Examples/ACCSpeedFeasibility.lean#L18) $u(s)\ge-\kappa v(s)$，则
+
+$$
+v(t)\ \ge\ e^{-\kappa(t-a)}v(a)\ >\ 0 .
+$$
+
+[投影闭环方程](../Examples/ACCSpeed.lean#L29)得到 $\dot v=u$，所以 $y=-v$ 满足 $\dot y+\kappa y\le0$。将 [FND-006](TheoremIndex.md#fnd-006) 的常数项取零，再取负号，得到[指数下界](../Examples/ACCSpeed.lean#L37)。它可以从任意时刻重新使用。由此分别得到[闭区间](../Examples/ACCSpeed.lean#L51)与[半轴](../Examples/ACCSpeed.lean#L61)上的严格正性。若反馈在所有时刻和状态都满足该行，还得到[正速度域的前向不变性](../Examples/ACCSpeed.lean#L72)。这些结论都以已有解为对象。指数下界允许速度趋于零，不能据此给出整个半轴上一致的正常数下界。
+
+**当前输入的充要条件。** 沿用[两种车距上界](#acc-feasibility)。对固定时刻和状态，令 $L=\max\{\ell,-\kappa v\}$，$H=\min\{h,B\}$。共同输入集恰为 $[L,H]$，故
+
+$$
+\bigl(\exists u\in[\ell,h],\quad -\kappa v\le u\le B\bigr)
+\quad\Longleftrightarrow\quad L\le H .
+$$
+
+任一可行 $u$ 满足 $L\le u\le H$。反向取 $u=L$，等号时它是唯一选择。对[线性](../Examples/ACCSpeedFeasibility.lean#L39)或[二次](../Examples/ACCSpeedFeasibility.lean#L49)车距行分别取其上界。若额外要求[同一输入满足两行](../Examples/ACCSpeedFeasibility.lean#L62)，则取 $B=\min\{B_1,B_2\}$。第 2 章的[联合可行性接口](../Examples/ACCSpeedFeasibility.lean#L29)还允许任意一族上界。这里的充要性只针对加入速度行后的逐点约束。它不保证未来可行，也没有将速度行当作严格正性的必要条件。保证车距仍需相应的高阶初值和沿解输入条件。
+
+**同一初态下的正例。** 取 $v_p=13.89$、$(v(0),z(0))=(20,100)$、$\delta=10$、$|u|\le3.924$。沿用项目的[连续反馈](#acc-trajectory) $u=(v_p-v)/2$，另取 $\kappa=1/2$，则[速度行余量](../Tests/ACCSpeed.lean#L27)为 $u+\kappa v=v_p/2>0$。同一控制量满足[两种增益与输入界](../Tests/ACCSpeed.lean#L44)。由比较定理直接得 [$v(t)\ge20e^{-t/2}$](../Tests/ACCSpeed.lean#L51)，与已有车距证明合并得到[$v(t)>0$ 且 $z(t)\ge10$](../Tests/ACCSpeed.lean#L59)。反馈与速度行均为项目选取，未声称它们是原书 QP 的最优解。
+
+<a id="acc-speed-56"></a>
+
+### 反例 56　最大制动保持车距，却在有限时间离开正速度域
+
+[反例 56](../Tests/Counterexamples/ACCSpeed.lean#L142)对应[审查报告](第3章_HOCBF理论库只读审查报告_763f844.pdf)第 14 页。反例 39、40 在其他初态考察输入是否存在。本例从上述原书初态出发，实际施加允许的最大制动 $u=-3.924$。以下等式是[闭环方程的精确解](../Tests/Counterexamples/ACCSpeed.lean#L38)，时间以秒计。
+
+$$
+v(t)=20-3.924t,\qquad z(t)=100-6.11t+1.962t^2,\qquad
+w(t)=-6.11+3.924t .
+$$
+
+1. **车距与高阶条件。** 配方得到 [$b(t)=z(t)-10>85$](../Tests/Counterexamples/ACCSpeed.lean#L49)。当 $t\ge0$ 时，$w\ge-6.11$，所以 $w+b>0$。又因 $b^2\ge85b$，有 [$w+0.02b^2\ge b$](../Tests/Counterexamples/ACCSpeed.lean#L63)。两种增益的初值和后续各层均满足要求。
+2. **实际输入。** $B_1=2w+b>0$，$B_2=0.04bw+0.02(w+0.02b^2)^2\ge-0.2444b+0.02b^2>0$。于是 $-3.924$ 同时满足输入盒与两条车距上界。Lean [逐时检查](../Tests/Counterexamples/ACCSpeed.lean#L134)了两种增益各自的印刷式和递推式。
+3. **首次越域。** 在 $t_*=5000/981\approx5.097$ 秒之前[速度严格为正](../Tests/Counterexamples/ACCSpeed.lean#L103)，[此刻恰为零](../Tests/Counterexamples/ACCSpeed.lean#L107)。此后速度为负，[第 6 秒为 $-3.544$ m/s](../Tests/Counterexamples/ACCSpeed.lean#L115)。负速段仅是环境方程的数学延拓，首次停车已经足以否定正速度保持。
+4. **新增速度行何时起作用。** 对任意 $\kappa>0$，最大制动满足该行[当且仅当](../Tests/ACCSpeed.lean#L73) $t\le t_*-1/\kappa$。因此总能在停车前找到[仍有正速度、最大制动失效、零加速度可行](../Tests/ACCSpeed.lean#L81)的时刻。取 $\kappa=1/2$ 时，[初始检查通过，4 秒时已失败](../Tests/ACCSpeed.lean#L97)。替代输入只说明该状态仍有选择，不能推断切换后的整条轨迹。
+
+反例否定的是从车距安全和加速度合规推出自车速度始终严格为正。车距结论在该例中成立，因而它不推翻定理 3.2 的车距安全结论。
 
 <a id="acc-tracking"></a>
 
@@ -1737,6 +1852,61 @@ $$
 **独轮车的适用范围。** [例 3.4 的安全证明](../Examples/UnicycleSafety.lean#L95)只在非圆心处求导。若轨迹可能到达圆心，连续性给出首次到达 $\rho=r/2$ 的时刻。在截至该时刻的闭区间上可应用逐层比较，得到 $\rho\ge r$，矛盾。因而 $r>0$、完整主初值、力界初值和整条解上的实际联合选择足以保证[原轨迹安全及力界](../Examples/UnicycleSafety.lean#L134)。无需假设距离在圆心可微，也没有为该模型声称全空间的固定证书。
 
 **注 3.4。** [式 (3.21)](../ILeanSafeAutonomyCBF/Dynamics/Augmentation.lean#L127)把非仿射输入作为新状态。[原方程与辅助方程的等价分解](TheoremIndex.md#dyn-012)需局部 Lipschitz 的原向量场，另以[非线性输入算例](../Tests/Augmentation.lean#L92)验证投影。这个接口本身不产生可行控制或障碍证书。
+
+<a id="integral-witnesses"></a>
+
+### P2-09　紧域取值、全体安全初值解的提升与保持投影
+
+[三项复用测试](Chapter3Coverage.md#integral-witnesses)分别检验当前状态存在最大决策、指定原反馈的解能否提升、以及保持期间各分量满足的方程。下列模型由项目构造。前两项使用同一个有界输入系统，第三项沿用 P2-04 的混合阶次执行。另有从主库总入口独立构造的[下游标量模型](LibraryUsage.md#integral-demo)。
+
+#### 1. 由紧域上的最大点提取全部输入条件
+
+[库内模型](../Examples/CompactIntegral.lean#L29)取原状态 $(q,p)$，输入 $(n,z)\in[-1,1]\times[0,1]$。积分扩展后用 $\nu$ 控制 $z$。对于 $b=q$ 和两级恒等增益，
+
+$$
+\dot q=p^2+z-q,\qquad \dot p=n,\qquad \dot z=\nu,
+\qquad \psi_1=p^2+z,\qquad R_2=2pn+\nu+p^2+z.
+$$
+
+由[一阶递推](../Examples/CompactIntegral.lean#L63)和[末级值](../Examples/CompactIntegral.lean#L92)可见，$p=0$ 时直达项的系数为零，但[整个增广输入行](../Examples/CompactIntegral.lean#L84) $(2p,1)$ 仍非零。证明使用指定扩展的固定证书 `IsIHOCBFWith`，没有由此断言每个方向在全空间都保持同一相对阶。
+
+主交集要求 $q\ge0$ 且 $p^2+z\ge0$。辅助约束为 $z+\nu\ge0$ 和 $1-z-\nu\ge0$，因此当前[联合决策域](../Examples/CompactIntegral.lean#L132)为
+
+$$
+D(z)=[-1,1]\times[-z,1-z].
+$$
+
+它是两个紧区间的乘积。取 $(n,\nu)=(0,-z)$ 可使 $R_2=p^2\ge0$，所以[证书](../Examples/CompactIntegral.lean#L152)覆盖整个主交集。用 [IHOCBF-008](TheoremIndex.md#ihocbf-008) 取得[最大点及其全部约束](../Examples/CompactIntegral.lean#L163)时，始终使用同一对决策。
+
+- 在 $(q,p,z)=(0,1,1/2)$，$R_2=2n+\nu+3/2$。比较两个坐标的上端点，得到[唯一最大点](../Tests/CompactIntegral.lean#L30) $(1,1/2)$，其[主行值为 4](../Tests/CompactIntegral.lean#L45)。这只最大化当前障碍行，不涉及代价最优性或连续反馈选择。
+- 在 [$(0,1,-1)$](../Tests/CompactIntegral.lean#L57)，主交集条件仍成立，域内存在合格最大点，但 $z=-1$ 不满足辅助初值。当前可选决策和联合初值合格是两个独立问题。
+
+#### 2. 对每一条原解构造兼容提升
+
+任取 $c\in[0,1]$，固定原控制 $(n,z)=(0,c)$。对任意从 $q(a)\ge0$ 出发的已有原解 $x(t)$，取[增广解](../Examples/CompactIntegral.lean#L183) $y(t)=(x(t),c)$ 和增广决策 $(0,0)$。具体核对以下三项。
+
+1. $\dot z=0$，原分量保持原方程。[重构输入](../Examples/CompactIntegral.lean#L178)始终等于 $(0,c)$。
+2. [初值](../Examples/CompactIntegral.lean#L194)满足 $q(a)\ge0$、$p(a)^2+c\ge0$ 及 $0\le c\le1$。
+3. [沿解输入条件](../Examples/CompactIntegral.lean#L209)化为 $-c\le0\le1-c$ 与 $p(t)^2+c\ge0$。验证这些条件无需预先假设后续 $q(t)\ge0$。
+
+由 [IHOCBF-014](TheoremIndex.md#ihocbf-014) 得[整个原安全集前向不变且原输入全程合法](../Examples/CompactIntegral.lean#L217)。为排除没有原解时全称命题自动成立的情况，另对任意初值验证[显式半轴解](../Tests/CompactIntegral.lean#L82)
+
+$$
+p(t)=p_0,\qquad q(t)=p_0^2+c+(q_0-p_0^2-c)e^{a-t}.
+$$
+
+将两项结论合并，得到[每个安全初值都存在全局安全解](../Tests/CompactIntegral.lean#L94)。[反例 43](#ihocbf-lift)使用另一套动力学，$q+p+z$ 在指定初态对所有允许的 $z$ 都为负，故同样的提升方法在那里失效。
+
+#### 3. 保持段内变化的输入与切换点的导数
+
+[HSD-008](TheoremIndex.md#hsd-008) 直接作用于[已有混合阶次执行](../Tests/HeldSafety.lean#L42)，其动力学为 $\dot q=p+z,\ \dot p=n,\ \dot z=\nu$。对每个实际半开段[分别投影](../Tests/HeldEquations.lean#L28)，取得原系统方程和辅助方程。下表用同一条拼接轨迹计算各量。
+
+| 时段 | 保持决策 $(n,\nu)$ | 物理输入 $(n,z)$ | $(\dot q,\dot p,\dot z)$ |
+| --- | --- | --- | --- |
+| [首段](../Tests/HeldEquations.lean#L47) $[0,1)$ | $(-1/2,1/2)$ | $(-1/2,t/2)$ | $(0,-1/2,1/2)$ |
+| [下一段](../Tests/HeldEquations.lean#L54) $[1,2)$ | $(0,0)$ | $(0,1/2)$ | $(0,0,0)$ |
+
+$t=1$ 的状态由两段共享，保持决策已切换。辅助状态 $z$ 的[左、右导数](../Tests/HeldEquations.lean#L61)分别为 $1/2$ 和 $0$，故在该点[没有双侧导数](../Tests/HeldEquations.lean#L75)。同一状态在相邻两段的单侧导数可以不同。物理输入是否满足界限另由[执行投影测试](../Tests/HeldProjection.lean#L39)验证。
 
 <a id="hocbf-qp"></a>
 

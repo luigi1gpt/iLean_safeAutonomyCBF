@@ -25,12 +25,15 @@
 | 两次更新之间怎样保证安全？ | [采样控制示例](#sampled)以保持执行和整段证书为前提。[反例十八](Assumptions.md#sampled)检验只看采样状态与输入的局限。 |
 | 各状态都有唯一解，可以直接调用反馈安全定理吗？ | 检查实际控制律的局部 Lipschitz 性。参见[反馈定理的使用条件](#feedback)和[反例三十](Assumptions.md#jumping-feedback)。 |
 | 如何从逐点可行决策得到闭环安全和目标跟踪？ | [连续反馈示例](#feedback)用同一条轨迹说明各自所需条件。[反例十五](Assumptions.md#feedback)说明正松弛罚权和唯一最优性仍不足以保证收敛。 |
+| 怎样独立复用 iHOCBF 的取值、提升和采样投影定理？ | [`IntegralDemo`](#integral-demo) 从标量动力学建立证书，分别调用三条定理。见[库内对照](Chapter3Coverage.md#integral-witnesses)。 |
 | 控制输入首次显式出现在哪一阶输出导数中？ | 开发工作区的[定义 3.1](#relative-degree)给出指定状态集上的相对阶判据。[沿解公式](TheoremIndex.md#rd-012)可用于始终留在该集合中的轨迹段。 |
 | 给定向量场和高阶障碍函数，如何证明时变集合交保持不变？ | 开发工作区的[定义 3.2 与定理 3.1](#hobf)提供沿解和边界两种证明方法。只在交集内验证最高阶非负仍可能离开交集。 |
+| 各层初值严格为正时能保持多大余量？怎样选取初始增益？ | [严格初值与增益选择](#strict-initial)给出沿解的逐层指数下界，并说明何时可以对给定初值逐层选取正斜率。 |
 | 怎样从指定的安全初值出发，或保留已有的有限段？ | [解存在与安全延拓](#continuation)分别使用初值和实际终点的半轴解见证。 |
 | 怎样用 HOCBF 验证给定反馈的安全性？ | 开发工作区的[定义 3.3 与定理 3.2](#hocbf)区分全导数递推与式 (3.6) 的纯导数展开，提供带补充条件的前向不变性定理。 |
 | 所有合格初值出发的解都满足式 (3.7)，能否保证安全？ | [沿解量词与越界判据](#book-inputs-from)区分印刷值和实际递推值，给出充分条件与越界时的差异见证。 |
 | 自适应巡航控制中，如何检验加速度限制和高阶安全性？ | 开发工作区的 [ACC 案例](#acc)给出有界输入的联合可行性判据，以及二次增益下的沿解证明。 |
+| 保持车距时，如何确保车速严格为正？ | [ACC 速度约束](#acc-speed)给出当前可行区间和沿解的指数下界。[反例 56](Assumptions.md#acc-speed-56)说明两者需要分开验证。 |
 | 有界标量 QP 如何求解并比较连续和采样执行？ | [标量区间投影](#scalar-projection)给出最优解，另见[使用同一控制律的反例 54](Assumptions.md#held-comparison-54)。 |
 | 怎样检查积分代价最优决策在保持段内的可行性？ | [反例 55 的本地调用](#robot-effort-55)同时检查旧决策、同一状态的替代决策和沿各自轨迹的整段可行性。 |
 | 如何从逐点取优判定全程直行和目标不可达？ | [跨段转向示例](#robot-symmetry)分别传入实际保持执行、逐次取优、避障证明与时钟覆盖。 |
@@ -487,6 +490,54 @@ example {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 [两个二阶实例](../Tests/HOBF.lean)使用相同的 $b(t,z)=z-t$ 和恒等增益。对移动区间 $[t,t+1]$，只在上端点有 $\psi_1=0$，此时 $\psi_2=1$，可使用上述证明。对移动半直线 $[t,\infty)$，$\psi_1$ 与 $\psi_2$ 恒为零，仍能由切触判据证明前向不变性。
 
+<a id="strict-initial"></a>
+
+### 从严格初值获得指数下界，并为给定初值选择增益
+
+**已有 HOBF 证书时**，检查 $t\ge a$ 和每个 $i<m$ 的 $\psi_i(t,x(t))>0$。这正是 [`hobfStrictIntersection`](../ILeanSafeAutonomyCBF/HOCBF/Strict.lean) 的成员条件。仅知道初值在非负交集的拓扑内部，未必能推出每层严格为正。满足逐层严格条件后，在给定解段 $[t,u]$ 上，`strict_on` 保持所有这些严格不等式，`exists_exp_lower_on` 为每层给出一个 $L_i>0$，使
+
+$$
+\psi_i(s,x(s))\ge e^{-L_i(s-t)}\psi_i(t,x(t)),\qquad t\le s\le u.
+$$
+
+**还在选择增益时**，设当前层的值为 $y>0$，沿向量场的全导数为 $d$。选线性增益 $r\mapsto kr$ 时，$k>0$ 且下一层 $d+ky>0$ 的充要条件是 $k>\max(0,-d/y)$。若 $y=0$，所有归零增益都使下一层等于 $d$，增大斜率无法补救负导数。
+
+下面依次提取原始输出 $b=\psi_0$ 的下界，检查单层斜率，并在固定点 $(t,z)$ [逐层选择增益](../ILeanSafeAutonomyCBF/HOCBF/InitialGains.lean)。最后一个调用要求对任意正斜率序列，构造下一初始层所需的各层都在该点可微。
+
+```lean
+import ILeanSafeAutonomyCBF
+open Set SafeAutonomyCBF
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {F : ℝ × E → E} {b : ℝ × E → ℝ} {m : ℕ} {t : ℝ}
+
+example {α : ℕ → ℝ → ℝ} {a u : ℝ} {x : ℝ → E}
+    (hb : IsHOBFWith F b α m a) (hat : a ≤ t)
+    (hx : IsSolutionOn F x (Icc t u))
+    (ht : x t ∈ hobfStrictIntersection F b α m t) :
+    (∀ s ∈ Icc t u, 0 < b (s, x s)) ∧
+    ∃ L : ℝ, 0 < L ∧ ∀ s ∈ Icc t u,
+      Real.exp (-L * (s - t)) * b (t, x t) ≤ b (s, x s) :=
+  ⟨fun s hs ↦ hb.strict_on hat hx ht s hs 0 hb.pos,
+    hb.exists_exp_lower_on hat hx ht hb.pos⟩
+
+example {y d k : ℝ} (hy : 0 < y) (hk : max 0 (-d / y) < k) :
+    0 < k ∧ 0 < d + k * y :=
+  (linearGain_pos_iff hy).mp hk
+
+example {z : E} (hz : 0 < b (t, z))
+    (hd : ∀ k : ℕ → ℝ, (∀ j, 0 < k j) → ∀ i, i + 1 < m →
+      DifferentiableAt ℝ (hobfPsi F b (fun j r ↦ k j * r) i) (t, z)) :
+    ∃ k : ℕ → ℝ, (∀ j, 0 < k j) ∧
+      z ∈ hobfStrictIntersection F b (fun j r ↦ k j * r) m t := by
+  obtain ⟨k, hk, _, hpos⟩ := exists_strict_initial_gains (F := F) (b := b) (m := m) hz hd
+  exact ⟨k, hk, hpos⟩
+```
+
+第一个例子不要求增益在负半轴上满足额外的符号条件。它只处理已有解，解的[存在与延拓](#continuation)需另证。最后一个例子得到的增益可以依赖初值和阶数。要用于第一个例子，还需用同一组增益验证完整的 `IsHOBFWith`，包括交集内的最高阶不等式。
+
+[反例 57](Chapter3Coverage.md#ce-57)给出 $\dot x=-1$、$b=x$、$\psi_1=kx-1$。每个 $x>0$ 都可选 $k=2/x$，但任取固定的 $k>0$，初值 $x=1/(2k)$ 都会使 $\psi_1=-1/2$。若已知 $x\ge\varepsilon>0$，则可统一选 $k=2/\varepsilon$，保证初始时 $\psi_1\ge1$。
+
 <a id="hocbf"></a>
 
 ### 从定义 3.3 验证高阶控制障碍函数和实际反馈
@@ -609,11 +660,42 @@ example {a d p : ℝ} {b y db dy : ℝ → ℝ}
 
 将两步连接起来时，须核对同一个实际输入在整段解上满足控制不等式和输入限制。第一步只在给定状态判断是否存在共同输入，不能保证后续时刻仍可行。已有闭环解、各层沿解可微及低阶输入系数为零的证明时，也可直接使用主库的 [`hocbf_mem_on_quadratic`](../ILeanSafeAutonomyCBF/HOCBF/AlongSolution.lean#L87) 处理任意阶二次递推。原书给出的 $0.1$ 秒采样间隔本身不足以推出采样间安全。
 
+<a id="acc-speed"></a>
+
+### ACC 的正速度域与联合可行性
+
+在开发工作区执行 `lake --no-cache build +Examples.ACCSpeed`。该示例模块引入 `Examples.ACCSpeedFeasibility`。以下代码可直接在仓库中编译，`v0.2.0` 的主库入口不导出这些车辆专用声明。
+
+```lean
+import Examples.ACCSpeed
+
+open Set SafeAutonomyCBF Examples.ACC
+
+-- 同一加速度同时满足输入界、两种车距行和速度行的充要条件。
+example (vp lo hi δ p q κ t : ℝ) (z : ℝ × ℝ) :
+    {u ∈ (sys vp lo hi).hocbfInputs (output δ) (linear p) 2 (t, z) ∩
+         (sys vp lo hi).hocbfInputs (output δ) (quadratic q) 2 (t, z) |
+         SpeedRow κ z u}.Nonempty ↔
+      max lo (-κ * z.1) ≤ min hi (min (linearBound vp δ p z) (quadraticBound vp δ q z)) :=
+  both_speed_feasible_iff vp lo hi δ p q κ t z
+
+-- 已有解的实际输入满足速度行时，任意有限时段都能得到严格正的下界。
+example {vp lo hi κ a t : ℝ} {k : ℝ × ℝ × ℝ → ℝ} {x : ℝ → ℝ × ℝ}
+    (hκ : 0 < κ) (ht : a ≤ t) (ha : 0 < (x a).1)
+    (hx : IsSolutionOn ((sys vp lo hi).closedLoop k) x (Icc a t))
+    (hu : ∀ s ∈ Icc a t, SpeedRow κ (x s) (k (s, x s))) :
+    0 < Real.exp (-κ * (t - a)) * (x a).1 ∧
+    Real.exp (-κ * (t - a)) * (x a).1 ≤ (x t).1 :=
+  ⟨mul_pos (Real.exp_pos _) ha, speed_lower hκ hx hu ht (Subset.refl _)⟩
+```
+
+若选用一种车距增益，改用 [`linear_speed_feasible_iff`](../Examples/ACCSpeedFeasibility.lean#L39) 或 [`quadratic_speed_feasible_iff`](../Examples/ACCSpeedFeasibility.lean#L49)。只需速度正性时可直接调用 [`positiveSpeed_on`](../Examples/ACCSpeed.lean#L51) 或 [`positiveSpeed_from`](../Examples/ACCSpeed.lean#L61)。车距安全仍需要相应高阶初值和沿解输入证明。参见[同一反馈的两项保证](../Tests/ACCSpeed.lean#L59)与[停车前的输入对照](../Tests/ACCSpeed.lean#L81)。
+
 <a id="ihocbf"></a>
 
 ### 多输入与积分型高阶控制障碍函数
 
-开发工作区的总入口提供定义 3.4、3.5 和定理 3.3 的条件版。稳定版 `v0.2.0` 仍只含第 2 章。独立项目可用[本地路径依赖](#public-dependency)检查下例。
+开发工作区的总入口提供定义 3.4、3.5 和定理 3.3 的条件版。稳定版 `v0.2.0` 仍只含第 2 章。独立项目可用[本地路径依赖](#public-dependency)检查下例。需要完整的紧域和全体原解提升见证时，参见[独立下游实例](#integral-demo)。
 
 1. 用 [`HasRelativeDegreeSetOn`](../ILeanSafeAutonomyCBF/Dynamics/ChannelDegree.lean#L45) 指定每个输入方向、阶数及有效区域。分通道阶数需要保留输入顺序。对最小阶和整行相对阶的关系，先验证方向族张成输入空间。
 2. 在 [`IntegralExtension`](../ILeanSafeAutonomyCBF/HOCBF/Integral.lean#L29) 中指定辅助动力学、重构映射和原输入界。构造完整定义时参考[混合阶次正例](../Tests/IntegralBarrier.lean#L57)。调用安全定理时保留同一增广系统、辅助链和主增益。
@@ -1032,7 +1114,7 @@ lake build ILeanSafeAutonomyCBF
 
 ### 2. 用独立 Lake 项目验证公共接口
 
-[下游示例](../integration/Downstream/lakefile.toml)有自己的构建目标 `Tank`，通过 `path = "../.."` 使用本地主库，并复用本仓库已下载的依赖。按 [README 的本地验证说明](../README.md#本地验证)在**本仓库根目录**运行下游检查。它验证独立项目能否使用当前源码提供的接口，不检验远端标签或 Git 访问权限。
+[下游示例](../integration/Downstream/lakefile.toml)默认构建水箱 `Tank` 和积分控制示例 [`IntegralDemo`](#integral-demo)，通过 `path = "../.."` 使用本地主库，并复用本仓库已下载的依赖。按 [README 的本地验证说明](../README.md#本地验证)在**本仓库根目录**运行下游检查。它验证独立项目能否使用当前源码提供的接口，不检验远端标签或 Git 访问权限。
 
 [Tank.lean](../integration/Downstream/Tank.lean) 只导入主库总入口。水箱模型为 $\dot x=-1+u$，允许输入为 $u\in[0,1]$。取 $b(x)=x$、$\alpha(s)=s$ 和恒定输入 $u=1$，安全约束化为 $-1+1+x=x\ge 0$。
 
@@ -1065,6 +1147,41 @@ $$
 - 在 $0<t<1$ 期间，实际 CBF 行的值为 $-1+0+(1-t)=-t<0$。[这一结论](../integration/Downstream/Tank.lean#L199)说明不能套用要求整段 CBF 行非负的 [SD-019](TheoremIndex.md#sd-019)。首段有 $1-t\ge0$，其后水位恒为零。[`safe`](../integration/Downstream/Tank.lean#L187) 使用周期时钟的时间覆盖和 [SD-015](TheoremIndex.md#sd-015)，由每段的显式解证明拼接水位全程非负。
 
 这组结果限于上述初值、模型和采样周期。水位最终停在 $0$，没有返回目标 $1$。证明没有假设保持输入在每个中间状态都最优，也未给出一般的采样周期界。
+
+<a id="integral-demo"></a>
+
+### 4. 用独立项目调用三条第 3 章定理
+
+[P2-09](Chapter3Remediation.md#p2-09-evidence) 使用开发工作区。`v0.2.0` 尚未收录这三条定理。下游工程通过本地路径引入主库，只从 `ILeanSafeAutonomyCBF` 总入口取得控制理论接口。两个源文件各自按需导入 Mathlib，均不使用上游的 `Examples` 或 `Tests`。
+
+[`IntegralDemo.Model`](../integration/Downstream/IntegralDemo/Model.lean) 定义 $\dot x=u$，其中 $0\le u\le1$。取 $u=z$、$\dot z=\nu$，把直达决策固定为零。令 $b=x$，两级增益都取恒等映射。主交集要求 $x\ge0$ 且 $z+x\ge0$，辅助初值另需 $z\in[0,1]$。这与[库内双通道模型](Assumptions.md#integral-witnesses)的动力学不同。
+
+| 目标 | 直接调用及可检查的结果 |
+| --- | --- |
+| [IHOCBF-008](TheoremIndex.md#ihocbf-008) | [`maximum`](../integration/Downstream/IntegralDemo/Model.lean#L228) 在 $\{0\}\times[-z,1-z]$ 上取到 $(0,1-z)$，同时证明其满足全部输入条件且主行值为 $1+z+x$。 |
+| [IHOCBF-014](TheoremIndex.md#ihocbf-014) | [`invariant`](../integration/Downstream/IntegralDemo/Model.lean#L267) 对每个固定 $r\in[0,1]$，逐解取 $z=r,\nu=0$。利用 $\dot x=r\ge0$ 核对沿解主行，再由提升定理得到 $x\ge0$ 的前向不变性与控制合法性。[`trajectory`](../integration/Downstream/IntegralDemo/Model.lean#L258) 另给出任意初值的解 $x(t)=x_0+(t-a)r$。 |
+| [HSD-008](TheoremIndex.md#hsd-008) | [`Held.equations`](../integration/Downstream/IntegralDemo/Held.lean#L72) 证明半开段上的两条微分方程。首段 $\nu=1/2$，$z=t/2$、$x=t^2/4$。$t=1$ 起 $\nu=0$，$z=1/2$、$x=t/2-1/4$。每段的[输入合法性和联合约束](../integration/Downstream/IntegralDemo/Held.lean#L57)另证。 |
+
+先在仓库根目录按[下游验证说明](../README.md#独立下游验证)构建。要单独复用结果，可把以下片段保存到下游工程中，使用该工程的 `lake env lean -DwarningAsError=true` 编译。三个例子分别读取最大值、安全性和切换后的辅助导数。
+
+```lean
+import IntegralDemo.Held
+
+open Set SafeAutonomyCBF IntegralDemo
+
+example {t x z : ℝ} (hx : 0 ≤ x) (hz : 0 ≤ z + x) :
+    W.system.hocbfValue (integralOutput id) gains 2 (t, x, z) (0, 1 - z) = 1 + z + x :=
+  (IntegralDemo.maximum (a := t) le_rfl hx hz).2.2
+
+example (a : ℝ) {r : ℝ} (hr : r ∈ Icc (0 : ℝ) 1) :
+    IsForwardInvariantFrom (plant.closedLoop (IntegralDemo.control r)) (safeSet id) a :=
+  (IntegralDemo.invariant a hr).1
+
+example : HasDerivWithinAt Held.input 0 (Ico 1 2) 1 :=
+  Held.switch.2.2.2
+```
+
+[切换时刻](../integration/Downstream/IntegralDemo/Held.lean#L92)的增广状态为 $(1/4,1/2)$。新指令将 $\dot z$ 改为零，物理输入 $z$ 保持连续。库内另一算例还含直达通道，因而[切换时的物理输入](../Tests/HeldEquations.lean#L75)可以发生跳变。
 
 <a id="vision"></a>
 

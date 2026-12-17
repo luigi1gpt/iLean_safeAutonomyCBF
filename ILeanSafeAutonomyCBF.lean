@@ -13,9 +13,11 @@ public import ILeanSafeAutonomyCBF.HOCBF.DirectChannels
 public import ILeanSafeAutonomyCBF.HOCBF.DirectCoefficient
 public import ILeanSafeAutonomyCBF.HOCBF.ForwardInvariance
 public import ILeanSafeAutonomyCBF.HOCBF.HOBF
+public import ILeanSafeAutonomyCBF.HOCBF.InitialGains
 public import ILeanSafeAutonomyCBF.HOCBF.IntegralSafety
 public import ILeanSafeAutonomyCBF.HOCBF.Interval
 public import ILeanSafeAutonomyCBF.HOCBF.OutputSafety
+public import ILeanSafeAutonomyCBF.HOCBF.Strict
 public import ILeanSafeAutonomyCBF.Invariance.Intersection
 public import ILeanSafeAutonomyCBF.Invariance.Nagumo
 public import ILeanSafeAutonomyCBF.Invariance.SafeExistence

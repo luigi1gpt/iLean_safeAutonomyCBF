@@ -122,7 +122,7 @@ lean --run scripts/Roadmap.lean --check
 3. **公开接口与编号历史。** `lake test` 核对[索引](TheoremIndex.md)覆盖、唯一性与源码行号，在只导入主库总入口的公开环境中查询所有声明，再[重放历史](../scripts/TheoremHistory.lean)并比较编号、名称和类型指纹。核查命题变化后再填写修订理由，特别注意同名定义的含义变化可能不改变指纹。翻译、来源、量词、结论和适用限制仍需人工核对。
 4. **内核重放。** 三条 `leanchecker` 命令按模块名前缀分别重放主库、示例和测试的编译结果。若删除或移动过文件，可按[本地验证说明](../README.md#本地验证)清理本项目的旧编译产物后重新构建。
 5. **路线同步。** 最后一条命令检查 [README 进度表](../README.md#形式化路线)与[原书清单](BookMap.md#update)的一致性。进度变更时，先在清单写明声明名、源码链接与必要的假设说明，运行 `lean --run scripts/Roadmap.lean` 刷新表格，再运行带 `--check` 的命令。[进度脚本](../scripts/Roadmap.lean)核对清单结构与已勾选项的 Lean 文件路径。按[链接复核方法](BookMap.md#evidence)逐项核对源码行、声明名和引用的定理编号。第 3 章的覆盖表若引用主库编号，须从索引的“来源”栏反查到对应行，复核条件版、反例和未覆盖范围。匿名测试链接到实际 `example` 行，注明调用的具名声明。声明类型和调用方式由 Lean 测试检验。
-6. **下游复用。** 按 [README 的独立下游验证](../README.md#独立下游验证)构建并重放 [Tank](../integration/Downstream/Tank.lean)。发布时按[发布预检流程](Release.md)核对[版本记录](../CHANGELOG.md)、编号历史和默认分支完整提交号。保留已写入的开发版历史。预检通过后才可另行在同一提交上建立对应标签。
+6. **下游复用。** 按 [README 的独立下游验证](../README.md#独立下游验证)构建下游工程，分别重放 [Tank](../integration/Downstream/Tank.lean) 和 [IntegralDemo](LibraryUsage.md#integral-demo)。下游案例从主库总入口引入项目接口，在独立工程中给出满足前提的见证并检验实际结论。发布时按[发布预检流程](Release.md)核对[版本记录](../CHANGELOG.md)、编号历史和默认分支完整提交号。保留已写入的开发版历史。预检通过后才可另行在同一提交上建立对应标签。
 
 检查程序的 `unsafe def main` 用于加载模块及 Lean 的公理依赖缓存。主库、示例与测试均不导入该程序。公理审查核对证明依赖，内核重放检验声明本身。
 
@@ -137,6 +137,8 @@ lean --run scripts/Roadmap.lean --check
 | 逐点问题是否真正有最优解？ | [式 (2.21) 正例](../Tests/Pointwise.lean)分别核对仿射表示、最优松弛、最优值与唯一性。[反例](../Tests/Counterexamples/Pointwise.lean)检验不可行、零权重多解和非凸代价不取最小值。 |
 | 从逐点可行性推出了哪些闭环性质？ | [反馈测试](../Tests/FeedbackSafety.lean)分别检查可行性量词、正则性、全局解与零松弛估计。[常目标跟踪](../Tests/RelaxedCLF.lean)检查同一解上的松弛衰减。[反例十三至十五](Assumptions.md#feedback)检验有界松弛、硬 CLF 证书和逐点最优性各自的作用。 |
 | 连续时间证明能否用于零阶保持？ | [区间测试](../Tests/Interval.lean)核对解的时域与延拓。[采样测试](../Tests/SampledData.lean)分别核对保持输入、左右导数、端点衔接、时间覆盖和行值裕度。[采样示例](../Examples/SampledIntegrator.lean#L180)提供模型专用的精确周期界。[调用测试与反例](../Tests/Counterexamples/SampledData.lean)覆盖阈值等号、初值零、采样状态安全但段内越界等情形。 |
+| 增广系统中的取值、提升和半开段动力学能否实际复用？ | [P2-09 的三项调用](Chapter3Coverage.md#integral-witnesses)逐条对应库内实例与下游实例。核查联合最大点、每条原解的兼容提升、保持期间变化的物理输入和切换点单侧导数。 |
+| 初值构造与沿解保持能否衔接？ | [P2-10](Chapter3Remediation.md#p2-10-evidence) 分别核查逐点选择、统一选择和同一组增益的 HOBF 证书。检查索引是否包含最高层、零值障碍和[反例 57](Chapter3Coverage.md#ce-57)的量词。 |
 
 <a id="record"></a>
 
