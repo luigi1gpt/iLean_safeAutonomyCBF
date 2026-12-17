@@ -1,10 +1,8 @@
 # 版本记录
 
-## 未发布
-
-下方日期为候选版本整理日期。正式标签和发布状态以 [GitHub Releases](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/releases) 为准。
-
 ## v0.3.0 · 2026-12-18
+
+[GitHub Release](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/releases/tag/v0.3.0) · [提交 `555f12d`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/555f12db485a0e396b8e9678a80b4ad92c444dc0) · [发布验证记录](docs/Release.md#v0-3-0)
 
 第 3 章高阶控制障碍函数理论库覆盖相对阶、HOBF、HOCBF、积分型 HOCBF、逐点优化和采样执行。相对 `v0.2.0`，专题模块从 45 个增至 81 个，公开定理与引理从 155 条增至 382 条，编号反例从 30 个增至 57 个。保留原有接口、编号和 Lean 与 Mathlib `v4.37.0-rc2` 工具链。
 

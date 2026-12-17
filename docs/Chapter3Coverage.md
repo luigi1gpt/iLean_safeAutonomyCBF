@@ -4,7 +4,7 @@
 
 **路线已完成 7 / 7 项。** 本表另按原书编号登记 21 个公式、5 个定义、3 个定理、4 个例、4 条注记和 3 幅图，共 40 个查阅入口。一个定义可以复用多条公式，一幅图也可能仅有局部数学证据。登记数不折算成证明完成率。
 
-依据为 Xiao、Cassandras、Belta 所著 *Safe Autonomy with Control Barrier Functions* [第 3 章](https://doi.org/10.1007/978-3-031-27576-0_3)，印刷第 19–29 页，项目本地 `ref/1234978-3-031-27576-0.pdf` 第 36–46 页，封面计第 1 页。下表页码均为**印刷页 / PDF 页**。初审依据 [763f844](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/tree/763f844e9426d3060e5c3f3fefa32f916e725ad7)，[审查报告](第3章_HOCBF理论库只读审查报告_763f844.pdf)第 5–9 页给出当时的逐项对照。以下相对链接随工作区更新，稳定版 `v0.2.0` 不含本章。
+依据为 Xiao、Cassandras、Belta 所著 *Safe Autonomy with Control Barrier Functions* [第 3 章](https://doi.org/10.1007/978-3-031-27576-0_3)，印刷第 19–29 页，项目本地 `ref/1234978-3-031-27576-0.pdf` 第 36–46 页，封面计第 1 页。下表页码均为**印刷页 / PDF 页**。初审依据 [763f844](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/tree/763f844e9426d3060e5c3f3fefa32f916e725ad7)，[审查报告](第3章_HOCBF理论库只读审查报告_763f844.pdf)第 5–9 页给出当时的逐项对照。本章成果自 [`v0.3.0`](Release.md#v0-3-0) 起提供。以下相对链接随工作区更新，复现实验可使用[正式标签的覆盖表](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/blob/v0.3.0/docs/Chapter3Coverage.md)。
 
 [最终复审报告](第3章_最终复审与版本发布条件核查_a4645ac.pdf)第 11–12 页核对上述 40 项，第 13–15 页核对反例 31–57。复审基线为 [`a4645ac`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/a4645ac902df58bf9b321233ea7b6de544bf4aa8)。发布准备期间对索引和假设的澄清见[复审修订记录](Chapter3Remediation.md#final-review)，覆盖分类保持不变。
 
