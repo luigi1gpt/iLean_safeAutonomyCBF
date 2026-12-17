@@ -8,8 +8,13 @@
 
 | 想证明什么 | 选用哪条结果 |
 | --- | --- |
+| 物理输入有界能否保证完整辅助状态有界 | [双侧约束 IHOCBF-034](#ihocbf-034) · [连续重构 IHOCBF-039](#ihocbf-039) · [次水平集 DYN-022](#dyn-022) · [反例五十一](Assumptions.md#unbounded-51) |
+| 式 (3.7) 在每条解上都成立，仍然可能越界吗 | [全称条件 HOCBF-038](#hocbf-038) · [定位两行分歧 HOCBF-039](#hocbf-039) · [反例五十](Assumptions.md#all-solutions-50) |
+| 已有解安全能否保证持续运行 | [同初值安全解 INV-025](#inv-025) · [终点延拓 DYN-016](#dyn-016) · [统一 Lipschitz 条件 DYN-018](#dyn-018) · [反例四十九](Assumptions.md#finite-escape-49) |
 | 如何建立高阶逐点 QP | [软行 HQP-004](#hqp-004) · [HOCBF HQP-005](#hqp-005) · [iHOCBF HQP-008](#hqp-008) · [输入重构 HQP-010](#hqp-010) |
 | 何时是有限二次规划及何时有唯一解 | [有限行 HQP-013](#hqp-013) · [存在 HQP-017](#hqp-017) · [严格凸 HQP-020](#hqp-020) · [唯一 HQP-021](#hqp-021) |
+| 如何从高阶交集得到输出安全 | [正阶 HOCBF-041](#hocbf-041) · [整段 HOCBF-042](#hocbf-042) · [半轴 HOCBF-043](#hocbf-043) · [零阶反例](Assumptions.md#zero-order-52) |
+| 某个时刻确实有控制在执行吗 | [唯一活动段 SD-026](#sd-026) · [延拓无关性 SD-028](#sd-028) · [切换点 HSD-013](#hsd-013) · [带覆盖投影 HSD-014](#hsd-014) |
 | 如何从采样点保证全段安全 | [下降界 HSD-001](#hsd-001) · [普通链 HSD-007](#hsd-007) · [增广链 HSD-010](#hsd-010) · [原输入 HSD-011](#hsd-011) |
 | 如何确定每个输入的阶数 | [方向判据 RD-014](#rd-014) · [单通道沿解 RD-019](#rd-019) · [最小阶 RD-022](#rd-022) · [辅助阶 RD-024](#rd-024) |
 | 如何把原系统和辅助系统合并 | [增广方程 DYN-008](#dyn-008) · [输入重构 DYN-011](#dyn-011) · [非仿射扩展 DYN-012](#dyn-012) |
@@ -2113,6 +2118,62 @@ import ILeanSafeAutonomyCBF
 | 适用限制 | 仅涉及有限个积分，不含终端罚项。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
+<a id="sd-025"></a>
+
+### SD-025 · 覆盖时刻属于索引选中的半开段
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | The selected interval contains every covered time |
+| 来源 | [第 3 章](BookMap.md#step-8)第 3.5 节采样执行的时间覆盖补充 · 覆盖 [正阶输出与执行投影](Chapter3Coverage.md#covered-projection) |
+| 数学假设 | 严格递增的采样时刻序列覆盖 $I$，且 $t\in I$。 |
+| 数学结论 | 令 $n$ 为 `τ.index t`，有 $t_n\le t<t_{n+1}$。 |
+| Lean 声明 | [`SafeAutonomyCBF.SampledData.Schedule.Covers.mem_active`](../ILeanSafeAutonomyCBF/SampledData/Coverage.lean#L24) |
+| 适用限制 | 允许有限累积。$I$ 无须为半轴。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="sd-026"></a>
+
+### SD-026 · 覆盖等价于逐时存在唯一活动段
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Coverage exactly when the active interval is unique |
+| 来源 | [第 3 章](BookMap.md#step-8)第 3.5 节采样执行的时间覆盖补充 · 覆盖 [正阶输出与执行投影](Chapter3Coverage.md#covered-projection) |
+| 数学假设 | 给定严格递增的无限采样序列和任意目标时间集 $I$。 |
+| 数学结论 | 所有目标时刻受闭段覆盖，当且仅当每个 $t\in I$ 恰好属于一个 $[t_n,t_{n+1})$。 |
+| Lean 声明 | [`SafeAutonomyCBF.SampledData.Schedule.covers_iff_unique_active`](../ILeanSafeAutonomyCBF/SampledData/Coverage.lean#L39) |
+| 适用限制 | 每个采样点都还有后继。有限前缀的末端约定另见 [SD-022](#sd-022)。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="sd-027"></a>
+
+### SD-027 · 覆盖域内拼接值与段外延拓无关
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Independence of stitched traces on a covered domain |
+| 来源 | [第 3 章](BookMap.md#step-8)第 3.5 节采样执行的时间覆盖补充 · 覆盖 [正阶输出与执行投影](Chapter3Coverage.md#covered-projection) |
+| 数学假设 | 采样时钟覆盖 $I$。两族取值于同一类型的轨迹分别在每个对应闭段上相等。 |
+| 数学结论 | 两者拼接后在 $I$ 上相等。 |
+| Lean 声明 | [`SafeAutonomyCBF.SampledData.Schedule.Covers.stitch_eqOn`](../ILeanSafeAutonomyCBF/SampledData/Coverage.lean#L48) |
+| 适用限制 | 无需微分方程或端点衔接。结论仅限于覆盖域。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="sd-028"></a>
+
+### SD-028 · 标量拼接值不依赖段外延拓的充要条件
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Coverage characterized by independence of scalar extensions |
+| 来源 | [第 3 章](BookMap.md#step-8)第 3.5 节采样执行的时间覆盖补充 · 覆盖 [正阶输出与执行投影](Chapter3Coverage.md#covered-projection) |
+| 数学假设 | 固定采样时钟和目标时间集 $I$，量化所有实值分段函数对。 |
+| 数学结论 | 覆盖 $I$ 当且仅当任意两族在各自闭段上一致的标量函数拼接后在 $I$ 上一致。 |
+| Lean 声明 | [`SafeAutonomyCBF.SampledData.Schedule.covers_iff_stitch_eqOn`](../ILeanSafeAutonomyCBF/SampledData/Coverage.lean#L55) |
+| 适用限制 | 反向使用所有函数对，单对一致不能推出覆盖。见[反例五十三](Assumptions.md#accumulation-53)。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
 <a id="dyn-004"></a>
 
 ### DYN-004 · 同一向量场的相邻区间解拼接
@@ -2521,6 +2582,204 @@ import ILeanSafeAutonomyCBF
 | 数学结论 | $b\circ x$ 在 $t$ 沿 $T$ 的第 $m$ 阶导数为 $L_f^m b(x(t))+L_gL_f^{m-1}b(x(t))k(t,x(t))$。 |
 | Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.HasRelativeDegreeOn.iteratedDerivWithin_leading`](../ILeanSafeAutonomyCBF/Dynamics/RelativeDegree.lean#L152) |
 | 适用限制 | 无需对控制律求导。不能只验证 $x(t)\in D$，见[反例三十二](Assumptions.md#isolated-degree)。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+## 第 3 章 · 解的存在时间与安全延拓
+
+<a id="dyn-013"></a>
+
+### DYN-013 · 零时刻前向完备性与原接口一致
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Forward completeness at zero |
+| 来源 | [第 3 章](BookMap.md#step-8)定理 3.1–3.3 的公共前提与项目补充 · 覆盖 [解的存在与延拓](Chapter3Coverage.md#continuation) |
+| 数学假设 | 给定时变向量场 F。 |
+| 数学结论 | 在时刻零对所有初始状态要求半轴解存在，等价于原有 IsForwardComplete。 |
+| Lean 声明 | [`SafeAutonomyCBF.isForwardCompleteFrom_zero_iff`](../ILeanSafeAutonomyCBF/Dynamics/Continuation.lean#L36) |
+| 适用限制 | 仅对齐时间原点。时变场在其他时刻重新出发要另查存在性。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="dyn-014"></a>
+
+### DYN-014 · 同一路径的半轴解与全部有限前缀
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Ray solution via all finite prefixes |
+| 来源 | [第 3 章](BookMap.md#step-8)定理 3.1–3.3 的公共前提与项目补充 · 覆盖 [解的存在与延拓](Chapter3Coverage.md#continuation) |
+| 数学假设 | 给定同一个场、起点 a 和固定路径 x。 |
+| 数学结论 | x 是从 a 起的半轴解，当且仅当对每个 d ≥ a，它在闭区间 [a,d] 上都是解。 |
+| Lean 声明 | [`SafeAutonomyCBF.isSolutionFrom_iff_forall_on`](../ILeanSafeAutonomyCBF/Dynamics/Continuation.lean#L40) |
+| 适用限制 | 各区间单独存在一条解不足以直接使用本定理，须先取得相容的路径。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="dyn-015"></a>
+
+### DYN-015 · 重叠闭时间集上的解拼接
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Gluing solutions over closed time sets |
+| 来源 | [第 3 章](BookMap.md#step-8)定理 3.1–3.3 的公共前提与项目补充 · 覆盖 [解的存在与延拓](Chapter3Coverage.md#continuation) |
+| 数学假设 | 两条路径分别在两个闭时间集上解同一方程，且在交集上相等。 |
+| 数学结论 | 存在一条解定义在两个时间集的并集上，并分别与原路径一致。 |
+| Lean 声明 | [`SafeAutonomyCBF.IsSolutionOn.exists_union`](../ILeanSafeAutonomyCBF/Dynamics/Continuation.lean#L53) |
+| 适用限制 | 重叠处两个导数来自同一向量场。未处理切换向量场的导数跳变。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="dyn-016"></a>
+
+### DYN-016 · 给定有限段的半轴延拓充要条件
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Exact endpoint criterion for continuation |
+| 来源 | [第 3 章](BookMap.md#step-8)定理 3.1–3.3 的公共前提与项目补充 · 覆盖 [解的存在与延拓](Chapter3Coverage.md#continuation) |
+| 数学假设 | a ≤ d，已给出 F 在 [a,d] 上的一条解 x。 |
+| 数学结论 | 存在从 a 起且在整个区间与 x 相同的半轴解，当且仅当从时刻 d 的状态 x(d) 有半轴解。 |
+| Lean 声明 | [`SafeAutonomyCBF.IsSolutionOn.exists_extension_iff`](../ILeanSafeAutonomyCBF/Dynamics/Continuation.lean#L84) |
+| 适用限制 | 无需唯一性。只在初始点另找一条解不能保证与给定路径相同。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="dyn-017"></a>
+
+### DYN-017 · 统一正步长蕴含前向完备性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Forward completeness from a uniform lifetime |
+| 来源 | [第 3 章](BookMap.md#step-8)定理 3.1–3.3 的公共前提与项目补充 · 覆盖 [解的存在与延拓](Chapter3Coverage.md#continuation) |
+| 数学假设 | 存在固定 δ > 0。对每个 t ≥ a 和每个初态，均有从 t 到 t+δ 的闭区间解。 |
+| 数学结论 | 从 a 出发的任意初始状态都有半轴解。每次沿已取路径的末状态继续，得到相容前缀。 |
+| Lean 声明 | [`SafeAutonomyCBF.isForwardCompleteFrom_of_uniform_step`](../ILeanSafeAutonomyCBF/Dynamics/Continuation.lean#L98) |
+| 适用限制 | 充分条件。逐点局部存在没有提供统一正步长。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="dyn-018"></a>
+
+### DYN-018 · 时间连续与统一状态 Lipschitz 界保证前向完备
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Global existence under a uniform state Lipschitz bound |
+| 来源 | [第 3 章](BookMap.md#step-8)定理 3.1–3.3 的公共前提与项目补充 · 覆盖 [解的存在与延拓](Chapter3Coverage.md#continuation) |
+| 数学假设 | 实赋范空间完备。闭环场在每个固定状态处对时间在 [a,∞) 上连续，且对状态全局 Lipschitz，常数 K 对所有 t ≥ a 一致。 |
+| 数学结论 | 对所有初态成立前向完备性。用 Picard–Lindelöf 定理逐段得到长度 1/(K+1) 的解，再应用 [DYN-017](#dyn-017)。 |
+| Lean 声明 | [`SafeAutonomyCBF.isForwardCompleteFrom_of_lipschitz`](../ILeanSafeAutonomyCBF/Dynamics/GlobalExistence.lean#L29) |
+| 适用限制 | 充分条件。局部光滑性不能替代统一全局界，见[反例四十九](Assumptions.md#finite-escape-49)。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="inv-023"></a>
+
+### INV-023 · 常值集合族的有限段不变性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Interval invariance of constant set families |
+| 来源 | [第 3 章](BookMap.md#step-8)定理 3.1–3.3 的公共前提与项目补充 · 覆盖 [解的存在与延拓](Chapter3Coverage.md#continuation) |
+| 数学假设 | 给定向量场、闭区间与固定集合。 |
+| 数学结论 | 时变集合族取常值时，有限段谓词等价于原有 IsForwardInvariantOn。 |
+| Lean 声明 | [`SafeAutonomyCBF.isTimeVaryingInvariantOn_const_iff`](../ILeanSafeAutonomyCBF/Invariance/SafeExistence.lean#L30) |
+| 适用限制 | 不包含初值问题的解存在性。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="inv-024"></a>
+
+### INV-024 · 从全部有限段保持推得半轴不变性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Ray invariance from all closed prefixes |
+| 来源 | [第 3 章](BookMap.md#step-8)定理 3.1–3.3 的公共前提与项目补充 · 覆盖 [解的存在与延拓](Chapter3Coverage.md#continuation) |
+| 数学假设 | 对每个 d ≥ a，所有从 C(a) 出发的 [a,d] 区间解都逐时留在 C(t)。 |
+| 数学结论 | 对任何已有的半轴解，同样的保持结论成立。 |
+| Lean 声明 | [`SafeAutonomyCBF.isTimeVaryingInvariantFrom_of_forall_on`](../ILeanSafeAutonomyCBF/Invariance/SafeExistence.lean#L34) |
+| 适用限制 | 不能据此构造一条解。参见[反例四十九](Assumptions.md#finite-escape-49)。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="inv-025"></a>
+
+### INV-025 · 指定初值的时变安全解存在性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Safe ray from the specified initial state |
+| 来源 | [第 3 章](BookMap.md#step-8)定理 3.1–3.3 的公共前提与项目补充 · 覆盖 [解的存在与延拓](Chapter3Coverage.md#continuation) |
+| 数学假设 | 集合族从 a 起不变，指定 z 属于 C(a)，从同一 (a,z) 存在 F 的半轴解。 |
+| 数学结论 | 存在一条从 z 出发的半轴解，所有 t ≥ a 都在 C(t) 内。 |
+| Lean 声明 | [`SafeAutonomyCBF.IsTimeVaryingInvariantFrom.exists_safe_solution`](../ILeanSafeAutonomyCBF/Invariance/SafeExistence.lean#L40) |
+| 适用限制 | 只需该初值的存在见证。若只知其他初值有解，则不能调用。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="inv-026"></a>
+
+### INV-026 · 保留整个前缀的安全延拓
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Safe continuation preserving the entire prefix |
+| 来源 | [第 3 章](BookMap.md#step-8)定理 3.1–3.3 的公共前提与项目补充 · 覆盖 [解的存在与延拓](Chapter3Coverage.md#continuation) |
+| 数学假设 | 从 a 起时变不变，a ≤ d，已知区间解从 C(a) 出发，能从其实际终点 (d,x(d)) 再取半轴解。 |
+| 数学结论 | 存在一条在整个 [a,d] 上与原解相同且在半轴上逐时安全的解。 |
+| Lean 声明 | [`SafeAutonomyCBF.IsTimeVaryingInvariantFrom.exists_safe_extension`](../ILeanSafeAutonomyCBF/Invariance/SafeExistence.lean#L48) |
+| 适用限制 | 要求同一场。对所给前缀不需要解唯一或提前假设末状态安全。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="inv-027"></a>
+
+### INV-027 · 可从末状态继续求解时的区间不变性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Finite-interval invariance from endpoint restarts |
+| 来源 | [第 3 章](BookMap.md#step-8)定理 3.1–3.3 的公共前提与项目补充 · 覆盖 [解的存在与延拓](Chapter3Coverage.md#continuation) |
+| 数学假设 | 从 a 起时变不变，a ≤ d。每个合格起点的区间解在其实际终点都有半轴解。 |
+| 数学结论 | 所有这些区间解在 [a,d] 上逐时安全。 |
+| Lean 声明 | [`SafeAutonomyCBF.IsTimeVaryingInvariantFrom.on_of_restart`](../ILeanSafeAutonomyCBF/Invariance/SafeExistence.lean#L57) |
+| 适用限制 | 存在条件只涉及这些解的末状态，不能在核实延拓前就假定这些末状态均已安全。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="inv-028"></a>
+
+### INV-028 · 各时刻完备时半轴与有限段保持等价
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Ray and interval invariance under restart completeness |
+| 来源 | [第 3 章](BookMap.md#step-8)定理 3.1–3.3 的公共前提与项目补充 · 覆盖 [解的存在与延拓](Chapter3Coverage.md#continuation) |
+| 数学假设 | 对每个 d ≥ a，F 从 d 的任意状态出发都有半轴解。 |
+| 数学结论 | 从 a 起的时变不变性等价于对每个 d ≥ a 的闭区间不变性。 |
+| Lean 声明 | [`SafeAutonomyCBF.isTimeVaryingInvariantFrom_iff_forall_on_of_complete`](../ILeanSafeAutonomyCBF/Invariance/SafeExistence.lean#L68) |
+| 适用限制 | 这是保证等价的充分假设。单个前缀的延拓可改用 [DYN-016](#dyn-016)。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="ihocbf-031"></a>
+
+### IHOCBF-031 · 有限段上的双侧辅助交集保持
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Auxiliary bounds on an existing closed segment |
+| 来源 | [第 3 章](BookMap.md#step-8)定理 3.3（印刷第 27 页，PDF 第 44 页）的有限段推论 · 覆盖 [解的存在与延拓](Chapter3Coverage.md#continuation) |
+| 数学假设 | 证书从 a 有效，区间起点 t ≥ a，各辅助链满足保号与初值条件。给定实际区间解，每时刻同一辅助控制满足所有双侧行及输入域。 |
+| 数学结论 | 该解在所给区间内始终属于全部辅助链的交集。 |
+| Lean 声明 | [`SafeAutonomyCBF.AuxiliaryBounds.HasChains.stays_on`](../ILeanSafeAutonomyCBF/HOCBF/Interval.lean#L26) |
+| 适用限制 | 只检验给定区间。未推出到达右端点以后的解存在性。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="ihocbf-032"></a>
+
+### IHOCBF-032 · 有限段上的增广主链与辅助链联合保持
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Joint iHOCBF safety on a finite segment |
+| 来源 | [第 3 章](BookMap.md#step-8)定理 3.3（印刷第 27 页，PDF 第 44 页）的有限段推论 · 覆盖 [解的存在与延拓](Chapter3Coverage.md#continuation) |
+| 数学假设 | 固定 iHOCBF 证书、主链和辅助链负值侧保号。给定从证书有效期内起始的增广区间解，初态属于联合交集，沿段实际决策满足主行和所有辅助条件。 |
+| 数学结论 | 这条增广解在给定闭区间内始终属于联合交集。 |
+| Lean 声明 | [`SafeAutonomyCBF.IntegralExtension.IsIHOCBFWith.stays_on`](../ILeanSafeAutonomyCBF/HOCBF/Interval.lean#L43) |
+| 适用限制 | 条件作用于同一决策和同一解。无需预设半轴解，未推出延拓或所有原解的提升。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
 ## 第 3 章 · 高阶障碍函数与时变前向不变性
@@ -3441,6 +3700,90 @@ import ILeanSafeAutonomyCBF
 | 适用限制 | 不能删去自治假设后直接用于时变输出。见[双积分器正例](../Tests/HOCBFDoubleIntegrator.lean#L175)。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
+<a id="hocbf-038"></a>
+
+### HOCBF-038 · 全状态满足印刷式推出所有合格起点解全程满足
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | From global pointwise admissibility to admissibility on every safe-start solution |
+| 来源 | [第 3 章](BookMap.md#step-8)式 (3.7) 和定理 3.2（印刷第 21–22 页，PDF 第 38–39 页）的项目补充 · 覆盖 [印刷式的全称条件](Chapter3Coverage.md#book-inputs-from) |
+| 数学假设 | 同一反馈 $k$ 对每个 $s\ge a$ 及每个状态 $z$ 都满足 $k(s,z)\in U$ 且 $P_m(s,z,k(s,z))\ge0$。 |
+| 数学结论 | 对每条从初始交集出发的已有闭环半轴解，沿解每个 $s\ge a$ 都满足式 (3.7)，包括离开交集后的时刻。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.satisfiesBookInputsFrom_of_forall`](../ILeanSafeAutonomyCBF/HOCBF/ForwardInvariance.lean#L174) |
+| 适用限制 | 只在交集内合格不足以使用该推论。结论不保证解存在或交集保持，见[反例五十](Assumptions.md#all-solutions-50)。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="hocbf-039"></a>
+
+### HOCBF-039 · 由越界定位印刷行与递推行的符号分歧
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | A sign mismatch along an exiting solution of the printed constraint |
+| 来源 | [第 3 章](BookMap.md#step-8)式 (3.7) 和定理 3.2（印刷第 21–22 页，PDF 第 38–39 页）的项目补充 · 覆盖 [印刷式的全称条件](Chapter3Coverage.md#book-inputs-from) |
+| 数学假设 | 具有 `IsBookHOCBFWith` 证书，各层增益对负值取非正值。固定反馈满足 `SatisfiesBookInputsFrom`。给定一条从初始交集出发的闭环半轴解及某个 $d\ge a$，且 $x(d)$ 在交集外。 |
+| 数学结论 | 在同一条解上存在 $s\in[a,d]$，使 $\psi_{m-1}<0$ 且对该时刻实际输入有 $R_m<0\le P_m$。因而 [HOCBF-033](#hocbf-033) 的沿解比较前提在该处失效。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.IsBookHOCBFWith.exists_mismatch_of_exit`](../ILeanSafeAutonomyCBF/HOCBF/ForwardInvariance.lean#L181) |
+| 适用限制 | $d$ 是已知越界的观测时刻，$s$ 无须是首次离开交集的时刻。单点符号分歧本身不足以反推越界。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="hocbf-040"></a>
+
+### HOCBF-040 · 零阶交集等于全空间
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | The order-zero intersection is universal |
+| 来源 | [第 3 章](BookMap.md#step-8)式 (3.3)–(3.4)、定理 3.2（印刷第 20、22 页）的输出推论与零阶边界 · 覆盖 [正阶输出与执行投影](Chapter3Coverage.md#covered-projection) |
+| 数学假设 | 任意输出、增益、时刻及控制仿射系统，递推阶数为零。 |
+| 数学结论 | 零阶交集为全空间 $E$，因为没有自然数 $i<0$。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.hocbfRegion_zero`](../ILeanSafeAutonomyCBF/HOCBF/OutputSafety.lean#L29) |
+| 适用限制 | 该恒等式不给出任何输出符号，见[反例五十二](Assumptions.md#zero-order-52)。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="hocbf-041"></a>
+
+### HOCBF-041 · 从正阶交集提取输出非负
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Output nonnegativity at a positive-order member |
+| 来源 | [第 3 章](BookMap.md#step-8)式 (3.3)–(3.4)、定理 3.2（印刷第 20、22 页）的输出推论与零阶边界 · 覆盖 [正阶输出与执行投影](Chapter3Coverage.md#covered-projection) |
+| 数学假设 | $0<m$，且 $z$ 属于时刻 $t$ 的前 $m$ 层交集。 |
+| 数学结论 | $b(t,z)=\psi_0(t,z)\ge0$。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.hocbf_nonneg_of_mem`](../ILeanSafeAutonomyCBF/HOCBF/OutputSafety.lean#L34) |
+| 适用限制 | 这是对给定成员的结论，未证明交集保持。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="hocbf-042"></a>
+
+### HOCBF-042 · 从时间集上的交集保持提取输出安全
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Output safety on a given time set |
+| 来源 | [第 3 章](BookMap.md#step-8)式 (3.3)–(3.4)、定理 3.2（印刷第 20、22 页）的输出推论与零阶边界 · 覆盖 [正阶输出与执行投影](Chapter3Coverage.md#covered-projection) |
+| 数学假设 | $0<m$。对每个 $t\in I$，$x(t)$ 属于对应时刻的前 $m$ 层交集。 |
+| 数学结论 | 在同一个 $I$ 上逐时有 $b(t,x(t))\ge0$。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.hocbf_nonneg_on`](../ILeanSafeAutonomyCBF/HOCBF/OutputSafety.lean#L39) |
+| 适用限制 | 适用于一般路径。采样执行还须确认 $I$ 上的读数来自实际保持段，见 [SD-026](#sd-026)。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="hocbf-043"></a>
+
+### HOCBF-043 · 从时变不变性提取半轴解的输出安全
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Output safety along a solution from an invariant intersection |
+| 来源 | [第 3 章](BookMap.md#step-8)式 (3.3)–(3.4)、定理 3.2（印刷第 20、22 页）的输出推论与零阶边界 · 覆盖 [正阶输出与执行投影](Chapter3Coverage.md#covered-projection) |
+| 数学假设 | $0<m$，前 $m$ 层交集从 $a$ 起对向量场 $F$ 不变。给定同一向量场的半轴解和完整初值。 |
+| 数学结论 | 这条解上 $\forall t\ge a,\ b(t,x(t))\ge0$。 |
+| Lean 声明 | [`SafeAutonomyCBF.IsTimeVaryingInvariantFrom.hocbf_nonneg`](../ILeanSafeAutonomyCBF/HOCBF/OutputSafety.lean#L48) |
+| 适用限制 | 不提供解的存在性。一般高阶情形下只检查 $b(a,x(a))\ge0$ 不足以替代全部初值。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
 ## 第 3 章 · ACC 的比较原理与输入可行性
 
 本节收录由 [ACC 案例](Assumptions.md#acc)提炼的主库结果。车辆模型、原书参数、沿解推论和数值反例分别见[调用指南](LibraryUsage.md#acc)与[原书路线](BookMap.md#step-8)。
@@ -4245,6 +4588,190 @@ import ILeanSafeAutonomyCBF
 | 适用限制 | 恒定是充分条件。[反例四十八](Assumptions.md#direct-coefficient)说明状态相关系数可能改变同一决策的判定。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
+## 第 3.4 节补充 · 物理输入界与完整辅助状态有界性
+
+<a id="dyn-019"></a>
+
+### DYN-019 · 半轴状态有界与轨迹像集有界等价
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | State boundedness and the trajectory image on a ray |
+| 来源 | [第 3.4 节](BookMap.md#step-8)式 (3.15)、(3.17)–(3.19) 和定理 3.3（印刷第 25–27 页，PDF 第 42–44 页）的项目补充 · 覆盖 [辅助状态有界性](Chapter3Coverage.md#auxiliary-boundedness) |
+| 数学假设 | 轨迹 $y$ 取值于赋范加法交换群，起始时刻为 $a$。 |
+| 数学结论 | 存在一个 $M$ 使所有 $t\ge a$ 满足 $\lVert y(t)\rVert\le M$，当且仅当 $y([a,\infty))$ 在 Mathlib 的度量意义下有界。 |
+| Lean 声明 | [`SafeAutonomyCBF.isStateBoundedFrom_iff_isBounded_image`](../ILeanSafeAutonomyCBF/Dynamics/Boundedness.lean#L29) |
+| 适用限制 | 按单条轨迹和起始时刻取界。没有量化一族初值的共同界。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="dyn-020"></a>
+
+### DYN-020 · 同一紧集内的轨迹在半轴上有界
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Boundedness by containment in a compact set |
+| 来源 | [第 3.4 节](BookMap.md#step-8)式 (3.15)、(3.17)–(3.19) 和定理 3.3（印刷第 25–27 页，PDF 第 42–44 页）的项目补充 · 覆盖 [辅助状态有界性](Chapter3Coverage.md#auxiliary-boundedness) |
+| 数学假设 | 存在固定紧集 $K$，使每个 $t\ge a$ 都有 $y(t)\in K$。 |
+| 数学结论 | 完整轨迹满足 `IsStateBoundedFrom y a`。 |
+| Lean 声明 | [`SafeAutonomyCBF.isStateBoundedFrom_of_compact`](../ILeanSafeAutonomyCBF/Dynamics/Boundedness.lean#L34) |
+| 适用限制 | 各时刻分别落在随时间变化的紧集中，尚不足以使用本条。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="dyn-021"></a>
+
+### DYN-021 · 阈值外导数非正保证次水平集保持
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Preservation of a sublevel by a derivative test above its threshold |
+| 来源 | [第 3.4 节](BookMap.md#step-8)式 (3.15)、(3.17)–(3.19) 和定理 3.3（印刷第 25–27 页，PDF 第 42–44 页）的项目补充 · 覆盖 [辅助状态有界性](Chapter3Coverage.md#auxiliary-boundedness) |
+| 数学假设 | 初始 $V(y(a))\le c$。实值复合函数 $V\circ y$ 在半轴上有相对导数，且只要 $V(y(t))>c$，该导数就非正。 |
+| 数学结论 | 每个 $t\ge a$ 都有 $V(y(t))\le c$。 |
+| Lean 声明 | [`SafeAutonomyCBF.sublevel_stays_of_deriv_nonpos`](../ILeanSafeAutonomyCBF/Dynamics/Boundedness.lean#L40) |
+| 适用限制 | 未要求在整个次水平集内下降，也未要求 $V$ 的次水平集有界。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="dyn-022"></a>
+
+### DYN-022 · 由有界次水平集与阈值外导数条件保证完整状态有界
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | A bounded sublevel criterion for state boundedness |
+| 来源 | [第 3.4 节](BookMap.md#step-8)式 (3.15)、(3.17)–(3.19) 和定理 3.3（印刷第 25–27 页，PDF 第 42–44 页）的项目补充 · 覆盖 [辅助状态有界性](Chapter3Coverage.md#auxiliary-boundedness) |
+| 数学假设 | [DYN-021](#dyn-021) 的初值和导数条件成立，且完整状态空间中的集合 $\{z:V(z)\le c\}$ 有界。 |
+| 数学结论 | 该条轨迹的完整状态范数在半轴上有统一上界。 |
+| Lean 声明 | [`SafeAutonomyCBF.isStateBoundedFrom_of_sublevel`](../ILeanSafeAutonomyCBF/Dynamics/Boundedness.lean#L52) |
+| 适用限制 | 只需所用次水平集有界。结论不推出物理坐标满足指定的上下限，见[反例 42 的补充测试](../Tests/StateBoundedness.lean#L50)。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="ihocbf-033"></a>
+
+### IHOCBF-033 · 固定物理盒给出逐坐标的时间一致界
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Coordinate bounds from a fixed physical box |
+| 来源 | [第 3.4 节](BookMap.md#step-8)式 (3.15)、(3.17)–(3.19) 和定理 3.3（印刷第 25–27 页，PDF 第 42–44 页）的项目补充 · 覆盖 [辅助状态有界性](Chapter3Coverage.md#auxiliary-boundedness) |
+| 数学假设 | 每个 $t\ge a$ 都有 $y(t)\in B.\mathrm{box}$。 |
+| 数学结论 | 对每个通道 $j$，物理坐标 $B.\mathrm{coord}_j(y(t))$ 在时间上一致有界。 |
+| Lean 声明 | [`SafeAutonomyCBF.AuxiliaryBounds.coordinatesBoundedFrom_of_box`](../ILeanSafeAutonomyCBF/HOCBF/AuxiliaryBoundedness.lean#L40) |
+| 适用限制 | 上界可依赖 $j$。不控制映射未观测到的状态分量。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="ihocbf-034"></a>
+
+### IHOCBF-034 · 双侧高阶初值与实际选择保证物理坐标有界
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Physical coordinate boundedness under paired auxiliary constraints |
+| 来源 | [第 3.4 节](BookMap.md#step-8)式 (3.15)、(3.17)–(3.19) 和定理 3.3（印刷第 25–27 页，PDF 第 42–44 页）的项目补充 · 覆盖 [辅助状态有界性](Chapter3Coverage.md#auxiliary-boundedness) |
+| 数学假设 | 所有辅助链成立，增益负侧保号。已有半轴解从双侧完整交集出发，实际反馈沿整条解满足同一组辅助输入约束。 |
+| 数学结论 | 由 [IHOCBF-004](#ihocbf-004) 得到闭盒保持，并由此推出 `CoordinatesBoundedFrom`。 |
+| Lean 声明 | [`SafeAutonomyCBF.AuxiliaryBounds.HasChains.coordinatesBoundedFrom`](../ILeanSafeAutonomyCBF/HOCBF/AuxiliaryBoundedness.lean#L45) |
+| 适用限制 | 不能用物理初值严格在盒内替代一般高阶交集初值。该推论单独不能给出完整状态的界。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="ihocbf-035"></a>
+
+### IHOCBF-035 · 线性增益配对时上下两侧同层之和恒定
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Complementarity of the two levels under matched linear gains |
+| 来源 | [第 3.4 节](BookMap.md#step-8)式 (3.15)、(3.17)–(3.19) 和定理 3.3（印刷第 25–27 页，PDF 第 42–44 页）的项目补充 · 覆盖 [辅助状态有界性](Chapter3Coverage.md#auxiliary-boundedness) |
+| 数学假设 | 同一通道在生成受约束层时，两侧使用相同线性斜率 $c_{j,i}$，且 $i<m_j$ 为所考察层。 |
+| 数学结论 | 上侧第 $i$ 层等于 $D_{j,i}$ 减下侧第 $i$ 层，其中 $D_{j,0}=h_j-l_j$，$D_{j,i+1}=c_{j,i}D_{j,i}$。 |
+| Lean 声明 | [`SafeAutonomyCBF.AuxiliaryBounds.HasPairedLinearGains.upper_eq`](../ILeanSafeAutonomyCBF/HOCBF/AuxiliaryBoundedness.lean#L74) |
+| 适用限制 | 这是递推表达式恒等式，末级增益不受这一配对条件限制。把表达式解释为沿解导数仍须有相应可微性。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="ihocbf-036"></a>
+
+### IHOCBF-036 · 双侧辅助交集等价于下侧各层落入闭盒
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | A box description of the paired high-order intersection |
+| 来源 | [第 3.4 节](BookMap.md#step-8)式 (3.15)、(3.17)–(3.19) 和定理 3.3（印刷第 25–27 页，PDF 第 42–44 页）的项目补充 · 覆盖 [辅助状态有界性](Chapter3Coverage.md#auxiliary-boundedness) |
+| 数学假设 | 满足 `HasPairedLinearGains`，固定辅助系统、状态和时刻。 |
+| 数学结论 | 状态属于双侧高阶交集，当且仅当下侧各受约束层的值同时属于对应的 $[0,D_{j,i}]$。 |
+| Lean 声明 | [`SafeAutonomyCBF.AuxiliaryBounds.HasPairedLinearGains.mem_region_iff`](../ILeanSafeAutonomyCBF/HOCBF/AuxiliaryBoundedness.lean#L93) |
+| 适用限制 | 盒位于各层取值空间。原状态空间中的原像可能无界。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="ihocbf-037"></a>
+
+### IHOCBF-037 · 辅助约束层取值盒的紧性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Compactness of the product of level intervals |
+| 来源 | [第 3.4 节](BookMap.md#step-8)式 (3.15)、(3.17)–(3.19) 和定理 3.3（印刷第 25–27 页，PDF 第 42–44 页）的项目补充 · 覆盖 [辅助状态有界性](Chapter3Coverage.md#auxiliary-boundedness) |
+| 数学假设 | 按各通道阶数和尺度构造所有受约束层的实闭区间乘积。 |
+| 数学结论 | `levelBox` 在乘积拓扑下紧，允许无限通道族。 |
+| Lean 声明 | [`SafeAutonomyCBF.AuxiliaryBounds.isCompact_levelBox`](../ILeanSafeAutonomyCBF/HOCBF/AuxiliaryBoundedness.lean#L111) |
+| 适用限制 | 紧性本身不保证非空，也不保证能由各层值恢复状态。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="ihocbf-038"></a>
+
+### IHOCBF-038 · 从紧盒连续重构推出完整状态有界
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | State boundedness by continuous reconstruction from the level box |
+| 来源 | [第 3.4 节](BookMap.md#step-8)式 (3.15)、(3.17)–(3.19) 和定理 3.3（印刷第 25–27 页，PDF 第 42–44 页）的项目补充 · 覆盖 [辅助状态有界性](Chapter3Coverage.md#auxiliary-boundedness) |
+| 数学假设 | 线性增益配对。固定映射在整个闭盒上连续，且从每个 $t\ge a$ 的交集中任一状态的下侧各层值恢复该状态。给定轨迹始终留在交集。 |
+| 数学结论 | 整条状态轨迹落在闭盒的同一紧像内，因此 `IsStateBoundedFrom y a`。 |
+| Lean 声明 | [`SafeAutonomyCBF.AuxiliaryBounds.HasLevelReconstruction.stateBoundedFrom`](../ILeanSafeAutonomyCBF/HOCBF/AuxiliaryBoundedness.lean#L124) |
+| 适用限制 | 逐点可逆不足以保证重构在闭盒上连续，见[反例 51](Assumptions.md#unbounded-51)。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="ihocbf-039"></a>
+
+### IHOCBF-039 · 双侧链保持与连续重构保证完整辅助状态有界
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Bounded auxiliary state under paired chains and reconstruction |
+| 来源 | [第 3.4 节](BookMap.md#step-8)式 (3.15)、(3.17)–(3.19) 和定理 3.3（印刷第 25–27 页，PDF 第 42–44 页）的项目补充 · 覆盖 [辅助状态有界性](Chapter3Coverage.md#auxiliary-boundedness) |
+| 数学假设 | [IHOCBF-034](#ihocbf-034) 的轨迹与选择条件成立，另有配对线性增益和闭盒上的连续重构。 |
+| 数学结论 | 由高阶交集保持及 [IHOCBF-038](#ihocbf-038) 得到完整辅助状态的半轴范数界。 |
+| Lean 声明 | [`SafeAutonomyCBF.AuxiliaryBounds.HasChains.stateBoundedFrom_of_reconstruction`](../ILeanSafeAutonomyCBF/HOCBF/AuxiliaryBoundedness.lean#L132) |
+| 适用限制 | 给出充分条件，不断言所有有界系统都可用所选障碍层重构。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="ihocbf-040"></a>
+
+### IHOCBF-040 · 联合初值下增广解的物理坐标有界
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Physical coordinate boundedness along a joint solution |
+| 来源 | [第 3.4 节](BookMap.md#step-8)式 (3.15)、(3.17)–(3.19) 和定理 3.3（印刷第 25–27 页，PDF 第 42–44 页）的项目补充 · 覆盖 [辅助状态有界性](Chapter3Coverage.md#auxiliary-boundedness) |
+| 数学假设 | 固定 iHOCBF 证书，主链和辅助链负侧保号。增广半轴解从联合交集出发，同一实际决策全程合格。 |
+| 数学结论 | 该增广解的辅助部分所指定的每个物理输入坐标，在半轴上一致有界。 |
+| Lean 声明 | [`SafeAutonomyCBF.IntegralExtension.IsIHOCBFWith.coordinatesBoundedFrom`](../ILeanSafeAutonomyCBF/HOCBF/AuxiliaryBoundedness.lean#L150) |
+| 适用限制 | 不推出整个辅助状态或被控对象的状态范数有界。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="ihocbf-041"></a>
+
+### IHOCBF-041 · 联合保持和连续重构给出辅助部分的范数界
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Bounded auxiliary component of a joint solution via reconstruction |
+| 来源 | [第 3.4 节](BookMap.md#step-8)式 (3.15)、(3.17)–(3.19) 和定理 3.3（印刷第 25–27 页，PDF 第 42–44 页）的项目补充 · 覆盖 [辅助状态有界性](Chapter3Coverage.md#auxiliary-boundedness) |
+| 数学假设 | [IHOCBF-040](#ihocbf-040) 的条件成立。辅助链满足配对线性增益条件，并存在统一的闭盒连续重构映射。 |
+| 数学结论 | 对同一条增广解的完整辅助部分 $y_2$ 得到 `IsStateBoundedFrom y₂ a`。 |
+| Lean 声明 | [`SafeAutonomyCBF.IntegralExtension.IsIHOCBFWith.auxiliaryStateBoundedFrom`](../ILeanSafeAutonomyCBF/HOCBF/AuxiliaryBoundedness.lean#L161) |
+| 适用限制 | 不给出原系统状态范数的界，也不提供解的存在性。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
 ## 高阶障碍条件与逐点二次规划
 
 <a id="hqp-001"></a>
@@ -4709,6 +5236,48 @@ import ILeanSafeAutonomyCBF
 | 数学结论 | 原状态满足 $b(x)\ge0$，重构控制 $R u_n+Jz(t)$ 属于原输入集，切换时使用新决策。 |
 | Lean 声明 | [`SafeAutonomyCBF.SampledData.IsHeldExecution.project_safe`](../ILeanSafeAutonomyCBF/Synthesis/HeldSafety.lean#L178) |
 | 适用限制 | 仅针对该条增广执行的投影，不推出任意原系统解都有对应增广执行。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="hsd-012"></a>
+
+### HSD-012 · 覆盖时刻所在活动段的两条投影方程
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Projected dynamics on the active interval at a covered time |
+| 来源 | [第 3 章](BookMap.md#step-8)第 3.5 节与定理 3.3 的采样执行补充 · 覆盖 [正阶输出与执行投影](Chapter3Coverage.md#covered-projection) |
+| 数学假设 | 给定增广保持执行、目标集 $I$ 的覆盖和 $t\in I$。 |
+| 数学结论 | $t$ 位于选中的半开段，原分量与辅助分量在该段分别满足重构原输入和保持辅助输入下的动力学。 |
+| Lean 声明 | [`SafeAutonomyCBF.SampledData.IsHeldExecution.solution_project_on`](../ILeanSafeAutonomyCBF/Synthesis/HeldProjection.lean#L30) |
+| 适用限制 | 按段解释解方程。原输入约束与输出安全另见 [HSD-014](#hsd-014)。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="hsd-013"></a>
+
+### HSD-013 · 切换时用旧段末状态和新决策重构输入
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Reconstructing the new input at a switch |
+| 来源 | [第 3 章](BookMap.md#step-8)第 3.5 节与定理 3.3 的采样执行补充 · 覆盖 [正阶输出与执行投影](Chapter3Coverage.md#covered-projection) |
+| 数学假设 | 给定增广保持执行和段号 $n$。 |
+| 数学结论 | 在 $s=t_{n+1}$，拼接状态等于旧段末状态，保持决策为 $v_{n+1}$，原输入等于 $R(v_{n+1})_1+J(y_n(s))_2$。 |
+| Lean 声明 | [`SafeAutonomyCBF.SampledData.IsHeldExecution.project_at_switch`](../ILeanSafeAutonomyCBF/Synthesis/HeldProjection.lean#L42) |
+| 适用限制 | 状态衔接允许命令跳变，未要求两侧导数相同。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="hsd-014"></a>
+
+### HSD-014 · 带时间覆盖的增广执行安全投影
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Safety projection of a covered augmented execution |
+| 来源 | [第 3 章](BookMap.md#step-8)第 3.5 节与定理 3.3 的采样执行补充 · 覆盖 [正阶输出与执行投影](Chapter3Coverage.md#covered-projection) |
+| 数学假设 | 增广保持执行覆盖 $I$，主链及各辅助链均为正阶，拼接状态在 $I$ 上逐时属于联合交集。 |
+| 数学结论 | 对每个 $t\in I$，同时给出索引对应的活动段成员关系、$b(x(t))\ge0$ 和重构原输入属于 $U$。 |
+| Lean 声明 | [`SafeAutonomyCBF.SampledData.IsHeldExecution.project_safe_on`](../ILeanSafeAutonomyCBF/Synthesis/HeldProjection.lean#L53) |
+| 适用限制 | [HSD-011](#hsd-011) 单独给出后两项。此处要求实际时间覆盖，仅投影给定执行，不推出任意原解可提升。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
 <a id="maintenance"></a>

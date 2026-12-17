@@ -10,6 +10,7 @@
 
 | 研究问题 | 可用的结果或后续工作 |
 | --- | --- |
+| 采样控制下怎样从高阶交集确认输出安全和实际输入合法？ | [正阶输出与带时间覆盖的投影](#covered-projection)检验阶数、活动区间及切换时的新决策。 |
 | 如何把高阶约束接入 QP 并验证数字控制器？ | [高阶逐点问题与保持段](#hocbf-qp)分别检查实际决策、当前增广状态和两次更新之间的约束。 |
 | 给定反馈能否保持安全集？ | [定理 2.1 的形式化版本](../ILeanSafeAutonomyCBF/CBF/ForwardInvariance.lean)支持状态反馈和时间输入。需验证所选输入满足安全约束以及相应的正则性。 |
 | 初值在安全集外，式 (2.9) 能否保证接近安全集？ | [违反量与集合距离](#violation)分别处理标量衰减、误差界和轨迹最终留在紧集内的情形。 |
@@ -26,11 +27,14 @@
 | 如何从逐点可行决策得到闭环安全和目标跟踪？ | [连续反馈示例](#feedback)用同一条轨迹说明各自所需条件。[反例十五](Assumptions.md#feedback)说明正松弛罚权和唯一最优性仍不足以保证收敛。 |
 | 控制输入首次显式出现在哪一阶输出导数中？ | 开发工作区的[定义 3.1](#relative-degree)给出指定状态集上的相对阶判据。[沿解公式](TheoremIndex.md#rd-012)可用于始终留在该集合中的轨迹段。 |
 | 给定向量场和高阶障碍函数，如何证明时变集合交保持不变？ | 开发工作区的[定义 3.2 与定理 3.1](#hobf)提供沿解和边界两种证明方法。只在交集内验证最高阶非负仍可能离开交集。 |
+| 怎样从指定的安全初值出发，或保留已有的有限段？ | [解存在与安全延拓](#continuation)分别使用初值和实际终点的半轴解见证。 |
 | 怎样用 HOCBF 验证给定反馈的安全性？ | 开发工作区的[定义 3.3 与定理 3.2](#hocbf)区分全导数递推与式 (3.6) 的纯导数展开，提供带补充条件的前向不变性定理。 |
+| 所有合格初值出发的解都满足式 (3.7)，能否保证安全？ | [沿解量词与越界判据](#book-inputs-from)区分印刷值和实际递推值，给出充分条件与越界时的差异见证。 |
 | 自适应巡航控制中，如何检验加速度限制和高阶安全性？ | 开发工作区的 [ACC 案例](#acc)给出有界输入的联合可行性判据，以及二次增益下的沿解证明。 |
 | 何时可直接使用原漂移的二阶系数？ | [直达系数示例](#direct-coefficient)核实对整个辅助区间成立的充要条件。 |
 | 如何检查增广后指定直达输入的相对阶？ | [通道保留示例](#direct-channels)在同一扩展上配对提升与主链证书。 |
 | 直达控制与积分控制共存时，如何证明状态安全且原输入合法？ | [iHOCBF 示例](#ihocbf)区分增广交集、实际选择、输入界和投影范围。 |
+| 物理输入在盒内，能否推出完整辅助状态有界？ | [辅助状态有界性](#auxiliary-boundedness)给出紧盒上的连续重构和有界次水平集两种充分条件。 |
 | 能否直接验证 AdaCBF？ | 见[路线 10](BookMap.md#step-10)。现阶段可以复用已有基础定义与引理。 |
 
 最新验收状态见 [README 进度表](../README.md#形式化路线)，各个版本的量词、解的存在性和适用限制见[假设与反例记录](Assumptions.md)。下文用一个完整例子说明怎样把安全性、稳定性和解的存在性用于同一条闭环轨迹。
@@ -406,6 +410,39 @@ example {E U : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 若只有 `x t ∈ D`，可调用 `hb.hasDerivWithinAt_leading hx ht` 并补上该点的成员证明，得到 $L_f b$ 沿解的一阶导数。将它认作 $b\circ x$ 的二阶导数还需要额外依据。[反例三十二](Assumptions.md#isolated-degree)中，这两个值分别为 $4$ 和 $8$。
 
+<a id="continuation"></a>
+
+### 从指定初值取得全局安全解，或保留一段已有解
+
+以下接口在开发工作区可用，稳定标签 `v0.2.0` 尚未包含。设 `hinv` 是[定理 3.1–3.3 的适用版本](Chapter3Coverage.md#continuation)或其他途径给出的时变交集不变性。先确定你要保留哪些数据。
+
+- **指定初值 `z`。** 若已有 `hex : HasSolutionFrom F a z` 和 `hz : z ∈ C a`，直接写 `hinv.exists_safe_solution hex hz`。下面的第一个例子用完整闭环场的统一全局 Lipschitz 界和时间连续性构造 `hex`。
+- **指定整段 `x`。** 第二个例子从终点 `(d, x d)` 继续求解。`EqOn x y (Icc a d)` 确保每个旧值都保留。若只关心能否延拓，直接用 `hx.exists_extension_iff had`，无需安全性假设。
+
+```lean
+import ILeanSafeAutonomyCBF
+
+open Set SafeAutonomyCBF
+open scoped NNReal
+
+example {F : ℝ × (ℝ × ℝ) → ℝ × ℝ} {C : ℝ → Set (ℝ × ℝ)}
+    {a : ℝ} {z : ℝ × ℝ} {K : ℝ≥0}
+    (hinv : IsTimeVaryingInvariantFrom F C a) (hz : z ∈ C a)
+    (hl : ∀ t ≥ a, LipschitzWith K (fun y ↦ F (t, y)))
+    (ht : ∀ y, ContinuousOn (fun t ↦ F (t, y)) (Ici a)) :
+    ∃ x, IsSolutionFrom F x a ∧ x a = z ∧ ∀ t ≥ a, x t ∈ C t :=
+  hinv.exists_safe_solution (isForwardCompleteFrom_of_lipschitz hl ht z) hz
+
+example {F : ℝ × ℝ → ℝ} {C : ℝ → Set ℝ} {a d : ℝ} {x : ℝ → ℝ}
+    (hinv : IsTimeVaryingInvariantFrom F C a) (had : a ≤ d)
+    (hx : IsSolutionOn F x (Icc a d)) (ha : x a ∈ C a)
+    (hr : HasSolutionFrom F d (x d)) :
+    ∃ y, IsSolutionFrom F y a ∧ EqOn x y (Icc a d) ∧ ∀ t ≥ a, y t ∈ C t :=
+  hinv.exists_safe_extension had hx ha hr
+```
+
+只需验证给定有限段时，可直接调用 `IsHOBFWith.mem_on`、`HasHOCBFChain.mem_on` 或 `IntegralExtension.IsIHOCBFWith.stays_on`。参阅[三条定理的有限段测试](../Tests/Continuation.lean#L51)、[第三分量有限逃逸](Assumptions.md#finite-escape-49)和[前向完备对照](../Examples/CompleteChain.lean#L33)。可在项目根目录运行 `lake build Tests.Continuation Tests.Counterexamples.HOCBFEscape` 复验。
+
 <a id="hobf"></a>
 
 ### 从定义 3.2 证明时变集合交的前向不变性
@@ -486,6 +523,50 @@ example {E U : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 [双积分器正例](../Tests/HOCBFDoubleIntegrator.lean)以 $b=q$ 和正线性增益 $k_1,k_2$ 验证式 (3.8)–(3.9)。此时 $\psi_1=v+k_1q$，两种展开都给出 $u+(k_1+k_2)v+k_1k_2q$。输入无限制时，取 $u=-(k_1+k_2)v-k_1k_2q$ 即可使该式处处为零。`HOCBFDoubleIntegrator.safe` 证明，若初始时刻 $q\ge 0$ 且 $v+k_1q\ge 0$，这两个不等式沿给定闭环解持续成立。
 
+<a id="book-inputs-from"></a>
+
+### 定理 3.2 · 对所有合格初值出发的解检查式 (3.7)
+
+开发版的 [`S.SatisfiesBookInputsFrom b α m a k`](../ILeanSafeAutonomyCBF/HOCBF/ForwardInvariance.lean#L167) 固定反馈 `k` 和起始时刻 $a$。对每一条从高阶交集出发的已有半轴解，要求实际反馈在所有 $t\ge a$ 都属于式 (3.7) 的输入集，即使该时刻状态已离开交集。这个条件不保证[解存在](#continuation)。
+
+- **只有一条解的验证结果，或只检查了交集中的状态。** 即使两者兼有，也不能据此得到上述全称条件。见[反例 37 的第二条轨迹](../Tests/Counterexamples/HOCBFOriginalScope.lean#L46)。
+- **已对所有时刻 $t\ge a$ 和所有状态验证输入。** 可用 `satisfiesBookInputsFrom_of_forall` 得到全称条件。若直接证明了沿解条件，可在下面第一个例子中直接传入 `hsel`，无需覆盖不可达状态。
+
+设 $P_m$ 为印刷值 `bookValue`，$R_m$ 为实际递推值 `hocbfValue`。在印刷版证书和增益负侧保号条件下，第一个例子额外检查沿同一解、同一输入的 $P_m\le R_m$，从而证明交集不变性。第二个例子从已知的越界事实反推两个值的符号差异。
+
+```lean
+import ILeanSafeAutonomyCBF
+
+open Set SafeAutonomyCBF SafeAutonomyCBF.ControlAffineSystem
+
+variable {E U : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [NormedAddCommGroup U] [NormedSpace ℝ U]
+  {S : ControlAffineSystem E U} {b : ℝ × E → ℝ} {α : ℕ → ℝ → ℝ}
+  {m : ℕ} {a : ℝ} {k : ℝ × E → U}
+
+example (h : S.IsBookHOCBFWith b α m a)
+    (hs : ∀ i < m, ∀ r < (0 : ℝ), α i r ≤ 0)
+    (hall : ∀ t ≥ a, ∀ z, k (t, z) ∈ S.bookInputs b α m (t, z))
+    (hle : ∀ x, IsSolutionFrom (S.closedLoop k) x a → x a ∈ S.hocbfRegion b α m a →
+      ∀ t ≥ a, S.bookValue b α m (t, x t) (k (t, x t)) ≤
+        S.hocbfValue b α m (t, x t) (k (t, x t))) :
+    IsTimeVaryingInvariantFrom (S.closedLoop k) (S.hocbfRegion b α m) a := by
+  have hsel : S.SatisfiesBookInputsFrom b α m a k := satisfiesBookInputsFrom_of_forall hall
+  exact h.forwardInvariant_of_le hs hsel hle
+
+example {x : ℝ → E} {d : ℝ} (h : S.IsBookHOCBFWith b α m a)
+    (hs : ∀ i < m, ∀ r < (0 : ℝ), α i r ≤ 0)
+    (hsel : S.SatisfiesBookInputsFrom b α m a k)
+    (hx : IsSolutionFrom (S.closedLoop k) x a) (ha : x a ∈ S.hocbfRegion b α m a)
+    (hd : a ≤ d) (hout : x d ∉ S.hocbfRegion b α m d) :
+    ∃ s ∈ Icc a d, S.hocbfPsi b α (m - 1) (s, x s) < 0 ∧
+      0 ≤ S.bookValue b α m (s, x s) (k (s, x s)) ∧
+      S.hocbfValue b α m (s, x s) (k (s, x s)) < 0 :=
+  h.exists_mismatch_of_exit hs hsel hx ha hd hout
+```
+
+第二个例子返回同一条解上的某个 $s\in[a,d]$，此时最后一个受约束层为负，且 $R_m<0\le P_m$。这里的 $d$ 可以是任意已观察到越界的时刻，结论不指定首次越界时刻。参阅[反例 50](Assumptions.md#all-solutions-50)和[定理 3.2 的量词核对](Chapter3Coverage.md#book-inputs-from)。
+
 <a id="acc"></a>
 
 ### 自适应巡航控制的有界输入与沿解安全
@@ -560,6 +641,55 @@ example (h : W.IsIHOCBFWith b α m a)
 若需证明给定原反馈对所有安全初值都有效，可用 [IHOCBF-014](TheoremIndex.md#ihocbf-014)，补充每条原解都能与兼容的辅助轨迹配对的证明。[反例四十三](Assumptions.md#ihocbf-lift)说明单向投影的局限。
 
 **核对原书例 3.3 与例 3.4。** 在仓库中运行 `lake build Tests.Counterexamples.Unicycle`，查看[实际三阶导数](../Tests/Counterexamples/Unicycle.lean#L109)、[控制决策对照](../Tests/Counterexamples/Unicycle.lean#L136)和[独轮车投影](../Examples/UnicycleSafety.lean#L134)。距离函数在圆心不可微，宜使用该例的沿解证明。[完整推导](Assumptions.md#ihocbf)说明适用区域与补充条件。示例和反例由测试目标构建，不经主库总入口导出。
+
+<a id="auxiliary-boundedness"></a>
+
+### 式 (3.17)–(3.18) · 从物理输入界到辅助状态界
+
+设辅助轨迹为 $y(t)=(z(t),w(t))$，物理输入取 $z(t)$。从双侧辅助链得到 `B.CoordinatesBoundedFrom y a`，即每个受约束坐标的绝对值都有自己的时间一致上界。若要同时控制 $w(t)$，目标应写为 `IsStateBoundedFrom y a`，即存在常数 $M$ 使所有 $t\ge a$ 满足 $\lVert y(t)\rVert\le M$。两者都针对给定的轨迹，解的存在性见[解与延拓](#continuation)。
+
+**方法一 · 从各层余量重构状态。** 第一个例子先返回坐标有界性。初值 `ha` 要覆盖上下两侧的全部受约束层，`hu` 要求同一个实际辅助输入满足各行。若另有以下两项证据，还能得到完整辅助状态的界。
+
+- `HasPairedLinearGains` 要求生成中间层的上下界增益为斜率相同的线性函数。斜率可随通道和层数变化。这一条件不限制末级增益。
+- `HasLevelReconstruction` 要求同一个重构函数在整个闭层值盒 `B.levelBox c` 上连续，并能从交集内各状态的下侧余量恢复完整状态。层值盒紧，故它的连续像有界。例如，二阶积分器取 $z'=w$、物理盒 $[0,2]$ 和单位增益时，下侧两层为 $r_0=z,\ r_1=z+w$，可用 $(r_0,r_1-r_0)$ 重构 $(z,w)$。
+
+**方法二 · 使用有界次水平集。** 第二个例子取 $V(z,w)=z^2+w^2$，证明 $V\le1$ 时两个坐标的绝对值都不超过 $1$。只需给出初始能量界、沿解的导数以及 $V>1$ 时导数非正的证据，无需构造层值重构函数。
+
+```lean
+import ILeanSafeAutonomyCBF
+
+open Set SafeAutonomyCBF
+
+example {B : AuxiliaryBounds (ℝ × ℝ) Unit}
+    {A : ControlAffineSystem (ℝ × ℝ) ℝ}
+    {k : ℝ × (ℝ × ℝ) → ℝ} {y : ℝ → ℝ × ℝ} {a : ℝ}
+    (h : B.HasChains A a) (hs : B.SignCondition)
+    (hy : IsSolutionFrom (A.closedLoop k) y a) (ha : y a ∈ B.region A a)
+    (hu : ∀ t ≥ a, k (t, y t) ∈ B.inputs A (t, y t)) :
+    B.CoordinatesBoundedFrom y a ∧
+    (∀ c, B.HasPairedLinearGains c → B.HasLevelReconstruction A c a →
+      IsStateBoundedFrom y a) :=
+  ⟨h.coordinatesBoundedFrom hs hy ha hu,
+   fun _ hc hr ↦ h.stateBoundedFrom_of_reconstruction hc hr hs hy ha hu⟩
+
+noncomputable def energy (z : ℝ × ℝ) : ℝ := z.1 ^ 2 + z.2 ^ 2
+
+example {y : ℝ → ℝ × ℝ} {d : ℝ → ℝ} {a : ℝ}
+    (ha : energy (y a) ≤ 1)
+    (hd : ∀ t ≥ a, HasDerivWithinAt (energy ∘ y) (d t) (Ici a) t)
+    (hs : ∀ t ≥ a, 1 < energy (y t) → d t ≤ 0) :
+    IsStateBoundedFrom y a := by
+  refine isStateBoundedFrom_of_sublevel ?_ ha hd hs
+  refine isBounded_iff_forall_norm_le.mpr ⟨1, ?_⟩
+  intro z hz
+  change z.1 ^ 2 + z.2 ^ 2 ≤ 1 at hz
+  rw [Prod.norm_def, Real.norm_eq_abs, Real.norm_eq_abs, max_le_iff,
+    ← sq_le_one_iff_abs_le_one, ← sq_le_one_iff_abs_le_one]
+  exact ⟨(le_add_of_nonneg_right (sq_nonneg _)).trans hz,
+    (le_add_of_nonneg_left (sq_nonneg _)).trans hz⟩
+```
+
+若已在[定理 3.3 的增广系统](#ihocbf)中证明联合初值和实际决策条件，可分别调用 `h.coordinatesBoundedFrom` 与 `h.auxiliaryStateBoundedFrom`。后者还需要配对增益与重构证据，所得界只针对辅助状态。参阅[假设与推导](Assumptions.md#auxiliary-boundedness)、[内部状态无界的反例 51](Assumptions.md#unbounded-51)及[原书覆盖表](Chapter3Coverage.md#auxiliary-boundedness)。
 
 <a id="direct-channels"></a>
 
@@ -640,6 +770,41 @@ example {a d : ℝ} {r : ℝ → ℝ} (h : SampledData.HasHoldMargin a d r)
 - **积分型控制。** 在 `W.ihocbfQP` 中输入原状态上的输出函数。用 [HQP-008](TheoremIndex.md#hqp-008) 提取同一对决策满足的主行、双侧辅助行及附加行。重构原输入前须另证当前辅助状态在盒内。可运行 `lake build Tests.HOCBFQP Tests.Robot` 检验[两类接口](../Tests/HOCBFQP.lean)和[机器人控制](../Tests/Robot.lean)。
 - **逐段执行。** [普通链](TheoremIndex.md#hsd-007)需要完整初值、覆盖时间域的保持执行、传播条件及逐段裕度。[增广链](TheoremIndex.md#hsd-010)还要给每个辅助上下界分别留出裕度。[可运行示例](../Tests/HeldSafety.lean#L118)展示主、辅链同时成立且切换后重构物理输入合法。用其他硬行处理的速度等约束仍需单独验证。
 - **比较目标。** [ACC 的首个最优解](../Examples/ACCHeldQP.lean#L129)以速度误差为软目标。[机器人积分代价](../Examples/RobotCost.lean#L65)计算保持期间的真实能量。将终端位置误差作为软目标时，先检查导数是否能影响决策，见[反例四十五](Assumptions.md#robot-objective)。
+
+<a id="covered-projection"></a>
+
+### 从高阶交集读取输出，核对采样执行覆盖的时间
+
+**提取原始输出。** 若已由 [HSD-007](TheoremIndex.md#hsd-007) 得到拼接状态在集合 $I$ 上属于高阶交集，传入正阶证明 $0<m$ 即可用 [HOCBF-042](TheoremIndex.md#hocbf-042) 取出第零层 $b(t,x(t))\ge0$。若已有交集前向不变性，使用 [HOCBF-043](TheoremIndex.md#hocbf-043) 时还要给出具体解和完整初值。[反例 52](Assumptions.md#zero-order-52) 中，$m=0$ 的交集是全空间。即使按 $m=0$ 计算的末级不等式和采样裕度检验都通过，输出仍可恒为 $-1$。
+
+**投影增广执行。** [HSD-011](TheoremIndex.md#hsd-011) 的 `project_safe` 在主链和辅助链均为正阶时，由联合交集和决策合法性逐点推出输出安全与原输入合法性。要核实给定时刻确实落在某段执行中，向 [HSD-014](TheoremIndex.md#hsd-014) 的 `project_safe_on` 再传入 `τ.Covers I`。第一个例子提取普通高阶交集的输出。第二个例子取二阶主链和一个辅助通道，`v` 是保持决策，`y` 是各段增广状态。`hjoint` 可由 [HSD-010](TheoremIndex.md#hsd-010) 取得。
+
+```lean
+import ILeanSafeAutonomyCBF
+
+open Set SafeAutonomyCBF SafeAutonomyCBF.SampledData
+
+example {S : ControlAffineSystem ℝ ℝ} {b : ℝ × ℝ → ℝ} {α : ℕ → ℝ → ℝ}
+    {m : ℕ} {I : Set ℝ} {x : ℝ → ℝ} (hm : 0 < m)
+    (hx : ∀ t ∈ I, x t ∈ S.hocbfRegion b α m t) :
+    ∀ t ∈ I, 0 ≤ b (t, x t) :=
+  ControlAffineSystem.hocbf_nonneg_on hm hx
+
+example {S : ControlAffineSystem (ℝ × ℝ) (ℝ × ℝ)}
+    {W : IntegralExtension S ℝ ℝ ℝ Unit} {τ : Schedule} {I : Set ℝ}
+    {v : ℕ → ℝ × ℝ} {y : ℕ → ℝ → (ℝ × ℝ) × ℝ} {α : ℕ → ℝ → ℝ}
+    (hrun : IsHeldExecution τ W.system v y) (hcov : τ.Covers I)
+    (hp : ∀ j, 0 < W.bounds.order j)
+    (hjoint : ∀ t ∈ I, τ.stitch y t ∈ W.jointRegion Prod.fst α 2 t) :
+    ∀ t ∈ I, t ∈ Ico (τ.tick (τ.index t)) (τ.tick (τ.index t + 1)) ∧
+      (τ.stitch y t).1 ∈ safeSet Prod.fst ∧
+      W.R (τ.hold v t).1 + W.J (τ.stitch y t).2 ∈ S.inputs :=
+  hrun.project_safe_on hcov (by decide) hp hjoint
+```
+
+**核对切换。** [周期为 1 的正例](../Tests/HeldProjection.lean#L25)在首段保持决策 $(-1/2,1/2)$，实际原输入为 $(-1/2,t/2)$。到 $t=1$ 时，[HSD-013](TheoremIndex.md#hsd-013) 用前段末状态和新决策 $(0,0)$ 得到[原输入 $(0,1/2)$](../Tests/HeldProjection.lean#L45)。用 [SD-026](TheoremIndex.md#sd-026) 确认该时刻唯一的活动段，再用 [HSD-012](TheoremIndex.md#hsd-012) 取得[两条分量方程](../Tests/HeldProjection.lean#L56)，有效区间为 $[1,2)$。
+
+**核对覆盖。** 周期为正时，可用 `τ.covers_of_tendsto` 和 `Schedule.periodic_tendsto` 证明覆盖整个前向半轴。[反例 53](Assumptions.md#accumulation-53) 的 $t_n=1-2^{-n}$ 只覆盖 $[0,1)$。两组轨迹在所有实际闭段完全相同，在 $t=1$ 却可因段外取值不同而读出 $1$ 和 $-1$。此时不能将 `stitch` 返回的值解释为实际执行状态。参阅[覆盖判据](Assumptions.md#covered-projection)和[原书对应范围](Chapter3Coverage.md#covered-projection)。
 
 <a id="research"></a>
 
