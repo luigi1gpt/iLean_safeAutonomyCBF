@@ -144,7 +144,7 @@
 
 **定义 3.2 阶段复验 · 2026-12-16**　以 `v0.2.0` 为比较基线。主库构建、测试与公理审查通过，共 100 个模块、1,770 个声明（含自动生成项），192 条公开定理与引理通过索引、总入口与历史核对。含入口的主库 52 个模块、示例 4 个和测试 44 个均通过内核重放。独立下游水箱示例通过构建与重放，[HOBF 调用示例](LibraryUsage.md#hobf)通过本地与下游编译。
 
-**定义 3.3 与定理 3.2 的验证范围**　[展开与修正条件](Assumptions.md#hocbf)区分了三个问题。[单点例](../Tests/HOCBFExpansion.lean#L103)验证同一输入在印刷式下取零，在递推式下取 $-4$。[反例三十七](Assumptions.md#hocbf-exit)验证定理 3.2 在指定印刷读法下失效。[反例三十八](../Tests/Counterexamples/Unattained.lean#L174)检验上确界为零却没有允许输入的情形。[一阶自治证书](TheoremIndex.md#hocbf-025)回到定义 2.3。[双积分器的沿解结论](../Tests/HOCBFDoubleIntegrator.lean#L184)覆盖式 (3.8)–(3.9)。
+**定义 3.3 与定理 3.2 的验证范围**　[展开与修正条件](Assumptions.md#hocbf)区分了三个问题。[单点例](../Tests/HOCBFExpansion.lean#L103)验证同一输入在印刷式下取零，在递推式下取 $-4$。[反例三十七](Assumptions.md#hocbf-exit)验证一条越界解全程满足印刷式。[反例五十](Assumptions.md#all-solutions-50)检验覆盖所有合格起点解的加强读法。[反例三十八](../Tests/Counterexamples/Unattained.lean#L174)检验上确界为零却没有允许输入的情形。[一阶自治证书](TheoremIndex.md#hocbf-025)回到定义 2.3。[双积分器的沿解结论](../Tests/HOCBFDoubleIntegrator.lean#L184)覆盖式 (3.8)–(3.9)。
 
 **双积分器验收例（已完成）**　取 $\dot q=v,\ \dot v=u,\ b=q$，增益 $k_1,k_2>0$，输入集为实数轴。要求 $q(a)\ge0$ 和 $v(a)+k_1q(a)\ge0$。反馈 $u=-(k_1+k_2)v-k_1k_2q$ 使末级不等式处处取等号。[递推证明](../Tests/HOCBFDoubleIntegrator.lean#L169)和[自治展开证明](../Tests/HOCBFDoubleIntegrator.lean#L175)都得到交集前向不变。这里 $L_gb=0$，无法直接使用一阶边界正则性。若限制输入范围，须另查反馈可行性。
 
@@ -186,6 +186,14 @@
 **定义 3.5 的补充验收 · P1-02**　[指定直达通道](Chapter3Coverage.md#direct-channels)登记 IHOCBF-015 至 IHOCBF-021。保留通用版，另证[标准嵌入](../Examples/DirectChannels.lean#L194)满足加强版。[反例 47](Assumptions.md#dropped-direct-channel)覆盖[丢列](../Tests/Counterexamples/DirectChannels.lean#L55)、[一维决策的严格性](../Tests/DirectChannels.lean#L18)和[直达域限制](../Tests/DirectChannels.lean#L98)。
 
 **式 (3.16) 与 (3.19) 的补充验收 · P1-03**　[二阶直达系数](Chapter3Coverage.md#direct-coefficient)登记 IHOCBF-022 至 IHOCBF-030。对标量辅助状态证明混合项恒等式及独立余项判据。核实[常系数情形](../Tests/DirectCoefficient.lean#L67)与[反例 48](../Tests/Counterexamples/DirectCoefficient.lean#L75)，分别检验同一决策和[该状态的两个上确界](../Tests/Counterexamples/DirectCoefficient.lean#L110)。一般阶沿用实际递推。[三项 P1](Chapter3Remediation.md#p1) 已验收。
+
+**定理 3.1–3.3 的补充验收 · P2-01**　[解存在与延拓](Chapter3Coverage.md#continuation)登记 DYN-013 至 DYN-018、INV-023 至 INV-028、IHOCBF-031 至 IHOCBF-032。对给定安全初值证明条件式全局存在，对给定有限段证明实际终点的延拓判据。[反例 49](Assumptions.md#finite-escape-49)验证有限时间逃逸和精确时长界。[正例](../Examples/CompleteChain.lean#L33)与[回归测试](../Tests/Continuation.lean)验证完备性与同一初值下的安全延拓。见[验收记录](Chapter3Remediation.md#p2-01-evidence)。
+
+**式 (3.7) 与定理 3.2 的补充验收 · P2-02**　[全称条件](Chapter3Coverage.md#book-inputs-from)登记 HOCBF-038、HOCBF-039。[原系统](../Tests/Counterexamples/HOCBFOriginalScope.lean#L46)未满足加强前提。[新系统](../Tests/Counterexamples/HOCBFAllSolutions.lean#L242)只改漂移项，保持原安全交集和反馈，全状态通过印刷式，仍有从严格正初值出发的解越界。见[调用示例](LibraryUsage.md#book-inputs-from)和[验收记录](Chapter3Remediation.md#p2-02-evidence)。
+
+**式 (3.15)、(3.17)–(3.19) 和定理 3.3 的补充验收 · P2-03**　[辅助状态有界性](Chapter3Coverage.md#auxiliary-boundedness)登记 DYN-019 至 DYN-022、IHOCBF-033 至 IHOCBF-041。验证[二阶初值正例](../Tests/AuxiliaryInitial.lean#L104)和[反例 51](Assumptions.md#unbounded-51)。分别给出[有界次水平集与闭盒连续重构](Assumptions.md#auxiliary-boundedness)的充分条件，并在[原增广解](../Tests/AuxiliaryBoundedness.lean#L142)上验证物理坐标和完整辅助状态的两条推论。见[验收记录](Chapter3Remediation.md#p2-03-evidence)。
+
+**式 (3.3)–(3.4)、定理 3.2–3.3 与第 3.5 节的补充验收 · P2-04**　[正阶输出与执行投影](Chapter3Coverage.md#covered-projection)登记 HOCBF-040 至 HOCBF-043、SD-025 至 SD-028 和 HSD-012 至 HSD-014。证明[正阶交集的输出推论](../ILeanSafeAutonomyCBF/HOCBF/OutputSafety.lean#L39)、[时间覆盖的两个等价刻画](../ILeanSafeAutonomyCBF/SampledData/Coverage.lean#L39)及[带覆盖的增广投影](../ILeanSafeAutonomyCBF/Synthesis/HeldProjection.lean#L53)。核查[零阶反例 52](Assumptions.md#zero-order-52)、[有限时间累积反例 53](Assumptions.md#accumulation-53)及[切换点正例](../Tests/HeldProjection.lean#L45)。见[验收记录](Chapter3Remediation.md#p2-04-evidence)。
 
 ## 第 4–7 章 · 可行性、学习与不确定性
 

@@ -1,6 +1,6 @@
 # 第 3 章原书覆盖表
 
-[项目首页](../README.md#chapter3-review) · [整改清单](Chapter3Remediation.md) · [直达通道](#direct-channels) · [直达系数](#direct-coefficient) · [路线第 8 项](BookMap.md#step-8) · [定理索引](TheoremIndex.md) · [公式](#formulas) · [定义](#definitions) · [定理](#theorems) · [式 (3.19) 的量词](#quantifiers) · [例与注记](#examples) · [图示](#figures) · [反例](#limits)
+[项目首页](../README.md#chapter3-review) · [整改清单](Chapter3Remediation.md) · [直达通道](#direct-channels) · [直达系数](#direct-coefficient) · [路线第 8 项](BookMap.md#step-8) · [定理索引](TheoremIndex.md) · [公式](#formulas) · [定义](#definitions) · [定理](#theorems) · [式 (3.7) 的全称条件](#book-inputs-from) · [存在与延拓](#continuation) · [辅助状态有界性](#auxiliary-boundedness) · [正阶输出与执行投影](#covered-projection) · [式 (3.19) 的量词](#quantifiers) · [例与注记](#examples) · [图示](#figures) · [反例](#limits)
 
 **路线已完成 7 / 7 项。** 本表另按原书编号登记 21 个公式、5 个定义、3 个定理、4 个例、4 条注记和 3 幅图，共 40 个查阅入口。一个定义可以复用多条公式，一幅图也可能仅有局部数学证据。登记数不折算成证明完成率。
 
@@ -31,7 +31,7 @@
 | <a id="eq-3-4"></a>(3.4) | 20 / 37 | 核心 · A | [逐层集合](../ILeanSafeAutonomyCBF/HOCBF/HOBF.lean#L35)与 [HOBF-005](TheoremIndex.md#hobf-005) 检查 $0\le j<m$ 的全部 $\psi_j\ge0$。[HOBF-006](TheoremIndex.md#hobf-006) 由正阶交集提取 $b\ge0$。$\psi_m$ 是待检验行。 |
 | <a id="eq-3-5"></a>(3.5) | 20 / 37 | 核心 · A | [`IsHOBFWith.top`](../ILeanSafeAutonomyCBF/HOCBF/HOBF.lean#L55) 在每个 $t\ge a$ 的交集内要求 $\psi_m\ge0$。交集外没有此保证，见[定理 3.1](#thm-3-1)。 |
 | <a id="eq-3-6"></a>(3.6) | 21 / 38 | 核心 · B | [`bookValue`](../ILeanSafeAutonomyCBF/HOCBF/Expansion.lean#L32) 将 $O$ 中两类纯导数均纳入求和。[HOCBF-011](TheoremIndex.md#hocbf-011) 核对一阶。[HOCBF-012](TheoremIndex.md#hocbf-012) 在可微及控制行相等时给 $R_2-P_2=\partial_t L_f b+L_f\partial_t b$，一般时变情形没有无条件等价。 |
-| <a id="eq-3-7"></a>(3.7) | 21 / 38 | 核心 · A | [HOCBF-018](TheoremIndex.md#hocbf-018) 检验 $u\in U$ 且 $P_m(u)\ge0$，[HOCBF-004](TheoremIndex.md#hocbf-004) 检验真实递推行。[HOCBF-021](TheoremIndex.md#hocbf-021) 给出两集合相等的充分条件。闭输入域仍可能不取到上确界，见[反例 38](#ce-38)。 |
+| <a id="eq-3-7"></a>(3.7) | 21 / 38 | 核心 · A | [HOCBF-018](TheoremIndex.md#hocbf-018) 检验 $u\in U$ 且 $P_m(u)\ge0$，[HOCBF-004](TheoremIndex.md#hocbf-004) 检验真实递推行。[HOCBF-021](TheoremIndex.md#hocbf-021) 给出两集合相等的充分条件。闭输入域仍可能不取到上确界，见[反例 38](#ce-38)。反馈的沿解要求见[全称条件](#book-inputs-from)。 |
 
 ### 自治展开与多输入算例
 
@@ -51,8 +51,8 @@
 | --- | --- | --- | --- |
 | <a id="eq-3-15"></a>(3.15) | 25–26 / 42–43 | 核心 · B | [增广动力学](../ILeanSafeAutonomyCBF/Dynamics/Augmentation.lean#L55)组合原系统和辅助系统，[DYN-008](TheoremIndex.md#dyn-008) 分解解方程。[RD-024](TheoremIndex.md#rd-024) 计算阶差，实际辅助链和增广阶数须另证。 |
 | <a id="eq-3-16"></a>(3.16) | 26 / 43 | 核心 · B | [IHOCBF-006](TheoremIndex.md#ihocbf-006) 分解的是完整增广递推值，固定状态后对 $(n,\nu)$ 仿射。若余项不含直达决策，二阶标量辅助情形须检查[混合项与相等判据](#direct-coefficient)。[反例 48](#ce-48)给出同一决策的相反判定。一般阶保留实际递推。 |
-| <a id="eq-3-17"></a>(3.17) | 26 / 43 | 核心 · A | [`box`](../ILeanSafeAutonomyCBF/HOCBF/AuxiliaryBounds.lean#L37) 为所列物理坐标的闭盒。[IHOCBF-001](TheoremIndex.md#ihocbf-001) 从正阶边界交集推出物理界，[IHOCBF-002](TheoremIndex.md#ihocbf-002) 只在各链一阶时给出集合相等。未推出所有内部状态有界。 |
-| <a id="eq-3-18"></a>(3.18) | 26 / 43 | 核心 · B | [`inputs`](../ILeanSafeAutonomyCBF/HOCBF/AuxiliaryBounds.lean#L50) 要求同一个 $\nu$ 属于辅助输入域并通过每个通道两侧行。[IHOCBF-003](TheoremIndex.md#ihocbf-003)、[IHOCBF-004](TheoremIndex.md#ihocbf-004) 另用全层初值、比较条件和沿程选择。见[反例 42](#ce-42)。 |
+| <a id="eq-3-17"></a>(3.17) | 26 / 43 | 核心 · A | [`box`](../ILeanSafeAutonomyCBF/HOCBF/AuxiliaryBounds.lean#L37) 为所列物理坐标的闭盒。[IHOCBF-001](TheoremIndex.md#ihocbf-001) 从正阶边界交集推出物理界，[IHOCBF-002](TheoremIndex.md#ihocbf-002) 只在各链一阶时给出集合相等。[反例 51](#ce-51)排除无条件推出完整辅助状态有界的读法。 |
+| <a id="eq-3-18"></a>(3.18) | 26 / 43 | 核心 · B | [`inputs`](../ILeanSafeAutonomyCBF/HOCBF/AuxiliaryBounds.lean#L50) 要求同一个 $\nu$ 属于辅助输入域并通过每个通道两侧行。[IHOCBF-003](TheoremIndex.md#ihocbf-003)、[IHOCBF-004](TheoremIndex.md#ihocbf-004) 另用全层初值、比较条件和沿程选择。见[反例 42](#ce-42)。另见[高阶初值正例与内部无界对照](#auxiliary-boundedness)。 |
 | <a id="eq-3-19"></a>(3.19) | 27 / 44 | 核心 · B | [固定证书](../ILeanSafeAutonomyCBF/HOCBF/Integral.lean#L66) 在每个主交集点对联合域取 $R_m$ 的上确界。[IHOCBF-007](TheoremIndex.md#ihocbf-007) 从逐点选择构造证书，[IHOCBF-008](TheoremIndex.md#ihocbf-008) 用当前域紧性取最大值。见[量词对照](#quantifiers)与[式 (3.16)](#eq-3-16)的系数限制。 |
 | <a id="eq-3-20"></a>(3.20) | 27 / 44 | 示例 · B | 令 $\dot s=\nu$ 后，[完整增广行](../Examples/UnicycleIntegral.lean#L120)和印刷行仍差式 (3.14) 的同一项。[`value_eq_printed_iff`](../Examples/UnicycleIntegral.lean#L168) 给出相等条件，见[反例 41](#ce-41)。 |
 | <a id="eq-3-21"></a>(3.21) | 28 / 45 | 扩展 · B | [非仿射扩展](../ILeanSafeAutonomyCBF/Dynamics/Augmentation.lean#L127)把 $u$ 并入状态。[DYN-012](TheoremIndex.md#dyn-012) 与[调用测试](../Tests/Augmentation.lean#L92)核对分量方程。相对阶、证书和安全控制合成须另给。 |
@@ -75,9 +75,55 @@
 
 | 对象 | 页码 | 用途 · 类别 | 已证结论与原书读法的差异 |
 | --- | --- | --- | --- |
-| <a id="thm-3-1"></a>定理 3.1 | 20 / 37 | 核心 · B | [HOBF-009](TheoremIndex.md#hobf-009) 给有限段结论。对已有安全起点解，在增益负侧保号条件下，[HOBF-010](TheoremIndex.md#hobf-010)、[HOBF-011](TheoremIndex.md#hobf-011) 使用整条解上的末层符号。保留交集内条件时，[HOBF-013](TheoremIndex.md#hobf-013) 刻画双零接触后末个受约束层在右邻域非负的要求，[HOBF-014](TheoremIndex.md#hobf-014)、[HOBF-015](TheoremIndex.md#hobf-015) 给充分条件。[反例 34](#ce-34) 排除只用 (3.5) 的推断。 |
-| <a id="thm-3-2"></a>定理 3.2 | 22 / 39 | 核心 · B | 原书要求 Lipschitz 控制。[HOCBF-029](TheoremIndex.md#hocbf-029)、[HOCBF-030](TheoremIndex.md#hocbf-030) 对已有解使用实际递推行、初值和比较条件。[HOCBF-032](TheoremIndex.md#hocbf-032) 的等价结论另假设反馈在交集内合格。保留 (3.7) 时，[HOCBF-033](TheoremIndex.md#hocbf-033) 要求每条合格起点解全程满足印刷行且 $P_m\le R_m$，自治版见 [HOCBF-034](TheoremIndex.md#hocbf-034)。[反例 37](#ce-37) 的沿程证据针对一条逃逸解。 |
-| <a id="thm-3-3"></a>定理 3.3 | 27 / 44 | 核心 · B | 原书要求连续可微控制。[IHOCBF-010](TheoremIndex.md#ihocbf-010) 在主初值、增益保号、所有相应已有解全程实际决策合格时给主交集不变性。[IHOCBF-011](TheoremIndex.md#ihocbf-011)、[IHOCBF-012](TheoremIndex.md#ihocbf-012) 另加辅助全部初值和保号条件，分别给一条解和所有相应解的联合保持。投影见 [IHOCBF-013](TheoremIndex.md#ihocbf-013)，推广到全体原解须给 [IHOCBF-014](TheoremIndex.md#ihocbf-014) 的提升见证。 |
+| <a id="thm-3-1"></a>定理 3.1 | 20 / 37 | 核心 · B | [HOBF-009](TheoremIndex.md#hobf-009) 给有限段结论。对已有安全起点解，在增益负侧保号条件下，[HOBF-010](TheoremIndex.md#hobf-010)、[HOBF-011](TheoremIndex.md#hobf-011) 使用整条解上的末层符号。保留交集内条件时，[HOBF-013](TheoremIndex.md#hobf-013) 刻画双零接触后末个受约束层在右邻域非负的要求，[HOBF-014](TheoremIndex.md#hobf-014)、[HOBF-015](TheoremIndex.md#hobf-015) 给充分条件。[反例 34](#ce-34) 排除只用 (3.5) 的推断。时间域见[存在与延拓](#continuation)。 |
+| <a id="thm-3-2"></a>定理 3.2 | 22 / 39 | 核心 · B | 原书要求 Lipschitz 控制。[HOCBF-029](TheoremIndex.md#hocbf-029)、[HOCBF-030](TheoremIndex.md#hocbf-030) 对已有解使用实际递推行、初值和比较条件。[HOCBF-032](TheoremIndex.md#hocbf-032) 的等价结论另假设反馈在交集内合格。保留 (3.7) 时，[HOCBF-033](TheoremIndex.md#hocbf-033) 要求每条合格起点解全程满足印刷行且 $P_m\le R_m$，自治版见 [HOCBF-034](TheoremIndex.md#hocbf-034)。[反例 37](#ce-37) 的沿程证据针对一条解。[反例 50](#ce-50) 满足[所有合格起点解上的印刷式约束](#book-inputs-from)，仍有解越界。时间域见[存在与延拓](#continuation)。 |
+| <a id="thm-3-3"></a>定理 3.3 | 27 / 44 | 核心 · B | 原书要求连续可微控制。[IHOCBF-010](TheoremIndex.md#ihocbf-010) 在主初值、增益保号、所有相应已有解全程实际决策合格时给主交集不变性。[IHOCBF-011](TheoremIndex.md#ihocbf-011)、[IHOCBF-012](TheoremIndex.md#ihocbf-012) 另加辅助全部初值和保号条件，分别给一条解和所有相应解的联合保持。投影见 [IHOCBF-013](TheoremIndex.md#ihocbf-013)，推广到全体原解须给 [IHOCBF-014](TheoremIndex.md#ihocbf-014) 的提升见证。时间域见[存在与延拓](#continuation)。完整辅助状态的范数界见[补充条件](#auxiliary-boundedness)。 |
+
+<a id="book-inputs-from"></a>
+
+### 式 (3.7) 与定理 3.2 · 所有合格起点解上的约束
+
+原书[式 (3.6)](#eq-3-6)以固定时间下的空间 Lie 导数和纯时间导数展开。记相应左端括号为 $P_m$，实际全导数递推值为 $R_m$。[定理 3.2](#thm-3-2)要求沿 $x(t)$ 在所有 $t\ge t_0$ 选取[式 (3.7)](#eq-3-7)允许的控制。为检验更强的读法，固定同一反馈 $k$，用 [`SatisfiesBookInputsFrom`](../ILeanSafeAutonomyCBF/HOCBF/ForwardInvariance.lean#L167) 量化从初始交集出发的**每一条**已有半轴解。离开交集后仍须检查后续时刻。
+
+| 已核实的命题 | 证据 |
+| --- | --- |
+| 在交集内处处通过，且有一条解始终通过，仍不足以覆盖每条合格起点解。 | [反例 37](#ce-37) 保留原结论。另从 $(1,-4)$ 出发，任意 $t>0$ 都[不满足印刷式](../Tests/Counterexamples/HOCBFOriginalScope.lean#L39)。 |
+| 每个未来时刻、每个状态都通过，足以覆盖所有合格起点解。 | [HOCBF-038](TheoremIndex.md#hocbf-038) 给出推论。只改漂移项的[反例 50](#ce-50)有 $P_2(t,z,0)\ge3t$，闭环从任意时刻前向完备。 |
+| 已有上述全称条件、印刷版证书和增益保号条件，若某条合格解在 $d$ 时越界，则在该解上能找到 $s\in[t_0,d]$ 使 $\psi_{m-1}<0$ 且 $R_m<0\le P_m$。 | [HOCBF-039](TheoremIndex.md#hocbf-039) 从有限段保持反推分歧。新模型另证[同一正时刻的严格分歧](../Tests/Counterexamples/HOCBFAllSolutions.lean#L224)。 |
+
+以上检验不改变[定理 3.2 条件版](#thm-3-2)。保留印刷式时仍可用沿解比较 $P_m\le R_m$。本例在初始时刻已经违反该条件。见[详细推导](Assumptions.md#all-solutions-50)及[调用示例](LibraryUsage.md#book-inputs-from)。
+
+<a id="continuation"></a>
+
+### 定理 3.1–3.3 的时间域、存在与延拓
+
+三个不变性结论都量化**已有的解**。要证明指定初值能安全运行到任意未来时刻，还要给出从该初值出发的半轴解。下表取 $a\le t\le d$，$a$ 是证书的起始时刻。有限段证明只在 $[t,d]$ 上使用实际轨迹。
+
+| 原书 | 在给定有限段上检查什么 | Lean 验证 |
+| --- | --- | --- |
+| [定理 3.1](#thm-3-1) | `IsHOBFWith.mem_on` 用各层初值、增益在负侧的符号和整段末层非负。仅在交集内知道 (3.5) 不足以调用这一版本。 | [有限段保持与同初值存在合用](../Tests/Continuation.lean#L51) |
+| [定理 3.2](#thm-3-2) | `HasHOCBFChain.mem_on` 使用实际闭环解、全部初值和逐层比较条件。只在最后一个受约束层为负时要求末级行非负。整段实际反馈合格是充分条件。 | [每段保持](../Examples/EscapeChain.lean#L143)与[半轴上对已有解的推论](../Tests/Continuation.lean#L65) |
+| [定理 3.3](#thm-3-3) | 在同一增广解上检查联合初值、主链与辅助上下界的符号条件及实际决策。由 [IHOCBF-031](TheoremIndex.md#ihocbf-031) 保持辅助交集，[IHOCBF-032](TheoremIndex.md#ihocbf-032) 保持联合交集。 | [允许从证书起时之后开始](../Tests/Continuation.lean#L73) |
+
+**有限段与半轴。** [DYN-014](TheoremIndex.md#dyn-014) 对同一条轨迹比较所有有限前缀与半轴。[INV-023](TheoremIndex.md#inv-023) 兼容固定集合。[INV-024](TheoremIndex.md#inv-024) 从每个有限段的不变性推出半轴不变性。反向可用 [INV-027](TheoremIndex.md#inv-027) 检查从安全初值出发的每条有限段的终点能否重启。若每个后续时刻对所有状态均完备，则 [INV-028](TheoremIndex.md#inv-028) 给出等价。
+
+**指定初值与保留整段。** [DYN-013](TheoremIndex.md#dyn-013) 对接零时刻的前向完备性。[INV-025](TheoremIndex.md#inv-025) 把不变性与指定安全初值处的存在性合成安全解。[DYN-015](TheoremIndex.md#dyn-015) 拼接重叠处相等的解，[DYN-016](TheoremIndex.md#dyn-016) 证明延拓到整个半轴当且仅当实际终点有半轴解。[INV-026](TheoremIndex.md#inv-026) 再给出保留原段的安全延拓。
+
+**存在性依据。** [DYN-017](TheoremIndex.md#dyn-017) 使用统一正步长。[DYN-018](TheoremIndex.md#dyn-018) 在完备空间上用完整闭环场的统一全局状态 Lipschitz 界和逐状态的时间连续性建立该步长。见[反例 49](#ce-49)、[仅替换第三个方程的正例](../Examples/CompleteChain.lean#L33)、[证明与限制](Assumptions.md#continuation)及[调用示例](LibraryUsage.md#continuation)。
+
+<a id="auxiliary-boundedness"></a>
+
+### 式 (3.15)、(3.17)–(3.18) 与定理 3.3 · 物理盒和完整辅助状态
+
+原书印刷第 25–27 页（PDF 第 42–44 页）把每个辅助块的第一坐标用作原控制输入。式 (3.17) 的闭区间限制这些坐标，式 (3.18) 对上下界各建一条链。下表区分三种结论。
+
+| 结论 | 可用依据 | 范围 |
+| --- | --- | --- |
+| 物理输入保持原上下界 | [反例 42](#ce-42)说明初始物理量严格在盒内仍可能缺少高阶初值。[正例](../Tests/AuxiliaryInitial.lean#L57)精确刻画双侧交集。完整初值、链与实际选择给出盒保持。 | 固定盒导出[逐坐标有界 IHOCBF-033](TheoremIndex.md#ihocbf-033)，[IHOCBF-034](TheoremIndex.md#ihocbf-034) 用于辅助解，[IHOCBF-040](TheoremIndex.md#ihocbf-040) 用于定理 3.3 的同一增广解。 |
+| 完整辅助状态有界 | [DYN-019](TheoremIndex.md#dyn-019) 对接半轴像集有界。[DYN-020](TheoremIndex.md#dyn-020) 使用一个共同紧集。[DYN-021](TheoremIndex.md#dyn-021) 保持标量次水平集，[DYN-022](TheoremIndex.md#dyn-022) 另要求该集有界。 | 针对一条已有轨迹。反例 42 还给出[全状态有界却越出物理盒](../Tests/StateBoundedness.lean#L50)的情形。反方向见[反例 51](#ce-51)。 |
+| 由各层值推得完整辅助状态有界 | 配对线性增益下，[IHOCBF-035](TheoremIndex.md#ihocbf-035) 给出上下两侧同层之和，[IHOCBF-036](TheoremIndex.md#ihocbf-036) 把交集写成闭盒的原像，[IHOCBF-037](TheoremIndex.md#ihocbf-037) 证明各层取值盒紧。 | 另给闭盒上的连续重构映射后，[IHOCBF-038](TheoremIndex.md#ihocbf-038) 用于留在交集内的轨迹，[IHOCBF-039](TheoremIndex.md#ihocbf-039) 由双侧链推出界，[IHOCBF-041](TheoremIndex.md#ihocbf-041) 适用于联合增广解的辅助部分。 |
+
+[定义 3.5](#def-3-5)和[定理 3.3](#thm-3-3)的主链与联合保持条件不变。[式 (3.19)](#eq-3-19) 的上确界本身不给出实际决策或内部状态界。[式 (3.20)](#eq-3-20) 的单积分器特例没有额外的隐藏坐标，不能代表一般高阶辅助系统。见[证明与限制](Assumptions.md#auxiliary-boundedness)及[调用示例](LibraryUsage.md#auxiliary-boundedness)。
 
 <a id="direct-channels"></a>
 
@@ -152,9 +198,21 @@
 | <a id="robot-objective"></a>机器人目标 | 28 / 45 | 示例 · B | [实际目标](../Examples/RobotCost.lean#L28)为 $\int(w^2+s^2)dt+p\lVert x_p(t_f)-X\rVert_2$，书中 $p>0$，终端距离未平方。[精确段能量](../Examples/RobotCost.lean#L65)对变化中的推力积分。[反例 45](#ce-45) 否定若干目标的自动等价。 |
 | <a id="robot-limits"></a>机器人约束 | 28 / 45 | 示例 · B | [参数](../Examples/Robot.lean#L22)取 $M=1650$，$0\le v\le5$，$\lvert\phi\rvert\le0.6981$，$\lvert w\rvert\le0.3491$，$\lvert s\rvert\le3M$。核对[普通行](../Examples/RobotQP.lean#L72)、[积分行](../Examples/RobotQP.lean#L85)和[沿解物理界](../Examples/RobotLimits.lean#L82)。积分模型另需初始推力界及 $0\le v+s/M\le5$。 |
 | <a id="qp"></a>逐点取优 | 28–29 / 45–46 | 核心 · B | [HQP-008](TheoremIndex.md#hqp-008) 保留辅助硬行。[HQP-013](TheoremIndex.md#hqp-013) 给 QP 表示条件。[HQP-017](TheoremIndex.md#hqp-017)、[HQP-021](TheoremIndex.md#hqp-021) 在非空紧硬可行集、连续代价等前提下处理取优，唯一性另需凸性、严格凸性与正罚权。未给反馈正则性或下一步可行性。 |
-| <a id="sampling"></a>采样执行 | 23、28 / 40、45 | 核心 · B | 项目补充的 [HSD-007](TheoremIndex.md#hsd-007)、[HSD-010](TheoremIndex.md#hsd-010) 从各段的独立下降界和余量推出拼接交集保持。[HSD-008](TheoremIndex.md#hsd-008) 在半开段用实时辅助状态投影动力学。[HSD-011](TheoremIndex.md#hsd-011) 从正阶及联合交集提取输出安全和输入合法性。执行解释还要核实时间覆盖。 |
+| <a id="sampling"></a>采样执行 | 23、28 / 40、45 | 核心 · B | 项目补充的 [HSD-007](TheoremIndex.md#hsd-007)、[HSD-010](TheoremIndex.md#hsd-010) 从各段的独立下降界和余量推出拼接交集保持。[HSD-008](TheoremIndex.md#hsd-008) 在半开段用实时辅助状态投影动力学。[HSD-011](TheoremIndex.md#hsd-011) 从正阶及联合交集提取输出安全和输入合法性。[带覆盖的投影](#covered-projection)同时确定执行段。 |
 
 书页 23、25 提到的 (2.5) 按上下文分别具体化为 (3.1)、(3.12)。书页 23 的前车常速记为 $v_p$。书页 28 对角速度下限的符号说明和数值不一致，[算例](../Examples/Robot.lean#L49)采用负下限。第 3.3 节及第 3.5 节的参数选取见 [ACC](Assumptions.md#acc)与[机器人条件](Assumptions.md#hocbf-qp)。
+
+<a id="covered-projection"></a>
+
+### 从交集成员关系到实际执行的输出安全
+
+式 (3.3)–(3.4) 和定理 3.2–3.3 对应印刷第 20、22、27 页。第 3.5 节的仿真使用固定步长。下表把[审查报告](第3章_HOCBF理论库只读审查报告_763f844.pdf)第 13、24 页提出的边界问题作为项目补充，未增加原书编号。
+
+| 需要的结论 | 主库入口 | 边界测试 |
+| --- | --- | --- |
+| 交集是否检查输出 | [HOCBF-040](TheoremIndex.md#hocbf-040) 在零阶得到全集。[HOCBF-041](TheoremIndex.md#hocbf-041)、[HOCBF-042](TheoremIndex.md#hocbf-042)、[HOCBF-043](TheoremIndex.md#hocbf-043) 在正阶分别给出逐点、任意时间集及不变交集上已有半轴解的输出不等式。 | [反例 52](#ce-52) 在覆盖半轴的时钟上调用采样裕度定理。 |
+| 读数是否来自实际段 | [SD-025](TheoremIndex.md#sd-025) 给出活动段，[SD-026](TheoremIndex.md#sd-026) 证明闭段覆盖等价于逐时存在唯一半开段。[SD-027](TheoremIndex.md#sd-027) 排除段外延拓影响，[SD-028](TheoremIndex.md#sd-028) 给出标量情形的逆向判据。 | [反例 53](#ce-53) 精确覆盖 $[0,1)$，遗漏累积时刻。 |
+| 怎样投影增广执行 | [HSD-012](TheoremIndex.md#hsd-012) 给出覆盖时刻所在段的两条方程，[HSD-013](TheoremIndex.md#hsd-013) 在切换时结合旧段末状态与新决策。[HSD-014](TheoremIndex.md#hsd-014) 同时返回活动段、输出安全和原输入合法性。 | [混合通道正例](../Tests/HeldProjection.lean#L39) 在整条半轴上投影，[切换检验](../Tests/HeldProjection.lean#L45)核对实时辅助状态。 |
 
 <a id="figures"></a>
 
@@ -172,7 +230,7 @@
 
 ## D 类证据与反例的适用范围
 
-反例 31–46 已在审查基线中验证。反例 47、48 分别为 P1-02、P1-03 的新增证据。点击编号可直达声明，另见[假设与反例清单](Assumptions.md#relative-degree)。下表只否定中栏推断，保留右栏限定。
+反例 31–46 已在审查基线中验证。反例 47–51 分别为 P1-02、P1-03、P2-01、P2-02、P2-03 的新增证据。反例 52、53 对应 P2-04。点击编号可直达声明，另见[假设与反例清单](Assumptions.md#relative-degree)。下表只否定中栏推断，保留右栏限定。
 
 | 编号 | 被否定的推断 | 见证或限制 |
 | --- | --- | --- |
@@ -182,18 +240,23 @@
 | <a id="ce-34"></a>[34](../Tests/Counterexamples/HOBF.lean#L219) | (3.5) 单独推出交集不变 | 起点为拓扑内点，仍在切触后离开。 |
 | <a id="ce-35"></a>[35](../Tests/HOBFChain.lean#L65) | 只检查原输出初值即可 | 中间层初值为负，末层恒零也会越界。 |
 | <a id="ce-36"></a>[36](../Tests/HOBFChain.lean#L116) | 任意负值延拓都支持逐层保号 | 在非负侧为恒等的增益，负侧可使 $y=-t^2$ 满足末级等式。 |
-| <a id="ce-37"></a>[37](../Tests/Counterexamples/HOCBF.lean#L391) | 时变印刷行通过即可保证该轨迹安全 | 交集内处处通过，且一条逃逸解全程通过。没有断言所有起点解退出后也均通过。 |
+| <a id="ce-37"></a>[37](../Tests/Counterexamples/HOCBF.lean#L391) | 时变印刷行通过即可保证该轨迹安全 | 交集内处处通过，且一条越界解全程通过。[原系统不满足全称条件](../Tests/Counterexamples/HOCBFOriginalScope.lean#L46)，加强版见[反例 50](#ce-50)。 |
 | <a id="ce-38"></a>[38](../Tests/Counterexamples/Unattained.lean#L174) | 闭输入域与非负上确界保证选择存在 | 非紧域上两种行的上确界都为零，均不取到。 |
 | <a id="ce-39"></a>[39](../Tests/Counterexamples/ACC.lean#L62) | 线性增益的两层初值保证输入盒内可行 | $(18.89,16)$ 处最大行值 $-0.076$。 |
 | <a id="ce-40"></a>[40](../Tests/Counterexamples/ACC.lean#L89) | 二次增益的两层初值保证输入盒内可行 | $(20.89,30)$ 处最大行值 $-1.656$。两个状态都不同于图 3.1 起点。 |
 | <a id="ce-41"></a>[41](../Tests/Counterexamples/Unicycle.lean#L57) | (3.14)、(3.20) 印刷行通过就能通过实际行 | 印刷值 $881/3125$，实际值 $-719/3125$。对应轨迹[净距至少为 1](../Tests/Counterexamples/Unicycle.lean#L158)。 |
-| <a id="ce-42"></a>[42](../Tests/Counterexamples/AuxiliaryBounds.lean#L251) | 物理输入严格在盒内足以初始化高阶辅助链 | 下界中间层初值失败，两侧末行通过仍越界。 |
+| <a id="ce-42"></a>[42](../Tests/Counterexamples/AuxiliaryBounds.lean#L251) | 物理输入严格在盒内足以初始化高阶辅助链 | 下界中间层初值失败，两侧末行通过仍越界。同一反馈的[正例](../Tests/AuxiliaryInitial.lean#L104)补齐全部初值。 |
 | <a id="ce-43"></a>[43](../Tests/Counterexamples/IntegralProjection.lean#L59) | 增广联合不变性自动覆盖全体原安全起点 | 有原安全起点不具备兼容增广初值。 |
 | <a id="ce-44"></a>[44](../Tests/Counterexamples/HeldHOCBF.lean#L126) | 每个采样点安全且最优足以保证段内安全 | 首段中点 $q=-1/6400$。该见证没有单独隔离采样效应。 |
 | <a id="ce-45"></a>[45](../Tests/Counterexamples/RobotObjective.lean#L62) | 冻结推力、变化率与段能量给出相同决策 | 另有[轨迹对照](../Tests/Counterexamples/RobotObjective.lean#L191)否定从逐点最优推出带终端代价的整段最优。 |
 | <a id="ce-46"></a>[46](../Tests/Counterexamples/HOCBFQP.lean#L23) | 增广主行可以替代辅助行 | $(0,2)$ 通过主行却违反辅助上界，软松弛无法修复。 |
 | <a id="ce-47"></a>[47](../Tests/Counterexamples/DirectChannels.lean#L55) | 通用重构和非零整行保证所有指定直达方向都保留 | [固定扩展](../Tests/Counterexamples/DirectChannels.lean#L35)的末级输入行为 $(1,0,1)$。一维直达决策下[任何扩展都无法同时提升两方向](../Tests/DirectChannels.lean#L18)。见[推导](Assumptions.md#dropped-direct-channel)。 |
 | <a id="ce-48"></a>[48](../Tests/Counterexamples/DirectCoefficient.lean#L75) | 余项独立于直达决策时，保留截距、改用原漂移系数必给出相同判定 | [系数](../Tests/Counterexamples/DirectCoefficient.lean#L43)为 $1$ 与 $3/2$，同一决策得到 $1/4$ 与 $-1/8$，两种[上确界](../Tests/Counterexamples/DirectCoefficient.lean#L110)在该点均为正无穷。 |
+| <a id="ce-49"></a>[49](../Tests/Counterexamples/HOCBFEscape.lean#L150) | 安全初值、处处合格的全局 Lipschitz 反馈和已有解的不变性足以保证全局安全解存在 | 每个逃逸前的[有限前缀](../Tests/Counterexamples/HOCBFEscape.lean#L121)均安全，但 $r'=1+r^2$ 使任意初值的[存在时长](../Tests/Counterexamples/HOCBFEscape.lean#L84)有严格上界。见[推导](Assumptions.md#finite-escape-49)。 |
+| <a id="ce-50"></a>[50](../Tests/Counterexamples/HOCBFAllSolutions.lean#L242) | 固定 Lipschitz 反馈沿所有合格起点解全程满足印刷式 (3.7) 就能保持交集 | 保留反例 37 的障碍、增益、输入盒和零反馈，只改漂移。[所有状态都通过](../Tests/Counterexamples/HOCBFAllSolutions.lean#L153)，但[一族半轴解](../Tests/Counterexamples/HOCBFAllSolutions.lean#L185)在同一时刻违反 $b\ge0$，含两层初值均严格为正的情形。见[推导](Assumptions.md#all-solutions-50)。 |
+| <a id="ce-51"></a>[51](../Tests/AuxiliaryBoundedness.lean#L121) | 高阶初值全部合格且物理盒与双侧末级约束全程满足，就能保证整个辅助状态有界 | [二阶系统](../Tests/Counterexamples/AuxiliaryUnbounded.lean#L32)中 $z=1+e^{-t}$、$w=t$。两侧各层均严格为正，物理量保持在 $[1,2]$，内部坐标无界。见[本例的充要条件](Assumptions.md#unbounded-51)。 |
+| <a id="ce-52"></a>[52](../Tests/Counterexamples/ZeroOrder.lean#L62) | 任意自然数阶的交集保持与末级形式行非负足以保证输出安全 | $m=0$ 时 $b=-1$ 而 $R_0=0$。[加强版](../Tests/Counterexamples/ZeroOrder.lean#L79)初始输出严格为正仍越界。两者都不满足正阶证书。 |
+| <a id="ce-53"></a>[53](../Tests/Counterexamples/AccumulatingSchedule.lean#L113) | 严格递增的无限时刻序列必然覆盖有限累积时刻，拼接值必然代表执行 | 时钟 $1-2^{-n}$ 的各有效闭段上状态恒为 1，$t=1$ 时可因段外延拓得到相反符号。未由此推出真实轨迹越界。 |
 
 <a id="update"></a>
 

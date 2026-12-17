@@ -161,4 +161,36 @@ theorem IsBookHOCBFWith.forwardInvariant_autonomous {c : E → ℝ}
   rw [h.chain.last s hs, iteratedTotalF_autonomous]
   rfl
 
+/-- Equation (3.7) along *every* solution starting in the intersection.
+There is no restriction to times when the solution is still inside.
+This condition makes no assertion that a solution exists. -/
+def SatisfiesBookInputsFrom (S : ControlAffineSystem E U) (b : ℝ × E → ℝ)
+    (α : ℕ → ℝ → ℝ) (m : ℕ) (a : ℝ) (k : ℝ × E → U) : Prop :=
+  ∀ x, IsSolutionFrom (S.closedLoop k) x a → x a ∈ S.hocbfRegion b α m a →
+    ∀ s ≥ a, k (s, x s) ∈ S.bookInputs b α m (s, x s)
+
+/-- Pointwise satisfaction on the entire state space includes the part
+of a trajectory after an exit from the intersection. -/
+theorem satisfiesBookInputsFrom_of_forall
+    (h : ∀ s ≥ a, ∀ z, k (s, z) ∈ S.bookInputs b α m (s, z)) :
+    S.SatisfiesBookInputsFrom b α m a k :=
+  fun _ _ _ s hs ↦ h s hs _
+
+/-- Locate a disagreement on the same solution, no later than the observed
+exit. In particular the comparison in `forwardInvariant_of_le` fails there. -/
+theorem IsBookHOCBFWith.exists_mismatch_of_exit (h : S.IsBookHOCBFWith b α m a)
+    (hsign : ∀ i < m, ∀ r < (0 : ℝ), α i r ≤ 0)
+    (hsel : S.SatisfiesBookInputsFrom b α m a k)
+    (hx : IsSolutionFrom (S.closedLoop k) x a) (ha : x a ∈ S.hocbfRegion b α m a)
+    (hd : a ≤ d) (hout : x d ∉ S.hocbfRegion b α m d) :
+    ∃ s ∈ Icc a d, S.hocbfPsi b α (m - 1) (s, x s) < 0 ∧
+      0 ≤ S.bookValue b α m (s, x s) (k (s, x s)) ∧
+      S.hocbfValue b α m (s, x s) (k (s, x s)) < 0 := by
+  by_contra hn
+  apply hout
+  refine h.chain.mem_on le_rfl (IsSolutionOn.mono (T := Ici a) hx Icc_subset_Ici_self)
+    ha (fun i hi _ _ ↦ hsign i hi _) ?_ d (right_mem_Icc.mpr hd)
+  intro s hs hneg
+  exact le_of_not_gt fun hv ↦ hn ⟨s, hs, hneg, (hsel x hx ha s hs.1).2, hv⟩
+
 end SafeAutonomyCBF.ControlAffineSystem

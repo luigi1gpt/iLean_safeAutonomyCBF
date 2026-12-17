@@ -2,14 +2,18 @@
 
 ## 未发布
 
-以 `v0.2.0` 为稳定基线，开发工作区累计新增 24 个专题模块、170 条公开定理与引理及 18 个编号反例。保留第 2 章的接口、工具链与版本标签。
+以 `v0.2.0` 为稳定基线，开发工作区累计新增 33 个专题模块、210 条公开定理与引理及 23 个编号反例。保留第 2 章的接口、工具链与版本标签。
 
 ### 第 3 章 · 只读审查与整改
 
 - 以 `763f844` 为基线完成[只读审查](docs/第3章_HOCBF理论库只读审查报告_763f844.pdf)，报告随 [PR #20](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/pull/20) 归档。新增[整改清单](docs/Chapter3Remediation.md)，与路线进度分别计数。
 - P1-01 建立[第 3 章原书覆盖表](docs/Chapter3Coverage.md)，登记 40 个编号对象，补充定理索引反查和[式 (3.19) 的量词核对](docs/Chapter3Coverage.md#quantifiers)。同步例 2.1 的现有证据。本项不新增 Lean 声明。
 - [P1-02](docs/Chapter3Remediation.md#p1-02) 为定义 3.5 增加[直达通道保留条件](ILeanSafeAutonomyCBF/HOCBF/DirectChannels.lean)，保留现有接口。登记 [IHOCBF-015 至 IHOCBF-021](docs/Chapter3Coverage.md#direct-channels)，该阶段结束时主库累计 316 条公开定理与引理。[反例 47](docs/Assumptions.md#dropped-direct-channel)区分固定扩展丢列、存在量词的反向推论和输入域限制。
-- [P1-03](docs/Chapter3Remediation.md#p1-03) 新增[二阶直达系数](ILeanSafeAutonomyCBF/HOCBF/DirectCoefficient.lean)的混合项公式、相等条件和独立余项判据。登记 [IHOCBF-022 至 IHOCBF-030](docs/Chapter3Coverage.md#direct-coefficient)。用[常系数正例](Tests/DirectCoefficient.lean)和[反例 48](Tests/Counterexamples/DirectCoefficient.lean)区分同一决策与上确界。三项 P1 全部完成，主库累计 325 条公开定理与引理。
+- [P1-03](docs/Chapter3Remediation.md#p1-03) 新增[二阶直达系数](ILeanSafeAutonomyCBF/HOCBF/DirectCoefficient.lean)的混合项公式、相等条件和独立余项判据。登记 [IHOCBF-022 至 IHOCBF-030](docs/Chapter3Coverage.md#direct-coefficient)。用[常系数正例](Tests/DirectCoefficient.lean)和[反例 48](Tests/Counterexamples/DirectCoefficient.lean)区分同一决策与上确界。三项 P1 完成时，主库累计 325 条公开定理与引理。
+- [P2-01](docs/Chapter3Remediation.md#p2-01-evidence) 在 `1d8f763` 基础上新增[指定初值的解、延拓和有限段联合保持](docs/Chapter3Coverage.md#continuation)，登记 DYN-013 至 DYN-018、INV-023 至 INV-028、IHOCBF-031 至 IHOCBF-032。证明[统一步长与 Lipschitz 充分条件](docs/Assumptions.md#continuation)，通过[反例 49](docs/Assumptions.md#finite-escape-49)及[完备正例](Examples/CompleteChain.lean)核对全局存在性的独立要求。
+- [P2-02](docs/Chapter3Remediation.md#p2-02-evidence) 保留反例 37，证明原模型无法覆盖所有合格起点解。新增[全称条件与两条公开定理](docs/Chapter3Coverage.md#book-inputs-from) HOCBF-038、HOCBF-039。[反例 50](docs/Assumptions.md#all-solutions-50)只改漂移，在全状态满足印刷式 (3.7) 的情况下验证一族解越界，同时核查沿解比较条件。
+- [P2-03](docs/Chapter3Remediation.md#p2-03-evidence) 区分物理盒保持、逐坐标有界和完整辅助状态有界。新增 [DYN-019 至 DYN-022、IHOCBF-033 至 IHOCBF-041](docs/Chapter3Coverage.md#auxiliary-boundedness)。对照[反例 42 的高阶初值正例](Tests/AuxiliaryInitial.lean#L104)与[反例 51](docs/Assumptions.md#unbounded-51)，给出配对线性增益下的闭盒连续重构条件和独立的次水平集判据。
+- [P2-04](docs/Chapter3Remediation.md#p2-04-evidence) 新增[正阶输出提取、时间覆盖判据与带覆盖的执行投影](docs/Chapter3Coverage.md#covered-projection)，登记 HOCBF-040 至 HOCBF-043、SD-025 至 SD-028 和 HSD-012 至 HSD-014。验证[零阶反例 52](docs/Assumptions.md#zero-order-52)、[有限时间累积反例 53](docs/Assumptions.md#accumulation-53)及[切换时刻的状态与输入](Tests/HeldProjection.lean#L45)。保留既有交集及投影接口。
 
 ### 第 3 章 · 第 3.5 节高阶 QP 与机器人控制
 

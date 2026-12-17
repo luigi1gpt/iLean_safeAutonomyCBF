@@ -4,11 +4,11 @@
 
 使用定理前，先对照这里的量词、输入集和解的时间域，再核对链接中的 Lean 声明。页码按[原书清单](BookMap.md)计，PDF 从封面起算。反例检验特定的弱化或推广，不能据此断言原书在所有解释下都有误。
 
-[式 (2.6) 与反例二十、二十一](#nagumo) · [式 (2.11) 的状态域与反例二十二、二十三](#state-domain) · [有限分段 OCP 与反例二十四](#piecewise) · [松弛估计的时间方向与反例二十五](#time-order) · [式 (2.9)–(2.10) 与反例二十六、二十七](#violation) · [输入极值与反例二十八、二十九](#attainment) · [逐点唯一性与反例三十](#jumping-feedback) · [相对阶与反例三十一至三十三](#relative-degree) · [HOBF、定理 3.1 与反例三十四至三十六](#hobf) · [HOCBF、定理 3.2 与反例三十七、三十八](#hocbf) · [ACC 比较证明](#acc) · [反例三十九、四十](#acc-feasibility) · [连续时间正例](#acc-trajectory) · [速度目标](#acc-tracking)
+[式 (2.6) 与反例二十、二十一](#nagumo) · [式 (2.11) 的状态域与反例二十二、二十三](#state-domain) · [有限分段 OCP 与反例二十四](#piecewise) · [松弛估计的时间方向与反例二十五](#time-order) · [式 (2.9)–(2.10) 与反例二十六、二十七](#violation) · [输入极值与反例二十八、二十九](#attainment) · [逐点唯一性与反例三十](#jumping-feedback) · [相对阶与反例三十一至三十三](#relative-degree) · [解存在与延拓](#continuation) · [有限时间逃逸与反例四十九](#finite-escape-49) · [HOBF、定理 3.1 与反例三十四至三十六](#hobf) · [HOCBF、定理 3.2 与反例三十七、三十八](#hocbf) · [所有合格起点解与反例五十](#all-solutions-50) · [ACC 比较证明](#acc) · [反例三十九、四十](#acc-feasibility) · [连续时间正例](#acc-trajectory) · [速度目标](#acc-tracking)
 
-[分通道相对阶和 iHOCBF](#ihocbf) · [反例四十一](#ihocbf-derivative) · [反例四十二](#ihocbf-box) · [定理 3.3 与反例四十三](#ihocbf-lift) · [指定直达通道](#direct-channels) · [反例四十七](#dropped-direct-channel) · [二阶直达系数与反例四十八](#direct-coefficient)
+[分通道相对阶和 iHOCBF](#ihocbf) · [反例四十一](#ihocbf-derivative) · [反例四十二](#ihocbf-box) · [辅助状态有界性](#auxiliary-boundedness) · [反例五十一](#unbounded-51) · [定理 3.3 与反例四十三](#ihocbf-lift) · [指定直达通道](#direct-channels) · [反例四十七](#dropped-direct-channel) · [二阶直达系数与反例四十八](#direct-coefficient)
 
-[高阶 QP 与机器人](#hocbf-qp) · [反例四十四 · 采样](#held-hocbf) · [反例四十五 · 代价](#robot-objective) · [反例四十六 · 辅助行](#auxiliary-qp)
+[高阶 QP 与机器人](#hocbf-qp) · [正阶输出与执行投影](#covered-projection) · [反例五十二](#zero-order-52) · [反例五十三](#accumulation-53) · [反例四十四 · 采样](#held-hocbf) · [反例四十五 · 代价](#robot-objective) · [反例四十六 · 辅助行](#auxiliary-qp)
 
 ## 定义与项目约定
 
@@ -907,6 +907,71 @@ $$
 
 保留单积分器 $\dot x=u$、$b(x)=x$，把允许输入集改为 $\{0\}$。因为 $L_g b=1$，[结构相对阶仍为一](../Tests/Counterexamples/RestrictedInputs.lean#L18)。在整个输入空间中可以用 $0$ 和 $1$ 得到不同导数，而允许输入只有 $0$。[Lean 证明](../Tests/Counterexamples/RestrictedInputs.lean#L25)在每个状态都找不到两个允许输入使该式取不同值。若要论证实际控制能力，应另外检查允许输入集。
 
+<a id="continuation"></a>
+
+## 定理 3.1–3.3 · 有限段保持、半轴解与延拓
+
+给定完整闭环场 $F$、时变交集 $C(t)$ 和初值 $z\in C(a)$。先按[三条定理的适用条件](Chapter3Coverage.md#continuation)检查初值、比较条件和实际末级约束，再按所需结论选择时间域。
+
+| 要回答的问题 | 量词与证据 |
+| --- | --- |
+| 一段已有解是否保持交集？ | [`IsTimeVaryingInvariantOn F C a d`](../ILeanSafeAutonomyCBF/Invariance/SafeExistence.lean#L24) 对每条 $[a,d]$ 上从交集出发的解给出整段保持。这里取 $a\le d$。 |
+| 已经定义在整个 $[a,\infty)$ 的解是否安全？ | `IsTimeVaryingInvariantFrom F C a` 对所有这样的解给出条件结论。若一条半轴解也没有，全称命题仍成立。每段保持可推出该命题，逆向要另查延拓，见[反例十六](../Tests/Interval.lean)。 |
+| 能从指定状态安全运行到任意未来时刻吗？ | [`HasSolutionFrom F a z`](../ILeanSafeAutonomyCBF/Dynamics/Continuation.lean#L27) 要求存在一条解覆盖整个半轴且 $x(a)=z$。与半轴不变性和 $z\in C(a)$ 合用，可得[该初值的全局安全解](TheoremIndex.md#inv-025)。 |
+| 所有状态都允许重启吗？ | [`IsForwardCompleteFrom F a`](../ILeanSafeAutonomyCBF/Dynamics/Continuation.lean#L31) 在固定 $a$ 对每个状态提供至少一条半轴解。对时变场应用于任意重启时刻 $d$ 时，需在对应的 $d$ 建立它。 |
+
+### 怎样保留给定的有限段
+
+设 $x$ 已在闭区间 $[a,d]$ 上解同一方程，$a\le d$。[延拓充要条件](TheoremIndex.md#dyn-016)为
+
+$$
+\exists y\ \text{解于 }[a,\infty),\quad y|_{[a,d]}=x|_{[a,d]}
+\quad\Longleftrightarrow\quad
+\exists w\ \text{解于 }[d,\infty),\quad w(d)=x(d).
+$$
+
+正向把 $y$ 限制到 $[d,\infty)$。反向在 $d$ 拼接 $x,w$，两侧的相对导数在接点都等于 $F(d,x(d))$。证明不要求解唯一，包含 $a=d$。若只从 $x(a)$ 重新找一条解，在没有唯一性或其他相容性条件时，无法保证保留原段。加入半轴不变性和安全初值后，[安全延拓](TheoremIndex.md#inv-026)同时返回 `EqOn` 和全程成员关系。
+
+若要由半轴不变性反推所有有限段的保持，只需给每条安全起点解提供实际终点的重启见证。此处不能预设待证的终点安全。更强的[充分条件](TheoremIndex.md#inv-028)是在每个 $d\ge a$ 对所有状态都有半轴解。
+
+### 如何建立存在性
+
+1. [统一步长](TheoremIndex.md#dyn-017)。若有共同的 $\delta>0$，使所有 $t\ge a$ 和所有状态都能解到 $t+\delta$，就从每段的实际终点继续选择下一段，逐次拼接并保留全部旧值。$a+n\delta$ 无上界，因此各段给出同一条半轴解。这里不需要唯一性，也没有交换“每个终点都存在一条解”和“存在同一条解覆盖所有终点”的量词。
+2. [统一全局 Lipschitz 界](TheoremIndex.md#dyn-018)。在完备实赋范空间中，若整个 $F(t,\cdot)$ 对所有 $t\ge a$ 共用全局常数 $K$，且每个固定 $z$ 的 $F(\cdot,z)$ 在半轴上连续，取 $\delta=1/(K+1)$。在 $[t,t+\delta]$ 上令 $R=1+\max_s\lVert F(s,z)\rVert$，则以 $z$ 为中心、半径 $R$ 的闭球内有 $\lVert F(s,y)\rVert\le(K+1)R$。Mathlib 的 Picard–Lindelöf 定理给出该步长的解。半径可随时刻与状态改变，无需时间方向的一致有界性，见[$x'=t$ 测试](../Tests/Continuation.lean#L36)。
+
+以上都是充分条件。只要求反馈光滑，或只检验受约束坐标，仍可能发生有限时间逃逸。
+
+<a id="finite-escape-49"></a>
+
+### 反例四十九 · 高阶约束处处满足，完整状态仍会有限时间逃逸
+
+取[控制仿射系统](../Examples/EscapeChain.lean#L26)和初值
+
+$$
+q'=v,\qquad v'=u,\qquad r'=1+r^2,\qquad
+u=-q-2v\in\mathbb R,\qquad (q,v,r)(0)=(1,0,0).
+$$
+
+**安全性。** 取 $b=q$，两级增益都取恒等函数。第一层 $\psi_1=v+q$，安全交集为 $q\ge0,\ v+q\ge0$。初始两层的值均为 $1$。实际末级行 $R_2=u+2v+q$ 在代入反馈后处处为零。[完整证书](../Examples/EscapeChain.lean#L140)和[有限段证明](../Examples/EscapeChain.lean#L143)保证从该交集出发的任意已有闭区间解保持交集。反馈和闭环场均[光滑](../Examples/EscapeChain.lean#L151)。反馈 $k$ 作为时间与状态的联合函数还满足[全局 Lipschitz 条件](../Tests/Counterexamples/HOCBFEscape.lean#L142)。固定 $q,v$，比较 $r=0$ 和 $r=R>0$ 两个状态。状态距离为 $R$，第三个速度分量的差为 $R^2$，故完整闭环场没有全局状态 Lipschitz 界。
+
+**确有安全前缀。** 在 $0\le t<\pi/2$，一条[显式解](../Tests/Counterexamples/HOCBFEscape.lean#L103)为
+
+$$
+q(t)=(1+t)e^{-t},\qquad v(t)=-te^{-t},\qquad r(t)=\tan t.
+$$
+
+此时 $q(t)>0$ 且 $\psi_1(t)=e^{-t}>0$，[两层始终严格为正](../Tests/Counterexamples/HOCBFEscape.lean#L133)。每个 $0\le d<\pi/2$ 都有[安全的闭区间解](../Tests/Counterexamples/HOCBFEscape.lean#L121)，同时 $r(t)$ 在 $t\uparrow\pi/2$ 时[趋于正无穷](../Tests/Counterexamples/HOCBFEscape.lean#L118)。
+
+**排除其他可能的解。** 对任意初始时刻 $a$、状态 $z=(q_0,v_0,r_0)$ 及任意 $[a,d]$ 上的解，链式法则给出 $(\arctan r)'=1$。用中值定理得到[端点恒等式](../Tests/Counterexamples/HOCBFEscape.lean#L59)
+
+$$
+d-a=\arctan r(d)-\arctan r_0<\frac{\pi}{2}-\arctan r_0.
+$$
+
+反过来，令 $s=t-a,\ c=q_0+v_0$。严格不等式成立时，$((q_0+cs)e^{-s},(v_0-cs)e^{-s},\tan(\arctan r_0+s))$ 给出所需解。因此对 $d\ge a$，这个严格界是[闭区间解存在的充要条件](../Tests/Counterexamples/HOCBFEscape.lean#L84)。指定初值下，连 $[0,\pi/2]$ 上的解也[不存在](../Tests/Counterexamples/HOCBFEscape.lean#L127)。任一逃逸前的前缀可以再向右延长一小段，却[无法延至整个半轴](../Tests/Counterexamples/HOCBFEscape.lean#L162)。
+
+**判定与对照。** [反例 49](../Tests/Counterexamples/HOCBFEscape.lean#L150)否定从不变性、安全初值和处处合格的反馈直接推出全局安全解存在的推断。它与定理 3.1–3.3 关于已有解的条件结论一致。此例中半轴不变性因无半轴解而成立，有限段保持则有实际轨迹作证。只将第三式改为 $r'=0$，[前两个分量与反馈保持不变](../Examples/CompleteChain.lean#L27)。新闭环是有界线性映射，满足统一全局 Lipschitz 条件。Lean 验证了[任意起始时刻和状态的前向完备性](../Examples/CompleteChain.lean#L33)、[同一安全初值的半轴解及保留整段的安全延拓](../Tests/Continuation.lean#L16)。
+
 <a id="hobf"></a>
 
 ## 定义 3.2 与定理 3.1 · 从递推到时变交集不变性
@@ -1033,7 +1098,7 @@ $$
 
 ## 定义 3.3 与定理 3.2 · 时变 HOCBF 的展开与沿解条件
 
-**结论。** 把式 (3.6) 中的 $L_f$ 理解为固定时间的空间 Lie 导数时，即使式 (3.7) 沿整条轨迹成立，定理 3.2 的交集不变性仍可能失败。[反例三十七](#hocbf-exit)中输入集紧、控制恒为零、两个增益都是恒等函数，失效源于式 (3.6) 的时间混合项。若用沿解全导数递推得到的约束，可以证明[一般阶的条件版定理 3.2](#hocbf-invariance)。
+**结论。** 把式 (3.6) 中的 $L_f$ 理解为固定时间的空间 Lie 导数时，即使式 (3.7) 沿整条轨迹成立，定理 3.2 的交集不变性仍可能失败。[反例三十七](#hocbf-exit)中输入集紧、控制恒为零、两个增益都是恒等函数，失效源于式 (3.6) 的时间混合项。[反例五十](#all-solutions-50)进一步覆盖所有合格起点解。若用沿解全导数递推得到的约束，可以证明[一般阶的条件版定理 3.2](#hocbf-invariance)。
 
 ### 一、定义 3.3 的共同假设
 
@@ -1107,7 +1172,7 @@ $$
 
 ### 三、定理 3.2 的证明范围
 
-原书要求 Lipschitz 控制器沿 $x(t)$ 在每个 $t\ge a$ 满足式 (3.7)。该要求已经覆盖整条轨迹。[反例三十七](#hocbf-exit)即使按这个量词检查也成立。因此对一般时变障碍函数，首先应核对控制器究竟约束了 $P_m$ 还是 $R_m$。
+原书要求 Lipschitz 控制器沿 $x(t)$ 在每个 $t\ge a$ 满足式 (3.7)。该要求已经覆盖整条轨迹。[反例三十七](#hocbf-exit)验证一条越界解在每个未来时刻通过。加强为固定反馈对所有合格起点解均通过时，见[反例五十](#all-solutions-50)。因此对一般时变障碍函数，首先应核对控制器究竟约束了 $P_m$ 还是 $R_m$。
 
 取给定反馈 $k(t,z)$，令 $u(t)=k(t,x(t))$。仅依赖时间的控制信号可以忽略参数 $z$。对已有闭环解令 $y_i(t)=\psi_i(t,x(t))$。由[沿解链式法则](../ILeanSafeAutonomyCBF/HOCBF/ForwardInvariance.lean#L31)和输入系数条件，
 
@@ -1173,7 +1238,91 @@ $$
 | $2$ | $0$ | $-1$ | 已离开交集，原始输出达到零。 |
 | $3$ | $-1$ | $-2$ | 原始安全约束也已失效。 |
 
-[完整反例](../Tests/Counterexamples/HOCBF.lean#L391)否定的是将 $L_f$ 限于状态变量、按式面分别计算纯导数时的定理 3.2。若将控制约束明确解释为沿解递推，或定义其他已经包含混合项的算子，须重新核对等式。此例没有满足修正后的输入条件，不能反驳修正定理。与[反例三十四](#hobf-exit)相比，这里的末级递推值在交集内就已经可以严格为负。
+[完整反例](../Tests/Counterexamples/HOCBF.lean#L391)否定了对一条给定解按式面分别计算纯导数就能保证安全的推断。此处 $L_f$ 只对状态变量求导。若将控制约束明确解释为沿解递推，或定义其他已经包含混合项的算子，须重新核对等式。此例没有满足修正后的输入条件，不能反驳修正定理。与[反例三十四](#hobf-exit)相比，这里的末级递推值在交集内就已经可以严格为负。
+
+<a id="all-solutions-50"></a>
+
+### 反例五十 · 所有合格起点解均满足式 (3.7)，仍有解越界
+
+**先区分量词。** 设 $C(t)$ 是高阶安全交集，$K_P(t,z)$ 是按印刷式 (3.7) 得到的输入集。在原书印刷第 21–22 页（PDF 第 38–39 页），定义 3.3 检查交集内每个状态处的上确界，定理 3.2 沿 $x(t)$ 对每个未来时刻提出输入要求。为检验更强的解释，固定同一反馈 $k$，考虑[所有合格起点解上的条件](../ILeanSafeAutonomyCBF/HOCBF/ForwardInvariance.lean#L167)
+
+$$
+\forall x,\quad
+\bigl[x\text{ 是从 }a\text{ 开始的半轴解}\ \land\ x(a)\in C(a)\bigr]
+\ \Longrightarrow\
+\forall t\ge a,\quad k(t,x(t))\in K_P(t,x(t)).
+$$
+
+这里未在右侧添加 $x(t)\in C(t)$ 作为前提。即使某条解已经离开交集，也继续检查该解。解存在性由[前向完备性](#continuation)单独保证。
+
+#### 原模型为什么无法直接加强
+
+[反例三十七](#hocbf-exit)保留原声明。其零反馈在交集内处处合格，且在指定解 $(-t,-1)$ 上全程合格。对同一双积分器另取 $(q_0,v_0)=(1,-4)$，得到[半轴解](../Tests/Counterexamples/HOCBFOriginalScope.lean#L20) $(1-4t,-4)$，初始 $(b,\psi_1)=(3,0)$。代入原模型的印刷式，
+
+$$
+P_2(t,q,v,u)=e^t(u+4q+4t+4+2v)-t,\qquad
+P_2(t,1-4t,-4,0)=-12te^t-t<0\quad(t>0).
+$$
+
+这就[否定了原模型的全称条件](../Tests/Counterexamples/HOCBFOriginalScope.lean#L46)。将速度改为 $-3$，两层初值变为 $(3,1)$，在 $t=1$ 仍有 $P_2=-6e-1<0$，见[严格初值对照](../Tests/Counterexamples/HOCBFOriginalScope.lean#L57)。
+
+#### 只改变漂移，保留原障碍与控制器
+
+按[初审报告](第3章_HOCBF理论库只读审查报告_763f844.pdf)第 12 页取
+
+$$
+q'=v,\qquad v'=-4q-2v-4+u,\qquad U=[-1,1],\qquad k(t,q,v)=0,
+$$
+
+$$
+b(t,q,v)=e^t(q+t)+2-t,\qquad \alpha_1=\alpha_2=\mathrm{id}.
+$$
+
+[新系统](../Tests/Counterexamples/HOCBFAllSolutions.lean#L38)直接复用原模型的控制通道和输入盒。反馈的 Lipschitz 常数为零，闭环是仿射场，应用 P2-01 的充分条件得到[任意初始时刻的前向完备性](../Tests/Counterexamples/HOCBFAllSolutions.lean#L46)。改变加速度不影响 $b$ 或 $\psi_1=e^t(2q+2t+1+v)+1-t$，故[交集逐时相同](../Tests/Counterexamples/HOCBFAllSolutions.lean#L68)。相对阶仍为二，末级输入系数为 $e^t>0$。
+
+加速度变化使原来 $P_2$ 中的状态项抵消。[印刷展开](../Tests/Counterexamples/HOCBFAllSolutions.lean#L127)与[实际递推](../Tests/Counterexamples/HOCBFAllSolutions.lean#L138)分别给出
+
+$$
+P_2=e^t(4t+u)-t,\qquad R_2=P_2+2e^t v.
+$$
+
+差项来自 $\partial_t(L_f b)$ 和 $L_f(\partial_t b)$，两项各为 $e^t v$。对 $t\ge0$，$e^t\ge1$，所以
+
+$$
+P_2(t,q,v,0)=t(4e^t-1)\ge3t\ge0.
+$$
+
+这个下界适用于**所有状态**，$t>0$ 时严格为正。因 $0\in U$，[印刷版证书](../Tests/Counterexamples/HOCBFAllSolutions.lean#L160)与[全称条件](../Tests/Counterexamples/HOCBFAllSolutions.lean#L157)均成立。证明没有假设轨迹会留在交集内。
+
+#### 一族解在同一时刻越界
+
+取 $3\le c\le4$，初值 $(q_0,v_0)=(3,-4-c)$，初始两层为 $(5,4-c)$。令 $\omega=\sqrt3$，[显式半轴解](../Tests/Counterexamples/HOCBFOrbit.lean#L46)的第一分量满足
+
+$$
+q_c(t)+1=e^{-t}\left(4\cos(\omega t)-\frac{c}{\omega}\sin(\omega t)\right),
+\qquad v_c(t)=q'_c(t).
+$$
+
+取 $\tau=\pi/(2\sqrt3)\in(0,1)$，此时余弦为零，正弦为一。由于 $\tau-1<0$ 且 $e^\tau\ge1$，有
+
+$$
+b(\tau,q_c(\tau),v_c(\tau))
+=e^\tau(\tau-1)-\frac{c}{\sqrt3}+2-\tau
+\le1-\frac{c}{\sqrt3}<0.
+$$
+
+[整族解的结论](../Tests/Counterexamples/HOCBFAllSolutions.lean#L185)同时覆盖下表两种初值。$\tau$ 是确证越界的时刻，证明不要求它是首次越界时刻。
+
+| 见证 | $(q_0,v_0)$ | $(b_0,\psi_1(0))$ | $P_2(0)$ | $R_2(0)$ | $b(\tau)$ |
+| --- | --- | --- | ---: | ---: | --- |
+| [报告候选](../Tests/Counterexamples/HOCBFOrbit.lean#L90) | $(3,-8)$ | $(5,0)$ | 0 | $-16$ | $<0$ |
+| [严格正初值](../Tests/Counterexamples/HOCBFOrbit.lean#L100) | $(3,-7)$ | $(5,1)$ | 0 | $-14$ | $<0$ |
+
+#### 与修正版定理的关系
+
+[反例五十](../Tests/Counterexamples/HOCBFAllSolutions.lean#L242)排除了仅加强轨迹量词就能恢复安全保证的解释。严格正初值处有 $R_2(0,u)=u-14\le-13$，所以相同增益下[递推版证书不成立](../Tests/Counterexamples/HOCBFAllSolutions.lean#L214)。[HOCBF-033](TheoremIndex.md#hocbf-033) 所要求的 $P_m\le R_m$ 在起点也已经[失效](../Tests/Counterexamples/HOCBFAllSolutions.lean#L203)。原有全导数定理、沿解比较充分条件和自治输出版本均保留。
+
+一般地，在印刷版证书、增益负侧保号和全称条件下，如果一条合格解在 $d$ 时越界，[HOCBF-039](TheoremIndex.md#hocbf-039) 保证沿同一解存在 $s\in[a,d]$，使 $\psi_{m-1}<0$ 且 $R_m<0\le P_m$。否则，最后受约束层每次为负时递推值都非负，有限段比较将推出 $x(d)\in C(d)$，产生矛盾。本例初始 $\psi_1\ge0$，故该 $s$ 必为正，由 $P_2\ge3s$ 得到更强的[严格分歧 $R_2<0<P_2$](../Tests/Counterexamples/HOCBFAllSolutions.lean#L224)。
 
 <a id="hocbf-unattained"></a>
 
@@ -1477,7 +1626,98 @@ $$
 
 对二阶辅助系统 $\ddot z=\nu$，取原输入区间 $[0,2]$，两侧均用单位增益。选取 $\nu=-2\dot z-z$，得到半轴解 $z=(1-2t)e^{-t}$。起点 $z(0)=1$ 严格在界内，$\dot z(0)=-3$，下界中间层为 $-2$，上界中间层为 $4$。两个末级值始终为 $0$ 和 $2$，但 $z(1)=-e^{-1}<0$。
 
-[反例四十二](../Tests/Counterexamples/AuxiliaryBounds.lean#L251)同时验证两侧链、反馈的连续可微性、实际解和全程约束。它否定了“原输入严格在界内即可任意初始化其余辅助坐标”的一般读法。对每一阶链补齐初值是本库的充分条件。[一阶辅助通道](TheoremIndex.md#ihocbf-002)才可直接把辅助初始交集化为输入盒。保持闭区间不代表其余辅助坐标全部严格有界。
+[反例四十二](../Tests/Counterexamples/AuxiliaryBounds.lean#L251)同时验证两侧链、反馈的连续可微性、实际解和全程约束。它否定了“原输入严格在界内即可任意初始化其余辅助坐标”的一般读法。对每一阶链补齐初值是本库的充分条件。当各通道均为一阶时，[IHOCBF-002](TheoremIndex.md#ihocbf-002)直接给出辅助初始交集与物理盒相等。更高阶的情形还要检查中间层。
+
+<a id="auxiliary-boundedness"></a>
+
+### 式 (3.15)、(3.17)–(3.19) · 高阶初值与完整辅助状态的界
+
+原书印刷第 25–27 页（PDF 第 42–44 页）把第 $j$ 个辅助块的第一坐标作为物理控制输入。记整个辅助状态为 $y(t)$，物理坐标为 $p_j(y(t))$。原书第 26 页在式 (3.18) 后讨论辅助状态有界性。引用时需要说明要界定哪些量。
+
+| 要证明的结论 | 时间与坐标的量词 | Lean 接口 |
+| --- | --- | --- |
+| 物理盒保持 | $\forall t\ge a,\ \forall j,\ l_j\le p_j(y(t))\le h_j$ | [`HasChains.bounds`](TheoremIndex.md#ihocbf-004) |
+| 各物理坐标有界 | $\forall j,\ \exists M_j,\ \forall t\ge a,\ \lvert p_j(y(t))\rvert\le M_j$ | [`CoordinatesBoundedFrom`](../ILeanSafeAutonomyCBF/HOCBF/AuxiliaryBoundedness.lean#L32) |
+| 完整辅助状态有界 | $\exists M,\ \forall t\ge a,\ \lVert y(t)\rVert\le M$ | [`IsStateBoundedFrom`](../ILeanSafeAutonomyCBF/Dynamics/Boundedness.lean#L25) |
+
+固定物理盒给出逐坐标界，可取 $M_j=\max(\lvert l_j\rvert,\lvert h_j\rvert)$。这里的上界允许依赖初值和所研究的轨迹。闭区间约束允许等号，若主张始终与边界保持正距离，还需要额外证明。上述命题都针对给定的半轴轨迹。[解存在性](#continuation)另行验证。
+
+#### 高阶初值正例与反例 42 对照
+
+保留反例 42 的 $z'=w$、$w'=\nu$、$\nu=-2w-z$、物理区间 $[0,2]$ 和两侧单位增益。下侧两个受约束层为 $z,z+w$，上侧为 $2-z,2-z-w$。因此[初始交集的精确条件](../Tests/AuxiliaryInitial.lean#L57)为
+
+$$
+0\le z_0\le2,\qquad -z_0\le w_0\le 2-z_0.
+$$
+
+这是加入双侧初始交集的充要条件。它作为安全性证明的初值假设使用，未声称所有安全轨迹都必须从该交集出发。对任意初值，令 $d=z_0+w_0$，[显式解](../Tests/AuxiliaryInitial.lean#L21)为
+
+$$
+z(t)=(z_0+dt)e^{-t},\qquad w(t)=(w_0-dt)e^{-t}.
+$$
+
+| 初值 | 下侧 $(\psi_0,\psi_1)$ | 上侧 $(\psi_0,\psi_1)$ | 末级值 | 结果 |
+| --- | --- | --- | --- | --- |
+| [反例 42](../Tests/Counterexamples/AuxiliaryBounds.lean#L251) $(1,-3)$ | $(1,-2)$ | $(1,4)$ | $(0,2)$ | $z(1)=-1/e<0$ |
+| [补齐初值](../Tests/AuxiliaryInitial.lean#L104) $(1,0)$ | $(1,1)$ | $(1,1)$ | $(0,2)$ | 整段保持 $0\le z\le2$，且 $\lVert(z,w)\rVert_\infty\le2$ |
+
+第二行只改初始速度。事实上，已有[双侧保持定理](TheoremIndex.md#ihocbf-003)对全部合格初值给出 $z,z+w\in[0,2]$。两者相减得 $-2\le w\le2$，于是得到[完整状态的显式界](../Tests/AuxiliaryInitial.lean#L79)。此处 Lean 的实数乘积空间使用最大范数。
+
+#### 两种保证完整状态有界的充分条件
+
+**条件一，能从受约束层的闭盒连续重构完整状态。** 第 $j$ 个通道的阶数为 $m_j$。在生成受约束层的步骤 $i+1<m_j$ 中，若上下两侧使用同一斜率的线性增益 $r\mapsto c_{j,i}r$，令
+
+$$
+D_{j,0}=h_j-l_j,\qquad D_{j,i+1}=c_{j,i}D_{j,i}.
+$$
+
+第零层上下余量的和等于 $D_{j,0}$。若第 $i$ 层之和等于常数 $D_{j,i}$，两侧导数相消，两个增益项之和为 $c_{j,i}D_{j,i}$。由[逐层恒等式](TheoremIndex.md#ihocbf-035)得到 $\psi^+_{j,i}=D_{j,i}-\psi^-_{j,i}$。因此[双侧交集](TheoremIndex.md#ihocbf-036)恰好要求下侧各受约束层组成的向量 $L(t,y)$ 落在
+
+$$
+K=\prod_j\prod_{0\le i<m_j}[0,D_{j,i}]
+$$
+
+内。这里不对生成末级控制行的最后一个增益增加配对要求。若存在同一个映射 $R$，在整个 $K$ 上连续，并对所有 $t\ge a$ 及交集内的 $y$ 满足 $R(L(t,y))=y$，则状态始终在紧集 $R(K)$ 中，从而[完整状态有界](TheoremIndex.md#ihocbf-039)。双积分器中 $L=(z,z+w)$，可取[线性重构](../Tests/AuxiliaryBoundedness.lean#L32) $R(r_0,r_1)=(r_0,r_1-r_0)$。该条件充分，未要求所有有界系统都具有这样的逆映射。
+
+**条件二，独立构造有界次水平集。** 若某个 $V$ 满足 $V(y(a))\le c$，集合 $\{y:V(y)\le c\}$ 在完整状态空间中有界，且 $V\circ y$ 沿半轴可微，在 $V(y(t))>c$ 时导数非正，则对 $c-V(y(t))$ 作标量比较即可得到[次水平集保持](TheoremIndex.md#dyn-021)和[状态有界](TheoremIndex.md#dyn-022)。该判据允许次水平集内的函数值上升。
+
+例如，反例 42 的闭环有 $V=z^2+w^2$、$\dot V=-4w^2\le0$。所以从任意初值出发的已有半轴解均有界，但其中一条仍会越过物理下界，见[能量证明及越界对照](../Tests/StateBoundedness.lean#L45)。这也说明完整状态范数有界不保证给定物理盒保持。
+
+<a id="unbounded-51"></a>
+
+### 反例五十一 · 高阶初值与两侧约束全程合格，内部状态仍无界
+
+按[初审报告](第3章_HOCBF理论库只读审查报告_763f844.pdf)第 19 页取[二阶辅助系统](../Tests/Counterexamples/AuxiliaryUnbounded.lean#L32)
+
+$$
+\dot z=-e^{-w},\qquad \dot w=1+\nu,\qquad
+(z(0),w(0))=(2,0),\qquad \nu=0.
+$$
+
+物理坐标是 $z$，上下限为 $0,3$。为核查紧输入集下的结论，取辅助输入 $\nu\in[-1,1]$。零反馈连续可微，闭环[前向完备](../Tests/Counterexamples/AuxiliaryUnbounded.lean#L277)。在 $t\ge0$ 上，[显式解](../Tests/Counterexamples/AuxiliaryUnbounded.lean#L269)为 $z(t)=1+e^{-t},\ w(t)=t$。
+
+取两侧单位增益，记 $r=e^{-w}$。两侧的输入系数为 $r$ 和 $-r$，在每个有限状态均非零。[两条链](../Tests/Counterexamples/AuxiliaryUnbounded.lean#L184)均为二阶。下表中的末级行为实际递推值，本例的自治输出还满足[印刷行与递推行相等](../Tests/Counterexamples/AuxiliaryUnbounded.lean#L148)。
+
+| 约束 | 初值 $(\psi_0,\psi_1)$ | 第一层 | 末级行 | 沿显式解的末级值 |
+| --- | --- | --- | --- | ---: |
+| 下侧 $z$ | $(2,1)$ | $z-r$ | $z-r+r\nu$ | 1 |
+| 上侧 $3-z$ | $(1,2)$ | $3-z+r$ | $3-z+r-r\nu$ | 2 |
+
+两侧全部初值严格为正。同一个零反馈在[交集内每个状态](../Tests/Counterexamples/AuxiliaryUnbounded.lean#L204)均可用。沿给定解，两侧物理余量均落在 $[1,2]$，下侧的第一层和末级值均恒为 1，上侧的第一层和末级值均恒为 2。因 $w(t)=t\to+\infty$，完整辅助状态没有统一范数界。[反例 51](../Tests/AuxiliaryBoundedness.lean#L121)排除了仅由物理盒、双侧完整初值和末级控制约束推断整个辅助状态有界的读法。
+
+**为什么逐点可逆仍然不够。** 本例下侧两层为 $L_0=z,\ L_1=z-e^{-w}$，所以在每个有限状态都可[逐点恢复](../Tests/AuxiliaryBoundedness.lean#L66) $w=-\log(L_0-L_1)$。沿解有 $(L_0,L_1)\to(1,1)$，恢复公式在极限处无法连续延伸。Lean 已证明[不存在满足条件一的连续重构](../Tests/AuxiliaryBoundedness.lean#L84)。
+
+**这个模型中的充要条件。** 对始终处于双侧交集内的轨迹，Lean 证明了[精确判据](../Tests/AuxiliaryBoundedness.lean#L91)
+
+$$
+\sup_{t\ge a}\lVert(z(t),w(t))\rVert_\infty<\infty
+\quad\Longleftrightarrow\quad
+\exists\delta>0,\ \forall t\ge a,\quad e^{-w(t)}\ge\delta.
+$$
+
+若范数界为 $M$，可取 $\delta=e^{-M}$。反向由 $z-e^{-w}\ge0$ 及 $z\le3$ 得 $1-w\le e^{-w}\le3$，再由统一正下界得 $-2\le w\le-\log\delta$。反例中 $e^{-t}$ 在每个有限时刻为正，却[没有统一正下界](../Tests/AuxiliaryBoundedness.lean#L114)。这个充要条件使用了本例特定的指数关系，不推广为一般辅助系统的判据。
+
+**定理 3.3 的引用范围。** 定义 3.5 与式 (3.19) 的主约束不替代辅助初值或内部有界性证明。[IHOCBF-040](TheoremIndex.md#ihocbf-040) 在联合初值和实际联合选择下给出物理坐标界。加入配对线性增益及闭盒连续重构后，[IHOCBF-041](TheoremIndex.md#ihocbf-041) 保证同一条增广解的辅助部分有界，见[一阶辅助通道验证](../Tests/AuxiliaryBoundedness.lean#L142)。两者均未推断原系统状态范数有界。反例 51 检验式 (3.18) 后的有界性表述，不否定定理 3.3 的条件式联合保持结论。
 
 <a id="ihocbf-lift"></a>
 
@@ -1542,6 +1782,63 @@ $$
 **优化结论的适用范围。** 固定域有有限仿射表示、附加行有限且输入代价二次时，可以使用[有限 QP 判据](TheoremIndex.md#hqp-013)。凸域给出可行集凸性。硬输入集非空紧、输入代价连续时，可以先对每个输入取 $d=\max(0,\text{残差})$，再在紧集上[取得最小值](TheoremIndex.md#hqp-017)。若固定域上输入代价严格凸且罚权为正，则[完整决策唯一](TheoremIndex.md#hqp-021)。这些结论不保证反馈正则性或未来的可行性。
 
 **转向为什么可能为零。** 在当前角速度合法、软行与 $w$ 无关、固定第二分量时非零转向严格增费的条件下，把 $w$ 改为零仍可行且能降低代价，故[普通最优决策必取零转向](../Examples/RobotSteering.lean#L51)。增广问题还可加上 $vK=0$ 得到同样结论。去掉软行条件，给定 $w+d\ge0.2$ 并最小化决策两分量与松弛量的平方和，两套 QP 在书中起点都有[唯一最优决策](../Tests/Robot.lean#L113) $(0.1,0,0.1)$。这条人为指定的软行只检验逻辑推断。普通障碍行不含 $w$，本身无法推出图中全程零转向或无法到达。
+
+<a id="covered-projection"></a>
+
+### 正阶输出、活动段与执行投影
+
+[审查报告](第3章_HOCBF理论库只读审查报告_763f844.pdf)第 13、24 页提出两个独立问题。一个涉及由高阶交集能读出什么，另一个涉及拼接函数何时代表实际执行。下面的采样时钟与投影结果是本项目对第 3 章的补充，原书中仿真采用的固定步长只用于说明采样背景。
+
+**交集中的输出条件。** 记式 (3.3)–(3.4) 中前 $m$ 层的交集为
+
+$$
+\mathcal C_m(t)=\{x:\forall i\in\mathbb N,\ i<m\ \Rightarrow\ \psi_i(t,x)\ge0\}.
+$$
+
+这里 $\mathcal C_m$ 表示整个交集，与原书单独的第 $m$ 个集合 $C_m$ 区分。只要 $0<m$，就能取 $i=0$ 得到 $b(t,x)=\psi_0(t,x)\ge0$。[逐点结论](TheoremIndex.md#hocbf-041)可用于[任意时间集上的成员证明](TheoremIndex.md#hocbf-042)。给定交集从 $a$ 起不变、半轴解和全部初始条件，[半轴推论](TheoremIndex.md#hocbf-043)将输出结论用于同一条解。正阶已经包含在相对阶证书中，单独使用以自然数为参数的递推函数时需显式核对。
+
+<a id="zero-order-52"></a>
+
+#### 反例五十二 · 零阶形式行通过，输出仍为负
+
+在 [Lean 的基础定义](../ILeanSafeAutonomyCBF/HOCBF/Basic.lean#L34)中，$m=0$ 时没有 $i<m$ 要检查，故[交集为全空间](TheoremIndex.md#hocbf-040)。自然数下标的 $0-1$ 截断成 $0$，将零阶代入末级表达式得到形式行 $R_0=b+L_gb\,u$。该数值在 Lean 中有定义。它没有正阶证书所保证的沿解导数解释。
+
+采用报告第 13 页的 $\dot x=-1+u$，$u\equiv1$，$x(t)\equiv-1$。取单位增益、周期 1，输入集为实数全空间。
+
+| 输出 | 沿解的零阶形式行 | 初始输出 | $t=2$ 的输出 |
+| --- | --- | ---: | ---: |
+| [原例](../Tests/Counterexamples/ZeroOrder.lean#L62) $b=x$ | $-1+1=0$ | $-1$ | $-1$ |
+| [严格安全初值的加强版](../Tests/Counterexamples/ZeroOrder.lean#L79) $b=x+(t-2)^2$ | $(t-2)^2$ | $3$ | $-1$ |
+
+原例在覆盖整个非负半轴的时钟上取 $L_n=0$，可[直接调用采样裕度定理](../Tests/Counterexamples/ZeroOrder.lean#L50)得到交集保持。加强版保留同一系统、解和输入，只改变输出函数，形式行在每个时刻仍非负。对照之下，改用一阶交集后，[加强版无法始终在交集内](../Tests/Counterexamples/ZeroOrder.lean#L89)。同一系统对 $b=x$ 和任意非负初值则有[一阶输出安全](../Tests/Counterexamples/ZeroOrder.lean#L102)。这些结果界定零阶参数的含义，保留定理 3.2 的正阶结论。
+
+<a id="accumulation-53"></a>
+
+#### 反例五十三 · 采样时刻严格递增但有有限累积点
+
+设 $t_n=1-2^{-n}$，从 $t_0=0$ 开始。每个时刻都小于 1，且 $t_{n+1}-t_n=2^{-n-1}>0$。由[收敛性](../Tests/Counterexamples/AccumulatingSchedule.lean#L36)，每个 $0\le t<1$ 都有某个更晚的采样时刻。结合有限前缀覆盖和端点规则可得
+
+$$
+\bigcup_{n\ge0}[t_n,t_{n+1}]=\bigcup_{n\ge0}[t_n,t_{n+1})=[0,1).
+$$
+
+所以[覆盖 $I$ 的充要条件](../Tests/Counterexamples/AccumulatingSchedule.lean#L56)为 $I\subseteq[0,1)$。在 $t=1$ 没有活动段，[索引回退到 0](../Tests/Counterexamples/AccumulatingSchedule.lean#L73)。为了检验这次读数，令 $\dot x=u$，可用输入只有 $0$，在每个真实闭段上令 $x_n(t)=1$。只在第 0 段的定义域外、$t\ge1$ 处把函数值改成常数 $c$，每个 $c$ 都给出[合法保持执行](../Tests/Counterexamples/AccumulatingSchedule.lean#L93)。
+
+取 $c=1$ 与 $c=-1$。两族在每个闭段上相同，在 $[0,1)$ 上拼接值也相同。到 $t=1$ 时[两个读数却异号](../Tests/Counterexamples/AccumulatingSchedule.lean#L113)。采样时钟只覆盖 $t<1$ 的非负时刻。如果另取连续延拓，极限为 $1$。反例排除的是由时钟和拼接约定直接认证这个端点的推断。对照例已证明[任意固定正周期覆盖非负半轴](../Tests/Counterexamples/AccumulatingSchedule.lean#L131)。
+
+**一般性结论。** 对任意严格递增的无限采样序列和任意目标时间集 $I$，下列三件事等价。
+
+1. 每个目标时刻都属于某个闭段，即 `τ.Covers I`。
+2. 每个目标时刻都属于[唯一的左闭右开活动段](TheoremIndex.md#sd-026)。若一个时刻是某个闭段的右端，取下一段，严格递增保证唯一性。
+3. 对任意两族实值分段函数，只要它们在各自对应的闭段上相等，就在 $I$ 上有[相同的拼接读数](TheoremIndex.md#sd-028)。充分性来自[活动段归属](TheoremIndex.md#sd-025)和[段内一致性](TheoremIndex.md#sd-027)。反向证明只需在某个未覆盖时刻把全零函数改为 1。
+
+第三项量化所有标量函数对。反例 53 还验证了这种差异可以出现在满足保持方程和端点衔接的分段解上。
+
+#### 切换时刻的状态、输入与方程
+
+[周期 1 的混合通道执行](../Tests/HeldProjection.lean#L25)在首段保持决策 $(n,\nu)=(-1/2,1/2)$，积分状态 $z(t)=t/2$。原输入 $(n,z(t))$ 在 $t=0$ 和 $t=1/2$ 分别为 $(-1/2,0)$ 和 $(-1/2,1/4)$。到 $t=1$，旧段末状态与新段初状态相同，决策换为 $(0,0)$，[实际原输入](../Tests/HeldProjection.lean#L45)为 $(0,1/2)$。
+
+[HSD-012](TheoremIndex.md#hsd-012) 对覆盖时刻给出活动段及该段两条投影方程，[HSD-013](TheoremIndex.md#hsd-013) 证明切换时用新决策与衔接状态重构输入。这里在 $[1,2)$ 上[核对两条方程](../Tests/HeldProjection.lean#L56)，无需假定跨段导数相等。[HSD-011](TheoremIndex.md#hsd-011) 保留逐点的代数结论。[HSD-014](TheoremIndex.md#hsd-014) 再要求时间覆盖，从正阶和联合交集保持得到[活动段、输出安全与原输入合法性](../Tests/HeldProjection.lean#L39)。结论只针对给定执行，参阅[调用示例](LibraryUsage.md#covered-projection)。
 
 <a id="held-hocbf"></a>
 

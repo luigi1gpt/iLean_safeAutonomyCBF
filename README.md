@@ -14,9 +14,13 @@
 
 ## 当前进度 · 第 3 章审查整改
 
-**已验收 [3 / 16 项](docs/Chapter3Remediation.md)。** 未发现 P0。P1 已全部完成（3 / 3），P2 为 0 / 10，P3 为 0 / 3。三项 P1 分别是[原书逐式覆盖](docs/Chapter3Remediation.md#p1-01)、[指定直达通道的保留](docs/Chapter3Remediation.md#p1-02)和[二阶直达系数核查](docs/Chapter3Remediation.md#p1-03)。下一项是 [P2-01 已有解、有限段保持与延拓条件](docs/Chapter3Remediation.md#p2-01)。
+**已验收 [7 / 16 项](docs/Chapter3Remediation.md)。** 未发现 P0。P1 已全部完成（3 / 3），P2 为 4 / 10，P3 为 0 / 3。
 
-[只读审查报告（PDF）](docs/第3章_HOCBF理论库只读审查报告_763f844.pdf) · [主分支检查点 db7fa68](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/49871805373) · [原书覆盖表](docs/Chapter3Coverage.md) · [式 (3.19) 与定理 3.3 的量词](docs/Chapter3Coverage.md#quantifiers) · [反例 31–48](docs/Chapter3Coverage.md#limits)
+[P2-01](docs/Chapter3Remediation.md#p2-01-evidence) 区分有限段保持、全局安全解和延拓。[P2-02](docs/Chapter3Remediation.md#p2-02-evidence) 已验证反例 37 的加强版。[P2-03](docs/Chapter3Remediation.md#p2-03-evidence) 已验证高阶初值正例、内部状态无界反例及完整状态有界的充分条件。[P2-04](docs/Chapter3Remediation.md#p2-04-evidence) 已验证正阶输出提取、时间覆盖与增广执行投影。下一项为 [P2-05](docs/Chapter3Remediation.md#p2-05)，尚未开始。
+
+已完成的三项 P1 包括[原书逐式覆盖](docs/Chapter3Remediation.md#p1-01)、[指定直达通道的保留](docs/Chapter3Remediation.md#p1-02)和[二阶直达系数核查](docs/Chapter3Remediation.md#p1-03)。
+
+[只读审查报告（PDF）](docs/第3章_HOCBF理论库只读审查报告_763f844.pdf) · [P1 检查点 1d8f763](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/50047109748) · [P2-01 至 P2-04 联合验收](docs/Chapter3Remediation.md#p2-checkpoint) · [原书覆盖表](docs/Chapter3Coverage.md) · [式 (3.19) 与定理 3.3 的量词](docs/Chapter3Coverage.md#quantifiers) · [反例 31–53](docs/Chapter3Coverage.md#limits)
 
 ### 第 3.5 节高阶 QP、采样间安全与机器人控制
 
@@ -24,6 +28,10 @@
 
 | 需要核对的问题 | Lean 验证结果 |
 | --- | --- |
+| 交集保持能直接保证实际采样输出安全吗？ | [反例五十二](docs/Assumptions.md#zero-order-52)检验阶数为零的边界，[反例五十三](docs/Assumptions.md#accumulation-53)检验采样时刻的有限累积。见[带覆盖的投影](docs/LibraryUsage.md#covered-projection)。 |
+| 物理输入受限，全部辅助状态就有界吗？ | [反例五十一](docs/Assumptions.md#unbounded-51)中 $1\le z\le2$，内部状态 $w=t$。可另查[闭盒连续重构或有界次水平集](docs/LibraryUsage.md#auxiliary-boundedness)。 |
+| 所有合格起点解都满足印刷式 (3.7)，能保证安全吗？ | [反例五十](docs/Assumptions.md#all-solutions-50)中零反馈在所有状态都通过，仍有一族解越界。保留印刷式时，可用[沿解比较条件](docs/LibraryUsage.md#book-inputs-from)证明安全。 |
+| 高阶约束处处满足，是否就有全局安全解？ | [反例四十九](docs/Assumptions.md#finite-escape-49)在 $t=\pi/2$ 发生有限时间逃逸。可用[存在与延拓接口](docs/LibraryUsage.md#continuation)单独核对完整闭环场。 |
 | 式 (3.16) 的直达系数何时与实际递推一致？ | [二阶判据](docs/Chapter3Coverage.md#direct-coefficient)检查混合导数。[反例四十八](docs/Assumptions.md#direct-coefficient)中同一决策得到相反判定，两个上确界仍相同。 |
 | 增广后，每个直达输入都还能起作用吗？ | [反例四十七](docs/Assumptions.md#dropped-direct-channel)说明整行非零仍可能丢列。[加强版](docs/Chapter3Coverage.md#direct-channels)逐列核查提升和相对阶，[域内可调性](docs/LibraryUsage.md#direct-channels)还需允许的非零步长。 |
 | 静止起步时，转向能直接影响避障行吗？ | [原书初值](Examples/Robot.lean)处的转向系数为零，驱动力或其变化率仍有效。[另一边界点](Tests/Robot.lean)上两套 QP 仍可行，整行控制系数却都消失。 |
@@ -123,7 +131,7 @@ rev = "v0.2.0"
 
 ## 理论库结构
 
-[完整架构设计方案](docs/Architecture.md)说明模块依赖和七阶段路线。开发工作区主库收录 69 个专题模块、325 条公开定理与引理，测试累计覆盖 48 个编号反例。式 (2.20) 的有限时域安全性与[采样执行](docs/Architecture.md#sampled)共用[任意起点的区间安全判据](docs/TheoremIndex.md#cbf-006)。式 (2.21) 的逐点最优性、[连续反馈下的跟踪](docs/Architecture.md#relaxed)和保持期间的安全性各有独立条件。
+[完整架构设计方案](docs/Architecture.md)说明模块依赖和七阶段路线。开发工作区主库收录 78 个专题模块、365 条公开定理与引理，测试累计覆盖 53 个编号反例。式 (2.20) 的有限时域安全性与[采样执行](docs/Architecture.md#sampled)共用[任意起点的区间安全判据](docs/TheoremIndex.md#cbf-006)。式 (2.21) 的逐点最优性、[连续反馈下的跟踪](docs/Architecture.md#relaxed)和保持期间的安全性各有独立条件。
 
 使用 `import ILeanSafeAutonomyCBF` 即可访问主库的全部公开声明，命名空间为 `SafeAutonomyCBF`。[总入口](ILeanSafeAutonomyCBF.lean)在开发工作区直接公开导入以下二十一个模块，也可按需单独导入。
 
@@ -201,6 +209,9 @@ lean --run scripts/Roadmap.lean --check
 
 | 想核对的内容 | 可运行的文件 |
 | --- | --- |
+| 高阶初值与辅助状态有界性 | [初值正例](Tests/AuxiliaryInitial.lean#L104)、[能量界与越界](Tests/StateBoundedness.lean#L50)、[内部状态无界](Tests/AuxiliaryBoundedness.lean#L121)及[该模型的精确判据](Tests/AuxiliaryBoundedness.lean#L91)。 |
+| 式 (3.7) 对一条解和所有解的区别 | [反例 37 的量词核对](Tests/Counterexamples/HOCBFOriginalScope.lean)、[反例 50 的半轴解](Tests/Counterexamples/HOCBFOrbit.lean)及[完整加强反例](Tests/Counterexamples/HOCBFAllSolutions.lean#L242)。 |
+| 同一安全初值是否有半轴解 | [延拓测试](Tests/Continuation.lean)与[有限时间逃逸反例](Tests/Counterexamples/HOCBFEscape.lean)对比 $r'=0$ 和 $r'=1+r^2$。 |
 | 两类高阶 QP 如何建模 | [普通与增广接口](Tests/HOCBFQP.lean)检验软行、输入重构及有限 QP 表示。[遗漏辅助行](Tests/Counterexamples/HOCBFQP.lean)检验联合约束。 |
 | 采样间能否保持安全 | [增广保持](Tests/HeldSafety.lean)、[ACC 首段](Tests/ACCHeldQP.lean)和[采样点最优仍会越界](Tests/Counterexamples/HeldHOCBF.lean)。 |
 | 机器人一定会停下吗 | [转向与退化](Tests/Robot.lean)给出非零最优转向见证。[代价反例](Tests/Counterexamples/RobotObjective.lean)说明等待可以逐点最优，同时存在原书代价更低的运动方案。 |
@@ -262,6 +273,7 @@ lean --run scripts/Roadmap.lean --check
 | 采样、零阶保持和分段解 | `Schedule.hold`、`IsSampledFeedback`、`IsHeldExecution`、`IsExecution.safe_of_invariant` | [SampledData/Schedule](ILeanSafeAutonomyCBF/SampledData/Schedule.lean) · [SampledData/IntervalSafety](ILeanSafeAutonomyCBF/SampledData/IntervalSafety.lean) |
 | 保持期间的安全判据 | `IsHeldExecution.safe_of_cbf`、`IsHeldExecution.safe_of_margin` | [Synthesis/HeldCBF](ILeanSafeAutonomyCBF/Synthesis/HeldCBF.lean) |
 | 第 3.5 节 · 高阶逐点控制 | `hocbfQP`、`ihocbfQP`、`BarrierQP.hasUniqueOptimum` | [逐点约束](ILeanSafeAutonomyCBF/Synthesis/HOCBFQP.lean) · [优化条件](ILeanSafeAutonomyCBF/Synthesis/HOCBFQPGeometry.lean) |
+| 第 3 章 · 输出与执行投影 | `hocbf_nonneg_on`、`covers_iff_unique_active`、`project_safe_on` | [正阶输出](ILeanSafeAutonomyCBF/HOCBF/OutputSafety.lean) · [时间覆盖](ILeanSafeAutonomyCBF/SampledData/Coverage.lean) · [投影](ILeanSafeAutonomyCBF/Synthesis/HeldProjection.lean) |
 | 第 3.5 节 · 保持段安全 | `HasHoldMargin`、`safe_of_hocbf_margin`、`safe_of_ihocbf_margin`、`project_safe` | [保持执行](ILeanSafeAutonomyCBF/Synthesis/HeldSafety.lean) · [下游用法](docs/LibraryUsage.md#hocbf-qp) |
 
 ### 定义中的约定
