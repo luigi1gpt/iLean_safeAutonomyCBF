@@ -31,6 +31,9 @@
 | 怎样用 HOCBF 验证给定反馈的安全性？ | 开发工作区的[定义 3.3 与定理 3.2](#hocbf)区分全导数递推与式 (3.6) 的纯导数展开，提供带补充条件的前向不变性定理。 |
 | 所有合格初值出发的解都满足式 (3.7)，能否保证安全？ | [沿解量词与越界判据](#book-inputs-from)区分印刷值和实际递推值，给出充分条件与越界时的差异见证。 |
 | 自适应巡航控制中，如何检验加速度限制和高阶安全性？ | 开发工作区的 [ACC 案例](#acc)给出有界输入的联合可行性判据，以及二次增益下的沿解证明。 |
+| 有界标量 QP 如何求解并比较连续和采样执行？ | [标量区间投影](#scalar-projection)给出最优解，另见[使用同一控制律的反例 54](Assumptions.md#held-comparison-54)。 |
+| 怎样检查积分代价最优决策在保持段内的可行性？ | [反例 55 的本地调用](#robot-effort-55)同时检查旧决策、同一状态的替代决策和沿各自轨迹的整段可行性。 |
+| 如何从逐点取优判定全程直行和目标不可达？ | [跨段转向示例](#robot-symmetry)分别传入实际保持执行、逐次取优、避障证明与时钟覆盖。 |
 | 何时可直接使用原漂移的二阶系数？ | [直达系数示例](#direct-coefficient)核实对整个辅助区间成立的充要条件。 |
 | 如何检查增广后指定直达输入的相对阶？ | [通道保留示例](#direct-channels)在同一扩展上配对提升与主链证书。 |
 | 直达控制与积分控制共存时，如何证明状态安全且原输入合法？ | [iHOCBF 示例](#ihocbf)区分增广交集、实际选择、输入界和投影范围。 |
@@ -770,6 +773,98 @@ example {a d : ℝ} {r : ℝ → ℝ} (h : SampledData.HasHoldMargin a d r)
 - **积分型控制。** 在 `W.ihocbfQP` 中输入原状态上的输出函数。用 [HQP-008](TheoremIndex.md#hqp-008) 提取同一对决策满足的主行、双侧辅助行及附加行。重构原输入前须另证当前辅助状态在盒内。可运行 `lake build Tests.HOCBFQP Tests.Robot` 检验[两类接口](../Tests/HOCBFQP.lean)和[机器人控制](../Tests/Robot.lean)。
 - **逐段执行。** [普通链](TheoremIndex.md#hsd-007)需要完整初值、覆盖时间域的保持执行、传播条件及逐段裕度。[增广链](TheoremIndex.md#hsd-010)还要给每个辅助上下界分别留出裕度。[可运行示例](../Tests/HeldSafety.lean#L118)展示主、辅链同时成立且切换后重构物理输入合法。用其他硬行处理的速度等约束仍需单独验证。
 - **比较目标。** [ACC 的首个最优解](../Examples/ACCHeldQP.lean#L129)以速度误差为软目标。[机器人积分代价](../Examples/RobotCost.lean#L65)计算保持期间的真实能量。将终端位置误差作为软目标时，先检查导数是否能影响决策，见[反例四十五](Assumptions.md#robot-objective)。
+
+<a id="scalar-projection"></a>
+
+### 标量区间最优控制与采样对照
+
+若控制代价为 $(u-r)^2$，先把输入盒与全部硬行合并成区间 $[l,h]$。令 $p=\max(l,\min(h,r))$。当投影点满足软行残差不大于零时，取零松弛便能达到代价下界。[OPT-014](TheoremIndex.md#opt-014) 允许零罚权。[OPT-015](TheoremIndex.md#opt-015) 在正罚权下同时给出区间非空判据与唯一完整决策。
+
+```lean
+import ILeanSafeAutonomyCBF
+
+open Set SafeAutonomyCBF
+
+example {Q : PointProblem ℝ} {l h r : ℝ}
+    (hd : Q.hard = Icc l h) (hle : l ≤ h)
+    (he : ∀ u ∈ Q.hard, Q.effort u = (u - r) ^ 2)
+    (hs : Q.residual (max l (min h r)) ≤ 0) :
+    Q.IsOptimal (max l (min h r), 0) :=
+  PointProblem.isOptimal_project_Icc hd hle he hs
+
+example {Q : PointProblem ℝ} {l h r : ℝ}
+    (hd : Q.hard = Icc l h) (hle : l ≤ h) (hp : 0 < Q.weight)
+    (he : ∀ u ∈ Q.hard, Q.effort u = (u - r) ^ 2)
+    (hs : Q.residual (max l (min h r)) ≤ 0) :
+    Q.HasUniqueOptimum := by
+  have opt := PointProblem.isOptimal_iff_project_Icc hd hp he hs
+    (z := (max l (min h r), 0))
+  exact ⟨_, opt.mpr ⟨hle, rfl⟩, fun _ hz ↦
+    ((PointProblem.isOptimal_iff_project_Icc hd hp he hs).mp hz).2⟩
+```
+
+**如何核对采样影响。** 在[反例 54](Assumptions.md#held-comparison-54)中，参考值 $r=0$。令 $a=-160v-6400q$，实际硬输入区间为 $[\max(-1,a),1]$。若 $a>1$，区间为空，直接把控制截到 1 也无法满足硬行。若 $a\le1$，唯一最优决策为 $(\max(0,a),0)$。可依次检查以下声明。
+
+1. [逐点最优性](../Tests/Counterexamples/HeldComparison.lean#L40)复用反例 44 的 QP。对连续解的每个时刻和采样解的每个采样点，分别调用[连续最优性](../Tests/Counterexamples/HeldComparison.lean#L51)和[采样最优性](../Tests/Counterexamples/HeldComparison.lean#L78)。
+2. [同一控制律的采样实现](../Tests/Counterexamples/HeldComparison.lean#L75)用 `IsSampledFeedback` 将实际命令与当前采样状态联系起来。即便该控制律连续且有界，段内仍使用旧值。
+3. [段内可行性检查](../Tests/Counterexamples/HeldComparison.lean#L84)表明中途重算 QP 可能已经无解。要援引采样间安全定理，还要给出保持轨迹上的约束或独立下降界。
+
+两条区间定理从总入口公开。数值见证保留在测试目录，可在仓库根目录运行 `lake --no-cache build +Tests.Counterexamples.HeldComparison +Tests.ScalarInterval` 复核。
+
+<a id="robot-effort-55"></a>
+
+### 核对机器人保持段内的决策
+
+[反例 55](Assumptions.md#robot-effort-55)是仓库内的数值专例。先在根目录执行 `lake --no-cache build +Tests.Counterexamples.RobotEffort`。以下片段仅用于本地测试，使用 `import all` 访问测试模块中的私有声明。对外引用主库时无需这些文件。
+
+```lean
+module
+import all Tests.Counterexamples.RobotEffort
+import all Tests.Counterexamples.RobotEffortFeasibility
+
+open Set Examples.Robot RobotEffort
+
+example {t : ℝ} (ht : t ∈ Ioc 0 step) :
+    (∀ δ, ¬ (program (-2) t).Feasible ((0, -2), δ)) ∧
+    (program (-2) t).Feasible ((0, 0), 0) := by
+  obtain ⟨_, _, _, _, _, failure, _⟩ := counterexample
+  exact ⟨(failure t ht).2.2, replacement (Ioc_subset_Icc_self ht)⟩
+
+example (ν : ℝ) :
+    (∀ t ∈ Icc 0 step, (program ν t).Feasible ((0, ν), 0)) ↔
+    ν ∈ Icc (-420 / 241 : ℝ) (49490 / 11) := by
+  simp only [feasible_zero]
+  exact holds_iff ν
+```
+
+第一个例子固定原来 $\nu=-2$ 的轨迹，核对同一状态上两种决策的可行性。第二个例子让每个 $\nu$ 产生自己的轨迹，再检验整段。前者只回答能否在当前状态换一个决策，后者才可用来筛选从起点就保持的输入。具体量词见[两种零变化率对照](../Tests/Counterexamples/RobotEffort.lean#L71)。
+
+<a id="robot-symmetry"></a>
+
+### 从决策到整段轨迹，检查目标是否不可达
+
+在本仓库执行 `lake --no-cache build +Tests.RobotSampled`，然后可用以下片段从[增广模型结论](../Examples/RobotSampled.lean#L135)提取目标距离。模块位于 `Examples`，不通过主库总入口导出。
+
+```lean
+import Examples.RobotSampled
+
+open Set SafeAutonomyCBF SafeAutonomyCBF.SampledData Examples.Unicycle Examples.Robot
+
+example {τ : Schedule} {u : ℕ → Input} {y : ℕ → ℝ → Aug} {I : Set ℝ}
+    {soft : ℕ → AffineConstraint Input} {effort : ℕ → Input → ℝ}
+    (hy : IsHeldExecution τ (augmented mass) u y)
+    (h₀ : (y 0 (τ.tick 0)).1 = initial)
+    (ho : SampleOptima τ integralQP soft effort u y)
+    (hs : ClearHolds τ Prod.fst y) (hc : τ.Covers I) :
+    ∀ t ∈ I, 30 ≤ terminalDistance (τ.stitch y t).1 := by
+  intro t ht
+  obtain ⟨_, _, _, hdist, _⟩ := integral_unreachable hy h₀ ho hs hc t ht
+  exact hdist
+```
+
+- [SampleOptima](../Examples/RobotSampled.lean#L29)检查实际施加的决策、相应的松弛量、软约束对转向的独立性及代价对非零转向的严格惩罚。仅求解器报告可行不够。
+- [ClearHolds](../Examples/RobotSampled.lean#L43)要求每个闭段上的真实障碍净距非负。它不证明所有速度和输入限制。若仅需直行结论，可用[采样点避开圆心的版本](../Examples/RobotSampled.lean#L115)。
+- 普通模型用 [ordinary_unreachable](../Examples/RobotSampled.lean#L125)，将状态改为 `State`，取 `ordinaryQP`、`sys mass` 和 `ClearHolds τ id`。两种模型的[完整调用](../Tests/RobotSampled.lean#L58)覆盖非负半轴。另见[首段转向对照](Assumptions.md#robot-symmetry)。
 
 <a id="covered-projection"></a>
 

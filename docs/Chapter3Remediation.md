@@ -2,7 +2,7 @@
 
 [项目首页](../README.md#chapter3-review) · [第 3 章覆盖表](Chapter3Coverage.md) · [路线第 8 项](BookMap.md#step-8) · [只读审查报告](第3章_HOCBF理论库只读审查报告_763f844.pdf) · [更新规则](#update)
 
-**已验收 7 / 16 项。** 三项 P1、[P2-01](#p2-01-evidence)、[P2-02](#p2-02-evidence)、[P2-03](#p2-03-evidence) 和 [P2-04](#p2-04-evidence) 已完成，见[四项联合验收](#p2-checkpoint)。下一项为 [P2-05](#p2-05)。第 3 章路线 7 / 7 与整改分别计数。尚未进行本章最终复审或发布。
+**已验收 10 / 16 项。** 三项 P1 和 P2-01 至 P2-07 已完成。[前四项 P2 联合验收](#p2-checkpoint)对应检查点 `b5776f4`。[P2-05 至 P2-07 联合验收](#p2-sampling-checkpoint)涵盖连续与采样对照、整段硬约束和机器人转向。下一项 [P2-08](#p2-08) 尚未开始。第 3 章路线 7 / 7 与整改分别计数。尚未进行本章最终复审或发布。
 
 审查基线为 [763f844](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/tree/763f844e9426d3060e5c3f3fefa32f916e725ad7)。[PR #20](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/pull/20) 仅归档报告，合并形成 [db7fa68](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/db7fa684e5d0d761002c8352e09929f13d1590b9)。[分支](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/49870374654)、[合并请求](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/49870449135)及[主分支](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/49871805373)的 `build` 和 `release-check-tests` 均通过。以上记录只覆盖报告检查点，后续整改单独复验。
 
@@ -10,11 +10,11 @@
 | --- | ---: | ---: | --- |
 | P0 | 0 | 0 | 本轮未发现阻断项 |
 | [P1](#p1) | 3 | 0 | 原书覆盖、直达通道、增广系数 |
-| [P2](#p2) | 4 | 6 | 量词、执行条件、应用及复用测试 |
+| [P2](#p2) | 7 | 3 | 量词、执行条件、应用及复用测试 |
 | [P3](#p3) | 0 | 3 | 索引、空族与引用说明 |
-| **合计** | **7** | **9** | 报告第 3–4 页的 16 项发现 |
+| **合计** | **10** | **6** | 报告第 3–4 页的 16 项发现 |
 
-以下页码指审查报告。原书页码见[逐项覆盖表](Chapter3Coverage.md#formulas)。报告第 16–17 页的丢列和直达系数候选已转为[反例 47](Chapter3Coverage.md#ce-47)和[反例 48](Chapter3Coverage.md#ce-48)。报告第 13 页的有限时间逃逸候选已转为[反例 49](Chapter3Coverage.md#ce-49)。第 12 页的全称条件候选已转为[反例 50](Chapter3Coverage.md#ce-50)。第 19 页的内部状态无界候选已转为[反例 51](Chapter3Coverage.md#ce-51)。第 13、24 页的零阶与有限累积候选已转为[反例 52](Chapter3Coverage.md#ce-52)、[反例 53](Chapter3Coverage.md#ce-53)。其余候选按条目单独验收。基线内的 16 个反例和后续新增的反例均不另计整改项。
+以下页码指审查报告。原书页码见[逐项覆盖表](Chapter3Coverage.md#formulas)。报告第 16–17 页的丢列和直达系数候选已转为[反例 47](Chapter3Coverage.md#ce-47)和[反例 48](Chapter3Coverage.md#ce-48)。报告第 13 页的有限时间逃逸候选已转为[反例 49](Chapter3Coverage.md#ce-49)。第 12 页的全称条件候选已转为[反例 50](Chapter3Coverage.md#ce-50)。第 19 页的内部状态无界候选已转为[反例 51](Chapter3Coverage.md#ce-51)。第 13、24 页的零阶与有限累积候选已转为[反例 52](Chapter3Coverage.md#ce-52)、[反例 53](Chapter3Coverage.md#ce-53)。第 23 页连续安全而采样越界的候选已登记为[反例 54](Chapter3Coverage.md#ce-54)。第 21 页的保持段候选已登记为[反例 55](Chapter3Coverage.md#ce-55)。其余候选按条目单独验收。基线内的 16 个反例和后续新增的反例均不另计整改项。
 
 <a id="p1"></a>
 
@@ -68,9 +68,9 @@
 | <a id="p2-02"></a>P2-02 | [已验收](#p2-02-evidence) | 12 | 保留[反例 37](Chapter3Coverage.md#ce-37) 的原量词，验证所有合格起点解全程通过印刷行的更强对照。 |
 | <a id="p2-03"></a>P2-03 | [已验收](#p2-03-evidence) | 19 | 区分物理坐标与全部辅助状态有界，增加高阶初值正例及内部状态无界对照。 |
 | <a id="p2-04"></a>P2-04 | [已验收](#p2-04-evidence) | 13、24 | 增补正阶输出提取及带时间覆盖的执行投影，测试零阶、切换点和有限累积时刻。 |
-| <a id="p2-05"></a>P2-05 | 待处理 | 23 | 对[反例 44](Chapter3Coverage.md#ce-44)补同初态、同输入盒下连续安全而采样失败的对照。 |
-| <a id="p2-06"></a>P2-06 | 待处理 | 21 | 将[反例 45](Chapter3Coverage.md#ce-45)的最优决策代回实际段，分别检查硬行与物理速度。 |
-| <a id="p2-07"></a>P2-07 | 待处理 | 22 | 验证指定软行和对称初始条件下的跨段转向结论，保留打破对称的正例。 |
+| <a id="p2-05"></a>P2-05 | [已验收](#p2-05-evidence) | 23 | 对[反例 44](Chapter3Coverage.md#ce-44)补同初态、同输入盒下连续安全而采样失败的对照。 |
+| <a id="p2-06"></a>P2-06 | [已验收](#p2-06-evidence) | 21 | 将[反例 45](Chapter3Coverage.md#ce-45)的最优决策代回实际段，分别检查硬行与物理速度。 |
+| <a id="p2-07"></a>P2-07 | [已验收](#p2-07-evidence) | 22 | 验证指定软行和对称初始条件下的跨段转向结论，保留打破对称的正例。 |
 | <a id="p2-08"></a>P2-08 | 待处理 | 14 | 为 ACC 车速正值域提供沿解条件、原参数正例和越域反例。 |
 | <a id="p2-09"></a>P2-09 | 待处理 | 29 | 用具体见证调用 [IHOCBF-008](TheoremIndex.md#ihocbf-008)、[IHOCBF-014](TheoremIndex.md#ihocbf-014)、[HSD-008](TheoremIndex.md#hsd-008)。 |
 | <a id="p2-10"></a>P2-10 | 待处理 | 10–11 | 证明逐层严格正初值的有限段推论，核对零层障碍和逐级选择增益的适用条件。 |
@@ -175,6 +175,89 @@
 **本地联合验证 · 2026 年 12 月 17 日**　主库与 `Checks` 构建通过。分别对照 `1d8f763` 和 `v0.2.0` 运行全库测试。公理审查覆盖 189 个模块、3,941 个声明（含自动生成项），365 条公开定理及引理通过索引、总入口和编号历史核查。独立下游工程构建和水箱模块重放通过。四项整改的 8 个调用示例均在本项目与下游严格编译通过。路线检查及 13 项发布检查测试通过。
 
 **内核与文档复核**　主库 79 个模块（含总入口）、示例 27 个、测试 83 个全部通过 Lean 内核重放，清单与源码逐项一致。对反例 49–53、加强版、切换与覆盖测试以及本项 11 条新定理共 20 条声明单独检查公理，只涉及 `propext`、`Classical.choice`、`Quot.sound`。核对 40 个原书编号对象、119 组双向索引引用、23 个本章反例、16 个整改编号及全部 78 个专题模块的直接依赖。未变更稳定版本、CI 工作流和原始审查报告。
+
+**P2-01 至 P2-04 检查点**　[PR #22](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/pull/22) 合并形成 [b5776f4](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/b5776f4706ca9c82f4c1718a9b2ae2f87730080c)。[分支](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/50072947630)、[合并请求](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/50073036385)及[主分支](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/50074835039)的 `build` 与 `release-check-tests` 均通过。该记录只覆盖前四项 P2。
+
+<a id="p2-05-evidence"></a>
+
+### P2-05　同一最优控制律连续执行安全、采样保持越界　｜　已验收
+
+**依据**　报告第 23 页，以 `b5776f4` 为基线。保留 [反例 44](Chapter3Coverage.md#ce-44) 的初态和全部证明，将新初态上的成对执行独立登记为 [反例 54](Chapter3Coverage.md#ce-54)。
+
+| 核查项 | 结论与证据 |
+| --- | --- |
+| 1. 模型与接口 | 复用[原双积分器、输入盒、增益及 QP](../Tests/Counterexamples/HeldHOCBF.lean#L35)，两级增益均为 80，采样周期 $1/10$ 秒。 |
+| 2. 旧初态的限制 | 由加速度上界两次比较，证明[任意合法经典解](../Tests/Counterexamples/HeldBraking.lean#L60)从原初态出发均满足 $q(1/20)\le-1/6400$，最大允许输入恰好取等。 |
+| 3. 共同起点 | [两条执行](../Tests/Counterexamples/HeldComparison.lean#L57)均从 $(7/12800,-1/40)$ 出发，$\psi_1(0)=3/160$，起始命令均为 $1/2$。 |
+| 4. 连续闭环 | [同一反馈律下的唯一解](../Tests/Counterexamples/HeldComparisonLaw.lean#L56)保持两层严格正和末级等式。[唯一输入峰值](../Tests/Counterexamples/HeldComparisonFlow.lean#L53)在 $t=1/120$ 处取得，等于 $\frac32e^{-2/3}<1$。 |
+| 5. 逐时唯一最优 | [OPT-014](TheoremIndex.md#opt-014)、[OPT-015](TheoremIndex.md#opt-015) 给出投影最优性与正罚权唯一性。[连续最优性](../Tests/Counterexamples/HeldComparison.lean#L51)涵盖整个半轴。 |
+| 6. 采样执行 | [同一控制律](../Tests/Counterexamples/HeldComparison.lean#L75)在[所有采样点](../Tests/Counterexamples/HeldComparison.lean#L78)给出唯一最优决策。两层均严格为正，但首段 $1/80$ 秒时 [QP 已不可行](../Tests/Counterexamples/HeldComparison.lean#L84)，$1/20$ 秒时位置降至 $-1/12800$。 |
+| 7. 越界范围 | [精确越界区间](../Tests/Counterexamples/HeldComparisonSampled.lean#L126)为 $((4-\sqrt{2})/80,(4+\sqrt{2})/80)$，端点取零。[整域证书不成立](../Tests/Counterexamples/HeldBraking.lean#L120)。 |
+| 8. 入库 | [反例 54 汇总命题](../Tests/Counterexamples/HeldComparison.lean#L96)对应[推导](Assumptions.md#held-comparison-54)、[覆盖表](Chapter3Coverage.md#held-comparison-54)、[架构](Architecture.md#scalar-projection)及[调用示例](LibraryUsage.md#scalar-projection)。主库增加 1 个模块和 2 条公开定理，新增 6 个测试模块。 |
+
+**结论边界**　给定共同初态后，比较连续求值和采样保持的结果。此例不满足沿保持段的末级非负条件，也未证明其他周期或其他初态下的越界性质。
+
+**本地复验 · 2026 年 12 月 17 日**　主库与 `Checks` 构建通过。分别以 `b5776f4` 与 `v0.2.0` 核对历史并运行全库测试。公理审查覆盖 196 个模块、4,095 个声明（含自动生成项）。367 条公开定理与引理通过索引、总入口与编号历史核查。单独检查新旧反例、投影定理与关键推论等 20 项声明，只涉及 `propext`、`Classical.choice`、`Quot.sound`。独立下游构建和水箱模块重放通过，两个新调用示例在主项目与下游均通过严格编译。路线检查与 13 项发布检查测试通过。
+
+**内核与文档复核**　主库 80 个模块（含总入口）、示例 27 个、测试 89 个全部通过 Lean 内核重放，模块清单与源码一致。核对 40 个原书编号对象、121 组双向索引引用、24 个本章反例、全部 16 个整改编号及主库 79 个专题模块的直接依赖。原反例 44 的源码与 `b5776f4` 一致。P2-05 的本地验收与后续 GitHub 检查点分别记录。
+
+<a id="p2-06-evidence"></a>
+
+### P2-06　精确段能量最优决策与实际保持段硬约束　｜　已验收
+
+**依据**　报告第 21 页。沿用 `b5776f4` 的[反例 45](Chapter3Coverage.md#ce-45)试验一及机器人模型，在保留 P2-05 成果的工作区独立登记[反例 55](Chapter3Coverage.md#ce-55)。
+
+| 步骤 | 验收证据 |
+| --- | --- |
+| 1. 固定问题 | 复用[初始 QP 与中性软行](../Tests/Counterexamples/RobotObjective.lean#L23)、[三种目标对照](../Tests/Counterexamples/RobotObjective.lean#L62)，初始推力为 $1$ N，保持 $0.1$ 秒。 |
+| 2. 核对最优决策 | 复用[原最优性证明](../Tests/Counterexamples/RobotObjective.lean#L51)并证[唯一性](../Tests/Counterexamples/RobotEffort.lean#L25)。初始最优 $(w,\nu,\delta)=(0,-2,0)$，沿解[运行能量](../Tests/Counterexamples/RobotEffort.lean#L32)为 $61/750$。 |
+| 3. 验证动力学 | [解析轨迹与初态](../Tests/Counterexamples/RobotEffortFlow.lean#L23)、[增广方程](../Tests/Counterexamples/RobotEffortFlow.lean#L45)、[物理方程](../Tests/Counterexamples/RobotEffortFlow.lean#L54)及[积分恒等式](../Tests/Counterexamples/RobotEffortFlow.lean#L62)对任意实数常值变化率成立。 |
+| 4. 验证物理界 | 由轨迹直接得到[速度、推力、角速度和一阶速度界](../Tests/Counterexamples/RobotEffortRows.lean#L57)。原最优决策使 $v=(t-t^2)/1650$ 在 $(0,0.1]$ 上[严格为正](../Tests/Counterexamples/RobotEffort.lean#L37)。 |
+| 5. 逐项核对硬行 | [障碍链](../Tests/Counterexamples/RobotEffortRows.lean#L75)、[其余硬行](../Tests/Counterexamples/RobotEffortRows.lean#L90)和[硬输入集化简](../Tests/Counterexamples/RobotEffortFeasibility.lean#L22)共同定位失效行。 |
+| 6. 验证反例 | [速度下界行](../Tests/Counterexamples/RobotEffort.lean#L44)仅在起点通过。[任意松弛量](../Tests/Counterexamples/RobotEffort.lean#L59)都不能修复旧决策，但原轨迹同一状态的[零变化率决策](../Tests/Counterexamples/RobotEffort.lean#L71)可行。 |
+| 7. 给出补充条件 | 分别验证[速度下界](../Tests/Counterexamples/RobotEffortInterval.lean#L30)和[推力辅助上界](../Tests/Counterexamples/RobotEffortInterval.lean#L46)。[全段充要条件](../Tests/Counterexamples/RobotEffortFeasibility.lean#L72)为 $\nu\in[-420/241,49490/11]$。验证[上界对照](../Tests/Counterexamples/RobotEffortFeasibility.lean#L87)、[零变化率对照](../Tests/Counterexamples/RobotEffort.lean#L80)与[受限最优点](../Tests/Counterexamples/RobotEffortFeasibility.lean#L96)。 |
+| 8. 登记与复验 | [独立汇总命题](../Tests/Counterexamples/RobotEffort.lean#L90)对应[推导](Assumptions.md#robot-effort-55)、[覆盖表](Chapter3Coverage.md#robot-effort-55)、[模块说明](Architecture.md#robot-effort-55)及[调用示例](LibraryUsage.md#robot-effort-55)。仅增加 5 个测试模块，未改变原反例 45、主库公开接口及编号历史。 |
+
+**结论边界**　精确计算保持段运行能量并在起点取优，不能推出所选决策满足整段硬约束。区间及其左端点的最优性限于本例初态、增益、周期和直行常值决策。物理安全和段内 QP 可行性由不同证据支持，未处理多段控制或含终端罚项的最优性。
+
+**本地复验 · 2026 年 12 月 17 日**　主库与 `Checks` 构建通过。分别以 `b5776f4` 和 `v0.2.0` 运行全库测试。公理审查覆盖 201 个模块、4,201 个声明（含自动生成项），367 条公开定理与引理通过索引、总入口及历史检查。单独复核反例 45 的 5 项声明与反例 55 的 30 条具名定理，均只涉及 `propext`、`Classical.choice`、`Quot.sound`。独立下游水箱工程构建与重放、仓库内调用片段的严格编译、路线检查及 13 项发布检查测试均通过。
+
+**内核与文档复核**　首次按默认并发重放时，主库检查因无法打开一个 Mathlib 编译文件中断。按照[本地验证说明](../README.md#本地验证)将 `LEAN_NUM_THREADS` 设为 2 后，主库 80 个模块（含总入口）、示例 27 个、测试 94 个全部通过重放。源码、编译产物、重放清单一一对应。已核对原书 40 个编号对象、121 组双向索引引用、第 3 章反例 31–55、全部 16 个整改编号及主库依赖。当时只做本地验证，后续与 P2-05、P2-07 [联合验收](#p2-sampling-checkpoint)。
+
+<a id="p2-07-evidence"></a>
+
+### P2-07　机器人跨段对称性、目标不可达性与转向正例　｜　已验收
+
+**依据**　报告第 22 页和原书第 3.5 节，印刷第 28–29 页，PDF 第 45–46 页。沿用 `b5776f4` 上的两套机器人 QP、零转向判据与时钟覆盖接口。保留 [P2-05](#p2-05-evidence)、[P2-06](#p2-06-evidence) 全部成果。
+
+| 步骤 | 验收证据 |
+| --- | --- |
+| 1. 复核模型 | 沿用[原书数值与读图约定](Assumptions.md#hocbf-qp)。复核[静止边界点](../Tests/Robot.lean#L39)的整行退化和[切向运动](../Examples/RobotQP.lean#L136)的转向差异。障碍行中没有转向项本身不足以决定最优转向。 |
+| 2. 形式化条件 | [对称状态](../Examples/RobotSymmetry.lean#L24)要求 $Y=\theta=\phi=0$。[逐次取优](../Examples/RobotSampled.lean#L29)检查每次实际决策、软行和代价，允许随时间变化。 |
+| 3. 逐点零转向 | [普通模型](../Examples/RobotSymmetry.lean#L31)和[增广模型](../Examples/RobotSymmetry.lean#L37)都取 $w_n=0$。在对称轴上即使 $v\ne0$ 也有 $K=0$。 |
+| 4. 单段保持 | 用真实动力学逐次证明角速度、航向角和横向偏移为零。[保持力](../Examples/RobotSymmetry.lean#L78)与[保持力变化率](../Examples/RobotSymmetry.lean#L86)都覆盖两端点。 |
+| 5. 跨段归纳 | 按[共享端点](../Examples/RobotSampled.lean#L65)传递对称性。[普通](../Examples/RobotSampled.lean#L106)及[增广](../Examples/RobotSampled.lean#L115)执行在全部编号段保持对称。在[覆盖时间](../Examples/RobotSampled.lean#L50)上读取拼接信号。 |
+| 6. 连续安全下的目标不可达性 | [连续前缀和介值性](../Examples/RobotReachability.lean#L28)排除穿过障碍物。[普通](../Examples/RobotSampled.lean#L125)和[增广](../Examples/RobotSampled.lean#L135)轨迹均有 $x\le35$ 且距目标至少 30 米。[左侧边界](../Examples/RobotReachability.lean#L68)给出几何等号。 |
+| 7. 正例与边界 | 两套模型的[中性软行半轴执行](../Tests/RobotSampled.lean#L58)满足全部前提。改为 $w+\delta\ge0.2$ 后[初始最优角加速度为 $0.1$](../Tests/RobotTurn.lean#L52)。首段[原地旋转、物理合规](../Tests/RobotTurn.lean#L94)，且[沿段仍逐点最优](../Tests/RobotTurn.lean#L106)。另用[反例 55](../Tests/RobotSampled.lean#L70)验证运动时的对称性。 |
+| 8. 登记与复验 | [证明与假设](Assumptions.md#robot-symmetry)、[原书覆盖表](Chapter3Coverage.md#robot-symmetry)、[模块职责](Architecture.md#robot-symmetry)、[调用示例](LibraryUsage.md#robot-symmetry)已同步。新增 3 个示例模块和 2 个测试模块，项目主库接口与编号不变。 |
+
+**范围**　全段净距非负是目标不可达定理的独立前提。覆盖条件限定可以读取轨迹的时刻。结论不包含无条件停车、绕行或成功到达，未把项目选择的软行当作书中仿真控制器。
+
+<a id="p2-sampling-checkpoint"></a>
+
+### P2-05 至 P2-07 联合验收
+
+相对 [b5776f4](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/b5776f4706ca9c82f4c1718a9b2ae2f87730080c)，新增 1 个主库专题模块、2 条公开定理、3 个示例模块和 13 个测试模块。保留全部 365 条既有公开定理及引理、反例 44 和 45 的源码与 `v0.2.0` 稳定版本。版本号、工具链、CI 工作流及原始审查报告均未改动。
+
+| 条目 | 关键区别 | 交叉验证 |
+| --- | --- | --- |
+| [P2-05](#p2-05-evidence) | 同一反馈的连续求值与零阶保持 | [反例 54](Chapter3Coverage.md#ce-54)连续安全，采样点均取优且安全，段内越界。 |
+| [P2-06](#p2-06-evidence) | 保持决策失效与物理越界 | [反例 55](Chapter3Coverage.md#ce-55)物理速度合规，但初始最优决策在每个正时刻违反速度下界行。 |
+| [P2-07](#p2-07-evidence) | 对称性、避障与可达性 | [运动对照](../Tests/RobotSampled.lean#L70)与[转向正例](../Tests/RobotSampled.lean#L83)分别验证对称性与非零转向，避免把直行等同于静止，或把旋转等同于绕行。 |
+
+**2026 年 12 月 18 日 · 本地联合验收**　主库与 `Checks` 构建通过。分别对照 `b5776f4`、`v0.2.0` 运行全库测试，公理审查通过 206 个模块、4,296 个声明（含自动生成项），367 条公开定理与引理通过索引、总入口及编号历史核查。对新增模块及原有反例 44、45 中的 142 条具名定理单独检查公理，仅涉及 `propext`、`Classical.choice`、`Quot.sound`。独立下游构建、水箱重放和 13 项发布检查测试通过。
+
+**内核与文档复核**　主库 80 个模块（含总入口）、示例 30 个模块、测试 96 个模块全部通过内核重放。已逐项比对源码、编译产物和重放清单。三项整改的调用片段均在仓库内通过严格编译，主库投影示例同时通过独立下游编译。路线检查通过，已核对 40 个原书编号对象、121 组双向索引引用、第 3 章反例 31–55、全部 16 项整改和 79 个主库专题模块的直接依赖。
 
 <a id="p3"></a>
 

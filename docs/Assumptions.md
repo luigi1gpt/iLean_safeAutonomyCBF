@@ -8,7 +8,7 @@
 
 [分通道相对阶和 iHOCBF](#ihocbf) · [反例四十一](#ihocbf-derivative) · [反例四十二](#ihocbf-box) · [辅助状态有界性](#auxiliary-boundedness) · [反例五十一](#unbounded-51) · [定理 3.3 与反例四十三](#ihocbf-lift) · [指定直达通道](#direct-channels) · [反例四十七](#dropped-direct-channel) · [二阶直达系数与反例四十八](#direct-coefficient)
 
-[高阶 QP 与机器人](#hocbf-qp) · [正阶输出与执行投影](#covered-projection) · [反例五十二](#zero-order-52) · [反例五十三](#accumulation-53) · [反例四十四 · 采样](#held-hocbf) · [反例四十五 · 代价](#robot-objective) · [反例四十六 · 辅助行](#auxiliary-qp)
+[高阶 QP 与机器人](#hocbf-qp) · [跨段对称性与不可达性](#robot-symmetry) · [正阶输出与执行投影](#covered-projection) · [反例五十二](#zero-order-52) · [反例五十三](#accumulation-53) · [反例四十四 · 采样](#held-hocbf) · [反例五十四 · 同一控制律](#held-comparison-54) · [反例四十五 · 代价](#robot-objective) · [反例五十五 · 段内硬约束](#robot-effort-55) · [反例四十六 · 辅助行](#auxiliary-qp)
 
 ## 定义与项目约定
 
@@ -1781,7 +1781,64 @@ $$
 
 **优化结论的适用范围。** 固定域有有限仿射表示、附加行有限且输入代价二次时，可以使用[有限 QP 判据](TheoremIndex.md#hqp-013)。凸域给出可行集凸性。硬输入集非空紧、输入代价连续时，可以先对每个输入取 $d=\max(0,\text{残差})$，再在紧集上[取得最小值](TheoremIndex.md#hqp-017)。若固定域上输入代价严格凸且罚权为正，则[完整决策唯一](TheoremIndex.md#hqp-021)。这些结论不保证反馈正则性或未来的可行性。
 
-**转向为什么可能为零。** 在当前角速度合法、软行与 $w$ 无关、固定第二分量时非零转向严格增费的条件下，把 $w$ 改为零仍可行且能降低代价，故[普通最优决策必取零转向](../Examples/RobotSteering.lean#L51)。增广问题还可加上 $vK=0$ 得到同样结论。去掉软行条件，给定 $w+d\ge0.2$ 并最小化决策两分量与松弛量的平方和，两套 QP 在书中起点都有[唯一最优决策](../Tests/Robot.lean#L113) $(0.1,0,0.1)$。这条人为指定的软行只检验逻辑推断。普通障碍行不含 $w$，本身无法推出图中全程零转向或无法到达。
+**转向为什么可能为零。** 在当前角速度合法、软行与 $w$ 无关、固定第二分量时非零转向严格增费的条件下，把 $w$ 改为零仍可行且能降低代价，故[普通最优决策必取零转向](../Examples/RobotSteering.lean#L51)。增广问题还可加上 $vK=0$ 得到同样结论。去掉软行条件，给定 $w+d\ge0.2$ 并最小化决策两分量与松弛量的平方和，两套 QP 在书中起点都有[唯一最优决策](../Tests/RobotTurn.lean#L52) $(0.1,0,0.1)$。这条人为指定的软行只检验逻辑推断。普通障碍行不含 $w$，本身无法推出图中全程零转向或无法到达。
+
+<a id="robot-symmetry"></a>
+
+### 在哪些条件下，机器人会一直保持直行？
+
+[审查报告](第3章_HOCBF理论库只读审查报告_763f844.pdf)第 22 页将图 3.2–3.3 的解释分为三个问题。最优决策是否转向取决于 QP。采样点的结论能否延续到下一次更新取决于动力学和拼接。沿直线能否到达目标还取决于连续时间内的避障条件。
+
+#### 1. 从一个采样点到整个保持段
+
+令 $X=x-40$、$Y=y-15$ 为相对障碍圆心的坐标，$\theta$ 为航向角、$\phi$ 为角速度、$w=\dot\phi$。采用前述机器人模型和单位线性增益。[对称状态](../Examples/RobotSymmetry.lean#L24)满足
+
+$$
+Y=\theta=\phi=0.
+$$
+
+速度 $v$ 可以非零。对每个采样点，要求状态避开圆心，并用[逐次取优条件](../Examples/RobotSampled.lean#L29)核对以下三点。软行及代价允许随采样点变化。
+
+- 软行的线性部分在 $(1,0)$ 上取零，即它与 $w$ 无关。
+- 固定第二分量 $r$ 后，若 $w\ne0$，则 $e(0,r)<e(w,r)$。普通模型取 $r=s$，增广模型取 $r=\nu$。
+- 实际施加的决策与某个松弛量组成该采样状态上的最优解。允许多个最优解，但仅知道某个最优解存在还不够。
+
+普通避障行不含 $w$。对增广行，对称状态给出 $K=(Y\cos\theta-X\sin\theta)/\rho=0$，所以 $vK=0$。角速度已经为零，令 $w=0$ 满足转向硬约束，且不影响其余约束或原松弛量。由严格降费可知，[普通](../Examples/RobotSymmetry.lean#L31)与[增广](../Examples/RobotSymmetry.lean#L37)的任一最优决策都取 $w=0$。
+
+在第 $n$ 个闭段 $[t_n,t_{n+1}]$ 上，先由 $\dot\phi=w_n=0$ 得 $\phi=0$，再由 $\dot\theta=\phi$ 得 $\theta=0$，最后由 $\dot Y=v\sin\theta$ 得 $Y=0$。Lean 分别验证了[保持驱动力的普通段](../Examples/RobotSymmetry.lean#L78)和[保持推力变化率的增广段](../Examples/RobotSymmetry.lean#L86)。后者使用实际变化的推力。推导不要求速度为零，也不要求旧决策在段内持续最优。
+
+#### 2. 跨段归纳与时间覆盖
+
+在已有的零阶保持执行上，上一段的右端状态就是下一段的初态。由[段间归纳](../Examples/RobotSampled.lean#L65)，每段起点都可以重新使用本段取优条件，得到 $w_n=0$ 并保持对称。两条定理分别见[普通模型](../Examples/RobotSampled.lean#L106)和[增广模型](../Examples/RobotSampled.lean#L115)。它们没有预设段内避障安全。
+
+在目标时间集 $I$ 上，另由[时钟覆盖](../Examples/RobotSampled.lean#L50)确认每个读数都来自有效段。切换时刻的控制属于新段。此处逐点取优假设覆盖全部编号段，$I$ 只限定结论的读数范围。时刻严格递增未必覆盖整个半轴，周期 $0.1$ 秒的[测试时钟](../Tests/RobotSampled.lean#L26)满足半轴覆盖。
+
+#### 3. 从连续避障到目标不可达
+
+再要求每个执行段上[障碍净距非负](../Examples/RobotSampled.lean#L43)。这个条件独立于采样点可行性，只涉及障碍距离，速度和输入限制仍需另外核查。沿对称直线 $y=15$，安全条件化为
+
+$$
+|X(t)|\ge5,\qquad x(t)\in(-\infty,35]\cup[45,\infty).
+$$
+
+机器人从 $(5,15)$ 出发。若在某个执行时刻到达右侧分支，包含该时刻的[连续有限前缀](../Examples/RobotSampled.lean#L81)上必有一点满足 $X=0$，与避障条件矛盾。故[介值性论证](../Examples/RobotReachability.lean#L28)排除了右侧分支。对每个覆盖时刻都有
+
+$$
+x(t)\le35,\qquad \|p(t)-(65,15)\|_2\ge30,\qquad p(t)\ne(65,15).
+$$
+
+[普通结论](../Examples/RobotSampled.lean#L125)与[增广结论](../Examples/RobotSampled.lean#L135)均固定原书五维物理初态，后者允许任意满足前提的初始推力。[边界状态](../Examples/RobotReachability.lean#L68) $(35,15)$ 使距离界取等号，仅用于说明几何界精确。没有证明从给定初态必能达到这一边界，或速度最终为零。
+
+#### 4. 只改变软行的对照
+
+在静止起点，增广初始推力取零。两种模型分别固定自己的硬约束和代价 $w^2+r^2+\delta^2$。
+
+| 软约束 | 唯一最优 $(w,r,\delta)$ | 已验证的执行 |
+| --- | --- | --- |
+| [中性软行](../Tests/RobotTurn.lean#L33) $0\le\delta$ | $(0,0,0)$ | 两种模型都存在覆盖[整个非负半轴的静止解](../Tests/RobotSampled.lean#L58)。 |
+| [转向请求](../Tests/RobotTurn.lean#L52) $w+\delta\ge0.2$ | $(0.1,0,0.1)$ | 首段 $\phi=t/10$、$\theta=t^2/20$，位置仍为 $(5,15)$。两套[实际动力学](../Tests/RobotTurn.lean#L76)、[物理界](../Tests/RobotTurn.lean#L94)和[沿段重验的最优性](../Tests/RobotTurn.lean#L106)均通过。 |
+
+转向请求使软行的转向系数变成 $-1$。每个 $0<t\le0.1$ 都有 $\phi,\theta>0$，因此[对称性被打破](../Tests/RobotSampled.lean#L83)。这条原地旋转轨迹没有绕过障碍物。另用[反例 55 的运动段](../Tests/RobotSampled.lean#L70)验证了速度为正、保持对称和速度下界障碍行失效可以同时成立。上述对照没有指定原书仿真所用的实际软行，不能据此认定所有普通控制器都会停车，或所有增广控制器都能绕行。
 
 <a id="covered-projection"></a>
 
@@ -1856,7 +1913,7 @@ $$
 q(t)=7/6400-t/20+t^2/2,\qquad v(t)=t-1/20.
 $$
 
-在 $t=1/40$，保持中的 $\psi_2=-2$。到 $t=1/20$，$q=-1/6400$ 已经越界。首段结束时位置又回到 $7/6400$，速度为 $1/20$。后续恒取 $u=0$，位置线性增加。Lean 验证了[无限分段解、每个采样点的两层初值与最优决策及中点越界](../Tests/Counterexamples/HeldHOCBF.lean#L126)。这个反例检验把连续控制定理直接用于离散更新的推断。
+在 $t=1/40$，保持中的 $\psi_2=-2$。到 $t=1/20$，$q=-1/6400$ 已经越界。首段结束时位置又回到 $7/6400$，速度为 $1/20$。后续恒取 $u=0$，位置线性增加。Lean 验证了[无限分段解、每个采样点的两层初值与最优决策及中点越界](../Tests/Counterexamples/HeldHOCBF.lean#L126)。这个反例检验从采样点安全推断整段安全的局限。其原初态下，即使一直使用最大允许加速度也会越界，见[反例 54 的制动界](#held-comparison-54)。
 
 **可验证的充分条件。** 设 $r(t)$ 是沿实际保持解计算的某条行值，控制在 $[a,d]$ 内按同一个旧决策求值。若有 $L\ge0$ 使
 
@@ -1865,6 +1922,89 @@ r(a)\ge L(d-a),\qquad r(t)\ge r(a)-L(t-a)\quad (a\le t\le d),
 $$
 
 则 $r(t)\ge0$。可用[沿解的时间 Lipschitz 界](TheoremIndex.md#hsd-001)证明第二式。再结合完整初值、分段解的衔接、时间覆盖和沿段比较，得到[普通采样间安全](TheoremIndex.md#hsd-007)。[增广版本](TheoremIndex.md#hsd-010)对主行及每条双侧辅助行分别验证，其他硬约束也要给出保持证明。实际信号在半开区间保持 $(w,\nu)$，物理力随时间积分，切换时使用新决策和连续的辅助状态。[两段切换测试](../Tests/HeldSafety.lean#L118)中，第一段的辅助上界行值从 $1/2$ 降至零，随后在新输入下保持安全。
+
+<a id="held-comparison-54"></a>
+
+### 反例五十四 · 同一最优反馈连续执行安全，采样保持越界
+
+[完整 Lean 命题](../Tests/Counterexamples/HeldComparison.lean#L96)验证[第 3 章初审报告](第3章_HOCBF理论库只读审查报告_763f844.pdf)第 23 页的候选对照。反例 44 保持原有编号和初态。反例 54 将其初值的两个分量同时减半，在这个**新的共同初态**上比较两种更新方式。系统、输入域、递推、QP 和采样时钟都复用[反例 44 的定义](../Tests/Counterexamples/HeldHOCBF.lean#L32)。
+
+#### 为什么要换初态
+
+由 $\dot q=v,\ \dot v=u$ 和 $u\le1$，对已有的合法闭段经典解依次比较 $v_0+t-v(t)$ 与 $q_0+v_0t+t^2/2-q(t)$，可得[制动界](../Tests/Counterexamples/HeldBraking.lean#L34)
+
+$$
+v(t)\le v_0+t,\qquad q(t)\le q_0+v_0t+\tfrac12t^2.
+$$
+
+代入原初态 $(7/6400,-1/20)$ 和 $t=1/20$，上界为 $-1/6400$。[原轨迹取到等号](../Tests/Counterexamples/HeldBraking.lean#L70)，任何其他合法反馈也无法在同一初态上给出[全程安全的半轴经典解](../Tests/Counterexamples/HeldBraking.lean#L76)。仅凭原例无法分离初始制动距离不足和采样保持的影响。
+
+#### 固定同一初态和同一优化问题
+
+取 $b=q$，两级增益均为 $r\mapsto80r$，按[同一初值](../Tests/Counterexamples/HeldComparison.lean#L57)开始，
+
+$$
+(q_0,v_0)=\left(\tfrac7{12800},-\tfrac1{40}\right),\qquad
+\psi_1(0)=v_0+80q_0=\tfrac3{160}>0.
+$$
+
+在每次求解时最小化 $u^2+d^2$，满足 $-1\le u\le1$、$d\ge0$ 和 $R_2=u+160v+6400q\ge0$。记 $a=-160v-6400q$。硬输入集为 $[\max(-1,a),1]$，故[可行当且仅当](../Tests/Counterexamples/HeldComparison.lean#L34) $a\le1$。由[标量区间最优性判据](TheoremIndex.md#opt-015)得到
+
+$$
+(u,d)\text{ 最优}\quad\Longleftrightarrow\quad
+a\le1\quad\text{且}\quad (u,d)=(k(q,v),0),\qquad
+k(q,v)=\max(0,\min(1,a)).
+$$
+
+正罚权保证松弛量也唯一。[该等价式](../Tests/Counterexamples/HeldComparison.lean#L40)对每个状态都成立。若 $a>1$，截断公式虽给出 $k=1$，原 QP 仍无解。两种执行在起点都选 $(u,d)=(1/2,0)$。
+
+#### 连续更新
+
+连续代入 $k$ 得到[显式解](../Tests/Counterexamples/HeldComparisonFlow.lean#L21)
+
+$$
+\begin{aligned}
+q_c(t)&=(7/12800+3t/160)e^{-80t},\\
+v_c(t)&=(-1/40-3t/2)e^{-80t},\\
+u_c(t)&=(1/2+120t)e^{-80t}.
+\end{aligned}
+$$
+
+输入在 $t=1/120$ 处取得[唯一最大值](../Tests/Counterexamples/HeldComparisonFlow.lean#L53) $\frac32 e^{-2/3}<1$。证明用 $e^s\ge1+s$ 和非零 $s$ 时的严格不等式，取 $s=80t-2/3$，无需采样估计。对所有 $t\ge0$ 均有 $u_c(t)>0$，所以两端截断都未触发。该轨迹满足[共同控制律下的解方程](../Tests/Counterexamples/HeldComparisonLaw.lean#L42)。闭环向量场具有统一状态 Lipschitz 界，因而[同初态的半轴解唯一](../Tests/Counterexamples/HeldComparisonLaw.lean#L56)。
+
+沿这条解，$q_c(t)>0$，$\psi_1(t)=(3/160)e^{-80t}>0$，$R_2(t)=0$。已验证[两层严格安全](../Tests/Counterexamples/HeldComparisonFlow.lean#L87)及[每一时刻的最优决策](../Tests/Counterexamples/HeldComparison.lean#L51)。位置趋于零，逐时严格为正不提供统一正余量。
+
+#### 每隔 0.1 秒更新，段内保持命令
+
+[合法保持执行](../Tests/Counterexamples/HeldComparisonSampled.lean#L34)使用 $t_n=n/10$，按[同一控制律](../Tests/Counterexamples/HeldComparison.lean#L75)在各采样点求值。首段 $u_0=1/2$，其后 $u_n=0$。两个端点共享状态，切换时采用新命令。每个采样点的[两层余量严格为正](../Tests/Counterexamples/HeldComparisonSampled.lean#L53)，且[完整决策唯一最优](../Tests/Counterexamples/HeldComparison.lean#L78)。
+
+首段位置和速度为
+
+$$
+q_s(t)=\tfrac7{12800}-\tfrac{t}{40}+\tfrac{t^2}{4}
+=\tfrac14(t-\tfrac1{20})^2-\tfrac1{12800},\qquad
+v_s(t)=\tfrac{t}{2}-\tfrac1{40}.
+$$
+
+| 时刻 | 沿采样执行的精确结果 | 含义 |
+| --- | --- | --- |
+| $0$ | $q=7/12800$，$\psi_1=3/160$，$u=1/2$ | 双方初始决策相同。 |
+| $1/80$ | $q=7/25600$，$\psi_1=1/320$，$a=5/4$ | [两层尚严格为正，QP 已不可行](../Tests/Counterexamples/HeldComparison.lean#L84)。 |
+| $1/40$ | $R_2=-1$ | [沿保持命令核算](../Tests/Counterexamples/HeldComparisonSampled.lean#L95)，此时末级行已失效。 |
+| $1/20$ | $q=-1/12800$ | [全半轴最低值](../Tests/Counterexamples/HeldComparisonSampled.lean#L88)，安全条件被违反。 |
+| $1/10$ | $q=7/12800$，$v=1/40$ | 下一采样点已回到交集内，后续位置线性增加。 |
+
+首段因式分解后两个零点都位于两次采样之间。结合后续各段的位置严格为正，得到[整个非负半轴上的精确判据](../Tests/Counterexamples/HeldComparisonSampled.lean#L126)
+
+$$
+q_s(t)<0\quad\Longleftrightarrow\quad
+\frac{4-\sqrt{2}}{80}<t<\frac{4+\sqrt{2}}{80}
+\qquad(t\ge0).
+$$
+
+两个端点均[恰好取零](../Tests/Counterexamples/HeldComparisonSampled.lean#L117)，因而越界区间为开区间。约从 $0.03232$ 秒至 $0.06768$ 秒，两个采样点都在区间外。
+
+**结论边界。** 反例 54 排除了从同一初态的连续最优反馈安全和逐采样点最优推断保持执行全程安全。它没有给出任意采样周期的结论，也未满足逐段行值非负或[独立采样裕度](TheoremIndex.md#hsd-007)的前提。另取 $(q,v)=(2/6400,-1/40)$，该点在高阶交集内，但[末级行最大值为 $-1$](../Tests/Counterexamples/HeldBraking.lean#L96)。由此可知固定增益在完整交集上[没有有界输入 HOCBF 证书](../Tests/Counterexamples/HeldBraking.lean#L120)。定理 3.2 在其适用假设下的保持结论不受影响。
 
 <a id="robot-objective"></a>
 
@@ -1891,7 +2031,7 @@ $$
 | $w^2+\nu^2$ | 改为惩罚力变化率 | $\nu=0$ |
 | $E_h$ | 无约束极小点 $-15$ 在下界之外，代价在可行区间上递增 | $\nu=-2$ |
 
-$h>0$ 时，$E_h$ 对两维决策[严格凸](../Examples/RobotAttainment.lean#L101)。保留原运行代价时可使用此式，若有意惩罚力变化率应另行注明权重和量纲。两者均未自动计入终端罚项。
+$h>0$ 时，$E_h$ 对两维决策[严格凸](../Examples/RobotAttainment.lean#L101)。保留原运行代价时可使用此式，若有意惩罚力变化率应另行注明权重和量纲。两者均未自动计入终端罚项。将试验一的最优决策代回实际保持段，得到[反例 55](#robot-effort-55)。
 
 **终端目标会改变决策评价。** [试验二](../Tests/Counterexamples/RobotObjective.lean#L191)恢复初始力为零，取 $T=0.1$。令位置误差平方为 $V$。静止时 $\dot V=0$，软行 $\dot V+V\le d$ 对任一增广决策都要求 $d\ge3600$。Lean 验证了[残差与输入无关](../Tests/Counterexamples/RobotObjective.lean#L158)。未假设这个候选函数满足完整 CLF 定义。以 $E_T+d^2$ 为代价时，原地等待、$d=3600$ 处处逐点最优。
 
@@ -1902,6 +2042,56 @@ J_{\rm move}-J_{\rm wait}=\tfrac{T^3}{6}(2M^2-p).
 $$
 
 因此运动严格优于等待[当且仅当 $p>2M^2$](../Tests/Counterexamples/RobotObjective.lean#L125)。该阈值仅适用于这对具体轨迹。这证明了即使逐段精确计费并加入位置软约束，也不能直接认定解出了原有限时域问题。原书未指定实际采用该软行或权重。
+
+<a id="robot-effort-55"></a>
+
+### 反例五十五 · 积分代价精确，保持的最优决策仍会失去可行性
+
+**要检验的推断。** 在采样时刻满足全部硬约束、并使保持段真实输入能量最小的决策，能否在整个保持段内持续满足这些硬约束？[Lean 汇总命题](../Tests/Counterexamples/RobotEffort.lean#L90)给出反例。它沿用[反例 45 的试验一](../Tests/Counterexamples/RobotObjective.lean#L26)，保留原书机器人五维初态，另选初始推力 $s_0=1$ N，取 $M=1650$、$h=1/10$、单位增益、中性软行和单位松弛罚权。试验二的零初始推力及终端距离罚项均未参与。
+
+**先在起点取优。** 令 $w$ 为角加速度，$\nu=\dot s$ 为恒定推力变化率，$\delta$ 为松弛量。精确代价为
+
+$$
+E_h(w,\nu)+\delta^2=h(w^2+1)+h^2\nu+\frac{h^3}{3}\nu^2+\delta^2.
+$$
+
+无约束驻点 $\nu=-15$ 违反初始速度下界行 $\nu\ge-2$。由[反例 45 的最优性](../Tests/Counterexamples/RobotObjective.lean#L51)与严格凸性，初始 QP 的[唯一最优解](../Tests/Counterexamples/RobotEffort.lean#L25)为 $(w,\nu,\delta)=(0,-2,0)$。沿实际轨迹积分得到的[运行能量](../Tests/Counterexamples/RobotEffort.lean#L32)为 $61/750$。
+
+**再沿同一决策检查全段。** 对直行常值决策 $(0,\nu)$，相对起点的位移记为 $d$。由[增广解](../Tests/Counterexamples/RobotEffortFlow.lean#L45)及[物理投影](../Tests/Counterexamples/RobotEffortFlow.lean#L54)可得
+
+$$
+s(t)=1+t\nu,\qquad v(t)=\frac{t+\nu t^2/2}{M},\qquad
+d(t)=\frac{t^2/2+\nu t^3/6}{M}.
+$$
+
+以下各项均沿 $\nu=-2$ 对应的同一条轨迹计算，区间含首尾两点。物理界直接从解析解推出，因而无须预设整段 QP 可行。
+
+| 检查对象 | 在 $0\le t\le1/10$ 上的结论 |
+| --- | --- |
+| [实际速度与一阶速度条件](../Tests/Counterexamples/RobotEffortRows.lean#L57) | $v=(t-t^2)/M$ 在起点为零，在[每个正时刻严格为正](../Tests/Counterexamples/RobotEffort.lean#L37)。$v$ 与 $v+s/M$ 均在 $[0,5]$ 内。 |
+| [推力、角加速度、角速度](../Tests/Counterexamples/RobotEffortRows.lean#L90) | $s=1-2t$ 在物理界内，辅助行 $-4950\le s+\nu\le4950$ 成立，角加速度与角速度均为零，转向相关行通过。 |
+| [避障链](../Tests/Counterexamples/RobotEffortRows.lean#L75) | 净距 $30-d\ge29$，前三层均满足条件。[修正后的末级值](../Tests/Counterexamples/RobotEffortRows.lean#L68)为 $30-d-3v-(3s+\nu)/M$，也非负。 |
+| [速度末级上下界](../Tests/Counterexamples/RobotEffortInterval.lean#L57) | 两行要求 $0\le R(t)\le5$，其中 $R=v+2s/M+\nu/M=(-3t-t^2)/M$。上界通过，[下界仅在起点成立](../Tests/Counterexamples/RobotEffort.lean#L44)。 |
+| [软行与替代决策](../Tests/Counterexamples/RobotEffort.lean#L59) | 在 $0<t\le1/10$，任意松弛量都无法修复原决策。仍在这条轨迹的[同一时刻、同一状态](../Tests/Counterexamples/RobotEffort.lean#L71)，改用 $(0,0,0)$ 就可行。 |
+
+因此，原决策失效、当前 QP 无解、实际速度越界是三个不同命题。这里仅第一个发生。另有一条[从起点就保持零变化率](../Tests/Counterexamples/RobotEffort.lean#L80)的对照轨迹，整段通过硬约束，运行能量高于原决策。
+
+#### 哪些直行常值决策能通过整个保持段？
+
+固定上述起点、方向、增益和周期，令 $\nu$ 遍历所有实数。起点全部硬约束给出[区间 $[-2,4949]$](../Tests/Counterexamples/RobotEffortFeasibility.lean#L45)。对这个区间内的每个候选值，沿它自身的轨迹用[独立估计](../Tests/Counterexamples/RobotEffortRows.lean#L29)验证其余各行，再用[原 QP 的硬输入集](../Tests/Counterexamples/RobotEffortFeasibility.lean#L22)归结到两条不等式。
+
+1. **速度下界行。** $MR(t)=2+t+\nu(1+2t+t^2/2)$。在 $t=1/10$ 检查得 $\nu\ge-420/241$。取等号时右端分解为 $(1-10t)(62+21t)/241$，全段非负。由于 $\nu$ 的系数为正，这也是[这条行在全段成立的充分条件](../Tests/Counterexamples/RobotEffortInterval.lean#L30)。
+2. **推力辅助上界行。** $s(t)+\nu=1+(1+t)\nu\le4950$ 在整个区间成立[当且仅当 $\nu\le49490/11$](../Tests/Counterexamples/RobotEffortInterval.lean#L46)。例如 [$\nu=4949$](../Tests/Counterexamples/RobotEffortFeasibility.lean#L87) 在初始时刻可行且始终满足速度下界行，段末却有 $s+\nu=5444.9>4950$。这说明单独的速度阈值不足以保证全部硬约束。
+
+合并得到[全部硬约束的充要条件](../Tests/Counterexamples/RobotEffortFeasibility.lean#L72)
+
+$$
+\forall t\in[0,1/10],\ (0,\nu)\in U_{\mathrm{hard}}(t,y_\nu(t))
+\quad\Longleftrightarrow\quad
+-\frac{420}{241}\le\nu\le\frac{49490}{11}.
+$$
+
+对中性软行，[零松弛即可行](../Tests/Counterexamples/RobotEffortFeasibility.lean#L64)。将同一段能量限制到这个区间，[唯一最小点](../Tests/Counterexamples/RobotEffortFeasibility.lean#L96)为 $\nu=-420/241$，两个端点都包含在内。这个最优性只针对指定首段、直行和常值变化率，不涵盖任意转向、时变决策、多段控制或原书含终端罚项的有限时域目标。
 
 <a id="auxiliary-qp"></a>
 
