@@ -2,7 +2,7 @@
 
 ## 未发布
 
-以 `v0.2.0` 为稳定基线，开发工作区累计新增 34 个专题模块、212 条公开定理与引理及 25 个编号反例。保留第 2 章的接口、工具链与版本标签。
+以 `v0.2.0` 为稳定基线，开发工作区累计新增 36 个专题模块、223 条公开定理与引理及 27 个编号反例。保留第 2 章的接口、工具链与版本标签。
 
 ### 第 3 章 · 只读审查与整改
 
@@ -17,6 +17,9 @@
 - [P2-05](docs/Chapter3Remediation.md#p2-05-evidence) 在 `b5776f4` 基础上证明[反例 44 原初态的制动界](Tests/Counterexamples/HeldBraking.lean#L60)。新增[标量区间投影定理](docs/Chapter3Coverage.md#held-comparison-54) OPT-014、OPT-015，独立登记[反例 54](Tests/Counterexamples/HeldComparison.lean#L96)。同一初态、输入盒和 QP 下，连续最优反馈安全，周期 0.1 秒的采样保持执行在两次采样之间越界。已验证精确越界区间及整域可行性限制。
 - [P2-06](docs/Chapter3Remediation.md#p2-06-evidence) 保留反例 45，独立登记[反例 55](Tests/Counterexamples/RobotEffort.lean#L90)。证明初始 QP 的唯一最优决策在保持期间立即违反速度下界障碍行，而物理速度仍合规，同一状态仍有可行决策。给出该直行族的[整段可行区间与最小能量决策](docs/Assumptions.md#robot-effort-55)。新增 5 个测试模块，主库接口不变。
 - [P2-07](docs/Chapter3Remediation.md#p2-07-evidence) 对普通和增广机器人证明[跨采样段对称性及连续避障条件下的目标不可达性](Examples/RobotSampled.lean#L106)，并给出[改变软行后的最优转向](Tests/RobotTurn.lean#L52)及真实首段解。新增 3 个示例和 2 个测试模块。见 [P2-05 至 P2-07 联合验收](docs/Chapter3Remediation.md#p2-sampling-checkpoint)。
+- [P2-08](docs/Chapter3Remediation.md#p2-08-evidence) 证明 ACC 的[严格正速度下界和联合可行条件](docs/Assumptions.md#acc-speed)。在原书初态对照[连续反馈](Tests/ACCSpeed.lean#L59)与[反例 56](Tests/Counterexamples/ACCSpeed.lean#L142)的最大制动，验证同时满足两种车距条件仍可能停车。新增 2 个示例模块和 2 个测试模块，主库接口与定理编号不变。
+- [P2-09](docs/Chapter3Remediation.md#p2-09-evidence) 为 IHOCBF-008、IHOCBF-014 和 HSD-008 分别增加[库内及独立下游调用](docs/Chapter3Coverage.md#integral-witnesses)。验证联合最大点、全体安全初值解的兼容提升及切换前后的动力学。新增 1 个示例模块、2 个测试模块和独立 Lake 目标 [`IntegralDemo`](docs/LibraryUsage.md#integral-demo)，纳入默认下游构建及 CI 内核重放。保留水箱目标、反例 43、56 和全部主库编号。
+- [P2-10](docs/Chapter3Remediation.md#p2-10-evidence) 登记 HOBF-016 至 HOBF-026，证明[逐层增益选择和零值限制](docs/Chapter3Coverage.md#note-3-1)、[严格正初值的指数下界和交集保持](docs/Assumptions.md#hobf-strict)。新增[反例 57](docs/Chapter3Coverage.md#ce-57)，完成 [P2-08 至 P2-10 联合验收](docs/Chapter3Remediation.md#p2-final-checkpoint)。
 
 ### 第 3 章 · 第 3.5 节高阶 QP 与机器人控制
 

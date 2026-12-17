@@ -1,5 +1,5 @@
 name = "cbfDownstream"
-defaultTargets = ["Tank"]
+defaultTargets = ["Tank", "IntegralDemo"]
 # Reuse the dependency checkouts locked by the parent project's manifest.
 packagesDir = "../../.lake/packages"
 
@@ -13,3 +13,7 @@ path = "../.."
 
 [[lean_lib]]
 name = "Tank"
+
+[[lean_lib]]
+name = "IntegralDemo"
+globs = ["IntegralDemo.+"]

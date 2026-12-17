@@ -26,8 +26,10 @@
 | 每个指定直达通道都还起作用吗 | [逐列相对阶 IHOCBF-017](#ihocbf-017) · [递推行 IHOCBF-018](#ihocbf-018) · [域内变化 IHOCBF-020](#ihocbf-020) · [反例四十七](Assumptions.md#dropped-direct-channel) |
 | 原漂移的二阶直达系数何时准确 | [系数差 IHOCBF-023](#ihocbf-023) · [域上判据 IHOCBF-025](#ihocbf-025) · [比较值 IHOCBF-027](#ihocbf-027) · [余项 IHOCBF-028](#ihocbf-028) · [反例四十八](Assumptions.md#direct-coefficient) |
 | 定理 3.3 对哪些解成立 | [主交集 IHOCBF-010](#ihocbf-010) · [联合不变性 IHOCBF-012](#ihocbf-012) · [投影 IHOCBF-013](#ihocbf-013) · [原系统 IHOCBF-014](#ihocbf-014) |
+| <a id="integral-witnesses"></a>如何在具体系统中调用这三条定理 | [紧域取值 IHOCBF-008](#ihocbf-008) · [全体原解提升 IHOCBF-014](#ihocbf-014) · [分段方程 HSD-008](#hsd-008) · [库内实例](Assumptions.md#integral-witnesses) · [独立下游](LibraryUsage.md#integral-demo) |
 | ACC 的二次增益如何保号 | [有限区间 FND-014](#fnd-014) · [全局界 FND-015](#fnd-015) · [负值侧 FND-016](#fnd-016) · [比较引理 FND-017](#fnd-017) |
 | 有界加速度与 HOCBF 能否同时满足 | [联合可行 CON-016](#con-016) · [输入区间 CON-017](#con-017) · [上确界 CON-018](#con-018) · [ACC 参数与两个反例](Assumptions.md#acc-feasibility) |
+| <a id="acc-speed"></a>ACC 如何同时保证车距和严格正速度 | [比较 FND-006](#fnd-006) · [速度下界](../Examples/ACCSpeed.lean#L37) · [联合可行性](../Examples/ACCSpeedFeasibility.lean#L62) · [正例与调用](LibraryUsage.md#acc-speed) · [反例 56](Assumptions.md#acc-speed-56) |
 | 缺少全交集证书时，怎样验证已有解 | [逐层比较 HOCBF-035](#hocbf-035) · [负值保号 HOCBF-036](#hocbf-036) · [二次增益 HOCBF-037](#hocbf-037) · [ACC 显式轨迹](../Tests/ACCTrajectory.lean#L117) |
 | 定理 3.2 如何证明，原式何时失效 | [沿解 HOCBF-030](#hocbf-030) · [反馈 HOCBF-031](#hocbf-031) · [充要条件 HOCBF-032](#hocbf-032) · [比较修正 HOCBF-033](#hocbf-033) · [自治 HOCBF-034](#hocbf-034) · [反例三十七](Assumptions.md#hocbf-exit) |
 | 式 (3.6) 有哪些时间混合项 | [一阶展开 HOCBF-009](#hocbf-009) · [二阶展开 HOCBF-010](#hocbf-010) · [一阶一致 HOCBF-011](#hocbf-011) · [混合项 HOCBF-012](#hocbf-012) |
@@ -38,6 +40,8 @@
 | 时变相对阶如何验证 | [全导数 TDR-001](#tdr-001) · [零次 TDR-002](#tdr-002) · [递推 TDR-003](#tdr-003) · [自治迭代 TDR-004](#tdr-004) · [定义 3.1 TDR-005](#tdr-005) · [限制 TDR-006](#tdr-006) · [唯一性 TDR-007](#tdr-007) · [低阶 TDR-008](#tdr-008) · [首项 TDR-009](#tdr-009) |
 | 定理 3.1 需要什么补充条件 | [闭区间 HOBF-009](#hobf-009) · [沿解充分条件 HOBF-010](#hobf-010) · [等价式 HOBF-011](#hobf-011) · [原书条件反例](Assumptions.md#hobf-exit) |
 | 最后一层接触边界后如何判断 | [时间闭性 HOBF-012](#hobf-012) · [切触判据 HOBF-013](#hobf-013) · [严格条件 HOBF-014](#hobf-014) · [邻域条件 HOBF-015](#hobf-015) |
+| 给定初值如何逐层选增益 | [前缀 HOBF-016](#hobf-016) · [零层 HOBF-017](#hobf-017) · [障碍 HOBF-018](#hobf-018) · [阈值 HOBF-019](#hobf-019) · [K 类 HOBF-020](#hobf-020) · [构造 HOBF-021](#hobf-021) |
+| 各层初值严格正时能保证什么 | [包含 HOBF-022](#hobf-022) · [解段 HOBF-023](#hobf-023) · [指定斜率 HOBF-024](#hobf-024) · [下界存在 HOBF-025](#hobf-025) · [严格交集 HOBF-026](#hobf-026) |
 | 定义 3.2 如何展开 | [零阶 HOBF-003](#hobf-003) · [递推 HOBF-004](#hobf-004) · [交集 HOBF-005](#hobf-005) · [原始约束 HOBF-006](#hobf-006) · [增益零点 HOBF-007](#hobf-007) · [沿解导数 HOBF-008](#hobf-008) |
 | 没有控制输入的标量递推如何保号 | [扩展 K 类 FND-012](#fnd-012) · [标量比较 FND-013](#fnd-013) · [负值段 HOBF-001](#hobf-001) · [整段递推 HOBF-002](#hobf-002) |
 | 时变集合如何组合及向右延续 | [固定集合 INV-018](#inv-018) · [二元交 INV-019](#inv-019) · [任意交 INV-020](#inv-020) · [闭集延续 INV-021](#inv-021) · [局部判据 INV-022](#inv-022) |
@@ -3125,6 +3129,160 @@ import ILeanSafeAutonomyCBF
 | 适用限制 | 允许切触，但邻域检验须覆盖交集外的点。此充分条件不要求整个时空处处满足最高阶不等式。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
+<a id="hobf-016"></a>
+
+### HOBF-016 · 递推层只依赖先前增益
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Dependence on the gain prefix |
+| 来源 | [第 3.1 节](BookMap.md#step-8)（印刷第 20–21 页，PDF 第 37–38 页），逐层选增益的项目推论 · 覆盖 [注 3.1](Chapter3Coverage.md#note-3-1) |
+| 数学假设 | 两组增益在所有 $j<i$ 上作为函数相等，向量场和输出相同。 |
+| 数学结论 | 两组递推所得的 $\psi_i$ 作为时空函数相等。 |
+| Lean 声明 | [`SafeAutonomyCBF.hobfPsi_congr_of_lt`](../ILeanSafeAutonomyCBF/HOCBF/InitialGains.lean#L28) |
+| 适用限制 | 仅在指定点处增益值相等，未必保持下一次求导所需的函数一致性。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="hobf-017"></a>
+
+### HOBF-017 · 零值层的下一层恒等式
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Recursion at a zero level |
+| 来源 | [第 3.1 节](BookMap.md#step-8)（印刷第 20–21 页，PDF 第 37–38 页），逐层选增益的项目推论 · 覆盖 [注 3.1](Chapter3Coverage.md#note-3-1) |
+| 数学假设 | $\psi_i(p)=0$，且 $\alpha_i(0)=0$（Lean 从零给增益编号）。 |
+| 数学结论 | $\psi_{i+1}(p)=D_F\psi_i(p)$。 |
+| Lean 声明 | [`SafeAutonomyCBF.hobfPsi_succ_of_eq_zero`](../ILeanSafeAutonomyCBF/HOCBF/InitialGains.lean#L37) |
+| 适用限制 | 把全导数解释为沿解导数还要有相应可微性和解方程。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="hobf-018"></a>
+
+### HOBF-018 · 零值层负导数排除初始交集
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Negative derivative obstruction at a zero level |
+| 来源 | [第 3.1 节](BookMap.md#step-8)（印刷第 20–21 页，PDF 第 37–38 页），逐层选增益的项目推论 · 覆盖 [注 3.1](Chapter3Coverage.md#note-3-1) |
+| 数学假设 | $i+1<m$，$\psi_i(t,z)=0$，$\alpha_i(0)=0$ 且 $D_F\psi_i(t,z)<0$。 |
+| 数学结论 | $z$ 不属于时刻 $t$ 的非负交集。 |
+| Lean 声明 | [`SafeAutonomyCBF.notMem_hobfIntersection_of_zero_of_neg`](../ILeanSafeAutonomyCBF/HOCBF/InitialGains.lean#L43) |
+| 适用限制 | 若 $i=m-1$，下一层不在初始条件中。此时检查的是式 (3.5)。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="hobf-019"></a>
+
+### HOBF-019 · 正值层的线性增益精确阈值
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Sharp linear gain threshold at a positive level |
+| 来源 | [第 3.1 节](BookMap.md#step-8)（印刷第 20–21 页，PDF 第 37–38 页），逐层选增益的项目推论 · 覆盖 [注 3.1](Chapter3Coverage.md#note-3-1) |
+| 数学假设 | $y>0$，导数 $d$ 与斜率 $k$ 为实数。 |
+| 数学结论 | $k>\max(0,-d/y)$ 当且仅当 $k>0$ 且 $d+ky>0$。 |
+| Lean 声明 | [`SafeAutonomyCBF.linearGain_pos_iff`](../ILeanSafeAutonomyCBF/HOCBF/InitialGains.lean#L53) |
+| 适用限制 | 严格不等式不含等号，不能在 $y=0$ 时使用该比值。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="hobf-020"></a>
+
+### HOBF-020 · 正斜率线性函数的 K 类性质
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Class K property of a positive linear gain |
+| 来源 | [第 3.1 节](BookMap.md#step-8)（印刷第 20–21 页，PDF 第 37–38 页），逐层选增益的项目推论 · 覆盖 [注 3.1](Chapter3Coverage.md#note-3-1) |
+| 数学假设 | 实斜率 $k>0$，任意实数集合 $D$。 |
+| 数学结论 | $r\mapsto kr$ 满足 `ClassKOn` 在 $D$ 上的条件。 |
+| Lean 声明 | [`SafeAutonomyCBF.classKOn_linearGain`](../ILeanSafeAutonomyCBF/HOCBF/InitialGains.lean#L58) |
+| 适用限制 | 只检查增益，不给出递推层可微性或最高阶符号。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="hobf-021"></a>
+
+### HOBF-021 · 指定初始点的逐层正增益构造
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Pointwise linear gains for strictly positive initial levels |
+| 来源 | [第 3.1 节](BookMap.md#step-8)（印刷第 20–21 页，PDF 第 37–38 页），逐层选增益的项目推论 · 覆盖 [注 3.1](Chapter3Coverage.md#note-3-1) |
+| 数学假设 | 给定 $p$ 和 $m$，$b(p)>0$。对任意正斜率序列，在 $i+1<m$ 时相应 $\psi_i$ 在 $p$ 可微。 |
+| 数学结论 | 存在正斜率序列，保留所需可微性，且 $\psi_i(p)>0$ 对所有 $i<m$ 成立。 |
+| Lean 声明 | [`SafeAutonomyCBF.exists_strict_initial_gains`](../ILeanSafeAutonomyCBF/HOCBF/InitialGains.lean#L66) |
+| 适用限制 | 斜率可依赖 $p,m$。不产生完整 HOBF 证书，也不保证一组增益覆盖全部初值，见[反例 57](Assumptions.md#initial-gains-57)。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="hobf-022"></a>
+
+### HOBF-022 · 严格正交集包含于非负交集
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Strict intersection implies nonnegative membership |
+| 来源 | [第 3.1 节](BookMap.md#step-8)（印刷第 20 页，PDF 第 37 页），严格正初值的项目推论 · 覆盖 [定理 3.1](Chapter3Coverage.md#thm-3-1) |
+| 数学假设 | 同一向量场、输出、增益、阶数和时刻。 |
+| 数学结论 | 所有 $i<m$ 均严格为正的状态属于式 (3.4) 的交集。 |
+| Lean 声明 | [`SafeAutonomyCBF.hobfStrictIntersection_subset`](../ILeanSafeAutonomyCBF/HOCBF/Strict.lean#L35) |
+| 适用限制 | 拓扑内点未必逐层严格正，见[反例 34 的对照](../Tests/HOBFStrict.lean#L80)。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="hobf-023"></a>
+
+### HOBF-023 · 严格正初值的有限段保持
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Strict positivity along a solution segment |
+| 来源 | [第 3.1 节](BookMap.md#step-8)（印刷第 20 页，PDF 第 37 页），严格正初值的项目推论 · 覆盖 [定理 3.1](Chapter3Coverage.md#thm-3-1) |
+| 数学假设 | `IsHOBFWith` 证书，$a\le t$，解定义在 $[t,u]$ 上，初态各层 $\psi_i>0$（$i<m$）。 |
+| 数学结论 | 整个闭区间上各受约束层严格为正。 |
+| Lean 声明 | [`SafeAutonomyCBF.IsHOBFWith.strict_on`](../ILeanSafeAutonomyCBF/HOCBF/Strict.lean#L90) |
+| 适用限制 | 不要求增益负侧符号。允许初值为零的情形仍需检查其他条件。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="hobf-024"></a>
+
+### HOBF-024 · 指定斜率上界的逐层指数下界
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Exponential lower bound with a supplied gain bound |
+| 来源 | [第 3.1 节](BookMap.md#step-8)（印刷第 20 页，PDF 第 37 页），严格正初值的项目推论 · 覆盖 [定理 3.1](Chapter3Coverage.md#thm-3-1) |
+| 数学假设 | 同 HOBF-023，$i<m$、$L>0$，沿段 $\alpha_i(y_i(s))\le L y_i(s)$，其中 $y_i(s)=\psi_i(s,x(s))$。 |
+| 数学结论 | 对 $s\in[t,u]$ 有 $y_i(s)\ge e^{-L(s-t)}y_i(t)$。 |
+| Lean 声明 | [`SafeAutonomyCBF.IsHOBFWith.exp_lower_on`](../ILeanSafeAutonomyCBF/HOCBF/Strict.lean#L126) |
+| 适用限制 | 线性增益可用其斜率。该估计不提供无限时域上一致的正裕度。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="hobf-025"></a>
+
+### HOBF-025 · 逐层正指数下界的存在性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Existence of levelwise exponential lower bounds |
+| 来源 | [第 3.1 节](BookMap.md#step-8)（印刷第 20 页，PDF 第 37 页），严格正初值的项目推论 · 覆盖 [定理 3.1](Chapter3Coverage.md#thm-3-1) |
+| 数学假设 | 同 HOBF-023，并固定 $i<m$。 |
+| 数学结论 | 存在 $L>0$ 使整个解段满足 HOBF-024 的指数下界。 |
+| Lean 声明 | [`SafeAutonomyCBF.IsHOBFWith.exists_exp_lower_on`](../ILeanSafeAutonomyCBF/HOCBF/Strict.lean#L140) |
+| 适用限制 | 由证书的 K 类 Lipschitz 条件提供，可随层而异，不主张最优。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="hobf-026"></a>
+
+### HOBF-026 · 严格正交集的时变前向不变性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Forward invariance of the strict intersection |
+| 来源 | [第 3.1 节](BookMap.md#step-8)（印刷第 20 页，PDF 第 37 页），严格正初值的项目推论 · 覆盖 [定理 3.1](Chapter3Coverage.md#thm-3-1) |
+| 数学假设 | 给定从 $a$ 开始的 `IsHOBFWith` 证书。 |
+| 数学结论 | `hobfStrictIntersection` 从 $a$ 起满足 `IsTimeVaryingInvariantFrom`。 |
+| Lean 声明 | [`SafeAutonomyCBF.IsHOBFWith.strictInvariant`](../ILeanSafeAutonomyCBF/HOCBF/Strict.lean#L150) |
+| 适用限制 | 结论量化已存在的射线解。既不证明解存在，也不自动覆盖非负交集的零值初态。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
 ## 第 3 章 · 时变相对阶与高阶控制障碍函数
 
 下文记 $D_f=\partial_t+L_f$，$C(t)$ 为式 (3.4) 的交集。$P_m$ 表示按式 (3.6) 分开计算纯时间和空间导数的 `bookValue`，$R_m$ 表示按全导数递推的 `hocbfValue`。递推链指 `HasHOCBFChain`。印刷证书指 `IsBookHOCBFWith`，递推证书指 `IsHOCBFWith`，两者使用同一组增益。详见[假设与反例](Assumptions.md#hocbf)。
@@ -3817,7 +3975,7 @@ import ILeanSafeAutonomyCBF
 
 ## 第 3 章 · ACC 的比较原理与输入可行性
 
-本节收录由 [ACC 案例](Assumptions.md#acc)提炼的主库结果。车辆模型、原书参数、沿解推论和数值反例分别见[调用指南](LibraryUsage.md#acc)与[原书路线](BookMap.md#step-8)。
+本节收录由 [ACC 案例](Assumptions.md#acc)提炼的主库结果。车辆模型、原书参数、沿解推论和数值反例分别见[调用指南](LibraryUsage.md#acc)与[原书路线](BookMap.md#step-8)。[P2-08](Chapter3Remediation.md#p2-08-evidence)补充[速度正性与可行区间](Assumptions.md#acc-speed)，车辆专用声明保留在示例层。
 
 <a id="fnd-014"></a>
 
@@ -4304,7 +4462,7 @@ import ILeanSafeAutonomyCBF
 | 属性 | 内容 |
 | --- | --- |
 | 英文名称 | Attainment on a compact joint decision domain |
-| 来源 | [第 3.4 节](BookMap.md#step-8)，定义 3.5 及式 (3.16)–(3.19)（印刷第 26–27 页，PDF 第 43–44 页） · 覆盖 [式 (3.19)](Chapter3Coverage.md#eq-3-19) |
+| 来源 | [第 3.4 节](BookMap.md#step-8)，定义 3.5 及式 (3.16)–(3.19)（印刷第 26–27 页，PDF 第 43–44 页） · 覆盖 [式 (3.19)](Chapter3Coverage.md#eq-3-19) · [库内调用](../Examples/CompactIntegral.lean#L163)与[下游调用](../integration/Downstream/IntegralDemo/Model.lean#L228) |
 | 数学假设 | 定义 3.5 的固定证书，时刻在起点之后或等于起点，状态属于主交集，当前决策域紧。 |
 | 数学结论 | 存在联合可行决策且在该域取得最大值。 |
 | Lean 声明 | [`SafeAutonomyCBF.IntegralExtension.IsIHOCBFWith.exists_isMaxOn`](../ILeanSafeAutonomyCBF/HOCBF/Integral.lean#L105) |
@@ -4388,7 +4546,7 @@ import ILeanSafeAutonomyCBF
 | 属性 | 内容 |
 | --- | --- |
 | 英文名称 | Plant invariance under compatible solution lifts |
-| 来源 | [第 3.4 节](BookMap.md#step-8)，定理 3.3（印刷第 27 页，PDF 第 44 页）的条件版 · 覆盖 [定理 3.3](Chapter3Coverage.md#thm-3-3) |
+| 来源 | [第 3.4 节](BookMap.md#step-8)，定理 3.3（印刷第 27 页，PDF 第 44 页）的条件版 · 覆盖 [定理 3.3](Chapter3Coverage.md#thm-3-3) · [库内调用](../Examples/CompactIntegral.lean#L217)与[下游调用](../integration/Downstream/IntegralDemo/Model.lean#L267) |
 | 数学假设 | 证书和增益满足比较条件。固定原反馈的每条安全初值解均有满足联合初值、控制一致和实际约束的增广提升。 |
 | 数学结论 | 原安全集前向不变，且原控制沿全部此类解合法。 |
 | Lean 声明 | [`SafeAutonomyCBF.IntegralExtension.IsIHOCBFWith.forwardInvariant_of_lifts`](../ILeanSafeAutonomyCBF/HOCBF/IntegralSafety.lean#L94) |
@@ -5220,7 +5378,7 @@ import ILeanSafeAutonomyCBF
 | 属性 | 内容 |
 | --- | --- |
 | 英文名称 | Projection of held augmented dynamics |
-| 来源 | [第 3.5 节](BookMap.md#step-8)采样执行的项目补充判据 · 覆盖 [采样执行](Chapter3Coverage.md#sampling) |
+| 来源 | [第 3.5 节](BookMap.md#step-8)采样执行的项目补充判据 · 覆盖 [采样执行](Chapter3Coverage.md#sampling) · [库内调用](../Tests/HeldEquations.lean#L28)与[下游调用](../integration/Downstream/IntegralDemo/Held.lean#L72) |
 | 数学假设 | 给定增广保持执行，直接控制与辅助控制在每段内固定。 |
 | 数学结论 | 在每个左闭右开区间，原分量满足输入 $R u_n+Jz(t)$ 下的原系统方程，辅助分量满足保持辅助控制下的辅助方程。 |
 | Lean 声明 | [`SafeAutonomyCBF.SampledData.IsHeldExecution.solution_hold_project`](../ILeanSafeAutonomyCBF/Synthesis/HeldSafety.lean#L136) |

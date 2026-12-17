@@ -34,7 +34,7 @@
 | (2.5) | 8 / 25 | 核心 · A | [`safeSet`](../ILeanSafeAutonomyCBF/Invariance/Basic.lean#L27) 表达 $b(x)\ge0$。光滑性在使用导数的判据中另给。 |
 | (2.6) | 8 / 25 | 核心 · B | [单条解的必要性](TheoremIndex.md#inv-011)要求零水平点可微、解在右邻域安全。局部 Lipschitz 向量场、$C^1$ 障碍及严格上升方向下，边界导数非负给出[充分性](TheoremIndex.md#inv-004)。补上零水平点的半轴解后得到[自治场充要条件](TheoremIndex.md#inv-016)，[时变场](TheoremIndex.md#inv-015)还须对每个起始时刻量化。[假设与反例](Assumptions.md#nagumo)说明此处的 B 类限制。 |
 | (2.7) | 9 / 26 | 扩展 · B | 已给定反馈时可把 $F(t,x)=f(x,k(t,x))$ 代入[轨迹接口](../ILeanSafeAutonomyCBF/Dynamics/Trajectory.lean#L20)。专用控制接口限于仿射系统，未提供一般非仿射的输入选择理论。 |
-| (2.8) | 9 / 26 | 示例 · B | 第 3 章的 [ACC 动力学](../Examples/AdaptiveCruiseControl.lean#L59)取状态 $(v,z)$，对应 $\dot z=v_p-v,\ \dot v=u$。原书要求的速度正值域仍需另证，见 [P2-08](Chapter3Remediation.md#p2-08)。 |
+| (2.8) | 9 / 26 | 示例 · B | 第 3 章的 [ACC 动力学](../Examples/AdaptiveCruiseControl.lean#L59)取状态 $(v,z)$，对应 $\dot z=v_p-v,\ \dot v=u$。例 2.1 要求 $v_p,v>0$。恒正前车速度下，[P2-08](Chapter3Remediation.md#p2-08-evidence)已给出[自车速度正性充分条件](Assumptions.md#acc-speed)和[反例 56](Chapter3Coverage.md#ce-56)。 |
 | (2.9) | 10 / 27 | 核心 · C | 令 $\varepsilon>0$、$\alpha(r)=\varepsilon r$。安全起点、给定闭区间解、$C^1$ 障碍和整段实际行成立时可用 [CBF-006](TheoremIndex.md#cbf-006)。标量保号见 [FND-011](TheoremIndex.md#fnd-011)。集外起点的半轴估计需在集外也验证式 (2.9)，见 [CBF-007](TheoremIndex.md#cbf-007)。 |
 | (2.10) | 10 / 27 | 核心 · B | 代入 $V=-b$ 后，[FND-003](TheoremIndex.md#fnd-003) 给半轴上的标量指数上界。取正部后，[CBF-008](TheoremIndex.md#cbf-008) 给出正衰减率下违反量趋零。[误差界](TheoremIndex.md#cbf-009)或[紧集条件](TheoremIndex.md#cbf-010)可推出安全集距离趋零。分数次幂与有限进入时间界未机证。 |
 

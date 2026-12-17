@@ -14,19 +14,27 @@
 
 ## 当前进度 · 第 3 章审查整改
 
-**已验收 [10 / 16 项](docs/Chapter3Remediation.md)。** 未发现 P0。P1 已全部完成（3 / 3），P2 为 7 / 10，P3 为 0 / 3。
+**已验收 [13 / 16 项](docs/Chapter3Remediation.md)。** 未发现 P0。P1 已全部完成（3 / 3），P2 已全部完成（10 / 10），P3 为 0 / 3。
 
 [P2-01](docs/Chapter3Remediation.md#p2-01-evidence) 区分有限段保持、全局安全解和延拓。[P2-02](docs/Chapter3Remediation.md#p2-02-evidence) 已验证反例 37 的加强版。[P2-03](docs/Chapter3Remediation.md#p2-03-evidence) 已验证高阶初值正例、内部状态无界反例及完整状态有界的充分条件。[P2-04](docs/Chapter3Remediation.md#p2-04-evidence) 已验证正阶输出提取、时间覆盖与增广执行投影。
 
-**[P2-05 已在本地验收](docs/Chapter3Remediation.md#p2-05-evidence)。** [反例 54](docs/Assumptions.md#held-comparison-54)从同一初态执行同一最优反馈。连续更新保持安全，每 0.1 秒更新并保持时，全部采样点安全且决策最优，首段最低位置为 $-1/12800$。
+**[P2-05 已验收](docs/Chapter3Remediation.md#p2-05-evidence)。** [反例 54](docs/Assumptions.md#held-comparison-54)从同一初态执行同一最优反馈。连续更新保持安全，每 0.1 秒更新并保持时，全部采样点安全且决策最优，首段最低位置为 $-1/12800$。
 
-**[P2-06 已在本地验收](docs/Chapter3Remediation.md#p2-06-evidence)。** [反例 55](docs/Assumptions.md#robot-effort-55)将反例 45 的唯一段能量最优决策代回机器人动力学。在首个 0.1 秒内，物理速度满足上下界，但保持的决策在每个正时刻都违反速度下界障碍行。
+**[P2-06 已验收](docs/Chapter3Remediation.md#p2-06-evidence)。** [反例 55](docs/Assumptions.md#robot-effort-55)将反例 45 的唯一段能量最优决策代回机器人动力学。在首个 0.1 秒内，物理速度满足上下界，但保持的决策在每个正时刻都违反速度下界障碍行。
 
-**[P2-07 已在本地验收](docs/Chapter3Remediation.md#p2-07-evidence)。** 在对称初态、软约束与转向无关、严格惩罚非零转向、采样状态避开圆心且实际取优时，两套机器人模型均[保持对称](docs/Assumptions.md#robot-symmetry)。若整段持续避障，从 $(5,15)$ 出发到目标 $(65,15)$ 的距离始终至少为 30 米。另有[首段非零最优转向正例](Tests/RobotTurn.lean#L52)。[P2-05 至 P2-07 联合验收](docs/Chapter3Remediation.md#p2-sampling-checkpoint)已完成，下一项 [P2-08](docs/Chapter3Remediation.md#p2-08) 尚未开始。
+**[P2-07 已验收](docs/Chapter3Remediation.md#p2-07-evidence)。** 在对称初态、软约束与转向无关、严格惩罚非零转向、采样状态避开圆心且实际取优时，两套机器人模型均[保持对称](docs/Assumptions.md#robot-symmetry)。若整段持续避障，从 $(5,15)$ 出发到目标 $(65,15)$ 的距离始终至少为 30 米。另有[首段非零最优转向正例](Tests/RobotTurn.lean#L52)。[P2-05 至 P2-07 联合验收](docs/Chapter3Remediation.md#p2-sampling-checkpoint)对应检查点 `933a0b4`。
+
+**[P2-08 已验收](docs/Chapter3Remediation.md#p2-08-evidence)。** ACC 从原书初态出发，[连续反馈](Tests/ACCSpeed.lean#L59)同时保持车距和严格正速度。[反例 56](docs/Assumptions.md#acc-speed-56)采用最大制动，两种车距约束和加速度界始终成立，却在 $5000/981$ 秒首次停车。
+
+**[P2-09 已验收](docs/Chapter3Remediation.md#p2-09-evidence)。** 对紧决策域上的联合最大值、覆盖全体原解的兼容提升、保持段投影方程，分别完成[库内具体调用](docs/Chapter3Coverage.md#integral-witnesses)和[独立下游复用](docs/LibraryUsage.md#integral-demo)。
+
+**[P2-10 已验收](docs/Chapter3Remediation.md#p2-10-evidence)。** 在指定点逐层选择增益。[反例 57](docs/Assumptions.md#initial-gains-57)说明同一组增益未必覆盖所有正初值。给定 HOBF 证书和已有解，各层初值严格正可推出[有限段指数下界和严格交集保持](docs/LibraryUsage.md#strict-initial)。
+
+[P2-08 至 P2-10 联合验收](docs/Chapter3Remediation.md#p2-final-checkpoint)以 `933a0b4` 为基线。余下三项 [P3](docs/Chapter3Remediation.md#p3) 尚未开展。
 
 已完成的三项 P1 包括[原书逐式覆盖](docs/Chapter3Remediation.md#p1-01)、[指定直达通道的保留](docs/Chapter3Remediation.md#p1-02)和[二阶直达系数核查](docs/Chapter3Remediation.md#p1-03)。
 
-[只读审查报告（PDF）](docs/第3章_HOCBF理论库只读审查报告_763f844.pdf) · [P1 检查点 1d8f763](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/50047109748) · [P2-01 至 P2-04 联合验收](docs/Chapter3Remediation.md#p2-checkpoint) · [检查点 b5776f4](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/50074835039) · [原书覆盖表](docs/Chapter3Coverage.md) · [式 (3.19) 与定理 3.3 的量词](docs/Chapter3Coverage.md#quantifiers) · [反例 31–55](docs/Chapter3Coverage.md#limits)
+[只读审查报告（PDF）](docs/第3章_HOCBF理论库只读审查报告_763f844.pdf) · [P1 检查点 1d8f763](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/50047109748) · [P2-01 至 P2-04 联合验收](docs/Chapter3Remediation.md#p2-checkpoint) · [检查点 b5776f4](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/50074835039) · [检查点 933a0b4](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/50100746089) · [原书覆盖表](docs/Chapter3Coverage.md) · [式 (3.19) 与定理 3.3 的量词](docs/Chapter3Coverage.md#quantifiers) · [反例 31–57](docs/Chapter3Coverage.md#limits)
 
 ### 第 3.5 节高阶 QP、采样间安全与机器人控制
 
@@ -139,7 +147,7 @@ rev = "v0.2.0"
 
 ## 理论库结构
 
-[完整架构设计方案](docs/Architecture.md)说明模块依赖和七阶段路线。开发工作区主库收录 79 个专题模块、367 条公开定理与引理，测试累计覆盖 55 个编号反例。式 (2.20) 的有限时域安全性与[采样执行](docs/Architecture.md#sampled)共用[任意起点的区间安全判据](docs/TheoremIndex.md#cbf-006)。式 (2.21) 的逐点最优性、[连续反馈下的跟踪](docs/Architecture.md#relaxed)和保持期间的安全性各有独立条件。
+[完整架构设计方案](docs/Architecture.md)说明模块依赖和七阶段路线。开发工作区主库收录 81 个专题模块、378 条公开定理与引理，测试累计覆盖 57 个编号反例。式 (2.20) 的有限时域安全性与[采样执行](docs/Architecture.md#sampled)共用[任意起点的区间安全判据](docs/TheoremIndex.md#cbf-006)。式 (2.21) 的逐点最优性、[连续反馈下的跟踪](docs/Architecture.md#relaxed)和保持期间的安全性各有独立条件。
 
 使用 `import ILeanSafeAutonomyCBF` 即可访问主库的全部公开声明，命名空间为 `SafeAutonomyCBF`。[总入口](ILeanSafeAutonomyCBF.lean)在开发工作区直接公开导入以下二十一个模块，也可按需单独导入。
 
@@ -153,7 +161,9 @@ import ILeanSafeAutonomyCBF.Dynamics.RelativeDegree
 import ILeanSafeAutonomyCBF.HOCBF.AlongSolution
 import ILeanSafeAutonomyCBF.HOCBF.ForwardInvariance
 import ILeanSafeAutonomyCBF.HOCBF.HOBF
+import ILeanSafeAutonomyCBF.HOCBF.InitialGains
 import ILeanSafeAutonomyCBF.HOCBF.IntegralSafety
+import ILeanSafeAutonomyCBF.HOCBF.Strict
 import ILeanSafeAutonomyCBF.Invariance.Intersection
 import ILeanSafeAutonomyCBF.Invariance.Nagumo
 import ILeanSafeAutonomyCBF.OptimalControl.Feasibility
@@ -204,14 +214,21 @@ lean --run scripts/Roadmap.lean --check
         lake -d integration/Downstream --keep-toolchain --no-cache --update build
         if ($LASTEXITCODE -ne 0) { throw 'Downstream build failed' }
         lake -d integration/Downstream --no-cache env leanchecker --verbose Tank
-        if ($LASTEXITCODE -ne 0) { throw 'Downstream replay failed' }
+        if ($LASTEXITCODE -ne 0) { throw 'Tank replay failed' }
+        lake -d integration/Downstream --no-cache env leanchecker --verbose IntegralDemo
+        if ($LASTEXITCODE -ne 0) { throw 'IntegralDemo replay failed' }
     } finally {
         $env:MATHLIB_NO_CACHE_ON_UPDATE = $previous
     }
 }
 ```
 
-[水箱工程](integration/Downstream/Tank.lean)有独立的 Lake 配置，按本地路径引入主库并复用已下载的依赖。它只导入主库总入口，证明恒定满流量下每个非负初值都存在全局非负解。[第 2.5 节采样用例](docs/LibraryUsage.md#tank-sampled)进一步验证逐点优化、零阶保持和采样间安全。要从 Git 标签安装，请参阅[跨项目使用](docs/LibraryUsage.md#package)。
+[下游工程](integration/Downstream/lakefile.toml)有独立的 Lake 配置，按本地路径引入主库并复用已下载的依赖，默认构建两个目标。
+
+- [`Tank`](integration/Downstream/Tank.lean) 只导入主库总入口，证明恒定满流量下每个非负初值都存在全局非负解。[第 2.5 节采样用例](docs/LibraryUsage.md#tank-sampled)进一步验证逐点优化、零阶保持和采样间安全。
+- [`IntegralDemo`](docs/LibraryUsage.md#integral-demo) 使用开发工作区的主库总入口及 Mathlib。[标量积分扩展](integration/Downstream/IntegralDemo/Model.lean)验证紧域取值与全体原解提升，[采样执行](integration/Downstream/IntegralDemo/Held.lean)验证段内动力学与切换。
+
+这里验证本地路径依赖。要从 Git 标签安装，请参阅[跨项目使用](docs/LibraryUsage.md#package)。稳定版 `v0.2.0` 尚不含第 3 章。
 
 ### 示例和回归测试
 
@@ -224,11 +241,13 @@ lean --run scripts/Roadmap.lean --check
 | 采样间能否保持安全 | [增广保持](Tests/HeldSafety.lean)、[ACC 首段](Tests/ACCHeldQP.lean)和[采样点最优仍会越界](Tests/Counterexamples/HeldHOCBF.lean)。 |
 | 机器人一定会停下吗 | [安全条件下的不可达性](docs/Assumptions.md#robot-symmetry)不蕴含最后停车。[转向与退化](Tests/Robot.lean)给出非零最优转向见证。[代价反例](Tests/Counterexamples/RobotObjective.lean)说明等待可以逐点最优，同时存在原书代价更低的运动方案。 |
 | 例 3.2 的二次增益如何保号 | [标量及两级比较测试](Tests/QuadraticComparison.lean)和[ACC 区间结论](Tests/ACCSafety.lean)检验比较原理与原书输入集。 |
+| ACC 如何保持自车速度严格为正 | [指数下界及联合可行条件](docs/Assumptions.md#acc-speed)和[Lean 调用示例](docs/LibraryUsage.md#acc-speed)。[反例 56](Tests/Counterexamples/ACCSpeed.lean#L142)验证车距安全仍可能停车。 |
 | 初始条件能否推出 ACC 输入可行 | [原书初值及边界例](Tests/ACC.lean)、[两种增益的反例](Tests/Counterexamples/ACC.lean)和[可行的连续轨迹](Tests/ACCTrajectory.lean)分别检验三类结论。 |
 | 定理 3.2 的哪些版本成立 | [时变相对阶](Tests/TimeVaryingRelativeDegree.lean)、[公开接口测试](Tests/HOCBF.lean)和[双积分器正例](Tests/HOCBFDoubleIntegrator.lean)核对沿解导数、输入选择及自治不变性。 |
 | 式 (3.6) 的展开与上确界会带来哪些问题 | [单点检验](Tests/HOCBFExpansion.lean)、[整条轨迹反例](Tests/Counterexamples/HOCBF.lean)和[上确界未取到](Tests/Counterexamples/Unattained.lean#L174)。 |
 | 时变集合交怎样保持前向不变 | [右侧保持测试](Tests/TimeVarying.lean)检验局部与整体的关系。[HOBF 正例](Tests/HOBF.lean)验证移动半直线和移动区间。 |
 | 定理 3.1 的假设能否放宽 | [二阶反例](Tests/Counterexamples/HOBF.lean)检验交集内条件。[递推测试](Tests/HOBFChain.lean)检查中间层初值与负值延拓。 |
+| 初值严格正时能得到什么 | [逐点选增益](Tests/InitialGains.lean)需与[反例 57](Tests/Counterexamples/InitialGains.lean#L93)对照。给定完整证书后，[严格交集测试](Tests/HOBFStrict.lean)给出逐层指数下界。 |
 | 如何验证相对阶和沿解的实际导数 | [时变全导数](Tests/TotalDerivative.lean)检验闭区间端点。[相对阶测试](Tests/RelativeDegree.lean)检验两个积分器、区域限制和显式轨迹。 |
 | 单点的判据和受限输入能推出什么 | [退化点与变阶](Tests/Counterexamples/RelativeDegree.lean)检验有限阶和轨迹条件。[单点输入集](Tests/Counterexamples/RestrictedInputs.lean)检验输入能否改变导数。 |
 | 同一条闭环解是否安全且收敛 | [单积分器](Examples/SingleIntegrator.lean)给出具体证明，[组合示例](Examples/SafeAndConvergent.lean)给出通用推导，[第 2 章测试](Tests/Chapter2.lean)将两者结合并保留定理 2.1、2.2 的两个反例。 |

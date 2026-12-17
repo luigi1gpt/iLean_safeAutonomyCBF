@@ -201,6 +201,12 @@
 
 **第 3.5 节机器人转向的补充验收 · P2-07**　[对称性保持与目标不可达](Assumptions.md#robot-symmetry)将图 3.2–3.3 的相关判断限定到给定的目标、软行、初态及执行条件。核实[两套模型的采样保持](../Examples/RobotSampled.lean#L106)、[连续安全时的几何界](../Examples/RobotReachability.lean#L50)和[转向请求下的首段正例](../Tests/RobotTurn.lean#L106)。[三项联合验收](Chapter3Remediation.md#p2-sampling-checkpoint)不改变原书路线计数。
 
+**例 2.1 与第 3.3 节 ACC 的补充验收 · P2-08**　[正速度域](Chapter3Coverage.md#acc-speed)对应例 2.1 的 $v>0$。已验证[连续反馈的指数下界](../Tests/ACCSpeed.lean#L51)和[速度、车距、输入界的联合可行性](../Examples/ACCSpeedFeasibility.lean#L62)。[反例 56](Assumptions.md#acc-speed-56)在原书初态下保持车距并于有限时间停车。见[八步验收记录](Chapter3Remediation.md#p2-08-evidence)。
+
+**第 3.4–3.5 节定理调用补充验收 · P2-09**　对照式 (3.19)、定理 3.3 及采样执行，分别用[库内实例与独立下游实例](Chapter3Coverage.md#integral-witnesses)直接调用紧域取值、全体原解提升与保持段投影三条定理。验证[指定点的最大决策](../Tests/CompactIntegral.lean#L45)、[安全初值解的存在与提升](../Tests/CompactIntegral.lean#L94)和[切换点左右导数](../Tests/HeldEquations.lean#L61)。见[验收记录](Chapter3Remediation.md#p2-09-evidence)。
+
+**第 3.1 节注 3.1 与定理 3.1 · P2-10**　[注 3.1 的逐级选择](Chapter3Coverage.md#note-3-1)只处理指定初始点。[反例 57](Chapter3Coverage.md#ce-57)说明增益不一定能统一选取。另给定同一组增益的 HOBF 证书和已有解，若所有 $i<m$ 的递推层在起点严格正，就能得到[逐层指数下界与严格交集保持](LibraryUsage.md#strict-initial)。这两个结论的假设分别列于[整改记录](Chapter3Remediation.md#p2-10-evidence)。
+
 ## 第 4–7 章 · 可行性、学习与不确定性
 
 <a id="step-9"></a>

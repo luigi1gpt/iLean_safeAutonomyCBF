@@ -2,7 +2,7 @@
 
 [查看当前进度](../README.md#形式化路线) · [按原书逐项验收](BookMap.md) · [数学假设与反例](Assumptions.md)　本文的七个阶段按数学依赖划分。路线表按原书编号列出研究任务，每项注明所属的架构阶段。
 
-**开发线进度 · 2026-12-17**　[路线 8](BookMap.md#step-8)已完成 7/7 项，覆盖[定义 3.1 · 相对阶](#relative-degree)、[定义 3.2 · HOBF](#hobf)、[定义 3.3 · HOCBF](#hocbf)、[第 3.3 节 ACC](#acc)、[定义 3.4–3.5 · 分通道相对阶和 iHOCBF](#ihocbf)与[第 3.5 节 · 高阶 QP、采样间安全和机器人案例](#hocbf-qp)。定理 3.1–3.3 均有条件证明。第 3.5 节新增 3 个专题模块、33 条公开定理与引理。[P1-02](Chapter3Remediation.md#p1-02) 为定义 3.5 增加[直达通道保留条件](#direct-channels)及 7 条公开定理。[P1-03](Chapter3Remediation.md#p1-03) 补充[二阶直达系数](#direct-coefficient)的 9 条公开定理。[P2-01](Chapter3Remediation.md#p2-01) 增补[有限段保持、解延拓与安全解存在性](#continuation)的 14 条公开定理。[P2-02](Chapter3Remediation.md#p2-02) 在[定理 3.2 的沿解条件](#book-inputs-from)中新增一个定义和两条公开定理。[P2-03](Chapter3Remediation.md#p2-03-evidence) 用两个模块、13 条公开定理区分[物理输入与完整辅助状态有界](#auxiliary-boundedness)。[P2-04](Chapter3Remediation.md#p2-04) 新增 3 个模块、11 条公开定理，处理[正阶输出提取与时间覆盖下的执行投影](#covered-projection)。[P2-05](Chapter3Remediation.md#p2-05) 为[标量区间投影与采样对照](#scalar-projection)新增 1 个模块、2 条公开定理。[P2-06](Chapter3Remediation.md#p2-06-evidence) 的[机器人保持段验证](#robot-effort-55)限定在测试层。[P2-07](Chapter3Remediation.md#p2-07-evidence) 的[对称性与目标不可达性](#robot-symmetry)由示例和测试承载。主库共 [79 个专题模块](#migration)、122 条项目内直接依赖和 [367 条公开定理与引理](TheoremIndex.md)。[附录](#modules)另列 27 个规划模块。
+**开发线进度 · 2026-12-18**　[路线 8](BookMap.md#step-8)已完成 7/7 项，覆盖[定义 3.1 · 相对阶](#relative-degree)、[定义 3.2 · HOBF](#hobf)、[定义 3.3 · HOCBF](#hocbf)、[第 3.3 节 ACC](#acc)、[定义 3.4–3.5 · 分通道相对阶和 iHOCBF](#ihocbf)与[第 3.5 节 · 高阶 QP、采样间安全和机器人案例](#hocbf-qp)。定理 3.1–3.3 均有条件证明。第 3.5 节新增 3 个专题模块、33 条公开定理与引理。[P1-02](Chapter3Remediation.md#p1-02) 为定义 3.5 增加[直达通道保留条件](#direct-channels)及 7 条公开定理。[P1-03](Chapter3Remediation.md#p1-03) 补充[二阶直达系数](#direct-coefficient)的 9 条公开定理。[P2-01](Chapter3Remediation.md#p2-01) 增补[有限段保持、解延拓与安全解存在性](#continuation)的 14 条公开定理。[P2-02](Chapter3Remediation.md#p2-02) 在[定理 3.2 的沿解条件](#book-inputs-from)中新增一个定义和两条公开定理。[P2-03](Chapter3Remediation.md#p2-03-evidence) 用两个模块、13 条公开定理区分[物理输入与完整辅助状态有界](#auxiliary-boundedness)。[P2-04](Chapter3Remediation.md#p2-04) 新增 3 个模块、11 条公开定理，处理[正阶输出提取与时间覆盖下的执行投影](#covered-projection)。[P2-05](Chapter3Remediation.md#p2-05) 为[标量区间投影与采样对照](#scalar-projection)新增 1 个模块、2 条公开定理。[P2-06](Chapter3Remediation.md#p2-06-evidence) 的[机器人保持段验证](#robot-effort-55)限定在测试层。[P2-07](Chapter3Remediation.md#p2-07-evidence) 的[对称性与目标不可达性](#robot-symmetry)由示例和测试承载。[P2-08](Chapter3Remediation.md#p2-08-evidence) 在案例层补充[ACC 正速度域](#acc-speed)。[P2-09](Chapter3Remediation.md#p2-09-evidence) 在库内与下游[独立调用三条定理](#integral-witnesses)。[P2-10](Chapter3Remediation.md#p2-10-evidence) 新增[初值增益与严格保持](#strict-initial)两个模块和 11 条公开定理。主库共 [81 个专题模块](#migration)、125 条项目内直接依赖和 [378 条公开定理与引理](TheoremIndex.md)。[附录](#modules)另列 27 个规划模块。
 
 **稳定基线**　第一阶段的 14 个专题模块已随 `v0.1.0` 发布。[`v0.2.0`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/releases/tag/v0.2.0) 发布了第二阶段新增的 31 个模块，其中包括[式 (2.6) 的正则边界充要条件](Assumptions.md#nagumo)和[有限分段 OCP](#piecewise)。[路线 7 · 第 2.5 节](BookMap.md#step-7)已完成 5/5，包括点态联合可行性、[有限时域问题](#ocp)、[逐点优化](#pointwise)、[可行反馈安全](#feedback)与[松弛 CLF 估计](#relaxed)，以及[区间不变性](#interval)与[采样执行](#sampled)。`v0.2.0` 共包含 45 个专题模块和 155 条公开定理与引理。
 
@@ -297,6 +297,12 @@ $$
 
 [时变前向不变性](../ILeanSafeAutonomyCBF/Invariance/TimeVarying.lean)对每条从 $a$ 开始且 $x(a)\in C(a)$ 的半轴解要求 $x(t)\in C(t)$。初值必须满足所有 $m$ 层约束。解的存在性与初始交集非空性须另行检查。[反例三十四](../Tests/Counterexamples/HOBF.lean#L219)满足上述 HOBF 条件，仍有一条从交集内点出发的全局解离开交集，故不能单凭式 (3.5) 得到原书结论。
 
+<a id="strict-initial"></a>
+
+**严格正初值（P2-10）。** 两个模块分别以 `HOCBF.HOBF` 为基础。`InitialGains` 只使用递推式，在指定点选斜率并保持已构造的前缀。`Strict` 接受给定的 `IsHOBFWith`，适用于两种 K 类定义域和非线性增益。在首次触零之前及触零时，交集内的最高阶条件足够用。对每个受约束量的相反数应用 `Foundations.RelaxedBound` 的零强迫项估计，即得严格正的指数下界，排除首次触零。两模块无相互依赖。由初值选择转入保持证明时，调用者须另行验证同一组增益的证书与解方程。
+
+[逐级选择和零值测试](../Tests/InitialGains.lean) · [移动带与反例 34–36 对照](../Tests/HOBFStrict.lean) · [反例 57](../Tests/Counterexamples/InitialGains.lean) · [下游调用](LibraryUsage.md#strict-initial)
+
 **沿解递推。** 沿给定解记 $y_i(t)=\psi_i(t,x(t))$。时间全导数的链式法则给出 $\dot y_i=y_{i+1}-\alpha_{i+1}(y_i)$。[标量比较](../ILeanSafeAutonomyCBF/Foundations/Comparison.lean)在 $y_i<0$ 时用 $y_{i+1}\ge0$ 和 $\alpha_{i+1}(y_i)\le0$ 推出 $\dot y_i\ge0$。[有限递推](../ILeanSafeAutonomyCBF/HOCBF/Chain.lean)从最高层向下归纳，无需对 $y_m$ 求导。在闭区间上，`mem_on` 只对轨迹实际遇到的负值检查增益符号。普通 K 类条件没有规定负值处的延拓。
 
 **从局部到全程。** 每个有限时间段内，轨迹属于交集的时刻构成闭集。只需证明每次属于交集时都能向右保持一段时间。若 $y_{m-1}>0$，可用连续性。若 $y_{m-1}=0$ 且 $y_m>0$，由增益在零点归零，末个受约束量的右导数为正。当 $y_{m-1}=y_m=0$ 时，单看一阶导数无法判断下一刻的符号。各行均假设 `IsHOBFWith` 成立，增益保号指对所列每个 $j$ 和所有 $r<0$ 都有 $\alpha_j(r)\le0$。
@@ -384,6 +390,17 @@ $$
 
 **给定初态下的显式解。** [轨迹验证](../Tests/ACCTrajectory.lean)采用反馈 $u=(13.89-v)/2$。令 $E(t)=e^{-t/2}$，则 $v(t)=13.89+6.11E(t)$、$z(t)=100-12.22(1-E(t))$ 满足原书初值和式 (2.8)。在 $t\ge0$ 上，加速度 $u(t)=-3.055E(t)$ 满足输入限制和两种增益的末级条件，间距余量在 $[77.78,90]$ 内。该反馈用来验证连续时间安全性，不主张其为原书 QP 的最优反馈。车速始终低于目标速度 $24$。更一般地，[速度极限上界](../Examples/ACCTracking.lean#L120)说明在恒速前车模型中，任何无限时域安全解若车速收敛，极限就不超过前车速度。
 
+<a id="acc-speed"></a>
+
+**正速度域与联合可行性。** [P2-08](Chapter3Remediation.md#p2-08-evidence)保留环境空间 $\mathbb R^2$ 上的动力学和两种车距证明。新增模块均位于案例层，不改变主库总入口。
+
+| 模块 | 依赖及职责 |
+| --- | --- |
+| [`Examples.ACCSpeedFeasibility`](../Examples/ACCSpeedFeasibility.lean) | 复用 `ACCFeasibility`。`SpeedRow` 将下端点提高至 $\max(\ell,-\kappa v)$。支持任意一族上界，以及线性、二次或两种车距行的精确输入区间。 |
+| [`Examples.ACCSpeed`](../Examples/ACCSpeed.lean) | 复用速度约束、`Foundations.RelaxedBound` 与 `Invariance.Interval`。通过 $-v$ 的指数比较得到有限段和半轴严格正性，对全状态反馈给出开集前向不变性。 |
+| [`Tests.Counterexamples.ACCSpeed`](../Tests/Counterexamples/ACCSpeed.lean#L142) | 仅依赖原有 ACC 可行性模块和 Mathlib。独立证明[反例 56](Assumptions.md#acc-speed-56)，不预设新增速度约束。 |
+| [`Tests.ACCSpeed`](../Tests/ACCSpeed.lean) | 汇合新接口、原有轨迹和制动反例，检验沿解正性、联合可行性与停车前失效的精确时刻范围。 |
+
 <a id="ihocbf"></a>
 
 #### 第 3.4 节 · 分通道相对阶、增广系统与 iHOCBF
@@ -463,6 +480,18 @@ $$
 **增广后的独轮车。** [增广相对阶](../Examples/UnicycleLiftedDegree.lean)区分两个结论。在上述非退化区域，两个新输入的阶数都为 3。要证明整行三阶，只需每一点至少一个系数非零，即 $vK\ne0$ 或 $N\ne0$。[沿解安全证明](../Examples/UnicycleSafety.lean)处理圆心处距离不可微的问题。对正半径 $r$，若轨迹到达圆心，连续性保证此前首次到达距离 $r/2$ 的位置。在此之前连同该时刻，距离均非零，逐层比较却给出距离至少为 $r$。由此排除到达圆心。结合三层主初值、初始力界、修正末级约束和双边辅助约束，可以将给定解投影为保持距离与力界的原系统解。
 
 **混合相对阶的验证模型。** [一阶辅助界](../Examples/IntegralBounds.lean)在 $\dot z=\nu$ 和恒等增益下将原输入区间 $[\ell,h]$ 转成 $\nu\in[\ell-z,h-z]$。[混合系统](../Examples/IntegralBarrier.lean)取 $\dot q=p+z,\ \dot p=n,\ 0\le z\le1$，输出 $b=q$。将 $z$ 作为状态后，实际控制对须同时满足 $-z\le\nu\le1-z$ 和 $n+\nu+2(p+z)+q\ge0$。该例以全域证书检验定理 3.3 的调用条件。
+
+<a id="integral-witnesses"></a>
+
+**紧域与兼容提升的调用测试（P2-09）。** 原混合系统允许任意直达输入，其决策域不紧。[`Examples.CompactIntegral`](../Examples/CompactIntegral.lean#L39) 复用 `Examples.IntegralBounds` 的双侧辅助链，另取有界直达输入并修改漂移，得到当前紧域和对全部原安全初值解有效的提升。两个模型分别保留，见[假设和计算](Assumptions.md#integral-witnesses)。
+
+| 入口 | 使用边界 |
+| --- | --- |
+| [`Tests.CompactIntegral`](../Tests/CompactIntegral.lean#L45) | 通过示例证书验证最大点、辅助初值限制，并对任意安全初值给出显式全局解。 |
+| [`Tests.HeldEquations`](../Tests/HeldEquations.lean#L28) | 复用 `Tests.HeldSafety` 和 `Tests.HeldProjection` 的执行及状态拼接，直接验证 HSD-008 和切换点的左右导数。 |
+| [`IntegralDemo.Model`](../integration/Downstream/IntegralDemo/Model.lean) 与 [`IntegralDemo.Held`](../integration/Downstream/IntegralDemo/Held.lean) | 独立 Lake 工程仅通过主库总入口取得项目接口，重新构造标量系统。`Held` 依赖下游的 `Model`。两者都不引用上游示例或测试模块。 |
+
+库内文件由 `Checks` 和公理审查覆盖。下游文件由[独立构建目标](../integration/Downstream/lakefile.toml)编译，和既有水箱分开重放。两条路径都进入[持续集成](../.github/workflows/lean_action_ci.yml)，不向主库引入应用层依赖。
 
 <a id="auxiliary-boundedness"></a>
 
@@ -779,6 +808,8 @@ iLean_safeAutonomyCBF/
 │  ├─ DoubleIntegrator.lean             # 位置二阶、速度一阶与沿解求导
 │  ├─ AdaptiveCruiseControl.lean        # 例 2.1、3.1、3.2 的动力学和两类约束
 │  ├─ ACCFeasibility.lean               # 原书参数、初值交集与有界输入判据
+│  ├─ ACCSpeedFeasibility.lean          # 加入速度下界后的精确输入区间
+│  ├─ ACCSpeed.lean                     # 速度指数下界及正速度域的保持
 │  ├─ ACCSafety.lean                    # 线性与二次增益的沿解安全性
 │  ├─ ACCTracking.lean                  # 速度误差与平方控制代价
 │  ├─ Unicycle.lean                     # 独轮车动力学、距离余量与方向导数
@@ -788,6 +819,7 @@ iLean_safeAutonomyCBF/
 │  ├─ UnicycleSafety.lean               # 距离奇点、沿解安全与力界保持
 │  ├─ IntegralBounds.lean               # 一阶辅助系统的双边界与允许输入
 │  ├─ IntegralBarrier.lean              # 混合相对阶系统、实际选择与联合不变性
+│  ├─ CompactIntegral.lean              # 有界直达输入、联合最大值与兼容提升
 │  ├─ DirectChannels.lean               # 两个直达通道的标准嵌入与加强证书
 │  ├─ ShortChannel.lean                 # 状态相关的短通道增益与实际二阶递推
 │  ├─ EscapeChain.lean                  # 未观测状态有限时间逃逸的二阶 HOCBF 模型
@@ -834,9 +866,11 @@ iLean_safeAutonomyCBF/
 │  ├─ ACC.lean                          # 第 3.3 节原始参数和输入端点
 │  ├─ ACCSafety.lean                    # 高阶初值、沿解输入与安全结论
 │  ├─ ACCTrajectory.lean                # 原书初态下的显式闭环解与有界加速度
+│  ├─ ACCSpeed.lean                     # 原有反馈与最大制动的正速度对照
 │  ├─ ChannelDegree.lean                # 通道重复、缺失与沿解导数
 │  ├─ Augmentation.lean                 # 增广解分量与非仿射系统投影
 │  ├─ IntegralBarrier.lean              # 定义 3.5 的见证与定理 3.3 的应用
+│  ├─ CompactIntegral.lean              # 最大决策及任意安全初值的显式解
 │  ├─ AuxiliaryInitial.lean             # 二阶初值与反例 42 的正对照
 │  ├─ AuxiliaryBoundedness.lean         # 层值重构、物理输入界与辅助状态界
 │  ├─ DirectChannels.lean               # 直达方向的提升、通道阶与末级响应
@@ -844,6 +878,7 @@ iLean_safeAutonomyCBF/
 │  ├─ HOCBFQP.lean                     # 高阶硬约束、松弛与二次规划
 │  ├─ HeldSafety.lean                  # 采样间主行与辅助行的独立裕度
 │  ├─ HeldProjection.lean              # 切换时的输入与覆盖段上的投影方程
+│  ├─ HeldEquations.lean                # 保持段双系统方程与切换点的单侧导数
 │  ├─ ACCHeldQP.lean                   # ACC 的高阶 QP 调用
 │  ├─ Robot.lean                       # 第 3.5 节的机器人检验
 │  ├─ RobotTurn.lean                   # 软行改变后的唯一最优决策及原地旋转
@@ -858,7 +893,7 @@ iLean_safeAutonomyCBF/
 │     ├─ {RelaxedCLF, OptimalRelaxation, SampledData}
 │     ├─ {DegenerateBoundary, InitialTime, StateDomain, Piecewise, ReversedInterval}
 │     ├─ {BarrierDistance, AsymptoticEntry, Unattained, JumpingFeedback}
-│     ├─ {RelativeDegree, RestrictedInputs, HOBF, HOCBF, HOCBFEscape, ACC}
+│     ├─ {RelativeDegree, RestrictedInputs, HOBF, HOCBF, HOCBFEscape, ACC, ACCSpeed}
 │     ├─ {Unicycle, AuxiliaryBounds, AuxiliaryUnbounded, IntegralProjection}
 │     ├─ {DirectChannels, DirectCoefficient}
 │     ├─ {ZeroOrder, AccumulatingSchedule}
@@ -867,7 +902,11 @@ iLean_safeAutonomyCBF/
 │     ├─ {RobotObjective, HOCBFQP}
 │     ├─ {RobotEffortFlow, RobotEffortRows, RobotEffortInterval}
 │     └─ {RobotEffortFeasibility, RobotEffort}
-├─ integration/Downstream/              # 独立 Lake 下游工程与水箱模型
+├─ integration/Downstream/              # 独立 Lake 下游工程
+│  ├─ Tank.lean                         # 第 2 章水箱与采样控制
+│  └─ IntegralDemo/
+│     ├─ Model.lean                     # 标量积分扩展、紧域与逐解提升
+│     └─ Held.lean                      # 保持执行与原方程、辅助方程
 ├─ docs/
 │  ├─ Architecture.md                   # 模块职责与导入方向
 │  ├─ BookMap.md                        # 按原书组织的验收清单与 Lean 证据
@@ -901,7 +940,7 @@ iLean_safeAutonomyCBF/
 - [定义 3.1](#relative-degree)可单独导入 `ILeanSafeAutonomyCBF.Dynamics.RelativeDegree`。它公开导入 `Dynamics.TotalDerivative`，后者复用 `Dynamics.LieDerivative` 和 `Dynamics.Trajectory`。这条分支不依赖 CBF、CLF 或优化模块。
 - [定义 3.2 与定理 3.1](#hobf)可单独导入 `ILeanSafeAutonomyCBF.HOCBF.HOBF`。它公开导入 `Dynamics.TotalDerivative`、`HOCBF.Chain` 与 `Invariance.TimeVarying`。只需标量递推时导入 `HOCBF.Chain` 即可，无需引入具体向量场或相对阶。
 - [定义 3.3 与定理 3.2](#hocbf)可单独导入 `ILeanSafeAutonomyCBF.HOCBF.ForwardInvariance`，它依次经 `HOCBF.Book`、`HOCBF.Expansion` 导出 `HOCBF.Basic`。后者只依赖 `Dynamics.TimeVaryingRelativeDegree` 与 `HOCBF.HOBF` 两个项目内模块。只检验混合项时可直接导入 `HOCBF.Expansion`。`HOCBF.Book` 另导入 `CBF.Basic`，用于一阶自治特例。
-- [第 3.3 节](#acc)复用三个通用模块。`HOCBF.AlongSolution` 只依赖 `HOCBF.Basic` 和 `Foundations.QuadraticComparison`。只需比较二次增益时可以直接导入后者。`Constraints.ScalarBounds` 只依赖 `Constraints.JointFeasibility`，不依赖具体的 ACC 动力学。
+- [第 3.3 节](#acc)的车距证明复用三个通用模块。`HOCBF.AlongSolution` 只依赖 `HOCBF.Basic` 和 `Foundations.QuadraticComparison`。只需比较二次增益时可以直接导入后者。`Constraints.ScalarBounds` 只依赖 `Constraints.JointFeasibility`，不依赖具体的 ACC 动力学。
 - [第 3.4 节](#ihocbf)中，`HOCBF.DirectChannels` 检查指定直达通道，`HOCBF.IntegralSafety` 证明定理 3.3 的条件版。二者各自只公开导入 `HOCBF.Integral`，后者汇合 `Dynamics.ChannelDegree`、`Dynamics.Augmentation` 和 `HOCBF.AuxiliaryBounds`。`HOCBF.DirectCoefficient` 只从 `HOCBF.DirectChannels` 导入项目内声明，复用 `directRow_eq` 衔接自治行与时变递推。按需导入上述模块即可分别处理分通道相对阶、解的投影和辅助输入界，无需依赖优化模块或具体模型。
 - [第 3.5 节](#hocbf-qp)中，构造高阶决策只需导入 `Synthesis.HOCBFQP`。证明有限行表示、凸性及最优性时可导入 `Synthesis.HOCBFQPGeometry`，它公开导入前者。`Synthesis.HeldSafety` 只依赖 `HOCBF.AlongSolution`、`HOCBF.IntegralSafety` 和 `SampledData.IntervalSafety`，无需导入 QP 模块。
 - [正阶输出与执行投影](#covered-projection)可分别导入。`HOCBF.OutputSafety` 只依赖 `HOCBF.Basic`。`SampledData.Coverage` 只依赖 `SampledData.Schedule`。`Synthesis.HeldProjection` 公开导入 `SampledData.Coverage` 和 `Synthesis.HeldSafety`，总入口通过它导出覆盖判据。
@@ -958,6 +997,8 @@ iLean_safeAutonomyCBF/
 | [`CBF.Interval`](../ILeanSafeAutonomyCBF/CBF/Interval.lean) | 给定闭区间解的 CBF 安全判据 | `IsSolutionOn.safe_of_cbf` |
 | [`HOCBF.Chain`](../ILeanSafeAutonomyCBF/HOCBF/Chain.lean) | 闭区间上的任意有限阶标量递推 | `hobf_chain_nonneg_of_top_on_neg`、`hobf_chain_nonneg` |
 | [`HOCBF.HOBF`](../ILeanSafeAutonomyCBF/HOCBF/HOBF.lean) | 定义 3.2、定理 3.1 条件版、整段与切触判据 | `hobfPsi`、`hobfPsi_zero`、`hobfPsi_succ`、`hobfSet`、`hobfIntersection`、`mem_hobfIntersection_iff`、`hobf_nonneg_of_mem`、`IsHOBF`、`IsHOBFWith` 及其 `gain_zero`、`hasDerivWithinAt`、`mem_on`、`forwardInvariant_of_along`、`forwardInvariant_iff_along`、`isClosed_membership`、`forwardInvariant_iff_tangency`、`forwardInvariant_of_strict`、`forwardInvariant_of_local` |
+| [`HOCBF.InitialGains`](../ILeanSafeAutonomyCBF/HOCBF/InitialGains.lean) | 注 3.1 逐点构造与限制 | `hobfPsi_congr_of_lt`、`hobfPsi_succ_of_eq_zero`、`notMem_hobfIntersection_of_zero_of_neg`、`linearGain_pos_iff`、`classKOn_linearGain`、`exists_strict_initial_gains` |
+| [`HOCBF.Strict`](../ILeanSafeAutonomyCBF/HOCBF/Strict.lean) | 定理 3.1 严格正初值版本 | `hobfStrictIntersection`、`hobfStrictIntersection_subset` 与 `IsHOBFWith` 的 `strict_on`、`exp_lower_on`、`exists_exp_lower_on`、`strictInvariant` |
 | [`HOCBF.Basic`](../ILeanSafeAutonomyCBF/HOCBF/Basic.lean) | 定义 3.3 的全导数递推、输入行与上确界 | `hocbfPsi`、`hocbfPsi_zero`、`hocbfPsi_succ`、`hocbfRegion`、`mem_hocbfRegion_iff`、`hocbfValue`、`hocbfInputs`、`mem_hocbfInputs_iff`、`HasHOCBFChain` 及其 `last_ne_zero`、`HasTimeRelativeDegreeOn.row_of_lower_terms`、`IsHOCBF`、`IsHOCBFWith` 及其 `exists_isMaxOn`、`isHOCBFWith_of_inputs` |
 | [`HOCBF.OutputSafety`](../ILeanSafeAutonomyCBF/HOCBF/OutputSafety.lean) | 零阶交集与正阶输出提取（HOCBF-040–043） | `hocbfRegion_zero`、`hocbf_nonneg_of_mem`、`hocbf_nonneg_on`、`IsTimeVaryingInvariantFrom.hocbf_nonneg` |
 | [`HOCBF.Expansion`](../ILeanSafeAutonomyCBF/HOCBF/Expansion.lean) | 式 (3.6) 的纯导数展开、二阶混合项、式 (3.8)–(3.9) | `timePartial`、`bookValue`、`bookValue_one`、`bookValue_two`、`hocbfValue_one_eq_bookValue`、`hocbfValue_two_eq_bookValue_add_mixed`、`autonomousPsi`、`autonomousValue`、`autonomousPsi_linear_succ`、`hocbfPsi_autonomous`、`bookValue_autonomous`、`autonomousPsi_expansion`、`hocbfValue_autonomous_eq_bookValue` |
@@ -1050,8 +1091,11 @@ iLean_safeAutonomyCBF/
 - [反例五十三](../Tests/Counterexamples/AccumulatingSchedule.lean)取 $t_n=1-2^{-n}$，恰好覆盖 $[0,1)$。两个执行的全部闭段均有 $\dot x=u=0$、$x=1$。只改变第零段在 $t\ge1$ 的域外取值，`stitch` 在 $t=1$ 就可分别返回 $1$ 和 $-1$。该时刻没有活动段，两个读数均无执行依据。
 - [反例五十四](#scalar-projection)将逐点最优性与实际轨迹的证据分开。主库提供标量区间投影定理，测试模块证明共同初态下两种执行的最优性、连续安全和保持期间越界的精确时间区间。
 - [反例五十五](#robot-effort-55)在物理约束始终满足的轨迹上识别失效的速度下界行，同时检验更换决策的可行性。
+- [反例五十六](#acc-speed)检验 ACC 车距安全与加速度合规时仍可能驶出正速度域。
+- [反例五十七](Assumptions.md#initial-gains-57)检验逐点选增益与统一选增益之间的量词差别。
 - [反例四十九](../Tests/Counterexamples/HOCBFEscape.lean)与[完备对照](../Examples/CompleteChain.lean)都取 $\dot q=v$、$\dot v=-q-2v$。在[逃逸模型](../Examples/EscapeChain.lean)中，$\dot r=1+r^2$。任意给定 $a\le d$ 和初态 $(q_0,v_0,r_0)$，闭区间 $[a,d]$ 上有解当且仅当 $d-a<\pi/2-\arctan r_0$。从 $t=0$、$(1,0,0)$ 出发，$q=(1+t)e^{-t}$ 在 $[0,\pi/2)$ 上为正，HOCBF 末级值恒为零，但 $r=\tan t$ 使解无法延拓到 $\pi/2$。将第三个方程改为 $\dot r=0$ 后，统一 Lipschitz 界给出前向完备性。[延拓测试](../Tests/Continuation.lean)检验指定初值下的安全解与有限段延拓，并检验晚于证书起点的 iHOCBF 联合保持。
 - [水箱下游工程](../integration/Downstream/Tank.lean)独立构建，按本地路径依赖主库。示例只导入主库总入口，证明有界输入下的安全性与全局解存在性。[第 2.5 节采样用例](LibraryUsage.md#tank-sampled)复用同一模型，依次核对逐点约束、最优决策、零阶保持及显式解的分段安全。下游工程、检查程序和编号历史均在主库依赖图之外。
+- [积分控制下游示例](LibraryUsage.md#integral-demo)与水箱在同一独立工程内分别构建及重放，复核两种工程环境的[三项具体调用](#integral-witnesses)。
 - [Foundations.lean](../Tests/Foundations.lean) 仅导入轨迹与指数估计模块，检验解的区间限制和两个标量估计，避免基础层依赖 CBF 或 CLF。
 - [交集测试](../Tests/Intersection.lean)通过总入口检验二元交、一般指标族与空族。[交集反例](../Tests/Counterexamples/Intersection.lean)和[输入限幅反例](../Tests/Counterexamples/BoundedCLF.lean)检验两个容易误用的推断。它们不涉及 §2.5 的优化问题。
 - [联合可行性测试](../Tests/JointFeasibility.lean)检查空约束族、空允许集和唯一公共边界点。[冲突反例](../Tests/Counterexamples/JointFeasibility.lean)的 `separate_not_joint` 同时证明逐条可行与联合不可行，`not_converse` 由此否定逆命题。
@@ -1091,7 +1135,7 @@ lean --run scripts/Roadmap.lean --check
 
 ## 附录　逐文件依赖清单
 
-下表按拓扑顺序列出 **106 个模块和 176 条直接依赖**，不计 Mathlib、总入口、脚本、案例和测试。`v0.2.0` 包含第 1 组的 14 个模块和第 2 组的 31 个模块，共 45 个专题模块、69 条直接依赖。开发线在第 3 组已实现 34 个模块和 53 条直接依赖，累计实现 **79 个专题模块、122 条直接依赖**。第 3 组的 `CBF/Reciprocal` 及第 4–7 组的 26 个模块共 27 个，仍在规划中。各行右侧的依赖均在该行之前出现，路径省略库前缀和 `.lean`。标为“仅 Mathlib”的模块不依赖其他项目内模块。后续导入将随具体证明调整。
+下表按拓扑顺序列出 **108 个模块和 179 条直接依赖**，不计 Mathlib、总入口、脚本、案例和测试。`v0.2.0` 包含第 1 组的 14 个模块和第 2 组的 31 个模块，共 45 个专题模块、69 条直接依赖。开发线在第 3 组已实现 36 个模块和 56 条直接依赖，累计实现 **81 个专题模块、125 条直接依赖**。第 3 组的 `CBF/Reciprocal` 及第 4–7 组的 26 个模块共 27 个，仍在规划中。各行右侧的依赖均在该行之前出现，路径省略库前缀和 `.lean`。标为“仅 Mathlib”的模块不依赖其他项目内模块。后续导入将随具体证明调整。
 
 清单已检查模块重名、悬空引用、拓扑顺序、顶层目录环路与阶段倒置。另核对高阶不变性不依赖一阶定理 2.1 或 QP，第 8 章的 OCBF 不依赖第 4–7 章的专门定理。这些检查针对设计清单，未编译规划中的模块。
 
@@ -1170,6 +1214,8 @@ lean --run scripts/Roadmap.lean --check
 | `Invariance/SafeExistence` | 已实现时变区间不变性、安全解存在及安全延拓 | `Dynamics/Continuation`、`Invariance/TimeVarying` |
 | `HOCBF/Chain` | 已实现闭区间上的任意有限阶递推保号 | `Foundations/Comparison` |
 | `HOCBF/HOBF` | 已实现定义 3.2、定理 3.1 条件版和切触判据 | `Dynamics/TotalDerivative`、`HOCBF/Chain`、`Invariance/TimeVarying` |
+| `HOCBF/InitialGains` | 已实现初值增益选择及零值障碍 | `HOCBF/HOBF` |
+| `HOCBF/Strict` | 已实现严格交集保持和指数下界 | `HOCBF/HOBF`、`Foundations/RelaxedBound` |
 | `HOCBF/Basic` | 已实现全导数递推、输入行、实际输入集与上确界条件 | `Dynamics/TimeVaryingRelativeDegree`、`HOCBF/HOBF` |
 | `HOCBF/OutputSafety` | 已实现零阶交集恒等式、正阶输出提取和沿解推论 | `HOCBF/Basic` |
 | `HOCBF/AlongSolution` | 已实现给定解上的比较判据及二次增益的任意阶安全推论 | `Foundations/QuadraticComparison`、`HOCBF/Basic` |

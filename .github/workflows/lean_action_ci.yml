@@ -95,6 +95,7 @@ jobs:
         run: |
           lake -d integration/Downstream --keep-toolchain --no-cache --update build
           lake -d integration/Downstream --no-cache env leanchecker --verbose Tank
+          lake -d integration/Downstream --no-cache env leanchecker --verbose IntegralDemo
           bash .github/scripts/disk-usage.sh "Downstream"
       - name: Replay library, examples and tests in the Lean kernel
         run: |
