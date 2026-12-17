@@ -2,7 +2,7 @@
 
 [项目首页](../README.md#chapter3-review) · [第 3 章覆盖表](Chapter3Coverage.md) · [路线第 8 项](BookMap.md#step-8) · [只读审查报告](第3章_HOCBF理论库只读审查报告_763f844.pdf) · [更新规则](#update)
 
-**已验收 13 / 16 项。** P1 已完成 3 / 3，P2 已完成 10 / 10。[P2-01 至 P2-04](#p2-checkpoint) 对应 `b5776f4`，[P2-05 至 P2-07](#p2-sampling-checkpoint) 对应 `933a0b4`。[P2-08 至 P2-10](#p2-final-checkpoint) 以该提交为基线联合验收。余下三项 [P3](#p3) 尚未开始。第 3 章路线 7 / 7 与整改分别计数。尚未进行本章最终复审或发布。
+**已验收 16 / 16 项。** P1 已完成 3 / 3，P2 已完成 10 / 10，P3 已完成 3 / 3。[P2-01 至 P2-04](#p2-checkpoint)、[P2-05 至 P2-07](#p2-sampling-checkpoint)、[P2-08 至 P2-10](#p2-final-checkpoint) 分别对应 `b5776f4`、`933a0b4`、`71f6b9a`。[P3-01 至 P3-03](#p3-checkpoint)在 `71f6b9a` 基础上联合验收。第 3 章路线 7 / 7 与整改分别计数。尚未进行本章最终复审或发布。
 
 审查基线为 [763f844](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/tree/763f844e9426d3060e5c3f3fefa32f916e725ad7)。[PR #20](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/pull/20) 仅归档报告，合并形成 [db7fa68](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/db7fa684e5d0d761002c8352e09929f13d1590b9)。[分支](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/49870374654)、[合并请求](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/49870449135)及[主分支](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/49871805373)的 `build` 和 `release-check-tests` 均通过。以上记录只覆盖报告检查点，后续整改单独复验。
 
@@ -11,8 +11,8 @@
 | P0 | 0 | 0 | 本轮未发现阻断项 |
 | [P1](#p1) | 3 | 0 | 原书覆盖、直达通道、增广系数 |
 | [P2](#p2) | 10 | 0 | 量词、执行条件、应用及复用测试 |
-| [P3](#p3) | 0 | 3 | 索引、空族与引用说明 |
-| **合计** | **13** | **3** | 报告第 3–4 页的 16 项发现 |
+| [P3](#p3) | 3 | 0 | 索引、空族与引用说明 |
+| **合计** | **16** | **0** | 报告第 3–4 页的 16 项发现 |
 
 以下页码指审查报告。原书页码见[逐项覆盖表](Chapter3Coverage.md#formulas)。报告第 16–17 页的丢列和直达系数候选已转为[反例 47](Chapter3Coverage.md#ce-47)和[反例 48](Chapter3Coverage.md#ce-48)。报告第 13 页的有限时间逃逸候选已转为[反例 49](Chapter3Coverage.md#ce-49)。第 12 页的全称条件候选已转为[反例 50](Chapter3Coverage.md#ce-50)。第 19 页的内部状态无界候选已转为[反例 51](Chapter3Coverage.md#ce-51)。第 13、24 页的零阶与有限累积候选已转为[反例 52](Chapter3Coverage.md#ce-52)、[反例 53](Chapter3Coverage.md#ce-53)。第 23 页连续安全而采样越界的候选已登记为[反例 54](Chapter3Coverage.md#ce-54)。第 21 页的保持段候选已登记为[反例 55](Chapter3Coverage.md#ce-55)。第 14 页的 ACC 越域候选已登记为[反例 56](Chapter3Coverage.md#ce-56)。第 10 页的逐点与统一选增益问题已登记为[反例 57](Chapter3Coverage.md#ce-57)。基线内的 16 个反例和后续新增的反例均不另计整改项。
 
@@ -340,15 +340,95 @@
 
 **独立复用与工程检查**　独立下游通过路径依赖构建并重放 `Tank`、`IntegralDemo.Model` 和 `IntegralDemo.Held`，不导入上游示例或测试。四组文档调用片段通过严格编译。核对全书路线、40 个第 3 章编号对象、132 组双向索引引用、反例 31–57、16 个整改编号及 81 个主库专题模块的直接依赖。13 项发布检查测试通过。未发布新版本。
 
+**GitHub 检查点**　[PR #24](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/pull/24) 将 [`b084cb7`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/b084cb73224d23d3815c24fd3381d235814cdc9c) 合入 `master`，形成 [`71f6b9a`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/71f6b9abcc6c0a78d272da70fbab500bf4aa5b45)。[整改分支](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/50118740121)、[合并请求](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/50118797365)和[主分支](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/50120601439)的 `build` 和 `release-check-tests` 均通过。上述运行仅覆盖至 P2-10。
+
 <a id="p3"></a>
 
 ## P3 · 索引与说明
 
 | 编号 | 状态 | 报告页 | 验收目标 |
 | --- | --- | --- | --- |
-| <a id="p3-01"></a>P3-01 | 待处理 | 24 | 核对 HSD-007 和 HSD-010 的签名，分列直接返回值和由裕度提取的中间事实。 |
-| <a id="p3-02"></a>P3-02 | 待处理 | 10 | 补空方向族的量词说明，验证空族与非空族。 |
-| <a id="p3-03"></a>P3-03 | 待处理 | 9 | 在原有例与注记说明中统一跨章引用、指数 CBF 等价范围和图示参数来源。 |
+| <a id="p3-01"></a>P3-01 | [已验收](#p3-01-evidence) | 24 | 核对 HSD-007 和 HSD-010 的签名，分列直接返回值和由裕度提取的中间事实。 |
+| <a id="p3-02"></a>P3-02 | [已验收](#p3-02-evidence) | 10 | 补空方向族的量词说明，验证空族与非空族。 |
+| <a id="p3-03"></a>P3-03 | [已验收](#p3-03-evidence) | 9 | 在原有例与注记说明中统一跨章引用、指数 CBF 等价范围和图示参数来源。 |
+
+<a id="p3-01-evidence"></a>
+
+### P3-01　采样安全定理的直接返回值与中间事实　｜　已验收
+
+**2026 年 12 月 18 日 · 本地验收**　以 `71f6b9a` 为基线。保留主库源码、公开声明、编号历史、原有反例及原始审查报告。在 [HSD-007](TheoremIndex.md#hsd-007) 与 [HSD-010](TheoremIndex.md#hsd-010) 的索引中分列“数学结论”和“中间事实”。
+
+| 步骤 | 核验结果与证据 |
+| --- | --- |
+| 1. 复核范围 | [审查报告](第3章_HOCBF理论库只读审查报告_763f844.pdf)第 24 页指出索引混列两类结论。原书印刷第 23、28 页（PDF 第 40、45 页）给出仿真步长。由逐段裕度证明[采样间安全](Chapter3Coverage.md#sampling)属于项目补充判据。 |
+| 2. 核对签名 | [HSD-007 源码](../ILeanSafeAutonomyCBF/Synthesis/HeldSafety.lean#L113)分开接收下降率非负、初始裕度及下降界，直接返回 `∀ t ∈ I, τ.stitch x t ∈ S.hocbfRegion b α m t`。[HSD-010 源码](../ILeanSafeAutonomyCBF/Synthesis/HeldSafety.lean#L162)接收主行及各双侧辅助行的 `HasHoldMargin`，直接返回 `∀ t ∈ I, τ.stitch y t ∈ W.jointRegion g α m t`。 |
+| 3. 追踪证明 | 在每个闭段 $[a,d]$，$r(t)\ge r(a)-L(t-a)\ge L(d-t)\ge0$。由 [HSD-002](TheoremIndex.md#hsd-002) 逐行提取非负性，再与执行输入域组装。两条安全定理分别使用 [HSD-006](TheoremIndex.md#hsd-006) 和 [HSD-009](TheoremIndex.md#hsd-009)，借助初值、逐段比较和时间覆盖得到拼接交集保持。 |
+| 4. 修订索引 | 仅更改上述两个索引条目的假设、结论和中间事实说明。保留原有声明链接及适用限制，补充[入库核对示例](TheoremAdmission.md#verify)与[条件对照](Assumptions.md#margin-results)。 |
+| 5. 直接返回值 | 对同一个二阶混合模型的保持执行，[主链交集](../Tests/HeldSafety.lean#L172)与[联合交集](../Tests/HeldSafety.lean#L179)分别直接调用两条裕度定理。 |
+| 6. 中间事实 | 独立提取[主行](../Tests/HeldSafety.lean#L138)与[双侧辅助行](../Tests/HeldSafety.lean#L143)的非负性，结合 `run.inputs n` 分别得到[主链输入](../Tests/HeldSafety.lean#L149)和[联合输入](../Tests/HeldSafety.lean#L153)。[切换测试](../Tests/HeldSafety.lean#L159)在 $t=1$ 检查旧、新决策都合规，上界行分别为零与 $1/2$。 |
+| 7. 独立复用 | [标量下游](../integration/Downstream/IntegralDemo/Margins.lean)取 $\dot x=z,\ \dot z=\nu$，主行 $\nu+2z+x$ 在各段上不减。分别验证[直接返回值](../integration/Downstream/IntegralDemo/Margins.lean#L112)、[逐行提取](../integration/Downstream/IntegralDemo/Margins.lean#L70)、[输入成员关系](../integration/Downstream/IntegralDemo/Margins.lean#L80)和[切换点](../integration/Downstream/IntegralDemo/Margins.lean#L90)。见[下游调用](LibraryUsage.md#margin-demo)。 |
+| 8. 工程验收 | 主库、`Checks` 与下游默认目标构建通过。项目现有模块通配规则已覆盖新增的 `IntegralDemo.Margins`，无需更改工作流。 |
+
+**证明依赖复核**　库内及下游分别检查 9 处直接调用关系。每组两条拼接结论直接使用 HSD-007、HSD-010，两条逐行非负结论直接使用 HSD-002。两条输入成员证明由执行和所需的非负性组装。下游通过路径依赖访问主库公开入口，复用下游自身模型的辅助行公式，未加载上游 `Tests` 或 `Examples`。两组各 16 条具名定理的公理依赖仅为 `propext`、`Classical.choice` 和 `Quot.sound`。
+
+**全库复验**　分别对照 `71f6b9a` 和 `v0.2.0`，218 个模块、4,534 个声明（含自动生成项）通过公理审查。378 条公开定理与引理均通过索引、总入口和历史检查。主库 82 个模块（含入口）、示例 33 个、测试 103 个和独立下游 4 个均经内核重放，逐一比对源码和编译产物。5 组文档示例通过下游严格编译。核对路线、40 个原书编号对象、132 组双向索引引用、第 3 章反例 31–57 以及 16 个整改编号。13 项发布检查测试通过。
+
+**同步记录**　P3-01 的原始验收保留在本节，三项整改统一见[联合验收](#p3-checkpoint)。
+
+<a id="p3-02-evidence"></a>
+
+### P3-02　空方向族与非空方向族的量词　｜　已验收
+
+**2026 年 12 月 18 日 · 本地验收**　以 `71f6b9a` 及 P3-01 的本地成果为基础。保留 `HasRelativeDegreeSetOn` 对任意指标类型的定义，在实际需要指标时才使用非空假设或从极值条件取得见证。新增 RD-025 至 RD-027 和 IHOCBF-042，主库模块数不变。
+
+| 步骤 | 核验结果与证据 |
+| --- | --- |
+| 1. 对照原文 | [审查报告](第3章_HOCBF理论库只读审查报告_763f844.pdf)第 10 页。原书印刷第 24–27 页（PDF 第 41–44 页）按控制分量给出[定义 3.4](Chapter3Coverage.md#def-3-4)，在式 (3.15) 前取最大阶并引入辅助系统，随后给出[定义 3.5](Chapter3Coverage.md#def-3-5)。空指标类型是项目允许的边界情形。 |
+| 2. 空族全称条件 | [RD-025](TheoremIndex.md#rd-025) 对任意空指标类型及任意区域成立。另证[状态域为空时，方向族证书成立当且仅当指标类型为空](../Tests/ChannelFamily.lean#L63)。 |
+| 3. 值域与极值 | 空函数的[阶数值域为空](../Tests/ChannelFamily.lean#L29)，没有 `IsLeast` 或 `IsGreatest` 的见证。空族的全称上界条件不能单独给出最大元。 |
+| 4. 非空族 | [RD-026](TheoremIndex.md#rd-026) 由非空指标与族证书推出区域非空。[RD-027](TheoremIndex.md#rd-027) 由族证书与值域成员推出正阶。对任意指标取其像，即得[每一通道的阶为正](../Tests/ChannelFamily.lean#L58)。 |
+| 5. RD-021 至 RD-024 | 唯一性适用于[空函数](../Tests/ChannelFamily.lean#L25)。空族在[非平凡空间](../Tests/ChannelFamily.lean#L37)不张成，在[平凡空间](../Tests/ChannelFamily.lean#L44)张成但无整行相对阶。双轴例取到[最小阶 1、最大阶 2、整行阶 1](../Tests/ChannelFamily.lean#L86)，[积分深度](../Tests/ChannelFamily.lean#L100)分别为 1、0。仅选第二轴时[张成假设失效](../Tests/ChannelFamily.lean#L105)。 |
+| 6. 定义 3.5 | 最大元的成员见证已能[排除总指标为空](../Tests/ChannelMaximum.lean#L37)。再用阶差等式及辅助链的正阶条件，[IHOCBF-042](TheoremIndex.md#ihocbf-042) 给出最高阶直达方向。[只有积分通道](../Tests/ChannelMaximum.lean#L45)时两种原系统接口均不成立。[混合通道](../Tests/ChannelMaximum.lean#L59)与[重构丢列](../Tests/ChannelMaximum.lean#L66)说明达到最大阶与保留全部方向是不同要求。 |
+| 7. 独立下游 | [下游模块](../integration/Downstream/IntegralDemo/ChannelFamily.lean)只导入本工程的 `IntegralDemo.Model`，用 `Empty`、`Unit`、`Empty ⊕ Unit` 验证三种情形。给定二阶扩展的证书可以成立，同时[两个原系统存在式均不成立](../integration/Downstream/IntegralDemo/ChannelFamily.lean#L76)。见[调用示例](LibraryUsage.md#channel-family-demo)。 |
+| 8. 入库 | [定理索引](TheoremIndex.md#rd-025)、[编号历史](TheoremHistory.tsv)、[适用范围](Assumptions.md#channel-family)和[架构说明](Architecture.md#channel-family)同步更新。原有 378 条公开定理与引理的名称、类型和编号保留，57 个编号反例不变。 |
+
+**证明与下游复核**　核对新增 4 条公开定理、18 条库内测试定理和 10 条独立下游定理。32 条具名定理的公理依赖均限于 `propext`、`Classical.choice` 和 `Quot.sound`。检查 22 处直接调用关系，涵盖 RD-021 至 RD-027、IHOCBF-042 和加强版到原接口的转换。独立下游不导入上游测试或示例，5 组文档代码通过严格编译，其中包括 P3-01 的两组调用。
+
+**全库复验**　主库和 `Checks` 构建通过。分别对照 `71f6b9a` 和 `v0.2.0`，220 个模块、4,558 个声明（含自动生成项）通过公理审查，382 条公开定理与引理通过索引、总入口和编号历史核查。主库 82 个模块（含入口）、示例 33 个、测试 105 个和独立下游 5 个逐一通过内核重放。核对源码、编译产物、重放清单、路线、40 个原书编号对象、136 组双向索引引用和全部整改编号。13 项发布检查测试通过。
+
+**同步记录**　P3-01 的库内测试和下游源码保持原样。三项整改统一见[联合验收](#p3-checkpoint)。
+
+<a id="p3-03-evidence"></a>
+
+### P3-03　原书交叉引用、等价范围与图示参数　｜　已验收
+
+**2026 年 12 月 18 日 · 报告第 9 页**　[四个例与四条注记](Chapter3Coverage.md#examples)和[三幅图](Chapter3Coverage.md#figures)分别按原书编号查阅。下列页码为印刷页 / PDF 页。
+
+| 步骤 | 核验结果与证据 |
+| --- | --- |
+| 1. 保留基线 | 以 `71f6b9a` 为基线，保留 P3-01、P3-02 的全部 7 份 Lean 源码、4 条新定理的编号历史和既有验收结果。 |
+| 2. 逐项对照 | 例 3.1–3.2 和注 3.1–3.3 见 19–22 / 36–39。例 3.3–3.4 和注 3.4 见 24–25、27–28 / 41–42、44–45。图 3.1–3.3 见 23、29 / 40、46。注 3.1 的逐点增益选择及严格保持已由 [P2-10](#p2-10-evidence) 核验。 |
+| 3. 引用与公式 | [式 (2.5)](Chapter3Coverage.md#source-context) 是通式。第 23、25 页分别代入车距 (3.1) 和避障 (3.12)。核对状态坐标次序、正速度域、[分列阶数](Chapter3Coverage.md#ex-3-3)及[三阶差项](Chapter3Coverage.md#ex-3-4)。 |
+| 4. 注记范围 | 区分[时变输出与时变系统](Chapter3Coverage.md#note-3-2)、[线性递推与一般 ECBF 等价](Assumptions.md#ecbf-scope)、[增广解的分解与控制合成](Chapter3Coverage.md#note-3-4)。 |
+| 5. 图示来源 | [图 3.1](Chapter3Coverage.md#fig-3-1) 区分单位平方增益、加权递推和项目另选反馈。[图 3.2](Chapter3Coverage.md#fig-3-2) 是轨迹，圆心为估读值。[图 3.3](Chapter3Coverage.md#fig-3-3) 是角加速度与线加速度，记录角速度下界的文字冲突、力与力变化率的单位。三幅图均未声称完整数值复现。 |
+| 6. Lean 验证 | [交换斜率](../Tests/LinearGainOrder.lean#L18)保留末行及可行输入集。$q=1,v=-3/2$ 时，$(1,2)$ 与 $(2,1)$ 都允许 $u=5/2$，但只有后者满足初值条件。[具体见证](../Tests/LinearGainOrder.lean#L32)作为注 3.3 的边界测试保留。没有引入一般 ECBF 定义或改变公开接口。 |
+| 7. 文档 | 更新[原书覆盖表](Chapter3Coverage.md#examples)、[定理索引](TheoremIndex.md#hocbf-013)、[假设](Assumptions.md#ecbf-scope)、[调用说明](LibraryUsage.md#hocbf)、[架构](Architecture.md#hocbf)、[路线](BookMap.md#step-8)和项目首页、变更记录。 |
+| 8. 归并验收 | 回归 P3-01、P3-02 的直接调用及独立下游验证，核查新增边界测试。详见[联合验收](#p3-checkpoint)。 |
+
+<a id="p3-checkpoint"></a>
+
+### P3-01 至 P3-03 联合验收
+
+**范围**　[基线 `71f6b9a`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/71f6b9abcc6c0a78d272da70fbab500bf4aa5b45)以来新增 4 条公开定理，均来自 P3-02。P3-01 核对两条安全定理的直接返回值，P3-03 补充 3 条测试定理。57 个编号反例均保留。本组完成第 3 章全部 16 项整改，最终复审和版本发布另行安排。
+
+| 检查 | 本地结果 |
+| --- | --- |
+| Lean 4 构建与内核重放 | 主库含入口 82 个模块、示例 33 个、测试 106 个，另有独立下游 5 个。逐一比对源文件、编译产物及重放清单。 |
+| 公理、索引和历史 | 分别以 `71f6b9a` 和 `v0.2.0` 为基线。221 个模块、4,561 个声明（含自动生成项）通过公理审查。382 条公开定理与引理通过索引、入口可见性及编号历史检查。 |
+| 专项复核 | 核查 67 条具名定理的公理依赖与 44 处直接调用。独立下游仅通过公开入口使用上游库，5 组文档调用通过严格编译。 |
+| 文档与工程 | 40 个原书编号对象、140 组索引双向引用、反例 31–57 和 16 个整改编号逐项核对。全书路线仍为 8 / 15。13 项发布检查单元测试通过。 |
+
+**远程验证**　统一使用 `codex/chapter3-p3-checkpoint` 分支提交[合并请求](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/pulls?q=is%3Apr+head%3Acodex%2Fchapter3-p3-checkpoint)。[Lean Action CI](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/workflows/lean_action_ci.yml) 分别对整改分支、合并请求和合并后的 `master` 运行 `build` 和 `release-check-tests`。
 
 <a id="update"></a>
 

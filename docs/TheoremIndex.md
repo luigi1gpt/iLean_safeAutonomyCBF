@@ -20,6 +20,7 @@
 | 某个时刻确实有控制在执行吗 | [唯一活动段 SD-026](#sd-026) · [延拓无关性 SD-028](#sd-028) · [切换点 HSD-013](#hsd-013) · [带覆盖投影 HSD-014](#hsd-014) |
 | 如何从采样点保证全段安全 | [下降界 HSD-001](#hsd-001) · [普通链 HSD-007](#hsd-007) · [增广链 HSD-010](#hsd-010) · [原输入 HSD-011](#hsd-011) |
 | 如何确定每个输入的阶数 | [方向判据 RD-014](#rd-014) · [单通道沿解 RD-019](#rd-019) · [最小阶 RD-022](#rd-022) · [辅助阶 RD-024](#rd-024) |
+| 没有通道时，哪些结论仍然成立 | [空族 RD-025](#rd-025) · [区域非空 RD-026](#rd-026) · [已取到的阶为正 RD-027](#rd-027) · [直达最大阶 IHOCBF-042](#ihocbf-042) |
 | 如何把原系统和辅助系统合并 | [增广方程 DYN-008](#dyn-008) · [输入重构 DYN-011](#dyn-011) · [非仿射扩展 DYN-012](#dyn-012) |
 | 原输入的上下界如何保持 | [一阶 IHOCBF-002](#ihocbf-002) · [高阶 IHOCBF-004](#ihocbf-004) · [反例四十二](Assumptions.md#ihocbf-box) |
 | 如何构造定义 3.5 的证书 | [控制分解 IHOCBF-006](#ihocbf-006) · [实际选择 IHOCBF-007](#ihocbf-007) · [紧域取值 IHOCBF-008](#ihocbf-008) |
@@ -3276,7 +3277,7 @@ import ILeanSafeAutonomyCBF
 | 属性 | 内容 |
 | --- | --- |
 | 英文名称 | Forward invariance of the strict intersection |
-| 来源 | [第 3.1 节](BookMap.md#step-8)（印刷第 20 页，PDF 第 37 页），严格正初值的项目推论 · 覆盖 [定理 3.1](Chapter3Coverage.md#thm-3-1) |
+| 来源 | [第 3.1 节](BookMap.md#step-8)（印刷第 20 页，PDF 第 37 页），严格正初值的项目推论 · 覆盖 [定理 3.1](Chapter3Coverage.md#thm-3-1)、[注 3.1](Chapter3Coverage.md#note-3-1) |
 | 数学假设 | 给定从 $a$ 开始的 `IsHOBFWith` 证书。 |
 | 数学结论 | `hobfStrictIntersection` 从 $a$ 起满足 `IsTimeVaryingInvariantFrom`。 |
 | Lean 声明 | [`SafeAutonomyCBF.IsHOBFWith.strictInvariant`](../ILeanSafeAutonomyCBF/HOCBF/Strict.lean#L150) |
@@ -3588,11 +3589,11 @@ import ILeanSafeAutonomyCBF
 | 属性 | 内容 |
 | --- | --- |
 | 英文名称 | Linear gains in the autonomous recursion |
-| 来源 | [第 3.2 节](BookMap.md#step-8)（印刷第 21–22 页，PDF 第 38–39 页），注 3.3 和式 (3.9) · 覆盖 [式 (3.9)](Chapter3Coverage.md#eq-3-9) |
-| 数学假设 | 取 $\alpha_{i+1}(r)=k_i r$。 |
+| 来源 | [第 3.2 节](BookMap.md#step-8)（印刷第 21–22 页，PDF 第 38–39 页），注 3.3 和式 (3.9) · 覆盖 [式 (3.9)](Chapter3Coverage.md#eq-3-9)、[注 3.3](Chapter3Coverage.md#note-3-3) |
+| 数学假设 | 取 $\alpha_{i+1}(r)=k_i r$。这里 $k_i$ 是从零编号的 Lean 系数，等于原书从一编号的第 $i+1$ 个斜率。 |
 | 数学结论 | 下一漂移层为 $L_f\psi_i+k_i\psi_i$。 |
 | Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.autonomousPsi_linear_succ`](../ILeanSafeAutonomyCBF/HOCBF/Expansion.lean#L126) |
-| 适用限制 | 代数恒等式不限制系数。作为 K 类增益时须另外证明正性，见[双积分器](../Tests/HOCBFDoubleIntegrator.lean)。 |
+| 适用限制 | 代数恒等式不限制系数。K 类线性增益要求正斜率。此处只化简漂移递推。[交换增益测试](../Tests/LinearGainOrder.lean#L32)说明末行相同仍需核对初值域，见[一般 ECBF 等价的限制](Assumptions.md#ecbf-scope)。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
 <a id="hocbf-014"></a>
@@ -3644,7 +3645,7 @@ import ILeanSafeAutonomyCBF
 | 属性 | 内容 |
 | --- | --- |
 | 英文名称 | Agreement of autonomous control expressions |
-| 来源 | [第 3.2 节](BookMap.md#step-8)（印刷第 21–22 页，PDF 第 38–39 页），注 3.2 和式 (3.8) · 覆盖 [式 (3.8)](Chapter3Coverage.md#eq-3-8) |
+| 来源 | [第 3.2 节](BookMap.md#step-8)（印刷第 21–22 页，PDF 第 38–39 页），注 3.2 和式 (3.8) · 覆盖 [式 (3.8)](Chapter3Coverage.md#eq-3-8)、[注 3.2](Chapter3Coverage.md#note-3-2) |
 | 数学假设 | 自治输出，$m>0$，满足 [HOCBF-016](#hocbf-016) 的可微性及末层输入系数等于 $L_g L_f^{m-1}c$。 |
 | 数学结论 | 对每个输入有 $R_m=P_m$。 |
 | Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.hocbfValue_autonomous_eq_bookValue`](../ILeanSafeAutonomyCBF/HOCBF/Expansion.lean#L213) |
@@ -4182,7 +4183,7 @@ import ILeanSafeAutonomyCBF
 | 属性 | 内容 |
 | --- | --- |
 | 英文名称 | Solution equivalence for non-affine augmentation |
-| 来源 | [注 3.4、式 (3.21)](BookMap.md#step-8)（印刷第 28 页，PDF 第 45 页）的项目推论 · 覆盖 [式 (3.21)](Chapter3Coverage.md#eq-3-21) |
+| 来源 | [注 3.4、式 (3.21)](BookMap.md#step-8)（印刷第 28 页，PDF 第 45 页）的项目推论 · 覆盖 [式 (3.21)](Chapter3Coverage.md#eq-3-21)、[注 3.4](Chapter3Coverage.md#note-3-4) |
 | 数学假设 | 原方程为 $\dot x=F(x,u)$，$F$ 局部 Lipschitz，给定辅助控制仿射系统、反馈和成对曲线 $(x,u)$。 |
 | 数学结论 | 这对曲线满足式 (3.21) 当且仅当 $x$ 以 $u$ 为输入满足原方程，且 $u$ 按同一反馈满足辅助方程。 |
 | Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.solutionOn_augmentNonAffine_iff`](../ILeanSafeAutonomyCBF/Dynamics/Augmentation.lean#L141) |
@@ -4312,7 +4313,7 @@ import ILeanSafeAutonomyCBF
 | 数学假设 | 输出、区域和方向族 $j\mapsto e_j$ 相同，两组阶数均满足定义 3.4。 |
 | 数学结论 | 两组阶数作为函数相等，逐个通道对应。 |
 | Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.HasRelativeDegreeSetOn.unique`](../ILeanSafeAutonomyCBF/Dynamics/ChannelDegree.lean#L150) |
-| 适用限制 | 保留相同阶数的不同通道。重新排序方向时也要相应重排阶数。 |
+| 适用限制 | 保留相同阶数的不同通道。重新排序方向时也要相应重排阶数。空族只得到[两个空函数相等](../Tests/ChannelFamily.lean#L25)。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
 <a id="rd-022"></a>
@@ -4326,7 +4327,7 @@ import ILeanSafeAutonomyCBF
 | 数学假设 | 各方向 $e_j$ 的阶为 $m_j$，且方向族张成整个输入空间。 |
 | 数学结论 | 定义 3.1 的相对阶为 $m$ 当且仅当 $m$ 是 $\{m_j\}$ 的最小元。 |
 | Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.HasRelativeDegreeSetOn.hasRelativeDegreeOn_iff_isLeast`](../ILeanSafeAutonomyCBF/Dynamics/ChannelDegree.lean#L165) |
-| 适用限制 | 不能对任意选取的通道子族直接取最小值，见[子族测试](../Tests/ChannelDegree.lean#L90)。 |
+| 适用限制 | 不能对任意选取的通道子族直接取最小值，见[子族测试](../Tests/ChannelDegree.lean#L90)。空族只在平凡输入空间中张成，此时[等价式两侧均为假](../Tests/ChannelFamily.lean#L44)。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
 <a id="rd-023"></a>
@@ -4340,7 +4341,7 @@ import ILeanSafeAutonomyCBF
 | 数学假设 | 通道指标有限非空，方向族张成输入空间，每一通道都有统一的有限阶。 |
 | 数学结论 | 存在指标 $l,r$，使整行相对阶为 $m_l$，且 $m_l,m_r$ 分别是所有通道阶的最小元和最大元。 |
 | Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.HasRelativeDegreeSetOn.extrema`](../ILeanSafeAutonomyCBF/Dynamics/ChannelDegree.lean#L190) |
-| 适用限制 | 最大阶给出增广目标，仍需检验实际增广系统的阶数。 |
+| 适用限制 | 最大阶给出增广目标，仍需检验实际增广系统的阶数。空族即使有限，也没有可供取极值的指标。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
 <a id="rd-024"></a>
@@ -4354,7 +4355,49 @@ import ILeanSafeAutonomyCBF
 | 数学假设 | 各通道阶为 $m_j$，$M$ 是它们的最大元，给定指标 $j$。 |
 | 数学结论 | 取 $d_j=M-m_j$，则 $m_j+d_j=M$，$d_j<M$，且 $d_j>0$ 当且仅当 $m_j<M$。 |
 | Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.HasRelativeDegreeSetOn.auxiliary_depth`](../ILeanSafeAutonomyCBF/Dynamics/ChannelDegree.lean#L207) |
-| 适用限制 | 这是阶数之间的算术关系。它不保证辅助系统存在或原始输入界得以保持。 |
+| 适用限制 | 这是阶数之间的算术关系。它不保证辅助系统存在或原始输入界得以保持。已取到的最大元包含通道见证，仅有上界不够。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="rd-025"></a>
+
+### RD-025 · 空方向族的全称条件
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Vacuous channel condition for an empty index type |
+| 来源 | [定义 3.4](BookMap.md#step-8)（印刷第 24 页，PDF 第 41 页）的项目推论 · 覆盖 [定义 3.4](Chapter3Coverage.md#def-3-4) |
+| 数学假设 | 方向指标类型 $\iota$ 为空，区域 $D$、方向函数和阶数函数任意。 |
+| 数学结论 | `HasRelativeDegreeSetOn` 成立，包括 $D=\varnothing$ 的情形。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.HasRelativeDegreeSetOn.of_isEmpty`](../ILeanSafeAutonomyCBF/Dynamics/ChannelDegree.lean#L216) |
+| 适用限制 | 只能逐指标取证。空族不提供实际通道、区域非空性或极值，见[空族测试](../Tests/ChannelFamily.lean#L29)。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="rd-026"></a>
+
+### RD-026 · 非空方向族证书推出区域非空
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | An inhabited channel family certifies a nonempty region |
+| 来源 | [定义 3.4](BookMap.md#step-8)（印刷第 24 页，PDF 第 41 页）的项目推论 · 覆盖 [定义 3.4](Chapter3Coverage.md#def-3-4) |
+| 数学假设 | 已知 `HasRelativeDegreeSetOn`，并有 `Nonempty ι`。 |
+| 数学结论 | 区域 $D$ 非空。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.HasRelativeDegreeSetOn.region_nonempty`](../ILeanSafeAutonomyCBF/Dynamics/ChannelDegree.lean#L220) |
+| 适用限制 | 不要求有限或张成。空指标类型无法提供所需的通道见证，见[空区域等价式](../Tests/ChannelFamily.lean#L63)。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="rd-027"></a>
+
+### RD-027 · 通道阶数值域中的每一阶均为正
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Positivity of an attained channel order |
+| 来源 | [定义 3.4](BookMap.md#step-8)（印刷第 24 页，PDF 第 41 页）的项目推论 · 覆盖 [定义 3.4](Chapter3Coverage.md#def-3-4) |
+| 数学假设 | 已知 `HasRelativeDegreeSetOn` 且 $m\in\mathrm{range}(r)$，其中 $r$ 为阶数函数。 |
+| 数学结论 | $0<m$。特别地，取 $m=r(j)$ 得到指定通道的正阶结论。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.HasRelativeDegreeSetOn.order_pos`](../ILeanSafeAutonomyCBF/Dynamics/ChannelDegree.lean#L227) |
+| 适用限制 | 值域成员关系自带指标见证。该结论本身不产生极值，也不要求方向族张成。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
 <a id="ihocbf-001"></a>
@@ -4961,6 +5004,20 @@ import ILeanSafeAutonomyCBF
 | 适用限制 | 不给出原系统状态范数的界，也不提供解的存在性。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
+<a id="ihocbf-042"></a>
+
+### IHOCBF-042 · 原系统最大阶由直达通道取得
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | A direct channel attains the original maximum order |
+| 来源 | [式 (3.15) 与定义 3.5](BookMap.md#step-8)（印刷第 25–27 页，PDF 第 42–44 页）的项目推论 · 覆盖 [定义 3.5](Chapter3Coverage.md#def-3-5) |
+| 数学假设 | 给定 `S.IsIHOCBF Z N V b D dirs m a`，方向由 $\kappa\oplus\iota$ 标号，分别表示直达和积分通道。 |
+| 数学结论 | 存在 $j:\kappa$，其原系统方向 `dirs (.inl j)` 在 $D$ 上具有通道阶 $m$。最大元属于阶数值域，积分通道的辅助阶为正，故不能在原系统中达到该最大阶。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.IsIHOCBF.exists_direct_channel`](../ILeanSafeAutonomyCBF/HOCBF/Integral.lean#L148) |
+| 适用限制 | 单独给出固定扩展的 `W.IsIHOCBFWith` 不提供原通道族。原方向达到最大阶也不保证重构保留所有直达方向，见[区分测试](../Tests/ChannelMaximum.lean#L66)。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
 ## 高阶障碍条件与逐点二次规划
 
 <a id="hqp-001"></a>
@@ -5365,8 +5422,9 @@ import ILeanSafeAutonomyCBF
 | --- | --- |
 | 英文名称 | HOCBF safety from per-step reserves |
 | 来源 | [第 3.5 节](BookMap.md#step-8)采样执行的项目补充判据 · 覆盖 [采样执行](Chapter3Coverage.md#sampling) |
-| 数学假设 | 合法保持执行、时钟覆盖、完整初值与逐段比较规则。每段末级行在采样时至少留出 $L_n\Delta t_n$，全段下降量不超过 $L_n(t-t_n)$，其中 $L_n\ge0$。 |
-| 数学结论 | 保持段内末级行始终非负，拼接状态保持全部低层条件。 |
+| 数学假设 | 合法保持执行、`τ.Covers I`、完整主链初值与逐段比较规则。记 $r_n(t)$ 为第 $n$ 段沿实际状态 `x n t`、以该段决策 `u n` 计算的末级行值。给定各段的 $L_n\ge0$、采样裕度 $r_n(t_n)\ge L_n(t_{n+1}-t_n)$ 和沿实际轨迹的下降界 $r_n(t)\ge r_n(t_n)-L_n(t-t_n)$，覆盖整个闭段。 |
+| 数学结论 | 直接返回 `∀ t ∈ I, τ.stitch x t ∈ S.hocbfRegion b α m t`，即拼接状态逐时属于主链交集。[调用验证](../Tests/HeldSafety.lean#L172)。 |
+| 中间事实 | 用三项估计构造 `HasHoldMargin`，由 [HSD-002](#hsd-002) 得[主行非负](../Tests/HeldSafety.lean#L138)。再结合 `hx.inputs n` 得到[保持输入属于 `S.hocbfInputs`](../Tests/HeldSafety.lean#L149)，可供 [HSD-006](#hsd-006) 使用。 |
 | Lean 声明 | [`SafeAutonomyCBF.SampledData.IsHeldExecution.safe_of_hocbf_margin`](../ILeanSafeAutonomyCBF/Synthesis/HeldSafety.lean#L113) |
 | 适用限制 | 下降界须在推断安全之前独立成立。未给出统一采样周期。 |
 | 验证状态 | ✅ Lean 4 已验证 |
@@ -5407,8 +5465,9 @@ import ILeanSafeAutonomyCBF
 | --- | --- |
 | 英文名称 | Separate reserves for main and auxiliary rows |
 | 来源 | [第 3.5 节](BookMap.md#step-8)采样执行的项目补充判据 · 覆盖 [采样执行](Chapter3Coverage.md#sampling) |
-| 数学假设 | 同 [HSD-009](#hsd-009) 的执行、初值与比较条件。主行和每个通道两侧的辅助行分别满足 [HSD-002](#hsd-002) 的裕度条件。 |
-| 数学结论 | 所有保持段均满足联合输入条件，拼接状态保持联合交集。 |
+| 数学假设 | 同 [HSD-009](#hsd-009) 的增广执行、时钟覆盖、联合初值、主链比较规则及辅助链与符号条件。每段主行及每个通道的上、下界行各给出 `HasHoldMargin`。 |
+| 数学结论 | 直接返回 `∀ t ∈ I, τ.stitch y t ∈ W.jointRegion g α m t`，即拼接增广状态逐时属于联合交集。[调用验证](../Tests/HeldSafety.lean#L179)。 |
+| 中间事实 | 分别用 [HSD-002](#hsd-002) 得[主行](../Tests/HeldSafety.lean#L138)和[各通道的上、下界行](../Tests/HeldSafety.lean#L143)非负。再结合 `hx.inputs n` 的两项输入约束，得到[同一决策属于 `W.inputs`](../Tests/HeldSafety.lean#L153)，可供 [HSD-009](#hsd-009) 使用。 |
 | Lean 声明 | [`SafeAutonomyCBF.SampledData.IsHeldExecution.safe_of_ihocbf_margin`](../ILeanSafeAutonomyCBF/Synthesis/HeldSafety.lean#L162) |
 | 适用限制 | 各行可有不同的下降率，但必须使用同一个增广决策。 |
 | 验证状态 | ✅ Lean 4 已验证 |

@@ -38,7 +38,7 @@
 | 原书公式 | 页码 | 用途 · 类别 | 对应声明、计算与边界 |
 | --- | --- | --- | --- |
 | <a id="eq-3-8"></a>(3.8) | 22 / 39 | 核心 · B | [HOCBF-015](TheoremIndex.md#hocbf-015) 化简自治印刷式。[HOCBF-017](TheoremIndex.md#hocbf-017) 在正阶、各项可微和相应输入系数等条件下证明与递推值相等。[HOCBF-023](TheoremIndex.md#hocbf-023) 核对一阶回到式 (2.13)。 |
-| <a id="eq-3-9"></a>(3.9) | 22 / 39 | 核心 · A | [HOCBF-013](TheoremIndex.md#hocbf-013) 取线性增益得到 $\psi_i=\dot\psi_{i-1}+k_i\psi_{i-1}$，作为 K 类增益还要 $k_i>0$。一般等价范围见[注 3.3](#note-3-3)。 |
+| <a id="eq-3-9"></a>(3.9) | 22 / 39 | 核心 · A | [HOCBF-013](TheoremIndex.md#hocbf-013) 对自治漂移给出 $\psi_i=L_f\psi_{i-1}+k_i\psi_{i-1}$。正斜率对应 K 类增益，末层控制项另按 [式 (3.8)](#eq-3-8) 核对。见[注 3.3](#note-3-3)。 |
 | <a id="eq-3-10"></a>(3.10) | 22 / 39 | 示例 · A | [`equation_3_10`](../Examples/AdaptiveCruiseControl.lean#L241) 验证 $-u+2bD+(D+b^2)^2$，$D=v_p-v$。本例两级取单位平方增益，第 3.3 节另取 $p=0.02$。 |
 | <a id="eq-3-11"></a>(3.11) | 24 / 41 | 示例 · A | [独轮车方程](../Examples/Unicycle.lean#L52)采用相对圆心坐标。$w=u_1$ 为角加速度，$s=u_2$ 为驱动力，$\dot v=s/M$，物理质量 $M>0$。输入盒由应用层另加。 |
 | <a id="eq-3-12"></a>(3.12) | 24 / 41 | 示例 · A | [`margin`](../Examples/Unicycle.lean#L58) 取 $b=\rho-r$，$\rho$ 为相对位置到圆心的欧氏距离。[沿解求导](../Examples/Unicycle.lean#L170)要避开圆心。$\rho>0$ 还不足以保证各通道非退化。 |
@@ -66,8 +66,8 @@
 | <a id="def-3-1"></a>定义 3.1 | 20 / 37 | 核心 · B | [`HasRelativeDegreeOn`](../ILeanSafeAutonomyCBF/Dynamics/RelativeDegree.lean#L43) 取非空区域、正阶，低于给定阶的输入行在区域上消失，给定阶的输入行逐点非零。[RD-006](TheoremIndex.md#rd-006)、[RD-008](TheoremIndex.md#rd-008) 刻画首次出现与唯一性。[RD-012](TheoremIndex.md#rd-012) 另需解留在区域内和时间集上的唯一微分等条件。结构阶数不刻画受限控制的可调范围。 |
 | <a id="def-3-2"></a>定义 3.2 | 20 / 37 | 核心 · B | [`IsHOBFWith`](../ILeanSafeAutonomyCBF/HOCBF/HOBF.lean#L46) 明确各层可微性、增益定义域和交集内上层符号。[`IsHOBF`](../ILeanSafeAutonomyCBF/HOCBF/HOBF.lean#L59) 对增益取存在量词。应用时交集须使用同一组见证。 |
 | <a id="def-3-3"></a>定义 3.3 | 21 / 38 | 核心 · B | [`IsBookHOCBFWith`](../ILeanSafeAutonomyCBF/HOCBF/Book.lean#L46) 检查纯导数与零水平上的印刷控制行。[`IsHOCBFWith`](../ILeanSafeAutonomyCBF/HOCBF/Basic.lean#L65) 使用全导数递推。两者均要求[公共链](../ILeanSafeAutonomyCBF/HOCBF/Basic.lean#L50)在起始半轴及全状态空间上具有统一相对阶和递推输入行条件。[HOCBF-020](TheoremIndex.md#hocbf-020)、[HOCBF-007](TheoremIndex.md#hocbf-007) 的最大值结论另需紧性。 |
-| <a id="def-3-4"></a>定义 3.4 | 24 / 41 | 核心 · B | [`HasRelativeDegreeSetOn`](../ILeanSafeAutonomyCBF/Dynamics/ChannelDegree.lean#L45) 按标号方向登记每列阶数。[RD-022](TheoremIndex.md#rd-022)、[RD-023](TheoremIndex.md#rd-023) 核对张成和有限非空条件下的整行阶与极值。选取部分方向时不可直接推到整行。 |
-| <a id="def-3-5"></a>定义 3.5 | 27 / 44 | 核心 · B | [`IsIHOCBF`](../ILeanSafeAutonomyCBF/HOCBF/Integral.lean#L132) 量化方向阶数、扩展与增益，核实原区域上的最大阶、阶差和重构关系。[固定证书](../ILeanSafeAutonomyCBF/HOCBF/Integral.lean#L66)保留实际系统。见[混合阶实例](../Tests/IntegralBarrier.lean#L57)。整行有效仍可能[丢列](#ce-47)。逐列使用时见[加强版](#direct-channels)。 |
+| <a id="def-3-4"></a>定义 3.4 | 24 / 41 | 核心 · B | [`HasRelativeDegreeSetOn`](../ILeanSafeAutonomyCBF/Dynamics/ChannelDegree.lean#L45) 按标号方向登记每列阶数。[RD-025](TheoremIndex.md#rd-025) 说明空族的全称条件，[RD-026](TheoremIndex.md#rd-026) 从非空族证书得到区域非空，[RD-027](TheoremIndex.md#rd-027) 保证取到的阶为正。[RD-022](TheoremIndex.md#rd-022)、[RD-023](TheoremIndex.md#rd-023) 核对张成和有限非空条件下的整行阶与极值。选取部分方向时不可直接推到整行。见[空族与非空族对照](Assumptions.md#channel-family)。 |
+| <a id="def-3-5"></a>定义 3.5 | 27 / 44 | 核心 · B | [`IsIHOCBF`](../ILeanSafeAutonomyCBF/HOCBF/Integral.lean#L132) 量化方向阶数、扩展与增益，核实原区域上的最大阶、阶差和重构关系。[IHOCBF-042](TheoremIndex.md#ihocbf-042) 用最大元见证及正辅助阶得到原系统最高阶直达通道。[固定证书](../ILeanSafeAutonomyCBF/HOCBF/Integral.lean#L66)保留实际系统。见[混合阶实例](../Tests/IntegralBarrier.lean#L57)。整行有效仍可能[丢列](#ce-47)。逐列使用时见[加强版](#direct-channels)。 |
 
 <a id="theorems"></a>
 
@@ -191,14 +191,14 @@
 
 | 对象 | 页码 | 用途 · 类别 | 对应证据与未覆盖范围 |
 | --- | --- | --- | --- |
-| <a id="ex-3-1"></a>例 3.1 | 19 / 36 | 示例 · A | 复用[例 2.1 的动力学](../Examples/AdaptiveCruiseControl.lean#L59)。[`not_cbf`](../Examples/AdaptiveCruiseControl.lean#L96)指出边界正则性失败，[`degree`](../Examples/AdaptiveCruiseControl.lean#L101)给出二阶。若一阶常数项非负，当前行仍可满足。例 2.1 的[速度域](#acc-speed)单独验证。 |
-| <a id="ex-3-2"></a>例 3.2 | 22 / 39 | 示例 · B | [二次初始交集](../Examples/ACCFeasibility.lean#L64)要求 $b\ge0$、$D+pb^2\ge0$，$p=1$ 时对应 (3.10)。[FND-017](TheoremIndex.md#fnd-017)、[HOCBF-037](TheoremIndex.md#hocbf-037) 给二次增益的比较路径，不假设平方函数在负侧非正。[反例 40](#ce-40) 另检验输入盒。 |
-| <a id="ex-3-3"></a>例 3.3 | 24–25 / 41–42 | 示例 · B | [分列阶数](../Examples/UnicycleDegree.lean#L144)为 $(3,2)$ 需在所选区域核实 $vK\ne0$ 和 $N\ne0$，$K$ 为与航向正交的径向分量。普通二阶行不含 $w$，不能由此断言最优控制必不转向。 |
-| <a id="ex-3-4"></a>例 3.4 | 27 / 44 | 示例 · B | [积分化推力](../Examples/UnicycleIntegral.lean#L44)后保留实时 $s$，决策为 $(w,\nu)$。核对[增广阶数](../Examples/UnicycleLiftedDegree.lean#L119)和[沿解距离与推力界](../Examples/UnicycleSafety.lean#L134)，使用真实递推及辅助上下界。 |
-| <a id="note-3-1"></a>注 3.1 | 20–21 / 37–38 | 核心 · B | [HOBF-007](TheoremIndex.md#hobf-007) 给增益零点。[HOBF-016](TheoremIndex.md#hobf-016)、[HOBF-017](TheoremIndex.md#hobf-017)、[HOBF-018](TheoremIndex.md#hobf-018) 把[首层障碍](../Tests/PublicAPI.lean#L75)推广到任意受约束的下一层。[HOBF-019](TheoremIndex.md#hobf-019)、[HOBF-020](TheoremIndex.md#hobf-020)、[HOBF-021](TheoremIndex.md#hobf-021) 在指定点 $b>0$ 且所需前缀可微时逐级选择正线性增益。[反例 57](#ce-57) 区分逐点与统一选择。 |
-| <a id="note-3-2"></a>注 3.2 | 22 / 39 | 扩展 · B | [TDR-005](TheoremIndex.md#tdr-005) 连接自治相对阶。[自治化简](#eq-3-8)允许复用原有结论。时变输出配自治仿射系统的接口没有覆盖任意时变 $f(t,x),g(t,x)$ 的一般控制合成。 |
-| <a id="note-3-3"></a>注 3.3 | 22 / 39 | 扩展 · B | [正线性递推](#eq-3-9)及[双积分器调用](../Tests/HOCBFDoubleIntegrator.lean#L184)有证据。一般指数 CBF 等价还需匹配极点、反馈线性化假设及初值域。 |
-| <a id="note-3-4"></a>注 3.4 | 28 / 45 | 扩展 · B | [式 (3.21)](#eq-3-21) 把非仿射原输入变成状态，只得到对新控制仿射的表示。未给任意模型的安全反馈、辅助初值或相对阶存在定理。 |
+| <a id="ex-3-1"></a>例 3.1 | 19 / 36 | 示例 · A | 复用[例 2.1 的动力学](../Examples/AdaptiveCruiseControl.lean#L59)。[`not_cbf`](../Examples/AdaptiveCruiseControl.lean#L96)指出边界正则性失败，[`degree`](../Examples/AdaptiveCruiseControl.lean#L101)给出二阶。式 (3.2) 对输入无区分能力。常数项非负时全部允许输入都满足，负时无解。例 2.1 的[速度域](#acc-speed)单独验证。 |
+| <a id="ex-3-2"></a>例 3.2 | 22 / 39 | 示例 · B | [二次初始交集](../Examples/ACCFeasibility.lean#L64)要求 $b\ge0$、$D+pb^2\ge0$，$p=1$ 时对应 (3.10)。[FND-017](TheoremIndex.md#fnd-017)、[HOCBF-037](TheoremIndex.md#hocbf-037) 给二次增益的比较路径，不假设平方函数在负侧非正。[反例 39](#ce-39)与[反例 40](#ce-40)分别检验线性和二次增益下的输入盒。 |
+| <a id="ex-3-3"></a>例 3.3 | 24–25 / 41–42 | 示例 · B | [分列阶数](../Examples/UnicycleDegree.lean#L144)为 $(3,2)$ 要求正质量、非空区域避开圆心，并逐点核实 $vK\ne0$ 和 $N\ne0$，$K$ 为与航向正交的径向分量。[静止初态](../Examples/Robot.lean#L68)分列阶数退化，[整行阶数](../Examples/Robot.lean#L83)仍为 2。普通二阶行不含 $w$，不能由此断言最优控制必不转向。 |
+| <a id="ex-3-4"></a>例 3.4 | 27 / 44 | 示例 · B | [积分化推力](../Examples/UnicycleIntegral.lean#L44)后保留实时 $s$，决策为 $(w,\nu)$。核对[增广阶数](../Examples/UnicycleLiftedDegree.lean#L119)和[沿解距离与推力界](../Examples/UnicycleSafety.lean#L134)，使用真实递推及辅助上下界。单位增益下，(3.14) 和 (3.20) 均须核查[差项](../Examples/UnicycleIntegral.lean#L168)，见[反例 41](#ce-41)。 |
+| <a id="note-3-1"></a>注 3.1 | 20–21 / 37–38 | 核心 · B | [HOBF-007](TheoremIndex.md#hobf-007) 给增益零点。[HOBF-016](TheoremIndex.md#hobf-016)、[HOBF-017](TheoremIndex.md#hobf-017)、[HOBF-018](TheoremIndex.md#hobf-018) 把[首层障碍](../Tests/PublicAPI.lean#L75)推广到任意受约束的下一层。[HOBF-019](TheoremIndex.md#hobf-019)、[HOBF-020](TheoremIndex.md#hobf-020)、[HOBF-021](TheoremIndex.md#hobf-021) 在指定点 $b>0$ 且所需前缀可微时逐级选择正线性增益。[反例 57](#ce-57) 区分逐点与统一选择。固定同一组增益、另有 HOBF 证书与已给定解时，[HOBF-026](TheoremIndex.md#hobf-026) 才给出严格正交集的保持。 |
+| <a id="note-3-2"></a>注 3.2 | 22 / 39 | 扩展 · B | [TDR-005](TheoremIndex.md#tdr-005) 连接自治相对阶。在[式 (3.8)](#eq-3-8) 的可微性及末行系数条件下，[HOCBF-017](TheoremIndex.md#hocbf-017) 核对自治递推与印刷值。时变输出配自治仿射系统的接口没有覆盖任意时变 $f(t,x),g(t,x)$ 的一般控制合成。 |
+| <a id="note-3-3"></a>注 3.3 | 22 / 39 | 扩展 · B | 原文引用定义 3.2 的递推和文献 [43]。[HOCBF-013](TheoremIndex.md#hocbf-013) 给出正线性情形所用的代数等式。受控约束另见[定义 3.3](#def-3-3)。[双积分器](../Tests/HOCBFDoubleIntegrator.lean#L184)验证给定反馈和初值下的安全性。[交换增益](../Tests/LinearGainOrder.lean#L32)保留输入集，却可改变初值域。一般 ECBF 等价[尚未证明](Assumptions.md#ecbf-scope)。 |
+| <a id="note-3-4"></a>注 3.4 | 28 / 45 | 扩展 · B | 式 (2.7) 经[式 (3.21)](#eq-3-21) 把原输入并入状态。给定局部 Lipschitz 原向量场和辅助仿射系统，[DYN-012](TheoremIndex.md#dyn-012) 给出同一区间上增广解与相容分量解的等价。还须另证解的存在、相对阶及可行安全反馈。 |
 
 <a id="applications"></a>
 
@@ -213,9 +213,20 @@
 | <a id="robot-objective"></a>机器人目标 | 28 / 45 | 示例 · B | [实际目标](../Examples/RobotCost.lean#L28)为 $\int(w^2+s^2)dt+p\lVert x_p(t_f)-X\rVert_2$，书中 $p>0$，终端距离未平方。[精确段能量](../Examples/RobotCost.lean#L65)对变化中的推力积分。[反例 45](#ce-45) 否定若干目标的自动等价。[反例 55](#ce-55)将唯一段能量最优决策代回实际动力学。 |
 | <a id="robot-limits"></a>机器人约束 | 28 / 45 | 示例 · B | [参数](../Examples/Robot.lean#L22)取 $M=1650$，$0\le v\le5$，$\lvert\phi\rvert\le0.6981$，$\lvert w\rvert\le0.3491$，$\lvert s\rvert\le3M$。核对[普通行](../Examples/RobotQP.lean#L72)、[积分行](../Examples/RobotQP.lean#L85)和[沿解物理界](../Examples/RobotLimits.lean#L82)。积分模型另需初始推力界及 $0\le v+s/M\le5$。 |
 | <a id="qp"></a>逐点取优 | 28–29 / 45–46 | 核心 · B | [HQP-008](TheoremIndex.md#hqp-008) 保留辅助硬行。[HQP-013](TheoremIndex.md#hqp-013) 给 QP 表示条件。[HQP-017](TheoremIndex.md#hqp-017)、[HQP-021](TheoremIndex.md#hqp-021) 在非空紧硬可行集、连续代价等前提下处理取优，唯一性另需凸性、严格凸性与正罚权。未给反馈正则性或下一步可行性。 |
-| <a id="sampling"></a>采样执行 | 23、28 / 40、45 | 核心 · B | 项目补充的 [HSD-007](TheoremIndex.md#hsd-007)、[HSD-010](TheoremIndex.md#hsd-010) 从各段的独立下降界和余量推出拼接交集保持。[HSD-008](TheoremIndex.md#hsd-008) 在半开段用实时辅助状态投影动力学，见[切换前后的两组导数](#integral-witnesses)。[HSD-011](TheoremIndex.md#hsd-011) 从正阶及联合交集提取输出安全和输入合法性。[带覆盖的投影](#covered-projection)同时确定执行段。逐采样点最优的限制见[反例 54](#held-comparison-54)。 |
+| <a id="sampling"></a>采样执行 | 23、28 / 40、45 | 核心 · B | 项目补充的 [HSD-007](TheoremIndex.md#hsd-007)、[HSD-010](TheoremIndex.md#hsd-010) 直接返回拼接状态在目标时域内分别属于主链交集、联合交集。[逐行非负](../ILeanSafeAutonomyCBF/Synthesis/HeldSafety.lean#L44)从每条裕度单独提取，结合基本输入约束后得到[逐段输入条件](LibraryUsage.md#margin-results)。见 [P3-01 两组调用](Chapter3Remediation.md#p3-01-evidence)。[HSD-008](TheoremIndex.md#hsd-008) 在半开段用实时辅助状态投影动力学，见[切换前后的两组导数](#integral-witnesses)。[HSD-011](TheoremIndex.md#hsd-011) 从正阶及联合交集提取输出安全和输入合法性。[带覆盖的投影](#covered-projection)同时确定执行段。逐采样点最优的限制见[反例 54](#held-comparison-54)。 |
 
-书页 23、25 提到的 (2.5) 按上下文分别具体化为 (3.1)、(3.12)。书页 23 的前车常速记为 $v_p$。书页 28 对角速度下限的符号说明和数值不一致，[算例](../Examples/Robot.lean#L49)采用负下限。第 3.3 节及第 3.5 节的参数选取见 [ACC](Assumptions.md#acc)与[机器人条件](Assumptions.md#hocbf-qp)。
+<a id="source-context"></a>
+
+### 跨章引用与记号
+
+式 (2.5)（印刷第 8 页 / PDF 第 25 页）是通用安全约束 $b(x)\ge0$。下表保留原书的引用，列出两次使用时实际代入的函数。
+
+| 原书位置（印刷页 / PDF 页） | 原引及具体化 | Lean 对照 |
+| --- | --- | --- |
+| 例 2.1、例 3.1、第 3.3 节（9、19、23 / 26、36、40） | 第 23 页的 (2.5) 取 $b=z-\delta$，得到 [(3.1)](#eq-3-1)。$\delta$ 对应例 2.1 的 $l_0$，前车常速 $v_0(t)$ 按 (2.8) 记作 $v_p$。 | [状态排列](Assumptions.md#acc)从 $(z,v)$ 换为 $(v,z)$。单位平方增益见 [(3.10)](#eq-3-10)，仿真权重见[图 3.1](#fig-3-1)。 |
+| 例 3.3、例 3.4（24–25、27 / 41–42、44） | 第 25 页 (3.13) 前的 (2.5) 取 $b=\sqrt{(x-x_0)^2+(y-y_0)^2}-r$，得到 [(3.12)](#eq-3-12)。 | 在非圆心区域求导。[普通行](#eq-3-13)使用实时驱动力 $s=u_2$，[增广行](#eq-3-20)把 $s$ 作为状态，改用 $\nu=\dot s$ 决策。 |
+
+图号、单位和角速度符号按[图示对照](#figures)与[机器人参数表](Assumptions.md#hocbf-qp)解释。
 
 <a id="covered-projection"></a>
 
@@ -272,13 +283,15 @@
 
 ## 三幅图的可核验范围
 
-图中数值曲线均属 **F**。下列证据只对应数学子问题。原书给出的求解器和采样步长不足以唯一确定控制器。以下单列项目自选的反馈、权重与初值。
+图中数值曲线均属 **F**。下列证据只对应数学子问题。原书给出的求解器和采样步长不足以唯一确定控制器。[ACC 参数表](Assumptions.md#acc)与[机器人参数表](Assumptions.md#hocbf-qp)分列书中数值、按图估读值和项目选择。
+
+印刷第 28 页末把轨迹指向图 3.3a–b。按第 29 页图题，平面轨迹见图 3.2，控制曲线见图 3.3。图 3.1 与图 3.3 的横轴分别显示至 30 秒和 20 秒，图示范围不用于推定终端条件。
 
 | 图号 | 页码 | 读图对象 | 已证的局部结论及差异 |
 | --- | --- | --- | --- |
-| <a id="fig-3-1"></a>图 3.1 | 23 / 40 | ACC 的 $b,\psi_1$ | [线性](../Examples/ACCSafety.lean#L51)和[二次](../Examples/ACCSafety.lean#L63)增益分别取 $1,0.02$。[显式反馈](../Tests/ACCTrajectory.lean#L117)为另选的连续解。[首点最优](../Examples/ACCHeldQP.lean#L129)与[首段安全](../Examples/ACCHeldQP.lean#L136)另取跟踪率和松弛罚权均为 1。该组结果只验证首个 0.1 秒段，未复现 MATLAB 曲线。 |
-| <a id="fig-3-2"></a>图 3.2 | 29 / 46 | 两种避障轨迹 | [机器人设置](../Examples/Robot.lean#L33)将障碍中心按图估为 $(40,15)$，半径 5，另选初始推力 0。[首段净距](../Examples/RobotHold.lean#L114)针对给定运动。[对称性与连续避障](#robot-symmetry)给出条件不可达性，未证明全程绕行到达或普通方法必然停车。 |
-| <a id="fig-3-3"></a>图 3.3 | 29 / 46 | (a) 角加速度与 (b) 线加速度 | [零转向条件](../Examples/RobotSteering.lean#L51)另需软行与转向无关、代价严格惩罚转向等条件。[另选软行](../Tests/RobotTurn.lean#L106)可在整个首段保持非零最优转向。[切向比较](../Examples/RobotQP.lean#L136)区分两种硬行。图 (b) 的量为 $s/M$，与 $s$、$\nu=\dot s$ 分开。 |
+| <a id="fig-3-1"></a>图 3.1 | 23 / 40 | ACC 上图 $b$、下图 $\psi_1$ | [初值核算](../Tests/ACC.lean#L26)给出 $b_0=90$，蓝线和红线的 $\psi_1$ 初值分别为 $83.89$ 和 $155.89$。[线性](../Examples/ACCSafety.lean#L51)和[二次](../Examples/ACCSafety.lean#L63)增益分别取 $1,0.02$。[显式反馈](../Tests/ACCTrajectory.lean#L117)为另选的连续解。[首点最优](../Examples/ACCHeldQP.lean#L129)与[首段安全](../Examples/ACCHeldQP.lean#L136)另取跟踪率和松弛罚权均为 1。该组结果只验证首个 0.1 秒段，未复现 MATLAB 曲线。 |
+| <a id="fig-3-2"></a>图 3.2 | 29 / 46 | 绿色 iHOCBF、黑色 HOCBF 的平面轨迹 | [机器人设置](../Examples/Robot.lean#L33)将障碍中心按图估为 $(40,15)$，半径 5，另选初始推力 0。[首段净距](../Examples/RobotHold.lean#L114)针对给定运动。[对称性与连续避障](#robot-symmetry)给出条件不可达性，未证明全程绕行到达或普通方法必然停车。 |
+| <a id="fig-3-3"></a>图 3.3 | 29 / 46 | (a) 角加速度与 (b) 线加速度 | [零转向条件](../Examples/RobotSteering.lean#L51)另需软行与转向无关、代价严格惩罚转向等条件。[另选软行](../Tests/RobotTurn.lean#L106)可在整个首段保持非零最优转向。[切向比较](../Examples/RobotQP.lean#L136)区分两种硬行。图 (a) 为 $w$（rad/s²）。图 (b) 轴标写作 $u_2(t)$，按单位与子图题读取 $s/M$（m/s²），与 $s$（N）、$\nu=\dot s$（N/s）分开。 |
 
 <a id="limits"></a>
 

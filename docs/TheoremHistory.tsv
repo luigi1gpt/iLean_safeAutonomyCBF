@@ -377,3 +377,7 @@ v0.3.0-dev	HOBF-023	add	SafeAutonomyCBF.IsHOBFWith.strict_on	710487436313049478	
 v0.3.0-dev	HOBF-024	add	SafeAutonomyCBF.IsHOBFWith.exp_lower_on	13400896898401332239	指定斜率上界的逐层指数下界
 v0.3.0-dev	HOBF-025	add	SafeAutonomyCBF.IsHOBFWith.exists_exp_lower_on	3290615947934655786	逐层正指数下界的存在性
 v0.3.0-dev	HOBF-026	add	SafeAutonomyCBF.IsHOBFWith.strictInvariant	18419951025520744162	严格正交集的时变前向不变性
+v0.3.0-dev	RD-025	add	SafeAutonomyCBF.ControlAffineSystem.HasRelativeDegreeSetOn.of_isEmpty	10749873191644601670	空方向族的全称条件
+v0.3.0-dev	RD-026	add	SafeAutonomyCBF.ControlAffineSystem.HasRelativeDegreeSetOn.region_nonempty	12628397266827046990	非空方向族证书推出区域非空
+v0.3.0-dev	RD-027	add	SafeAutonomyCBF.ControlAffineSystem.HasRelativeDegreeSetOn.order_pos	1196626446291324012	通道阶数值域中的每一阶均为正
+v0.3.0-dev	IHOCBF-042	add	SafeAutonomyCBF.ControlAffineSystem.IsIHOCBF.exists_direct_channel	11345247678572601246	原系统最大阶由直达通道取得

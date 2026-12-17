@@ -2,7 +2,7 @@
 
 [查看当前进度](../README.md#形式化路线) · [按原书逐项验收](BookMap.md) · [数学假设与反例](Assumptions.md)　本文的七个阶段按数学依赖划分。路线表按原书编号列出研究任务，每项注明所属的架构阶段。
 
-**开发线进度 · 2026-12-18**　[路线 8](BookMap.md#step-8)已完成 7/7 项，覆盖[定义 3.1 · 相对阶](#relative-degree)、[定义 3.2 · HOBF](#hobf)、[定义 3.3 · HOCBF](#hocbf)、[第 3.3 节 ACC](#acc)、[定义 3.4–3.5 · 分通道相对阶和 iHOCBF](#ihocbf)与[第 3.5 节 · 高阶 QP、采样间安全和机器人案例](#hocbf-qp)。定理 3.1–3.3 均有条件证明。第 3.5 节新增 3 个专题模块、33 条公开定理与引理。[P1-02](Chapter3Remediation.md#p1-02) 为定义 3.5 增加[直达通道保留条件](#direct-channels)及 7 条公开定理。[P1-03](Chapter3Remediation.md#p1-03) 补充[二阶直达系数](#direct-coefficient)的 9 条公开定理。[P2-01](Chapter3Remediation.md#p2-01) 增补[有限段保持、解延拓与安全解存在性](#continuation)的 14 条公开定理。[P2-02](Chapter3Remediation.md#p2-02) 在[定理 3.2 的沿解条件](#book-inputs-from)中新增一个定义和两条公开定理。[P2-03](Chapter3Remediation.md#p2-03-evidence) 用两个模块、13 条公开定理区分[物理输入与完整辅助状态有界](#auxiliary-boundedness)。[P2-04](Chapter3Remediation.md#p2-04) 新增 3 个模块、11 条公开定理，处理[正阶输出提取与时间覆盖下的执行投影](#covered-projection)。[P2-05](Chapter3Remediation.md#p2-05) 为[标量区间投影与采样对照](#scalar-projection)新增 1 个模块、2 条公开定理。[P2-06](Chapter3Remediation.md#p2-06-evidence) 的[机器人保持段验证](#robot-effort-55)限定在测试层。[P2-07](Chapter3Remediation.md#p2-07-evidence) 的[对称性与目标不可达性](#robot-symmetry)由示例和测试承载。[P2-08](Chapter3Remediation.md#p2-08-evidence) 在案例层补充[ACC 正速度域](#acc-speed)。[P2-09](Chapter3Remediation.md#p2-09-evidence) 在库内与下游[独立调用三条定理](#integral-witnesses)。[P2-10](Chapter3Remediation.md#p2-10-evidence) 新增[初值增益与严格保持](#strict-initial)两个模块和 11 条公开定理。主库共 [81 个专题模块](#migration)、125 条项目内直接依赖和 [378 条公开定理与引理](TheoremIndex.md)。[附录](#modules)另列 27 个规划模块。
+**开发线进度 · 2026-12-18**　[路线 8](BookMap.md#step-8)已完成 7/7 项，覆盖[定义 3.1 · 相对阶](#relative-degree)、[定义 3.2 · HOBF](#hobf)、[定义 3.3 · HOCBF](#hocbf)、[第 3.3 节 ACC](#acc)、[定义 3.4–3.5 · 分通道相对阶和 iHOCBF](#ihocbf)与[第 3.5 节 · 高阶 QP、采样间安全和机器人案例](#hocbf-qp)。定理 3.1–3.3 均有条件证明。第 3.5 节新增 3 个专题模块、33 条公开定理与引理。[P1-02](Chapter3Remediation.md#p1-02) 为定义 3.5 增加[直达通道保留条件](#direct-channels)及 7 条公开定理。[P1-03](Chapter3Remediation.md#p1-03) 补充[二阶直达系数](#direct-coefficient)的 9 条公开定理。[P2-01](Chapter3Remediation.md#p2-01) 增补[有限段保持、解延拓与安全解存在性](#continuation)的 14 条公开定理。[P2-02](Chapter3Remediation.md#p2-02) 在[定理 3.2 的沿解条件](#book-inputs-from)中新增一个定义和两条公开定理。[P2-03](Chapter3Remediation.md#p2-03-evidence) 用两个模块、13 条公开定理区分[物理输入与完整辅助状态有界](#auxiliary-boundedness)。[P2-04](Chapter3Remediation.md#p2-04) 新增 3 个模块、11 条公开定理，处理[正阶输出提取与时间覆盖下的执行投影](#covered-projection)。[P2-05](Chapter3Remediation.md#p2-05) 为[标量区间投影与采样对照](#scalar-projection)新增 1 个模块、2 条公开定理。[P2-06](Chapter3Remediation.md#p2-06-evidence) 的[机器人保持段验证](#robot-effort-55)限定在测试层。[P2-07](Chapter3Remediation.md#p2-07-evidence) 的[对称性与目标不可达性](#robot-symmetry)由示例和测试承载。[P2-08](Chapter3Remediation.md#p2-08-evidence) 在案例层补充[ACC 正速度域](#acc-speed)。[P2-09](Chapter3Remediation.md#p2-09-evidence) 在库内与下游[独立调用三条定理](#integral-witnesses)。[P2-10](Chapter3Remediation.md#p2-10-evidence) 新增[初值增益与严格保持](#strict-initial)两个模块和 11 条公开定理。[P3-02](Chapter3Remediation.md#p3-02-evidence) 在原有模块中补充[方向族与最大元见证](#channel-family)的 4 条公开定理。主库共 [81 个专题模块](#migration)、125 条项目内直接依赖和 [382 条公开定理与引理](TheoremIndex.md)。[附录](#modules)另列 27 个规划模块。
 
 **稳定基线**　第一阶段的 14 个专题模块已随 `v0.1.0` 发布。[`v0.2.0`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/releases/tag/v0.2.0) 发布了第二阶段新增的 31 个模块，其中包括[式 (2.6) 的正则边界充要条件](Assumptions.md#nagumo)和[有限分段 OCP](#piecewise)。[路线 7 · 第 2.5 节](BookMap.md#step-7)已完成 5/5，包括点态联合可行性、[有限时域问题](#ocp)、[逐点优化](#pointwise)、[可行反馈安全](#feedback)与[松弛 CLF 估计](#relaxed)，以及[区间不变性](#interval)与[采样执行](#sampled)。`v0.2.0` 共包含 45 个专题模块和 155 条公开定理与引理。
 
@@ -432,7 +432,7 @@ L_gL_f^i b(x)e_j=0\quad(i+1<r_j),\qquad
 L_gL_f^{r_j-1}b(x)e_j\ne 0.
 $$
 
-`HasChannelDegreeOn` 检验单一方向，`HasRelativeDegreeSetOn` 检验所选方向族。各方向张成输入空间时，定义 3.1 的相对阶恰为最小通道阶。对有限非空族，记最大阶为 $\bar m$，则 $\bar m-r_j$ 给出候选积分阶数。这个算术关系无法证明增广输出的相对阶。单通道沿解公式假定控制始终沿该方向，多通道共同作用时需要重新求全导数。
+`HasChannelDegreeOn` 检验单一方向，`HasRelativeDegreeSetOn` 检验所选方向族。非空方向族张成输入空间时，定义 3.1 的相对阶恰为最小通道阶。对有限非空族，记最大阶为 $\bar m$，则 $\bar m-r_j$ 给出候选积分阶数。这个算术关系无法证明增广输出的相对阶。单通道沿解公式假定控制始终沿该方向，多通道共同作用时需要重新求全导数。
 
 **式 (3.15)–(3.19)。** [增广模块](../ILeanSafeAutonomyCBF/Dynamics/Augmentation.lean)将辅助状态记为 $z$、直接控制记为 $n$、辅助控制记为 $\nu$。线性映射 $R,J$ 按原通道顺序重组 $u=Rn+Jz$。若辅助动力学为 $\dot z=f_a(z)+g_a(z)\nu$，则增广漂移的第一分量为 $f(x)+g(x)Jz$，控制项为 $g(x)Rn$。式 (3.21) 还允许将输入整体作为状态，对局部 Lipschitz 的非仿射向量场 $F(x,u)$ 验证增广方程与两个分量方程之间的等价性。
 
@@ -442,6 +442,10 @@ $$
 | `AuxiliaryBounds.inputs` 与 `IntegralExtension.domain` | 同一 $\nu$ 必须落在辅助系统固定输入集内，且通过所有式 (3.18)。式 (3.19) 的决策域为 $U_n\times U_a(z)$，随辅助状态变化。 |
 | `IntegralExtension.inputs` 与 `IsIHOCBFWith` | [定义 3.5](../ILeanSafeAutonomyCBF/HOCBF/Integral.lean)在增广场上计算完整递推值。`inputs` 检查实际选择的 $(n,\nu)$，证书检查主链、辅助链、阶数限制和上确界。若该点的决策域紧，则能从上确界条件取得可行最大点。 |
 | `ControlAffineSystem.IsIHOCBF` | 对通道阶、增广配置和增益作存在量化，核对最大阶、直接通道与积分通道的阶数差、输入重组及证书。调用安全定理时固定这些见证。 |
+
+<a id="channel-family"></a>
+
+**方向族与最大元见证（P3-02）。** `Dynamics.ChannelDegree` 保留对任意指标类型的全称定义。在需要区域非空时取出通道指标，在需要阶数正性时取出阶数值域成员。`HOCBF.Integral` 对原系统使用 `IsGreatest`，由最大元见证和辅助链正阶提取一个原直达方向。加强版沿用 `toIsIHOCBF`，固定扩展的 `IsIHOCBFWith` 不要求提供原方向族。[库内量词测试](../Tests/ChannelFamily.lean)、[最大阶测试](../Tests/ChannelMaximum.lean)与[独立下游](../integration/Downstream/IntegralDemo/ChannelFamily.lean)分别覆盖这些条件。未引入新的主库模块或依赖。
 
 <a id="direct-channels"></a>
 
@@ -490,6 +494,8 @@ $$
 | [`Tests.CompactIntegral`](../Tests/CompactIntegral.lean#L45) | 通过示例证书验证最大点、辅助初值限制，并对任意安全初值给出显式全局解。 |
 | [`Tests.HeldEquations`](../Tests/HeldEquations.lean#L28) | 复用 `Tests.HeldSafety` 和 `Tests.HeldProjection` 的执行及状态拼接，直接验证 HSD-008 和切换点的左右导数。 |
 | [`IntegralDemo.Model`](../integration/Downstream/IntegralDemo/Model.lean) 与 [`IntegralDemo.Held`](../integration/Downstream/IntegralDemo/Held.lean) | 独立 Lake 工程仅通过主库总入口取得项目接口，重新构造标量系统。`Held` 依赖下游的 `Model`。两者都不引用上游示例或测试模块。 |
+| [`IntegralDemo.Margins`](../integration/Downstream/IntegralDemo/Margins.lean) | [P3-01](Chapter3Remediation.md#p3-01-evidence) 复用下游 `Held` 的轨迹及 `Model` 的辅助行公式。以主库公开接口分别验证 HSD-007、HSD-010 的直接返回值，以及由 HSD-002 和输入约束得到的逐段决策条件。 |
+| [`IntegralDemo.ChannelFamily`](../integration/Downstream/IntegralDemo/ChannelFamily.lean) | 只导入下游 `Model`，验证空方向族和单通道的量词，以及固定扩展与原系统证书对通道指标的不同要求。 |
 
 库内文件由 `Checks` 和公理审查覆盖。下游文件由[独立构建目标](../integration/Downstream/lakefile.toml)编译，和既有水箱分开重放。两条路径都进入[持续集成](../.github/workflows/lean_action_ci.yml)，不向主库引入应用层依赖。
 
@@ -861,6 +867,7 @@ iLean_safeAutonomyCBF/
 │  ├─ HOBF.lean                         # 时变半轴和带状集合的不变性
 │  ├─ HOCBFExpansion.lean               # 一阶、二阶混合项与自治展开
 │  ├─ HOCBFDoubleIntegrator.lean        # 二阶线性增益与交集不变性
+│  ├─ LinearGainOrder.lean              # 交换增益后的末行、可行输入与初始交集
 │  ├─ HOCBF.lean                        # 总入口、输入选择和定理 3.2
 │  ├─ QuadraticComparison.lean          # 二次增益与标量比较
 │  ├─ ACC.lean                          # 第 3.3 节原始参数和输入端点
@@ -981,7 +988,7 @@ iLean_safeAutonomyCBF/
 | [`Dynamics.TotalDerivative`](../ILeanSafeAutonomyCBF/Dynamics/TotalDerivative.lean) | 时变全导数、链式法则与状态输出的仿射导数 | `totalDerivative`、`totalDerivative_eq`、`IsSolutionOn.hasDerivWithinAt_totalDerivative`、`hasDerivWithinAt_output` |
 | [`Dynamics.RelativeDegree`](../ILeanSafeAutonomyCBF/Dynamics/RelativeDegree.lean) | 定义 3.1、区域限制、唯一性及沿解高阶导数 | `iteratedLieF`、`iteratedLieF_zero`、`iteratedLieF_succ`、`lieG_ne_zero_iff_exists_inputs`、`hasRelativeDegreeOn_one_iff`、`HasRelativeDegreeOn` 及其 `mono`、`input_ne_zero_iff`、`unique_of_mem`、`unique`、`hasDerivWithinAt_lower`、`hasDerivWithinAt_leading`、`iteratedDerivWithin_eq`、`iteratedDerivWithin_leading` |
 | [`Dynamics.TimeVaryingRelativeDegree`](../ILeanSafeAutonomyCBF/Dynamics/TimeVaryingRelativeDegree.lean) | 时变相对阶、自治退化与实际输出导数 | `timeDrift`、`timeLieF`、`timeLieG`、`iteratedTotalF`、`totalDerivative_closedLoop`、`iteratedTotalF_zero`、`iteratedTotalF_succ`、`iteratedTotalF_autonomous`、`hasTimeRelativeDegreeOn_autonomous_iff`、`HasTimeRelativeDegreeOn` 及其 `mono`、`unique_of_mem`、`iteratedDerivWithin_eq`、`iteratedDerivWithin_leading` |
-| [`Dynamics.ChannelDegree`](../ILeanSafeAutonomyCBF/Dynamics/ChannelDegree.lean) | 定义 3.4、方向扰动、单通道沿解导数与极值（RD-013–024） | `HasChannelDegreeOn` 及其 `mono`、`input_ne_zero_iff`、`perturb_iff`、`unique_of_mem`、`unique`、`iteratedDerivWithin_eq`、`iteratedDerivWithin_leading`，`HasRelativeDegreeOn.le_channel_degree`，`HasRelativeDegreeSetOn` 及其 `unique`、`hasRelativeDegreeOn_iff_isLeast`、`extrema`、`auxiliary_depth` |
+| [`Dynamics.ChannelDegree`](../ILeanSafeAutonomyCBF/Dynamics/ChannelDegree.lean) | 定义 3.4、方向扰动、单通道沿解导数、极值与空族（RD-013–027） | `HasChannelDegreeOn` 及其 `mono`、`input_ne_zero_iff`、`perturb_iff`、`unique_of_mem`、`unique`、`iteratedDerivWithin_eq`、`iteratedDerivWithin_leading`，`HasRelativeDegreeOn.le_channel_degree`，`HasRelativeDegreeSetOn` 及其 `unique`、`hasRelativeDegreeOn_iff_isLeast`、`extrema`、`auxiliary_depth`、`of_isEmpty`、`region_nonempty`、`order_pos` |
 | [`Dynamics.Augmentation`](../ILeanSafeAutonomyCBF/Dynamics/Augmentation.lean) | 式 (3.15)、(3.21) 的增广、分量方程与原输入重组（DYN-008–012） | `augment`、`liftedInput`、`auxFeedback`、`solutionOn_augment_iff`、`solutionOn_augment_fst`、`solutionOn_augment_snd`、`liftedInput_mem`、`augmentNonAffine`、`solutionOn_augmentNonAffine_iff` |
 | [`Invariance.Basic`](../ILeanSafeAutonomyCBF/Invariance/Basic.lean) | 安全集、前向不变性、沿解的状态约束及安全解存在性 | `safeSet`、`IsForwardInvariant`、`IsForwardInvariant.mem_of_subset`、`IsForwardInvariant.exists_safe_solution` |
 | [`Invariance.Intersection`](../ILeanSafeAutonomyCBF/Invariance/Intersection.lean) | 同一向量场下的二元交与任意交 | `IsForwardInvariant.inter`、`IsForwardInvariant.iInter` |
@@ -1006,7 +1013,7 @@ iLean_safeAutonomyCBF/
 | [`HOCBF.ForwardInvariance`](../ILeanSafeAutonomyCBF/HOCBF/ForwardInvariance.lean) | 定理 3.2 条件版、沿解与自治推论 | `HasHOCBFChain` 的 `hasDerivWithinAt`、`hasDerivWithinAt_lower`、`hasDerivWithinAt_last`、`mem_on`、`forwardInvariant`、`forwardInvariant_of_feedback`、`forwardInvariant_iff_along`，`IsBookHOCBFWith` 的 `forwardInvariant_of_le`、`forwardInvariant_autonomous`、`exists_mismatch_of_exit`，以及 `SatisfiesBookInputsFrom` 和 `satisfiesBookInputsFrom_of_forall` |
 | [`HOCBF.AlongSolution`](../ILeanSafeAutonomyCBF/HOCBF/AlongSolution.lean) | 给定解上的逐层比较、负侧保号与任意阶二次增益 | `hocbf_mem_on_of_comparison`、`hocbf_mem_on_of_sign`、`hocbf_mem_on_quadratic` |
 | [`HOCBF.AuxiliaryBounds`](../ILeanSafeAutonomyCBF/HOCBF/AuxiliaryBounds.lean) | 式 (3.17)–(3.18) 的双边约束与保持（IHOCBF-001–004） | `AuxiliaryBounds` 及其 `box`、`margin`、`region`、`inputs`、`HasChains`、`SignCondition`、`region_subset_box`、`region_eq_box_of_one`、`HasChains.stays`、`HasChains.bounds` |
-| [`HOCBF.Integral`](../ILeanSafeAutonomyCBF/HOCBF/Integral.lean) | 定义 3.5、动态决策域、上确界与实际选择（IHOCBF-005–009） | `integralOutput`、`IsIHOCBF`、`IntegralExtension` 及其 `system`、`domain`、`inputs`、`inputs_subset`、`value_split`、`IsIHOCBFWith`、`isIHOCBFWith_of_inputs`、`IsIHOCBFWith.exists_isMaxOn`、`IsIHOCBFWith.toHOCBFWith` |
+| [`HOCBF.Integral`](../ILeanSafeAutonomyCBF/HOCBF/Integral.lean) | 定义 3.5、动态决策域、上确界与直达通道见证（IHOCBF-005–009、042） | `integralOutput`、`IsIHOCBF` 及其 `exists_direct_channel`、`IntegralExtension` 及其 `system`、`domain`、`inputs`、`inputs_subset`、`value_split`、`IsIHOCBFWith`、`isIHOCBFWith_of_inputs`、`IsIHOCBFWith.exists_isMaxOn`、`IsIHOCBFWith.toHOCBFWith` |
 | [`HOCBF.IntegralSafety`](../ILeanSafeAutonomyCBF/HOCBF/IntegralSafety.lean) | 定理 3.3 的条件版、联合不变性、安全投影及解的提升（IHOCBF-010–014） | `IntegralExtension.region`、`IntegralExtension.jointRegion`，`IntegralExtension.IsIHOCBFWith` 的 `forwardInvariant`、`stays`、`jointInvariant`、`project`、`forwardInvariant_of_lifts` |
 | [`HOCBF.Interval`](../ILeanSafeAutonomyCBF/HOCBF/Interval.lean) | 有限段上的双侧辅助界和联合交集保持（IHOCBF-031–032） | `AuxiliaryBounds.HasChains.stays_on`、`IntegralExtension.IsIHOCBFWith.stays_on` |
 | [`HOCBF.AuxiliaryBoundedness`](../ILeanSafeAutonomyCBF/HOCBF/AuxiliaryBoundedness.lean) | 物理坐标有界、成对线性增益与层值重构（IHOCBF-033–041） | `AuxiliaryBounds` 中的 `CoordinatesBoundedFrom`、`HasPairedLinearGains`、`levelWidth`、`levels`、`levelBox`、`HasLevelReconstruction`，`HasChains` 的 `coordinatesBoundedFrom` 和 `stateBoundedFrom_of_reconstruction`，`IsIHOCBFWith` 的 `coordinatesBoundedFrom` 和 `auxiliaryStateBoundedFrom` |
@@ -1072,13 +1079,13 @@ iLean_safeAutonomyCBF/
 - [时变集合测试](../Tests/TimeVarying.lean)检验固定集合特例、交集和移动下界。[二阶 HOBF 测试](../Tests/HOBF.lean)采用 $b(t,x)=x-t$。在移动半轴 $[t,\infty)$ 的例子中，$\psi_1=\psi_2=0$ 且交集保持，严格条件并非必要。移动区间 $[t,t+1]$ 的例子只在上边界检查严格性，允许下边界处 $\psi_2=0$。
 - [反例三十四](../Tests/Counterexamples/HOBF.lean)采用 $\dot x=1$、$b(x)=e^{-x}(1-\max(x,0)^3)$ 和两个恒等增益。交集为 $(-\infty,0]$。解 $x(t)=t-1$ 在 $t=1$ 满足 $\psi_1=\psi_2=0$，随后 $\psi_1$ 立即变负。尽管初态为交集内点，仍不满足向右局部保持。
 - [标量递推与反例三十五、三十六](../Tests/HOBFChain.lean)核对缺少中间层初值、负值延拓不保号两种失效方式。后者的增益在非负半轴上等于恒等函数，负值延拓在零点不具双侧可微性。
-- [时变相对阶测试](../Tests/TimeVaryingRelativeDegree.lean)对移动参考位移 $q-t$ 证明输出导数依次为 $v-1$ 与 $u$。[展开测试](../Tests/HOCBFExpansion.lean)验证一阶一致性、二阶混合项的单点差值和任意时刻的自治特例。[二阶正例](../Tests/HOCBFDoubleIntegrator.lean)用正线性增益验证双积分器的输入集、反馈及交集不变性。[总入口测试](../Tests/HOCBF.lean)检验输入行、紧集上的实际选择、一阶证书与沿解时间输入。[反例三十七](../Tests/Counterexamples/HOCBF.lean)在有界输入下检验从初值到失去安全性的整条解，见[定理 3.2](#hocbf)。
+- [时变相对阶测试](../Tests/TimeVaryingRelativeDegree.lean)对移动参考位移 $q-t$ 证明输出导数依次为 $v-1$ 与 $u$。[展开测试](../Tests/HOCBFExpansion.lean)验证一阶一致性、二阶混合项的单点差值和任意时刻的自治特例。[二阶正例](../Tests/HOCBFDoubleIntegrator.lean)用正线性增益验证双积分器的输入集、反馈及交集不变性。[增益次序测试](../Tests/LinearGainOrder.lean)复用该例，分开检验末行相等与初值域相同。[总入口测试](../Tests/HOCBF.lean)检验输入行、紧集上的实际选择、一阶证书与沿解时间输入。[反例三十七](../Tests/Counterexamples/HOCBF.lean)在有界输入下检验从初值到失去安全性的整条解，见[定理 3.2](#hocbf)。
 - [二次增益测试](../Tests/QuadraticComparison.lean)核对标量比较与正则性。[ACC 原书参数](../Tests/ACC.lean)验证两种增益在给定初态上均允许整个加速度区间，并另测恰好只剩最强制动的边界。[ACC 安全测试](../Tests/ACCSafety.lean)验证沿解结论，[显式闭环解](../Tests/ACCTrajectory.lean)提供一条满足前提的轨迹。[反例三十九和四十](../Tests/Counterexamples/ACC.lean)分别给出严格满足两层初值条件却无允许输入的状态，见[第 3.3 节](#acc)。
 - [通道测试](../Tests/ChannelDegree.lean)验证重复阶、缺失通道、方向族未张成时的限制及单通道与混合输入的沿解导数。[增广测试](../Tests/Augmentation.lean)检查实际输入与辅助输入的区别，并用 $x'=3u^2,\ u'=1$ 和解 $(t^3,t)$ 验证非仿射系统投影。
 - [iHOCBF 正例](../Tests/IntegralBarrier.lean)证明通道阶 $(2,1)$、定义 3.5 的见证、主交集不变性及安全投影。联合解 $(q,p,z)=(e^{-t},-2e^{-t},e^{-t})$ 从联合交集出发，原输入全程合法。
 - [反例四十一](../Tests/Counterexamples/Unicycle.lean)在同一状态与控制下得到印刷值 $881/3125$ 和递推值 $-719/3125$。[反例四十二](../Tests/Counterexamples/AuxiliaryBounds.lean)在 $z(0)=1$、$\dot z(0)=-3$ 时满足区间 $[0,2]$ 的严格初始界，两侧末级约束全程成立，但下界中间层初值为 $-2$，$z(1)<0$。[反例四十三](../Tests/Counterexamples/IntegralProjection.lean)沿用正例系统，原初态 $(0,-2)$ 无法提升到联合交集。取 $z=0$ 得 $q(t)=-2te^{-t}$，即使联合交集不变，也不能断言原反馈保持整个 $C_1$。
 - [高阶 QP 测试](../Tests/HOCBFQP.lean)与 [ACC 测试](../Tests/ACCHeldQP.lean)检验逐点决策。[ACC 保持示例](../Examples/ACCHeldQP.lean)取跟踪衰减率和松弛权重均为 $1$，线性与二次增益在原书初态上均给出唯一最优决策 $(128/65,16/65)$，并验证保持该加速度时首个 $0.1$ 秒区间的安全性。
-- [分段执行测试](../Tests/HeldSafety.lean)让混合系统从 $(q,p,z)=(1,0,0)$ 出发，首段保持 $(n,\nu)=(-1/2,1/2)$。辅助上界行 $(1-t)/2$ 在 $t=1$ 时恰好耗尽初始裕度，随后两项决策均切换成零。分别由实际 QP 行和逐行裕度证明联合安全，并检验原输入界。
+- [分段执行测试](../Tests/HeldSafety.lean)让混合系统从 $(q,p,z)=(1,0,0)$ 出发，首段保持 $(n,\nu)=(-1/2,1/2)$。辅助上界行 $(1-t)/2$ 在 $t=1$ 时恰好耗尽初始裕度，随后两项决策均切换成零。分别由实际 QP 行和逐行裕度证明联合安全，并检验原输入界。[主行和辅助行的非负性](../Tests/HeldSafety.lean#L138)只用各段裕度和闭段成员关系。与执行输入域合用可得[逐段输入条件](../Tests/HeldSafety.lean#L149)，这些证明不依赖拼接状态保持定理。
 - [执行投影测试](../Tests/HeldProjection.lean)复用上述执行。首段保持相同决策，实际输入为 $(-1/2,t/2)$。切换点 $t=1$ 的原输入为 $(0,1/2)$，并在 $[1,2)$ 上核对原系统和辅助系统的方程。
 - [机器人测试](../Tests/Robot.lean)覆盖[第 3.5 节](#hocbf-qp)的模型与约束。另选软行 $w+\delta\ge0.2$ 与决策平方代价时，两种问题在静止初态上的最优角加速度均为 $0.1$。此项专门检验软行依赖转向的影响。选 $w=0,\nu=M$ 时，首段 $0\le t\le1/10$ 的实际力为 $Mt$，距离余量为 $30-t^3/6\ge 30-1/6000$。
 - [反例四十四](../Tests/Counterexamples/HeldHOCBF.lean)的所有采样状态都满足两层条件，采样决策也都最优，但 $t=1/20$ 时输出为 $-1/6400$。[反例四十五](../Tests/Counterexamples/RobotObjective.lean)取初始力为 $1$，冻结力的目标同时允许 $\nu=0,-2$ 两个最优选择，变化率平方代价排除后者，单段积分代价排除前者。另取初始力为零，证明终端权重 $p>2M^2$ 时逐点最优的等待方案在有限时域上并非最优。[反例四十六](../Tests/Counterexamples/HOCBFQP.lean)的混合系统位于原点，$(n,\nu)=(0,2)$ 满足主行却违反辅助上界 $\nu\le1$，任意松弛量均无法修复这对决策。

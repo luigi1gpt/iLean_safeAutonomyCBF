@@ -150,7 +150,7 @@
 
 **定义 3.3 阶段复验 · 2026-12-16**　以 `v0.2.0` 为稳定基线。主库构建、全部测试及公理审查通过，共 110 个模块、2,089 个声明（含自动生成项）。235 条公开定理与引理通过索引、总入口及历史核查。含入口的主库 57 个模块、示例 4 个和测试 49 个全部通过内核重放。独立下游工程的水箱示例构建与重放通过，[HOCBF 调用示例](LibraryUsage.md#hocbf)在本地和下游均编译通过。
 
-**ACC 验证范围**　从[例 2.1 的动力学](../Examples/AdaptiveCruiseControl.lean#L59)出发，验证[例 3.1 的一阶输入消失](../Examples/AdaptiveCruiseControl.lean#L90)及例 3.2 的二次递推。第 3.3 节的线性与二次权重分别取 1 和 0.02。[比较引理](TheoremIndex.md#fnd-017)与[一般阶沿解定理](TheoremIndex.md#hocbf-037)支持二次增益。[显式轨迹](../Tests/ACCTrajectory.lean#L117)给出了原书初值下同时满足两种约束的连续反馈。另核对[平方代价](../Examples/ACCTracking.lean#L111)与[速度极限上界](../Examples/ACCTracking.lean#L120)。本项不含完整 QP、图 3.1 数值仿真或采样间安全。
+**ACC 验证范围**　从[例 2.1 的动力学](../Examples/AdaptiveCruiseControl.lean#L59)出发，验证[例 3.1 的一阶输入消失](../Examples/AdaptiveCruiseControl.lean#L90)及例 3.2 的二次递推。第 3.3 节的线性与二次权重分别取 1 和 0.02。[比较引理](TheoremIndex.md#fnd-017)与[一般阶沿解定理](TheoremIndex.md#hocbf-037)支持二次增益。[显式轨迹](../Tests/ACCTrajectory.lean#L117)给出了原书初值下同时满足两种约束的连续反馈。另核对[平方代价](../Examples/ACCTracking.lean#L111)与[速度极限上界](../Examples/ACCTracking.lean#L120)。第 3.5 节的[补充算例](../Examples/ACCHeldQP.lean#L136)另证首个 0.1 秒保持段的安全性，未复现[图 3.1](Chapter3Coverage.md#fig-3-1)的完整数值曲线。
 
 **ACC 阶段复验 · 2026-12-16**　以 `v0.2.0` 为稳定基线，在已合并的 `5295440` 上增量验证。主库构建、全部测试和公理审查通过，覆盖 122 个模块、2,303 个声明（含自动生成项）。245 条公开定理与引理通过索引、总入口与历史核查。主库含入口 60 个模块、示例 8 个和测试 54 个全部通过内核重放。独立下游水箱工程通过构建及重放，[ACC 相关主库调用示例](LibraryUsage.md#acc)在本地和下游均通过严格编译。
 
@@ -172,7 +172,7 @@
 | 6 | 目标一致性 | [精确积分](../Examples/RobotCost.lean#L65)与[反例四十五](../Tests/Counterexamples/RobotObjective.lean#L62)比较三种输入代价，另证[终端罚项改变轨迹优劣](../Tests/Counterexamples/RobotObjective.lean#L191)。[反例五十五](Chapter3Coverage.md#ce-55)检验首点取优后的整段硬约束。 |
 | 7 | 保持与投影 | [增广保持的原系统方程](TheoremIndex.md#hsd-008)使用实时辅助状态。力变化率恒定时，实际力为斜坡。 |
 | 8 | 采样最优性的局限 | [反例四十四](../Tests/Counterexamples/HeldHOCBF.lean#L126)验证每个采样点均安全且取优，但首段中点越界。[反例五十四](../Tests/Counterexamples/HeldComparison.lean#L96)以同一初态、输入盒和反馈补足连续安全对照。 |
-| 9 | 采样间安全 | [主行裕度](TheoremIndex.md#hsd-007)、[辅助行裕度](TheoremIndex.md#hsd-010)和[切换正例](../Tests/HeldSafety.lean#L118)。 |
+| 9 | 采样间安全 | [主行裕度](TheoremIndex.md#hsd-007)、[辅助行裕度](TheoremIndex.md#hsd-010)和[切换正例](../Tests/HeldSafety.lean#L159)。[P3-01](Chapter3Remediation.md#p3-01-evidence) 分别验证两条定理的直接返回值、逐段输入条件及[独立下游调用](LibraryUsage.md#margin-demo)。 |
 | 10 | ACC 回归 | [两种增益的首个最优决策](../Examples/ACCHeldQP.lean#L129)相同，[全段安全](../Examples/ACCHeldQP.lean#L136)另证。 |
 | 11 | 机器人比较 | [切向运动](../Examples/RobotQP.lean#L136)、[零转向条件](../Examples/RobotSteering.lean#L51)、[非零最优转向](../Tests/Robot.lean#L113)、[跨段对称性与不可达性](Chapter3Coverage.md#robot-symmetry)、[首段避障](../Examples/RobotHold.lean#L114)及[物理界](../Examples/RobotLimits.lean)。 |
 | 12 | 工程验收 | [入库索引](TheoremIndex.md#hqp-001)、[声明历史](TheoremHistory.tsv)、[下游调用](LibraryUsage.md#hocbf-qp)及全库验证。 |
@@ -206,6 +206,10 @@
 **第 3.4–3.5 节定理调用补充验收 · P2-09**　对照式 (3.19)、定理 3.3 及采样执行，分别用[库内实例与独立下游实例](Chapter3Coverage.md#integral-witnesses)直接调用紧域取值、全体原解提升与保持段投影三条定理。验证[指定点的最大决策](../Tests/CompactIntegral.lean#L45)、[安全初值解的存在与提升](../Tests/CompactIntegral.lean#L94)和[切换点左右导数](../Tests/HeldEquations.lean#L61)。见[验收记录](Chapter3Remediation.md#p2-09-evidence)。
 
 **第 3.1 节注 3.1 与定理 3.1 · P2-10**　[注 3.1 的逐级选择](Chapter3Coverage.md#note-3-1)只处理指定初始点。[反例 57](Chapter3Coverage.md#ce-57)说明增益不一定能统一选取。另给定同一组增益的 HOBF 证书和已有解，若所有 $i<m$ 的递推层在起点严格正，就能得到[逐层指数下界与严格交集保持](LibraryUsage.md#strict-initial)。这两个结论的假设分别列于[整改记录](Chapter3Remediation.md#p2-10-evidence)。
+
+**第 3.4 节定义 3.4–3.5 · P3-02**　[空族和非空族](Assumptions.md#channel-family)区分通道全称条件、区域非空与极值存在性。[定义 3.5 的最大阶见证](TheoremIndex.md#ihocbf-042)来自原方向族中的直达通道。固定扩展证书的适用范围见[下游对照](LibraryUsage.md#channel-family-demo)。
+
+**第 3 章例、注记与图示 · P3-03**　查阅[跨章引用](Chapter3Coverage.md#source-context)、[注 3.3 的等价范围](Assumptions.md#ecbf-scope)和[三幅图的参数与证据](Chapter3Coverage.md#figures)。[双积分器测试](../Tests/LinearGainOrder.lean#L32)说明交换斜率保留末行却可能改变初始交集。
 
 ## 第 4–7 章 · 可行性、学习与不确定性
 

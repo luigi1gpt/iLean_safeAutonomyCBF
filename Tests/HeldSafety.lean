@@ -115,22 +115,71 @@ theorem auxiliary_value (n : ℕ) (side : Bool) (t : ℝ) :
     erw [(hd.const_sub 1).fderiv, (he.const_sub 1).fderiv]
     simp [sub_eq_add_neg]
 
+/-- Derive the main reserve from the constant trace, without invoking safety. -/
+theorem main_margin (n : ℕ) : HasHoldMargin (clock.tick n) (clock.tick (n + 1))
+    (fun s ↦ W.system.hocbfValue out gains 2 (s, state n s) (cmd n)) := by
+  simp_rw [main_value]
+  exact .of_lipschitz (LipschitzWith.const _).lipschitzOnWith (by simp)
+
+theorem aux_margin (n : ℕ) (j : Unit) (side : Bool) :
+    HasHoldMargin (clock.tick n) (clock.tick (n + 1))
+      (fun s ↦ W.aux.hocbfValue (W.bounds.margin j side) (W.bounds.gain j side)
+        (W.bounds.order j) (s, (state n s).2) (cmd n).2) := by
+  cases j
+  simp_rw [auxiliary_value]
+  refine ⟨rate n, ?_, ?_, ?_⟩
+  · cases n <;> norm_num [rate]
+  · cases n <;> cases side <;> norm_num [clock, Schedule.periodic, ramp, rate]
+  · intro t ht
+    cases n <;> cases side <;> norm_num [clock, Schedule.periodic, ramp, rate] at ht ⊢ <;>
+      linarith
+
+/-- HSD-002 on the main row, before using any comparison rule or coverage. -/
+theorem main_nonneg (n : ℕ) (t : ℝ) (ht : t ∈ Icc (clock.tick n) (clock.tick (n + 1))) :
+    0 ≤ W.system.hocbfValue out gains 2 (t, state n t) (cmd n) :=
+  (main_margin n).nonneg ht
+
+/-- HSD-002 on both sides, using the same held decision as the main row. -/
+theorem aux_nonneg (n : ℕ) (j : Unit) (side : Bool) (t : ℝ)
+    (ht : t ∈ Icc (clock.tick n) (clock.tick (n + 1))) :
+    0 ≤ W.aux.hocbfValue (W.bounds.margin j side) (W.bounds.gain j side)
+      (W.bounds.order j) (t, (state n t).2) (cmd n).2 :=
+  (aux_margin n j side).nonneg ht
+
+theorem main_inputs (n : ℕ) (t : ℝ) (ht : t ∈ Icc (clock.tick n) (clock.tick (n + 1))) :
+    cmd n ∈ W.system.hocbfInputs out gains 2 (t, state n t) :=
+  ⟨run.inputs n, main_nonneg n t ht⟩
+
+theorem joint_inputs (n : ℕ) (t : ℝ) (ht : t ∈ Icc (clock.tick n) (clock.tick (n + 1))) :
+    cmd n ∈ W.inputs Prod.fst gains 2 (t, state n t) :=
+  ⟨⟨(run.inputs n).1, (run.inputs n).2, fun j side ↦ aux_nonneg n j side t ht⟩,
+    main_nonneg n t ht⟩
+
+/-- Both closed pieces pass at the switch. Only the first upper row is tight. -/
+theorem switch_rows :
+    cmd 0 ∈ W.inputs Prod.fst gains 2 (1, state 0 1) ∧
+    cmd 1 ∈ W.inputs Prod.fst gains 2 (1, state 1 1) ∧
+    W.aux.hocbfValue (W.bounds.margin () true) (W.bounds.gain () true)
+      (W.bounds.order ()) (1, (state 0 1).2) (cmd 0).2 = 0 ∧
+    W.aux.hocbfValue (W.bounds.margin () true) (W.bounds.gain () true)
+      (W.bounds.order ()) (1, (state 1 1).2) (cmd 1).2 = 1 / 2 := by
+  refine ⟨joint_inputs 0 1 (by norm_num [clock, Schedule.periodic]),
+    joint_inputs 1 1 (by norm_num [clock, Schedule.periodic]), ?_⟩
+  rw [auxiliary_value, auxiliary_value]
+  norm_num [ramp, rate]
+
+/-- HSD-007 returns only membership of the stitched state in the main region. -/
+theorem main_region :
+    ∀ t ∈ Ici (clock.tick 0), clock.stitch state t ∈ W.system.hocbfRegion out gains 2 t := by
+  choose L hL reserve drop using main_margin
+  exact run.safe_of_hocbf_margin covered start.1 step hL reserve drop
+
+/-- HSD-010 returns membership in the joint region. The input facts above
+were proved separately, without projecting them from this conclusion. -/
 theorem joint :
-    ∀ t ∈ Ici (clock.tick 0), clock.stitch state t ∈ W.jointRegion Prod.fst gains 2 t := by
-  refine run.safe_of_ihocbf_margin covered start step (certificate _).bounds
-    (Examples.IntegralBounds.bounds_sign 0 1) ?_ ?_
-  · intro n
-    change HasHoldMargin _ _ (fun s ↦ W.system.hocbfValue out gains 2 (s, state n s) (cmd n))
-    simp_rw [main_value]
-    exact .of_lipschitz (LipschitzWith.const _).lipschitzOnWith (by simp)
-  · rintro n ⟨⟩ side
-    simp_rw [auxiliary_value]
-    refine ⟨rate n, ?_, ?_, ?_⟩
-    · cases n <;> norm_num [rate]
-    · cases n <;> cases side <;> norm_num [clock, Schedule.periodic, ramp, rate]
-    · intro t ht
-      cases n <;> cases side <;> norm_num [clock, Schedule.periodic, ramp, rate] at ht ⊢ <;>
-        linarith
+    ∀ t ∈ Ici (clock.tick 0), clock.stitch state t ∈ W.jointRegion Prod.fst gains 2 t :=
+  run.safe_of_ihocbf_margin covered start step (certificate _).bounds
+    (Examples.IntegralBounds.bounds_sign 0 1) main_margin aux_margin
 
 example : ∀ t ∈ Ici (clock.tick 0), (clock.stitch state t).1 ∈ safeSet Prod.fst ∧
     W.R (clock.hold cmd t).1 + W.J (clock.stitch state t).2 ∈ plant.inputs :=
