@@ -28,6 +28,7 @@ public import ILeanSafeAutonomyCBF.Invariance.SafeExistence
 public import ILeanSafeAutonomyCBF.OptimalControl.Feasibility
 public import ILeanSafeAutonomyCBF.OptimalControl.PiecewiseClassical
 public import ILeanSafeAutonomyCBF.OptimalControl.PiecewiseCost
+public import ILeanSafeAutonomyCBF.Optimization.RelaxedInterval
 public import ILeanSafeAutonomyCBF.Optimization.ScalarInterval
 public import ILeanSafeAutonomyCBF.Synthesis.CBFQP
 public import ILeanSafeAutonomyCBF.Synthesis.FeasibilityQP

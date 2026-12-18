@@ -8,6 +8,8 @@
 
 [例 4.4 · 含阻力的 ACC](Chapter4Coverage.md#acc-example44) · [反例 66 · 速度上界与控制选择](#acc-candidate-66)
 
+[第 4.3 节 · 逐点与采样](Chapter4Coverage.md#acc-case) · [反例 67 · 输入下界符号](#acc-matrix-67) · [反例 68 · 采样最优与后继不可行](#acc-hold-68)
+
 [返回项目首页](../README.md) · [定理索引](TheoremIndex.md) · [按原书查进度](BookMap.md) · [第 3 章覆盖表](Chapter3Coverage.md) · [调用示例](LibraryUsage.md) · [定理入库标准](TheoremAdmission.md)
 
 使用定理前，先对照这里的量词、输入集和解的时间域，再核对链接中的 Lean 声明。页码按[原书清单](BookMap.md)计，PDF 从封面起算。反例检验特定的弱化或推广，不能据此断言原书在所有解释下都有误。
@@ -2585,6 +2587,51 @@ $$
 * [初始速度超过上界](../Tests/ACCBraking.lean#L137)的 $(10,21)$ 给出 $v=10-2t,\ z=21-9t+t^2$。原行 $H=4-5t+t^2=(1-t)(4-t)\ge0$。在 $0\le t<1/2$ 时有 $v>9$ 及 $\varphi=t-1/2<0$，但 $\dot\varphi+\varphi=t+1/2>0$。式 (4.35) 对这一有限时域的原硬约束可行性并非必要。由于候选初值为负，这条轨迹不适用以 $\varphi(0)\ge0$ 为前提的候选安全集保持结论。
 
 **使用修正版时。** 在正速度域内，若[比较条件](../ILeanSafeAutonomyCBF/Feasibility/Comparison.lean#L43)成立、候选增益为非负半轴上的 $\mathcal K$ 类函数且 $\varphi\ge0$，则 $B\ge0$ 与三行存在[共同合法输入](../ILeanSafeAutonomyCBF/Feasibility/Comparison.lean#L74)等价。若要在给定留域解上保持 $L,\varphi\ge0$，需核对两者初值、正则性和增益条件，并检查实际控制[共同执行原行和候选行](../ILeanSafeAutonomyCBF/Feasibility/Comparison.lean#L85)。另可在常值最大制动力的解存在、留域且满足相应初值等条件时，应用[固定输入构造](../ILeanSafeAutonomyCBF/Feasibility/Comparison.lean#L104)。以上正例只证明指定区间的硬约束可行性，未讨论最优性。
+
+## 第 4.3 节 · 物理可行性与递归可行性
+
+<a id="acc-matrix-67"></a>
+
+### 反例 67 · 印刷矩阵允许超过制动能力的力
+
+**检验的命题。** 在相同状态和增益下，式 (4.36) 的印刷版有可行决策，能否推出满足式 (4.3) 的物理版也有可行决策？[反例 67](../Tests/Counterexamples/ACCMatrix.lean#L49)给出否定答案。此处仅比较印刷公式与物理力界，无法据此确定原书 MATLAB 程序的实现。
+
+[表 4.1](../Examples/ACCTable.lean)取 $M=1650$、$v_p=13.89$、$l_0=10$、$c_a=c_d=0.4$、$g=9.81$、$F_r(v)=0.1+5v+v^2/4$（$v>0$），$v_d=24$、$\epsilon=10$、$p_{\rm acc}=1$。沿用图 4.5 的 $(p_1,p_2)=(1,2)$，另选 $(v,z)=(19,15.2)$，不假设它从表中初态可达。下表数值都是有理数运算。
+
+| 检查对象 | 值 | 推论 |
+|---|---:|---|
+| $b,\psi_1$ | $5.2,\ 0.09$ | 已在两层高阶交集内 |
+| 速度上界、候选值 | $19.776,\ 194/375$ | 速度有严格余量 |
+| 阻力、最小允许力 | $185.35,\ -6474.6$ N | 物理约束要求 $u\ge -6474.6$ |
+| 高阶末行力上界 | $-7949.15$ N | [物理版无解](../Tests/Counterexamples/ACCMatrix.lean#L41)，最大行值为 $-2681/3000$ |
+| 印刷版决策 | $u=-8000$ N，$\delta=300$ | [所有印刷行通过](../Tests/Counterexamples/ACCMatrix.lean#L35)，跟踪残差为 $329569/1100<300$ |
+
+**修正与边界。** 把第二行的 $u\le -c_dMg$ 改为 $-u\le c_dMg$，从而恢复物理力界。修正前，全部硬行仅给上界，松弛量又能任意增大，正增益下[总能选出一对决策](../Examples/ACCInterval.lean#L34)。修正后满足速度界仍须检查高阶最大裕度，见[精确判据](../Examples/ACCQP.lean#L73)。这个状态没有初始物理可行性，不能用来推翻以初始可行为前提的保持命题。
+
+<a id="acc-hold-68"></a>
+
+### 反例 68 · 当前唯一最优的控制力保持一个周期后无可行后继决策
+
+**检验的命题。** 对修正后的式 (4.36)，若正速、两层高阶初值与式 (4.35) 均满足，当前 QP 可行且选取唯一最优解，保持控制力 $\Delta=0.1$ 秒能否保证下一次 QP 仍然可行？[反例 68](../Tests/Counterexamples/ACCHold.lean#L123)同时给出真实解、允许后继和对定义 4.1 相应命题的否证。
+
+沿用表 4.1 的车辆、目标、罚权与周期，**改用** $p_1=p_2=8$ 和 $(14.69,10.2)$。这是对一般保证的检验，未声称原书图中出现这组数据。初始高阶行要求 $u\le F_r(14.69)$，此时实际车速低于目标，任何更小的控制力都会增加所需松弛。满足其余行的[唯一最优决策](../Tests/Counterexamples/ACCHold.lean#L71)为
+
+$$
+u_*=\frac{5099961}{40000}=127.499025\ {\rm N},\qquad
+\delta_*=\frac{866761}{1000}=866.761 .
+$$
+
+只保持力 $u_*$。由[实际动力学](../Tests/Counterexamples/ACCHold.lean#L39)有 $v(t)=14.69$、$z(t)=10.2-0.8t$。在 $0\le t\le0.1$ 上，$b=0.2-0.8t\ge0.12$、$\psi_1=0.8-6.4t\ge0.16$、$\varphi=0.724$，候选导数行全程成立。
+
+| 时间 | 原保持力的高阶行 | 允许重新优化时的情况 |
+|---|---|---|
+| $t=0$ | 行值为零 | 唯一最优决策存在 |
+| $0<t\le t_*$ | $H(t,u_*)=-51.2t<0$ | 仍有可行力，等号时裕度为零 |
+| $t_*<t\le0.1$ | 行值仍为负 | 无合法力能满足高阶行 |
+
+[精确截止时刻](../Tests/Counterexamples/ACCHold.lean#L143)是 $t_*=(u_*/M+c_dg)/51.2=88027987/1126400000\approx0.07815$ 秒。车距仍安全、当前力不再满足原行、没有任何力可满足原行，三件事可以分别发生。该例不主张出现碰撞，也没有假定整个高阶交集上存在有界输入的全域证书。
+
+**补充条件。** [保持段检查](../Examples/ACCSampled.lean#L27)对这个输入的任意速率参数均[拒绝](../Tests/Counterexamples/ACCHold.lean#L149)。它是充分条件，拒绝本身并不推出无解。反例的无解结论直接来自[精确裕度](../Tests/Counterexamples/ACCHold.lean#L102)。对照[表中初值的首步最优执行](../Tests/ACCFirstHold.lean#L41)及[另一控制器任意步可行的正例](../Tests/ACCSampled.lean#L124)，详见[采样核查](Chapter4Coverage.md#acc-holds)。
 
 ## 更新规则
 

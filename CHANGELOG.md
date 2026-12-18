@@ -1,5 +1,14 @@
 # 版本记录
 
+## 开发中 · 第 4.3 节 ACC 可行性案例
+
+稳定版本 `v0.3.0`，开发基线 `edc824c`。[第 4 章路线](docs/BookMap.md#step-9)完成 3/3 项，整章审查另行安排。新增 1 个专题模块、5 条公开定理与引理（OPT-016–020）及 2 个编号反例，开发版共 101 个专题模块、483 条公开定理与引理和 68 个编号反例。版本、工具链和既有声明不变。
+
+- [式 (4.36)](docs/Chapter4Coverage.md#acc-matrix)区分印刷版和物理版，核对固定状态下的目标及最优决策。[反例 67](docs/Assumptions.md#acc-matrix-67)证明两种输入矩阵的可行性不同。
+- [`Optimization.RelaxedInterval`](ILeanSafeAutonomyCBF/Optimization/RelaxedInterval.lean)经总入口导出，覆盖非零松弛下的区间 QP。新增[独立下游示例](integration/Downstream/IntegralDemo/RelaxedInterval.lean)。
+- [式 (4.37)](docs/Chapter4Coverage.md#acc-target)核对增益范围、等号不可达、有限触达和长期跟踪限制。[式 (4.38)](docs/Chapter4Coverage.md#acc-stop)检查等速退化及制动距离约束与力界的共同输入。
+- [采样控制](docs/Chapter4Coverage.md#acc-holds)给出整段存在性、采样间安全及递归可行充分条件。验证表 4.1 初值的首步最优执行、多步匀速正例及[反例 68](docs/Assumptions.md#acc-hold-68)。
+
 ## 开发中 · 第 4.2.2 节例 4.4
 
 以 [v0.3.0](docs/Release.md#v0-3-0) 为稳定基线、`1193d07` 为开发基线。本轮完成[例 4.4 的含阻力 ACC 可行性检验](docs/Chapter4Coverage.md#acc-example44)，覆盖式 (4.28)–(4.35)。新增 1 个专题模块、5 条公开定理与引理（FEAS-054–058）和反例 66。开发版累计 100 个专题模块、478 条公开定理与引理、66 个编号反例。[第 4 章](docs/BookMap.md#step-9)维持 2/3 项，尚未进入第 4.3 节。版本、工具链及既有接口保持不变。
