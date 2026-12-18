@@ -219,7 +219,7 @@
 
 架构阶段 4 · PDF 第 47–68 页 · 复用 7、8
 
-- [ ] 定理 4.1 与推论 4.1。对输入盒证明单条仿射约束的裕度，分别核验零罚权和正罚权。
+- [x] 定理 4.1 [`exists_nonneg_penalty_of_extrema`](../ILeanSafeAutonomyCBF/Feasibility/Zero.lean#L65) 与推论 4.1 [`exists_nonneg_penalty_of_zero_input`](../ILeanSafeAutonomyCBF/Feasibility/Zero.lean#L77) 的非负罚权存在性。证明输入盒判据 [`feasible_euclidean_iff`](../ILeanSafeAutonomyCBF/Constraints/BoxSupport.lean#L90) 和严格正权充分条件 [`exists_positive_penalty`](../ILeanSafeAutonomyCBF/Feasibility/Positive.lean#L75)，验证[反例 58、59](../Tests/Counterexamples/Penalty.lean)及 [ACC 初值](../Tests/ACCPenalty.lean)。见[第 4.1 节逐项核查](Chapter4Coverage.md#penalty)。
 - [ ] 定义 4.1–4.3、引理 4.1 与定理 4.2–4.3。形式化共同输入、无冲突条件、候选函数和一阶可行性保持。
 - [ ] 定理 4.4–4.5。验证高相对阶推广及巡航控制案例，分开证明连续可行域保持与给定后继关系下的递归可行。
 

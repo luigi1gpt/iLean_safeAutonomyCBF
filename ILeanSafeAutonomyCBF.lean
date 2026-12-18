@@ -7,6 +7,8 @@ public import ILeanSafeAutonomyCBF.Constraints.JointFeasibility
 public import ILeanSafeAutonomyCBF.Constraints.ScalarBounds
 public import ILeanSafeAutonomyCBF.Dynamics.GlobalExistence
 public import ILeanSafeAutonomyCBF.Dynamics.RelativeDegree
+public import ILeanSafeAutonomyCBF.Feasibility.Positive
+public import ILeanSafeAutonomyCBF.Feasibility.SecondOrder
 public import ILeanSafeAutonomyCBF.HOCBF.AlongSolution
 public import ILeanSafeAutonomyCBF.HOCBF.AuxiliaryBoundedness
 public import ILeanSafeAutonomyCBF.HOCBF.DirectChannels
@@ -30,5 +32,6 @@ public import ILeanSafeAutonomyCBF.Synthesis.FeedbackTracking
 public import ILeanSafeAutonomyCBF.Synthesis.HeldCBF
 public import ILeanSafeAutonomyCBF.Synthesis.HeldProjection
 public import ILeanSafeAutonomyCBF.Synthesis.HeldSafety
+public import ILeanSafeAutonomyCBF.Synthesis.HOCBFMargin
 public import ILeanSafeAutonomyCBF.Synthesis.HOCBFQP
 public import ILeanSafeAutonomyCBF.Synthesis.HOCBFQPGeometry

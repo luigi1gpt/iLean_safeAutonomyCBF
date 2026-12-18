@@ -1,5 +1,7 @@
 # 数学假设与反例清单
 
+[第 4.1 节 · 罚权与高阶初值](#penalty) · [反例 58 · 推论](#penalty-58) · [反例 59 · 定理](#penalty-59)
+
 [返回项目首页](../README.md) · [定理索引](TheoremIndex.md) · [按原书查进度](BookMap.md) · [第 3 章覆盖表](Chapter3Coverage.md) · [调用示例](LibraryUsage.md) · [定理入库标准](TheoremAdmission.md)
 
 使用定理前，先对照这里的量词、输入集和解的时间域，再核对链接中的 Lean 声明。页码按[原书清单](BookMap.md)计，PDF 从封面起算。反例检验特定的弱化或推广，不能据此断言原书在所有解释下都有误。
@@ -2340,6 +2342,51 @@ $$
 ### ACC 首段回归与证明范围
 
 [ACC 回归](../Examples/ACCHeldQP.lean)复用第 3.3 节数据。跟踪行系数和松弛罚权均另取 $1$，目标为 $u^2+d^2$。初值要求 $16-8u\le d$，线性增益 $1$ 和二次增益 $1/50$ 的安全行均允许 $u=128/65$。配方证明[两套问题的唯一最优决策](../Examples/ACCHeldQP.lean#L129)都是 $(128/65,16/65)$，最优值 $256/65$。首段保持该加速度，间距余量在 $[89,90]$ 米内，[整段满足两层条件](../Examples/ACCHeldQP.lean#L136)。对任意后续段可使用[二次增益的裕度判据](../Examples/ACCHeldQP.lean#L149)，仍须逐段提供行值下降界和足够的初始裕度。
+
+<a id="penalty"></a>
+
+## 第 4.1 节 · 罚权、输入约束和初值交集
+
+[原书逐项对照](Chapter4Coverage.md#penalty) · [定理 4.1](TheoremIndex.md#pen-012) · [推论 4.1](TheoremIndex.md#pen-013) · [调用示例](LibraryUsage.md#penalty)
+
+原书用 $p_i\ge0$。全零时负控制项与漂移项的比较足以证明单行可行，但任一用到的零权都会破坏[第 3 章的增益条件](TheoremIndex.md#pen-003)。下面只检验一个加强问题。固定候选输出与原始 K 类增益，单凭相对阶和原书的输入及漂移条件，能否选同一组严格正权，使**该组权重对应的全部高阶初值**都存在合法输入？
+
+两个反例都取 $X=\mathbb R^2$，$\dot q=v,\ \dot v=u$，$b=q$，$\alpha_1=\alpha_2=\mathrm{id}$。[相对阶为二](../Tests/Counterexamples/Penalty.lean#L35)，$L_f^2b=0$，$L_gL_fb=1$。在非空盒 $U=[l,h]$ 内，[全局界](../Tests/Counterexamples/Penalty.lean#L70)为 $U_{\min}=-h,\ U_{\max}=-l,\ F_{\min}=0$。给定任意 $p_1>0$，取 $q\ge0$ 及 $v=-p_1q$。于是 $\psi_0=q,\ \psi_1=0$，确属当组权重的交集。在[该边界上](../Tests/Counterexamples/Penalty.lean#L122)，
+
+$$
+\psi_2=u+p_1v+p_2\psi_1=u-p_1^2 q .
+$$
+
+[递推行与原书展开行一致](../Tests/Counterexamples/Penalty.lean#L116)。只要 $p_1^2q>h$，任何第二权重都无济于事。这里先任取权重，再构造反例状态。两个反例均未假设该输出在同一有界输入集下已经持有完整 HOCBF 证书，也不排除更换增益或缩小状态域后的可行性。
+
+<a id="penalty-58"></a>
+
+### 反例五十八 · 推论 4.1 的统一严格正权加强版
+
+取 $U=[-1,0]$。零输入合法，漂移项恒为零，[推论的非负权版本成立](../Tests/Counterexamples/Penalty.lean#L96)。任取正权，选择 $q=1,\ v=-p_1$，则 $\psi_2\le-p_1^2<0$。见 [Lean 反例 58](../Tests/Counterexamples/Penalty.lean#L154)。
+
+这里 $U_{\max}=1>0=F_{\min}$，不满足定理 4.1 的全局比较。另有独立的初值问题。若预先指定 $(q,v)=(1,-1)$，则[属于高阶交集当且仅当 $p_1\ge1$](../Tests/Counterexamples/Penalty.lean#L225)。减小第一权重可能使原始初值失去资格。
+
+<a id="penalty-59"></a>
+
+### 反例五十九 · 定理 4.1 的统一严格正权加强版
+
+取 $U=[0,1]$，则 $U_{\max}=F_{\min}=0$。对任意 $p_1>0$，令 $q=2/p_1^2,\ v=-p_1q$，得 $\psi_2\le1-2=-1$。输入盒有正宽度且允许正加速度。见 [Lean 反例 59](../Tests/Counterexamples/Penalty.lean#L200)。
+
+| 同一反例的变体 | 边界状态及作用 |
+| --- | --- |
+| [单点盒 $\{0\}$](../Tests/Counterexamples/Penalty.lean#L168) | $U_{\max}=F_{\min}=0$，$q=1$ 已足够。式 (2.19) 只要求分量非严格不等式。 |
+| [严格比较 $U=[1,2]$](../Tests/Counterexamples/Penalty.lean#L214) | $U_{\max}=-1<F_{\min}=0$。取 $q=3/p_1^2$，仍有 $\psi_2\le-1$。无界状态域上，正间隔不能单独控制罚权项在所有状态的损失。 |
+
+**精确修正。** 对 $R\ge0$，限制 $q\le R$，不限制速度。若 $l\le h$ 且两权非负，[Lean 的双向证明](../Tests/Counterexamples/Penalty.lean#L232)给出
+
+$$
+\text{整个加权初值交集逐点可行}\quad\Longleftrightarrow\quad p_1^2 R\le h .
+$$
+
+必要性取 $(R,-p_1R)$。充分性取 $u=h$ 并用 $\psi_2=h+(p_1+p_2)\psi_1-p_1^2q\ge0$。等号允许边界接触。推广到一般二阶系统时，[PEN-020](TheoremIndex.md#pen-020) 给出充分条件。更高阶可以使用[紧域连续性或统一损失界](Chapter4Coverage.md#positive)。这些条件只解决指定域上的单行输入选择。
+
+**原书 ACC 初值。** [例 4.1–4.2 的初值检验](Chapter4Coverage.md#acc)显示，二次增益的第一权重至少为 $611/810000$ 才保留该初值。零权时末行可行与初值被排除同时发生。该代数测试不对整个运行区间作保证。
 
 ## 更新规则
 

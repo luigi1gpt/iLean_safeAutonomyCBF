@@ -381,3 +381,31 @@ v0.3.0-dev	RD-025	add	SafeAutonomyCBF.ControlAffineSystem.HasRelativeDegreeSetOn
 v0.3.0-dev	RD-026	add	SafeAutonomyCBF.ControlAffineSystem.HasRelativeDegreeSetOn.region_nonempty	12628397266827046990	非空方向族证书推出区域非空
 v0.3.0-dev	RD-027	add	SafeAutonomyCBF.ControlAffineSystem.HasRelativeDegreeSetOn.order_pos	1196626446291324012	通道阶数值域中的每一阶均为正
 v0.3.0-dev	IHOCBF-042	add	SafeAutonomyCBF.ControlAffineSystem.IsIHOCBF.exists_direct_channel	11345247678572601246	原系统最大阶由直达通道取得
+v0.4.0-dev	CON-019	add	SafeAutonomyCBF.AffineConstraint.le_margin_iff	7517087713522000034	给定裕度的可达性
+v0.4.0-dev	CON-020	add	SafeAutonomyCBF.AffineConstraint.feasible_iff_margin_nonneg	9993896280365851402	单条仿射约束的精确可行性
+v0.4.0-dev	CON-021	add	SafeAutonomyCBF.AffineConstraint.minCorner_mem	18097815120327203753	按系数符号选择合法顶点
+v0.4.0-dev	CON-022	add	SafeAutonomyCBF.AffineConstraint.margin_euclidean	3984173839835236005	欧氏输入盒上的单行最大裕度
+v0.4.0-dev	CON-023	add	SafeAutonomyCBF.AffineConstraint.feasible_euclidean_iff	15856894881958351416	含空盒情形的顶点判据
+v0.4.0-dev	HQP-023	add	SafeAutonomyCBF.ControlAffineSystem.hocbfRow_slack	1862042000289236633	高阶仿射行余量与递推值
+v0.4.0-dev	HQP-024	add	SafeAutonomyCBF.ControlAffineSystem.hocbfInputs_nonempty_iff_margin	14607020412458090016	高阶单行可行与非负裕度
+v0.4.0-dev	HQP-025	add	SafeAutonomyCBF.ControlAffineSystem.hocbfInputs_euclidean_iff	5790460009091319935	高阶控制约束的输入盒顶点检验
+v0.4.0-dev	PEN-001	add	SafeAutonomyCBF.ClassKOn.penaltyGain_iff	6862575899110894293	罚权保持 K 类的充要条件
+v0.4.0-dev	PEN-002	add	SafeAutonomyCBF.ControlAffineSystem.autonomousPsi_penalty_succ	8115161322875274861	自主系统罚权递推
+v0.4.0-dev	PEN-003	add	SafeAutonomyCBF.ControlAffineSystem.not_hasHOCBFChain_of_zero_penalty	17293037905693948878	使用零罚权排除高阶增益证书
+v0.4.0-dev	PEN-004	add	SafeAutonomyCBF.ControlAffineSystem.hocbfPsi_zero_penalty	14326339658379257478	零罚权下各层退化为漂移迭代
+v0.4.0-dev	PEN-005	add	SafeAutonomyCBF.ControlAffineSystem.hocbfValue_zero_penalty	13334964733398920563	全零罚权的递推末行
+v0.4.0-dev	PEN-006	add	SafeAutonomyCBF.ControlAffineSystem.autonomousValue_zero_penalty	7265008645675505687	全零罚权消去展开式修正项
+v0.4.0-dev	PEN-007	add	SafeAutonomyCBF.ControlAffineSystem.penaltyLoad_bounds	15362969592456529084	输入项的双侧全局估计
+v0.4.0-dev	PEN-008	add	SafeAutonomyCBF.ControlAffineSystem.penaltyUmax_le_Fmin_iff	1542097470551256142	全局上下界与跨状态比较
+v0.4.0-dev	PEN-009	add	SafeAutonomyCBF.ControlAffineSystem.zero_penalty_input_iff	15755479772840312260	全零罚权下的单输入判据
+v0.4.0-dev	PEN-010	add	SafeAutonomyCBF.ControlAffineSystem.zero_penalty_of_extrema	8345351540292618541	定理 4.1 的全域逐输入结论
+v0.4.0-dev	PEN-011	add	SafeAutonomyCBF.ControlAffineSystem.zero_penalty_of_zero_input	6671133618266679324	推论 4.1 的零输入见证
+v0.4.0-dev	PEN-012	add	SafeAutonomyCBF.ControlAffineSystem.exists_nonneg_penalty_of_extrema	15679218613068093893	定理 4.1 的非负罚权存在性
+v0.4.0-dev	PEN-013	add	SafeAutonomyCBF.ControlAffineSystem.exists_nonneg_penalty_of_zero_input	15746984611097897856	推论 4.1 的非负罚权存在性
+v0.4.0-dev	PEN-014	add	SafeAutonomyCBF.ControlAffineSystem.eventually_penalty_feasible	2179377108048539984	紧域上随罚权变化的交集统一可行
+v0.4.0-dev	PEN-015	add	SafeAutonomyCBF.ControlAffineSystem.eventually_mem_penalty_region	12672788399307935388	小罚权下保持指定初值
+v0.4.0-dev	PEN-016	add	SafeAutonomyCBF.ControlAffineSystem.exists_positive_penalty	13064374123064941467	保留给定初值的统一严格正罚权
+v0.4.0-dev	PEN-017	add	SafeAutonomyCBF.ControlAffineSystem.penalty_feasible_of_error_bound	9304066521631627258	由单侧损失估计得到显式罚权界
+v0.4.0-dev	PEN-018	add	SafeAutonomyCBF.ControlAffineSystem.mem_linear_penalty_region_iff	12312909279332960936	二阶线性增益的初值判据
+v0.4.0-dev	PEN-019	add	SafeAutonomyCBF.ControlAffineSystem.linear_penalty_values	14525196026450584759	二阶递推行与展开行的精确修正项
+v0.4.0-dev	PEN-020	add	SafeAutonomyCBF.ControlAffineSystem.compatible_linear_penalty_of_margin	11542810035707872039	二阶有界输出与裕度充分条件

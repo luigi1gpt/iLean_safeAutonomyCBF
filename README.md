@@ -10,9 +10,17 @@
 
 定理索引按研究问题组织，可按中英文名称、稳定编号或 Lean 声明名检索。常用入口包括[定理 2.1 的状态反馈版](docs/TheoremIndex.md#cbf-001)、[定理 2.2 的状态反馈版](docs/TheoremIndex.md#clf-001)和[交集不变性](docs/TheoremIndex.md#inv-002)。
 
+## 当前进度 · 第 4.1 节罚函数方法
+
+第 4 章已完成 [1 / 3 项](docs/BookMap.md#step-9)。以 `v0.3.0` 为稳定基线，开发版新增 7 个专题模块、28 条公开定理与引理和 2 个编号反例，累计 **88 个专题模块、410 条公开定理与引理、59 个编号反例**。本节接口尚未发布。
+
+- [定理 4.1](docs/TheoremIndex.md#pen-012)和[推论 4.1](docs/TheoremIndex.md#pen-013)允许非负罚权。全零权使单行可行，但不能满足原有高阶证书的 K 类增益条件。
+- [反例 58 和 59](docs/Assumptions.md#penalty-58)排除了只凭原假设选取统一严格正权的加强版。可复用的补充条件包括[紧域上的严格可行性、统一损失界和二阶输出上界](docs/Chapter4Coverage.md#positive)。
+- [逐项覆盖表](docs/Chapter4Coverage.md)区分罚权调整、指定初值保持及 ACC 图示的验证范围。[下游调用](docs/LibraryUsage.md#penalty)展示如何比较单行裕度和实际输入。
+
 <a id="chapter3-review"></a>
 
-## 当前进度 · 第 3 章正式发布
+## 稳定基线 · 第 3 章正式发布
 
 **[v0.3.0](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/releases/tag/v0.3.0) 已于 2026 年 12 月 18 日发布。** 本版收录第 2、3 章的核心成果，共 **81 个专题模块、382 条公开定理与引理、57 个编号反例**。附注标签指向 [`555f12d`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/555f12db485a0e396b8e9678a80b4ad92c444dc0)。复用高阶控制障碍函数时，请先核对[定理 3.1–3.3 的适用条件](docs/Chapter3Coverage.md#theorems)。
 
@@ -109,7 +117,7 @@ rev = "v0.3.0"
 
 ## 形式化路线
 
-全书路线已完成前 **8 / 15** 项，对应第 2 章的 **19 / 19** 个验收任务和第 3 章的 **7 / 7** 个验收任务。逐式范围见[第 2 章覆盖表](docs/Chapter2Coverage.md#decisions)和[第 3 章覆盖表](docs/Chapter3Coverage.md#decisions)。全书路线和审查整改分别计数，整改不改变既有路线编号。
+全书路线已完成前 **8 / 15** 项。[第 2 章](docs/Chapter2Coverage.md#decisions)已验收 **19 / 19**，[第 3 章](docs/Chapter3Coverage.md#decisions)已验收 **7 / 7**，[第 4 章](docs/Chapter4Coverage.md)已验收 **1 / 3**。全书路线和审查整改分别计数，整改不改变既有路线编号。
 
 <details>
 <summary>展开全书路线。表内“下一步”指首个未完成的理论主题。第 3 章成果已随 v0.3.0 发布。</summary>
@@ -118,7 +126,7 @@ rev = "v0.3.0"
 
 **已完成 8 / 15 项**　每项对应表中一行，按验收清单计数。
 
-**下一步**　[第 9 项 · 可行性保证](docs/BookMap.md#step-9)　定理 4.1 与推论 4.1。对输入盒证明单条仿射约束的裕度，分别核验零罚权和正罚权。
+**下一步**　[第 9 项 · 可行性保证](docs/BookMap.md#step-9)　定义 4.1–4.3、引理 4.1 与定理 4.2–4.3。形式化共同输入、无冲突条件、候选函数和一阶可行性保持。
 
 | 阶段 | 理论内容 | 对应原书 | 当前进度 |
 | --- | --- | --- | --- |
@@ -130,7 +138,7 @@ rev = "v0.3.0"
 | 6 | [CLF 与指数稳定性](docs/BookMap.md#step-6) | 定理 2.2 | ✅ 已证明 |
 | 7 | [CBF–CLF–QP](docs/BookMap.md#step-7) | 第 2.5 节 | ✅ 已完成 |
 | 8 | [高阶控制障碍函数 HOCBF](docs/BookMap.md#step-8) | 第 3 章 | ✅ 已完成 |
-| 9 | [可行性保证](docs/BookMap.md#step-9) | 第 4 章 | ▶️ 下一步 0/3 |
+| 9 | [可行性保证](docs/BookMap.md#step-9) | 第 4 章 | 🟡 进行中 1/3 |
 | 9a | [学习与可行域认证](docs/BookMap.md#step-9a) | 第 5 章 | 待开展 0/2 |
 | 10 | [自适应控制障碍函数 AdaCBF](docs/BookMap.md#step-10) | 第 6 章 | 待开展 0/3 |
 | 11 | [未知动力学与事件触发](docs/BookMap.md#step-11) | 第 7 章 | 待开展 0/3 |
@@ -170,10 +178,10 @@ rev = "v0.3.0"
 
 [完整架构设计方案](docs/Architecture.md)说明模块依赖和七阶段路线。`v0.3.0` 主库收录 81 个专题模块、382 条公开定理与引理，测试累计覆盖 57 个编号反例。式 (2.20) 的有限时域安全性与[采样执行](docs/Architecture.md#sampled)共用[任意起点的区间安全判据](docs/TheoremIndex.md#cbf-006)。式 (2.21) 的逐点最优性、[连续反馈下的跟踪](docs/Architecture.md#relaxed)和保持期间的安全性各有独立条件。
 
-使用 `import ILeanSafeAutonomyCBF` 即可访问主库的全部公开声明，命名空间为 `SafeAutonomyCBF`。在 `v0.3.0` 中，[总入口](ILeanSafeAutonomyCBF.lean)直接公开导入以下 32 个模块，也可按需单独导入。
+使用 `import ILeanSafeAutonomyCBF` 即可访问主库的全部公开声明，命名空间为 `SafeAutonomyCBF`。开发版[总入口](ILeanSafeAutonomyCBF.lean)直接公开导入以下 35 个模块。正式标签 `v0.3.0` 仅含其中的 32 个，未包含 `Feasibility.Positive`、`Feasibility.SecondOrder` 和 `Synthesis.HOCBFMargin`。
 
 <details>
-<summary>展开 32 个模块的导入语句</summary>
+<summary>展开开发版 35 个模块的导入语句</summary>
 
 ```lean
 import ILeanSafeAutonomyCBF.CBF.ForwardInvariance
@@ -183,6 +191,8 @@ import ILeanSafeAutonomyCBF.Constraints.JointFeasibility
 import ILeanSafeAutonomyCBF.Constraints.ScalarBounds
 import ILeanSafeAutonomyCBF.Dynamics.GlobalExistence
 import ILeanSafeAutonomyCBF.Dynamics.RelativeDegree
+import ILeanSafeAutonomyCBF.Feasibility.Positive
+import ILeanSafeAutonomyCBF.Feasibility.SecondOrder
 import ILeanSafeAutonomyCBF.HOCBF.AlongSolution
 import ILeanSafeAutonomyCBF.HOCBF.AuxiliaryBoundedness
 import ILeanSafeAutonomyCBF.HOCBF.DirectChannels
@@ -206,6 +216,7 @@ import ILeanSafeAutonomyCBF.Synthesis.FeedbackTracking
 import ILeanSafeAutonomyCBF.Synthesis.HeldCBF
 import ILeanSafeAutonomyCBF.Synthesis.HeldProjection
 import ILeanSafeAutonomyCBF.Synthesis.HeldSafety
+import ILeanSafeAutonomyCBF.Synthesis.HOCBFMargin
 import ILeanSafeAutonomyCBF.Synthesis.HOCBFQP
 import ILeanSafeAutonomyCBF.Synthesis.HOCBFQPGeometry
 ```
@@ -263,8 +274,9 @@ lean --run scripts/Roadmap.lean --check
 - [`Tank`](integration/Downstream/Tank.lean) 只导入主库总入口，证明恒定满流量下每个非负初值都存在全局非负解。[第 2.5 节采样用例](docs/LibraryUsage.md#tank-sampled)进一步验证逐点优化、零阶保持和采样间安全。
 - [`IntegralDemo`](docs/LibraryUsage.md#integral-demo) 使用主库总入口及 Mathlib。[标量积分扩展](integration/Downstream/IntegralDemo/Model.lean)验证紧域取值与全体原解提升，[采样执行](integration/Downstream/IntegralDemo/Held.lean)验证段内动力学与切换，[逐行裕度](integration/Downstream/IntegralDemo/Margins.lean)分别验证拼接交集保持与闭段输入条件。
 - [`IntegralDemo.ChannelFamily`](integration/Downstream/IntegralDemo/ChannelFamily.lean) 在同一目标中验证空族、单通道与固定扩展。它只导入下游自身的 `IntegralDemo.Model`。
+- [`IntegralDemo.Penalty`](integration/Downstream/IntegralDemo/Penalty.lean) 在原始单积分器上分别调用定理 4.1、推论 4.1 和单行裕度判据。
 
-这里验证本地路径依赖。要从 `v0.3.0` 标签安装并重放这五个模块，请参阅[下游示例配置](docs/LibraryUsage.md#downstream-examples)。
+这里验证本地路径依赖，共六个下游模块。正式标签 `v0.3.0` 对应前五个模块，参阅[下游示例配置](docs/LibraryUsage.md#downstream-examples)。
 
 ### 示例和回归测试
 
