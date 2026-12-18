@@ -2,13 +2,13 @@
 
 [第 4.1 节 · 罚权与高阶初值](#penalty) · [反例 58 · 推论](#penalty-58) · [反例 59 · 定理](#penalty-59)
 
-[第 4.2 节引言与第 4.2.1 节](Chapter4Coverage.md#first-order) · [反例 60 · 力与加速度](#units-60) · [反例 61 · 相对阶](#degree-61) · [反例 62 · 控制选择](#candidate-62) · [反例 63 · 变号点](#symmetric-63)
+[第 4.2 节引言与第 4.2.1 节](Chapter4Coverage.md#first-order) · [反例 60 · 力与加速度](#units-60) · [反例 61 · 相对阶](#degree-61) · [反例 62 · 控制选择](#candidate-62) · [反例 63 · 变号点](#symmetric-63) · [反例 69 · 候选折点](#candidate-kink-69) · [反例 70 · 共同输入与有限时间逃逸](#candidate-escape-70)
 
 [第 4.2.2 节 · 一般理论](Chapter4Coverage.md#high-order) · [反例 64 · 高阶裕度退化](#high-degree-64) · [反例 65 · 候选反馈与高阶交集](#high-candidate-65)
 
 [例 4.4 · 含阻力的 ACC](Chapter4Coverage.md#acc-example44) · [反例 66 · 速度上界与控制选择](#acc-candidate-66)
 
-[第 4.3 节 · 逐点与采样](Chapter4Coverage.md#acc-case) · [反例 67 · 输入下界符号](#acc-matrix-67) · [反例 68 · 采样最优与后继不可行](#acc-hold-68)
+[第 4.3 节 · 逐点与采样](Chapter4Coverage.md#acc-case) · [反例 67 · 输入下界符号](#acc-matrix-67) · [反例 68 · 采样最优与后继不可行](#acc-hold-68) · [反例 71 · 保守检查的必要性](#hold-conservative-71)
 
 [返回项目首页](../README.md) · [定理索引](TheoremIndex.md) · [按原书查进度](BookMap.md) · [第 3 章覆盖表](Chapter3Coverage.md) · [调用示例](LibraryUsage.md) · [定理入库标准](TheoremAdmission.md)
 
@@ -2632,6 +2632,98 @@ $$
 [精确截止时刻](../Tests/Counterexamples/ACCHold.lean#L143)是 $t_*=(u_*/M+c_dg)/51.2=88027987/1126400000\approx0.07815$ 秒。车距仍安全、当前力不再满足原行、没有任何力可满足原行，三件事可以分别发生。该例不主张出现碰撞，也没有假定整个高阶交集上存在有界输入的全域证书。
 
 **补充条件。** [保持段检查](../Examples/ACCSampled.lean#L27)对这个输入的任意速率参数均[拒绝](../Tests/Counterexamples/ACCHold.lean#L149)。它是充分条件，拒绝本身并不推出无解。反例的无解结论直接来自[精确裕度](../Tests/Counterexamples/ACCHold.lean#L102)。对照[表中初值的首步最优执行](../Tests/ACCFirstHold.lean#L41)及[另一控制器任意步可行的正例](../Tests/ACCSampled.lean#L124)，详见[采样核查](Chapter4Coverage.md#acc-holds)。
+
+<a id="candidate-kink-69"></a>
+
+## 反例 69 · 代数残差通过时，实际辅助行可以为负
+
+**问题。** 原书定义 4.3 与式 (4.14)–(4.15)。在原输出光滑、原 CBF 有效、输入系数不退化、两项增益均为 K 类时，能否仅凭直接依赖输入和残差非负，给代数辅助行赋予实际导数的含义？[完整反例](../Tests/Counterexamples/CandidateKink.lean#L152)给出否定答案。
+
+取 $\dot x=-u,\ U=[-1,1],\ b(x)=x$。令 $\alpha(s)=2s+\max(0,s-1)$，$\alpha_f(s)=s/2$。固定最大化输入 $\bar u=-1$ 得到 $B(x)=1+\alpha(x)$。它在 $x=1$ 处左右斜率为 2 和 3，故[不可微](../Tests/Counterexamples/CandidateKink.lean#L77)。此处 `fderiv` 按约定取零，其余点导数为 2 或 3，三者都不等于原输出的导数 1。因此残差[处处依赖输入](../Tests/Counterexamples/CandidateKink.lean#L87)，全空间上的 [`IsCandidateOn` 成立](../Tests/Counterexamples/CandidateKink.lean#L107)，[经典证书不成立](../Tests/Counterexamples/CandidateKink.lean#L110)。
+
+固定 $x(0)=1$、实际输入 $u=1$。在 $0\le t\le1$ 上，[实际解](../Tests/Counterexamples/CandidateKink.lean#L131)为 $x(t)=1-t$，于是 $B(x(t))=3-2t$。同一初值下有以下差异。
+
+| 取值方式 | 原行 | 辅助行 | 辅助行减原行 |
+| --- | ---: | ---: | ---: |
+| [代数计算](../Tests/Counterexamples/CandidateKink.lean#L113) | $1$ | $0+3/2=3/2$ | $1/2$ |
+| [沿解右导数](../Tests/Counterexamples/CandidateKink.lean#L145) | $1$ | $-2+3/2=-1/2$ | $-3/2$ |
+
+[代数约束接受该输入](../Tests/Counterexamples/CandidateKink.lean#L124)，但沿解的辅助不等式在初始时刻失败。表中最后一列由前两列相减。该例只否定缺少可微性时的沿解解释。此段上 $x(t)\ge0$ 且 $B(x(t))\ge1$，没有发生状态越界。[FEAS-010](TheoremIndex.md#feas-010) 和 [FEAS-011](TheoremIndex.md#feas-011) 已要求辅助障碍连续可微，本例不满足其前提。
+
+**修正与对照。** 应用[经典候选证书](Chapter4Coverage.md#classical-candidate)前先核验两个函数在相关点的环境可微性。[光滑正例](../Tests/ClassicalCandidate.lean#L51)取线性增益，验证导数为 $-1,-2$，原行与辅助行在区间右端同时达到零。
+
+<a id="candidate-escape-70"></a>
+
+## 反例 70 · 处处有共同输入，仍无整段可行解
+
+**来源及判定。** 原书第 39、41、42 页，定理 4.2、4.3 和式 (4.17)。[审查报告](第4章_可行性保证理论库只读审查报告_5d70dc5.pdf)第 13 页的候选现已通过 Lean 4 验证，登记为 [`Counterexamples.CandidateEscape.counterexample70`](../Tests/Counterexamples/CandidateEscape.lean#L185)。在同一初值和 $T=1/2$ 下，原始 OCP 可行，每个安全状态的增广 QP 都可行，式 (2.20) 和 (4.17) 却都没有整段可行解。
+
+### 固定问题数据
+
+取 $z=(x,y)$、$z(0)=(1,1)$、$U=[-1,1]$，经典解须覆盖闭区间 $[0,1/2]$。[二次运行代价和自由 CLF 松弛](../Tests/Counterexamples/CandidateEscape.lean#L26)不影响下述硬约束矛盾。记 $r_+=\max(r,0)$，令
+
+$$
+\dot x=-u,\qquad \dot y=64(x-1/4)_+(1-u)y^2.
+$$
+
+[系统](../Tests/Counterexamples/CandidateEscapeModel.lean#L38)的漂移和输入系数局部 Lipschitz。令 $X=\{x\ge0\}$，$b=x$，$\alpha=\alpha_u=\mathrm{id}$，$\alpha_f(s)=2s$。固定最大化输入 $-1$。原障碍和辅助障碍[均有 CBF 证书](../Tests/Counterexamples/CandidateEscapeModel.lean#L114)，且 [`CandidateConditions`](../Tests/Counterexamples/CandidateEscapeModel.lean#L135) 与 [P1-01 经典候选证书](../Tests/Counterexamples/CandidateEscapeModel.lean#L150)成立。
+
+| 函数 | 对应约束行 | 在 $X$ 取 $u=0$ |
+| --- | --- | --- |
+| $b=x$ | $H=x-u$ | $x\ge0$ |
+| $B=x+1$ | $H_F=2x+2-u$ | $2x+2\ge2$ |
+| $\psi=H_F-H=x+2$ | $H_\psi=x+2-u$ | $x+2\ge2$ |
+
+因此每个 $z\in X$ 都有[同一个合法输入](../Tests/Counterexamples/CandidateEscape.lean#L85)通过三行，增广点问题也可行。甚至在更大的辅助安全集 $\{x\ge-1\}$ 上，[常值反馈 $-1$](../Tests/Counterexamples/CandidateEscape.lean#L98) 也同时满足三行。这里不存在选不出局部 Lipschitz 共同反馈的困难。
+
+### 原始 OCP 和辅助控制均有实际解
+
+[辅助控制器及轨迹](../Tests/Counterexamples/CandidateEscapeAux.lean#L26)取
+
+$$
+\begin{aligned}
+u(t)&=\max(0,\min(1,4-4t)),\\
+x(t)&=1-t+2(t-3/4)_+^2-2(t-1)_+^2,\qquad y(t)=1 .
+\end{aligned}
+$$
+
+前 $3/4$ 时间内 $1-u=0$，之后 $x\le1/4$，故 $\dot y=0$。两处切换满足经典导数要求。[全半轴解](../Tests/Counterexamples/CandidateEscapeAux.lean#L112)始终有 $x\ge1/8$，从 $t=1$ 起停在 $(1/8,1)$。实际输入合法且满足辅助行、候选行，[初始时刻还通过原行](../Tests/Counterexamples/CandidateEscape.lean#L72)。在 $[0,1/2]$ 上[原行值为 $-t$](../Tests/Counterexamples/CandidateEscape.lean#L80)，故这条安全轨迹从正时间起不满足原行。仅凭此例仍不能排除其他输入。
+
+### 任意合法输入都不能全程执行原行
+
+反设存在覆盖 $[0,1/2]$ 的经典解，且实际输入全程满足 $u\le1$、$H\ge0$。
+
+1. 由 $\dot x=-u\ge-x$ 和 $x(0)=1$，[标量比较](../Tests/Counterexamples/CandidateEscapeBound.lean#L27)给出 $x(t)\ge e^{-t}\ge (1-t/2)^2\ge9/16$。因此 $64(x-1/4)_+\ge20$。
+2. 由 $1-u\ge0$ 得 $\dot y\ge0$，故 [$y(t)\ge1$](../Tests/Counterexamples/CandidateEscapeBound.lean#L46)，可以对倒数求导。
+3. 由 $(1/y)'=-64(x-1/4)_+(1-u)\le-20(1+\dot x)$，对 $1-20(t+x(t)-1)-1/y(t)$ 作[区间比较](../Tests/Counterexamples/CandidateEscapeBound.lean#L59)。在终点得到
+
+$$
+0<\frac1{y(1/2)}
+\le 1-20\left(x(1/2)-\frac12\right)
+\le 1-20\left(\frac9{16}-\frac12\right)=-\frac14 .
+$$
+
+矛盾。这里直接用下界 20，较报告中放宽到 16 的估计更强。[不可行性证明](../Tests/Counterexamples/CandidateEscape.lean#L118)对所有合法输入、所有松弛量成立。由于 $H_\psi=H+2$，本例的附加行[完全冗余](../Tests/Counterexamples/CandidateEscape.lean#L107)，删去它也无法恢复式 (2.20) 的可行性。
+
+### 逃逸时刻与可用的补充条件
+
+[零输入轨迹](../Tests/Counterexamples/CandidateEscape.lean#L155)为 $x=1,\ y=(1-48t)^{-1}$。当 $t\uparrow1/48$ 时，$y$ [趋于正无穷](../Tests/Counterexamples/CandidateEscapeBound.lean#L104)。这是零输入的逃逸时刻，不能将其当作所有控制的统一截止时刻。固定其他问题数据，只缩短时域，则[任意 $0<T<1/48$](../Tests/Counterexamples/CandidateEscape.lean#L175) 都能用零输入构造式 (4.17) 的可行解，尽管该反馈[不前向完备](../Tests/Counterexamples/CandidateEscape.lean#L165)。
+
+[反例七](../Tests/Counterexamples/FiniteEscape.lean)已展示原 CBF 与完整解之间的区别。[反例 62](#candidate-62)检验特定控制的后果。本例进一步保留辅助 CBF、经典候选、全时域辅助解和共同反馈，并排除给定时域内的**所有**原行轨迹。因此，从逐点可行推到整段可行仍需解存在性依据。具体修正与正例见[覆盖表](Chapter4Coverage.md#realized-input)及[独立下游](LibraryUsage.md#realized-input)。
+
+<a id="hold-conservative-71"></a>
+
+## 反例 71 · 最优保持全段安全，保守检查仍会拒绝
+
+**被否定的推断。** 如果一个最优力保持后全段安全、原有硬行全程成立且终点仍可解，则总能找到速率界 $d$ 使 [`HoldCheck`](../Examples/ACCSampled.lean#L27) 通过。[`Counterexamples.ACCHoldConservative.counterexample71`](../Tests/Counterexamples/ACCHoldConservative.lean#L130)给出相反的实例。
+
+**数据。** 采用[表 4.1 的物理参数](../Examples/ACCTable.lean#L16)和增益 $(1,2)$，自选起点 $(19.776,100)$。车速恰为候选速度上界，前车速度 $13.89$。保持 $u=F_r(19.776)=196.752544$ N，取 $\delta=10(24-19.776)^2$。
+
+1. [实际解](../Tests/Counterexamples/ACCHoldConservative.lean#L69)为 $v(t)=19.776$、$z(t)=100-5.886t$，$0\le t\le0.1$。终点车距为 $99.4114$ m。整个闭段上两层距离条件和物理硬行成立，候选值为零，候选导数行取等号。
+2. [最优性](../Tests/Counterexamples/ACCHoldConservative.lean#L97)来自候选行只允许非正加速度。当前速度低于目标，制动只会提高松弛下界。零加速度和最小松弛在每个时刻都取得最小值，正罚权给出[唯一性](../Tests/Counterexamples/ACCHoldConservative.lean#L122)。
+3. [严格性引理](../Tests/Counterexamples/ACCHoldConservative.lean#L28)证明，对任意正增益和正时长，检查通过就要求起点的两条导数行均有严格余量。即使加速度为零，也要求 $d>0$，因而用 $v+d\Delta$ 估算相对速度会严格收紧候选行。起点的等号排除了[所有实数 $d$](../Tests/Counterexamples/ACCHoldConservative.lean#L126)。
+
+**结论范围。** 检查仍是充分条件。拒绝时既可能像[反例 68](#acc-hold-68)一样失去可行性，也可能像本例一样保留唯一最优解。[对照测试](../Tests/ACCOptimalExecution.lean#L71)还验证两例均未从表中初态出发。五组增益的[多步证明](Chapter4Coverage.md#optimal-holds)直接跟踪状态和重新求解的裕度，无需每步通过该检查。
 
 ## 更新规则
 

@@ -149,4 +149,28 @@ theorem IsHeldExecution.solution_hold (hx : IsHeldExecution τ S u x) (n : ℕ) 
   have hd := (hx.execution.solution_stitch n).mono Ico_subset_Icc_self t ht
   simpa only [ControlAffineSystem.closedLoop, τ.hold_eq u ht] using hd
 
+/-- Construct one joined execution by repeatedly selecting a decision and
+an actual solution on the current clock interval. Only the projected input
+is held. The operating domain must contain the successor at each step.
+Coverage beyond a finite accumulation time is a separate question. -/
+theorem exists_heldExecution_of_step {D : Type*} {X : Set E} {z : E}
+    (τ : Schedule) (S : ControlAffineSystem E U) (force : D → U)
+    (select : ℕ → E → D → Prop) (hz : z ∈ X)
+    (step : ∀ n, ∀ y ∈ X, ∃ d r, select n y d ∧ force d ∈ S.inputs ∧
+      r (τ.tick n) = y ∧ IsSolutionOn (S.closedLoop fun _ ↦ force d) r
+        (Icc (τ.tick n) (τ.tick (n + 1))) ∧ r (τ.tick (n + 1)) ∈ X) :
+    ∃ (d : ℕ → D) (r : ℕ → ℝ → E), r 0 (τ.tick 0) = z ∧
+      IsHeldExecution τ S (fun n ↦ force (d n)) r ∧
+      ∀ n, r n (τ.tick n) ∈ X ∧ select n (r n (τ.tick n)) (d n) := by
+  choose dec path h using fun n (y : X) ↦ step n y y.property
+  let next (n : ℕ) (y : X) : X := ⟨path n y (τ.tick (n + 1)), (h n y).2.2.2.2⟩
+  let states (n : ℕ) : X := Nat.rec (motive := fun _ ↦ X) ⟨z, hz⟩ next n
+  have start (n) := (h n (states n)).2.2.1
+  refine ⟨fun n ↦ dec n (states n), fun n ↦ path n (states n), start 0,
+    ⟨fun n ↦ (h n (states n)).2.1, fun n ↦ (h n (states n)).2.2.2.1,
+      fun n ↦ (start (n + 1)).symm⟩, fun n ↦ ?_⟩
+  dsimp only
+  rw [start n]
+  exact ⟨(states n).property, (h n (states n)).1⟩
+
 end SafeAutonomyCBF.SampledData

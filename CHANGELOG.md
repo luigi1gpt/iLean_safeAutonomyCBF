@@ -1,8 +1,26 @@
 # 版本记录
 
-## 开发中 · 第 4.3 节 ACC 可行性案例
+## 开发中 · 第 4 章 P1 联合验收
 
-稳定版本 `v0.3.0`，开发基线 `edc824c`。[第 4 章路线](docs/BookMap.md#step-9)完成 3/3 项，整章审查另行安排。新增 1 个专题模块、5 条公开定理与引理（OPT-016–020）及 2 个编号反例，开发版共 101 个专题模块、483 条公开定理与引理和 68 个编号反例。版本、工具链和既有声明不变。
+- 从 `836dd73` 起合并验收 [P1-01 至 P1-03](docs/Chapter4Remediation.md#p1)。保留经典候选和整段可行性接口，新增 [SD-029](docs/TheoremIndex.md#sd-029)，从逐段解和后继留域构造完整采样执行。[独立下游](integration/Downstream/IntegralDemo/Held.lean#L145)验证随状态变化的决策和拼接安全性。
+- 证明表 4.1 初态、含候选行的物理 QP 在[五组增益](Tests/ACCOptimalExecution.lean#L63)下逐步求解可无限继续、采样间安全且可重新求解，覆盖第 300、600 步及所有中间时刻。独立登记[反例 71](docs/Assumptions.md#hold-conservative-71)，说明 `HoldCheck` 的保守性。
+- 开发版累计 101 个专题模块、492 条公开定理与引理、71 个编号反例。第 4 章整改 3/15，P1 完成 3/3。项目版本和工具链保持不变。
+
+## 开发中 · 第 4 章 P1-02
+
+- 从报告检查点 `836dd73` 继续，保留 P1-01。新增 [`IsFeasibleWithRow`](ILeanSafeAutonomyCBF/Synthesis/FeasibilityQP.lean#L186) 和 [FEAS-063–066](docs/Chapter4Coverage.md#realized-input)，覆盖删行、整段解的充要条件、安全域上的冗余行判据与前向完备共同反馈的充分条件。
+- 独立登记[反例 70](docs/Assumptions.md#candidate-escape-70)。同一初值和时域下，逐点联合可行且存在全时域辅助解，所有满足原行的合法输入却都无法产生覆盖 $[0,1/2]$ 的经典解。另验证[零输入的有限时间逃逸](Tests/Counterexamples/CandidateEscapeBound.lean#L104)和[缩短时域的正例](Tests/Counterexamples/CandidateEscape.lean#L175)。
+- [独立下游](integration/Downstream/IntegralDemo/Feasibility.lean#L232)直接调用 FEAS-022、023 和四条新增定理。开发版含 101 个专题模块、491 条公开定理与引理、70 个编号反例。项目版本、工具链与依赖保持不变。
+
+## 开发记录 · 第 4 章初审及 P1-01
+
+- [初审报告](docs/第4章_可行性保证理论库只读审查报告_5d70dc5.pdf)基于 `5d70dc5`。[PR #33](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/pull/33) 仅归档报告，合并至 `836dd73`。[分支、合并请求和主分支检查](docs/Chapter4Remediation.md#checkpoint)全部通过。
+- [P1-01](docs/Chapter4Remediation.md#p1-01) 保留 `IsCandidateOn` 的代数语义，增加 `IsClassicalCandidateOn`。新增[四条定理 FEAS-059–062](docs/Chapter4Coverage.md#classical-candidate)，涵盖证书构造、沿解求导、两级安全及残差行判据。
+- 验证[反例 69](docs/Assumptions.md#candidate-kink-69)、[光滑直接候选](Tests/ClassicalCandidate.lean)与[独立下游状态候选](integration/Downstream/IntegralDemo/Feasibility.lean#L113)。开发版含 101 个专题模块、487 条公开定理与引理和 69 个编号反例。稳定版本及工具链不变。
+
+## 开发记录 · 第 4.3 节 ACC 可行性案例
+
+稳定版本 `v0.3.0`，开发基线 `edc824c`。[第 4 章路线](docs/BookMap.md#step-9)完成 3/3 项，该阶段先完成分节验收。新增 1 个专题模块、5 条公开定理与引理（OPT-016–020）及 2 个编号反例，开发版共 101 个专题模块、483 条公开定理与引理和 68 个编号反例。版本、工具链和既有声明不变。
 
 - [式 (4.36)](docs/Chapter4Coverage.md#acc-matrix)区分印刷版和物理版，核对固定状态下的目标及最优决策。[反例 67](docs/Assumptions.md#acc-matrix-67)证明两种输入矩阵的可行性不同。
 - [`Optimization.RelaxedInterval`](ILeanSafeAutonomyCBF/Optimization/RelaxedInterval.lean)经总入口导出，覆盖非零松弛下的区间 QP。新增[独立下游示例](integration/Downstream/IntegralDemo/RelaxedInterval.lean)。

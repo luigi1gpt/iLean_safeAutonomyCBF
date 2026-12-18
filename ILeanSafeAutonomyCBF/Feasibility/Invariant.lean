@@ -3,7 +3,7 @@ module
 public import ILeanSafeAutonomyCBF.Feasibility.Barrier
 public import ILeanSafeAutonomyCBF.Constraints.ConflictFree
 public import ILeanSafeAutonomyCBF.CBF.Interval
-
+import Mathlib.Analysis.Calculus.Deriv.Comp
 set_option linter.style.header false
 
 /-!
@@ -94,5 +94,48 @@ theorem feasible_on_of_residual (hc : S.IsFeasibilityCorner b X lo)
   exact (hc.feasible_iff (hX t ht)).mp
     (safeInputs_nonempty_on_of_feasibilityBarrier hc hy hX hi hs hn
       (fun s h ↦ cbfValue_feasibilityBarrier_nonneg (hk s h) (hr s h)) t ht)
+
+namespace IsClassicalCandidateOn
+
+variable {φ : E → U → ℝ} {t : ℝ}
+
+/-- Both classical derivatives in (4.14) along the same actual solution.
+The input is evaluated at t. At endpoints the derivatives are one-sided. -/
+theorem along (h : S.IsClassicalCandidateOn b α lo αf X φ)
+    (hy : IsSolutionOn (S.closedLoop k) y (Icc a c))
+    (hx : y t ∈ X) (ht : t ∈ Icc a c) :
+    HasDerivWithinAt (b ∘ y)
+      (S.cbfValue b α (y t) (k (t, y t)) - α (b (y t))) (Icc a c) t ∧
+    HasDerivWithinAt (S.feasibilityBarrier b α lo ∘ y)
+      (S.cbfValue b α (y t) (k (t, y t)) + φ (y t) (k (t, y t)) -
+        αf (S.feasibilityBarrier b α lo (y t))) (Icc a c) t := by
+  have hb := (h.output _ hx).hasFDerivAt.comp_hasDerivWithinAt t (hy t ht)
+  have hf := (h.barrier _ hx).hasFDerivAt.comp_hasDerivWithinAt t (hy t ht)
+  rw [h.algebraic.1 _ hx, feasibilityResidual, add_sub_cancel]
+  simp only [cbfValue, add_sub_cancel_right, lieF, lieG, ContinuousLinearMap.comp_apply,
+    closedLoop, map_add] at hb hf ⊢
+  exact ⟨hb, hf⟩
+
+/-- Enforcing (4.7) and a nonnegative residual along a given path preserves
+both levels. A legal reference input then witnesses feasibility at each state.
+It need not maximize the row, and the actual input need not equal it. -/
+theorem safe_on (h : S.IsClassicalCandidateOn b α lo αf X φ)
+    (hy : IsSolutionOn (S.closedLoop k) y (Icc a c)) (hX : ∀ t ∈ Icc a c, y t ∈ X)
+    (hlo : lo ∈ S.inputs) (hib : 0 ≤ b (y a))
+    (hiB : 0 ≤ S.feasibilityBarrier b α lo (y a))
+    (hn : ∀ r : ℝ, r < 0 → α r ≤ 0) (hnf : ∀ r : ℝ, r < 0 → αf r ≤ 0)
+    (hk : ∀ t ∈ Icc a c, 0 ≤ S.cbfValue b α (y t) (k (t, y t)))
+    (hr : ∀ t ∈ Icc a c, 0 ≤ φ (y t) (k (t, y t))) :
+    ∀ t ∈ Icc a c, 0 ≤ b (y t) ∧ 0 ≤ S.feasibilityBarrier b α lo (y t) ∧
+      lo ∈ S.safeInputs b α (y t) := by
+  have hb := nonneg_of_deriv_nonneg_of_neg_on (y := b ∘ y) hib
+    (fun t ht ↦ (h.along hy (hX t ht) ht).1)
+    (fun t ht hneg ↦ sub_nonneg.mpr ((hn _ hneg).trans (hk t ht)))
+  have hf := nonneg_of_deriv_nonneg_of_neg_on (y := S.feasibilityBarrier b α lo ∘ y) hiB
+    (fun t ht ↦ (h.along hy (hX t ht) ht).2)
+    (fun t ht hneg ↦ sub_nonneg.mpr ((hnf _ hneg).trans (add_nonneg (hk t ht) (hr t ht))))
+  exact fun t ht ↦ ⟨hb t ht, hf t ht, hlo, hf t ht⟩
+
+end IsClassicalCandidateOn
 
 end SafeAutonomyCBF.ControlAffineSystem

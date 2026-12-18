@@ -2,13 +2,13 @@
 
 [项目首页](../README.md) · [路线 9](BookMap.md#step-9) · [定理索引](TheoremIndex.md) · [假设与反例](Assumptions.md#penalty-58) · [调用方法](LibraryUsage.md#penalty)
 
-[第 4.1 节 · 罚函数方法](#penalty) · [第 4.2 节引言与第 4.2.1 节](#first-order) · [定理 4.2](#barrier) · [定理 4.3](#candidate) · [反例 60–63](Assumptions.md#units-60)
+[第 4.1 节 · 罚函数方法](#penalty) · [第 4.2 节引言与第 4.2.1 节](#first-order) · [定理 4.2](#barrier) · [定理 4.3](#candidate) · [反例 60–63](Assumptions.md#units-60) · [经典候选与反例 69](#classical-candidate) · [整段解与反例 70](#realized-input)
 
 [第 4.2.2 节一般理论](#high-order) · [反例 64](#high-degree) · [定理 4.4–4.5 与反例 65](#high-control) · [式 (4.27)](#high-ocp) · [注 4.1](#high-family)
 
 [例 4.4 与式 (4.28)–(4.35)](#acc-example44) · [保守辅助障碍与共同控制](#acc-comparison) · [反例 66 与正例](#acc-evidence)
 
-[第 4.3 节](#acc-case) · [矩阵与反例 67](#acc-matrix) · [逐点最优性](#acc-optimum) · [式 (4.37)](#acc-target) · [式 (4.38)](#acc-stop) · [采样与反例 68](#acc-holds) · [图表](#acc-figures)
+[第 4.3 节](#acc-case) · [矩阵与反例 67](#acc-matrix) · [逐点最优性](#acc-optimum) · [式 (4.37)](#acc-target) · [式 (4.38)](#acc-stop) · [采样与反例 68](#acc-holds) · [最优多步执行与反例 71](#optimal-holds) · [图表](#acc-figures)
 
 <a id="penalty"></a>
 
@@ -188,7 +188,7 @@ $$
 
 ### 定义 4.3 与定理 4.3 · 残差、共同输入与控制器
 
-按式 (4.14) [定义残差](../ILeanSafeAutonomyCBF/Feasibility/Barrier.lean#L37) $\varphi=H_F-H_b$。原书把直接输入依赖称为零阶。Lean 要求在域内每一点存在两个环境输入使残差不同，等价于 $L_gb_F\ne L_gb$，见 [FEAS-008](TheoremIndex.md#feas-008)。若为纯状态函数，则单独要求一阶相对阶。常值残差落在两个分支之外。[反例 61](Assumptions.md#degree-61)还说明不能从 $b$ 的相对阶直接推得 $b_F$ 的相对阶。
+按式 (4.14) [定义残差](../ILeanSafeAutonomyCBF/Feasibility/Barrier.lean#L37) $\varphi=H_F-H_b$。这里的 `IsCandidateOn` 检查代数关系。实际沿解导数还要核查[两项可微性](#classical-candidate)。原书把直接输入依赖称为零阶。Lean 要求在域内每一点存在两个环境输入使残差不同，等价于 $L_gb_F\ne L_gb$，见 [FEAS-008](TheoremIndex.md#feas-008)。若为纯状态函数，则单独要求一阶相对阶。常值残差落在两个分支之外。[反例 61](Assumptions.md#degree-61)还说明不能从 $b$ 的相对阶直接推得 $b_F$ 的相对阶。
 
 令 $\alpha(s)=ks$，$d(x)=L_g b(x)\bar u$。在所需导数存在时，[FEAS-009](TheoremIndex.md#feas-009) 给出
 
@@ -200,7 +200,7 @@ $$
 定义 4.3 后的简式对应 $k=1$。换用一般斜率而直接套用简式会漏掉链式法则中的项，[斜率为 2 的检验](../Tests/Counterexamples/BarrierDegree.lean#L140)给出简式值 2、实际值 0。
 
 * **式 (4.15)**　对同一实际输入，$H_b\ge0$ 且 $\varphi\ge0$ 即有 $H_F\ge0$，[FEAS-007](TheoremIndex.md#feas-007)。再用区间比较得到[沿解保持 FEAS-011](TheoremIndex.md#feas-011)。
-* **式 (4.16)**　令 $\varphi(x,u)=\psi(x)$ 且 $U_s=\{u:H_\psi(x,u)\ge0\}$。[候选条件](../ILeanSafeAutonomyCBF/Feasibility/Candidate.lean#L48)包括残差恒等式、独立的一阶相对阶、$L_f\psi\ge0$、$L_g\psi=\gamma L_gb,\ \gamma>0$ 和 $0\in U$，故有[定义 4.3 的证书 FEAS-013](TheoremIndex.md#feas-013)。即便动力学和原输出皆为线性，给定增益仍可能产生[负比例](../Tests/FeasibilityQP.lean#L210)。
+* **式 (4.16)**　令 $\varphi(x,u)=\psi(x)$ 且 $U_s=\{u:H_\psi(x,u)\ge0\}$。[候选条件](../ILeanSafeAutonomyCBF/Feasibility/Candidate.lean#L48)包括残差恒等式、独立的一阶相对阶、$L_f\psi\ge0$、$L_g\psi=\gamma L_gb,\ \gamma>0$ 和 $0\in U$，故有[定义 4.3 的代数证书 FEAS-013](TheoremIndex.md#feas-013)。即便动力学和原输出皆为线性，给定增益仍可能产生[负比例](../Tests/FeasibilityQP.lean#L210)。
 
 **共同输入。** 当 $\psi\ge0$ 且候选增益为 K 类时，零输入在 $U_s$ 中。如果零也通过原行即可用零。否则任何通过原行的输入必须贡献正的控制项，正比例关系保证它也通过候选行。[FEAS-012](TheoremIndex.md#feas-012) 证明这一步。若还有 $b_F\ge0$，原行有合法见证，故存在一个输入满足 $U,K,U_s,K_F$ 的全部要求 [FEAS-014](TheoremIndex.md#feas-014)。
 
@@ -213,6 +213,32 @@ $$
 1. 给定解上实际选择 $U\cap K\cap U_s$ 中的输入。利用两个合格初值、输出正则性和负半轴增益符号，先保持 $\psi\ge0$，再由 $H_F=H_b+\psi$ 保持 $b_F\ge0$，见 [FEAS-015](TheoremIndex.md#feas-015)。
 2. 对统一极值输入 $\bar u$，若相应解存在且留域，可从两个非负初值直接构造控制。[FEAS-016](TheoremIndex.md#feas-016) 使用 $L_gb\,\bar u\ge L_gb\,0=0$ 推出 $\dot\psi\ge0$。此时 $\dot b_F+\alpha_f(b_F)=b_F+\psi$，故在 $b_F<0$ 处有 $\dot b_F\ge b_F$。对 $e^{-t}b_F$ 作区间比较即得 $b_F\ge0$。这里要求 $b_F$ 在域内可微、$\alpha_f$ 在负半轴非正、$\alpha_u$ 在非负半轴为 K 类。无需事先假设该输入全程满足原行。[同模型取 $u=-1$](../Tests/Candidate.lean#L69)可同时满足三行。
 
+<a id="classical-candidate"></a>
+
+### P1-01 · 式 (4.14) 的经典导数何时成立
+
+原书印刷第 40–41 页，PDF 第 56–57 页。[审查报告](第4章_可行性保证理论库只读审查报告_5d70dc5.pdf)第 12 页指出，检查残差随输入变化不足以说明两条 Lie 导数都来自经典微分。记固定参考输入为 $\bar u$，$B=b_F=H_b(\cdot,\bar u)$。
+
+[`IsClassicalCandidateOn`](../ILeanSafeAutonomyCBF/Feasibility/Barrier.lean#L105) 包含原有 [`IsCandidateOn`](../ILeanSafeAutonomyCBF/Feasibility/Barrier.lean#L43)，并要求在 $X$ 的每一点，$b$ 和 $B$ 都在环境空间可微。边界也按这一要求核验。可以直接给出两项证明，也可以使用下表第一条充分条件。
+
+| 编号 | 从假设到可用结论 |
+| --- | --- |
+| [FEAS-059](TheoremIndex.md#feas-059) | 验证 $b,L_fb,L_gb\,\bar u$ 在相应点可微、$\alpha$ 在实际输出值可微，即可构造经典证书。 |
+| [FEAS-060](TheoremIndex.md#feas-060) | 对给定闭环解 $y$，在 $y(t)\in X$ 处令 $u=k(t,y(t))$。区间内导数满足下列两式，不对 $k$ 求导。 |
+| [FEAS-061](TheoremIndex.md#feas-061) | 给定留域解、两个非负初值、两增益在负半轴非正、$\bar u\in U$，且实际输入全程有 $H_b,\varphi\ge0$。由两次比较得 $b,B\ge0$，从而 $\bar u$ 始终可作原行可行见证。 |
+| [FEAS-062](TheoremIndex.md#feas-062) | 若 $a<c$，实际控制通过 `residualRow` 当且仅当下列第二行左端不小于第一行左端。两端点取区间内的单侧导数。 |
+
+$$
+\begin{aligned}
+(b\circ y)'(t)+\alpha(b(y(t))) &= H_b(y(t),u),\\
+(B\circ y)'(t)+\alpha_f(B(y(t))) &= H_b(y(t),u)+\varphi(y(t),u).
+\end{aligned}
+$$
+
+残差非负只比较两行的大小。要推出实际输入合法还须验证 $u\in U$，若用残差判据保证辅助行非负，还需给出原行非负的证明。状态分支仍单独核查式 (4.16) 中 $\psi$ 的 CBF 行。对给定轨迹的结论不提供整段解存在性。
+
+[光滑正例](../Tests/ClassicalCandidate.lean#L28)用 $\alpha(s)=2s,\ \alpha_f(s)=s$，在 $y(t)=1-t$、$0\le t\le1/2$ 上两行均为 $1-2t$。[反例 69](Assumptions.md#candidate-kink-69)用带折点的 K 类增益得到代数辅助行 $3/2$、沿解辅助行 $-1/2$。[下游状态候选](LibraryUsage.md#classical-candidate)在另一个系统上调用四条结果。[整改清单](Chapter4Remediation.md#p1-01)记录验收边界。
+
 <a id="augmented"></a>
 
 ### 式 (4.17) · 增广轨迹与点问题
@@ -223,6 +249,34 @@ $$
 
 * [直接分支](../Tests/FeasibilityQP.lean#L132)取 $\dot x=u,\ U=[-1,0],\ b=x,\ \alpha(s)=2s,\ \alpha_f=\mathrm{id}$。额外行恰为 $u\ge0$。初值和目标均为零时，恒零状态、输入与松弛量[取得全局最小值零](../Tests/FeasibilityQP.lean#L145)。
 * [状态分支 FEAS-023](TheoremIndex.md#feas-023) 对固定顶点解构造松弛函数，得到满足式 (4.17) 全部约束的轨迹，见[初值为 1 的调用](../Tests/FeasibilityQP.lean#L110)。一般情形未断言最优解存在、唯一或具备反馈正则性。
+
+<a id="realized-input"></a>
+
+### P1-02 · 从共同输入到式 (4.17) 的整段可行轨迹
+
+**判定。** 原书第 39、41、42 页（PDF 第 55、57、58 页）。定理 4.2 的可行域保持和定理 4.3 的共同输入构造各有实际用途。若把初始可行、逐点无冲突和辅助控制有解直接提升为“从同一初值存在满足所有约束的整段轨迹”，[反例 70](Assumptions.md#candidate-escape-70)排除了这个推论。现有条件版 FEAS-022、023 仍成立。
+
+令 $J_R(z)$ 为输入界、原行与附加仿射行 $R$ 的交集。`pointwiseWithRow` 在 $z$ 处可行只要求 $J_R(z)\ne\varnothing$。新增 [`D.IsFeasibleWithRow R`](../ILeanSafeAutonomyCBF/Synthesis/FeasibilityQP.lean#L186) 要求存在同一组状态、控制及松弛轨迹。消去自由的 CLF 松弛后，准确条件为
+
+$$
+\exists k,z(\cdot),\quad z(0)=z_0,\qquad
+\forall t\in[0,T],\quad
+\dot z(t)=f(z(t))+g(z(t))k(t,z(t)),\qquad
+k(t,z(t))\in J_R(z(t)).
+$$
+
+这里的 $k$ 可以只依赖时间。等价式只规定轨迹上的值，没有推导闭环正则性。对于每个状态分别选到合法输入，甚至选出局部 Lipschitz 共同反馈，也没有证明解能延续到 $T$。
+
+| 公开结果 | 可以得到的结论 | 证据 |
+| --- | --- | --- |
+| [FEAS-063](TheoremIndex.md#feas-063) | 式 (4.17) 可行蕴含式 (2.20) 可行，保留原轨迹和松弛量。 | [直接删行](../integration/Downstream/IntegralDemo/Feasibility.lean#L261) |
+| [FEAS-064](TheoremIndex.md#feas-064) | 上述整段解条件是必要且充分的。固定实际输入后，松弛量可以直接取 CLF 行值。 | [短时域构造](../Tests/Counterexamples/CandidateEscape.lean#L175)与[下游提取](../integration/Downstream/IntegralDemo/Feasibility.lean#L271) |
+| [FEAS-065](TheoremIndex.md#feas-065) | 初始安全、增益在负半轴非正，且原行合法输入在安全集内都满足附加行时，两个轨迹问题可行性等价。 | [两者均无解](../Tests/Counterexamples/CandidateEscape.lean#L107)与[两者均可行](../integration/Downstream/IntegralDemo/Feasibility.lean#L265) |
+| [FEAS-066](TheoremIndex.md#feas-066) | 辅助障碍有 CBF 证书，初值合格。若闭环前向完备，局部 Lipschitz 反馈在辅助安全集内对所有非负时间同时满足输入界、辅助行、原行及附加行，则式 (4.17) 可行。 | [单积分器共同反馈](../integration/Downstream/IntegralDemo/Feasibility.lean#L252) |
+
+**补充条件的强弱。** 对 (2.20)，[FEAS-022](TheoremIndex.md#feas-022) 用辅助 CBF 保证已构造的解留在反馈的适用域，前向完备性提供解。对 (4.17)，[FEAS-023](TheoremIndex.md#feas-023) 允许直接给出留域的顶点控制解，再用候选条件和初值条件推得各行。它只要求给定初值和时域。两条路线在[独立下游](LibraryUsage.md#realized-input)上均已实际调用。
+
+[反例 70 的共同反馈](../Tests/Counterexamples/CandidateEscape.lean#L135)不可能同时具有所需的前向完备性，[相应顶点控制](../Tests/Counterexamples/CandidateEscape.lean#L145)也不存在满足假设的整段留域解。换成零输入并缩短时域，FEAS-064 仍能给出正例。上述结果涉及约束可行性，不涉及最小值取得、积分代价或最优反馈的连续性。
 
 <a id="sign"></a>
 
@@ -445,7 +499,7 @@ $$
 | 8 · 增益和目标 | (4.37) | [兼容、有限时间触达、长期极限](#acc-target)。 |
 | 9 · 制动距离 | (4.38) 和第 52 页 | [等速退化、单行和联合可行性](#acc-stop)。 |
 | 10 · 零阶保持 | 第 48–49 页 | [实际保持段、非阻塞、后继可行、反例 68](#acc-holds)。 |
-| 11 · 案例核查 | 图 4.5–4.8 | [初值、增益、最优首步及比较范围](#acc-figures)。 |
+| 11 · 案例核查 | 图 4.5–4.8 | [初值、增益、最优首步及比较范围](#acc-figures)。[整改后补证完整最优执行](#optimal-holds)。 |
 | 12 · 入库 | 项目验收 | [主库索引、全量审查和独立下游](#acc-acceptance)。 |
 
 <a id="acc-matrix"></a>
@@ -529,6 +583,33 @@ $$
 * **正例。** 表中初态、$p_1,p_2>0$ 且 $p_1+p_2\ge1$ 时，[唯一首步最优解](../Tests/ACCQP.lean#L65)为 $(6474.6,852387/275)$，以 $d=4$ [验证 0.1 秒的真实解及后继唯一最优解的存在](../Tests/ACCFirstHold.lean#L41)。这也给出[单初态域的一步定义 4.1](../Tests/ACCFirstHold.lean#L68)。另取 $(1,2)$ 和 $u=39.1$ N，得到 $v=6,z=100+7.89t$。在 $v=6,z\ge100$ 域内该非最优策略[非阻塞且留域](../Tests/ACCSampled.lean#L78)，有[任意步可行](../Tests/ACCSampled.lean#L124)及[全时域安全](../Tests/ACCSampled.lean#L152)。
 * **反例 68。** 对自选初态 $(14.69,10.2)$ 和增益 $(8,8)$，[当前唯一最优解](Assumptions.md#acc-hold-68)在保持期间始终满足候选行，原物理 QP 却在约 0.07815 秒后失去可行性。故须额外证明后继性质。上述充分条件并非唯一的修正方法。
 
+<a id="optimal-holds"></a>
+
+### P1-03 · 从逐点最优到整条采样执行
+
+**结论。** 固定[表 4.1](../Examples/ACCTable.lean#L16)的数据、初态 $(6,100)$、采样周期 $0.1$ 秒、目标速度 $24$、跟踪增益 $10$、松弛罚权 $1$。取[修正力界并包含候选行的物理 QP](../Examples/ACCOptimalForce.lean#L23)，每次在实际状态重新求最优对 $(u,\delta)$，仅保持力 $u$。对 $1/2\le p=p_1\le4$、$1\le q=p_2\le4$，存在这样的无限采样执行。任意这样的执行在每个采样点都可继续，在任意 $t\ge0$ 保持车距与高阶安全，且若此时重新求解，QP 有唯一最优决策。
+
+[反例 71](Assumptions.md#hold-conservative-71)说明，即使保持力全程最优，速率包络也可能拒绝它。因此证明从实际恒力微分方程出发。记 $s=p+q$、$w=v_p-v$、$b=z-10$、$\psi=w+pb$、$D=3.924$、$r(v)=F_r(v)/M$。用 $\varphi=D+(pq/s)w$ 表示候选值，用 $B=D+r(v)+sw+pqb$ 表示施加最大制动力时高阶行的裕度。
+
+[运行域](../Examples/ACCOptimalExecution.lean#L35)要求 $6\le v<24$ 且 $b,\psi,\varphi,B$ 均非负。初态满足这些条件。由 $\varphi\ge0$ 得到候选速度界，此时 $B\ge0$ 恰能保证两条硬行与力界有公共输入。正罚权再给出[完整决策的唯一最优性](../Examples/ACCOptimalExecution.lean#L67)。
+
+1. **最优力。** 令 $a=u/M-r(v)$，下标 $0$ 表示本段起点。由物理力界有 $|a_0|<5$。[最优性](../Examples/ACCOptimalForce.lean#L46)给出 $a_0\le5(24-v_0)$，且 $v_0\le v_p$ 时 $a_0\ge0$。后一个条件在制动时提供了阻力下界。
+2. **恒力流。** 在 $0\le\tau\le0.1$ 内，先由粗速度界确保运动分支有效，再用 $a'=-r'(v)a$ 与 $0\le r'(v)\le0.011$。[加速度估计](../Examples/ACCOptimalFlow.lean#L103)为加速时 $0\le a\le a_0$，制动时 $a_0\le a\le0.9989a_0$。由此及采样点的候选行得[速度与候选值保持](../Examples/ACCOptimalSpeed.lean#L27)，并有 $24-v(\tau)\ge(24-v_0)/2$。
+3. **两层安全。** 初始高阶行给出 $\psi'_0\ge-4\psi_0$，且 $a_0\le8\psi_0$。代入 $\psi''=-(p-r')a$ 得 $\psi''\ge-32\psi_0$。两次比较得到[全段下界](../Examples/ACCOptimalLevels.lean#L62) $\psi(\tau)\ge(1-4\tau-16\tau^2)\psi_0\ge0.44\psi_0$。由 $b'=\psi-pb$ 推出 $z\ge10$。
+4. **重新求解。** $B'=-(s-r')a+pqw$，且 $pqw\ge-sD$。加速或匀速时取 $c=s$，制动时取 $c=(s-0.011)\cdot0.9989$。记 $r_0=r(v_0)$。采样点高阶行和物理力界给出 $B_0\ge D+r_0+a_0\ge0$。由[裕度估计](../Examples/ACCOptimalMargin.lean#L119)得到
+
+$$
+B(\tau)\ \ge\ (1-c\tau)(D+r_0+a_0)+\tau\big[c(D+r_0)-sD\big]\ \ge\ 0.
+$$
+
+这里 $c\le s\le8$，制动时 $v_0>v_p$，因而 $r_0\ge0.071$。配合 $s\ge1.5$ 可保证方括号非负。这个下界允许下一步更换控制力，无需假设旧力在整段继续满足两条导数行。
+
+**闭合递推。** [单段定理](../Examples/ACCOptimalExecution.lean#L72)覆盖任意实际解与闭段两端。[存在后继](../Examples/ACCOptimalExecution.lean#L98)和[任意后继留域](../Examples/ACCOptimalExecution.lean#L92)分别处理存在量词和全称量词，合成[定义 4.1 的运行域版本](../Examples/ACCOptimalExecution.lean#L107)。运行域已包含候选值与精确裕度，故这里没有从单独的候选值非负推出一切。
+
+**完整执行。** 主库新增 [SD-029](TheoremIndex.md#sd-029)，从每段真实解及后继留域构造一条首尾相接的执行。[存在性证明](../Examples/ACCOptimalExecution.lean#L138)把局部解平移到实际时钟。[执行定义](../Examples/ACCOptimalExecution.lean#L119)只指定初态、合法保持和逐次最优，未预设安全性。由归纳、周期时钟发散及拼接定理得[每次决策的唯一性](../Examples/ACCOptimalExecution.lean#L166)和[所有时刻的安全性](../Examples/ACCOptimalExecution.lean#L174)。
+
+[五组调用](../Tests/ACCOptimalExecution.lean#L63)分别实例化 $(1,1),(1,2),(2,2),(4,4),(1/2,1)$。每组在同一条执行上检验首个最优对、$[0,30]$ 与 $[0,60]$ 的所有时刻以及第 300、600 次更新。该结论限于给定物理模型与固定增益，不覆盖去掉候选行、替换为制动距离行、近似求解或积分代价最优性。数值曲线和实际求解日志另需数据。
+
 <a id="acc-figures"></a>
 
 ### 图 4.5–4.8 · 与实际证明逐项对照
@@ -538,13 +619,13 @@ $$
 | 4.5 | $(1,2)$ 的速度界为 19.776。$(20,100)$ [超界时仍有唯一最优解](../Tests/ACCQP.lean#L82)。$(24,100)$ [增加候选行后变为不可行](../Tests/ACCVariants.lean#L67)。 | 超速不能单独诊断原行不可行。自选状态不代表图中采样点。 |
 | 4.6 | $(1,1),(1,2),(2,2),(4,4)$ 的[速度界](../Tests/ACCTracking.lean#L29)分别为 21.738、19.776、17.814、15.852 m/s。在速度界内，[有无候选行的逐点可行性等价](../Tests/ACCVariants.lean#L40)，但在 $(19,100)$ 时[允许的力集合可以变小](../Tests/ACCVariants.lean#L47)。 | 加一行不能修复同一状态的空可行集。对未来状态的作用取决于实际决策。 |
 | 4.7 | 高阶交集在有证书的实际保持段上保持；反例 68 的两层值在 QP 失效时仍为正。 | 两层值非负不能替代输入可行性或全域不变性证明。 |
-| 4.8 | $(0.5,1)$ 的上界为 25.662 m/s。验证目标速度可触达、长期限制以及制动距离行的精确条件。 | [五组增益的首个最优决策](../Tests/ACCQP.lean#L72)和首段安全已证。未证明图中全部 30 或 60 秒的最优执行，也未推断求解器失败原因。 |
+| 4.8 | $(0.5,1)$ 的上界为 25.662 m/s。验证目标速度可触达、长期限制以及制动距离行的精确条件。 | [五组初始决策](../Tests/ACCQP.lean#L72)和[30、60 秒全程保证](../Tests/ACCOptimalExecution.lean#L63)均已验证。限于带候选行的物理模型，未复现曲线或推断其他控制器的失效原因。 |
 
 <a id="acc-acceptance"></a>
 
 ### 本地验收及复用
 
-[独立下游](../integration/Downstream/IntegralDemo/RelaxedInterval.lean#L27)只从主库总入口复用五条新增定理，验证一个实际需要正松弛的唯一最优解。`lake build`、`lake build Checks`、以 `edc824c` 为历史基线的 `lake test` 及路线检查通过。审计覆盖 286 个模块和 6,163 个声明（含自动生成项），483 条主库公开定理与引理均通过总入口、索引和编号历史检查。第 4 章路线 3/3，整章审查另行进行。
+[独立下游](../integration/Downstream/IntegralDemo/RelaxedInterval.lean#L27)只从主库总入口复用五条新增定理，验证一个实际需要正松弛的唯一最优解。`lake build`、`lake build Checks`、以 `edc824c` 为历史基线的 `lake test` 及路线检查通过。审计覆盖 286 个模块和 6,163 个声明（含自动生成项），483 条主库公开定理与引理均通过总入口、索引和编号历史检查。本节完成时第 4 章路线为 3/3，后续工作见[审查整改](Chapter4Remediation.md)。
 
 `leanchecker` 重放主库 102 个模块（含总入口）、46 个示例模块、138 个测试模块及 10 个独立下游模块，逐项与源码清单一致。对反例 67–68、最优性、保持解、速度跟踪、制动距离等 17 条声明单独复查公理，仅用到 `propext`、`Classical.choice` 和 `Quot.sound`。使用指南中的区间 QP 调用片段也已独立编译。
 
