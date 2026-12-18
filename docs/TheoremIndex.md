@@ -8,7 +8,7 @@
 
 **按第 3 章原书编号反查**　[公式](Chapter3Coverage.md#formulas) · [定义](Chapter3Coverage.md#definitions) · [三条定理](Chapter3Coverage.md#theorems) · [式 (3.19) 的量词](Chapter3Coverage.md#quantifiers) · [例与注记](Chapter3Coverage.md#examples) · [无编号主张](Chapter3Coverage.md#applications) · [图示](Chapter3Coverage.md#figures) · [反例](Chapter3Coverage.md#limits)。相关条目的“来源”栏可直接返回对应行。
 
-**第 4 章开发中**　以 `v0.3.0` 为基线，[第 4.1 节](Chapter4Coverage.md#penalty)新增 28 条，[第 4.2 节引言和第 4.2.1 节](Chapter4Coverage.md#first-order)新增 33 条，当前工作树共 443 条。下列新增编号尚未收入正式标签。
+**第 4 章开发中**　以 `v0.3.0` 为基线，[第 4.1 节](Chapter4Coverage.md#penalty)新增 28 条，[第 4.2 节引言和第 4.2.1 节](Chapter4Coverage.md#first-order)新增 33 条，[第 4.2.2 节一般理论](Chapter4Coverage.md#high-order)新增 30 条，当前工作树共 473 条。下列新增编号尚未收入正式标签。
 
 | 想证明什么 | 选用哪条结果 |
 | --- | --- |
@@ -16,6 +16,9 @@
 | 如何检查单行冲突与符号变化 | [共同输入 CON-024](#con-024) · [引理 4.1 FEAS-004](#feas-004) · [对称盒 CON-033](#con-033) |
 | 定理 4.2 能从逐点可行推出轨迹可行吗 | [沿解 FEAS-010](#feas-010) · [增广问题 FEAS-021](#feas-021) · [共同反馈 FEAS-022](#feas-022) |
 | 定理 4.3 应该执行哪个控制 | [残差 FEAS-009](#feas-009) · [共同输入 FEAS-014](#feas-014) · [固定顶点 FEAS-016](#feas-016) · [式 (4.17) FEAS-023](#feas-023) |
+| 高阶约束何时可行，新障碍一定是一阶吗 | [末行 FEAS-024](#feas-024) · [裕度 FEAS-028](#feas-028) · [线性增益 FEAS-034](#feas-034) · [反例 64](Assumptions.md#high-degree-64) |
+| 定理 4.4、4.5 如何得到一条可行轨迹 | [辅助行 FEAS-035](#feas-035) · [固定控制 FEAS-040](#feas-040) · [共同反馈 FEAS-052](#feas-052) · [反例 65](Assumptions.md#high-candidate-65) |
+| 式 (4.27) 和多行约束如何使用 | [轨迹 FEAS-042](#feas-042) · [多行 FEAS-046](#feas-046) · [QP FEAS-048](#feas-048) · [后继 FEAS-051](#feas-051) |
 | 定理 4.1 和推论 4.1 能否用非负罚权实现 | [全局比较 PEN-012](#pen-012) · [零输入 PEN-013](#pen-013) · [零权与证书 PEN-003](#pen-003) |
 | 小正罚权何时足够，如何保留指定初值 | [紧域 PEN-016](#pen-016) · [损失界 PEN-017](#pen-017) · [二阶 PEN-020](#pen-020) · [反例 58、59](Assumptions.md#penalty-58) |
 | 如何计算单条 HOCBF 行的最大裕度 | [输入盒 CON-022](#con-022) · [紧输入 HQP-024](#hqp-024) · [顶点判据 HQP-025](#hqp-025) |
@@ -6395,6 +6398,428 @@ import ILeanSafeAutonomyCBF
 | 数学结论 | 存在松弛轨迹，使该解和常值输入同时满足式 (2.20) 与式 (4.16)。 |
 | Lean 声明 | [`SafeAutonomyCBF.OCP.CBFData.exists_slack_of_candidate`](../ILeanSafeAutonomyCBF/Synthesis/FeasibilityQP.lean#L139) |
 | 适用限制 | 只证明该控制可行，不推出其最优性或任意候选控制均可行。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+## 第 4.2.2 节 · 高相对阶约束的可行性保证
+
+<a id="feas-024"></a>
+
+### FEAS-024 · 自治 HOCBF 末行化为一阶 CBF 行
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | The autonomous HOCBF row as a first-order CBF row |
+| 来源 | [§4.2.2 · 式 (4.22) 的递推形式](Chapter4Coverage.md#high-rows) |
+| 数学假设 | 给定自治输出 b、逐层增益、正阶 m = n + 1、时刻、状态与输入。 |
+| 数学结论 | 递推末行的值等于以 ψₙ 为障碍、以零基编号的 α n 为增益的一阶 CBF 行值。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.hocbfValue_eq_cbfValue_last`](../ILeanSafeAutonomyCBF/Feasibility/HighOrder.lean#L30) |
+| 适用限制 | 此为递推表达式恒等式。识别原书展开式还要核查可微性与控制系数。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-025"></a>
+
+### FEAS-025 · 自治 HOCBF 与末级一阶约束的输入集相等
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Equality of HOCBF and last-level admissible input sets |
+| 来源 | [§4.2.2 · 式 (4.22) 的输入集](Chapter4Coverage.md#high-rows) |
+| 数学假设 | 给定正阶自治 HOCBF 的递推数据、物理输入集和时空点。 |
+| 数学结论 | 满足输入界及高阶末行的输入集，恰为 ψₙ 与末级增益给出的一阶安全输入集。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.hocbfInputs_eq_safeInputs_last`](../ILeanSafeAutonomyCBF/Feasibility/HighOrder.lean#L41) |
+| 适用限制 | 两集合可以同时为空，等式本身不保证可行。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-026"></a>
+
+### FEAS-026 · 递推链确定末级控制系数
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | The HOCBF chain identifies the last control coefficient |
+| 来源 | [§4.2.2 · 式 (4.22) 的控制系数](Chapter4Coverage.md#high-rows) |
+| 数学假设 | 自治输出 b 具有 m = n + 1 阶 HOCBF 结构链。 |
+| 数学结论 | 每个状态下，ψₙ 的控制 Lie 导数等于 b 的 n 次漂移 Lie 导数的控制 Lie 导数。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.HasHOCBFChain.lieG_last`](../ILeanSafeAutonomyCBF/Feasibility/HighOrder.lean#L51) |
+| 适用限制 | 无需全域可行性。该系数对应 ψₙ，可行性障碍的控制系数须另算。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-027"></a>
+
+### FEAS-027 · 高阶可行性障碍与原书展开式一致
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | The high-order feasibility level equals the expanded autonomous row |
+| 来源 | [§4.2.2 · 式 (4.22) 与式 (4.24)](Chapter4Coverage.md#high-rows) |
+| 数学假设 | 当 j ≤ n 时 b 的 j 次漂移 Lie 导数可微。当 i + j < n 时 (α i) ∘ ψᵢ 的 j 次漂移 Lie 导数可微。当前状态下 ψₙ 与 b 的 n 次漂移 Lie 导数具有相同控制系数。 |
+| 数学结论 | 在任一固定输入处，高阶可行性障碍值等于式 (4.22) 的自治展开行值。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.highFeasibilityBarrier_eq_autonomousValue`](../ILeanSafeAutonomyCBF/Feasibility/HighOrder.lean#L65) |
+| 适用限制 | 作为式 (4.24) 的最大可行裕量使用时，须另证所选输入合法且最大化该行。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-028"></a>
+
+### FEAS-028 · 高阶末行可行的精确符号判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | An exact sign test for HOCBF feasibility |
+| 来源 | [§4.2.2 · 式 (4.24)](Chapter4Coverage.md#high-rows) |
+| 数学假设 | 自治系统有统一合法输入在域 X 上最大化 ψₙ 的控制项，当前状态属于 X。 |
+| 数学结论 | 任意时刻，带输入界的高阶末行可行当且仅当该统一输入给出的可行性障碍值非负。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.IsFeasibilityCorner.high_iff`](../ILeanSafeAutonomyCBF/Feasibility/HighOrder.lean#L80) |
+| 适用限制 | 判据针对单行。加入其他硬约束时仍须检查共同输入。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-029"></a>
+
+### FEAS-029 · 高阶末行在输入盒与带状区域上的可行性等价
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Equivalent box and slab feasibility for a HOCBF row |
+| 来源 | [§4.2.2 · 式 (4.23) 与引理 4.1](Chapter4Coverage.md#high-rows) |
+| 数学假设 | 输入集为有限维欧氏盒，逐分量下界不超过上界，给定正阶自治 HOCBF 末行。 |
+| 数学结论 | 盒内存在满足末行的输入当且仅当末行的半空间与其控制项极值限定的带状区域相交。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.hocbfInputs_nonempty_iff_slab`](../ILeanSafeAutonomyCBF/Feasibility/HighOrder.lean#L93) |
+| 适用限制 | 只保持单行可行性。带状区域中的具体输入仍可能越过物理边界。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-030"></a>
+
+### FEAS-030 · 非正高阶控制系数给出统一最优下界顶点
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | A maximizing lower corner for nonpositive high-order coefficients |
+| 来源 | [§4.2.2 · 式 (4.22)–(4.24) 的符号条件](Chapter4Coverage.md#high-rows) |
+| 数学假设 | 欧氏输入盒非空，自治 HOCBF 结构链成立，域 X 内 b 的 n 次漂移 Lie 导数沿各标准控制方向的导数均非正。 |
+| 数学结论 | 输入下界向量在整个 X 上最大化递推末行的控制项。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.highCorner_of_nonpos`](../ILeanSafeAutonomyCBF/Feasibility/HighOrder.lean#L103) |
+| 适用限制 | 顶点达到最大值仍可能得到负值，可行性须另核查。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-031"></a>
+
+### FEAS-031 · 高阶末行与精确残差还原辅助行
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Recovering the auxiliary row from the HOCBF row and residual |
+| 来源 | [§4.2.2 · 式 (4.25)–(4.26)](Chapter4Coverage.md#high-control) |
+| 数学假设 | 给定正阶自治递推数据、定义可行性障碍的固定输入、辅助增益以及当前时空点与实际输入。 |
+| 数学结论 | 同一实际输入下，原高阶末行值加上式 (4.26) 的精确残差等于式 (4.25) 的辅助行值。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.hocbfValue_add_highResidual`](../ILeanSafeAutonomyCBF/Feasibility/HighOrder.lean#L120) |
+| 适用限制 | 残差可直接依赖输入。两项分别存在非负取值不能代替同一输入的验证。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-032"></a>
+
+### FEAS-032 · 高阶残差与输入无关的充要条件
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Input independence of the high-order residual |
+| 来源 | [§4.2.2 · 式 (4.26) 与控制系数](Chapter4Coverage.md#high-degree) |
+| 数学假设 | 固定当前状态、高阶递推数据、定义可行性障碍的输入及辅助增益。 |
+| 数学结论 | 高阶残差对任意两输入取值相同，当且仅当可行性障碍与 ψₙ 的控制 Lie 导数相等。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.highResidual_independent_iff`](../ILeanSafeAutonomyCBF/Feasibility/HighOrder.lean#L130) |
+| 适用限制 | 量词遍历整个输入向量空间。只在退化的物理输入集上检验可能遗漏输入依赖。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-033"></a>
+
+### FEAS-033 · 纯状态残差保证高阶可行性障碍具有一阶相对阶
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | A state-only residual guarantees relative degree one |
+| 来源 | [§4.2.2 · 式 (4.24) 后相对阶断言的充分条件](Chapter4Coverage.md#high-degree) |
+| 数学假设 | 自治 HOCBF 结构链成立，域 X 非空，可行性障碍在 X 各点可微，域内每一点的残差在整个输入空间上均与输入无关。 |
+| 数学结论 | 高阶可行性障碍在 X 上具有一阶相对阶。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.highBarrier_degree_one_of_independent`](../ILeanSafeAutonomyCBF/Feasibility/HighOrder.lean#L140) |
+| 适用限制 | 这是充分条件。仅凭原障碍的相对阶不能排除导数抵消。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-034"></a>
+
+### FEAS-034 · 线性末级增益下可行性障碍相对阶为一的充要条件
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Exact relative-degree-one test for a linear final gain |
+| 来源 | [§4.2.2 · 式 (4.24) 后相对阶断言的线性增益修正](Chapter4Coverage.md#high-degree) |
+| 数学假设 | 自治 HOCBF 结构链成立，域 X 非空，末级增益为 s ↦ k s。令 w = ψₙ，d = L_f w + L_g w · u₀，其中 u₀ 固定，w 和 d 在 X 各点可微。 |
+| 数学结论 | 可行性障碍在 X 上具有一阶相对阶，当且仅当每个域内点均有 L_g d + k L_g L_fⁿ b ≠ 0。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.highBarrier_degree_one_iff_linear`](../ILeanSafeAutonomyCBF/Feasibility/HighOrder.lean#L154) |
+| 适用限制 | 必须核查两项之和。即使第二项非零，第一项仍可能与之完全抵消。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-035"></a>
+
+### FEAS-035 · 辅助行保持高阶安全输入集非空
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Preserving HOCBF feasibility along a solution |
+| 来源 | [§4.2.2 · 定理 4.4 的沿解可行性](Chapter4Coverage.md#high-control) |
+| 数学假设 | 存在统一最优顶点，闭区间解留域，初始高阶末行可行，可行性障碍连续可微，辅助增益在负半轴非正，实际控制全程满足辅助行。 |
+| 数学结论 | 沿该解的每一时刻，都存在满足物理输入界与高阶末行的输入。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.hocbfInputs_nonempty_on_of_highBarrier`](../ILeanSafeAutonomyCBF/Feasibility/HighOrderControl.lean#L31) |
+| 适用限制 | 逐点存在的输入可以不同于实际控制。输出安全还需验证实际控制和高阶初值。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-036"></a>
+
+### FEAS-036 · 原高阶末行与残差共同保持可行性障碍非负
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Preserving the high-order feasibility level via the residual |
+| 来源 | [§4.2.2 · 式 (4.26) 的直接残差分支](Chapter4Coverage.md#high-control) |
+| 数学假设 | 具备统一最优顶点和域内闭区间解，初始高阶末行可行，可行性障碍连续可微，辅助增益在负半轴非正。实际输入全程合法并同时使原末行值与残差非负。 |
+| 数学结论 | 可行性障碍值沿解全程非负。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.highBarrier_on_of_residual`](../ILeanSafeAutonomyCBF/Feasibility/HighOrderControl.lean#L45) |
+| 适用限制 | 允许残差直接依赖输入，也无需预设可行性障碍有一阶相对阶。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-037"></a>
+
+### FEAS-037 · 从高阶首项的平行条件构造状态型候选
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | A state candidate from alignment with the leading control coefficient |
+| 来源 | [§4.2.2 · 定理 4.5 的候选条件](Chapter4Coverage.md#high-control) |
+| 数学假设 | 自治 HOCBF 结构链成立。域内所有输入的精确残差均等于状态函数 φ，φ 具有一阶相对阶且漂移 Lie 导数非负，L_g φ = γ L_g L_fⁿ b，γ 为正常数，零输入合法。 |
+| 数学结论 | φ 满足以 ψₙ 为障碍、以末级增益构成的状态型候选条件。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.highCandidate_of_parallel`](../ILeanSafeAutonomyCBF/Feasibility/HighOrderControl.lean#L62) |
+| 适用限制 | 该构造只核验候选条件，未给出初值非负性或统一最优顶点。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-038"></a>
+
+### FEAS-038 · 高阶末行、候选行与辅助行的共同输入
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | A common input for the HOCBF, candidate and auxiliary rows |
+| 来源 | [§4.2.2 · 定理 4.5 的逐点结论](Chapter4Coverage.md#high-control) |
+| 数学假设 | 满足状态型候选条件，存在统一最优顶点。当前状态在域内，可行性障碍及候选值均非负，候选增益在非负半轴为 K 类。 |
+| 数学结论 | 给定时刻存在一个合法输入，同时满足原高阶末行、候选行与可行性障碍行。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.CandidateConditions.high_common_input`](../ILeanSafeAutonomyCBF/Feasibility/HighOrderControl.lean#L75) |
+| 适用限制 | 逐点存在性不保证任意候选行控制都满足原末行，也未给出闭环解。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-039"></a>
+
+### FEAS-039 · 共同控制保持候选值与高阶可行性障碍非负
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Preservation of both levels under a common control |
+| 来源 | [§4.2.2 · 定理 4.5 的共同控制修正](Chapter4Coverage.md#high-control) |
+| 数学假设 | 满足状态型候选条件，存在统一最优顶点和域内闭区间解。初始末行可行且候选值非负，两函数连续可微，两增益在负半轴非正。实际输入全程合法并满足原高阶末行和候选行。 |
+| 数学结论 | 沿解候选值和高阶可行性障碍值均保持非负。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.CandidateConditions.high_preserve`](../ILeanSafeAutonomyCBF/Feasibility/HighOrderControl.lean#L87) |
+| 适用限制 | 适用于实际满足两行的控制器。单独执行候选行不足以引用此定理。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-040"></a>
+
+### FEAS-040 · 固定顶点控制实现高阶末行、候选行与辅助行
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Constructive enforcement of all three rows by a fixed corner |
+| 来源 | [§4.2.2 · 定理 4.5 的构造性修正](Chapter4Coverage.md#high-control) |
+| 数学假设 | 状态型候选条件成立，统一最优顶点的常值控制解存在且留域，候选与可行性障碍初值均非负。可行性障碍在域内可微，辅助增益在负半轴非正，候选增益在非负半轴为 K 类。 |
+| 数学结论 | 沿解候选值保持非负，该顶点全程合法且满足原高阶末行、候选行与可行性障碍行。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.CandidateConditions.high_corner_solution`](../ILeanSafeAutonomyCBF/Feasibility/HighOrderControl.lean#L103) |
+| 适用限制 | 针对给定顶点的解。无需预设其全程满足原行，也未证明任意反馈的解存在。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-041"></a>
+
+### FEAS-041 · 沿实际执行高阶末行的解保持各级约束及输出安全
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | High-order region and output safety along an enforced trajectory |
+| 来源 | [§4.2.2 · 定理 4.4–4.5 与定理 3.2 的安全性衔接](Chapter4Coverage.md#high-control) |
+| 数学假设 | 具有正阶 HOCBF 结构链和闭区间解，初始状态满足全部高阶水平约束，各级增益在负半轴非正，实际输入全程合法且满足原高阶末行。 |
+| 数学结论 | 整段解留在各级安全集的交集中，且原输出始终非负。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.HasHOCBFChain.region_and_output_on`](../ILeanSafeAutonomyCBF/Feasibility/HighOrderControl.lean#L120) |
+| 适用限制 | 允许显含时间的输出。无需全域可行性，但逐点存在其他可行输入不足以证明当前解安全。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-042"></a>
+
+### FEAS-042 · 高阶轨迹的自由松弛存在判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Free CLF slack for a high-order trajectory |
+| 来源 | [§4.2.2 · 式 (4.27)](Chapter4Coverage.md#high-ocp) |
+| 数学假设 | 固定轨迹与物理输入，松弛为任意实值函数。 |
+| 数学结论 | 存在松弛使增广轨迹可行，当且仅当满足动力学、初值、输入域，并且同一输入逐时满足高阶末行和所有附加行。 |
+| Lean 声明 | [`SafeAutonomyCBF.OCP.CBFData.exists_highSlack_iff`](../ILeanSafeAutonomyCBF/OptimalControl/HighOrder.lean#L43) |
+| 适用限制 | 给松弛加上界或要求代价可积时须另证。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-043"></a>
+
+### FEAS-043 · 一阶空附加族还原原问题
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | First-order reduction to the original OCP-CBF |
+| 来源 | [§4.2.2 · 式 (2.20) 与式 (4.27)](Chapter4Coverage.md#high-ocp) |
+| 数学假设 | 阶数为一，没有附加行，首级增益等于原 CBF 增益。 |
+| 数学结论 | 同一轨迹、控制、松弛下两种可行性等价。 |
+| Lean 声明 | [`SafeAutonomyCBF.OCP.CBFData.highFeasible_one_iff`](../ILeanSafeAutonomyCBF/OptimalControl/HighOrder.lean#L57) |
+| 适用限制 | 高阶情形使用递推末行，不能额外强加原来的一阶行。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-044"></a>
+
+### FEAS-044 · 高阶增广轨迹恢复原问题安全性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Safety of a feasible high-order trajectory |
+| 来源 | [§4.2.2 · 定理 4.4–4.5 与式 (4.27)](Chapter4Coverage.md#high-ocp) |
+| 数学假设 | 增广轨迹可行，具有高阶递推链，初值属于完整交集，各级增益在负半轴非正。 |
+| 数学结论 | 原 OCP 可行且全时域保持每一层安全约束。 |
+| Lean 声明 | [`SafeAutonomyCBF.OCP.CBFData.HighFeasible.safe`](../ILeanSafeAutonomyCBF/OptimalControl/HighOrder.lean#L72) |
+| 适用限制 | 只由末行逐点存在输入不能使用该结论。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-045"></a>
+
+### FEAS-045 · 直接分支的高阶残差行判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Exact input test for the direct residual row |
+| 来源 | [§4.2.2 · 式 (4.26)–(4.27)](Chapter4Coverage.md#high-ocp) |
+| 数学假设 | 在末级障碍上使用指定顶点和辅助增益形成残差行。 |
+| 数学结论 | 输入满足该仿射行等价于高阶残差非负。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.mem_highResidualRow_iff`](../ILeanSafeAutonomyCBF/Synthesis/HighOrderFeasibility.lean#L29) |
+| 适用限制 | 还要分别检查输入域及原高阶行。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-046"></a>
+
+### FEAS-046 · 共享最大化输入时的多行联合可行判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Joint feasibility with a common maximizing input |
+| 来源 | [§4.2.2 · 注 4.1](Chapter4Coverage.md#high-family) |
+| 数学假设 | 各高阶行在指定域共享一个合法最大化输入，允许不同阶数与空指标族。 |
+| 数学结论 | 同一输入满足全部高阶行，当且仅当每个可行性障碍非负。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.jointlyFeasible_highRows_iff_of_common_corner`](../ILeanSafeAutonomyCBF/Synthesis/HighOrderFeasibility.lean#L38) |
+| 适用限制 | 共享最大化输入是充分结构条件。一般情形须检查交集。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-047"></a>
+
+### FEAS-047 · 高阶点问题的共同硬约束判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Common hard constraints in the high-order point problem |
+| 来源 | [§4.2.2 · 式 (4.27) 的逐点形式](Chapter4Coverage.md#high-ocp) |
+| 数学假设 | 自治问题，自由实值松弛，指定任意时刻和状态。 |
+| 数学结论 | 点问题可行等价于一个合法输入同时满足原高阶行和所有附加行。 |
+| Lean 声明 | [`SafeAutonomyCBF.OCP.CBFData.highPointwise_isFeasible_iff`](../ILeanSafeAutonomyCBF/Synthesis/HighOrderFeasibility.lean#L71) |
+| 适用限制 | 不自动产生解轨迹或反馈选择。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-048"></a>
+
+### FEAS-048 · 高阶点问题的有限二次规划表示
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Finite quadratic representation of the high-order point problem |
+| 来源 | [§4.2.2 · 式 (4.27) 的逐点形式](Chapter4Coverage.md#high-ocp) |
+| 数学假设 | 实有限维内积输入空间，有限盒约束及附加行，平方范数和非负二次松弛权。 |
+| 数学结论 | 把高阶点问题表示为有限仿射约束下的二次规划。 |
+| Lean 声明 | [`SafeAutonomyCBF.OCP.CBFData.highPointwise_isQP`](../ILeanSafeAutonomyCBF/Synthesis/HighOrderFeasibility.lean#L80) |
+| 适用限制 | 不含求解器或最优解存在性结论。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-049"></a>
+
+### FEAS-049 · 从高阶可行轨迹提取逐点决策
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Point decisions along a high-order feasible trajectory |
+| 来源 | [§4.2.2 · 式 (4.27)](Chapter4Coverage.md#high-ocp) |
+| 数学假设 | 给定增广可行轨迹和时域内时刻。 |
+| 数学结论 | 此时实际控制和松弛是对应点问题的可行决策。 |
+| Lean 声明 | [`SafeAutonomyCBF.OCP.CBFData.HighFeasible.pointwise`](../ILeanSafeAutonomyCBF/Synthesis/HighOrderFeasibility.lean#L91) |
+| 适用限制 | 未断言逐点最优或逆向可拼接。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-050"></a>
+
+### FEAS-050 · 辅助行保持增广高阶点问题可行
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Augmented point feasibility under the high-order auxiliary row |
+| 来源 | [§4.2.2 · 定理 4.4 的逐点修正](Chapter4Coverage.md#high-ocp) |
+| 数学假设 | 初始高阶行可行，给定留域闭环解、最大化顶点、光滑辅助障碍与增益符号条件。解上执行辅助行且非负域内各行相容。 |
+| 数学结论 | 沿解每一时刻的增广点问题均可行。 |
+| Lean 声明 | [`SafeAutonomyCBF.OCP.CBFData.highPointwise_on_of_highBarrier`](../ILeanSafeAutonomyCBF/Synthesis/HighOrderFeasibility.lean#L101) |
+| 适用限制 | 可行见证与实际控制可能不同。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-051"></a>
+
+### FEAS-051 · 高阶点问题在认证保持段后的递归可行性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Recursive high-order point feasibility under certified holds |
+| 来源 | [§4.2.2 · 定义 4.1 与定理 4.4](Chapter4Coverage.md#high-ocp) |
+| 数学假设 | 顶点、光滑性、增益符号和相容性成立。可行状态有后继，每个允许转移均有满足辅助行的正时长保持段。 |
+| 数学结论 | 当前可行及障碍非负保证存在后继且全部允许后继仍可行。 |
+| Lean 声明 | [`SafeAutonomyCBF.OCP.CBFData.highPointwise_successor_of_holds`](../ILeanSafeAutonomyCBF/Synthesis/HighOrderFeasibility.lean#L121) |
+| 适用限制 | 单次采样处满足约束不提供整段证书。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-052"></a>
+
+### FEAS-052 · 共同反馈实现高阶增广可行轨迹
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | High-order feasible trajectory from a common feedback |
+| 来源 | [§4.2.2 · 定理 4.4 的轨迹修正](Chapter4Coverage.md#high-ocp) |
+| 数学假设 | 有辅助 CBF 证书和非负初值。局部 Lipschitz 反馈的闭环前向完备，在辅助安全集上执行全部硬行及辅助行。 |
+| 数学结论 | 存在满足初值、动力学、输入域、高阶行、全部附加行和松弛 CLF 的有限时域轨迹。 |
+| Lean 声明 | [`SafeAutonomyCBF.OCP.CBFData.exists_highFeasible_of_common_feedback`](../ILeanSafeAutonomyCBF/Synthesis/HighOrderFeasibility.lean#L142) |
+| 适用限制 | 辅助集可独立选取。未从点态非空推导反馈正则性。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-053"></a>
+
+### FEAS-053 · 固定顶点实现状态候选分支的高阶轨迹
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Constructive high-order trajectory for the state candidate branch |
+| 来源 | [§4.2.2 · 定理 4.5 与式 (4.27)](Chapter4Coverage.md#high-ocp) |
+| 数学假设 | 状态候选满足精确残差、相对阶、漂移、正比例及零输入条件。给定最大化顶点的留域解、两项初值、辅助障碍可微性及增益条件。 |
+| 数学结论 | 固定该控制即可构造自由松弛，使高阶末行和候选行在整段轨迹上共同成立。 |
+| Lean 声明 | [`SafeAutonomyCBF.OCP.CBFData.exists_highSlack_of_candidate`](../ILeanSafeAutonomyCBF/Synthesis/HighOrderFeasibility.lean#L158) |
+| 适用限制 | 结论针对构造的控制。任意候选控制的推广见反例 65。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
 <a id="maintenance"></a>

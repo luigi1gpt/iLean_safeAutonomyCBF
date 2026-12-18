@@ -4,6 +4,8 @@
 
 [第 4.1 节 · 罚函数方法](#penalty) · [第 4.2 节引言与第 4.2.1 节](#first-order) · [定理 4.2](#barrier) · [定理 4.3](#candidate) · [反例 60–63](Assumptions.md#units-60)
 
+[第 4.2.2 节一般理论](#high-order) · [反例 64](#high-degree) · [定理 4.4–4.5 与反例 65](#high-control) · [式 (4.27)](#high-ocp) · [注 4.1](#high-family)
+
 <a id="penalty"></a>
 
 ## 第 4.1 节 · 罚函数方法
@@ -234,6 +236,111 @@ $$
 - 内核重放覆盖主库 96 个模块（含总入口）、示例 34 个、测试 120 个。补充线性增益和重启检验后，对变更的 `Tests.FeasibilityQP` 和 `Tests.Candidate` 分别再次重放。
 - [独立下游](../integration/Downstream/IntegralDemo/Feasibility.lean#L53)针对 $\dot x=u,\ U=[0,1]$，取 $b_F=x+1,\ \psi=x+2$，验证定理 4.2、定义 4.3、共同输入与定理 4.3 的构造性版本。两个下游目标的七个模块均通过本地路径构建和内核重放。
 
+<a id="high-order"></a>
+
+## 第 4.2.2 节 · 高相对阶约束的一般理论
+
+本节依据印刷第 44–46 页，PDF 第 60–62 页。稳定基线为 `v0.3.0`，开发基线为 `de62a27`。范围止于注 4.1，例 4.4 与第 4.3 节尚未开展。下文的“可行”分别指一个状态的硬约束有共同输入、沿给定解逐时有输入、存在整段可行轨迹或每个允许后继仍可行。见[调用示例](LibraryUsage.md#high-order)。
+
+| 核查项 | 印刷页 / PDF 页 | 已验证结果 |
+| --- | --- | --- |
+| 1 · 式 (4.22) | 44 / 60 | [递推末行](#high-rows)化为一阶行，另证与原书自治展开式相等所需的条件。 |
+| 2 · 式 (4.23) | 44 / 60 | 将引理 4.1 的单行盒判据推广到任意正相对阶。 |
+| 3 · 式 (4.24) | 44 / 60 | 固定最大化输入时，裕度非负与高阶行可行等价。 |
+| 4 · 式 (4.24) 后的断言 | 44 / 60 | [反例 64](Assumptions.md#high-degree-64)及[两种修正条件](#high-degree)。 |
+| 5 · 式 (4.25) 和定理 4.4 | 45 / 61 | [沿解可行性](#high-control)成立。验证只执行辅助行仍可违反原约束。 |
+| 6 · 式 (4.26) | 45 / 61 | 精确残差、直接分支及状态分支各自的成立条件。 |
+| 7 · 定理 4.5 的控制器量词 | 45 / 61 | [反例 65](Assumptions.md#high-candidate-65)从满足全部约束的初值出发，沿候选控制丧失原行可行性。 |
+| 8 · 定理 4.5 的修正 | 45 / 61 | 逐点共同输入、共同执行下的保持性、固定顶点的构造性轨迹与原输出安全。 |
+| 9 · 式 (4.27) 和注 4.1 | 46 / 62 | [轨迹、QP 与认证保持段](#high-ocp)，[多行共用控制](#high-family)。 |
+| 10 · 工程验收 | — | [定理索引、内核重放和独立下游](#high-checks)。 |
+
+<a id="high-rows"></a>
+
+### 式 (4.22)–(4.24) 与引理 4.1 的高阶形式
+
+设 $m=n+1$，$w=\psi_n$，$\psi_0=b$。Lean 从零编号，末级增益记作 `α n`。对自治输出定义
+
+$$
+H_m(x,u)=L_fw(x)+L_gw(x)u+\alpha_m(w(x)).
+$$
+
+* 递推 HOCBF 的[末行值 FEAS-024](TheoremIndex.md#feas-024)及[完整输入集 FEAS-025](TheoremIndex.md#feas-025)均化为 $w$ 的一阶形式。此恒等式包括 $m=1$，不自动赋予 $w$ 完整 CBF 证书。
+* 由[高阶结构链 FEAS-026](TheoremIndex.md#feas-026)得到 $L_gw=L_gL_f^n b$。各阶漂移导数及所需的复合增益项可微、控制系数匹配时，[展开式 FEAS-027](TheoremIndex.md#feas-027)给出 $H_m=L_f^m b+O(b)+\alpha_m(w)+L_gL_f^n b\,u$。这里 $O(b)$ 指原书的低阶项之和。见[二阶展开测试](../Tests/HighOrderControl.lean#L49)。
+* 取 $a=-L_gL_f^n b$。若 $a_i\ge0$，式 (4.23) 为 $a u_{\min}\le a u\le a u_{\max}$。对有限维非空盒，[带状区域判据 FEAS-029](TheoremIndex.md#feas-029)证明盒与该高阶行有交点，当且仅当相应带状区域与该行有交点。一般符号按各坐标取极值。见[双通道二阶测试](../Tests/HighOrderFamily.lean#L199)。此等价性针对交集非空，不能把带内任意向量当成合法输入。
+* 在上述非正控制系数条件下，[FEAS-030](TheoremIndex.md#feas-030)证明 $\bar u=u_{\min}$ 统一最大化末行。对任意合法的统一最大化输入，令 $B(x)=b_{hF}(x)=H_m(x,\bar u)$。[FEAS-028](TheoremIndex.md#feas-028)给出式 (4.24) 的精确含义
+
+  $$
+  \exists u\in U,\ H_m(x,u)\ge0\quad\Longleftrightarrow\quad B(x)\ge0.
+  $$
+
+  原书紧接式 (4.24) 的文字回指了式 (4.11)。按实际给出的高阶表达式，这里对应式 (4.24)。
+
+<a id="high-degree"></a>
+
+### 相对阶与反例 64
+
+[反例 64](../Tests/Counterexamples/HighOrderDegree.lean#L165)取 $\dot x=v,\ \dot v=-x-2v-u,\ b=x,\ U=[-1,1]$，两级增益均为恒等函数。原输出相对阶为二，$\psi_1=v+x$，$H_2=-u$。原约束有完整证书，$B\equiv1$ 却给出 $L_gB=0$。因此式子出现 $\psi_{m-1}$ 并不足以证明新障碍具有一阶相对阶。可用以下两种方法补证。
+
+1. 对末级线性增益 $\alpha_m(s)=ks$，写 $d=L_fw+L_gw\,\bar u$。有高阶结构链、域非空且 $w,d$ 在域内逐点可微时，[FEAS-034](TheoremIndex.md#feas-034)给出充要条件 $\forall x\in X,\ L_gd(x)+kL_gL_f^n b(x)\ne0$。反例中两项正好相消。
+2. 记辅助行 $H_F=L_fB+L_gB\,u+\alpha_f(B)$，残差 $\varphi=H_F-H_m$。[FEAS-032](TheoremIndex.md#feas-032)证明对环境空间的所有物理输入，残差与输入无关当且仅当 $L_gB=L_gw$。在高阶结构链、非空域和 $B$ 可微的条件下，这给出[一阶相对阶 FEAS-033](TheoremIndex.md#feas-033)。仅在某个单点输入集上观测到常数不足以完成此步。两条判据均有[具体调用](../Tests/HighOrderControl.lean#L57)。
+
+<a id="high-control"></a>
+
+### 式 (4.25)–(4.26) 和定理 4.4–4.5
+
+**定理 4.4 的沿解结论。** 在区间 $[a,d]$ 上给定一条留在域 $X$ 内的闭环解。假设原高阶行在初值可行、统一最大化输入存在、$B$ 为 $C^1$ 且 $s<0$ 时 $\alpha_f(s)\le0$。若实际控制沿解满足 $H_F\ge0$，则 $B(a)\ge0$，比较原理给出 $B(t)\ge0$，故每一时刻都存在满足原高阶行的合法输入，见 [FEAS-035](TheoremIndex.md#feas-035)。这里没有要求 $B$ 本身相对阶为一。仅有原 OCP 的初始可行性，仍须另证初始高阶行可行。
+
+**为何还要检查具体控制。** 在反例 65 的系统上另取初值 $(0,0)$，执行 $u=\max(0,\min(y+1,1))$。沿解 $y=e^{-t}-1$，故 $B=e^{-t}>0$，$H_F=e^{-t}$，而 $H_2=y-u=-1$。每个时刻都有共同输入 $-1$，实际反馈却使原输出在 $3\log4$ 时为负。见[辅助行单独执行测试](../Tests/HighOrderControl.lean#L217)。这限定了定理 4.4 中“任意控制器”的结论范围。即使沿解始终有可行输入，所选反馈仍可能使输出越界。
+
+**式 (4.26)。** [FEAS-031](TheoremIndex.md#feas-031)证明 $H_m+\varphi=H_F$。同一输入若实际满足原高阶行和残差非负，便能用[直接分支 FEAS-036](TheoremIndex.md#feas-036)保持初始非负的 $B$。状态分支则要求精确残差只依赖状态，且具有一阶相对阶。原书条件 $L_f\varphi\ge0$、$L_g\varphi=\gamma L_gL_f^n b$、$\gamma>0$ 及 $0\in U$ 通过[FEAS-037](TheoremIndex.md#feas-037)传给末级候选接口。
+
+**反例 65。** 取 $\dot x=y-x/6,\ \dot y=-u,\ U=[-1,1]$，有 $H_2=y-u,\ B=y+1,\ \varphi=y+2$。从 $(6,1)$ 出发，执行将 $(y+2)/3$ 截断至 $[0,1]$ 的反馈。该反馈在整个候选安全集上合法且满足候选行，初始时还满足原行和辅助行。在 $\tau=3\log4$ 时，$b=3/2,\ \psi_1=-5/4,\ \varphi=3/4,\ B=-1/4$。因此即便物理输出尚为正，此时已经不存在合法输入使原行非负。见[详细计算与证书](Assumptions.md#high-candidate-65)、[闭环反例](../Tests/Counterexamples/HighOrderCandidate.lean#L156)及[同一初值的零控制解](../Tests/Counterexamples/HighOrderCandidate.lean#L184)。这否定了仅执行候选行即可保证后续可行的全称读法。
+
+**定理 4.5 可证明的三个层次。** 以下均使用上述状态候选条件和统一最大化输入。
+
+1. $B,\varphi\ge0$ 且候选增益为非负半轴上的 $\mathcal K$ 函数时，[FEAS-038](TheoremIndex.md#feas-038)给出同时满足高阶行、候选行、辅助行及输入界的一个输入。
+2. 在给定留域解上，从初始高阶行可行和 $\varphi\ge0$ 出发，若实际控制同时满足高阶行与候选行，配合 $B,\varphi$ 的光滑性和两增益在负半轴上的符号条件，[FEAS-039](TheoremIndex.md#feas-039)依次保持 $\varphi,B$ 非负。
+3. [FEAS-040](TheoremIndex.md#feas-040)直接取 $\bar u$。若该常值控制有留域解、两初值非负、$B$ 在域内可微，且增益满足相应符号和 $\mathcal K$ 条件，则 $L_gw\,\bar u\ge L_gw\,0=0$，因而 $\dot\varphi\ge0$。利用 $\dot B+\alpha_f(B)=B+\varphi$，在 $B<0$ 处有 $\dot B\ge B$，由积分因子排除变负。由此在整段上构造共同输入，无须预设该解已经满足原行。见[非恒定轨迹](../Tests/HighOrderControl.lean#L138)。
+
+**回到原输出。** 另给完整高阶初始交集、结构链及每级增益在负半轴非正的条件，[FEAS-041](TheoremIndex.md#feas-041)从实际执行末行推出各级约束及 $b\ge0$ 沿解保持。单独的 $B\ge0$ 不能代替这些初始条件。
+
+<a id="high-ocp"></a>
+
+### 式 (4.27) · 轨迹问题、逐点 QP 与允许后继
+
+沿用式 (2.20) 的系统、初值、输入界、松弛 CLF 和时域，用高阶末行**替换**原一阶行。额外约束族 $R$ 可为空或以单行指定两个分支之一。直接分支为 $\varphi(x,u)\ge0$，由[残差行 FEAS-045](TheoremIndex.md#feas-045)精确表达。[反例 64 的残差测试](../Tests/HighOrderFeasibility.lean#L24)取 $\alpha_f=\mathrm{id}$，得到 $1+u\ge0$。状态分支为 $L_f\varphi+L_g\varphi\,u+\alpha_u(\varphi)\ge0$。两种分支都须与原行共用输入。
+
+* **轨迹。** [HighFeasible](../ILeanSafeAutonomyCBF/OptimalControl/HighOrder.lean#L27)要求同一轨迹和同一输入满足全部约束。[FEAS-042](TheoremIndex.md#feas-042)消去自由实值松弛，保留所有硬约束及动力学。[FEAS-043](TheoremIndex.md#feas-043)验证一阶、首增益匹配和空附加族时还原式 (2.20)。[FEAS-044](TheoremIndex.md#feas-044)在完整初始交集及比较条件下恢复原 OCP 安全性。
+* **目标。** [HighOptimal](../ILeanSafeAutonomyCBF/OptimalControl/HighOrder.lean#L35)采用 $\int_0^T(\lVert u(t)\rVert^2+p_t\delta_r(t)^2)\,dt$，要求平方型代价、轨迹可行、可积以及同所有可积可行解比较。权重沿用原接口中的非负常数。以 $(6,1)$ 为初值及目标、$T=1,\ p_t=1$ 时，[零控制和零松弛取得全局最小值零](../Tests/HighOrderFeasibility.lean#L80)。没有断言任意数据下存在最优解。
+* **逐点。** [FEAS-047](TheoremIndex.md#feas-047)给出所有硬行共享同一输入的充要条件。[FEAS-048](TheoremIndex.md#feas-048)在有限指标、有限维实内积输入空间中给出有限 QP 表示。[FEAS-049](TheoremIndex.md#feas-049)从可行轨迹提取每个时刻的可行决策。若在 $X\cap\{B\ge0\}$ 上额外行与原行共同可行，定理 4.4 的沿解结论可提升为[沿解增广点问题可行 FEAS-050](TheoremIndex.md#feas-050)。反例 65 的失效状态则[既无点决策也无重启轨迹](../Tests/HighOrderFeasibility.lean#L112)。
+* **后继。** 若可行状态均有允许后继，且每个允许后继都能由正时长、全段留域且执行辅助行的常值保持段实现，[FEAS-051](TheoremIndex.md#feas-051)结合上述相容性给出定义 4.1。见[一秒平衡保持段](../Tests/HighOrderFeasibility.lean#L152)。仅在采样点检查辅助行不包含这份整段证据。
+* **存在性。** [FEAS-052](TheoremIndex.md#feas-052)从辅助 CBF、初始非负性、局部 Lipschitz 共同反馈和闭环前向完备性构造一条增广可行轨迹。[测试](../Tests/HighOrderFeasibility.lean#L166)验证了从任意状态出发的解。状态候选分支还可用[FEAS-053](TheoremIndex.md#feas-053)从固定顶点的留域解直接取得可行松弛，见[实际调用](../Tests/HighOrderFeasibility.lean#L106)。
+
+<a id="high-family"></a>
+
+### 注 4.1 · 多行约束需要同一个物理输入
+
+对任意指标族，若每条高阶行都有**同一个**合法最大化输入 $\bar u$，则[FEAS-046](TheoremIndex.md#feas-046)给出
+
+$$
+\big(\exists u\in U,\ \forall i,\ H_{m_i,i}(x,u)\ge0\big)
+\quad\Longleftrightarrow\quad
+\forall i,\ B_i(x)\ge0.
+$$
+
+阶数可不同。[空族](../Tests/HighOrderFamily.lean#L211)时显式假设 $\bar u\in U$ 保证输入域非空。该结构是充分条件，并非联合可行的必要条件。若还要执行额外候选行，仍须检查这些行与原约束共享输入。
+
+[双积分器测试](../Tests/HighOrderFamily.lean#L159)取 $\dot x=v,\ \dot v=u,\ U=[-1,1]$，在 $(1,-1)$ 处，下界 $b_1=x$ 用两级恒等增益，上界 $b_2=2-x$ 用两级 $s/4$。两条约束均有二阶结构链，且各自两层初值非负。前者要求 $u\ge1$，后者要求 $u\le9/16$。两条分别可行，联合无解。将第二条改为 $x+1$、增益各为 $s/2$，则[共同取 $u=1$](../Tests/HighOrderFamily.lean#L177) 即可。此处只判断指定状态下的约束。
+
+<a id="high-checks"></a>
+
+### 第 4.2.2 节一般理论的本地验收
+
+- `lake build`、`lake build Checks` 及以 `de62a27` 为历史基线的 `lake test` 通过。公理审查覆盖 260 个模块、5,530 个声明（含自动生成项）。[定理索引](TheoremIndex.md#feas-024)、总入口、[编号历史](TheoremHistory.tsv)均覆盖 473 条公开定理与引理，其中本轮新增 FEAS-024–053。反例编号新增 64 和 65。
+- 内核重放覆盖主库 100 个模块（含总入口）、示例 34 个、测试 126 个和独立下游 8 个。补充双通道输入盒与空约束族测试后，重新运行 `lake test` 并单独重放 `Tests.HighOrderFamily`。
+- 独立下游通过本地路径依赖总入口，在 $\dot x=y-x,\ \dot y=-u$ 上验证[一阶相对阶恢复](../integration/Downstream/IntegralDemo/HighOrder.lean#L117)、[定理 4.4](../integration/Downstream/IntegralDemo/HighOrder.lean#L183)、[定理 4.5 的共同控制](../integration/Downstream/IntegralDemo/HighOrder.lean#L194)与[完整安全性](../integration/Downstream/IntegralDemo/HighOrder.lean#L213)。[使用说明](LibraryUsage.md#high-order-demo)给出复现方法。
+
 ### 维护
 
-每次更新须同时核对原书页码、量词、索引及源码链接。分别记录严格正权、指定初值保持、共同输入、整段轨迹与允许后继的可行性。独立下游在同一单积分器上调用[罚权存在定理及裕度判据](../integration/Downstream/IntegralDemo/Penalty.lean)和[一阶可行性定理](../integration/Downstream/IntegralDemo/Feasibility.lean)。
+每次更新须同时核对原书页码、量词、索引及源码链接。分别记录严格正权、指定初值保持、共同输入、整段轨迹与允许后继的可行性。独立下游在同一单积分器上调用[罚权存在定理及裕度判据](../integration/Downstream/IntegralDemo/Penalty.lean)和[一阶可行性定理](../integration/Downstream/IntegralDemo/Feasibility.lean)，并在二阶系统上调用[高阶可行性定理](../integration/Downstream/IntegralDemo/HighOrder.lean)。

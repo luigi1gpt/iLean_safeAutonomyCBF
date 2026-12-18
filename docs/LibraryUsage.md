@@ -1,6 +1,6 @@
 # CBF 理论库的使用方式与最终定位
 
-**开发版新增**　[第 4.1 节 · 罚权与输入可行性](#penalty) · [第 4.2 节引言与第 4.2.1 节 · 输入冲突、共同控制与后继可行性](#first-order)
+**开发版新增**　[第 4.1 节 · 罚权与输入可行性](#penalty) · [第 4.2 节引言与第 4.2.1 节 · 输入冲突、共同控制与后继可行性](#first-order) · [第 4.2.2 节一般理论 · 高阶约束与实际轨迹安全](#high-order)
 
 **本库的长期目标是成为安全控制研究中可独立引用、可复用、可追溯的 Lean 4 数学基础库。** 研究者可以引入已验证的定理，为自己的模型证明适用条件，再将所得结论用于控制器验证、论文或新的数学研究。
 
@@ -8,10 +8,13 @@
 
 ## 目前可以使用哪些成果
 
+开发版含 99 个专题模块、473 条公开定理与引理、65 个编号反例。[总入口](../ILeanSafeAutonomyCBF.lean)直接导入 38 个模块，其余专题通过公开依赖导出。第 4 章接口可在[本地路径下游](#downstream-examples)复用，正式标签 `v0.3.0` 的范围见[版本对照](#public-dependency)。
+
 先在[定理索引](TheoremIndex.md)按问题选取合适的版本，复制条目中的完整 Lean 声明名，用 `#check` 查看类型。例如，[CBF-001](TheoremIndex.md#cbf-001) 需要对所有安全状态验证实际反馈，[CLF-004](TheoremIndex.md#clf-004) 只要求沿给定解在整个时间半轴验证实际输入。
 
 | 研究问题 | 可用的结果或后续工作 |
 | --- | --- |
+| 高阶末行始终可行，实际输出就安全吗？ | [定理 4.4–4.5 的调用](#high-order)区分逐点存在、实际控制与整段安全。[独立二阶示例](#high-order-demo)给出三种证明。 |
 | 输入有界时，怎样判断一阶安全行是否可行？ | [单行判据与共同输入](#first-order)区分盒内见证与放宽区域中的输入。例 4.3 还要区分力与加速度。 |
 | 当前可行，下一次求解还会可行吗？ | [给定闭环解与允许后继](#first-order)分别需要整段辅助行与后继证书。[独立下游](#first-order-demo)演示怎样验证一个固定控制。 |
 | 采样控制下怎样从高阶交集确认输出安全和实际输入合法？ | [正阶输出与带时间覆盖的投影](#covered-projection)检验阶数、活动区间及切换时的新决策。 |
@@ -1204,6 +1207,73 @@ lake -d integration/Downstream --no-cache build IntegralDemo.Feasibility
 
 [`common`](../integration/Downstream/IntegralDemo/Feasibility.lean#L89) 处理所有 $x\ge-1$，包括只有 $u=1$ 满足原行的边界。对初值 $x(0)=0$ 和轨迹 $x(t)=t$，[`feasible`](../integration/Downstream/IntegralDemo/Feasibility.lean#L53) 证明每个 $t\ge0$ 都有合法输入，[`controller`](../integration/Downstream/IntegralDemo/Feasibility.lean#L99) 进一步证明同一个固定输入 $1$ 在全程满足三行。
 
+<a id="high-order"></a>
+
+### 第 4.2.2 节一般理论 · 从高阶末行可行到实际轨迹安全
+
+本节使用[开发版总入口](../ILeanSafeAutonomyCBF.lean)，独立项目请选[本地路径依赖](#downstream-examples)。`v0.3.0` 仍是第 2、3 章的稳定基线。这里的例子用于复核一般理论，尚未进入原书例 4.4 和第 4.3 节。
+
+**先确定约束和阶数。** 对自治输出 $b$ 取 $m=n+1$，在 Lean 中用 `S.autonomousPsi b α n` 表示 $w=\psi_n$，用 `α n` 表示原书第 $m$ 个增益。由[末行等式](TheoremIndex.md#feas-024)和[输入集等式](TheoremIndex.md#feas-025)，判定原高阶末行可行可直接复用 $w$ 的一阶接口。若使用式 (4.22) 的展开式，另查[可微性和控制系数](TheoremIndex.md#feas-027)。
+
+**再选控制输入。** 设 `hc : S.IsFeasibilityCorner (S.autonomousPsi b α n) X lo`，即合法输入 `lo` 在整个 $X$ 上使末行最大。令 $B$ 表示 `S.highFeasibilityBarrier b α n lo`。对 `hx : x ∈ X`，用 `(hc.high_iff hx t).mp` 将当前末行可行转为 $B(x)\ge0$，用 `.mpr` 从非负裕度恢复输入集非空。多条约束共用一个合法极值输入时，可用 [`jointlyFeasible_highRows_iff_of_common_corner`](../ILeanSafeAutonomyCBF/Synthesis/HighOrderFeasibility.lean) 合并各行判据。
+
+| 手头的证据 | 可以调用的结论 |
+| --- | --- |
+| 初始末行可行，解全程留域，$B$ 连续可微，辅助增益在负半轴非正，实际控制整段满足式 (4.25) | [定理 4.4 的沿解版本](TheoremIndex.md#feas-035)给出每一时刻存在一个合法的原行输入。要验证实际控制，仍须核对它本身满足原行。 |
+| 式 (4.26) 的残差直接依赖输入 | 在上述初值和正则性条件下，对同一合法输入验证原行及残差非负，用 [`highBarrier_on_of_residual`](TheoremIndex.md#feas-036) 保持 $B\ge0$。 |
+| 残差只依赖状态，写作 $\varphi$ | 用 [`highCandidate_of_parallel`](TheoremIndex.md#feas-037) 核对高阶链、残差恒等式、候选的一阶相对阶、非负漂移、正比例控制系数和零输入合法性。给定 $B,\varphi\ge0$ 和候选增益条件后，[共同输入结论](TheoremIndex.md#feas-038)给出同时满足原行、候选行与辅助行的输入。 |
+| 已选好反馈，或准备直接实施 `lo` | 前者按 [`high_preserve`](TheoremIndex.md#feas-039) 验证整段共同控制和两个初值。后者按 [`high_corner_solution`](TheoremIndex.md#feas-040) 提供固定输入解、留域、两个非负初值和可微性、增益条件，即可取得实际控制的三行证明。 |
+
+[反例 64](Assumptions.md#high-degree-64) 中 $B\equiv1$，末行处处可行，$B$ 却没有一阶相对阶。需要该性质时可用[纯状态残差的充分条件](TheoremIndex.md#feas-033)或[线性末级增益的充要判据](TheoremIndex.md#feas-034)。[反例 65](Assumptions.md#high-candidate-65) 中实际控制遵守候选行，到 $6\log 2$ 时仍有 $b=3/2$ 和 $\varphi=3/4$，但 $B=-1/4$，此时原行已经无解。
+
+**验证式 (4.27) 的整段轨迹。** 对状态型候选，下面先使用定理 4.5 的[固定输入构造](../ILeanSafeAutonomyCBF/Synthesis/HighOrderFeasibility.lean#L158)得到松弛函数与 `HighFeasible` 证明。再用高阶链、全部初值和增益符号，将同一条轨迹转成[原 OCP 的可行轨迹](../ILeanSafeAutonomyCBF/OptimalControl/HighOrder.lean#L72)。将片段保存为 `UsageHighOrder.lean`，在构建当前主库后运行 `lake env lean -DwarningAsError=true UsageHighOrder.lean`。
+
+```lean
+import ILeanSafeAutonomyCBF
+
+open Set SafeAutonomyCBF
+
+example {E U ι : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup U] [NormedSpace ℝ U] {P : OCP E U ι} (D : P.CBFData)
+    {n : ℕ} {α : ℕ → ℝ → ℝ} {αf αu : ℝ → ℝ} {X : Set E} {φ : E → ℝ}
+    {lo : U} {γ : ℝ} {y : ℝ → E}
+    (h : P.sys.CandidateConditions (P.sys.autonomousPsi P.b α n) (α n) lo αf X φ γ)
+    (hc : P.sys.IsFeasibilityCorner (P.sys.autonomousPsi P.b α n) X lo)
+    (he : y 0 = P.initial)
+    (hy : IsSolutionOn (P.sys.closedLoop fun _ ↦ lo) y (Icc 0 P.T))
+    (hX : ∀ t ∈ Icc 0 P.T, y t ∈ X)
+    (hi : 0 ≤ P.sys.highFeasibilityBarrier P.b α n lo P.initial)
+    (hp : 0 ≤ φ P.initial)
+    (hd : ∀ x ∈ X, DifferentiableAt ℝ (P.sys.highFeasibilityBarrier P.b α n lo) x)
+    (hn : ∀ r : ℝ, r < 0 → αf r ≤ 0) (hu : ClassKOn αu (Ici 0))
+    (chain : P.sys.HasHOCBFChain (P.b ∘ Prod.snd) α (n + 1) 0)
+    (init : P.initial ∈ P.sys.hocbfRegion (P.b ∘ Prod.snd) α (n + 1) 0)
+    (sign : ∀ i < n + 1, ∀ r < (0 : ℝ), α i r ≤ 0) :
+    P.Feasible y (fun _ ↦ lo) := by
+  obtain ⟨_, htraj⟩ := D.exists_highSlack_of_candidate h hc he hy hX hi hp hd hn hu
+  exact (htraj.safe chain init sign).1
+```
+
+用 `(htraj.safe chain init sign).2` 取得高阶交集在整段上的成员关系。在 `ht : t ∈ Icc 0 P.T` 处，`htraj.pointwise ht` 给出同一输入和松弛值的[逐点可行性](../ILeanSafeAutonomyCBF/Synthesis/HighOrderFeasibility.lean)。若只验证当前状态，用 `highPointwise_isFeasible_iff` 检查高阶末行与全部附加硬行的共同输入。后继可行性还需 `highPointwise_successor_of_holds` 的保持段证书和兼容性等条件。要证明全程最优，另按 `HighOptimal` 检查目标、可积性和代价比较。
+
+<a id="high-order-demo"></a>
+
+#### 独立下游 · 用真实二阶系统复验定理 4.4 与定理 4.5
+
+[`IntegralDemo.HighOrder`](../integration/Downstream/IntegralDemo/HighOrder.lean) 仅经总入口导入主库，另按需导入 Mathlib。按[下游配置](#downstream-examples)准备依赖后，在仓库根目录运行以下命令。
+
+```powershell
+lake -d integration/Downstream --no-cache build IntegralDemo.HighOrder
+```
+
+取 $\dot x=y-x,\ \dot y=-u,\ u\in[-1,1]$ 和 $b=x$。输出具有[二阶相对阶](../integration/Downstream/IntegralDemo/HighOrder.lean#L61)。两级增益均取恒等映射，得到 $\psi_1=y$ 和末行 $y-u\ge0$。固定输入 $-1$ 使末行最大，故 $B=y+1$。取 $\alpha_f(s)=2s$，则 $\varphi=2(y+1)-u-(y-u)=y+2$。[残差与相对阶证明](../integration/Downstream/IntegralDemo/HighOrder.lean#L110)和[候选条件](../integration/Downstream/IntegralDemo/HighOrder.lean#L144)均由这个模型推导。
+
+[`common`](../integration/Downstream/IntegralDemo/HighOrder.lean#L194) 处理所有 $y\ge-1$ 的状态，包括只有 $u=-1$ 可用的边界。要验证执行效果，取初值 $(0,0)$，持续实施 $u=-1$。[显式解](../integration/Downstream/IntegralDemo/HighOrder.lean#L125)为 $x(t)=t-1+e^{-t},\ y(t)=t$。沿这条解可分别提取三种结果。
+
+1. [`feasible`](../integration/Downstream/IntegralDemo/HighOrder.lean#L183) 用定理 4.4 验证每个 $t\ge0$ 都存在满足输入界与原行的输入。
+2. [`controller`](../integration/Downstream/IntegralDemo/HighOrder.lean#L204) 用定理 4.5 验证所选的 $-1$ 本身在全程满足三行。
+3. [`safety`](../integration/Downstream/IntegralDemo/HighOrder.lean#L213) 提取 `(controller s hs.1).2.1.1` 中的原行及输入界证明，结合两层初值和增益符号调用 [`region_and_output_on`](TheoremIndex.md#feas-041)，得到高阶交集保持和 $x(t)\ge0$。
+
 <a id="research"></a>
 
 ## 二、组合已有结果，证明新定理
@@ -1362,7 +1432,7 @@ lake env leanchecker --verbose Tank
 lake env leanchecker --verbose IntegralDemo
 ```
 
-**在仓库内联调。** [仓库自带的独立工程](../integration/Downstream/lakefile.toml)默认构建同样的两个目标，通过 `path = "../.."` 使用本地主库，并复用本仓库已下载的依赖。在**本仓库根目录**按 [README 的下游验证说明](../README.md#独立下游验证)运行即可。当前开发版共构建七个模块。在正式版五个模块的基础上，[`IntegralDemo.Penalty`](../integration/Downstream/IntegralDemo/Penalty.lean) 调用定理 4.1、推论 4.1 及单行裕度判据，[`IntegralDemo.Feasibility`](#first-order-demo) 验证一阶共同输入和沿解保持。这种方式只验证本地源码。
+**在仓库内联调。** [仓库自带的独立工程](../integration/Downstream/lakefile.toml)默认构建同样的两个目标，通过 `path = "../.."` 使用本地主库，并复用本仓库已下载的依赖。在**本仓库根目录**按 [README 的下游验证说明](../README.md#独立下游验证)运行即可。当前开发版共构建 8 个模块。在正式版五个模块的基础上，[`IntegralDemo.Penalty`](../integration/Downstream/IntegralDemo/Penalty.lean) 调用定理 4.1、推论 4.1 及单行裕度判据，[`IntegralDemo.Feasibility`](#first-order-demo) 验证一阶共同输入和沿解保持，[`IntegralDemo.HighOrder`](#high-order-demo) 验证二阶系统上的定理 4.4–4.5 及输出安全。这种方式只验证本地源码。
 
 [Tank.lean](../integration/Downstream/Tank.lean) 只导入主库总入口。水箱模型为 $\dot x=-1+u$，允许输入为 $u\in[0,1]$。取 $b(x)=x$、$\alpha(s)=s$ 和恒定输入 $u=1$，安全约束化为 $-1+1+x=x\ge 0$。
 
