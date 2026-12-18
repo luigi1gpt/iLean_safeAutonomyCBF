@@ -34,6 +34,7 @@ public import ILeanSafeAutonomyCBF.Synthesis.FeedbackTracking
 public import ILeanSafeAutonomyCBF.Synthesis.HeldCBF
 public import ILeanSafeAutonomyCBF.Synthesis.HeldProjection
 public import ILeanSafeAutonomyCBF.Synthesis.HeldSafety
+public import ILeanSafeAutonomyCBF.Synthesis.HighOrderFeasibility
 public import ILeanSafeAutonomyCBF.Synthesis.HOCBFMargin
 public import ILeanSafeAutonomyCBF.Synthesis.HOCBFQP
 public import ILeanSafeAutonomyCBF.Synthesis.HOCBFQPGeometry

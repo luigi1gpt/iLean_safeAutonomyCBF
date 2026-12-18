@@ -10,9 +10,19 @@
 
 定理索引按研究问题组织，可按中英文名称、稳定编号或 Lean 声明名检索。常用入口包括[定理 2.1 的状态反馈版](docs/TheoremIndex.md#cbf-001)、[定理 2.2 的状态反馈版](docs/TheoremIndex.md#clf-001)和[交集不变性](docs/TheoremIndex.md#inv-002)。
 
-## 当前进度 · 第 4.2 节引言与第 4.2.1 节
+## 当前进度 · 第 4.2.2 节一般理论
 
-第 4 章已完成 [2 / 3 项](docs/BookMap.md#step-9)。以 `v0.3.0` 为稳定基线，本轮从 `cbd70aa` 增加 7 个专题模块、33 条公开定理与引理、4 个编号反例。开发版累计 **95 个专题模块、443 条公开定理与引理、63 个编号反例**，覆盖至式 (4.21)。第 4 章接口尚未发布。
+第 4 章已验收 [2 / 3 项](docs/BookMap.md#step-9)。第三项已完成[高相对阶约束的一般理论](docs/Chapter4Coverage.md#high-order)，覆盖式 (4.22)–(4.27)、定理 4.4–4.5 的条件修正版和注 4.1。例 4.4 与第 4.3 节尚未开展。
+
+以 `v0.3.0` 为稳定基线、`de62a27` 为开发基线，本轮新增 4 个专题模块、30 条公开定理与引理、2 个编号反例。开发版累计 **99 个专题模块、473 条公开定理与引理、65 个编号反例**。第 4 章接口尚未发布，使用方法见[独立下游的二阶系统示例](docs/LibraryUsage.md#high-order)。
+
+- **定理 4.4**　在给定闭环解上，初始可行且全程满足辅助行时，可在固定极值输入、裕度正则性和增益保号等条件下证明原高阶行始终有可行输入。要保证原输出安全，还须核查实际控制、各级初值与比较条件。[反例 64](docs/Assumptions.md#high-degree-64)中二阶末行化为 $-u$，可行裕度恒等于 $1$，无法据此推断裕度具有一阶相对阶。
+- **定理 4.5**　[反例 65](docs/Assumptions.md#high-candidate-65)的反馈始终满足候选行和输入界。在 $t=3\log 4$ 时，原输出 $b=3/2$ 仍为正，可行裕度已降至 $-1/4$，高阶末行没有可行输入。[同一模型的正例](Tests/HighOrderControl.lean)用固定极值输入同时满足原行、候选行和辅助行。
+- **式 (4.27) 与注 4.1**　[有限时域问题](ILeanSafeAutonomyCBF/OptimalControl/HighOrder.lean)与[逐点 QP](ILeanSafeAutonomyCBF/Synthesis/HighOrderFeasibility.lean)分别表达整段可行性和各时刻的共同决策。[多行测试](Tests/HighOrderFamily.lean)验证多条约束共用极值输入时的判据，也给出逐条可行却没有共同输入的例子。
+
+### 第 4.2 节引言与第 4.2.1 节 · 一阶可行性保持
+
+这一阶段从 `cbd70aa` 开始，覆盖至式 (4.21)，增加 7 个专题模块、33 条公开定理与引理和 4 个编号反例。详见[版本记录](CHANGELOG.md)。
 
 - [定义 4.1–4.3 与引理 4.1](docs/Chapter4Coverage.md#first-order)区分下一步可行、当前约束有共同输入以及候选函数的相对阶。对单行约束，投影条带和原输入盒的可行性等价。
 - [定理 4.2](docs/Chapter4Coverage.md#barrier)分别给出沿解保持、增广点问题和整段可行轨迹的条件。[定理 4.3](docs/Chapter4Coverage.md#candidate)给出共同输入和固定顶点控制的构造。
@@ -132,7 +142,7 @@ rev = "v0.3.0"
 
 **已完成 8 / 15 项**　每项对应表中一行，按验收清单计数。
 
-**下一步**　[第 9 项 · 可行性保证](docs/BookMap.md#step-9)　定理 4.4–4.5。验证高相对阶推广及巡航控制案例，分开证明连续可行域保持与给定后继关系下的递归可行。
+**下一步**　[第 9 项 · 可行性保证](docs/BookMap.md#step-9)　核查例 4.4 的高阶可行性条件，再完成第 4.3 节的巡航控制案例。
 
 | 阶段 | 理论内容 | 对应原书 | 当前进度 |
 | --- | --- | --- | --- |
@@ -184,10 +194,10 @@ rev = "v0.3.0"
 
 [完整架构设计方案](docs/Architecture.md)说明模块依赖和七阶段路线。`v0.3.0` 主库收录 81 个专题模块、382 条公开定理与引理，测试累计覆盖 57 个编号反例。式 (2.20) 的有限时域安全性与[采样执行](docs/Architecture.md#sampled)共用[任意起点的区间安全判据](docs/TheoremIndex.md#cbf-006)。式 (2.21) 的逐点最优性、[连续反馈下的跟踪](docs/Architecture.md#relaxed)和保持期间的安全性各有独立条件。
 
-使用 `import ILeanSafeAutonomyCBF` 即可访问主库的全部公开声明，命名空间为 `SafeAutonomyCBF`。开发版[总入口](ILeanSafeAutonomyCBF.lean)直接公开导入以下 37 个模块。正式标签 `v0.3.0` 只含其中的 32 个。开发版增加 `Constraints.SymmetricBox`、`Feasibility.Positive`、`Feasibility.SecondOrder`、`Synthesis.FeasibilityQP` 和 `Synthesis.HOCBFMargin`。
+使用 `import ILeanSafeAutonomyCBF` 即可访问主库的全部公开声明，命名空间为 `SafeAutonomyCBF`。开发版[总入口](ILeanSafeAutonomyCBF.lean)直接公开导入以下 38 个模块，传递覆盖[全部 99 个专题模块](docs/Architecture.md#modules)。正式标签 `v0.3.0` 只含其中的 32 个。开发版增加 `Constraints.SymmetricBox`、`Feasibility.Positive`、`Feasibility.SecondOrder`、`Synthesis.FeasibilityQP`、`Synthesis.HighOrderFeasibility` 和 `Synthesis.HOCBFMargin`。
 
 <details>
-<summary>展开开发版 37 个模块的导入语句</summary>
+<summary>展开开发版 38 个模块的导入语句</summary>
 
 ```lean
 import ILeanSafeAutonomyCBF.CBF.ForwardInvariance
@@ -224,6 +234,7 @@ import ILeanSafeAutonomyCBF.Synthesis.FeedbackTracking
 import ILeanSafeAutonomyCBF.Synthesis.HeldCBF
 import ILeanSafeAutonomyCBF.Synthesis.HeldProjection
 import ILeanSafeAutonomyCBF.Synthesis.HeldSafety
+import ILeanSafeAutonomyCBF.Synthesis.HighOrderFeasibility
 import ILeanSafeAutonomyCBF.Synthesis.HOCBFMargin
 import ILeanSafeAutonomyCBF.Synthesis.HOCBFQP
 import ILeanSafeAutonomyCBF.Synthesis.HOCBFQPGeometry
@@ -284,13 +295,16 @@ lean --run scripts/Roadmap.lean --check
 - [`IntegralDemo.ChannelFamily`](integration/Downstream/IntegralDemo/ChannelFamily.lean) 在同一目标中验证空族、单通道与固定扩展。它只导入下游自身的 `IntegralDemo.Model`。
 - [`IntegralDemo.Penalty`](integration/Downstream/IntegralDemo/Penalty.lean) 在原始单积分器上分别调用定理 4.1、推论 4.1 和单行裕度判据。
 - [`IntegralDemo.Feasibility`](integration/Downstream/IntegralDemo/Feasibility.lean) 在同一系统上验证定理 4.2–4.3 的沿解保持、共同输入与具体控制器。
+- [`IntegralDemo.HighOrder`](integration/Downstream/IntegralDemo/HighOrder.lean) 在[二阶系统](docs/LibraryUsage.md#high-order)上调用定理 4.4–4.5 的条件修正版，验证末行可行、三行的共同输入、固定控制和高阶交集安全。
 
-这里验证本地路径依赖，共七个下游模块。正式标签 `v0.3.0` 对应前五个模块，参阅[下游示例配置](docs/LibraryUsage.md#downstream-examples)。
+这里验证本地路径依赖，共 8 个下游模块。正式标签 `v0.3.0` 对应前五个模块，参阅[下游示例配置](docs/LibraryUsage.md#downstream-examples)。
 
 ### 示例和回归测试
 
 | 想核对的内容 | 可运行的文件 |
 | --- | --- |
+| 高阶可行性条件如何失效 | [相对阶退化](Tests/Counterexamples/HighOrderDegree.lean)、[候选控制模型](Tests/Counterexamples/HighOrderPlant.lean)与[失去可行性的闭环解](Tests/Counterexamples/HighOrderCandidate.lean)。 |
+| 怎样验证选定控制和多条约束 | [二阶控制对照](Tests/HighOrderControl.lean)、[式 (4.27) 的调用](Tests/HighOrderFeasibility.lean)与[注 4.1 的共同输入判据](Tests/HighOrderFamily.lean)。 |
 | 高阶初值与辅助状态有界性 | [初值正例](Tests/AuxiliaryInitial.lean#L104)、[能量界与越界](Tests/StateBoundedness.lean#L50)、[内部状态无界](Tests/AuxiliaryBoundedness.lean#L121)及[该模型的精确判据](Tests/AuxiliaryBoundedness.lean#L91)。 |
 | 式 (3.7) 对一条解和所有解的区别 | [反例 37 的量词核对](Tests/Counterexamples/HOCBFOriginalScope.lean)、[反例 50 的半轴解](Tests/Counterexamples/HOCBFOrbit.lean)及[完整加强反例](Tests/Counterexamples/HOCBFAllSolutions.lean#L242)。 |
 | 同一安全初值是否有半轴解 | [延拓测试](Tests/Continuation.lean)与[有限时间逃逸反例](Tests/Counterexamples/HOCBFEscape.lean)对比 $r'=0$ 和 $r'=1+r^2$。 |
@@ -362,6 +376,7 @@ lean --run scripts/Roadmap.lean --check
 | 第 3.5 节 · 保持段安全 | `HasHoldMargin`、`safe_of_hocbf_margin`、`safe_of_ihocbf_margin`、`project_safe` | [保持执行](ILeanSafeAutonomyCBF/Synthesis/HeldSafety.lean) · [下游用法](docs/LibraryUsage.md#hocbf-qp) |
 | 第 4.1 节 · 罚权 | `PenaltyCompatibleOn`、`exists_positive_penalty` | [罚权定义](ILeanSafeAutonomyCBF/Feasibility/Zero.lean) · [下游用法](docs/LibraryUsage.md#penalty) |
 | 第 4.2 节引言与第 4.2.1 节 · 一阶可行性 | `IsFeasibilityConstraintOn`、`IsConflictFreeOn`、`IsCandidateOn`、`CandidateConditions.corner_solution` | [可行性约束](ILeanSafeAutonomyCBF/Feasibility/Recursive.lean) · [增广问题](ILeanSafeAutonomyCBF/Synthesis/FeasibilityQP.lean) · [下游用法](docs/LibraryUsage.md#first-order) |
+| 第 4.2.2 节一般理论 · 高阶可行性 | `highFeasibilityBarrier`、`hocbfInputs_nonempty_on_of_highBarrier`、`CandidateConditions.high_corner_solution`、`HighFeasible` | [末行判据](ILeanSafeAutonomyCBF/Feasibility/HighOrder.lean) · [沿解保持](ILeanSafeAutonomyCBF/Feasibility/HighOrderControl.lean) · [下游用法](docs/LibraryUsage.md#high-order) |
 
 ### 定义中的约定
 

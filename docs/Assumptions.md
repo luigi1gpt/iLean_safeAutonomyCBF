@@ -4,6 +4,8 @@
 
 [第 4.2 节引言与第 4.2.1 节](Chapter4Coverage.md#first-order) · [反例 60 · 力与加速度](#units-60) · [反例 61 · 相对阶](#degree-61) · [反例 62 · 控制选择](#candidate-62) · [反例 63 · 变号点](#symmetric-63)
 
+[第 4.2.2 节 · 一般理论](Chapter4Coverage.md#high-order) · [反例 64 · 高阶裕度退化](#high-degree-64) · [反例 65 · 候选反馈与高阶交集](#high-candidate-65)
+
 [返回项目首页](../README.md) · [定理索引](TheoremIndex.md) · [按原书查进度](BookMap.md) · [第 3 章覆盖表](Chapter3Coverage.md) · [调用示例](LibraryUsage.md) · [定理入库标准](TheoremAdmission.md)
 
 使用定理前，先对照这里的量词、输入集和解的时间域，再核对链接中的 Lean 声明。页码按[原书清单](BookMap.md)计，PDF 从封面起算。反例检验特定的弱化或推广，不能据此断言原书在所有解释下都有误。
@@ -2452,6 +2454,77 @@ $$
 令 $\dot x=xu_1-u_2,\ U=[-1,1]^2,\ b=x+1,\ \alpha=\mathrm{id}$。$L_gb=(x,-1)$ 始终非零，第一分量却能变号。[精确最大裕度](../Tests/Counterexamples/SymmetricBox.lean#L99)为 $x+2+|x|$。[在 $x=0$](../Tests/Counterexamples/SymmetricBox.lean#L110)，$b=1$、裕度为 $2$，左右导数分别为 $0$ 和 $2$。即使原输出有 CBF 证书且相对阶为一，也不能直接对该裕度使用经典 Lie 导数。
 
 [合法控制 $(0,-1)$](../Tests/Counterexamples/SymmetricBox.lean#L83) 产生 $x(t)=t-1$，全程满足原行并在 $t=1$ 穿过变号点。安全集上[不存在统一最大化输入](../Tests/Counterexamples/SymmetricBox.lean#L132)。固定该合法控制可取[光滑下界](../Tests/Counterexamples/SymmetricBox.lean#L146) $x+2$，与精确裕度相差 $|x|$。式 (4.18)–(4.21) 的对称化可用于逐点比较，原盒含零时取[内接对称盒](../ILeanSafeAutonomyCBF/Constraints/SymmetricBox.lean#L45)也可能缩小可行集，仍须单独验证可微性。
+
+## 第 4.2.2 节 · 高相对阶可行性保证的一般理论
+
+[原书逐项对照](Chapter4Coverage.md#high-order) · 印刷第 44–46 页，PDF 第 60–62 页，式 (4.22)–(4.27) 及注 4.1。
+
+记 $H_m(x,u)$ 为原 HOCBF 末行的左端，约束写成 $H_m(x,u)\ge0$。有统一极值输入 $\bar u\in U$ 时，令 $B=b_{hF}=H_m(\cdot,\bar u)$。[逐点判据](../ILeanSafeAutonomyCBF/Feasibility/HighOrder.lean#L80)给出 $B(x)\ge0$ 与原末行存在合法输入的等价关系。使用这条判据时，须区分下面三个问题。
+
+| 问题 | 需要核查的条件 |
+| --- | --- |
+| 定理 4.4 能否保持原行可行？ | [沿解版本](../ILeanSafeAutonomyCBF/Feasibility/HighOrderControl.lean#L31)要求初始原行可行、统一极值输入、闭区间解留域、$B$ 连续可微、辅助增益在负半轴非正，且实际控制整段满足式 (4.25)。结论仅给出各时刻存在合法输入。 |
+| 定理 4.5 能否为同一时刻的三行选出共同输入？ | [共同输入定理](../ILeanSafeAutonomyCBF/Feasibility/HighOrderControl.lean#L75)同时使用 $B(x)\ge0$ 和 $\varphi(x)\ge0$，还要求候选残差恒等式、相对阶、漂移符号、控制行的正比例关系、零输入合法及候选增益条件。 |
+| 能否保证实际轨迹留在高阶交集内？ | [高阶交集保持](../ILeanSafeAutonomyCBF/Feasibility/HighOrderControl.lean#L120)单独检查高阶链、所有层的初值、负半轴增益符号、解存在和实际输入整段满足原末行与输入界。 |
+
+<a id="high-degree-64"></a>
+
+### 反例六十四 · 高阶可行性障碍函数的相对阶可能退化
+
+式 (4.24) 后的说明从表达式中含有 $\psi_{m-1}$ 推断 $B$ 的相对阶为一。取[二阶系统](../Tests/Counterexamples/HighOrderDegree.lean#L26)
+
+$$
+\dot x=v,\qquad \dot v=-x-2v-u,\qquad U=[-1,1],\quad b=x,\quad
+\alpha_1=\alpha_2=\mathrm{id}.
+$$
+
+此时 $L_gb=0$，$L_gL_fb=-1$，$\psi_1=x+v$。将动力学代入，[递推行](../Tests/Counterexamples/HighOrderDegree.lean#L90)和[原书展开行](../Tests/Counterexamples/HighOrderDegree.lean#L97)都化为
+
+$$
+H_2=\dot\psi_1+\psi_1=v+(-x-2v-u)+(x+v)=-u .
+$$
+
+[Lean 反例 64](../Tests/Counterexamples/HighOrderDegree.lean#L165)验证了原输出的二阶相对阶、两种 HOCBF 证书和统一极值输入 $\bar u=-1$。该输入使 $B\equiv1$，故 $L_gB=0$，无法取得一阶相对阶。与[反例 61](#degree-61)相比，此处原输出确实有二阶相对阶，且首个非零输入系数符号固定。退化来自末行中状态项完全抵消。
+
+**结论边界。** 该例中原约束始终有解，因而只排除了相对阶的自动推断。若要将 $B$ 作为一阶输出使用，须另证其可微性和 $L_gB\ne0$。在末级增益为 $\alpha_m(s)=ks$ 且相关导数存在时，可用[不抵消判据](../ILeanSafeAutonomyCBF/Feasibility/HighOrder.lean#L154)检查每一点的控制系数。仅用区间比较保持 $B\ge0$ 时，可以直接验证实际辅助不等式。
+
+<a id="high-candidate-65"></a>
+
+### 反例六十五 · 定理 4.5 中任意候选控制器的后续可行性
+
+在 $X=\mathbb R^2$ 取[系统及增益](../Tests/Counterexamples/HighOrderPlant.lean#L30)
+
+$$
+\dot x=y-x/6,\qquad \dot y=-u,\qquad U=[-1,1],\quad b=x,\quad
+\alpha_1(s)=s/6,\quad\alpha_2(s)=s,\quad\alpha_f(s)=2s,\quad\alpha_u(s)=s.
+$$
+
+[第一层](../Tests/Counterexamples/HighOrderPlant.lean#L88)为 $\psi_1=y$，[高阶交集](../Tests/Counterexamples/HighOrderPlant.lean#L98)为 $x\ge0,\ y\ge0$。原末行 $H_2=y-u$ 在 $\bar u=-1$ 取得最大值 $B=y+1$。式 (4.25) 左端 $H_F=2(y+1)-u$，故[式 (4.26) 的差值](../Tests/Counterexamples/HighOrderPlant.lean#L223)为 $\varphi=H_F-H_2=y+2$。它满足 $L_f\varphi=0$、$L_g\varphi=L_gL_fb=-1$，即[正比例系数为 1](../Tests/Counterexamples/HighOrderPlant.lean#L237)。原输出有[递推](../Tests/Counterexamples/HighOrderPlant.lean#L164)和[展开](../Tests/Counterexamples/HighOrderPlant.lean#L187)两种完整 HOCBF 证书，[$B$](../Tests/Counterexamples/HighOrderPlant.lean#L250) 和 [$\varphi$](../Tests/Counterexamples/HighOrderPlant.lean#L257) 也各有 CBF 证书。
+
+**实际反馈。** [初值](../Tests/Counterexamples/HighOrderCandidate.lean#L113)为 $(6,1)$，两层初值严格为正，$B=2,\ \varphi=3$，实际输入 $1$ 同时满足原行、辅助行和候选行。取[局部 Lipschitz 反馈](../Tests/Counterexamples/HighOrderCandidate.lean#L57)
+
+$$
+u=\max\{0,\min\{(y+2)/3,1\}\}.
+$$
+
+在每个 $\varphi\ge0$ 的状态，它都属于 $U\cap U_s$。令 $r=e^{-t/6}$，则[实际闭环解](../Tests/Counterexamples/HighOrderCandidate.lean#L103)与[所选输入](../Tests/Counterexamples/HighOrderCandidate.lean#L201)为
+
+$$
+x(t)=6-18(1-r)^2,\qquad y(t)=3r^2-2,\qquad u(t)=r^2=e^{-t/3}.
+$$
+
+由 $\dot r=-r/6$ 得 $\dot x=6r^2-6r=y-x/6$、$\dot y=-r^2=-u$。因此所有 $t\ge0$ 都有 $\varphi=3r^2>0$ 且 $\dot\varphi+\varphi=2r^2>0$。原末行却为 $2r^2-2$，在 $t>0$ 时实际控制就已违反原行。
+
+**可行输入消失。** 在 $\tau=6\log 2=3\log 4$ 时，$r=1/2$。[精确取值](../Tests/Counterexamples/HighOrderCandidate.lean#L129)为
+
+$$
+b=\tfrac32,\qquad \psi_1=-\tfrac54,\qquad B=-\tfrac14,\qquad
+\varphi=\tfrac34,\qquad u=\tfrac14.
+$$
+
+原行要求 $u\le-5/4$，与 $u\ge-1$ 冲突。此时[两种原行的合法输入集均为空](../Tests/Counterexamples/HighOrderCandidate.lean#L137)。在 $[0,\tau]$ 上[原输出始终至少为 $3/2$](../Tests/Counterexamples/HighOrderCandidate.lean#L48)，但中间层已离开高阶交集。与[反例 62](#candidate-62)相比，这里保留了原问题在高阶交集内的完整 HOCBF 证书。该证书对已经离开交集的状态不提供逐点可行性保证。
+
+**量词与修正。** [Lean 反例 65](../Tests/Counterexamples/HighOrderCandidate.lean#L156)排除“任取满足候选行与输入界的控制器都能保持后续原行可行”的读法。同一初值下[恒零输入](../Tests/Counterexamples/HighOrderCandidate.lean#L184)使状态保持在 $(6,1)$，三行始终成立。可行控制器仍然存在，该例也没有断言优化器必会选中上述反馈。要保持两个辅助水平，可以[要求实际控制同时执行原行与候选行](../ILeanSafeAutonomyCBF/Feasibility/HighOrderControl.lean#L87)并验证相应初值及正则性，或在统一极值输入的解存在且留域等条件下使用[固定输入构造](../ILeanSafeAutonomyCBF/Feasibility/HighOrderControl.lean#L103)。
 
 ## 更新规则
 

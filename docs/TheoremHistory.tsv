@@ -442,3 +442,33 @@ v0.4.0-dev	FEAS-020	add	SafeAutonomyCBF.OCP.CBFData.isFeasibilityConstraintOn_of
 v0.4.0-dev	FEAS-021	add	SafeAutonomyCBF.OCP.CBFData.pointwiseWithRow_on_of_feasibilityBarrier	3680843570224799241	沿解保证增广点问题可行
 v0.4.0-dev	FEAS-022	add	SafeAutonomyCBF.OCP.CBFData.isFeasible_of_common_feedback	16034597084028943225	共同反馈给出有限时域可行轨迹
 v0.4.0-dev	FEAS-023	add	SafeAutonomyCBF.OCP.CBFData.exists_slack_of_candidate	7930162577720906391	状态候选给出增广问题的可行控制
+v0.4.0-dev	FEAS-024	add	SafeAutonomyCBF.ControlAffineSystem.hocbfValue_eq_cbfValue_last	1372426363933289141	自治 HOCBF 末行化为一阶 CBF 行
+v0.4.0-dev	FEAS-025	add	SafeAutonomyCBF.ControlAffineSystem.hocbfInputs_eq_safeInputs_last	9589946624725360452	自治 HOCBF 与末级一阶约束的输入集相等
+v0.4.0-dev	FEAS-026	add	SafeAutonomyCBF.ControlAffineSystem.HasHOCBFChain.lieG_last	10054417656497349150	递推链确定末级控制系数
+v0.4.0-dev	FEAS-027	add	SafeAutonomyCBF.ControlAffineSystem.highFeasibilityBarrier_eq_autonomousValue	4071140022289034965	高阶可行性障碍与原书展开式一致
+v0.4.0-dev	FEAS-028	add	SafeAutonomyCBF.ControlAffineSystem.IsFeasibilityCorner.high_iff	10854299779236016561	高阶末行可行的精确符号判据
+v0.4.0-dev	FEAS-029	add	SafeAutonomyCBF.ControlAffineSystem.hocbfInputs_nonempty_iff_slab	13287125811364713684	高阶末行在输入盒与带状区域上的可行性等价
+v0.4.0-dev	FEAS-030	add	SafeAutonomyCBF.ControlAffineSystem.highCorner_of_nonpos	10231837136841191256	非正高阶控制系数给出统一最优下界顶点
+v0.4.0-dev	FEAS-031	add	SafeAutonomyCBF.ControlAffineSystem.hocbfValue_add_highResidual	3256404142126974737	高阶末行与精确残差还原辅助行
+v0.4.0-dev	FEAS-032	add	SafeAutonomyCBF.ControlAffineSystem.highResidual_independent_iff	14301135233903319749	高阶残差与输入无关的充要条件
+v0.4.0-dev	FEAS-033	add	SafeAutonomyCBF.ControlAffineSystem.highBarrier_degree_one_of_independent	9403944990851912954	纯状态残差保证高阶可行性障碍具有一阶相对阶
+v0.4.0-dev	FEAS-034	add	SafeAutonomyCBF.ControlAffineSystem.highBarrier_degree_one_iff_linear	445899319075739914	线性末级增益下可行性障碍相对阶为一的充要条件
+v0.4.0-dev	FEAS-035	add	SafeAutonomyCBF.ControlAffineSystem.hocbfInputs_nonempty_on_of_highBarrier	10153642414045409037	辅助行保持高阶安全输入集非空
+v0.4.0-dev	FEAS-036	add	SafeAutonomyCBF.ControlAffineSystem.highBarrier_on_of_residual	13144634038970804428	原高阶末行与残差共同保持可行性障碍非负
+v0.4.0-dev	FEAS-037	add	SafeAutonomyCBF.ControlAffineSystem.highCandidate_of_parallel	17242419772319488036	从高阶首项的平行条件构造状态型候选
+v0.4.0-dev	FEAS-038	add	SafeAutonomyCBF.ControlAffineSystem.CandidateConditions.high_common_input	16706627839520449424	高阶末行、候选行与辅助行的共同输入
+v0.4.0-dev	FEAS-039	add	SafeAutonomyCBF.ControlAffineSystem.CandidateConditions.high_preserve	14881327345033111137	共同控制保持候选值与高阶可行性障碍非负
+v0.4.0-dev	FEAS-040	add	SafeAutonomyCBF.ControlAffineSystem.CandidateConditions.high_corner_solution	3516009767864138975	固定顶点控制实现高阶末行、候选行与辅助行
+v0.4.0-dev	FEAS-041	add	SafeAutonomyCBF.ControlAffineSystem.HasHOCBFChain.region_and_output_on	7160374877860107463	沿实际执行高阶末行的解保持各级约束及输出安全
+v0.4.0-dev	FEAS-042	add	SafeAutonomyCBF.OCP.CBFData.exists_highSlack_iff	12335227191585538529	高阶轨迹的自由松弛存在判据
+v0.4.0-dev	FEAS-043	add	SafeAutonomyCBF.OCP.CBFData.highFeasible_one_iff	17952053482573021562	一阶空附加族还原原问题
+v0.4.0-dev	FEAS-044	add	SafeAutonomyCBF.OCP.CBFData.HighFeasible.safe	3927641228815894536	高阶增广轨迹恢复原问题安全性
+v0.4.0-dev	FEAS-045	add	SafeAutonomyCBF.ControlAffineSystem.mem_highResidualRow_iff	7176971370240704733	直接分支的高阶残差行判据
+v0.4.0-dev	FEAS-046	add	SafeAutonomyCBF.ControlAffineSystem.jointlyFeasible_highRows_iff_of_common_corner	15779331040876923057	共享最大化输入时的多行联合可行判据
+v0.4.0-dev	FEAS-047	add	SafeAutonomyCBF.OCP.CBFData.highPointwise_isFeasible_iff	16515138046332586840	高阶点问题的共同硬约束判据
+v0.4.0-dev	FEAS-048	add	SafeAutonomyCBF.OCP.CBFData.highPointwise_isQP	11131512191950405236	高阶点问题的有限二次规划表示
+v0.4.0-dev	FEAS-049	add	SafeAutonomyCBF.OCP.CBFData.HighFeasible.pointwise	16401455170486712604	从高阶可行轨迹提取逐点决策
+v0.4.0-dev	FEAS-050	add	SafeAutonomyCBF.OCP.CBFData.highPointwise_on_of_highBarrier	15680357991152285676	辅助行保持增广高阶点问题可行
+v0.4.0-dev	FEAS-051	add	SafeAutonomyCBF.OCP.CBFData.highPointwise_successor_of_holds	14067322605929161720	高阶点问题在认证保持段后的递归可行性
+v0.4.0-dev	FEAS-052	add	SafeAutonomyCBF.OCP.CBFData.exists_highFeasible_of_common_feedback	9069180608472475489	共同反馈实现高阶增广可行轨迹
+v0.4.0-dev	FEAS-053	add	SafeAutonomyCBF.OCP.CBFData.exists_highSlack_of_candidate	8416741059041930793	固定顶点实现状态候选分支的高阶轨迹

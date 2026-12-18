@@ -1,5 +1,14 @@
 # 版本记录
 
+## 开发中 · 第 4.2.2 节一般理论
+
+以 [v0.3.0](docs/Release.md#v0-3-0) 为稳定基线、`de62a27` 为开发基线。本轮完成[高相对阶约束的可行性保证](docs/Chapter4Coverage.md#high-order)的一般理论，新增 4 个专题模块、30 条公开定理与引理和反例 64–65。开发版累计 99 个专题模块、473 条公开定理与引理、65 个编号反例。[第 4 章](docs/BookMap.md#step-9)维持 2/3 项，例 4.4 与第 4.3 节尚未开展。版本、工具链及既有接口保持不变。
+
+- [式 (4.22)–(4.24)](ILeanSafeAutonomyCBF/Feasibility/HighOrder.lean)将正阶自治 HOCBF 末行化为上一级输出的一阶行，给出单行盒判据、固定极值输入下的可行裕度和线性末级增益下的相对阶判据。[反例 64](docs/Assumptions.md#high-degree-64)验证了状态项完全抵消时裕度可以是常数。
+- [定理 4.4–4.5 的条件修正版](ILeanSafeAutonomyCBF/Feasibility/HighOrderControl.lean)区分沿解保持可行、同一输入满足多行及原输出安全。[反例 65](docs/Assumptions.md#high-candidate-65)证明只落实候选行和输入界仍可失去末行可行性。[同模型对照](Tests/HighOrderControl.lean)验证固定极值输入的构造，并展示仅执行式 (4.25) 时实际末行可能为负。
+- [式 (4.27)](ILeanSafeAutonomyCBF/OptimalControl/HighOrder.lean)保留动力学、初值、输入界和 CLF 松弛，加入高阶末行及附加硬行。[逐点问题与后继条件](ILeanSafeAutonomyCBF/Synthesis/HighOrderFeasibility.lean)分别处理有限 QP、共同反馈和允许的保持段。[实例](Tests/HighOrderFeasibility.lean)给出零代价最优解，并证明从反例 65 失去可行性的状态重新出发时，任意 CLF 松弛都无法恢复可行性。
+- [注 4.1 的多行测试](Tests/HighOrderFamily.lean)对比共用极值输入的情形和要求 $u\ge1$ 与 $u\le9/16$ 的两条冲突行。[总入口](ILeanSafeAutonomyCBF.lean)新增 `Synthesis.HighOrderFeasibility`，直接公开导入 38 个模块。[独立下游](docs/LibraryUsage.md#high-order)新增 `IntegralDemo.HighOrder`，累计 8 个模块。
+
 ## 开发中 · 第 4.2 节引言与第 4.2.1 节
 
 以 `v0.3.0` 为稳定基线、`cbd70aa` 为开发基线。本轮增加 7 个专题模块、33 条公开定理与引理（CON-024–033、FEAS-001–023）和[反例 60–63](docs/Assumptions.md#units-60)。保留版本、工具链及既有接口。
