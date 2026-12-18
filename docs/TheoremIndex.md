@@ -8,7 +8,7 @@
 
 **按第 3 章原书编号反查**　[公式](Chapter3Coverage.md#formulas) · [定义](Chapter3Coverage.md#definitions) · [三条定理](Chapter3Coverage.md#theorems) · [式 (3.19) 的量词](Chapter3Coverage.md#quantifiers) · [例与注记](Chapter3Coverage.md#examples) · [无编号主张](Chapter3Coverage.md#applications) · [图示](Chapter3Coverage.md#figures) · [反例](Chapter3Coverage.md#limits)。相关条目的“来源”栏可直接返回对应行。
 
-**第 4 章开发中**　以 `v0.3.0` 为基线，[第 4.1 节](Chapter4Coverage.md#penalty)新增 28 条，[第 4.2 节引言和第 4.2.1 节](Chapter4Coverage.md#first-order)新增 33 条，[第 4.2.2 节一般理论](Chapter4Coverage.md#high-order)新增 30 条，[例 4.4](Chapter4Coverage.md#acc-example44)新增 5 条，当前工作树共 478 条。下列新增编号尚未收入正式标签。
+**第 4 章开发中**　以 `v0.3.0` 为基线，[第 4.1 节](Chapter4Coverage.md#penalty)新增 28 条，[第 4.2 节引言和第 4.2.1 节](Chapter4Coverage.md#first-order)新增 33 条，[第 4.2.2 节一般理论](Chapter4Coverage.md#high-order)新增 30 条，[例 4.4](Chapter4Coverage.md#acc-example44)新增 5 条，[第 4.3 节](Chapter4Coverage.md#acc-optimum)新增 5 条，当前工作树共 483 条。下列新增编号尚未收入正式标签。
 
 | 想证明什么 | 选用哪条结果 |
 | --- | --- |
@@ -20,6 +20,7 @@
 | 定理 4.4、4.5 如何得到一条可行轨迹 | [辅助行 FEAS-035](#feas-035) · [固定控制 FEAS-040](#feas-040) · [共同反馈 FEAS-052](#feas-052) · [反例 65](Assumptions.md#high-candidate-65) |
 | 式 (4.27) 和多行约束如何使用 | [轨迹 FEAS-042](#feas-042) · [多行 FEAS-046](#feas-046) · [QP FEAS-048](#feas-048) · [后继 FEAS-051](#feas-051) |
 | 例 4.4 的速度界何时足够 | [保守下界 FEAS-054](#feas-054) · [联合判据 FEAS-056](#feas-056) · [制动构造 FEAS-058](#feas-058) · [反例 66](Assumptions.md#acc-candidate-66) |
+| 式 (4.36) 的松弛 QP 何时有唯一解 | [可行集凸性 OPT-016](#opt-016) · [罚权必要性 OPT-017](#opt-017) · [三行表示 OPT-018](#opt-018) · [存在 OPT-019](#opt-019) · [唯一 OPT-020](#opt-020) |
 | 定理 4.1 和推论 4.1 能否用非负罚权实现 | [全局比较 PEN-012](#pen-012) · [零输入 PEN-013](#pen-013) · [零权与证书 PEN-003](#pen-003) |
 | 小正罚权何时足够，如何保留指定初值 | [紧域 PEN-016](#pen-016) · [损失界 PEN-017](#pen-017) · [二阶 PEN-020](#pen-020) · [反例 58、59](Assumptions.md#penalty-58) |
 | 如何计算单条 HOCBF 行的最大裕度 | [输入盒 CON-022](#con-022) · [紧输入 HQP-024](#hqp-024) · [顶点判据 HQP-025](#hqp-025) |
@@ -6893,6 +6894,78 @@ import ILeanSafeAutonomyCBF
 | 数学结论 | 两个水平保持非负，固定控制全程同时满足输入界、高阶行、候选行与辅助行。 |
 | Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.HighFeasibilityComparison.corner_solution`](../ILeanSafeAutonomyCBF/Feasibility/Comparison.lean#L104) |
 | 适用限制 | 该定理使用给定解。例 4.4 另证局部解存在，未据此声称任意指定时域可行。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+## 第 4.3 节 · 区间上的松弛跟踪二次规划
+
+<a id="opt-016"></a>
+
+### OPT-016 · 有限仿射约束下二次规划的可行集凸性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Convexity of the feasible set of a quadratic program with affine constraints |
+| 来源 | [第 4.3 节](Chapter4Coverage.md#acc-optimum) · 式 (4.36) 的通用几何性质 |
+| 数学假设 | 实赋范空间上的逐点问题 $Q$ 满足 `IsQuadraticProgram κ`，完整决策的可行集由有限族仿射不等式给出。 |
+| 数学结论 | $Q$ 的可行集是凸集，由各仿射半空间取交得到。 |
+| Lean 声明 | [`SafeAutonomyCBF.PointProblem.IsQuadraticProgram.convex`](../ILeanSafeAutonomyCBF/Optimization/RelaxedInterval.lean#L26) |
+| 适用限制 | 空集也满足凸性。目标函数是否凸、最优解是否存在均须另证。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="opt-017"></a>
+
+### OPT-017 · 完整最优决策唯一要求严格正松弛罚权
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | A unique optimal pair requires a positive slack penalty |
+| 来源 | [第 4.3 节](Chapter4Coverage.md#acc-optimum) · 式 (4.36) 的罚权条件 |
+| 数学假设 | `PointProblem` 只有一个实松弛量，受残差下界约束，以非负权重 $w$ 惩罚其平方。完整最优决策 $(u,\delta)$ 存在且唯一。 |
+| 数学结论 | $w>0$。若 $w=0$，把最优松弛量增加 $1$ 仍可行且代价相同。 |
+| Lean 声明 | [`SafeAutonomyCBF.PointProblem.HasUniqueOptimum.weight_pos`](../ILeanSafeAutonomyCBF/Optimization/RelaxedInterval.lean#L34) |
+| 适用限制 | 必要性针对完整决策。零权时输入本身仍可能唯一，见[单点区间测试](../Tests/RelaxedInterval.lean#L62)。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="opt-018"></a>
+
+### OPT-018 · 标量区间与松弛仿射行的二次规划表示
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Three-row quadratic program for scalar tracking with a relaxed affine constraint |
+| 来源 | [第 4.3 节](Chapter4Coverage.md#acc-optimum) · 式 (4.36) 的硬约束合并 |
+| 数学假设 | 硬输入集等于 $[l,h]$，输入代价为 $((u-r)/m)^2$，软行残差为 $au+b$，各参数在当前状态固定。 |
+| 数学结论 | 完整问题满足 `IsQuadraticProgram (Option Bool)`。三行分别编码 $-u\le-l$、$u\le h$、$au-\delta\le-b$，目标为输入代价加 $w\delta^2$。 |
+| Lean 声明 | [`SafeAutonomyCBF.PointProblem.isQuadraticProgram_relaxed_Icc`](../ILeanSafeAutonomyCBF/Optimization/RelaxedInterval.lean#L48) |
+| 适用限制 | 区间可为空。用于 ACC 时须先证明各硬行的公共输入集等于该区间，并取正质量。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="opt-019"></a>
+
+### OPT-019 · 松弛跟踪问题取到最小值的区间判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Attainment exactly on nonempty scalar intervals |
+| 来源 | [第 4.3 节](Chapter4Coverage.md#acc-optimum) · 式 (4.36) 的最优解存在性 |
+| 数学假设 | 硬输入集为 $[l,h]$，输入代价为 $((u-r)/m)^2$，松弛约束为 $au+b\le\delta$，平方松弛罚权 $w\ge0$。 |
+| 数学结论 | 存在全局最优决策当且仅当 $l\le h$。消去松弛量后，只需在紧输入区间上取最小值。 |
+| Lean 声明 | [`SafeAutonomyCBF.PointProblem.hasOptimum_iff_relaxed_Icc`](../ILeanSafeAutonomyCBF/Optimization/RelaxedInterval.lean#L80) |
+| 适用限制 | 包含退化为单点的区间与零罚权。完整可行集可沿松弛方向无界。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="opt-020"></a>
+
+### OPT-020 · 正尺度与正罚权下松弛跟踪最优决策的唯一性判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Unique optimal pair for scaled scalar tracking with a positive slack penalty |
+| 来源 | [第 4.3 节](Chapter4Coverage.md#acc-optimum) · 式 (4.36) 的最优解唯一性 |
+| 数学假设 | 硬输入集为 $[l,h]$，松弛约束为 $au+b\le\delta$，目标为 $((u-r)/m)^2+w\delta^2$，$m>0$、$w>0$。 |
+| 数学结论 | 存在唯一全局最优决策 $(u,\delta)$ 当且仅当 $l\le h$。最优松弛量可以严格为正，见[库内测试](../Tests/RelaxedInterval.lean#L36)和[独立下游](../integration/Downstream/IntegralDemo/RelaxedInterval.lean#L41)。 |
+| Lean 声明 | [`SafeAutonomyCBF.PointProblem.hasUniqueOptimum_iff_relaxed_Icc`](../ILeanSafeAutonomyCBF/Optimization/RelaxedInterval.lean#L118) |
+| 适用限制 | 结论针对固定状态的逐点优化。下一采样点可行、采样间安全及最优反馈的正则性均须另证。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
 <a id="maintenance"></a>

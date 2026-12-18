@@ -143,6 +143,7 @@ lean --run scripts/Roadmap.lean --check
 | 所称可行性对应哪一个问题、哪一个时间范围？ | 对照[定义 4.1–4.3](Chapter4Coverage.md#first-order)核验原行与增广行的共同输入、实际反馈、保持段和允许后继。逐项检查相对阶、增益斜率、符号变化处的可微性及初值，参阅[反例 60–63](Assumptions.md#units-60)和[下游调用](../integration/Downstream/IntegralDemo/Feasibility.lean)。 |
 | 高阶推广能否继承一阶结论？ | 对照[式 (4.22)–(4.27)](Chapter4Coverage.md#high-order)核验递推末行与展开式、最高控制系数及新障碍导数的消去项。区分[选到共同输入](TheoremIndex.md#feas-038)、实际执行、整段解和每个后继。用[反例 64](Assumptions.md#high-degree-64)、[反例 65](Assumptions.md#high-candidate-65)、[多约束测试](../Tests/HighOrderFamily.lean)和[独立下游](../integration/Downstream/IntegralDemo/HighOrder.lean)核验边界。 |
 | 使用保守裕度或归一化时如何保留原结论？ | 对照[例 4.4](Chapter4Coverage.md#acc-example44)检查不等式方向、缩放的正性、实际求导的函数及残差是否仍只依赖状态。分别验证点态共同输入、实际执行、给定时域和局部解存在性，用[反例 66 和正例](Assumptions.md#acc-candidate-66)核对量词及全域证书的适用边界。 |
+| 如何审查带松弛的采样 QP？ | [式 (4.36)](Chapter4Coverage.md#acc-matrix)逐行核对系数与右端符号、单位、松弛权限及目标常数。分别验证逐点可行、最优解、保持段存在、采样间安全和后继可行。用[反例 67–68](Assumptions.md#acc-matrix-67)检查是否误用了物理约束或量词。 |
 | 索引中的数学结论是否与 Lean 返回类型一致？ | [P3-01](Chapter3Remediation.md#p3-01-evidence) 将 HSD-007、HSD-010 直接返回的集合成员关系放在“数学结论”栏。将证明用到的逐行符号和输入条件另列为“中间事实”，注明提取接口和额外假设，分别用库内及独立下游调用核验。 |
 | 全称条件能否提供所需的存在见证？ | [P3-02](Chapter3Remediation.md#p3-02-evidence) 分别测试空指标类型和非空实例。检查极值假设是否包含取到极值的指标，并区分给定扩展的证书与原系统的方向族条件。见[量词对照](Assumptions.md#channel-family)。 |
 

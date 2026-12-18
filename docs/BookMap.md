@@ -221,11 +221,13 @@
 
 - [x] 定理 4.1 [`exists_nonneg_penalty_of_extrema`](../ILeanSafeAutonomyCBF/Feasibility/Zero.lean#L65) 与推论 4.1 [`exists_nonneg_penalty_of_zero_input`](../ILeanSafeAutonomyCBF/Feasibility/Zero.lean#L77) 的非负罚权存在性。证明输入盒判据 [`feasible_euclidean_iff`](../ILeanSafeAutonomyCBF/Constraints/BoxSupport.lean#L90) 和严格正权充分条件 [`exists_positive_penalty`](../ILeanSafeAutonomyCBF/Feasibility/Positive.lean#L75)，验证[反例 58、59](../Tests/Counterexamples/Penalty.lean)及 [ACC 初值](../Tests/ACCPenalty.lean)。见[第 4.1 节逐项核查](Chapter4Coverage.md#penalty)。
 - [x] 定义 4.1–4.3 的[采样后继](../ILeanSafeAutonomyCBF/Feasibility/Recursive.lean#L23)、[共同输入](../ILeanSafeAutonomyCBF/Constraints/ConflictFree.lean#L27)和[候选函数](../ILeanSafeAutonomyCBF/Feasibility/Barrier.lean#L43)。证明引理 4.1 的双向版本 [`safeInputs_nonempty_iff_slab`](../ILeanSafeAutonomyCBF/Feasibility/Invariant.lean#L32)、定理 4.2 的[沿解保持](../ILeanSafeAutonomyCBF/Feasibility/Invariant.lean#L67)和定理 4.3 的[固定顶点构造](../ILeanSafeAutonomyCBF/Feasibility/Candidate.lean#L126)。核对例 4.3、式 (4.2)–(4.21) 及[反例 60–63](Assumptions.md#units-60)，见[第 4.2 节引言和第 4.2.1 节逐项核查](Chapter4Coverage.md#first-order)。
-- [ ] 完成第 4.3 节的巡航控制案例。
+- [x] 完成第 4.3 节的巡航控制案例。核对[式 (4.36) 的两种输入矩阵](../Examples/ACCMatrix.lean#L31)、[物理 QP 的最优性](../Examples/ACCInterval.lean#L74)、[式 (4.37)](../Examples/ACCGains.lean#L35) 与[式 (4.38)](../Examples/ACCStopping.lean#L28)。验证[首个保持段](../Tests/ACCFirstHold.lean#L41)、[递归可行条件](../Examples/ACCHoldExistence.lean#L74)及[反例 67–68](Assumptions.md#acc-matrix-67)。见[图表和证明范围](Chapter4Coverage.md#acc-case)。
 
 **第 4.2.2 节一般理论已完成。** [式 (4.22)–(4.27) 与注 4.1](Chapter4Coverage.md#high-order)覆盖高阶末行、相对阶判据、定理 4.4 的[沿解保持](TheoremIndex.md#feas-035)、定理 4.5 的[固定顶点构造](TheoremIndex.md#feas-040)、[保持段后继](TheoremIndex.md#feas-051)及[多行联合可行](TheoremIndex.md#feas-046)。已验证[反例 64](Assumptions.md#high-degree-64)和[反例 65](Assumptions.md#high-candidate-65)。
 
-**例 4.4 已完成。** [式 (4.28)–(4.35)](Chapter4Coverage.md#acc-example44)区分精确裕度、保守下界、归一化残差和速度条件。已证明[联合可行判据](TheoremIndex.md#feas-056)及[局部安全制动解存在性](../Examples/ACCComparison.lean#L192)，并用[反例 66 与两条正例](Assumptions.md#acc-candidate-66)检验充分性、必要性和控制器量词。第三项仍含第 4.3 节，计数保持 2/3。
+**例 4.4 已完成。** [式 (4.28)–(4.35)](Chapter4Coverage.md#acc-example44)区分精确裕度、保守下界、归一化残差和速度条件。已证明[联合可行判据](TheoremIndex.md#feas-056)及[局部安全制动解存在性](../Examples/ACCComparison.lean#L192)，并用[反例 66 与两条正例](Assumptions.md#acc-candidate-66)检验充分性、必要性和控制器量词。
+
+**第 4 章路线完成 3/3 项。** 本轮覆盖至式 (4.38) 及第 52 页讨论。图 4.5–4.8 的检验区分首步、条件性推论与自选状态，未复现原书数值轨迹。下一项理论主题由清单自动显示，第 4 章仍待整章审查。
 
 <a id="step-9a"></a>
 
