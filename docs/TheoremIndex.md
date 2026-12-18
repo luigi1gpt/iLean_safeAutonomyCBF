@@ -8,7 +8,7 @@
 
 **按第 3 章原书编号反查**　[公式](Chapter3Coverage.md#formulas) · [定义](Chapter3Coverage.md#definitions) · [三条定理](Chapter3Coverage.md#theorems) · [式 (3.19) 的量词](Chapter3Coverage.md#quantifiers) · [例与注记](Chapter3Coverage.md#examples) · [无编号主张](Chapter3Coverage.md#applications) · [图示](Chapter3Coverage.md#figures) · [反例](Chapter3Coverage.md#limits)。相关条目的“来源”栏可直接返回对应行。
 
-**第 4 章开发中**　以 `v0.3.0` 为基线，[第 4.1 节](Chapter4Coverage.md#penalty)新增 28 条，[第 4.2 节引言和第 4.2.1 节](Chapter4Coverage.md#first-order)新增 33 条，[第 4.2.2 节一般理论](Chapter4Coverage.md#high-order)新增 30 条，当前工作树共 473 条。下列新增编号尚未收入正式标签。
+**第 4 章开发中**　以 `v0.3.0` 为基线，[第 4.1 节](Chapter4Coverage.md#penalty)新增 28 条，[第 4.2 节引言和第 4.2.1 节](Chapter4Coverage.md#first-order)新增 33 条，[第 4.2.2 节一般理论](Chapter4Coverage.md#high-order)新增 30 条，[例 4.4](Chapter4Coverage.md#acc-example44)新增 5 条，当前工作树共 478 条。下列新增编号尚未收入正式标签。
 
 | 想证明什么 | 选用哪条结果 |
 | --- | --- |
@@ -19,6 +19,7 @@
 | 高阶约束何时可行，新障碍一定是一阶吗 | [末行 FEAS-024](#feas-024) · [裕度 FEAS-028](#feas-028) · [线性增益 FEAS-034](#feas-034) · [反例 64](Assumptions.md#high-degree-64) |
 | 定理 4.4、4.5 如何得到一条可行轨迹 | [辅助行 FEAS-035](#feas-035) · [固定控制 FEAS-040](#feas-040) · [共同反馈 FEAS-052](#feas-052) · [反例 65](Assumptions.md#high-candidate-65) |
 | 式 (4.27) 和多行约束如何使用 | [轨迹 FEAS-042](#feas-042) · [多行 FEAS-046](#feas-046) · [QP FEAS-048](#feas-048) · [后继 FEAS-051](#feas-051) |
+| 例 4.4 的速度界何时足够 | [保守下界 FEAS-054](#feas-054) · [联合判据 FEAS-056](#feas-056) · [制动构造 FEAS-058](#feas-058) · [反例 66](Assumptions.md#acc-candidate-66) |
 | 定理 4.1 和推论 4.1 能否用非负罚权实现 | [全局比较 PEN-012](#pen-012) · [零输入 PEN-013](#pen-013) · [零权与证书 PEN-003](#pen-003) |
 | 小正罚权何时足够，如何保留指定初值 | [紧域 PEN-016](#pen-016) · [损失界 PEN-017](#pen-017) · [二阶 PEN-020](#pen-020) · [反例 58、59](Assumptions.md#penalty-58) |
 | 如何计算单条 HOCBF 行的最大裕度 | [输入盒 CON-022](#con-022) · [紧输入 HQP-024](#hqp-024) · [顶点判据 HQP-025](#hqp-025) |
@@ -6820,6 +6821,78 @@ import ILeanSafeAutonomyCBF
 | 数学结论 | 固定该控制即可构造自由松弛，使高阶末行和候选行在整段轨迹上共同成立。 |
 | Lean 声明 | [`SafeAutonomyCBF.OCP.CBFData.exists_highSlack_of_candidate`](../ILeanSafeAutonomyCBF/Synthesis/HighOrderFeasibility.lean#L158) |
 | 适用限制 | 结论针对构造的控制。任意候选控制的推广见反例 65。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+## 第 4.2.2 节例 4.4 · 保守辅助障碍与共同控制
+
+<a id="feas-054"></a>
+
+### FEAS-054 · 缩放下界保证沿解的高阶末行可行性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Along-solution feasibility from a scaled lower bound |
+| 来源 | [§4.2.2 · 定理 4.4 与式 (4.29)–(4.31)](Chapter4Coverage.md#acc-comparison) |
+| 数学假设 | 给定留域闭环解及统一最大化输入，精确裕度在域内不小于非负常数乘以辅助水平 L。L 连续可微且初值非负，辅助增益在负半轴非正，实际控制全程满足该辅助行。 |
+| 数学结论 | 每个时刻原高阶行都有合法输入。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.hocbfInputs_nonempty_on_of_lower_bound`](../ILeanSafeAutonomyCBF/Feasibility/Comparison.lean#L29) |
+| 适用限制 | 只保证输入集非空。初始精确裕度非负一般不能推出 L 初值非负。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-055"></a>
+
+### FEAS-055 · 从精确裕度和候选值选取共同控制
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | A common maximizing control under a conservative comparison |
+| 来源 | [§4.2.2 · 式 (4.33)–(4.35)](Chapter4Coverage.md#acc-comparison) |
+| 数学假设 | 满足高阶比较条件，指定域内点的精确裕度与候选值非负，候选增益在非负半轴为 K 类。 |
+| 数学结论 | 同一个最大化输入满足原高阶行、候选行、归一化辅助行和输入界。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.HighFeasibilityComparison.corner_mem`](../ILeanSafeAutonomyCBF/Feasibility/Comparison.lean#L60) |
+| 适用限制 | 这是逐点结论，不要求保守水平本身非负。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-056"></a>
+
+### FEAS-056 · 候选值非负时三行联合可行的充要条件
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Exact joint feasibility under a nonnegative candidate |
+| 来源 | [§4.2.2 · 例 4.4 中速度上界的充分性](Chapter4Coverage.md#acc-comparison) |
+| 数学假设 | 具有高阶比较条件，在域内给定候选值非负的状态及非负半轴上的 K 类候选增益。 |
+| 数学结论 | 存在同时满足高阶行、候选行和辅助行的合法输入，当且仅当精确裕度非负。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.HighFeasibilityComparison.common_iff`](../ILeanSafeAutonomyCBF/Feasibility/Comparison.lean#L74) |
+| 适用限制 | 速度条件只提供候选非负性，精确裕度须独立核查。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-057"></a>
+
+### FEAS-057 · 实际共同控制保持候选与保守水平
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Preservation of both levels under joint execution |
+| 来源 | [§4.2.2 · 式 (4.33)–(4.35) 的沿解修正](Chapter4Coverage.md#acc-comparison) |
+| 数学假设 | 高阶比较条件成立，解留域，候选与辅助水平连续可微且初值非负，候选增益在负半轴非正。实际合法输入全程同时执行原高阶行与候选行。 |
+| 数学结论 | 候选与保守水平沿解非负，实际输入也执行归一化辅助行。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.HighFeasibilityComparison.preserve`](../ILeanSafeAutonomyCBF/Feasibility/Comparison.lean#L85) |
+| 适用限制 | 只执行候选行不足以得出结论。原输出安全还须验证高阶初值与比较条件。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-058"></a>
+
+### FEAS-058 · 固定最大化输入构造三行共同可行轨迹
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | A corner trajectory satisfying all three rows |
+| 来源 | [§4.2.2 · 定理 4.5 的保守辅助障碍版本](Chapter4Coverage.md#acc-comparison) |
+| 数学假设 | 具有高阶比较条件和最大化输入的留域解，候选与辅助水平在域内逐点可微且初值非负，候选增益在非负半轴为 K 类。 |
+| 数学结论 | 两个水平保持非负，固定控制全程同时满足输入界、高阶行、候选行与辅助行。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.HighFeasibilityComparison.corner_solution`](../ILeanSafeAutonomyCBF/Feasibility/Comparison.lean#L104) |
+| 适用限制 | 该定理使用给定解。例 4.4 另证局部解存在，未据此声称任意指定时域可行。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
 <a id="maintenance"></a>

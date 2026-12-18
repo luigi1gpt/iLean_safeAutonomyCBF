@@ -472,3 +472,8 @@ v0.4.0-dev	FEAS-050	add	SafeAutonomyCBF.OCP.CBFData.highPointwise_on_of_highBarr
 v0.4.0-dev	FEAS-051	add	SafeAutonomyCBF.OCP.CBFData.highPointwise_successor_of_holds	14067322605929161720	高阶点问题在认证保持段后的递归可行性
 v0.4.0-dev	FEAS-052	add	SafeAutonomyCBF.OCP.CBFData.exists_highFeasible_of_common_feedback	9069180608472475489	共同反馈实现高阶增广可行轨迹
 v0.4.0-dev	FEAS-053	add	SafeAutonomyCBF.OCP.CBFData.exists_highSlack_of_candidate	8416741059041930793	固定顶点实现状态候选分支的高阶轨迹
+v0.4.0-dev	FEAS-054	add	SafeAutonomyCBF.ControlAffineSystem.hocbfInputs_nonempty_on_of_lower_bound	17436433405995356585	缩放下界保证沿解的高阶末行可行性
+v0.4.0-dev	FEAS-055	add	SafeAutonomyCBF.ControlAffineSystem.HighFeasibilityComparison.corner_mem	3669246183785034532	从精确裕度和候选值选取共同控制
+v0.4.0-dev	FEAS-056	add	SafeAutonomyCBF.ControlAffineSystem.HighFeasibilityComparison.common_iff	6493909279107879897	候选值非负时三行联合可行的充要条件
+v0.4.0-dev	FEAS-057	add	SafeAutonomyCBF.ControlAffineSystem.HighFeasibilityComparison.preserve	1867191840698429255	实际共同控制保持候选与保守水平
+v0.4.0-dev	FEAS-058	add	SafeAutonomyCBF.ControlAffineSystem.HighFeasibilityComparison.corner_solution	8554436027427248169	固定最大化输入构造三行共同可行轨迹

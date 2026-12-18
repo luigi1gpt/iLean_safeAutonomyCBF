@@ -1,6 +1,6 @@
 # CBF 理论库的使用方式与最终定位
 
-**开发版新增**　[第 4.1 节 · 罚权与输入可行性](#penalty) · [第 4.2 节引言与第 4.2.1 节 · 输入冲突、共同控制与后继可行性](#first-order) · [第 4.2.2 节一般理论 · 高阶约束与实际轨迹安全](#high-order)
+**开发版新增**　[第 4.1 节 · 罚权与输入可行性](#penalty) · [第 4.2 节引言与第 4.2.1 节 · 输入冲突、共同控制与后继可行性](#first-order) · [第 4.2.2 节一般理论 · 高阶约束与实际轨迹安全](#high-order) · [例 4.4 · 保守下界与速度上界](#acc-example44)
 
 **本库的长期目标是成为安全控制研究中可独立引用、可复用、可追溯的 Lean 4 数学基础库。** 研究者可以引入已验证的定理，为自己的模型证明适用条件，再将所得结论用于控制器验证、论文或新的数学研究。
 
@@ -8,12 +8,13 @@
 
 ## 目前可以使用哪些成果
 
-开发版含 99 个专题模块、473 条公开定理与引理、65 个编号反例。[总入口](../ILeanSafeAutonomyCBF.lean)直接导入 38 个模块，其余专题通过公开依赖导出。第 4 章接口可在[本地路径下游](#downstream-examples)复用，正式标签 `v0.3.0` 的范围见[版本对照](#public-dependency)。
+开发版含 100 个专题模块、478 条公开定理与引理、66 个编号反例。[总入口](../ILeanSafeAutonomyCBF.lean)直接导入 39 个模块，其余专题通过公开依赖导出。第 4 章接口可在[本地路径下游](#downstream-examples)复用，正式标签 `v0.3.0` 的范围见[版本对照](#public-dependency)。
 
 先在[定理索引](TheoremIndex.md)按问题选取合适的版本，复制条目中的完整 Lean 声明名，用 `#check` 查看类型。例如，[CBF-001](TheoremIndex.md#cbf-001) 需要对所有安全状态验证实际反馈，[CLF-004](TheoremIndex.md#clf-004) 只要求沿给定解在整个时间半轴验证实际输入。
 
 | 研究问题 | 可用的结果或后续工作 |
 | --- | --- |
+| 速度上界可否替代高阶可行性检查？ | [例 4.4](#acc-example44)区分精确裕度、归一化下界与候选约束。[独立下游](#acc-example44-demo)演示五条定理的用法。 |
 | 高阶末行始终可行，实际输出就安全吗？ | [定理 4.4–4.5 的调用](#high-order)区分逐点存在、实际控制与整段安全。[独立二阶示例](#high-order-demo)给出三种证明。 |
 | 输入有界时，怎样判断一阶安全行是否可行？ | [单行判据与共同输入](#first-order)区分盒内见证与放宽区域中的输入。例 4.3 还要区分力与加速度。 |
 | 当前可行，下一次求解还会可行吗？ | [给定闭环解与允许后继](#first-order)分别需要整段辅助行与后继证书。[独立下游](#first-order-demo)演示怎样验证一个固定控制。 |
@@ -1211,7 +1212,7 @@ lake -d integration/Downstream --no-cache build IntegralDemo.Feasibility
 
 ### 第 4.2.2 节一般理论 · 从高阶末行可行到实际轨迹安全
 
-本节使用[开发版总入口](../ILeanSafeAutonomyCBF.lean)，独立项目请选[本地路径依赖](#downstream-examples)。`v0.3.0` 仍是第 2、3 章的稳定基线。这里的例子用于复核一般理论，尚未进入原书例 4.4 和第 4.3 节。
+本节使用[开发版总入口](../ILeanSafeAutonomyCBF.lean)，独立项目请选[本地路径依赖](#downstream-examples)。`v0.3.0` 仍是第 2、3 章的稳定基线。这里复核一般理论。若使用保守下界，见[例 4.4](#acc-example44)。
 
 **先确定约束和阶数。** 对自治输出 $b$ 取 $m=n+1$，在 Lean 中用 `S.autonomousPsi b α n` 表示 $w=\psi_n$，用 `α n` 表示原书第 $m$ 个增益。由[末行等式](TheoremIndex.md#feas-024)和[输入集等式](TheoremIndex.md#feas-025)，判定原高阶末行可行可直接复用 $w$ 的一阶接口。若使用式 (4.22) 的展开式，另查[可微性和控制系数](TheoremIndex.md#feas-027)。
 
@@ -1273,6 +1274,58 @@ lake -d integration/Downstream --no-cache build IntegralDemo.HighOrder
 1. [`feasible`](../integration/Downstream/IntegralDemo/HighOrder.lean#L183) 用定理 4.4 验证每个 $t\ge0$ 都存在满足输入界与原行的输入。
 2. [`controller`](../integration/Downstream/IntegralDemo/HighOrder.lean#L204) 用定理 4.5 验证所选的 $-1$ 本身在全程满足三行。
 3. [`safety`](../integration/Downstream/IntegralDemo/HighOrder.lean#L213) 提取 `(controller s hs.1).2.1.1` 中的原行及输入界证明，结合两层初值和增益符号调用 [`region_and_output_on`](TheoremIndex.md#feas-041)，得到高阶交集保持和 $x(t)\ge0$。
+
+<a id="acc-example44"></a>
+
+### 第 4.2.2 节例 4.4 · 用保守下界检验高阶可行性
+
+**先区分可行裕度和速度上界。** 在[正速度 ACC 模型](Chapter4Coverage.md#acc-example44)中，设 $p_1,p_2>0$，$\sigma=p_1+p_2$。用式 (4.29) 的精确裕度 $B$ 判断[当前原行可行性](../Examples/ACCMargin.lean#L114)，判据是 $B\ge0$。式 (4.30) 去掉阻力项后得到 $\widehat B=B-F_r(v)/M$。以 $L=\widehat B/\sigma$ 为辅助障碍，[归一化后的辅助行](../Examples/ACCCandidate.lean#L142)为 $L_fL+L_gL\,u+\sigma L=H+\varphi$，其中 $H$ 是原 HOCBF 末行。因为 $\sigma L<B$，$L\ge0$ 足以保证当前原行可行。
+
+式 (4.35) 的速度上界[等价于 $\varphi\ge0$](../Examples/ACCCandidate.lean#L177)，单独满足它仍可能失去原行可行性，见[反例 66](Assumptions.md#acc-candidate-66)。本轮止于例 4.4，尚未进入第 4.3 节。
+
+**复用到自己的模型。** 从开发版总入口导入 [`HighFeasibilityComparison`](../ILeanSafeAutonomyCBF/Feasibility/Comparison.lean#L43)。在给定域 $X$ 上证明同一个合法输入 `lo` 最大化末行、$\sigma>0$、$\sigma L\le B$、上述辅助行恒等式以及 $L_f\varphi+L_g\varphi\,\mathrm{lo}\ge0$。给定此证书 `h` 后，按需要选择以下接口。
+
+| 要证明什么 | 需要提供的条件及调用 |
+| --- | --- |
+| 已知原行可行，选哪个共同输入？ | 在 $\varphi\ge0$ 的域内点，用 [`h.corner_mem`](TheoremIndex.md#feas-055) 取得 `lo` 同时满足原行、候选行、辅助行和输入界的证明。给定候选增益在非负半轴上的 $\mathcal K$ 性质即可。 |
+| 三行何时有共同输入？ | 在相同候选条件下，[`h.common_iff`](TheoremIndex.md#feas-056) 给出与 $B\ge0$ 的等价性，允许 $L<0$。 |
+| 只执行辅助行能推出什么？ | [`hocbfInputs_nonempty_on_of_lower_bound`](TheoremIndex.md#feas-054) 从 $L$ 初始非负、缩放下界、极值输入和整段辅助行等条件推出逐时存在原行输入。可单独调用，无需候选条件。 |
+| 已经执行原行和候选行，如何保持两项非负？ | [`h.preserve`](TheoremIndex.md#feas-057) 验证实际输入满足辅助行，并保持 $L,\varphi$ 非负。需给出这两项的非负初值、光滑性及候选增益在负半轴非正等条件。 |
+| 固定 `lo` 能否全程满足各行？ | [`h.corner_solution`](TheoremIndex.md#feas-058) 从固定输入的留域解、两项初值非负、域内可微性及候选增益条件构造三行的共同证明。 |
+
+后三条沿解结论都要求相应解在给定区间存在且留在 $X$ 内。若还需原输出安全，另验完整高阶初值、结构链与各级增益的符号，见[高阶安全调用](#high-order)。
+
+下面从原行可行性 `hf` 选取共同输入。此例仅依赖开发版总入口，可在已构建主库的项目中直接编译。
+
+```lean
+import ILeanSafeAutonomyCBF
+
+open Set SafeAutonomyCBF
+
+example {E U : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup U] [NormedSpace ℝ U] {S : ControlAffineSystem E U}
+    {b L φ : E → ℝ} {α : ℕ → ℝ → ℝ} {n : ℕ} {lo : U} {X : Set E}
+    {σ t : ℝ} {x : E} {αu : ℝ → ℝ}
+    (h : S.HighFeasibilityComparison b α n lo X L φ σ)
+    (hx : x ∈ X) (hp : 0 ≤ φ x) (hu : ClassKOn αu (Ici 0))
+    (hf : (S.hocbfInputs (b ∘ Prod.snd) α (n + 1) (t, x)).Nonempty) :
+    lo ∈ S.hocbfInputs (b ∘ Prod.snd) α (n + 1) (t, x) ∩ S.safeInputs φ αu x ∧
+      lo ∈ S.safeInputs L (fun r ↦ σ * r) x := by
+  have hB := (h.corner.high_iff hx t).mp hf
+  exact h.corner_mem hx hB hp hu t
+```
+
+<a id="acc-example44-demo"></a>
+
+#### 独立下游 · 比较两种控制
+
+[`IntegralDemo.Comparison`](../integration/Downstream/IntegralDemo/Comparison.lean) 复用[下游二阶系统](#high-order-demo)，取 $X=\{(x,y):y\le1/4\}$，$L=y+1/4$、$\varphi=y+1/2$、$\sigma=2$。先验证[严格下界和比较证书](../integration/Downstream/IntegralDemo/Comparison.lean#L38)。在 $(0,-1/2)$ 处，$L=-1/4$ 而 $B=1/2$，[三行仍有共同输入](../integration/Downstream/IntegralDemo/Comparison.lean#L62)，还能[明确取 $u=-1$](../integration/Downstream/IntegralDemo/Comparison.lean#L74)。
+
+从 $(0,0)$ 出发，[固定 $u=-1$](../integration/Downstream/IntegralDemo/Comparison.lean#L83) 得到 $y=t$，在 $[0,1/4]$ 上可验证三行及[沿解输入集非空](../integration/Downstream/IntegralDemo/Comparison.lean#L93)。改用[平衡输入 $u=0$](../integration/Downstream/IntegralDemo/Comparison.lean#L104)，可在任意有限时域由两条实际执行的行恢复辅助行。按[本地路径依赖](#downstream-examples)配置后，在本仓库根目录运行以下命令。
+
+```powershell
+lake -d integration/Downstream --no-cache build IntegralDemo.Comparison
+```
 
 <a id="research"></a>
 
@@ -1432,7 +1485,7 @@ lake env leanchecker --verbose Tank
 lake env leanchecker --verbose IntegralDemo
 ```
 
-**在仓库内联调。** [仓库自带的独立工程](../integration/Downstream/lakefile.toml)默认构建同样的两个目标，通过 `path = "../.."` 使用本地主库，并复用本仓库已下载的依赖。在**本仓库根目录**按 [README 的下游验证说明](../README.md#独立下游验证)运行即可。当前开发版共构建 8 个模块。在正式版五个模块的基础上，[`IntegralDemo.Penalty`](../integration/Downstream/IntegralDemo/Penalty.lean) 调用定理 4.1、推论 4.1 及单行裕度判据，[`IntegralDemo.Feasibility`](#first-order-demo) 验证一阶共同输入和沿解保持，[`IntegralDemo.HighOrder`](#high-order-demo) 验证二阶系统上的定理 4.4–4.5 及输出安全。这种方式只验证本地源码。
+**在仓库内联调。** [仓库自带的独立工程](../integration/Downstream/lakefile.toml)默认构建同样的两个目标，通过 `path = "../.."` 使用本地主库，并复用本仓库已下载的依赖。在**本仓库根目录**按 [README 的下游验证说明](../README.md#独立下游验证)运行即可。当前开发版共构建 9 个模块。在正式版五个模块的基础上，[`IntegralDemo.Penalty`](../integration/Downstream/IntegralDemo/Penalty.lean) 调用定理 4.1、推论 4.1 及单行裕度判据，[`IntegralDemo.Feasibility`](#first-order-demo) 验证一阶共同输入和沿解保持，[`IntegralDemo.HighOrder`](#high-order-demo) 验证二阶系统上的定理 4.4–4.5 及输出安全，[`IntegralDemo.Comparison`](#acc-example44-demo) 在同一系统上验证带缩放的保守下界和两种输入。这种方式只验证本地源码。
 
 [Tank.lean](../integration/Downstream/Tank.lean) 只导入主库总入口。水箱模型为 $\dot x=-1+u$，允许输入为 $u\in[0,1]$。取 $b(x)=x$、$\alpha(s)=s$ 和恒定输入 $u=1$，安全约束化为 $-1+1+x=x\ge 0$。
 

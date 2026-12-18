@@ -1,5 +1,15 @@
 # 版本记录
 
+## 开发中 · 第 4.2.2 节例 4.4
+
+以 [v0.3.0](docs/Release.md#v0-3-0) 为稳定基线、`1193d07` 为开发基线。本轮完成[例 4.4 的含阻力 ACC 可行性检验](docs/Chapter4Coverage.md#acc-example44)，覆盖式 (4.28)–(4.35)。新增 1 个专题模块、5 条公开定理与引理（FEAS-054–058）和反例 66。开发版累计 100 个专题模块、478 条公开定理与引理、66 个编号反例。[第 4 章](docs/BookMap.md#step-9)维持 2/3 项，尚未进入第 4.3 节。版本、工具链及既有接口保持不变。
+
+- [输入界及精确裕度](Examples/ACCMargin.lean)给出合法高阶输入存在的充要条件。正速度下去掉阻力项得到严格较小的裕度。[归一化与候选条件](Examples/ACCCandidate.lean)核对一阶相对阶、增益选择和速度上界，保留边界等号。
+- [保守裕度比较定理](ILeanSafeAutonomyCBF/Feasibility/Comparison.lean)在给定解上从下界保持推导原行可行性。另证明共同输入判据、实际执行下的保持性和固定极值输入的构造，见 [ACC 调用](Examples/ACCComparison.lean)。
+- [车距判据](Examples/ACCComparison.lean#L55)分别刻画给定车速时的精确可行条件和对所有上界内正车速的保守条件。由正速初值与比较条件证明[局部安全制动解存在](Examples/ACCComparison.lean#L192)。
+- [反例 66](docs/Assumptions.md#acc-candidate-66)给出满足速度界和候选行却失去可行输入的闭环解。失效点仍在高阶交集内，因而该模型和增益在整个交集上没有有界输入 HOCBF 证书。[制动反馈](Tests/ACCBraking.lean)从相同初值给出可行轨迹。另一个初值验证速度上界对有限时域硬约束可行性并非必要。
+- [总入口](ILeanSafeAutonomyCBF.lean)新增 `Feasibility.Comparison`，直接公开导入 39 个模块。[独立下游](integration/Downstream/IntegralDemo/Comparison.lean)在二阶系统上复用比较定理，累计 9 个下游模块。见[调用说明](docs/LibraryUsage.md#acc-example44)。
+
 ## 开发中 · 第 4.2.2 节一般理论
 
 以 [v0.3.0](docs/Release.md#v0-3-0) 为稳定基线、`de62a27` 为开发基线。本轮完成[高相对阶约束的可行性保证](docs/Chapter4Coverage.md#high-order)的一般理论，新增 4 个专题模块、30 条公开定理与引理和反例 64–65。开发版累计 99 个专题模块、473 条公开定理与引理、65 个编号反例。[第 4 章](docs/BookMap.md#step-9)维持 2/3 项，例 4.4 与第 4.3 节尚未开展。版本、工具链及既有接口保持不变。

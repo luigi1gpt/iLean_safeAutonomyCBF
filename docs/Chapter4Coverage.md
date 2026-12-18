@@ -6,6 +6,8 @@
 
 [第 4.2.2 节一般理论](#high-order) · [反例 64](#high-degree) · [定理 4.4–4.5 与反例 65](#high-control) · [式 (4.27)](#high-ocp) · [注 4.1](#high-family)
 
+[例 4.4 与式 (4.28)–(4.35)](#acc-example44) · [保守辅助障碍与共同控制](#acc-comparison) · [反例 66 与正例](#acc-evidence)
+
 <a id="penalty"></a>
 
 ## 第 4.1 节 · 罚函数方法
@@ -240,7 +242,7 @@ $$
 
 ## 第 4.2.2 节 · 高相对阶约束的一般理论
 
-本节依据印刷第 44–46 页，PDF 第 60–62 页。稳定基线为 `v0.3.0`，开发基线为 `de62a27`。范围止于注 4.1，例 4.4 与第 4.3 节尚未开展。下文的“可行”分别指一个状态的硬约束有共同输入、沿给定解逐时有输入、存在整段可行轨迹或每个允许后继仍可行。见[调用示例](LibraryUsage.md#high-order)。
+本节依据印刷第 44–46 页，PDF 第 60–62 页。稳定基线为 `v0.3.0`，开发基线为 `de62a27`。本阶段范围止于注 4.1，后续的[例 4.4](#acc-example44)单独核查。下文的“可行”分别指一个状态的硬约束有共同输入、沿给定解逐时有输入、存在整段可行轨迹或每个允许后继仍可行。见[调用示例](LibraryUsage.md#high-order)。
 
 | 核查项 | 印刷页 / PDF 页 | 已验证结果 |
 | --- | --- | --- |
@@ -341,6 +343,88 @@ $$
 - 内核重放覆盖主库 100 个模块（含总入口）、示例 34 个、测试 126 个和独立下游 8 个。补充双通道输入盒与空约束族测试后，重新运行 `lake test` 并单独重放 `Tests.HighOrderFamily`。
 - 独立下游通过本地路径依赖总入口，在 $\dot x=y-x,\ \dot y=-u$ 上验证[一阶相对阶恢复](../integration/Downstream/IntegralDemo/HighOrder.lean#L117)、[定理 4.4](../integration/Downstream/IntegralDemo/HighOrder.lean#L183)、[定理 4.5 的共同控制](../integration/Downstream/IntegralDemo/HighOrder.lean#L194)与[完整安全性](../integration/Downstream/IntegralDemo/HighOrder.lean#L213)。[使用说明](LibraryUsage.md#high-order-demo)给出复现方法。
 
+<a id="acc-example44"></a>
+
+## 第 4.2.2 节例 4.4 · ACC 的可行性与速度上界
+
+以 `v0.3.0` 为稳定基线、`1193d07` 为开发基线。原书印刷第 46–47 页，PDF 第 62–63 页。范围为例 4.4 的式 (4.28)–(4.35)，止于第 4.3 节标题之前。参阅[反例 66 与两条正例](Assumptions.md#acc-candidate-66)、[通用定理的调用方法](LibraryUsage.md#acc-example44)及[模块依赖](Architecture.md#acc-example44)。
+
+**结论。** 原书的速度上界精确刻画了候选函数非负。它与当前高阶行可行性合用，能保证存在一个输入同时满足高阶行、候选行和辅助行。单独遵守速度上界和候选行，仍可能在车距与第一层约束都满足时失去全部可行输入。反过来，超过速度上界也可以有满足原硬约束的整段轨迹。
+
+### 式 (4.28)–(4.35) 逐项核查
+
+沿用[例 4.3](#acc-force)，状态为 $(v,z)$，物理输入 $u$ 是力。在 $v>0$ 上取 $r=F_r(v)/M$，$\dot v=u/M-r$，$\dot z=v_p-v$。记 $b=z-l_0$、$w=v_p-v$、$A=p_1+p_2$、$P=p_1p_2$、$D=c_dg$，两级增益系数均严格为正。原高阶行值为 $H=r+Aw+Pb-u/M$，两层状态条件为 $b\ge0$ 和 $\psi_1=w+p_1 b\ge0$。下表中的阻力公式仅在正速域内使用。零速处的符号函数仍以[例 4.3 的约定](../Examples/ACCResistance.lean#L67)为准。
+
+| 公式 | Lean 结论 | 约束的含义 |
+| --- | --- | --- |
+| (4.28) | [力界等价变换](../Examples/ACCMargin.lean#L29) | $-D\le u/M\le c_ag$，上下界除以同一正质量，$u/M$ 与实际加速度相差 $r$。 |
+| (4.29) | [极值输入](../Examples/ACCMargin.lean#L96)、[精确裕度](../Examples/ACCMargin.lean#L102)和[可行判据](../Examples/ACCMargin.lean#L114) | $u_{\min}=-MD$ 使 $H$ 最大，$B=r+Aw+Pb+D$。原高阶输入集非空当且仅当 $B\ge0$。 |
+| (4.30) | [差值与充分性](../Examples/ACCMargin.lean#L120)、[一阶相对阶](../Examples/ACCCandidate.lean#L100) | $\widehat B=Aw+Pb+D$，$B-\widehat B=r>0$。$\widehat B\ge0$ 足够，反向不成立。$L_g\widehat B=-A/M\ne0$。 |
+| (4.31) | [正缩放](../Examples/ACCCandidate.lean#L120)与[控制力上界](../Examples/ACCCandidate.lean#L131) | 取 $L=\widehat B/A$。原辅助行除以 $A$ 后为 $\dot L+kL\ge0$，其中 $L_g L=-1/M$。 |
+| (4.32) | [系数匹配的唯一解](../Examples/ACCCandidate.lean#L33) | 当 $p_1,p_2>0$ 时，$kP/A=P$ 当且仅当 $k=A$。唯一性限于消去残差中的车距项这一要求。 |
+| (4.33) | [归一化行恒等式](../Examples/ACCCandidate.lean#L142) | 选 $k=A$ 后，对每个输入均有 $\dot L+AL=H+\varphi$。 |
+| (4.34) | [漂移与正比例](../Examples/ACCCandidate.lean#L155)、[一阶相对阶](../Examples/ACCCandidate.lean#L168) | $\varphi=(P/A)w+D$，$L_f\varphi=(P/A)r>0$，$L_g\varphi=(P/A)L_gL_fb$。 |
+| (4.35) | [速度上界等价式](../Examples/ACCCandidate.lean#L177)和[单位增益](../Examples/ACCCandidate.lean#L188) | $\varphi\ge0\iff v\le v_p+DA/P$。单位增益时 $v\le v_p+2D$，包括等号。 |
+
+**归一化不可省略。** 逐项求导得到
+
+$$
+\dot L+kL=r+\left(\frac{P}{A}+k\right)w+\frac{kP}{A}b+\frac{kD}{A}-\frac uM.
+$$
+
+取 $k=A$ 后，未归一化的辅助行值为 $A(H+\varphi)$。正缩放保留了不等式的可行输入集。若直接在原始行值上做减法，所得残差一般不同。尤其要区分 $L$ 和原精确最大值 $B$。反例 66 的初值处 $L_g B=-91/50$，而 $L_g\psi_1=-1$。无论精确障碍选什么状态增益，原精确残差都依赖输入，见[系数计算](../Tests/ACCComparison.lean#L127)和[非独立性证明](../Tests/ACCComparison.lean#L136)。因此不能把式 (4.34) 直接代入要求精确残差相等的 [FEAS-037](TheoremIndex.md#feas-037)。
+
+### 还需要多少车距
+
+对给定正车速，原行有合法输入的[精确车距条件](../Examples/ACCComparison.lean#L55)为
+
+$$
+b\ge\frac{A(v-v_p)-D-r}{P}.
+$$
+
+删除阻力项使这一阈值增加 $r/P$。若希望**固定车距，对速度上界内的每个正车速都保证保守裕度非负**，可用下面的[充要条件](../Examples/ACCComparison.lean#L68)精确判断。
+
+$$
+\left(\forall\,0<v\le v_p+DA/P,\quad \widehat B(v,z)\ge0\right)
+\quad\Longleftrightarrow\quad
+z-l_0\ge\frac{D(A^2-P)}{P^2}.
+$$
+
+证明使用 $\widehat B$ 关于 $v$ 的单调性，在区间上端代入即可。该阈值适用于所有允许速度共同使用同一车距的保守判据。它不代表给定车速下的最小可行车距，也不保证后续车距会自动维持。反例参数下速度上界为 $9$，保守判据要求 $b\ge12$，即 $z\ge13$。在 $(9,13)$，$\varphi=\widehat B=0$，原行仍可行，见[边界检验](../Tests/ACCComparison.lean#L67)。
+
+<a id="acc-comparison"></a>
+
+### 定理 4.4–4.5 在保守辅助障碍下的修正
+
+本轮新增的[比较条件](../ILeanSafeAutonomyCBF/Feasibility/Comparison.lean#L43)适用于一般自治高阶行。设 $\bar u$ 是统一最大化输入，$B=H(\bar u)$，$\sigma>0$，满足 $\sigma L\le B$、$\dot L+\sigma L=H+\varphi$，且在 $\bar u$ 下 $\dot\varphi\ge0$。例 4.4 取 $\bar u=-MD,\ \sigma=A$，有 $B-AL=r$。这些条件在[正速域](../Examples/ACCComparison.lean#L42)内由模型推出。
+
+| 证明目标 | 可调用的定理 | 必须区分的假设与结论 |
+| --- | --- | --- |
+| 定理 4.4 的沿解结论 | [FEAS-054](TheoremIndex.md#feas-054) | 只需缩放下界、最大化输入、留域解、保守初值与辅助行的比较条件。保持 $L\ge0$ 即可推出 $B\ge0$，从而每时刻有可行输入。见 [ACC 版本](../Examples/ACCComparison.lean#L103)。 |
+| 选取一个共同输入 | [FEAS-055](TheoremIndex.md#feas-055) | $B,\varphi\ge0$ 且候选增益为非负半轴上的 K 类时，$\bar u$ 同时满足原行、候选行和辅助行。此处无需 $L\ge0$。 |
+| 点态联合可行的精确条件 | [FEAS-056](TheoremIndex.md#feas-056) | 在速度上界成立的前提下，三行和力界联合可行当且仅当 $B\ge0$。见 [ACC 联合判据](../Examples/ACCComparison.lean#L90)。 |
+| 实际执行与安全 | [FEAS-057](TheoremIndex.md#feas-057) | 初始 $L,\varphi\ge0$ 时，共同执行原行和候选行，配合可微性与增益符号，保持两水平并推出辅助行。另有完整高阶初值和结构链时，[沿解保持车距](../Examples/ACCComparison.lean#L125)。 |
+| 构造共同控制 | [FEAS-058](TheoremIndex.md#feas-058) | 在给定留域的极值输入解上，先由 $\dot\varphi\ge0$ 得 $\varphi\ge0$，再用 $\dot L=B-\sigma L+\varphi\ge0$。这给出整段共同控制，不预设它沿解已可行。 |
+
+**存在时长。** [最大制动版本](../Examples/ACCComparison.lean#L145)针对给定正速解。[局部存在证明](../Examples/ACCComparison.lean#L169)从正速初值对光滑延拓使用局部常微分方程存在定理，再用连续性截取正速度闭区间。若完整高阶初值、$\widehat B(0)\ge0$ 与式 (4.35) 的初值条件成立，则存在某个 $T>0$ 及最大制动解，在 $[0,T]$ 上同时满足各行、速度上界和车距安全，见[局部制动定理](../Examples/ACCComparison.lean#L192)。$T$ 可以依赖初值，这里不保证预先指定的时长或制动到零速之后的行为。
+
+<a id="acc-evidence"></a>
+
+### 反例 66 与正例
+
+下列检验采用自选有理参数，全部在正速域内。详见[完整参数、方程及时间表](Assumptions.md#acc-candidate-66)。
+
+* **充分性和控制器量词。** [反例 66](../Tests/Counterexamples/ACCCandidate.lean#L209)从 $(8,16)$ 出发，恒定控制 $u=1$。它是整个候选安全集上的合法选择，$v=8<9$ 且 $\varphi=1/2$。原行的实际行值为 $1-7t$，精确可行裕度为 $6-7t$。所以实际控制在 $1/7$ 后失效，原行和[三行联合可行性](../Tests/ACCComparison.lean#L48)直到 $6/7$ 都成立，等号时[唯一可用力是 $-4$](../Tests/ACCComparison.lean#L57)。在 $t=1$ 时高阶交集仍满足，却没有任何可行力。这组数据[没有全交集上的有界输入 HOCBF 证书](../Tests/Counterexamples/ACCCandidate.lean#L194)，因而不能用来否定另行假设该全域证书的命题。
+* **保守性。** 在 [$t=3/4$](../Tests/Counterexamples/ACCCandidate.lean#L177)，$\widehat B=-1/4$，$B=3/4$。保守判据会排除仍可行的状态。
+* **同一初值可行。** [改用 $u=F_r(v)-2$](../Tests/ACCBraking.lean#L113)，整秒原行值至少为 $1$。该执行分别通过[下界版本](../Tests/ACCComparison.lean#L82)、[共同控制保持](../Tests/ACCComparison.lean#L94)与[精确裕度版本](../Tests/ACCComparison.lean#L165)的实际调用。另有[同一初值的局部最大制动解](../Tests/ACCComparison.lean#L147)。
+* **必要性。** [从 $(10,21)$ 出发](../Tests/ACCBraking.lean#L137)，前半秒速度严格高于上界，仍能全程满足一秒内的原硬约束。候选行值非负与候选函数值非负是两个条件。候选初值为负时，前者不能保证后者。
+
+### 本地验收与复用
+
+* `lake build`、`lake build Checks`、路线检查与以 `1193d07` 为历史基线的 `lake test` 通过。公理审查覆盖 267 个模块、5,743 个声明（含自动生成项）。定理索引、总入口和[编号历史](TheoremHistory.tsv)覆盖 478 条主库公开定理和引理。新增 FEAS-054–058，模型专用的证明保留在示例和测试中。
+* 内核重放覆盖主库 101 个模块（含总入口）、示例 37 个、测试 129 个与独立下游 9 个。补充局部制动解及实际调用后，分别单独重放最终版本的 `Examples.ACCComparison` 和 `Tests.ACCComparison`。
+* [独立下游项目](../integration/Downstream/IntegralDemo/Comparison.lean#L45)从总入口调用五条新增定理。对 $B=y+1$、$L=y+1/4$、$\sigma=2$ 和 $y\le1/4$，证明严格下界，检验 $L<0$ 但联合可行的状态、固定极值输入轨迹和另一条平衡轨迹。见[复用步骤](LibraryUsage.md#acc-example44-demo)。
+
 ### 维护
 
-每次更新须同时核对原书页码、量词、索引及源码链接。分别记录严格正权、指定初值保持、共同输入、整段轨迹与允许后继的可行性。独立下游在同一单积分器上调用[罚权存在定理及裕度判据](../integration/Downstream/IntegralDemo/Penalty.lean)和[一阶可行性定理](../integration/Downstream/IntegralDemo/Feasibility.lean)，并在二阶系统上调用[高阶可行性定理](../integration/Downstream/IntegralDemo/HighOrder.lean)。
+每次更新须同时核对原书页码、量词、索引及源码链接。分别记录严格正权、指定初值保持、共同输入、整段轨迹与允许后继的可行性。独立下游在同一单积分器上调用[罚权存在定理及裕度判据](../integration/Downstream/IntegralDemo/Penalty.lean)和[一阶可行性定理](../integration/Downstream/IntegralDemo/Feasibility.lean)，并在二阶系统上调用[高阶可行性定理](../integration/Downstream/IntegralDemo/HighOrder.lean)与[保守辅助障碍比较定理](../integration/Downstream/IntegralDemo/Comparison.lean)。
