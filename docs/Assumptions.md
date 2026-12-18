@@ -6,6 +6,8 @@
 
 [第 4.2.2 节 · 一般理论](Chapter4Coverage.md#high-order) · [反例 64 · 高阶裕度退化](#high-degree-64) · [反例 65 · 候选反馈与高阶交集](#high-candidate-65)
 
+[例 4.4 · 含阻力的 ACC](Chapter4Coverage.md#acc-example44) · [反例 66 · 速度上界与控制选择](#acc-candidate-66)
+
 [返回项目首页](../README.md) · [定理索引](TheoremIndex.md) · [按原书查进度](BookMap.md) · [第 3 章覆盖表](Chapter3Coverage.md) · [调用示例](LibraryUsage.md) · [定理入库标准](TheoremAdmission.md)
 
 使用定理前，先对照这里的量词、输入集和解的时间域，再核对链接中的 Lean 声明。页码按[原书清单](BookMap.md)计，PDF 从封面起算。反例检验特定的弱化或推广，不能据此断言原书在所有解释下都有误。
@@ -2525,6 +2527,64 @@ $$
 原行要求 $u\le-5/4$，与 $u\ge-1$ 冲突。此时[两种原行的合法输入集均为空](../Tests/Counterexamples/HighOrderCandidate.lean#L137)。在 $[0,\tau]$ 上[原输出始终至少为 $3/2$](../Tests/Counterexamples/HighOrderCandidate.lean#L48)，但中间层已离开高阶交集。与[反例 62](#candidate-62)相比，这里保留了原问题在高阶交集内的完整 HOCBF 证书。该证书对已经离开交集的状态不提供逐点可行性保证。
 
 **量词与修正。** [Lean 反例 65](../Tests/Counterexamples/HighOrderCandidate.lean#L156)排除“任取满足候选行与输入界的控制器都能保持后续原行可行”的读法。同一初值下[恒零输入](../Tests/Counterexamples/HighOrderCandidate.lean#L184)使状态保持在 $(6,1)$，三行始终成立。可行控制器仍然存在，该例也没有断言优化器必会选中上述反馈。要保持两个辅助水平，可以[要求实际控制同时执行原行与候选行](../ILeanSafeAutonomyCBF/Feasibility/HighOrderControl.lean#L87)并验证相应初值及正则性，或在统一极值输入的解存在且留域等条件下使用[固定输入构造](../ILeanSafeAutonomyCBF/Feasibility/HighOrderControl.lean#L103)。
+
+<a id="acc-candidate-66"></a>
+
+## 第 4.2.2 节 · 例 4.4 的速度上界与共同控制
+
+[原书逐项对照](Chapter4Coverage.md#acc-example44) · 印刷第 46–47 页，PDF 第 62–63 页，式 (4.28)–(4.35)。
+
+### 反例六十六 · 速度界与候选行同时成立，仍可能失去可行输入
+
+**检验的命题。** 若初始时各行同时严格可行，任取满足力界及候选 CBF 行的控制器，且车速始终满足式 (4.35)，能否保证高阶末行以后一直有合法输入？[Lean 反例 66](../Tests/Counterexamples/ACCCandidate.lean#L209)给出否定答案。失效发生时，车距和第一层裕度仍严格为正。
+
+**模型与量纲。** 沿用[例 4.3 的含阻力模型](../Examples/ACCResistance.lean#L29)，状态为 $(v,z)$，$z$ 为两车间距，$b=z-l_0$。在 $v>0$ 上有 $\dot v=(u-F_r(v))/M$、$\dot z=v_p-v$。以下[检验参数](../Tests/Counterexamples/ACCCandidate.lean#L33)专为反例选取。
+
+$$
+M=1,\quad v_p=1,\quad l_0=1,\quad g=10,\quad
+c_a=c_d=2/5,\quad p_1=p_2=1,\quad
+F_r(v)=\frac15+\frac{v}{50}+\frac{v^2}{100}.
+$$
+
+力界为 $U=[-4,4]$。以下各式已代入 $M=1$，一般的力与加速度换算见[反例 60](#units-60)。记原高阶行值为 $H$，精确裕度为 $B$，去掉阻力项后的保守裕度为 $\widehat B$。则
+
+$$
+H(x,u)=F_r(v)+2(1-v)+b-u,\qquad
+B=H(x,-4),\qquad
+\widehat B=B-F_r(v).
+$$
+
+式 (4.34) 给出 $\varphi=(1-v)/2+4$，故 $\varphi\ge0$ 等价于 $v\le9$，包括等号。取 $k=2$，用[归一化量](../Tests/Counterexamples/ACCCandidate.lean#L65) $L=\widehat B/2$ 才有[辅助行](../Tests/Counterexamples/ACCCandidate.lean#L82) $\dot L+2L=H+\varphi$。取候选增益为恒等函数，[候选行](../Tests/Counterexamples/ACCCandidate.lean#L73)为 $\dot\varphi+\varphi=(F_r(v)-u)/2+\varphi$。这里应把 $L$ 和 $B$ 分开，直接用 $B$ 替换 $L$ 会改变等式。
+
+**一条使可行输入消失的闭环解。** 从[初值 $(8,16)$](../Tests/Counterexamples/ACCCandidate.lean#L164) 出发，取恒定力 $u=1$。候选函数在正速度模型的光滑延拓上有[完整 CBF 证书](../Tests/Counterexamples/ACCCandidate.lean#L132)，该控制在[整个候选安全集](../Tests/Counterexamples/ACCCandidate.lean#L94)上满足输入界和候选行。由于 $F_r(8)=1$，[实际解](../Tests/Counterexamples/ACCCandidate.lean#L102)为 $v=8,\ z=16-7t$，因此[各层取值](../Tests/Counterexamples/ACCCandidate.lean#L114)满足
+
+$$
+b=15-7t,\quad \psi_1=8-7t,\quad
+B=6-7t,\quad \widehat B=5-7t,\quad \varphi=1/2.
+$$
+
+在 $[0,1]$ 内，[两层状态约束](../Tests/Counterexamples/ACCCandidate.lean#L127)始终成立。以下各项的失效时刻不同。
+
+| 检查对象 | 沿这条轨迹的精确值 | 在 $[0,1]$ 内成立的时间 |
+| --- | --- | --- |
+| [实际控制满足原高阶行](../Tests/Counterexamples/ACCCandidate.lean#L146) | $H(x,1)=1-7t$ | $[0,1/7]$ |
+| 实际控制满足归一化辅助行 | $\dot L+2L=3/2-7t$ | $[0,3/14]$ |
+| 保守裕度非负 | $\widehat B=5-7t$ | $[0,5/7]$ |
+| [存在某个合法输入满足原行](../Tests/Counterexamples/ACCCandidate.lean#L157) | $\max_{u\in U}H(x,u)=6-7t$ | $[0,6/7]$ |
+| 速度界及候选行 | $v=8<9,\ \dot\varphi+\varphi=1/2$ | $[0,1]$ |
+
+在 [$t=3/4$](../Tests/Counterexamples/ACCCandidate.lean#L177)，$\widehat B=-1/4$ 而 $B=3/4$，此时仍有合法输入。这个点表明 $\widehat B\ge0$ 对原行逐点可行只给出充分条件。在 [$t=1$](../Tests/Counterexamples/ACCCandidate.lean#L183)，$b=8,\ \psi_1=1,\ B=-1$，原行要求 $u\le-5$，与 $u\ge-4$ 冲突。递推行和原书展开行的合法输入集都为空。
+
+**证书边界。** [反例 65](#high-candidate-65)在离开高阶交集后失去可行性。此处失效点仍在交集内，紧输入区间上最大值为负，故这组增益在整个交集上[没有有界输入 HOCBF 证书](../Tests/Counterexamples/ACCCandidate.lean#L194)。若事先要求这样的全局证书，反例 66 就不满足该额外前提。恒定力也没有持续执行原行或辅助行，不能据此否定要求全程共同执行的保持定理。
+
+### 两条可行轨迹 · 同一初值下的控制选择与速度界的必要性
+
+两条轨迹均取[局部 Lipschitz 反馈](../Tests/ACCBraking.lean#L30) $u=F_r(v)-2$，在 $[0,1]$ 上保持 $6\le v\le10$，故可直接核对[原阻力、力界及实际加速度](../Tests/ACCBraking.lean#L55)。两者的 $\dot v=-2$，并由[同一个输入](../Tests/ACCBraking.lean#L89)满足原递推行、原书展开行、归一化辅助行及候选行，且全程保持两层状态约束。
+
+* [与反例相同的初始状态](../Tests/ACCBraking.lean#L113) $(8,16)$ 给出 $v=8-2t,\ z=16-7t+t^2$。原行 $H=3-3t+t^2\ge1$，$\varphi=1/2+t>0$。因此从该初值确实存在整段可行的控制，不能把特定反馈的失败推广到所有控制器。
+* [初始速度超过上界](../Tests/ACCBraking.lean#L137)的 $(10,21)$ 给出 $v=10-2t,\ z=21-9t+t^2$。原行 $H=4-5t+t^2=(1-t)(4-t)\ge0$。在 $0\le t<1/2$ 时有 $v>9$ 及 $\varphi=t-1/2<0$，但 $\dot\varphi+\varphi=t+1/2>0$。式 (4.35) 对这一有限时域的原硬约束可行性并非必要。由于候选初值为负，这条轨迹不适用以 $\varphi(0)\ge0$ 为前提的候选安全集保持结论。
+
+**使用修正版时。** 在正速度域内，若[比较条件](../ILeanSafeAutonomyCBF/Feasibility/Comparison.lean#L43)成立、候选增益为非负半轴上的 $\mathcal K$ 类函数且 $\varphi\ge0$，则 $B\ge0$ 与三行存在[共同合法输入](../ILeanSafeAutonomyCBF/Feasibility/Comparison.lean#L74)等价。若要在给定留域解上保持 $L,\varphi\ge0$，需核对两者初值、正则性和增益条件，并检查实际控制[共同执行原行和候选行](../ILeanSafeAutonomyCBF/Feasibility/Comparison.lean#L85)。另可在常值最大制动力的解存在、留域且满足相应初值等条件时，应用[固定输入构造](../ILeanSafeAutonomyCBF/Feasibility/Comparison.lean#L104)。以上正例只证明指定区间的硬约束可行性，未讨论最优性。
 
 ## 更新规则
 

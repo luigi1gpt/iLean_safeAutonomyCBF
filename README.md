@@ -10,11 +10,20 @@
 
 定理索引按研究问题组织，可按中英文名称、稳定编号或 Lean 声明名检索。常用入口包括[定理 2.1 的状态反馈版](docs/TheoremIndex.md#cbf-001)、[定理 2.2 的状态反馈版](docs/TheoremIndex.md#clf-001)和[交集不变性](docs/TheoremIndex.md#inv-002)。
 
-## 当前进度 · 第 4.2.2 节一般理论
+## 当前进度 · 第 4.2.2 节例 4.4
 
-第 4 章已验收 [2 / 3 项](docs/BookMap.md#step-9)。第三项已完成[高相对阶约束的一般理论](docs/Chapter4Coverage.md#high-order)，覆盖式 (4.22)–(4.27)、定理 4.4–4.5 的条件修正版和注 4.1。例 4.4 与第 4.3 节尚未开展。
+第 4 章已验收 [2 / 3 项](docs/BookMap.md#step-9)。第三项已完成高相对阶约束的一般理论及[例 4.4 的 ACC 可行性检验](docs/Chapter4Coverage.md#acc-example44)，覆盖至式 (4.35)。第 4.3 节尚未开展。
 
-以 `v0.3.0` 为稳定基线、`de62a27` 为开发基线，本轮新增 4 个专题模块、30 条公开定理与引理、2 个编号反例。开发版累计 **99 个专题模块、473 条公开定理与引理、65 个编号反例**。第 4 章接口尚未发布，使用方法见[独立下游的二阶系统示例](docs/LibraryUsage.md#high-order)。
+以 `v0.3.0` 为稳定基线、`1193d07` 为开发基线，本轮新增 1 个专题模块、5 条公开定理与引理（FEAS-054–058）和反例 66。开发版累计 **100 个专题模块、478 条公开定理与引理、66 个编号反例**。第 4 章接口尚未发布，参阅[保守裕度与共同控制的调用方法](docs/LibraryUsage.md#acc-example44)。
+
+- **式 (4.28)–(4.35)**　在正速度域内，[精确裕度](Examples/ACCMargin.lean)非负等价于高阶末行有合法输入。去掉阻力项给出较保守的充分条件。将保守裕度除以 $p_1+p_2$ 后，可核对[辅助行与候选函数](Examples/ACCCandidate.lean)之间的恒等式。
+- **速度上界的适用范围**　[反例 66](docs/Assumptions.md#acc-candidate-66)中，车速恒为 $8$，低于上界 $9$。实际控制初始满足各行，此后始终满足力界和候选行，但在 $t>6/7$ 时原高阶行已无合法输入。该例在整个高阶交集上没有有界输入 HOCBF 证书。
+- **补充条件**　已证明[给定车速的精确车距判据](Examples/ACCComparison.lean#L55)和[覆盖所有符合速度界的正车速所需的保守车距](Examples/ACCComparison.lean#L68)。正速度、完整高阶初值、保守裕度和速度界等条件满足时，存在[正时长的局部安全制动解](Examples/ACCComparison.lean#L192)。时长可以依赖初始状态。
+- **两条可行轨迹**　[同一初值改用制动反馈](Tests/ACCBraking.lean#L113)后，一秒内高阶行值始终至少为 $1$。[另一条轨迹](Tests/ACCBraking.lean#L137)在前半秒超出速度上界，仍在整秒内满足各硬约束。使用[比较定理](ILeanSafeAutonomyCBF/Feasibility/Comparison.lean)时，需要分别检查初值、解的范围及实际控制满足的约束。
+
+### 第 4.2.2 节一般理论 · 高相对阶约束
+
+这一阶段从 `de62a27` 开始，覆盖[式 (4.22)–(4.27)、定理 4.4–4.5 的条件修正版及注 4.1](docs/Chapter4Coverage.md#high-order)，新增 4 个专题模块、30 条公开定理与引理、2 个编号反例。参阅[独立下游的二阶系统示例](docs/LibraryUsage.md#high-order)。
 
 - **定理 4.4**　在给定闭环解上，初始可行且全程满足辅助行时，可在固定极值输入、裕度正则性和增益保号等条件下证明原高阶行始终有可行输入。要保证原输出安全，还须核查实际控制、各级初值与比较条件。[反例 64](docs/Assumptions.md#high-degree-64)中二阶末行化为 $-u$，可行裕度恒等于 $1$，无法据此推断裕度具有一阶相对阶。
 - **定理 4.5**　[反例 65](docs/Assumptions.md#high-candidate-65)的反馈始终满足候选行和输入界。在 $t=3\log 4$ 时，原输出 $b=3/2$ 仍为正，可行裕度已降至 $-1/4$，高阶末行没有可行输入。[同一模型的正例](Tests/HighOrderControl.lean)用固定极值输入同时满足原行、候选行和辅助行。
@@ -142,7 +151,7 @@ rev = "v0.3.0"
 
 **已完成 8 / 15 项**　每项对应表中一行，按验收清单计数。
 
-**下一步**　[第 9 项 · 可行性保证](docs/BookMap.md#step-9)　核查例 4.4 的高阶可行性条件，再完成第 4.3 节的巡航控制案例。
+**下一步**　[第 9 项 · 可行性保证](docs/BookMap.md#step-9)　完成第 4.3 节的巡航控制案例。
 
 | 阶段 | 理论内容 | 对应原书 | 当前进度 |
 | --- | --- | --- | --- |
@@ -194,10 +203,10 @@ rev = "v0.3.0"
 
 [完整架构设计方案](docs/Architecture.md)说明模块依赖和七阶段路线。`v0.3.0` 主库收录 81 个专题模块、382 条公开定理与引理，测试累计覆盖 57 个编号反例。式 (2.20) 的有限时域安全性与[采样执行](docs/Architecture.md#sampled)共用[任意起点的区间安全判据](docs/TheoremIndex.md#cbf-006)。式 (2.21) 的逐点最优性、[连续反馈下的跟踪](docs/Architecture.md#relaxed)和保持期间的安全性各有独立条件。
 
-使用 `import ILeanSafeAutonomyCBF` 即可访问主库的全部公开声明，命名空间为 `SafeAutonomyCBF`。开发版[总入口](ILeanSafeAutonomyCBF.lean)直接公开导入以下 38 个模块，传递覆盖[全部 99 个专题模块](docs/Architecture.md#modules)。正式标签 `v0.3.0` 只含其中的 32 个。开发版增加 `Constraints.SymmetricBox`、`Feasibility.Positive`、`Feasibility.SecondOrder`、`Synthesis.FeasibilityQP`、`Synthesis.HighOrderFeasibility` 和 `Synthesis.HOCBFMargin`。
+使用 `import ILeanSafeAutonomyCBF` 即可访问主库的全部公开声明，命名空间为 `SafeAutonomyCBF`。开发版[总入口](ILeanSafeAutonomyCBF.lean)直接公开导入以下 39 个模块，传递覆盖[全部 100 个专题模块](docs/Architecture.md#modules)。正式标签 `v0.3.0` 只含其中的 32 个。开发版增加 `Constraints.SymmetricBox`、`Feasibility.Comparison`、`Feasibility.Positive`、`Feasibility.SecondOrder`、`Synthesis.FeasibilityQP`、`Synthesis.HighOrderFeasibility` 和 `Synthesis.HOCBFMargin`。
 
 <details>
-<summary>展开开发版 38 个模块的导入语句</summary>
+<summary>展开开发版 39 个模块的导入语句</summary>
 
 ```lean
 import ILeanSafeAutonomyCBF.CBF.ForwardInvariance
@@ -208,6 +217,7 @@ import ILeanSafeAutonomyCBF.Constraints.ScalarBounds
 import ILeanSafeAutonomyCBF.Constraints.SymmetricBox
 import ILeanSafeAutonomyCBF.Dynamics.GlobalExistence
 import ILeanSafeAutonomyCBF.Dynamics.RelativeDegree
+import ILeanSafeAutonomyCBF.Feasibility.Comparison
 import ILeanSafeAutonomyCBF.Feasibility.Positive
 import ILeanSafeAutonomyCBF.Feasibility.SecondOrder
 import ILeanSafeAutonomyCBF.HOCBF.AlongSolution
@@ -296,8 +306,9 @@ lean --run scripts/Roadmap.lean --check
 - [`IntegralDemo.Penalty`](integration/Downstream/IntegralDemo/Penalty.lean) 在原始单积分器上分别调用定理 4.1、推论 4.1 和单行裕度判据。
 - [`IntegralDemo.Feasibility`](integration/Downstream/IntegralDemo/Feasibility.lean) 在同一系统上验证定理 4.2–4.3 的沿解保持、共同输入与具体控制器。
 - [`IntegralDemo.HighOrder`](integration/Downstream/IntegralDemo/HighOrder.lean) 在[二阶系统](docs/LibraryUsage.md#high-order)上调用定理 4.4–4.5 的条件修正版，验证末行可行、三行的共同输入、固定控制和高阶交集安全。
+- [`IntegralDemo.Comparison`](integration/Downstream/IntegralDemo/Comparison.lean) 为该二阶系统构造严格小于精确裕度的下界，验证共同输入、固定极值控制及平衡解上的保持性。
 
-这里验证本地路径依赖，共 8 个下游模块。正式标签 `v0.3.0` 对应前五个模块，参阅[下游示例配置](docs/LibraryUsage.md#downstream-examples)。
+这里验证本地路径依赖，共 9 个下游模块。正式标签 `v0.3.0` 对应前五个模块，参阅[下游示例配置](docs/LibraryUsage.md#downstream-examples)。
 
 ### 示例和回归测试
 
@@ -314,6 +325,7 @@ lean --run scripts/Roadmap.lean --check
 | 例 3.2 的二次增益如何保号 | [标量及两级比较测试](Tests/QuadraticComparison.lean)和[ACC 区间结论](Tests/ACCSafety.lean)检验比较原理与原书输入集。 |
 | ACC 如何保持自车速度严格为正 | [指数下界及联合可行条件](docs/Assumptions.md#acc-speed)和[Lean 调用示例](docs/LibraryUsage.md#acc-speed)。[反例 56](Tests/Counterexamples/ACCSpeed.lean#L142)验证车距安全仍可能停车。 |
 | 初始条件能否推出 ACC 输入可行 | [原书初值及边界例](Tests/ACC.lean)、[两种增益的反例](Tests/Counterexamples/ACC.lean)和[可行的连续轨迹](Tests/ACCTrajectory.lean)分别检验三类结论。 |
+| 例 4.4 的速度上界能保证后续可行吗 | [反例 66](Tests/Counterexamples/ACCCandidate.lean#L209)检验只执行候选行的局限。[两条制动轨迹](Tests/ACCBraking.lean)检验同一初值下的其他控制选择和速度界的必要性。 |
 | 定理 3.2 的哪些版本成立 | [时变相对阶](Tests/TimeVaryingRelativeDegree.lean)、[公开接口测试](Tests/HOCBF.lean)和[双积分器正例](Tests/HOCBFDoubleIntegrator.lean)核对沿解导数、输入选择及自治不变性。 |
 | 式 (3.6) 的展开与上确界会带来哪些问题 | [单点检验](Tests/HOCBFExpansion.lean)、[整条轨迹反例](Tests/Counterexamples/HOCBF.lean)和[上确界未取到](Tests/Counterexamples/Unattained.lean#L174)。 |
 | 时变集合交怎样保持前向不变 | [右侧保持测试](Tests/TimeVarying.lean)检验局部与整体的关系。[HOBF 正例](Tests/HOBF.lean)验证移动半直线和移动区间。 |
@@ -377,6 +389,7 @@ lean --run scripts/Roadmap.lean --check
 | 第 4.1 节 · 罚权 | `PenaltyCompatibleOn`、`exists_positive_penalty` | [罚权定义](ILeanSafeAutonomyCBF/Feasibility/Zero.lean) · [下游用法](docs/LibraryUsage.md#penalty) |
 | 第 4.2 节引言与第 4.2.1 节 · 一阶可行性 | `IsFeasibilityConstraintOn`、`IsConflictFreeOn`、`IsCandidateOn`、`CandidateConditions.corner_solution` | [可行性约束](ILeanSafeAutonomyCBF/Feasibility/Recursive.lean) · [增广问题](ILeanSafeAutonomyCBF/Synthesis/FeasibilityQP.lean) · [下游用法](docs/LibraryUsage.md#first-order) |
 | 第 4.2.2 节一般理论 · 高阶可行性 | `highFeasibilityBarrier`、`hocbfInputs_nonempty_on_of_highBarrier`、`CandidateConditions.high_corner_solution`、`HighFeasible` | [末行判据](ILeanSafeAutonomyCBF/Feasibility/HighOrder.lean) · [沿解保持](ILeanSafeAutonomyCBF/Feasibility/HighOrderControl.lean) · [下游用法](docs/LibraryUsage.md#high-order) |
+| 例 4.4 · 式 (4.28)–(4.35) | `HighFeasibilityComparison`、`HighFeasibilityComparison.common_iff`、`HighFeasibilityComparison.corner_solution` | [比较定理](ILeanSafeAutonomyCBF/Feasibility/Comparison.lean) · [ACC 实例](Examples/ACCComparison.lean) · [下游用法](docs/LibraryUsage.md#acc-example44) |
 
 ### 定义中的约定
 

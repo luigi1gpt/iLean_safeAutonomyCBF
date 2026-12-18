@@ -8,6 +8,7 @@ public import ILeanSafeAutonomyCBF.Constraints.ScalarBounds
 public import ILeanSafeAutonomyCBF.Constraints.SymmetricBox
 public import ILeanSafeAutonomyCBF.Dynamics.GlobalExistence
 public import ILeanSafeAutonomyCBF.Dynamics.RelativeDegree
+public import ILeanSafeAutonomyCBF.Feasibility.Comparison
 public import ILeanSafeAutonomyCBF.Feasibility.Positive
 public import ILeanSafeAutonomyCBF.Feasibility.SecondOrder
 public import ILeanSafeAutonomyCBF.HOCBF.AlongSolution
