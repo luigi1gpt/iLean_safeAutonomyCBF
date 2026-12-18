@@ -227,7 +227,7 @@
 
 **例 4.4 已完成。** [式 (4.28)–(4.35)](Chapter4Coverage.md#acc-example44)区分精确裕度、保守下界、归一化残差和速度条件。已证明[联合可行判据](TheoremIndex.md#feas-056)及[局部安全制动解存在性](../Examples/ACCComparison.lean#L192)，并用[反例 66 与两条正例](Assumptions.md#acc-candidate-66)检验充分性、必要性和控制器量词。
 
-**第 4 章路线完成 3/3 项。** 本轮覆盖至式 (4.38) 及第 52 页讨论。图 4.5–4.8 的检验区分首步、条件性推论与自选状态，未复现原书数值轨迹。下一项理论主题由清单自动显示，第 4 章仍待整章审查。
+**第 4 章路线完成 3/3 项。** 本轮覆盖至式 (4.38) 及第 52 页讨论。图 4.5–4.8 的检验区分最优采样执行、条件性推论与自选状态，未复现原书数值轨迹。下一项理论主题由清单自动显示，当前工作为[第 4 章初审整改](Chapter4Remediation.md)，独立计数 3/15。[P1-01](Chapter4Coverage.md#classical-candidate) 已补充定义 4.3 的经典导数条件并验证[反例 69](Assumptions.md#candidate-kink-69)。 [P1-02](Chapter4Coverage.md#realized-input) 已验证共同输入和整段可行解之间的区别及[反例 70](Assumptions.md#candidate-escape-70)。 [P1-03](Chapter4Coverage.md#optimal-holds) 已从表中初态证明五组增益的逐次最优执行存在、递归可行及采样间安全，并用[反例 71](Assumptions.md#hold-conservative-71)检验保守检查的必要性。[三项 P1 已联合验收](Chapter4Remediation.md#p1)。
 
 <a id="step-9a"></a>
 

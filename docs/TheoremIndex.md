@@ -8,10 +8,13 @@
 
 **按第 3 章原书编号反查**　[公式](Chapter3Coverage.md#formulas) · [定义](Chapter3Coverage.md#definitions) · [三条定理](Chapter3Coverage.md#theorems) · [式 (3.19) 的量词](Chapter3Coverage.md#quantifiers) · [例与注记](Chapter3Coverage.md#examples) · [无编号主张](Chapter3Coverage.md#applications) · [图示](Chapter3Coverage.md#figures) · [反例](Chapter3Coverage.md#limits)。相关条目的“来源”栏可直接返回对应行。
 
-**第 4 章开发中**　以 `v0.3.0` 为基线，[第 4.1 节](Chapter4Coverage.md#penalty)新增 28 条，[第 4.2 节引言和第 4.2.1 节](Chapter4Coverage.md#first-order)新增 33 条，[第 4.2.2 节一般理论](Chapter4Coverage.md#high-order)新增 30 条，[例 4.4](Chapter4Coverage.md#acc-example44)新增 5 条，[第 4.3 节](Chapter4Coverage.md#acc-optimum)新增 5 条，当前工作树共 483 条。下列新增编号尚未收入正式标签。
+**第 4 章开发中**　以 `v0.3.0` 为基线，[第 4.1 节](Chapter4Coverage.md#penalty)新增 28 条，[第 4.2 节引言和第 4.2.1 节](Chapter4Coverage.md#first-order)新增 33 条，[第 4.2.2 节一般理论](Chapter4Coverage.md#high-order)新增 30 条，[例 4.4](Chapter4Coverage.md#acc-example44)新增 5 条，[第 4.3 节](Chapter4Coverage.md#acc-optimum)新增 5 条，[第 4 章 P1-01](Chapter4Remediation.md#p1-01)新增 4 条，[P1-02](Chapter4Remediation.md#p1-02)新增 4 条，[P1-03](Chapter4Remediation.md#p1-03)新增 1 条，当前工作树共 492 条。下列新增编号尚未收入正式标签。
 
 | 想证明什么 | 选用哪条结果 |
 | --- | --- |
+| 如何把逐次最优决策接成完整执行 | [采样执行构造 SD-029](#sd-029) · [五组 ACC 增益](Chapter4Coverage.md#optimal-holds) · [反例 71](Assumptions.md#hold-conservative-71) |
+| 每个状态都有共同输入，能否保证整段可行 | [删行 FEAS-063](#feas-063) · [存在性 FEAS-064](#feas-064) · [冗余行 FEAS-065](#feas-065) · [共同反馈 FEAS-066](#feas-066) · [反例 70](Assumptions.md#candidate-escape-70) |
+| 代数残差何时等于实际轨迹上两条障碍行的裕度差 | [证书 FEAS-059](#feas-059) · [沿解 FEAS-060](#feas-060) · [安全 FEAS-061](#feas-061) · [残差行 FEAS-062](#feas-062) · [反例 69](Assumptions.md#candidate-kink-69) |
 | 当前 QP 可行，保持到下一时刻还可行吗 | [一步 FEAS-001](#feas-001) · [迭代 FEAS-002](#feas-002) · [保持段 FEAS-020](#feas-020) |
 | 如何检查单行冲突与符号变化 | [共同输入 CON-024](#con-024) · [引理 4.1 FEAS-004](#feas-004) · [对称盒 CON-033](#con-033) |
 | 定理 4.2 能从逐点可行推出轨迹可行吗 | [沿解 FEAS-010](#feas-010) · [增广问题 FEAS-021](#feas-021) · [共同反馈 FEAS-022](#feas-022) |
@@ -6189,7 +6192,7 @@ import ILeanSafeAutonomyCBF
 | 数学假设 | 固定状态、原行、顶点及两级增益。 |
 | 数学结论 | 存在两个输入使残差不同，当且仅当可行性障碍与原障碍的控制线性映射不相等。 |
 | Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.feasibilityResidual_direct_iff`](../ILeanSafeAutonomyCBF/Feasibility/Barrier.lean#L68) |
-| 适用限制 | 输入在环境空间中取值。映射相等后仍须独立验证状态函数的一阶相对阶。 |
+| 适用限制 | 输入在环境空间中取值。此处只判断代数依赖，沿解解释见 [FEAS-060](#feas-060)。映射相等后仍须独立验证状态函数的一阶相对阶。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
 <a id="feas-009"></a>
@@ -6385,7 +6388,7 @@ import ILeanSafeAutonomyCBF
 | 数学假设 | 辅助障碍有 CBF 证书且初值在其安全集内，局部 Lipschitz 反馈在该集合同时满足两行及输入界，闭环前向完备。 |
 | 数学结论 | 存在满足式 (2.20) 的状态、输入和松弛轨迹。 |
 | Lean 声明 | [`SafeAutonomyCBF.OCP.CBFData.isFeasible_of_common_feedback`](../ILeanSafeAutonomyCBF/Synthesis/FeasibilityQP.lean#L123) |
-| 适用限制 | 反馈和解的存在条件须独立核查，不声称取得最优值。 |
+| 适用限制 | 反馈和解的存在条件须独立核查，不声称取得最优值。参阅[下游调用](../integration/Downstream/IntegralDemo/Feasibility.lean#L232)与[反例 70](Assumptions.md#candidate-escape-70)。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
 <a id="feas-023"></a>
@@ -6399,7 +6402,7 @@ import ILeanSafeAutonomyCBF
 | 数学假设 | 满足固定顶点构造的候选、可微性、增益及两个初值条件，给定从指定初值出发且全程留域的顶点控制解。 |
 | 数学结论 | 存在松弛轨迹，使该解和常值输入同时满足式 (2.20) 与式 (4.16)。 |
 | Lean 声明 | [`SafeAutonomyCBF.OCP.CBFData.exists_slack_of_candidate`](../ILeanSafeAutonomyCBF/Synthesis/FeasibilityQP.lean#L139) |
-| 适用限制 | 只证明该控制可行，不推出其最优性或任意候选控制均可行。 |
+| 适用限制 | 只证明该控制可行，不推出其最优性或任意候选控制均可行。参阅[顶点解正例](../integration/Downstream/IntegralDemo/Feasibility.lean#L237)及[缺少留域解时的检验](../Tests/Counterexamples/CandidateEscape.lean#L145)。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
 ## 第 4.2.2 节 · 高相对阶约束的可行性保证
@@ -6966,6 +6969,136 @@ import ILeanSafeAutonomyCBF
 | 数学结论 | 存在唯一全局最优决策 $(u,\delta)$ 当且仅当 $l\le h$。最优松弛量可以严格为正，见[库内测试](../Tests/RelaxedInterval.lean#L36)和[独立下游](../integration/Downstream/IntegralDemo/RelaxedInterval.lean#L41)。 |
 | Lean 声明 | [`SafeAutonomyCBF.PointProblem.hasUniqueOptimum_iff_relaxed_Icc`](../ILeanSafeAutonomyCBF/Optimization/RelaxedInterval.lean#L118) |
 | 适用限制 | 结论针对固定状态的逐点优化。下一采样点可行、采样间安全及最优反馈的正则性均须另证。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+## 第 4 章整改 · 经典候选与实际导数
+
+<a id="feas-059"></a>
+
+### FEAS-059 · 从分项可微性建立经典候选证书
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Classical candidate from differentiability of the barrier terms |
+| 来源 | [第 4 章 P1-01](Chapter4Coverage.md#classical-candidate) · 定义 4.3、式 (4.12) 与 (4.14) |
+| 数学假设 | 给定域 $X$ 上的代数候选，固定参考输入 $\bar u$。在每个 $x\in X$ 处，$b,L_fb,L_gb\,\bar u$ 可微，且 $\alpha$ 在 $b(x)$ 可微。 |
+| 数学结论 | $B=H_b(\cdot,\bar u)$ 在域内各点可微，得到含原输出和辅助障碍可微性的 `IsClassicalCandidateOn`。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.IsCandidateOn.classical_of_differentiable`](../ILeanSafeAutonomyCBF/Feasibility/Barrier.lean#L113) |
+| 适用限制 | 这些是构造证书的充分条件。也可直接证明两函数可微。K 类增益本身不足以保证这一点，见[反例 69](Assumptions.md#candidate-kink-69)。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-060"></a>
+
+### FEAS-060 · 同一实际解上两条障碍行的导数
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Two barrier derivatives along the same closed-loop solution |
+| 来源 | [第 4 章 P1-01](Chapter4Coverage.md#classical-candidate) · 式 (4.14) 的沿解解释 |
+| 数学假设 | 经典候选证书、闭环解 $y$、$t\in[a,c]$ 且 $y(t)\in X$。取 $u=k(t,y(t))$。 |
+| 数学结论 | $b\circ y$ 与 $B\circ y$ 在区间内的导数分别为 $H_b-\alpha(b)$ 和 $H_b+\varphi-\alpha_f(B)$，两项均用实际输入 $u$。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.IsClassicalCandidateOn.along`](../ILeanSafeAutonomyCBF/Feasibility/Invariant.lean#L104) |
+| 适用限制 | 给出 `HasDerivWithinAt`。单点区间不能据此确定唯一导数值。没有对输入信号求导。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-061"></a>
+
+### FEAS-061 · 由原行与残差沿解保持两级安全并给出可行输入
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Safety of both levels and a feasible reference input along a solution |
+| 来源 | [第 4 章 P1-01](Chapter4Coverage.md#classical-candidate) · 式 (4.14)–(4.15) 的沿解推论 |
+| 数学假设 | 经典候选证书、给定留域闭环解、合法参考输入 $\bar u$。初始 $b,B$ 非负，两增益在负半轴非正，实际输入沿全段有 $H_b\ge0$ 和 $\varphi\ge0$。 |
+| 数学结论 | 区间内始终 $b,B\ge0$，且固定的 $\bar u$ 始终属于原行安全输入集。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.IsClassicalCandidateOn.safe_on`](../ILeanSafeAutonomyCBF/Feasibility/Invariant.lean#L122) |
+| 适用限制 | 参考输入不必最优。实际输入是否在物理输入集内须另证。未构造闭环解，也未推出参考输入满足增广行。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-062"></a>
+
+### FEAS-062 · 残差仿射行与实际导数裕度比较的等价性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Residual row equivalence for actual derivative margins |
+| 来源 | [第 4 章 P1-01](Chapter4Coverage.md#classical-candidate) · 式 (4.14) 与直接分支式 (4.15) |
+| 数学假设 | 经典候选证书、闭环解 $y$、$a<c$、$t\in[a,c]$ 且 $y(t)\in X$。 |
+| 数学结论 | 实际输入属于残差行当且仅当 $(b\circ y)' + \alpha(b)\le (B\circ y)' + \alpha_f(B)$，导数取在 $[a,c]$ 内，包含两个端点。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.IsClassicalCandidateOn.mem_residualRow_iff`](../ILeanSafeAutonomyCBF/Synthesis/FeasibilityQP.lean#L162) |
+| 适用限制 | 这是两行的相对大小。还需检查原行非负及输入界。状态分支式 (4.16) 的候选 CBF 行另验。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+## 第 4 章整改 · 共同输入与整段解存在性
+
+<a id="feas-063"></a>
+
+### FEAS-063 · 从增广可行轨迹恢复原 CBF 问题的可行性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Projection of augmented feasibility to the original CBF problem |
+| 来源 | [第 4 章 P1-02](Chapter4Coverage.md#realized-input) · 式 (4.17) 与式 (2.20) |
+| 数学假设 | 在指定初值和时域上，存在一组满足原 CBF 问题及额外仿射行 $R$ 的状态、控制、松弛轨迹。 |
+| 数学结论 | 同一组三条轨迹满足式 (2.20)，因而原 CBF 问题不可行时，增加任意硬行也不可行。 |
+| Lean 声明 | [`SafeAutonomyCBF.OCP.CBFData.IsFeasibleWithRow.isFeasible`](../ILeanSafeAutonomyCBF/Synthesis/FeasibilityQP.lean#L189) |
+| 适用限制 | 删行不保留最优性。这里的原问题指 (2.20)，与只要求状态安全的原始 OCP 有别。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-064"></a>
+
+### FEAS-064 · 增广问题可行与整段闭环解实现共同输入的等价性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Augmented feasibility via a realized common input on the full horizon |
+| 来源 | [第 4 章 P1-02](Chapter4Coverage.md#realized-input) · 式 (4.17) 的存在量词 |
+| 数学假设 | 固定系统、初值、时域和额外仿射行 $R$，CLF 松弛自由。 |
+| 数学结论 | 式 (4.17) 可行，当且仅当存在反馈 $k$ 及从指定初值出发的整段解 $z$，使得每个时刻的 $k(t,z(t))$ 同时属于原行安全输入集与 $R(z(t))$ 的输入集。 |
+| Lean 声明 | [`SafeAutonomyCBF.OCP.CBFData.isFeasibleWithRow_iff_realized`](../ILeanSafeAutonomyCBF/Synthesis/FeasibilityQP.lean#L197) |
+| 适用限制 | 允许只依赖时间的输入。没有要求反馈正则性或在轨迹外选取合法输入。逐点非空不能替代整段解，见[反例 70](Assumptions.md#candidate-escape-70)。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-065"></a>
+
+### FEAS-065 · 安全域上冗余的附加行保持整段可行性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Equivalence of trajectory feasibility under a redundant row on the safe set |
+| 来源 | [第 4 章 P1-02](Chapter4Coverage.md#realized-input) · 式 (4.16)–(4.17) 的冗余行判据 |
+| 数学假设 | 初始 $b\ge0$，增益在负半轴非正。在 $b\ge0$ 上，每个满足输入界与原行的输入也通过额外行 $R$。 |
+| 数学结论 | 由实际原行轨迹的安全性推出附加行成立，故式 (4.17) 与 (2.20) 的可行性等价。 |
+| Lean 声明 | [`SafeAutonomyCBF.OCP.CBFData.isFeasibleWithRow_iff_of_redundant`](../ILeanSafeAutonomyCBF/Synthesis/FeasibilityQP.lean#L214) |
+| 适用限制 | 无需在安全域外证明包含关系。等价允许两者都无解，不给出轨迹存在性。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-066"></a>
+
+### FEAS-066 · 由前向完备的共同反馈构造增广可行轨迹
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Augmented feasibility from a forward-complete common feedback |
+| 来源 | [第 4 章 P1-02](Chapter4Coverage.md#realized-input) · 定理 4.2–4.3 的共同反馈充分条件 |
+| 数学假设 | 辅助障碍 $B$ 具有 CBF 证书，初值在其安全集内。局部 Lipschitz 反馈在该集合对所有非负时间满足输入界、辅助行、原行和额外行，且相应闭环前向完备。 |
+| 数学结论 | 存在一条从指定初值出发的整段轨迹及实际控制和松弛量，满足式 (4.17)。 |
+| Lean 声明 | [`SafeAutonomyCBF.OCP.CBFData.isFeasibleWithRow_of_common_feedback`](../ILeanSafeAutonomyCBF/Synthesis/FeasibilityQP.lean#L227) |
+| 适用限制 | 前向完备是充分条件。只要求某个有限时域可行时，可使用 [FEAS-064](#feas-064) 或 [FEAS-023](#feas-023)。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="sd-029"></a>
+
+### SD-029 · 由逐段可执行性和后继留域构造采样执行
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Existence of a held execution from admissible steps preserving a domain |
+| 来源 | [第 4 章 P1-03](Chapter4Coverage.md#optimal-holds) · 定义 4.1 与第 4.3 节的多步构造 |
+| 数学假设 | 给定采样时钟、系统、决策到输入的映射、选取关系和域内初态。对每一段及每个域内起点，存在合格决策，其输入合法，且存在以该输入保持到下一时刻、终点仍在域内的解。 |
+| 数学结论 | 存在从指定初态出发、相邻段端点相接的保持执行。每一采样点都在域内，所选决策满足该点的选取关系。 |
+| Lean 声明 | [`SafeAutonomyCBF.SampledData.exists_heldExecution_of_step`](../ILeanSafeAutonomyCBF/SampledData/IntervalSafety.lean#L156) |
+| 适用限制 | 只保证至少一条执行。任意执行的安全性、段内留域和时钟覆盖须另证。见[独立下游](../integration/Downstream/IntegralDemo/Held.lean#L145)。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
 <a id="maintenance"></a>

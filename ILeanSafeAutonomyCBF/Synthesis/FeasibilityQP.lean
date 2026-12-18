@@ -154,4 +154,89 @@ theorem exists_slack_of_candidate {y : ℝ → E}
 
 end OCP.CBFData
 
+namespace ControlAffineSystem
+
+/-- On a nontrivial solution interval, the direct row (4.15) compares
+the two actual derivative margins in (4.14), also at the endpoints.
+This does not replace the separate state-candidate row (4.16). -/
+theorem IsClassicalCandidateOn.mem_residualRow_iff
+    {S : ControlAffineSystem E U} {b : E → ℝ} {α αf : ℝ → ℝ} {lo : U}
+    {X : Set E} {φ : E → U → ℝ} {a c t : ℝ} {k : ℝ × E → U} {y : ℝ → E}
+    (h : S.IsClassicalCandidateOn b α lo αf X φ)
+    (hy : IsSolutionOn (S.closedLoop k) y (Icc a c))
+    (hx : y t ∈ X) (hac : a < c) (ht : t ∈ Icc a c) :
+    k (t, y t) ∈ (S.residualRow b α lo αf (y t)).inputs ↔
+      derivWithin (b ∘ y) (Icc a c) t + α (b (y t)) ≤
+      derivWithin (S.feasibilityBarrier b α lo ∘ y) (Icc a c) t +
+        αf (S.feasibilityBarrier b α lo (y t)) := by
+  obtain ⟨hb, hf⟩ := h.along hy hx ht
+  have hu := uniqueDiffOn_Icc hac t ht
+  rw [ControlAffineSystem.mem_residualRow_iff, hb.derivWithin hu, hf.derivWithin hu,
+    h.algebraic.1 _ hx]
+  simp only [sub_add_cancel, le_add_iff_nonneg_right]
+
+end ControlAffineSystem
+
+namespace OCP.CBFData
+
+variable {P : OCP E U ι} (D : P.CBFData) (R : E → AffineConstraint U)
+
+/-- Feasibility of (4.17) for the prescribed initial state and horizon.
+All hard constraints use the very same trajectory and control. -/
+def IsFeasibleWithRow : Prop := ∃ y u δ, D.FeasibleWithRow R y u δ
+
+/-- Forgetting the extra row keeps the solution, input and slack of (2.20). -/
+theorem IsFeasibleWithRow.isFeasible {D : P.CBFData} {R : E → AffineConstraint U}
+    (h : D.IsFeasibleWithRow R) : D.IsFeasible := by
+  obtain ⟨y, u, δ, hd, _⟩ := h
+  exact ⟨y, u, δ, hd⟩
+
+/-- A joint input must be realized by a solution from the prescribed state.
+No regularity of the selector is implicit: an open-loop signal is allowed.
+Only its values along this solution enter either constraint. -/
+theorem isFeasibleWithRow_iff_realized :
+    D.IsFeasibleWithRow R ↔ ∃ (k : ℝ × E → U) (y : ℝ → E), y 0 = P.initial ∧
+      IsSolutionOn (P.sys.closedLoop k) y (Icc 0 P.T) ∧
+      ∀ t ∈ Icc 0 P.T,
+        k (t, y t) ∈ P.sys.safeInputs P.b D.α (y t) ∩ (R (y t)).inputs := by
+  constructor
+  · rintro ⟨y, u, hδ⟩
+    obtain ⟨ha, hr⟩ := (D.exists_slack_withRow_iff R).mp hδ
+    exact ⟨fun p ↦ u p.1, y, ha.start, ha.solution, hr⟩
+  · rintro ⟨k, y, he, hy, hr⟩
+    refine ⟨y, fun t ↦ k (t, y t), (D.exists_slack_withRow_iff R).mpr
+      ⟨⟨he, ?_, fun t ht ↦ (hr t ht).1.1⟩, hr⟩⟩
+    exact fun t ht ↦ hy t ht
+
+/-- If the extra row follows from the original one on the safe set, both
+trajectory problems have the same feasibility status. Safety is derived
+on the original path, so no implication outside that set is required. -/
+theorem isFeasibleWithRow_iff_of_redundant
+    (h₀ : 0 ≤ P.b P.initial) (hα : ∀ r : ℝ, r < 0 → D.α r ≤ 0)
+    (incl : ∀ z ∈ safeSet P.b, P.sys.safeInputs P.b D.α z ⊆ (R z).inputs) :
+    D.IsFeasibleWithRow R ↔ D.IsFeasible := by
+  refine ⟨fun h ↦ h.isFeasible, ?_⟩
+  rintro ⟨y, u, δ, hd⟩
+  have hi : y 0 ∈ safeSet P.b := hd.start.symm ▸ h₀
+  have hs := hd.solution.safe_of_cbf P.smooth hα hi hd.barrier
+  exact ⟨y, u, δ, hd, fun t ht ↦ incl _ (hs t ht) ⟨hd.inputs t ht, hd.barrier t ht⟩⟩
+
+/-- A sufficient condition for (4.17). Completeness supplies existence,
+the auxiliary CBF keeps the solution in the selection domain, and the
+same locally Lipschitz feedback enforces both hard rows there. -/
+theorem isFeasibleWithRow_of_common_feedback {D : P.CBFData} {R : E → AffineConstraint U}
+    {B : E → ℝ} {αf : ℝ → ℝ} {k : ℝ × E → U}
+    (hb : P.sys.IsCBFWith B αf) (hi : 0 ≤ B P.initial) (hk : LocallyLipschitz k)
+    (hcomp : IsForwardComplete (P.sys.closedLoop k))
+    (hsel : ∀ t ≥ 0, ∀ z ∈ safeSet B, k (t, z) ∈ P.sys.safeInputs B αf z ∧
+      k (t, z) ∈ P.sys.safeInputs P.b D.α z ∩ (R z).inputs) :
+    D.IsFeasibleWithRow R := by
+  have inv := hb.forwardInvariant hk (fun t ht z hz ↦ (hsel t ht z hz).1)
+  obtain ⟨y, hy, he, hB⟩ := inv.exists_safe_solution hcomp (z := P.initial) hi
+  exact (D.isFeasibleWithRow_iff_realized R).mpr
+    ⟨k, y, he, fun t ht ↦ (hy t ht.1).mono Icc_subset_Ici_self,
+      fun t ht ↦ (hsel t ht.1 _ (hB t ht.1)).2⟩
+
+end OCP.CBFData
+
 end SafeAutonomyCBF

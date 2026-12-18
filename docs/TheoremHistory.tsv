@@ -482,3 +482,12 @@ v0.4.0-dev	OPT-017	add	SafeAutonomyCBF.PointProblem.HasUniqueOptimum.weight_pos	
 v0.4.0-dev	OPT-018	add	SafeAutonomyCBF.PointProblem.isQuadraticProgram_relaxed_Icc	1811196929059409350	标量区间与松弛仿射行的二次规划表示
 v0.4.0-dev	OPT-019	add	SafeAutonomyCBF.PointProblem.hasOptimum_iff_relaxed_Icc	14502733518816991672	松弛跟踪问题取到最小值的区间判据
 v0.4.0-dev	OPT-020	add	SafeAutonomyCBF.PointProblem.hasUniqueOptimum_iff_relaxed_Icc	2973118940200849597	正尺度与正罚权下松弛跟踪最优决策的唯一性判据
+v0.4.0-dev	FEAS-059	add	SafeAutonomyCBF.ControlAffineSystem.IsCandidateOn.classical_of_differentiable	2534880747844620620	从分项可微性建立经典候选证书
+v0.4.0-dev	FEAS-060	add	SafeAutonomyCBF.ControlAffineSystem.IsClassicalCandidateOn.along	12605154832162317767	同一实际解上两条障碍行的导数
+v0.4.0-dev	FEAS-061	add	SafeAutonomyCBF.ControlAffineSystem.IsClassicalCandidateOn.safe_on	16977830989900959602	由原行与残差沿解保持两级安全并给出可行输入
+v0.4.0-dev	FEAS-062	add	SafeAutonomyCBF.ControlAffineSystem.IsClassicalCandidateOn.mem_residualRow_iff	2983971865389986627	残差仿射行与实际导数裕度比较的等价性
+v0.4.0-dev	FEAS-063	add	SafeAutonomyCBF.OCP.CBFData.IsFeasibleWithRow.isFeasible	10367160234588947647	从增广可行轨迹恢复原 CBF 问题的可行性
+v0.4.0-dev	FEAS-064	add	SafeAutonomyCBF.OCP.CBFData.isFeasibleWithRow_iff_realized	864048325673610073	增广问题可行与整段闭环解实现共同输入的等价性
+v0.4.0-dev	FEAS-065	add	SafeAutonomyCBF.OCP.CBFData.isFeasibleWithRow_iff_of_redundant	4925012299041540918	安全域上冗余的附加行保持整段可行性
+v0.4.0-dev	FEAS-066	add	SafeAutonomyCBF.OCP.CBFData.isFeasibleWithRow_of_common_feedback	6610905619930710702	由前向完备的共同反馈构造增广可行轨迹
+v0.4.0-dev	SD-029	add	SafeAutonomyCBF.SampledData.exists_heldExecution_of_step	17605479915444321287	从逐段存在及后继留域构造完整采样执行

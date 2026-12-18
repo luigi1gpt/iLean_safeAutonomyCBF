@@ -38,8 +38,8 @@ def feasibilityResidual (S : ControlAffineSystem E U) (b : E → ℝ) (α : ℝ 
     (lo : U) (αf : ℝ → ℝ) (x : E) (u : U) : ℝ :=
   S.cbfValue (S.feasibilityBarrier b α lo) αf x u - S.cbfValue b α x u
 
-/-- Definition 4.3 on a domain. Direct dependence is tested on the ambient
-input space. A state-only residual needs its own relative-degree certificate. -/
+/-- Algebraic test for Definition 4.3 on a domain, using ambient inputs.
+For the chain rule on the original and auxiliary rows use IsClassicalCandidateOn. -/
 def IsCandidateOn (S : ControlAffineSystem E U) (b : E → ℝ) (α : ℝ → ℝ)
     (lo : U) (αf : ℝ → ℝ) (X : Set E) (φ : E → U → ℝ) : Prop :=
   (∀ x ∈ X, ∀ u, φ x u = S.feasibilityResidual b α lo αf x u) ∧
@@ -98,5 +98,26 @@ theorem feasibilityResidual_linear (k : ℝ) (hb : DifferentiableAt ℝ b x)
   erw [hd.fderiv]
   simp only [add_apply, smul_apply, smul_eq_mul, lieG, ContinuousLinearMap.comp_apply]
   ring
+
+/-- Definition 4.3 with classical derivatives for both rows of (4.14).
+Use ambient derivatives at points of X, including its boundary. No derivative
+of the input signal or of the direct residual with respect to time is needed. -/
+structure IsClassicalCandidateOn (S : ControlAffineSystem E U) (b : E → ℝ)
+    (α : ℝ → ℝ) (lo : U) (αf : ℝ → ℝ) (X : Set E) (φ : E → U → ℝ) : Prop where
+  algebraic : S.IsCandidateOn b α lo αf X φ
+  output : ∀ x ∈ X, DifferentiableAt ℝ b x
+  barrier : ∀ x ∈ X, DifferentiableAt ℝ (S.feasibilityBarrier b α lo) x
+
+/-- Build the classical certificate from the terms of (4.12). The gain
+only needs a derivative at the attained output values. -/
+theorem IsCandidateOn.classical_of_differentiable {φ : E → U → ℝ}
+    (h : S.IsCandidateOn b α lo αf X φ)
+    (hb : ∀ x ∈ X, DifferentiableAt ℝ b x)
+    (hf : ∀ x ∈ X, DifferentiableAt ℝ (S.lieF b) x)
+    (hg : ∀ x ∈ X, DifferentiableAt ℝ (fun z ↦ S.lieG b z lo) x)
+    (ha : ∀ x ∈ X, DifferentiableAt ℝ α (b x)) :
+    S.IsClassicalCandidateOn b α lo αf X φ := by
+  refine ⟨h, hb, fun x hx ↦ ?_⟩
+  exact ((hf x hx).add (hg x hx)).add ((ha x hx).comp x (hb x hx))
 
 end SafeAutonomyCBF.ControlAffineSystem

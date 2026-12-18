@@ -102,3 +102,77 @@ theorem switch :
 end
 
 end IntegralDemo.Held
+
+namespace IntegralDemo.Held
+
+@[expose] public noncomputable section
+
+/-- Store the measured state alongside the command. Only the first component
+is applied to the physical plant, for one second at a time. -/
+def halfDecision (_ : ℕ) (y : ℝ) (d : ℝ × ℝ) : Prop := d = ((1 - y) / 2, y)
+
+private theorem halfStep (n : ℕ) (y : ℝ) (hy : y ∈ Icc (0 : ℝ) 1) :
+    ∃ d r, halfDecision n y d ∧ d.1 ∈ plant.inputs ∧ r (clock.tick n) = y ∧
+      IsSolutionOn (plant.closedLoop fun _ ↦ d.1) r
+        (Icc (clock.tick n) (clock.tick (n + 1))) ∧ r (clock.tick (n + 1)) ∈ Icc (0 : ℝ) 1 := by
+  obtain ⟨hs, he⟩ := trajectory (clock.tick n) y ((1 - y) / 2)
+  refine ⟨((1 - y) / 2, y), fun t ↦ y + (t - clock.tick n) * ((1 - y) / 2),
+    rfl, ?_, he, IsSolutionOn.mono (T := Ici _) hs Icc_subset_Ici_self, ?_⟩
+  · change (1 - y) / 2 ∈ Icc (0 : ℝ) 1
+    constructor <;> linarith [hy.1, hy.2]
+  simp only [tick, Nat.cast_add, Nat.cast_one, add_sub_cancel_left, one_mul, mem_Icc]
+  constructor <;> linarith [hy.1, hy.2]
+
+/-- Derive the affine path from the returned execution's own ODE. -/
+private theorem affineTrace {a b u : ℝ} {x : ℝ → ℝ}
+    (hx : IsSolutionOn (plant.closedLoop fun _ ↦ u) x (Icc a b)) (t : ℝ) (ht : t ∈ Icc a b) :
+    x t = x a + (t - a) * u := by
+  have hd (s) (hs : s ∈ Icc a b) : HasDerivWithinAt x u (Icc a b) s := by
+    simpa [ControlAffineSystem.closedLoop, plant] using hx s hs
+  have hl (s : ℝ) : HasDerivWithinAt (fun w ↦ x a + (w - a) * u) u (Icc a b) s := by
+    simpa only [one_mul, id_eq] using!
+      (((hasDerivWithinAt_id s (Icc a b)).sub_const a).mul_const u).const_add (x a)
+  apply le_antisymm
+  · exact sub_nonneg.mp (nonneg_of_deriv_nonneg_of_neg_on
+      (y := fun s ↦ x a + (s - a) * u - x s) (dy := fun _ ↦ u - u)
+      (by simp) (fun s hs ↦ (hl s).sub (hd s hs)) (fun _ _ _ ↦ by simp) t ht)
+  exact sub_nonneg.mp (nonneg_of_deriv_nonneg_of_neg_on
+    (y := fun s ↦ x s - (x a + (s - a) * u)) (dy := fun _ ↦ u - u)
+    (by simp) (fun s hs ↦ (hd s hs).sub (hl s)) (fun _ _ _ ↦ by simp) t ht)
+
+/-- The decision halves the remaining distance to 1. The first two held
+inputs differ, and the stitched trajectory stays in the unit interval. -/
+theorem halfExecution :
+    ∃ (d : ℕ → ℝ × ℝ) (r : ℕ → ℝ → ℝ), r 0 (clock.tick 0) = 0 ∧
+      IsHeldExecution clock plant (fun n ↦ (d n).1) r ∧
+      (∀ n, halfDecision n (r n (clock.tick n)) (d n)) ∧
+      d 0 = (1 / 2, 0) ∧ d 1 = (1 / 4, 1 / 2) ∧
+      ∀ t ≥ 0, clock.stitch r t ∈ Icc (0 : ℝ) 1 := by
+  obtain ⟨d, r, h₀, run, choices⟩ := exists_heldExecution_of_step clock plant Prod.fst
+    halfDecision (show (0 : ℝ) ∈ Icc (0 : ℝ) 1 from ⟨le_rfl, zero_le_one⟩) halfStep
+  have hfirst : d 0 = (1 / 2, 0) := by
+    simpa [halfDecision, h₀] using (choices 0).2
+  have hn : r 1 (clock.tick 1) = 1 / 2 := by
+    rw [← run.execution.join 0, affineTrace (run.execution.solution 0) _
+      (right_mem_Icc.mpr (clock.strict (Nat.lt_succ_self 0)).le), h₀, hfirst]
+    norm_num [tick]
+  refine ⟨d, r, h₀, run, fun n ↦ (choices n).2, hfirst, ?_, ?_⟩
+  · have h := (choices 1).2
+    norm_num [halfDecision, hn] at h
+    exact h
+  have cov := clock.covers_of_tendsto (Schedule.periodic_tendsto 0 1 zero_lt_one)
+  rw [tick, Nat.cast_zero] at cov
+  refine run.execution.safe_of_step cov (choices 0).1 ?_
+  intro i hi s hs
+  rw [affineTrace (run.execution.solution i) s hs]
+  have hu : 0 ≤ (d i).1 := (run.inputs i).1
+  have hlast := (choices (i + 1)).1.2
+  rw [← run.execution.join i, affineTrace (run.execution.solution i) _
+    (right_mem_Icc.mpr (clock.strict (Nat.lt_succ_self i)).le)] at hlast
+  exact ⟨add_nonneg hi.1 (mul_nonneg (sub_nonneg.mpr hs.1) hu),
+    le_trans (add_le_add le_rfl
+      (mul_le_mul_of_nonneg_right (sub_le_sub hs.2 le_rfl) hu)) hlast⟩
+
+end
+
+end IntegralDemo.Held
