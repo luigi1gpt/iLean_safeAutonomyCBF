@@ -227,7 +227,17 @@
 
 **例 4.4 已完成。** [式 (4.28)–(4.35)](Chapter4Coverage.md#acc-example44)区分精确裕度、保守下界、归一化残差和速度条件。已证明[联合可行判据](TheoremIndex.md#feas-056)及[局部安全制动解存在性](../Examples/ACCComparison.lean#L192)，并用[反例 66 与两条正例](Assumptions.md#acc-candidate-66)检验充分性、必要性和控制器量词。
 
-**第 4 章路线完成 3/3 项。** 本轮覆盖至式 (4.38) 及第 52 页讨论。图 4.5–4.8 的检验区分最优采样执行、条件性推论与自选状态，未复现原书数值轨迹。下一项理论主题由清单自动显示，当前工作为[第 4 章初审整改](Chapter4Remediation.md)，独立计数 3/15。[P1-01](Chapter4Coverage.md#classical-candidate) 已补充定义 4.3 的经典导数条件并验证[反例 69](Assumptions.md#candidate-kink-69)。 [P1-02](Chapter4Coverage.md#realized-input) 已验证共同输入和整段可行解之间的区别及[反例 70](Assumptions.md#candidate-escape-70)。 [P1-03](Chapter4Coverage.md#optimal-holds) 已从表中初态证明五组增益的逐次最优执行存在、递归可行及采样间安全，并用[反例 71](Assumptions.md#hold-conservative-71)检验保守检查的必要性。[三项 P1 已联合验收](Chapter4Remediation.md#p1)。
+**第 4 章路线完成 3/3 项。** 本轮覆盖至式 (4.38) 及第 52 页讨论。图 4.5–4.8 的检验区分最优采样执行、条件性推论与自选状态，未复现原书数值轨迹。下一项理论主题由清单自动显示，当前工作为[第 4 章初审整改](Chapter4Remediation.md)，独立计数 8/15。[P1-01](Chapter4Coverage.md#classical-candidate) 已补充定义 4.3 的经典导数条件并验证[反例 69](Assumptions.md#candidate-kink-69)。 [P1-02](Chapter4Coverage.md#realized-input) 已验证共同输入和整段可行解之间的区别及[反例 70](Assumptions.md#candidate-escape-70)。 [P1-03](Chapter4Coverage.md#optimal-holds) 已从表中初态证明五组增益的逐次最优执行存在、递归可行及采样间安全，并用[反例 71](Assumptions.md#hold-conservative-71)检验保守检查的必要性。[三项 P1 已联合验收](Chapter4Remediation.md#p1)。
+
+**[P2-01](Chapter4Remediation.md#p2-01) 已联合验收。** [定义 4.3 的域条件](Chapter4Coverage.md#candidate-domain)补充空域检验、非空域上的表示替换、式 (4.16) 的行相等判据和定理 4.3 的证书转移。验证[反例 65 的限制版本](Assumptions.md#restricted-65)及[反例 72](Assumptions.md#candidate-extension-72)。本次沿用路线第 9 项，未新增全书路线条目。
+
+**[P2-02](Chapter4Remediation.md#p2-02) 已联合验收。** 复核原书第 43–44 页式 (4.18)–(4.21)。[FEAS-082–090](Chapter4Coverage.md#lower-bound) 给出一阶与自治高阶末行的光滑下界判据、沿实际解的保持定理和适用限制。[反例 63](Assumptions.md#symmetric-63)跨越变号点时可行性保持，[反例 73](Assumptions.md#lower-initial-73)检验保守下界的初值条件。
+
+**[P2-03](Chapter4Remediation.md#p2-03) 已联合验收。** 第 34 页定义 4.1 补充[指定保持段证书](Chapter4Coverage.md#certified-hold)及其与原端点证书的关系。DYN-023–024 证明常输入时间平移与唯一性，FEAS-091–097 验证沿段、终点和证书转移条件，SD-030–032 将其用于实际零阶保持。[反例 74](Assumptions.md#rotation-hold-74)检验同端点不同控制、同控制不同时长及反复采样。
+
+**[P2-04](Chapter4Remediation.md#p2-04) 已联合验收。** 第 45–46 页式 (4.25)–(4.26) 与定理 4.4–4.5，以及定理 4.3 的对应结论，已按[行值比较与左极限](Chapter4Coverage.md#hold-endpoint)分别验证。CBF-012–013 给出半开区间比较，FEAS-098–104 恢复一阶与高阶合法见证，SD-033–034 接入实际采样执行。[反例 75](Assumptions.md#endpoint-switch-75)区分终点可行、切换后的新输入和下一段保持。
+
+**[P2-05](Chapter4Remediation.md#p2-05) 已联合验收。** [式 (4.27) 直接分支](Chapter4Coverage.md#direct-residual)新增 FEAS-105–114。用[正例](../Tests/DirectTrajectory.lean#L161)验证可行区间严格缩小时的整段轨迹，用[反例 76](Assumptions.md#direct-residual-76)排除由原行和辅助行共同可行反推直接分支可行。初审的[前五项 P2](Chapter4Remediation.md#p2-first)已完成，不增加原书路线的计数。
 
 <a id="step-9a"></a>
 

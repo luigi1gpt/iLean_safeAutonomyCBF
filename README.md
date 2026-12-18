@@ -14,7 +14,17 @@
 
 ## 当前进度 · 第 4 章审查整改
 
-[第 4 章路线](docs/BookMap.md#step-9)完成 **3 / 3**，[初审整改](docs/Chapter4Remediation.md)已验收 **3 / 15**。[只读审查报告](docs/第4章_可行性保证理论库只读审查报告_5d70dc5.pdf)以 `5d70dc5` 为基线，经 [PR #33](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/pull/33) 合并至 `836dd73`，[主分支验证](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/50350079086)通过。该检查点仅归档报告。
+[第 4 章路线](docs/BookMap.md#step-9)完成 **3 / 3**，[初审整改](docs/Chapter4Remediation.md)已验收 **8 / 15**。[只读审查报告](docs/第4章_可行性保证理论库只读审查报告_5d70dc5.pdf)以 `5d70dc5` 为基线，经 [PR #33](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/pull/33) 合并至 `836dd73`，[主分支验证](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/50350079086)通过。该检查点仅归档报告。
+
+**[P2-05 · 直接残差何时改变可行域](docs/Chapter4Remediation.md#p2-05)**　对所选二阶系统，[式 (4.27) 直接分支](docs/Chapter4Coverage.md#direct-residual)在 $-1/2\le x+v\le1$ 时恰有可行输入，并可构造整段有限代价轨迹。$x+v>1/4$ 时可行域严格缩小。[反例 76](docs/Assumptions.md#direct-residual-76)给出原行和辅助行共同可行、直接行与物理输入界冲突的初态。参见[使用指南](docs/LibraryUsage.md#direct-residual)和[P2-01 至 P2-05 联合验收](docs/Chapter4Remediation.md#p2-first)。
+
+**[P2-04 · 切换前的执行与终点可行性](docs/Chapter4Remediation.md#p2-04)**　[两条路线](docs/Chapter4Coverage.md#hold-endpoint)分别由行值比较和左极限得到终点合法见证。只在 $[a,d)$ 检查控制即可，所需初值和连续性条件见[使用指南](docs/LibraryUsage.md#hold-endpoint)。[反例 75](docs/Assumptions.md#endpoint-switch-75)说明切换时仍有可行输入，新命令却可能违反约束。
+
+**[P2-03 · 指定时长、输入和实际轨迹的保持证书](docs/Chapter4Remediation.md#p2-03)**　[反例 74](docs/Assumptions.md#rotation-hold-74)中，静止和旋转一周具有相同端点与时长，旋转轨迹在半程越界。即使固定输入，改变时长也可能回到同一终点。[新接口](docs/LibraryUsage.md#certified-hold)可直接核验实际保持段，也可由同初态、同命令、同时长的局部证书和解唯一性恢复实际证书。见[一阶与高阶 QP 验证](Tests/CertifiedHoldQP.lean)。
+
+**[P2-02 · 输入系数变号时的可行性保持](docs/Chapter4Remediation.md#p2-02)**　已在 `0aa3c6a` 和 P2-01 本地成果上完成验证。[新定理](docs/Chapter4Coverage.md#lower-bound)允许每个状态使用不同的合法输入证明下界，沿实际解仅对下界求导。[反例 63](Tests/LowerBoundCrossing.lean#L100)中，精确裕度在零点不可微，两条光滑下界都能跨过该点证明可行性。[反例 73](docs/Assumptions.md#lower-initial-73)说明只检查原行初始可行仍不够。参阅[调用方式](docs/LibraryUsage.md#lower-bound)。
+
+**[P2-01 · 候选函数的定义域与延拓](docs/Chapter4Remediation.md#p2-01)**　以 [`0aa3c6a`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/0aa3c6a4efb13cd264fcabe4dfec4a6b5d35ac5d) 为基线完成本地验收。新增[局部判据与延拓证书](docs/LibraryUsage.md#candidate-domain)，保留原有接口。[反例 65 的限制版本](docs/Assumptions.md#restricted-65)检验域外输入依赖。[反例 72](docs/Assumptions.md#candidate-extension-72)证明单点域内同值的光滑延拓可以给出不同的候选约束。何时可安全替换见[行相等判据](docs/Chapter4Coverage.md#candidate-domain)。
 
 **[P1-03 · 最优采样与安全](docs/Chapter4Remediation.md#p1-03)**　对表 4.1 初态及含候选行的物理 QP，已证明[五组增益](Tests/ACCOptimalExecution.lean#L63)下每隔 0.1 秒重新求解可无限继续，所有采样间时刻均保持车距和高阶安全。证明覆盖 $1/2\le p_1\le4$、$1\le p_2\le4$。[反例 71](docs/Assumptions.md#hold-conservative-71)表明安全的最优力也可能被保守检查拒绝。参见[数学推导](docs/Chapter4Coverage.md#optimal-holds)和[调用示例](docs/LibraryUsage.md#optimal-holds)。
 
@@ -22,7 +32,7 @@
 
 **[P1-01 · 经典候选的可微性](docs/Chapter4Remediation.md#p1-01)**　`IsCandidateOn` 保留代数判别。新增 [`IsClassicalCandidateOn`](ILeanSafeAutonomyCBF/Feasibility/Barrier.lean#L105) 核验原输出和辅助障碍在域内各点可微，给出[沿解导数与残差行的对应关系](docs/Chapter4Coverage.md#classical-candidate)。[反例 69](docs/Assumptions.md#candidate-kink-69) 中，代数辅助行值为 $3/2$，沿同一输入的实际右导数计算却得到 $-1/2$。参阅[光滑正例](Tests/ClassicalCandidate.lean)和[独立下游](docs/LibraryUsage.md#classical-candidate)。
 
-开发版共 **101 个专题模块、492 条公开定理与引理、71 个编号反例**。三项 P1 共新增 FEAS-059–066 和 [SD-029](docs/TheoremIndex.md#sd-029)，稳定版本仍为 `v0.3.0`。
+开发版共 **110 个专题模块、549 条公开定理与引理、76 个编号反例**。P2-05 新增 [FEAS-105–114](docs/Chapter4Coverage.md#direct-residual)。P2-04 新增 [CBF-012–013、FEAS-098–104、SD-033–034](docs/Chapter4Coverage.md#hold-endpoint)。P2-03 新增 [DYN-023–024、FEAS-091–097、SD-030–032](docs/Chapter4Coverage.md#certified-hold)。P2-02 新增 [FEAS-082–090](docs/TheoremIndex.md#feas-082)，P2-01 新增 [FEAS-067–081](docs/TheoremIndex.md#feas-067)。三项 P1 共新增 FEAS-059–066 和 [SD-029](docs/TheoremIndex.md#sd-029)，稳定版本仍为 `v0.3.0`。
 
 ### 第 4.3 节 · ACC 可行性案例
 
@@ -51,9 +61,9 @@
 
 这一阶段从 `cbd70aa` 开始，覆盖至式 (4.21)，增加 7 个专题模块、33 条公开定理与引理和 4 个编号反例。详见[版本记录](CHANGELOG.md)。
 
-- [定义 4.1–4.3 与引理 4.1](docs/Chapter4Coverage.md#first-order)区分下一步可行、当前约束有共同输入以及候选函数的相对阶。对单行约束，投影条带和原输入盒的可行性等价。 经典导数的适用条件见[整改 P1-01](docs/Chapter4Coverage.md#classical-candidate)。
-- [定理 4.2](docs/Chapter4Coverage.md#barrier)分别给出沿解保持、增广点问题和整段可行轨迹的条件。[定理 4.3](docs/Chapter4Coverage.md#candidate)给出共同输入和固定顶点控制的构造。
-- [反例 60–63](docs/Assumptions.md#units-60)检验 ACC 量纲、相对阶退化、候选控制的量词和变号处的可微性。[采样测试](Tests/FeasibilityStep.lean#L155)说明保持当前最优输入可能使下次 QP 不可行。参阅[调用示例](docs/LibraryUsage.md#first-order)。
+- [定义 4.1–4.3 与引理 4.1](docs/Chapter4Coverage.md#first-order)区分下一步可行、当前约束有共同输入以及候选函数的相对阶。对单行约束，投影条带和原输入盒的可行性等价。 经典导数的适用条件见[整改 P1-01](docs/Chapter4Coverage.md#classical-candidate)。 局部资格与经典导数要求分开核验，见[整改 P2-01](docs/Chapter4Coverage.md#candidate-domain)。
+- [定理 4.2](docs/Chapter4Coverage.md#barrier)分别给出沿解保持、增广点问题和整段可行轨迹的条件。[定理 4.3](docs/Chapter4Coverage.md#candidate)给出共同输入和固定顶点控制的构造。[变号情形](docs/Chapter4Coverage.md#lower-bound)可用逐点合法见证证明光滑下界，再沿实际轨迹保持可行性。
+- [反例 60–63](docs/Assumptions.md#units-60)检验 ACC 量纲、相对阶退化、候选控制的量词和变号处的可微性。[采样测试](Tests/FeasibilityStep.lean#L155)说明保持当前最优输入可能使下次 QP 不可行。参阅[调用示例](docs/LibraryUsage.md#first-order)。 关于保持输入、时长和实际轨迹的对应条件，见[反例 74](docs/Assumptions.md#rotation-hold-74)。
 
 ### 第 4.1 节 · 罚函数方法
 
@@ -160,7 +170,7 @@ rev = "v0.3.0"
 
 ## 形式化路线
 
-全书路线已完成前 **9 / 15** 项。[第 2 章](docs/Chapter2Coverage.md#decisions)已验收 **19 / 19**，[第 3 章](docs/Chapter3Coverage.md#decisions)已验收 **7 / 7**，[第 4 章](docs/Chapter4Coverage.md)已验收 **3 / 3**。全书路线和审查整改分别计数，[第 4 章整改](docs/Chapter4Remediation.md)为 **3 / 15**。
+全书路线已完成前 **9 / 15** 项。[第 2 章](docs/Chapter2Coverage.md#decisions)已验收 **19 / 19**，[第 3 章](docs/Chapter3Coverage.md#decisions)已验收 **7 / 7**，[第 4 章](docs/Chapter4Coverage.md)已验收 **3 / 3**。全书路线和审查整改分别计数，[第 4 章整改](docs/Chapter4Remediation.md)为 **8 / 15**。
 
 <details>
 <summary>展开全书路线。表内“下一步”指首个未完成的理论主题。当前停在第 4 章，正在按初审报告逐项整改。</summary>
@@ -221,10 +231,10 @@ rev = "v0.3.0"
 
 [完整架构设计方案](docs/Architecture.md)说明模块依赖和七阶段路线。`v0.3.0` 主库收录 81 个专题模块、382 条公开定理与引理，测试累计覆盖 57 个编号反例。式 (2.20) 的有限时域安全性与[采样执行](docs/Architecture.md#sampled)共用[任意起点的区间安全判据](docs/TheoremIndex.md#cbf-006)。式 (2.21) 的逐点最优性、[连续反馈下的跟踪](docs/Architecture.md#relaxed)和保持期间的安全性各有独立条件。
 
-使用 `import ILeanSafeAutonomyCBF` 即可访问主库的全部公开声明，命名空间为 `SafeAutonomyCBF`。开发版[总入口](ILeanSafeAutonomyCBF.lean)直接公开导入以下 40 个模块，传递覆盖[全部 101 个专题模块](docs/Architecture.md#modules)。正式标签 `v0.3.0` 只含其中的 32 个。开发版增加 `Constraints.SymmetricBox`、`Feasibility.Comparison`、`Feasibility.Positive`、`Feasibility.SecondOrder`、`Optimization.RelaxedInterval`、`Synthesis.FeasibilityQP`、`Synthesis.HighOrderFeasibility` 和 `Synthesis.HOCBFMargin`。
+使用 `import ILeanSafeAutonomyCBF` 即可访问主库的全部公开声明，命名空间为 `SafeAutonomyCBF`。开发版[总入口](ILeanSafeAutonomyCBF.lean)直接公开导入以下 45 个模块，传递覆盖[全部 110 个专题模块](docs/Architecture.md#modules)。正式标签 `v0.3.0` 只含其中的 32 个。开发版增加 `Constraints.SymmetricBox`、`Feasibility.CandidateDomain`、`Feasibility.Comparison`、`Feasibility.LowerBound`、`Feasibility.Positive`、`Feasibility.SecondOrder`、`Optimization.RelaxedInterval`、`Synthesis.DirectResidual`、`Synthesis.FeasibilityQP`、`Synthesis.HeldEndpoint`、`Synthesis.HeldFeasibility`、`Synthesis.HighOrderFeasibility` 和 `Synthesis.HOCBFMargin`。
 
 <details>
-<summary>展开开发版 40 个模块的导入语句</summary>
+<summary>展开开发版 45 个模块的导入语句</summary>
 
 ```lean
 import ILeanSafeAutonomyCBF.CBF.ForwardInvariance
@@ -235,7 +245,9 @@ import ILeanSafeAutonomyCBF.Constraints.ScalarBounds
 import ILeanSafeAutonomyCBF.Constraints.SymmetricBox
 import ILeanSafeAutonomyCBF.Dynamics.GlobalExistence
 import ILeanSafeAutonomyCBF.Dynamics.RelativeDegree
+import ILeanSafeAutonomyCBF.Feasibility.CandidateDomain
 import ILeanSafeAutonomyCBF.Feasibility.Comparison
+import ILeanSafeAutonomyCBF.Feasibility.LowerBound
 import ILeanSafeAutonomyCBF.Feasibility.Positive
 import ILeanSafeAutonomyCBF.Feasibility.SecondOrder
 import ILeanSafeAutonomyCBF.HOCBF.AlongSolution
@@ -258,9 +270,12 @@ import ILeanSafeAutonomyCBF.OptimalControl.PiecewiseCost
 import ILeanSafeAutonomyCBF.Optimization.RelaxedInterval
 import ILeanSafeAutonomyCBF.Optimization.ScalarInterval
 import ILeanSafeAutonomyCBF.Synthesis.CBFQP
+import ILeanSafeAutonomyCBF.Synthesis.DirectResidual
 import ILeanSafeAutonomyCBF.Synthesis.FeasibilityQP
 import ILeanSafeAutonomyCBF.Synthesis.FeedbackTracking
 import ILeanSafeAutonomyCBF.Synthesis.HeldCBF
+import ILeanSafeAutonomyCBF.Synthesis.HeldEndpoint
+import ILeanSafeAutonomyCBF.Synthesis.HeldFeasibility
 import ILeanSafeAutonomyCBF.Synthesis.HeldProjection
 import ILeanSafeAutonomyCBF.Synthesis.HeldSafety
 import ILeanSafeAutonomyCBF.Synthesis.HighOrderFeasibility
@@ -327,8 +342,9 @@ lean --run scripts/Roadmap.lean --check
 - [`IntegralDemo.HighOrder`](integration/Downstream/IntegralDemo/HighOrder.lean) 在[二阶系统](docs/LibraryUsage.md#high-order)上调用定理 4.4–4.5 的条件修正版，验证末行可行、三行的共同输入、固定控制和高阶交集安全。
 - [`IntegralDemo.Comparison`](integration/Downstream/IntegralDemo/Comparison.lean) 为该二阶系统构造严格小于精确裕度的下界，验证共同输入、固定极值控制及平衡解上的保持性。
 - [`IntegralDemo.RelaxedInterval`](integration/Downstream/IntegralDemo/RelaxedInterval.lean) 验证带偏移的区间 QP 中需要正松弛的唯一最优解。
+- [`IntegralDemo.Direct`](integration/Downstream/IntegralDemo/Direct.lean) 独立验证式 (4.27) 的逐点判据、边界单点、区间收缩与整段不可行性。
 
-这里验证本地路径依赖，共 10 个下游模块。正式标签 `v0.3.0` 对应前五个模块，参阅[下游示例配置](docs/LibraryUsage.md#downstream-examples)。
+这里验证本地路径依赖，共 11 个下游模块。正式标签 `v0.3.0` 对应前五个模块，参阅[下游示例配置](docs/LibraryUsage.md#downstream-examples)。
 
 ### 示例和回归测试
 
@@ -409,6 +425,11 @@ lean --run scripts/Roadmap.lean --check
 | 第 3.5 节 · 保持段安全 | `HasHoldMargin`、`safe_of_hocbf_margin`、`safe_of_ihocbf_margin`、`project_safe` | [保持执行](ILeanSafeAutonomyCBF/Synthesis/HeldSafety.lean) · [下游用法](docs/LibraryUsage.md#hocbf-qp) |
 | 第 4.1 节 · 罚权 | `PenaltyCompatibleOn`、`exists_positive_penalty` | [罚权定义](ILeanSafeAutonomyCBF/Feasibility/Zero.lean) · [下游用法](docs/LibraryUsage.md#penalty) |
 | 第 4.2 节引言与第 4.2.1 节 · 一阶可行性 | `IsFeasibilityConstraintOn`、`IsConflictFreeOn`、`IsCandidateOn`、`IsClassicalCandidateOn`、`CandidateConditions.corner_solution`、`IsFeasibleWithRow` | [可行性约束](ILeanSafeAutonomyCBF/Feasibility/Recursive.lean) · [增广问题](ILeanSafeAutonomyCBF/Synthesis/FeasibilityQP.lean) · [下游用法](docs/LibraryUsage.md#first-order) |
+| 定义 4.3 · 域内同值与状态延拓 | `IsLocalCandidateOn`、`IsStateCandidateOn`、`SameCandidateRowAt`、`CandidateConditions.congr` | [域与延拓](ILeanSafeAutonomyCBF/Feasibility/CandidateDomain.lean) · [边界调用](docs/LibraryUsage.md#candidate-domain) |
+| 式 (4.18)–(4.21) · 变号点与光滑下界 | `HasFeasibilityLowerBound`、`.compact_iff`、`.feasible`、`.along`、`.high_along` | [下界与沿解证明](ILeanSafeAutonomyCBF/Feasibility/LowerBound.lean) · [独立调用](docs/LibraryUsage.md#lower-bound) |
+| 定义 4.1 · 指定保持段与实际执行 | `IsCertifiedHoldOn`、`.along`、`.forget`、`isCertifiedHoldOn_iff_aligned`、`IsHeldExecution.certifiedHoldOn` | [指定证书](ILeanSafeAutonomyCBF/Feasibility/CertifiedHold.lean) · [零阶保持](ILeanSafeAutonomyCBF/Synthesis/HeldFeasibility.lean) · [使用示例](docs/LibraryUsage.md#certified-hold) |
+| 定理 4.3–4.5 · 半开段执行与终点可行性 | `safe_of_cbf_Ico`、`high_endpoint_of_nonempty_Ico`、`highBarrier_of_values_Ico`、`high_feasible_of_hold_Ico` | [比较](ILeanSafeAutonomyCBF/CBF/HalfOpen.lean) · [行值与左极限](ILeanSafeAutonomyCBF/Feasibility/Endpoint.lean) · [采样执行](ILeanSafeAutonomyCBF/Synthesis/HeldEndpoint.lean) |
+| 式 (4.27) · 直接残差与保守性 | `highResidualInputs`、`highResidualInputs_nonempty_iff`、`highPointwise_residual_iff`、`highFeasible_residual_iff` | [直接分支](ILeanSafeAutonomyCBF/Synthesis/DirectResidual.lean) · [模型与轨迹](Tests/DirectTrajectory.lean) · [反例 76](Tests/Counterexamples/DirectResidual.lean) |
 | 第 4.2.2 节一般理论 · 高阶可行性 | `highFeasibilityBarrier`、`hocbfInputs_nonempty_on_of_highBarrier`、`CandidateConditions.high_corner_solution`、`HighFeasible` | [末行判据](ILeanSafeAutonomyCBF/Feasibility/HighOrder.lean) · [沿解保持](ILeanSafeAutonomyCBF/Feasibility/HighOrderControl.lean) · [下游用法](docs/LibraryUsage.md#high-order) |
 | 例 4.4 · 式 (4.28)–(4.35) | `HighFeasibilityComparison`、`HighFeasibilityComparison.common_iff`、`HighFeasibilityComparison.corner_solution` | [比较定理](ILeanSafeAutonomyCBF/Feasibility/Comparison.lean) · [ACC 实例](Examples/ACCComparison.lean) · [下游用法](docs/LibraryUsage.md#acc-example44) |
 | 第 4.3 节 · 式 (4.36)–(4.38) | `PointProblem.hasUniqueOptimum_iff_relaxed_Icc`、`Model.program_iff`、`Model.recursive_of_selection` | [通用 QP](ILeanSafeAutonomyCBF/Optimization/RelaxedInterval.lean) · [ACC 逐项核查](docs/Chapter4Coverage.md#acc-case) · [下游调用](docs/LibraryUsage.md#acc-case) |
