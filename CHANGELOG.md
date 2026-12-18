@@ -1,5 +1,13 @@
 # 版本记录
 
+## 开发中 · 第 4.1 节
+
+以 [v0.3.0](docs/Release.md#v0-3-0) 为基线，新增 7 个专题模块、28 条公开定理与引理、[反例 58 和 59](docs/Assumptions.md#penalty-58)。保留全部历史接口、标签及工具链版本。
+
+- [式 (4.1) 与非负权存在性](docs/Chapter4Coverage.md#penalty)核对实际递推与自主展开，分别证明全局比较和零输入两种条件。
+- [输入盒顶点](docs/Chapter4Coverage.md#row)给出单行最大裕度和可行性判据。[严格正权](docs/Chapter4Coverage.md#positive)提供紧域、统一损失及二阶有界输出三类条件。
+- [ACC 初值](docs/Chapter4Coverage.md#acc)与[独立下游实例](integration/Downstream/IntegralDemo/Penalty.lean)验证具体调用。图 4.1 只覆盖初始状态和输入范围。
+
 ## v0.3.0 · 2026-12-18
 
 [GitHub Release](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/releases/tag/v0.3.0) · [提交 `555f12d`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/555f12db485a0e396b8e9678a80b4ad92c444dc0) · [发布验证记录](docs/Release.md#v0-3-0)

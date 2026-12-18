@@ -8,8 +8,13 @@
 
 **按第 3 章原书编号反查**　[公式](Chapter3Coverage.md#formulas) · [定义](Chapter3Coverage.md#definitions) · [三条定理](Chapter3Coverage.md#theorems) · [式 (3.19) 的量词](Chapter3Coverage.md#quantifiers) · [例与注记](Chapter3Coverage.md#examples) · [无编号主张](Chapter3Coverage.md#applications) · [图示](Chapter3Coverage.md#figures) · [反例](Chapter3Coverage.md#limits)。相关条目的“来源”栏可直接返回对应行。
 
+**第 4 章开发中**　以 `v0.3.0` 为基线，[第 4.1 节](Chapter4Coverage.md#penalty)新增 28 条，当前工作树共 410 条。下列新增编号尚未收入正式标签。
+
 | 想证明什么 | 选用哪条结果 |
 | --- | --- |
+| 定理 4.1 和推论 4.1 能否用非负罚权实现 | [全局比较 PEN-012](#pen-012) · [零输入 PEN-013](#pen-013) · [零权与证书 PEN-003](#pen-003) |
+| 小正罚权何时足够，如何保留指定初值 | [紧域 PEN-016](#pen-016) · [损失界 PEN-017](#pen-017) · [二阶 PEN-020](#pen-020) · [反例 58、59](Assumptions.md#penalty-58) |
+| 如何计算单条 HOCBF 行的最大裕度 | [输入盒 CON-022](#con-022) · [紧输入 HQP-024](#hqp-024) · [顶点判据 HQP-025](#hqp-025) |
 | 物理输入有界能否保证完整辅助状态有界 | [双侧约束 IHOCBF-034](#ihocbf-034) · [连续重构 IHOCBF-039](#ihocbf-039) · [次水平集 DYN-022](#dyn-022) · [反例五十一](Assumptions.md#unbounded-51) |
 | 式 (3.7) 在每条解上都成立，仍然可能越界吗 | [全称条件 HOCBF-038](#hocbf-038) · [定位两行分歧 HOCBF-039](#hocbf-039) · [反例五十](Assumptions.md#all-solutions-50) |
 | 已有解安全能否保证持续运行 | [同初值安全解 INV-025](#inv-025) · [终点延拓 DYN-016](#dyn-016) · [统一 Lipschitz 条件 DYN-018](#dyn-018) · [反例四十九](Assumptions.md#finite-escape-49) |
@@ -5530,6 +5535,400 @@ import ILeanSafeAutonomyCBF
 | 适用限制 | [HSD-011](#hsd-011) 单独给出后两项。此处要求实际时间覆盖，仅投影给定执行，不推出任意原解可提升。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
+## 第 4.1 节 · 单行裕度与罚权
+
+<a id="con-019"></a>
+
+### CON-019 · 给定裕度的可达性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Attainment of an affine slack threshold |
+| 来源 | [§4.1 · 输入盒与单行裕度](Chapter4Coverage.md#row)，项目推导 |
+| 数学假设 | 输入域非空且紧，给定实数阈值 δ。 |
+| 数学结论 | 最大裕度至少为 δ 当且仅当某个合法输入的仿射余量至少为 δ。 |
+| Lean 声明 | [`SafeAutonomyCBF.AffineConstraint.le_margin_iff`](../ILeanSafeAutonomyCBF/Constraints/BoxSupport.lean#L37) |
+| 适用限制 | 取值性依赖紧性和仿射行的连续性。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="con-020"></a>
+
+### CON-020 · 单条仿射约束的精确可行性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Feasibility by nonnegative margin |
+| 来源 | [§4.1 · 输入盒与单行裕度](Chapter4Coverage.md#row)，项目推导 |
+| 数学假设 | 输入域非空且紧。 |
+| 数学结论 | 输入域与该行的允许集相交当且仅当最大裕度非负。 |
+| Lean 声明 | [`SafeAutonomyCBF.AffineConstraint.feasible_iff_margin_nonneg`](../ILeanSafeAutonomyCBF/Constraints/BoxSupport.lean#L46) |
+| 适用限制 | 零裕度允许边界接触。多条硬约束仍需同一个输入。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="con-021"></a>
+
+### CON-021 · 按系数符号选择合法顶点
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Admissibility of the minimizing corner |
+| 来源 | [§4.1 · 输入盒与单行裕度](Chapter4Coverage.md#row)，项目推导 |
+| 数学假设 | 欧氏输入盒具有有限个坐标，逐坐标下界不超过上界。 |
+| 数学结论 | 线性系数非负时选下端点，负时选上端点，所得向量属于盒。 |
+| Lean 声明 | [`SafeAutonomyCBF.AffineConstraint.minCorner_mem`](../ILeanSafeAutonomyCBF/Constraints/BoxSupport.lean#L63) |
+| 适用限制 | 零系数处选择下端点，无须唯一。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="con-022"></a>
+
+### CON-022 · 欧氏输入盒上的单行最大裕度
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Exact affine margin on a Euclidean box |
+| 来源 | [§4.1 · 输入盒与单行裕度](Chapter4Coverage.md#row)，项目推导 |
+| 数学假设 | 有限维欧氏输入盒逐坐标有序。 |
+| 数学结论 | 最大裕度等于在最小化线性项的顶点上计算的余量。 |
+| Lean 声明 | [`SafeAutonomyCBF.AffineConstraint.margin_euclidean`](../ILeanSafeAutonomyCBF/Constraints/BoxSupport.lean#L71) |
+| 适用限制 | 允许退化坐标。一般线性投影给出的输入盒需要另证。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="con-023"></a>
+
+### CON-023 · 含空盒情形的顶点判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Corner criterion including empty boxes |
+| 来源 | [§4.1 · 输入盒与单行裕度](Chapter4Coverage.md#row)，项目推导 |
+| 数学假设 | 有限维欧氏输入盒，端点任意。 |
+| 数学结论 | 单行可行等价于上下界有序且指定顶点余量非负。 |
+| Lean 声明 | [`SafeAutonomyCBF.AffineConstraint.feasible_euclidean_iff`](../ILeanSafeAutonomyCBF/Constraints/BoxSupport.lean#L90) |
+| 适用限制 | 空盒必须单独排除，不能只计算候选顶点的余量。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="hqp-023"></a>
+
+### HQP-023 · 高阶仿射行余量与递推值
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Slack of the recursive HOCBF row |
+| 来源 | [§4.1 · 输入盒与单行裕度](Chapter4Coverage.md#row)，项目推导 |
+| 数学假设 | 指定输出、增益、阶数、时空点和输入。 |
+| 数学结论 | 上界减线性项等于实际递推末行值。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.hocbfRow_slack`](../ILeanSafeAutonomyCBF/Synthesis/HOCBFMargin.lean#L21) |
+| 适用限制 | 代数恒等式不检验相对阶、增益或输入合法性。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="hqp-024"></a>
+
+### HQP-024 · 高阶单行可行与非负裕度
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | HOCBF input feasibility by exact margin |
+| 来源 | [§4.1 · 输入盒与单行裕度](Chapter4Coverage.md#row)，项目推导 |
+| 数学假设 | 系统输入域非空且紧。 |
+| 数学结论 | 存在合法输入使递推末行非负当且仅当该行最大裕度非负。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.hocbfInputs_nonempty_iff_margin`](../ILeanSafeAutonomyCBF/Synthesis/HOCBFMargin.lean#L27) |
+| 适用限制 | 不涉及其余硬行与代价最优性。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="hqp-025"></a>
+
+### HQP-025 · 高阶控制约束的输入盒顶点检验
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Euclidean corner test for the HOCBF row |
+| 来源 | [§4.1 · 输入盒与单行裕度](Chapter4Coverage.md#row)，项目推导 |
+| 数学假设 | 系统输入域等于给定有限维欧氏盒。 |
+| 数学结论 | 可行当且仅当端点有序且在该行所选顶点上递推值非负。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.hocbfInputs_euclidean_iff`](../ILeanSafeAutonomyCBF/Synthesis/HOCBFMargin.lean#L35) |
+| 适用限制 | 最优顶点可随状态和罚权变化。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="pen-001"></a>
+
+### PEN-001 · 罚权保持 K 类的充要条件
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Class K under weighting |
+| 来源 | [§4.1 · 式 (4.1)](Chapter4Coverage.md#penalty) |
+| 数学假设 | 原增益在 D 上满足 ClassKOn，D 内有两个严格有序的点。 |
+| 数学结论 | 乘以罚权后仍满足 ClassKOn 当且仅当该罚权严格为正。 |
+| Lean 声明 | [`SafeAutonomyCBF.ClassKOn.penaltyGain_iff`](../ILeanSafeAutonomyCBF/Feasibility/Penalty.lean#L30) |
+| 适用限制 | 单点域上严格单调可能空真。此处不判定整个递推的正则性。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="pen-002"></a>
+
+### PEN-002 · 自主系统罚权递推
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Weighted autonomous recursion |
+| 来源 | [§4.1 · 式 (4.1)](Chapter4Coverage.md#penalty) |
+| 数学假设 | 给定自主系统、状态输出、增益族和权重序列。 |
+| 数学结论 | 下一层为当前层的漂移 Lie 导数加该层增益与罚权的乘积。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.autonomousPsi_penalty_succ`](../ILeanSafeAutonomyCBF/Feasibility/Penalty.lean#L51) |
+| 适用限制 | Lean 的下标 i 对应原书第 i+1 个罚权。求值等式本身不要求权重非负。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="pen-003"></a>
+
+### PEN-003 · 使用零罚权排除高阶增益证书
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | A zero weight rules out the chain certificate |
+| 来源 | [§4.1 · 式 (4.1)](Chapter4Coverage.md#penalty) |
+| 数学假设 | 某个索引 i 小于阶数 m 且该权重为零。 |
+| 数学结论 | 该组加权增益不满足 HasHOCBFChain 的两种可选增益条件。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.not_hasHOCBFChain_of_zero_penalty`](../ILeanSafeAutonomyCBF/Feasibility/Penalty.lean#L59) |
+| 适用限制 | 结论针对给定增益族，其他增益仍有可能有效。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="pen-004"></a>
+
+### PEN-004 · 零罚权下各层退化为漂移迭代
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Unweighted drift iterates at zero penalty |
+| 来源 | [§4.1 · 式 (4.1)](Chapter4Coverage.md#penalty) |
+| 数学假设 | 全零罚权，输出可含显式时间。 |
+| 数学结论 | 第 i 层函数等于 i 次时空漂移全导数。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.hocbfPsi_zero_penalty`](../ILeanSafeAutonomyCBF/Feasibility/Penalty.lean#L71) |
+| 适用限制 | 不包含实际控制输入项。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="pen-005"></a>
+
+### PEN-005 · 全零罚权的递推末行
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Recursive input value at zero penalty |
+| 来源 | [§4.1 · 式 (4.1)](Chapter4Coverage.md#penalty) |
+| 数学假设 | 自主输出，所有权重为零。 |
+| 数学结论 | 递推末行等于 m 阶漂移项加首个控制项。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.hocbfValue_zero_penalty`](../ILeanSafeAutonomyCBF/Feasibility/Penalty.lean#L81) |
+| 适用限制 | 表达式恒等不替代正相对阶和可微性验证。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="pen-006"></a>
+
+### PEN-006 · 全零罚权消去展开式修正项
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Cancellation in the printed autonomous row |
+| 来源 | [§4.1 · 式 (4.1)](Chapter4Coverage.md#penalty) |
+| 数学假设 | 自主输出，所有权重为零。 |
+| 数学结论 | 式 (3.8) 中各个增益迭代项及末级增益均消失，得到与 PEN-005 相同的行。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.autonomousValue_zero_penalty`](../ILeanSafeAutonomyCBF/Feasibility/Penalty.lean#L100) |
+| 适用限制 | 正权情形需另核展开式与递推值的一致性。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="pen-007"></a>
+
+### PEN-007 · 输入项的双侧全局估计
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Global lower and upper input bounds |
+| 来源 | [§4.1 · 全局上下界](Chapter4Coverage.md#extrema) |
+| 数学假设 | 负控制项值域上下有界，给定域内状态和合法输入。 |
+| 数学结论 | 负控制项落在 Umin 与 Umax 之间。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.penaltyLoad_bounds`](../ILeanSafeAutonomyCBF/Feasibility/Extrema.lean#L47) |
+| 适用限制 | 只给出界，无须极值点。定理 4.1 的证明只用上界。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="pen-008"></a>
+
+### PEN-008 · 全局上下界与跨状态比较
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Global extrema and cross-state comparison |
+| 来源 | [§4.1 · 全局上下界](Chapter4Coverage.md#extrema) |
+| 数学假设 | 状态域与输入域非空，负控制项有上界，漂移项有下界。 |
+| 数学结论 | Umax ≤ Fmin 等价于任意状态输入对的负控制项均不超过任意域内状态的漂移项。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.penaltyUmax_le_Fmin_iff`](../ILeanSafeAutonomyCBF/Feasibility/Extrema.lean#L55) |
+| 适用限制 | 两处状态可不同，比同一状态下存在某个输入的要求更强。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="pen-009"></a>
+
+### PEN-009 · 全零罚权下的单输入判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Exact input test at zero penalty |
+| 来源 | [§4.1 · 定理 4.1](Chapter4Coverage.md#zero) |
+| 数学假设 | 自主输出，给定状态、时刻和输入。 |
+| 数学结论 | 输入合法且满足两种末行，当且仅当输入合法且负控制项不超过漂移项。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.zero_penalty_input_iff`](../ILeanSafeAutonomyCBF/Feasibility/Zero.lean#L38) |
+| 适用限制 | 用于非负权的代数命题，不构成 HOCBF 证书。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="pen-010"></a>
+
+### PEN-010 · 定理 4.1 的全域逐输入结论
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | All admissible inputs at zero weight |
+| 来源 | [§4.1 · 定理 4.1](Chapter4Coverage.md#zero) |
+| 数学假设 | 区域上有相对阶证书，负控制项上有界、漂移项下有界，Umax ≤ Fmin。 |
+| 数学结论 | 全零权下每个域内状态的每个合法输入都满足两种末行。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.zero_penalty_of_extrema`](../ILeanSafeAutonomyCBF/Feasibility/Zero.lean#L47) |
+| 适用限制 | 给定输入必须合法。要得到存在性还需输入集非空。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="pen-011"></a>
+
+### PEN-011 · 推论 4.1 的零输入见证
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Zero input as an explicit witness |
+| 来源 | [§4.1 · 推论 4.1](Chapter4Coverage.md#corollary) |
+| 数学假设 | 零输入合法，给定状态的 m 阶漂移项非负。 |
+| 数学结论 | 全零权下零输入同时满足递推与展开末行。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.zero_penalty_of_zero_input`](../ILeanSafeAutonomyCBF/Feasibility/Zero.lean#L57) |
+| 适用限制 | 无需对其余输入取极值。没有固定初值的高阶成员保证。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="pen-012"></a>
+
+### PEN-012 · 定理 4.1 的非负罚权存在性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Nonnegative penalties from separated extrema |
+| 来源 | [§4.1 · 定理 4.1](Chapter4Coverage.md#zero) |
+| 数学假设 | 正相对阶，输入集非空，负控制项上有界、漂移项下有界，Umax ≤ Fmin，给定 ε > 0。 |
+| 数学结论 | 存在统一权重向量，前 m 个分量均落在 [0, ε) 内，对其高阶交集中全部域内初值，存在合法输入同时满足递推与展开末行。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.exists_nonneg_penalty_of_extrema`](../ILeanSafeAutonomyCBF/Feasibility/Zero.lean#L65) |
+| 适用限制 | 全零提供见证。严格正版本见[反例 59](Assumptions.md#penalty-59)。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="pen-013"></a>
+
+### PEN-013 · 推论 4.1 的非负罚权存在性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Nonnegative penalties with zero input |
+| 来源 | [§4.1 · 推论 4.1](Chapter4Coverage.md#corollary) |
+| 数学假设 | 正相对阶，零输入合法，m 阶漂移项在状态域上非负，给定 ε > 0。 |
+| 数学结论 | 存在统一权重向量，前 m 个分量均落在 [0, ε) 内，对其高阶交集中的每个域内初值满足两种末行的逐点可行性。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.exists_nonneg_penalty_of_zero_input`](../ILeanSafeAutonomyCBF/Feasibility/Zero.lean#L77) |
+| 适用限制 | 直接用零输入，无需定理的全局比较。严格正版本见[反例 58](Assumptions.md#penalty-58)。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="pen-014"></a>
+
+### PEN-014 · 紧域上随罚权变化的交集统一可行
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Uniform feasibility on moving regions |
+| 来源 | [§4.1 · 严格正罚权的补充条件](Chapter4Coverage.md#positive)，项目推导 |
+| 数学假设 | 固定时空域紧，零权处各层与固定输入末行联合连续，零权交集中的每点有严格可行输入。 |
+| 数学结论 | 存在零权邻域，域内属于各自加权交集的点均有合法输入使递推末行非负。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.eventually_penalty_feasible`](../ILeanSafeAutonomyCBF/Feasibility/Positive.lean#L44) |
+| 适用限制 | 见证输入可随点改变。只涉及递推值，不保留指定初值。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="pen-015"></a>
+
+### PEN-015 · 小罚权下保持指定初值
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Retention of a strict initial point |
+| 来源 | [§4.1 · 严格正罚权的补充条件](Chapter4Coverage.md#positive)，项目推导 |
+| 数学假设 | 指定点处各初值层随罚权在零处连续，且零权时各层严格为正。 |
+| 数学结论 | 零权的某邻域内该点始终属于加权交集。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.eventually_mem_penalty_region`](../ILeanSafeAutonomyCBF/Feasibility/Positive.lean#L64) |
+| 适用限制 | 不含末行。等号处需要另证。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="pen-016"></a>
+
+### PEN-016 · 保留给定初值的统一严格正罚权
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Positive common weight retaining a prescribed point |
+| 来源 | [§4.1 · 严格正罚权的补充条件](Chapter4Coverage.md#positive)，项目推导 |
+| 数学假设 | 满足 PEN-014 条件，域内给定点的零权初值层严格为正，指定正上限。 |
+| 数学结论 | 存在小于上限的共同正权，保留该点，且在变化交集与固定域相交处逐点存在合法输入。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.exists_positive_penalty`](../ILeanSafeAutonomyCBF/Feasibility/Positive.lean#L75) |
+| 适用限制 | 针对递推行。统一选权不要求所有点使用同一个输入。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="pen-017"></a>
+
+### PEN-017 · 由单侧损失估计得到显式罚权界
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Explicit penalty bound from one-sided loss |
+| 来源 | [§4.1 · 严格正罚权的补充条件](Chapter4Coverage.md#positive)，项目推导 |
+| 数学假设 | 每点同一输入在零权时裕度至少 δ，任意 0 < r ≤ η 时损失至多 rC，C > 0。 |
+| 数学结论 | 共同权重满足 0 < ε ≤ min(η, δ/C) 时整个指定域上递推行可行。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.penalty_feasible_of_error_bound`](../ILeanSafeAutonomyCBF/Feasibility/Positive.lean#L96) |
+| 适用限制 | 允许非紧域。必须有统一损失控制，未保证高阶初值成员关系。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="pen-018"></a>
+
+### PEN-018 · 二阶线性增益的初值判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Order-two initial region for linear gains |
+| 来源 | [§4.1 · 二阶线性增益的修正条件](Chapter4Coverage.md#second)，项目推导 |
+| 数学假设 | 自主输出，两级增益均由恒等函数加权。 |
+| 数学结论 | 初值属于交集当且仅当 b ≥ 0 且 Lf b + p₁ b ≥ 0。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.mem_linear_penalty_region_iff`](../ILeanSafeAutonomyCBF/Feasibility/SecondOrder.lean#L29) |
+| 适用限制 | 第二权重不影响该交集。式中使用原书下标。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="pen-019"></a>
+
+### PEN-019 · 二阶递推行与展开行的精确修正项
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Exact second-order penalty correction |
+| 来源 | [§4.1 · 二阶线性增益的修正条件](Chapter4Coverage.md#second)，项目推导 |
+| 数学假设 | 区域相对阶为二，取域内点与加权恒等增益。 |
+| 数学结论 | 两种末行相等，相对于零权行的修正均为 (p₁+p₂)ψ₁ − p₁²b。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.linear_penalty_values`](../ILeanSafeAutonomyCBF/Feasibility/SecondOrder.lean#L43) |
+| 适用限制 | 在 ψ₁ = 0 处增大第二权重不能弥补损失。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="pen-020"></a>
+
+### PEN-020 · 二阶有界输出与裕度充分条件
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Order-two feasibility from an output cap |
+| 来源 | [§4.1 · 二阶线性增益的修正条件](Chapter4Coverage.md#second)，项目推导 |
+| 数学假设 | 二阶相对阶，b ≤ B，零权行逐点有裕度至少 δ 的合法输入，两权非负且 p₁²B ≤ δ。 |
+| 数学结论 | 整个指定域与加权交集相交处存在同时满足两种末行的合法输入。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.compatible_linear_penalty_of_margin`](../ILeanSafeAutonomyCBF/Feasibility/SecondOrder.lean#L71) |
+| 适用限制 | 不要求速度有界。一般系统仅有充分性，双积分器的精确阈值见[反例 59](Assumptions.md#penalty-59)。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
 <a id="maintenance"></a>
 
 ## 索引维护规则
@@ -5537,7 +5936,7 @@ import ILeanSafeAutonomyCBF
 1. **确定范围。** 收录 `ILeanSafeAutonomyCBF` 主库中公开具名的定理和引理。定义与结构见[现有声明的归属](Architecture.md#migration)，示例和反例见[使用指南](LibraryUsage.md)和[假设清单](Assumptions.md)。私有证明、结构投影和 Lean 自动生成的辅助声明不单列。
 2. **分配编号。** 在对应主题内顺延编号，采用大写字母、短横线和至少三位数字。一个声明一个编号，原书同一命题的不同版本各有编号。新增主题可用新前缀。编号用于稳定引用，不替代原书编号。
 3. **登记与修订。** 复制同类条目的锚点、三级标题和表格，更新页首导航。锚点为编号的小写形式。改名或移动时保留编号，同步更新完整声明名和源码行链接。删除或合并时移除旧条目和失效链接，在[变更记录](#history)中注明去向，已使用编号不再分配。
-4. **验收。** 按[定理入库流程](TheoremAdmission.md#verify)运行 `lake test`、内核重放和下游验证。自动检查核对声明覆盖、编号与声明唯一性、锚点、条目字段、源码位置、总入口可见性和编号历史。遇到漏登或行号变化时，检查输出会给出应填写的 Lean 声明行。由研究者复核名称、来源、假设、结论、适用限制与验证状态。涉及原书进度时同步[验收清单](BookMap.md#update)。按[第 3 章维护规则](Chapter3Coverage.md#update)逐行核对覆盖表中的公开编号与本索引“来源”栏的反向链接。
+4. **验收。** 按[定理入库流程](TheoremAdmission.md#verify)运行 `lake test`、内核重放和下游验证。自动检查核对声明覆盖、编号与声明唯一性、锚点、条目字段、源码位置、总入口可见性和编号历史。遇到漏登或行号变化时，检查输出会给出应填写的 Lean 声明行。由研究者复核名称、来源、假设、结论、适用限制与验证状态。涉及原书进度时同步[验收清单](BookMap.md#update)。按[第 3 章维护规则](Chapter3Coverage.md#update)和[第 4 章覆盖表](Chapter4Coverage.md#penalty)逐行核对覆盖表中的公开编号与本索引“来源”栏的反向链接。
 
 <a id="history"></a>
 

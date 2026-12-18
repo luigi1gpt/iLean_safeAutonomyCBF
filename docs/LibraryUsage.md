@@ -1,5 +1,7 @@
 # CBF 理论库的使用方式与最终定位
 
+**开发版新增**　[第 4.1 节 · 罚权与输入可行性](#penalty)
+
 **本库的长期目标是成为安全控制研究中可独立引用、可复用、可追溯的 Lean 4 数学基础库。** 研究者可以引入已验证的定理，为自己的模型证明适用条件，再将所得结论用于控制器验证、论文或新的数学研究。
 
 [直接调用](#reuse) · [证明新定理](#research) · [验证控制器](#controller) · [复现论文](#paper) · [对接工程实现](#engineering) · [跨项目使用](#package) · [长期定位](#vision)
@@ -1112,6 +1114,41 @@ example {S : ControlAffineSystem (ℝ × ℝ) (ℝ × ℝ)}
 
 **核对覆盖。** 周期为正时，可用 `τ.covers_of_tendsto` 和 `Schedule.periodic_tendsto` 证明覆盖整个前向半轴。[反例 53](Assumptions.md#accumulation-53) 的 $t_n=1-2^{-n}$ 只覆盖 $[0,1)$。两组轨迹在所有实际闭段完全相同，在 $t=1$ 却可因段外取值不同而读出 $1$ 和 $-1$。此时不能将 `stitch` 返回的值解释为实际执行状态。参阅[覆盖判据](Assumptions.md#covered-projection)和[原书对应范围](Chapter3Coverage.md#covered-projection)。
 
+<a id="penalty"></a>
+
+### 第 4.1 节 · 判断罚权与输入是否相容
+
+本节使用开发版。在当前仓库或[本地路径下游](#downstream-examples)编译。`v0.3.0` 标签只包含第 2、3 章接口。Lean 的 `p 0` 是原书第一权重，`penaltyGain p α i r` 计算 `p i * α i r`。
+
+以下例子直接调用推论 4.1。在状态域上证明相对阶、零输入合法和漂移非负，再指定一个正上限。
+
+```lean
+import ILeanSafeAutonomyCBF
+
+open SafeAutonomyCBF SafeAutonomyCBF.ControlAffineSystem
+
+example {E U : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup U] [NormedSpace ℝ U]
+    {S : ControlAffineSystem E U} {c : E → ℝ} {m : ℕ} {X : Set E}
+    (hd : S.HasRelativeDegreeOn c X m) (h0 : (0 : U) ∈ S.inputs)
+    (hf : ∀ x ∈ X, 0 ≤ S.iteratedLieF c m x)
+    (α : ℕ → ℝ → ℝ) {ε : ℝ} (hε : 0 < ε) :
+    ∃ p : ℕ → ℝ, (∀ i < m, p i ∈ Set.Ico 0 ε) ∧ S.PenaltyCompatibleOn c α m X p :=
+  exists_nonneg_penalty_of_zero_input hd h0 hf α hε
+```
+
+返回值依次给出统一权重、各权重的半开区间成员证明、在对应交集上的逐点相容性。若已有 `h : S.PenaltyCompatibleOn c α m X p`，可用 `obtain ⟨u, hrec, hbook⟩ := h x hx t hregion` 取出同一个合法输入、递推行和展开行证据。传入的 `hregion` 必须使用相同的 `p`。
+
+| 已掌握的信息 | 推荐入口 |
+| --- | --- |
+| 已知全局上、下界及比较 | [定理 4.1](TheoremIndex.md#pen-012)及[独立下游证明](../integration/Downstream/IntegralDemo/Penalty.lean#L51)。上下界也可通过[跨状态比较](TheoremIndex.md#pen-008)来验证。 |
+| 零输入合法且漂移非负 | [推论 4.1](TheoremIndex.md#pen-013)或[直接提取零输入见证](TheoremIndex.md#pen-011)。 |
+| 已经选定权重，需要检查单行 | [紧输入集裕度](TheoremIndex.md#hqp-024)或[欧氏盒的最有利顶点](TheoremIndex.md#hqp-025)。 |
+| 要求严格正权并保留指定初始点 | 先验证[紧域及严格性条件](TheoremIndex.md#pen-016)，参照[双积分器调用](../Tests/Positive.lean#L76)。该定理给出递推行证据。 |
+| 二阶系统，原始增益均为恒等函数 | [二阶权重上界](TheoremIndex.md#pen-020)直接给出两种末行的相容性，再用[初值判据](TheoremIndex.md#pen-018)检查给定状态。 |
+
+全零向量可以满足上例的存在结论，但不能提供第 3 章高阶增益证书。需要检查严格正权时，先读[反例 58、59](Assumptions.md#penalty-58)和[证明范围](Chapter4Coverage.md#positive)。
+
 <a id="research"></a>
 
 ## 二、组合已有结果，证明新定理
@@ -1270,7 +1307,7 @@ lake env leanchecker --verbose Tank
 lake env leanchecker --verbose IntegralDemo
 ```
 
-**在仓库内联调。** [仓库自带的独立工程](../integration/Downstream/lakefile.toml)默认构建同样的两个目标，通过 `path = "../.."` 使用本地主库，并复用本仓库已下载的依赖。在**本仓库根目录**按 [README 的下游验证说明](../README.md#独立下游验证)运行即可。这种方式只验证本地源码。
+**在仓库内联调。** [仓库自带的独立工程](../integration/Downstream/lakefile.toml)默认构建同样的两个目标，通过 `path = "../.."` 使用本地主库，并复用本仓库已下载的依赖。在**本仓库根目录**按 [README 的下游验证说明](../README.md#独立下游验证)运行即可。当前开发版还构建第六个模块 [IntegralDemo.Penalty](../integration/Downstream/IntegralDemo/Penalty.lean)，调用定理 4.1、推论 4.1 及单行裕度判据。这种方式只验证本地源码。
 
 [Tank.lean](../integration/Downstream/Tank.lean) 只导入主库总入口。水箱模型为 $\dot x=-1+u$，允许输入为 $u\in[0,1]$。取 $b(x)=x$、$\alpha(s)=s$ 和恒定输入 $u=1$，安全约束化为 $-1+1+x=x\ge 0$。
 
