@@ -1,6 +1,6 @@
 # CBF 理论库的使用方式与最终定位
 
-**开发版新增**　[第 4.1 节 · 罚权与输入可行性](#penalty)
+**开发版新增**　[第 4.1 节 · 罚权与输入可行性](#penalty) · [第 4.2 节引言与第 4.2.1 节 · 输入冲突、共同控制与后继可行性](#first-order)
 
 **本库的长期目标是成为安全控制研究中可独立引用、可复用、可追溯的 Lean 4 数学基础库。** 研究者可以引入已验证的定理，为自己的模型证明适用条件，再将所得结论用于控制器验证、论文或新的数学研究。
 
@@ -12,6 +12,8 @@
 
 | 研究问题 | 可用的结果或后续工作 |
 | --- | --- |
+| 输入有界时，怎样判断一阶安全行是否可行？ | [单行判据与共同输入](#first-order)区分盒内见证与放宽区域中的输入。例 4.3 还要区分力与加速度。 |
+| 当前可行，下一次求解还会可行吗？ | [给定闭环解与允许后继](#first-order)分别需要整段辅助行与后继证书。[独立下游](#first-order-demo)演示怎样验证一个固定控制。 |
 | 采样控制下怎样从高阶交集确认输出安全和实际输入合法？ | [正阶输出与带时间覆盖的投影](#covered-projection)检验阶数、活动区间及切换时的新决策。 |
 | 如何把高阶约束接入 QP 并验证数字控制器？ | [高阶逐点问题与保持段](#hocbf-qp)分别检查实际决策、当前增广状态和两次更新之间的约束。 |
 | 怎样分别取得采样间安全与逐段输入条件？ | [按返回类型选择接口](#margin-results)，再看[标量下游调用](#margin-demo)在切换点如何取值。 |
@@ -24,7 +26,7 @@
 | 只有 CBF 或 CLF 证书，能取得合格输入吗？ | [紧输入集上的取值定理](#attainment)分别给出安全输入和硬 CLF 输入。 |
 | 各条约束分别可行，是否就有共同输入？ | [点态联合可行性](#joint)给出共同输入判据并证明单向推论。[两行反例](../Tests/Counterexamples/JointFeasibility.lean)否定逆命题。 |
 | OCP-CBF 轨迹何时满足原安全约束？ | [有限时域调用](#ocp)给出同一轨迹的转移条件，另见[问题可行性的充要条件](TheoremIndex.md#ocp-009)。 |
-| 逐点优化问题是否有唯一解？ | [式 (2.21) 的调用示例](#pointwise)给出可行性和唯一最优决策的充分条件。[路线 9](BookMap.md#step-9) 的递归可行性尚待形式化。 |
+| 逐点优化问题是否有唯一解？ | [式 (2.21) 的调用示例](#pointwise)给出可行性和唯一最优决策的充分条件。后继可行性取决于[实际控制与保持规则](#first-order)。 |
 | 两次更新之间怎样保证安全？ | [采样控制示例](#sampled)以保持执行和整段证书为前提。[反例十八](Assumptions.md#sampled)检验只看采样状态与输入的局限。 |
 | 各状态都有唯一解，可以直接调用反馈安全定理吗？ | 检查实际控制律的局部 Lipschitz 性。参见[反馈定理的使用条件](#feedback)和[反例三十](Assumptions.md#jumping-feedback)。 |
 | 如何从逐点可行决策得到闭环安全和目标跟踪？ | [连续反馈示例](#feedback)用同一条轨迹说明各自所需条件。[反例十五](Assumptions.md#feedback)说明正松弛罚权和唯一最优性仍不足以保证收敛。 |
@@ -1149,6 +1151,59 @@ example {E U : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 全零向量可以满足上例的存在结论，但不能提供第 3 章高阶增益证书。需要检查严格正权时，先读[反例 58、59](Assumptions.md#penalty-58)和[证明范围](Chapter4Coverage.md#positive)。
 
+<a id="first-order"></a>
+
+### 第 4.2 节引言与第 4.2.1 节 · 从可行输入到沿解保持
+
+本节使用当前开发版。请在本仓库或[本地路径下游](#downstream-examples)中编译。`v0.3.0` 尚未包含这些接口。原书对应关系和证明范围见[第 4 章覆盖表](Chapter4Coverage.md#first-order)。
+
+**先明确要找的输入。** 在仓库中导入带阻力的 [`Examples.ACCResistance`](../Examples/ACCResistance.lean)，并用 `open Examples.ACCResistance` 打开命名空间。速度为正时，式 (4.6) 给出 $u/M\le R$。用 `Model.inputs` 读取力区间 $[-c_dMg,\min(c_aMg,MR)]$，或用 `Model.feasible_iff` 将非空性改写为 $-c_dg\le R$。下界取等时仍可全力制动。
+
+对一般一阶系统，`S.safeInputs b α x` 已包含实际输入界。按目标选择以下接口。
+
+| 目标 | 调用方法与适用条件 |
+| --- | --- |
+| 在每个状态找到一个同时满足各行的输入 | 用 [`isConflictFreeOn_iff`](../ILeanSafeAutonomyCBF/Constraints/ConflictFree.lean) 展开定义 4.2，得到 $\forall x\in X,\ \exists u\in D(x),\ \forall i,\ u\in C_i(x)$。允许输入随状态变化。 |
+| 检查有界输入与单条安全行 | 对非空欧氏盒，用 [`safeInputs_nonempty_iff_slab`](../ILeanSafeAutonomyCBF/Feasibility/Invariant.lean) 应用引理 4.1。放宽前后的非空性等价，放宽后找到的特定输入仍须核对原盒。若系数变号，可用 [`margin_symmetric`](../ILeanSafeAutonomyCBF/Constraints/SymmetricBox.lean) 计算对称盒的精确裕度，再单独检查可微性。 |
+| 沿给定解保持原行可行 | 用 [`safeInputs_nonempty_on_of_feasibilityBarrier`](../ILeanSafeAutonomyCBF/Feasibility/Invariant.lean) 应用定理 4.2。提供初始原行可行、固定极值输入、解留在域内、裕度光滑、增益在负半轴非正及整段式 (4.13)。结论是各时刻存在合法输入，实际反馈还需另验。 |
+| 核查下一步及多步可行 | 在 [`IsFeasibilityConstraintOn`](../ILeanSafeAutonomyCBF/Feasibility/Recursive.lean) 中指定允许的后继关系，证明每个合格状态至少有一个后继且所有允许的后继均可行。使用 `.along` 归纳时还要保持状态域和辅助非负条件。实际保持段的端点可用 `HasCertifiedHold.endpoint` 验证。 |
+
+**提取共同输入。** 定义 4.3 的[残差](../ILeanSafeAutonomyCBF/Feasibility/Barrier.lean)若直接依赖输入，可用 [`residualRow`](../ILeanSafeAutonomyCBF/Synthesis/FeasibilityQP.lean) 加入式 (4.15)。下面演示仅依赖状态的分支。已知原安全行可行，先把它转换成 $b_F(x)\ge0$，再由定理 4.3 的[共同输入结论](../ILeanSafeAutonomyCBF/Feasibility/Candidate.lean)取得同时满足原行、候选行与辅助行的同一个输入。将代码保存为 `tmp/UsageFirstOrder.lean`，在仓库根目录构建主库后运行 `lake env lean -DwarningAsError=true tmp/UsageFirstOrder.lean` 即可验证。
+
+```lean
+import ILeanSafeAutonomyCBF
+
+open Set SafeAutonomyCBF SafeAutonomyCBF.ControlAffineSystem
+
+example {S : ControlAffineSystem ℝ ℝ} {b α αf ψ αu : ℝ → ℝ}
+    {X : Set ℝ} {lo γ x : ℝ}
+    (h : S.CandidateConditions b α lo αf X ψ γ)
+    (hc : S.IsFeasibilityCorner b X lo) (hx : x ∈ X)
+    (hi : (S.safeInputs b α x).Nonempty) (hp : 0 ≤ ψ x)
+    (hu : ClassKOn αu (Ici 0)) :
+    ∃ u ∈ S.safeInputs b α x, u ∈ S.safeInputs ψ αu x ∧
+      u ∈ S.safeInputs (S.feasibilityBarrier b α lo) αf x := by
+  have hf := (hc.feasible_iff hx).mp hi
+  obtain ⟨u, ⟨hk, hs⟩, hF⟩ := h.common_input hc hx hf hp hu
+  exact ⟨u, hk, hs, hF⟩
+```
+
+`lo` 表示在整个 $X$ 上使原输入项最大的固定合法输入，可能位于输入区间上端。`h` 要求核对残差恒等式、候选函数自身的一阶相对阶、漂移非负、$\gamma>0$、$L_g\psi=\gamma L_g b$ 及零输入合法。若已指定控制器，用 `h.preserve` 验证它沿解满足两行时的保持结论。若选固定输入 `lo`，提供相应闭环解、初值及正则性条件后，可用 `h.corner_solution` 直接取得整段输入结论。仅在候选行中任选输入无法保证原行可行。
+
+[式 (4.17) 的接口](../ILeanSafeAutonomyCBF/Synthesis/FeasibilityQP.lean)将增广逐点问题和有限时域问题分开。`pointwiseWithRow_isFeasible_iff` 检查当前状态的硬约束交集。`isFeasible_of_common_feedback` 在辅助 CBF 证书、合格初值、局部 Lipschitz 共同反馈和闭环前向完备性下证明原 OCP-CBF 可行。`exists_slack_of_candidate` 给出固定输入与指定解的增广问题松弛函数。若要证明最优性，还需验证 `IsOptimalWithRow` 中的二次代价形式、可积性及与所有可行竞争轨迹的代价比较。
+
+<a id="first-order-demo"></a>
+
+#### 独立下游 · 在同一条轨迹上复验定理 4.2 与定理 4.3
+
+[单积分器示例](../integration/Downstream/IntegralDemo/Feasibility.lean)只经 [`IntegralDemo.Model`](../integration/Downstream/IntegralDemo/Model.lean) 从主库总入口取得控制理论接口。取 $\dot x=u,\ U=[0,1],\ b=\alpha=\mathrm{id},\ \alpha_f(r)=2r$。极值输入为 $1$，可行裕度为 $x+1$，残差为 $\psi(x)=x+2$。在仓库根目录按[下游配置](#downstream-examples)准备依赖后运行以下命令。
+
+```powershell
+lake -d integration/Downstream --no-cache build IntegralDemo.Feasibility
+```
+
+[`common`](../integration/Downstream/IntegralDemo/Feasibility.lean#L89) 处理所有 $x\ge-1$，包括只有 $u=1$ 满足原行的边界。对初值 $x(0)=0$ 和轨迹 $x(t)=t$，[`feasible`](../integration/Downstream/IntegralDemo/Feasibility.lean#L53) 证明每个 $t\ge0$ 都有合法输入，[`controller`](../integration/Downstream/IntegralDemo/Feasibility.lean#L99) 进一步证明同一个固定输入 $1$ 在全程满足三行。
+
 <a id="research"></a>
 
 ## 二、组合已有结果，证明新定理
@@ -1307,7 +1362,7 @@ lake env leanchecker --verbose Tank
 lake env leanchecker --verbose IntegralDemo
 ```
 
-**在仓库内联调。** [仓库自带的独立工程](../integration/Downstream/lakefile.toml)默认构建同样的两个目标，通过 `path = "../.."` 使用本地主库，并复用本仓库已下载的依赖。在**本仓库根目录**按 [README 的下游验证说明](../README.md#独立下游验证)运行即可。当前开发版还构建第六个模块 [IntegralDemo.Penalty](../integration/Downstream/IntegralDemo/Penalty.lean)，调用定理 4.1、推论 4.1 及单行裕度判据。这种方式只验证本地源码。
+**在仓库内联调。** [仓库自带的独立工程](../integration/Downstream/lakefile.toml)默认构建同样的两个目标，通过 `path = "../.."` 使用本地主库，并复用本仓库已下载的依赖。在**本仓库根目录**按 [README 的下游验证说明](../README.md#独立下游验证)运行即可。当前开发版共构建七个模块。在正式版五个模块的基础上，[`IntegralDemo.Penalty`](../integration/Downstream/IntegralDemo/Penalty.lean) 调用定理 4.1、推论 4.1 及单行裕度判据，[`IntegralDemo.Feasibility`](#first-order-demo) 验证一阶共同输入和沿解保持。这种方式只验证本地源码。
 
 [Tank.lean](../integration/Downstream/Tank.lean) 只导入主库总入口。水箱模型为 $\dot x=-1+u$，允许输入为 $u\in[0,1]$。取 $b(x)=x$、$\alpha(s)=s$ 和恒定输入 $u=1$，安全约束化为 $-1+1+x=x\ge 0$。
 

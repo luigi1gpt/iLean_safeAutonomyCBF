@@ -10,9 +10,15 @@
 
 定理索引按研究问题组织，可按中英文名称、稳定编号或 Lean 声明名检索。常用入口包括[定理 2.1 的状态反馈版](docs/TheoremIndex.md#cbf-001)、[定理 2.2 的状态反馈版](docs/TheoremIndex.md#clf-001)和[交集不变性](docs/TheoremIndex.md#inv-002)。
 
-## 当前进度 · 第 4.1 节罚函数方法
+## 当前进度 · 第 4.2 节引言与第 4.2.1 节
 
-第 4 章已完成 [1 / 3 项](docs/BookMap.md#step-9)。以 `v0.3.0` 为稳定基线，开发版新增 7 个专题模块、28 条公开定理与引理和 2 个编号反例，累计 **88 个专题模块、410 条公开定理与引理、59 个编号反例**。本节接口尚未发布。
+第 4 章已完成 [2 / 3 项](docs/BookMap.md#step-9)。以 `v0.3.0` 为稳定基线，本轮从 `cbd70aa` 增加 7 个专题模块、33 条公开定理与引理、4 个编号反例。开发版累计 **95 个专题模块、443 条公开定理与引理、63 个编号反例**，覆盖至式 (4.21)。第 4 章接口尚未发布。
+
+- [定义 4.1–4.3 与引理 4.1](docs/Chapter4Coverage.md#first-order)区分下一步可行、当前约束有共同输入以及候选函数的相对阶。对单行约束，投影条带和原输入盒的可行性等价。
+- [定理 4.2](docs/Chapter4Coverage.md#barrier)分别给出沿解保持、增广点问题和整段可行轨迹的条件。[定理 4.3](docs/Chapter4Coverage.md#candidate)给出共同输入和固定顶点控制的构造。
+- [反例 60–63](docs/Assumptions.md#units-60)检验 ACC 量纲、相对阶退化、候选控制的量词和变号处的可微性。[采样测试](Tests/FeasibilityStep.lean#L155)说明保持当前最优输入可能使下次 QP 不可行。参阅[调用示例](docs/LibraryUsage.md#first-order)。
+
+### 第 4.1 节 · 罚函数方法
 
 - [定理 4.1](docs/TheoremIndex.md#pen-012)和[推论 4.1](docs/TheoremIndex.md#pen-013)允许非负罚权。全零权使单行可行，但不能满足原有高阶证书的 K 类增益条件。
 - [反例 58 和 59](docs/Assumptions.md#penalty-58)排除了只凭原假设选取统一严格正权的加强版。可复用的补充条件包括[紧域上的严格可行性、统一损失界和二阶输出上界](docs/Chapter4Coverage.md#positive)。
@@ -117,7 +123,7 @@ rev = "v0.3.0"
 
 ## 形式化路线
 
-全书路线已完成前 **8 / 15** 项。[第 2 章](docs/Chapter2Coverage.md#decisions)已验收 **19 / 19**，[第 3 章](docs/Chapter3Coverage.md#decisions)已验收 **7 / 7**，[第 4 章](docs/Chapter4Coverage.md)已验收 **1 / 3**。全书路线和审查整改分别计数，整改不改变既有路线编号。
+全书路线已完成前 **8 / 15** 项。[第 2 章](docs/Chapter2Coverage.md#decisions)已验收 **19 / 19**，[第 3 章](docs/Chapter3Coverage.md#decisions)已验收 **7 / 7**，[第 4 章](docs/Chapter4Coverage.md)已验收 **2 / 3**。全书路线和审查整改分别计数，整改不改变既有路线编号。
 
 <details>
 <summary>展开全书路线。表内“下一步”指首个未完成的理论主题。第 3 章成果已随 v0.3.0 发布。</summary>
@@ -126,7 +132,7 @@ rev = "v0.3.0"
 
 **已完成 8 / 15 项**　每项对应表中一行，按验收清单计数。
 
-**下一步**　[第 9 项 · 可行性保证](docs/BookMap.md#step-9)　定义 4.1–4.3、引理 4.1 与定理 4.2–4.3。形式化共同输入、无冲突条件、候选函数和一阶可行性保持。
+**下一步**　[第 9 项 · 可行性保证](docs/BookMap.md#step-9)　定理 4.4–4.5。验证高相对阶推广及巡航控制案例，分开证明连续可行域保持与给定后继关系下的递归可行。
 
 | 阶段 | 理论内容 | 对应原书 | 当前进度 |
 | --- | --- | --- | --- |
@@ -138,7 +144,7 @@ rev = "v0.3.0"
 | 6 | [CLF 与指数稳定性](docs/BookMap.md#step-6) | 定理 2.2 | ✅ 已证明 |
 | 7 | [CBF–CLF–QP](docs/BookMap.md#step-7) | 第 2.5 节 | ✅ 已完成 |
 | 8 | [高阶控制障碍函数 HOCBF](docs/BookMap.md#step-8) | 第 3 章 | ✅ 已完成 |
-| 9 | [可行性保证](docs/BookMap.md#step-9) | 第 4 章 | 🟡 进行中 1/3 |
+| 9 | [可行性保证](docs/BookMap.md#step-9) | 第 4 章 | 🟡 进行中 2/3 |
 | 9a | [学习与可行域认证](docs/BookMap.md#step-9a) | 第 5 章 | 待开展 0/2 |
 | 10 | [自适应控制障碍函数 AdaCBF](docs/BookMap.md#step-10) | 第 6 章 | 待开展 0/3 |
 | 11 | [未知动力学与事件触发](docs/BookMap.md#step-11) | 第 7 章 | 待开展 0/3 |
@@ -178,10 +184,10 @@ rev = "v0.3.0"
 
 [完整架构设计方案](docs/Architecture.md)说明模块依赖和七阶段路线。`v0.3.0` 主库收录 81 个专题模块、382 条公开定理与引理，测试累计覆盖 57 个编号反例。式 (2.20) 的有限时域安全性与[采样执行](docs/Architecture.md#sampled)共用[任意起点的区间安全判据](docs/TheoremIndex.md#cbf-006)。式 (2.21) 的逐点最优性、[连续反馈下的跟踪](docs/Architecture.md#relaxed)和保持期间的安全性各有独立条件。
 
-使用 `import ILeanSafeAutonomyCBF` 即可访问主库的全部公开声明，命名空间为 `SafeAutonomyCBF`。开发版[总入口](ILeanSafeAutonomyCBF.lean)直接公开导入以下 35 个模块。正式标签 `v0.3.0` 仅含其中的 32 个，未包含 `Feasibility.Positive`、`Feasibility.SecondOrder` 和 `Synthesis.HOCBFMargin`。
+使用 `import ILeanSafeAutonomyCBF` 即可访问主库的全部公开声明，命名空间为 `SafeAutonomyCBF`。开发版[总入口](ILeanSafeAutonomyCBF.lean)直接公开导入以下 37 个模块。正式标签 `v0.3.0` 只含其中的 32 个。开发版增加 `Constraints.SymmetricBox`、`Feasibility.Positive`、`Feasibility.SecondOrder`、`Synthesis.FeasibilityQP` 和 `Synthesis.HOCBFMargin`。
 
 <details>
-<summary>展开开发版 35 个模块的导入语句</summary>
+<summary>展开开发版 37 个模块的导入语句</summary>
 
 ```lean
 import ILeanSafeAutonomyCBF.CBF.ForwardInvariance
@@ -189,6 +195,7 @@ import ILeanSafeAutonomyCBF.CBF.Violation
 import ILeanSafeAutonomyCBF.CLF.ExponentialStability
 import ILeanSafeAutonomyCBF.Constraints.JointFeasibility
 import ILeanSafeAutonomyCBF.Constraints.ScalarBounds
+import ILeanSafeAutonomyCBF.Constraints.SymmetricBox
 import ILeanSafeAutonomyCBF.Dynamics.GlobalExistence
 import ILeanSafeAutonomyCBF.Dynamics.RelativeDegree
 import ILeanSafeAutonomyCBF.Feasibility.Positive
@@ -212,6 +219,7 @@ import ILeanSafeAutonomyCBF.OptimalControl.PiecewiseClassical
 import ILeanSafeAutonomyCBF.OptimalControl.PiecewiseCost
 import ILeanSafeAutonomyCBF.Optimization.ScalarInterval
 import ILeanSafeAutonomyCBF.Synthesis.CBFQP
+import ILeanSafeAutonomyCBF.Synthesis.FeasibilityQP
 import ILeanSafeAutonomyCBF.Synthesis.FeedbackTracking
 import ILeanSafeAutonomyCBF.Synthesis.HeldCBF
 import ILeanSafeAutonomyCBF.Synthesis.HeldProjection
@@ -275,8 +283,9 @@ lean --run scripts/Roadmap.lean --check
 - [`IntegralDemo`](docs/LibraryUsage.md#integral-demo) 使用主库总入口及 Mathlib。[标量积分扩展](integration/Downstream/IntegralDemo/Model.lean)验证紧域取值与全体原解提升，[采样执行](integration/Downstream/IntegralDemo/Held.lean)验证段内动力学与切换，[逐行裕度](integration/Downstream/IntegralDemo/Margins.lean)分别验证拼接交集保持与闭段输入条件。
 - [`IntegralDemo.ChannelFamily`](integration/Downstream/IntegralDemo/ChannelFamily.lean) 在同一目标中验证空族、单通道与固定扩展。它只导入下游自身的 `IntegralDemo.Model`。
 - [`IntegralDemo.Penalty`](integration/Downstream/IntegralDemo/Penalty.lean) 在原始单积分器上分别调用定理 4.1、推论 4.1 和单行裕度判据。
+- [`IntegralDemo.Feasibility`](integration/Downstream/IntegralDemo/Feasibility.lean) 在同一系统上验证定理 4.2–4.3 的沿解保持、共同输入与具体控制器。
 
-这里验证本地路径依赖，共六个下游模块。正式标签 `v0.3.0` 对应前五个模块，参阅[下游示例配置](docs/LibraryUsage.md#downstream-examples)。
+这里验证本地路径依赖，共七个下游模块。正式标签 `v0.3.0` 对应前五个模块，参阅[下游示例配置](docs/LibraryUsage.md#downstream-examples)。
 
 ### 示例和回归测试
 
@@ -351,6 +360,8 @@ lean --run scripts/Roadmap.lean --check
 | 第 3 章 · 输出与执行投影 | `hocbf_nonneg_on`、`covers_iff_unique_active`、`project_safe_on` | [正阶输出](ILeanSafeAutonomyCBF/HOCBF/OutputSafety.lean) · [时间覆盖](ILeanSafeAutonomyCBF/SampledData/Coverage.lean) · [投影](ILeanSafeAutonomyCBF/Synthesis/HeldProjection.lean) |
 | 第 3.5 节 · 标量区间最优决策 | `isOptimal_project_Icc`、`isOptimal_iff_project_Icc` | [投影定理](ILeanSafeAutonomyCBF/Optimization/ScalarInterval.lean) · [下游用法](docs/LibraryUsage.md#scalar-projection) |
 | 第 3.5 节 · 保持段安全 | `HasHoldMargin`、`safe_of_hocbf_margin`、`safe_of_ihocbf_margin`、`project_safe` | [保持执行](ILeanSafeAutonomyCBF/Synthesis/HeldSafety.lean) · [下游用法](docs/LibraryUsage.md#hocbf-qp) |
+| 第 4.1 节 · 罚权 | `PenaltyCompatibleOn`、`exists_positive_penalty` | [罚权定义](ILeanSafeAutonomyCBF/Feasibility/Zero.lean) · [下游用法](docs/LibraryUsage.md#penalty) |
+| 第 4.2 节引言与第 4.2.1 节 · 一阶可行性 | `IsFeasibilityConstraintOn`、`IsConflictFreeOn`、`IsCandidateOn`、`CandidateConditions.corner_solution` | [可行性约束](ILeanSafeAutonomyCBF/Feasibility/Recursive.lean) · [增广问题](ILeanSafeAutonomyCBF/Synthesis/FeasibilityQP.lean) · [下游用法](docs/LibraryUsage.md#first-order) |
 
 ### 定义中的约定
 

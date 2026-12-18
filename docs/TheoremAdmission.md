@@ -140,6 +140,7 @@ lean --run scripts/Roadmap.lean --check
 | 增广系统中的取值、提升和半开段动力学能否实际复用？ | [P2-09 的三项调用](Chapter3Coverage.md#integral-witnesses)逐条对应库内实例与下游实例。核查联合最大点、每条原解的兼容提升、保持期间变化的物理输入和切换点单侧导数。 |
 | 初值构造与沿解保持能否衔接？ | [P2-10](Chapter3Remediation.md#p2-10-evidence) 分别核查逐点选择、统一选择和同一组增益的 HOBF 证书。检查索引是否包含最高层、零值障碍和[反例 57](Chapter3Coverage.md#ce-57)的量词。 |
 | 罚权的符号与初值量词是否准确？ | 对照[第 4.1 节](Chapter4Coverage.md#penalty)检查零罚权、严格正罚权、选权后交集和指定初值。用[反例 58、59](Assumptions.md#penalty-58)核对正权加强版，用[独立下游](../integration/Downstream/IntegralDemo/Penalty.lean)验证原有两条非负权命题的调用。 |
+| 所称可行性对应哪一个问题、哪一个时间范围？ | 对照[定义 4.1–4.3](Chapter4Coverage.md#first-order)核验原行与增广行的共同输入、实际反馈、保持段和允许后继。逐项检查相对阶、增益斜率、符号变化处的可微性及初值，参阅[反例 60–63](Assumptions.md#units-60)和[下游调用](../integration/Downstream/IntegralDemo/Feasibility.lean)。 |
 | 索引中的数学结论是否与 Lean 返回类型一致？ | [P3-01](Chapter3Remediation.md#p3-01-evidence) 将 HSD-007、HSD-010 直接返回的集合成员关系放在“数学结论”栏。将证明用到的逐行符号和输入条件另列为“中间事实”，注明提取接口和额外假设，分别用库内及独立下游调用核验。 |
 | 全称条件能否提供所需的存在见证？ | [P3-02](Chapter3Remediation.md#p3-02-evidence) 分别测试空指标类型和非空实例。检查极值假设是否包含取到极值的指标，并区分给定扩展的证书与原系统的方向族条件。见[量词对照](Assumptions.md#channel-family)。 |
 

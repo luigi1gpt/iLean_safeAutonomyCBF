@@ -2,6 +2,8 @@
 
 [第 4.1 节 · 罚权与高阶初值](#penalty) · [反例 58 · 推论](#penalty-58) · [反例 59 · 定理](#penalty-59)
 
+[第 4.2 节引言与第 4.2.1 节](Chapter4Coverage.md#first-order) · [反例 60 · 力与加速度](#units-60) · [反例 61 · 相对阶](#degree-61) · [反例 62 · 控制选择](#candidate-62) · [反例 63 · 变号点](#symmetric-63)
+
 [返回项目首页](../README.md) · [定理索引](TheoremIndex.md) · [按原书查进度](BookMap.md) · [第 3 章覆盖表](Chapter3Coverage.md) · [调用示例](LibraryUsage.md) · [定理入库标准](TheoremAdmission.md)
 
 使用定理前，先对照这里的量词、输入集和解的时间域，再核对链接中的 Lean 声明。页码按[原书清单](BookMap.md)计，PDF 从封面起算。反例检验特定的弱化或推广，不能据此断言原书在所有解释下都有误。
@@ -2387,6 +2389,69 @@ $$
 必要性取 $(R,-p_1R)$。充分性取 $u=h$ 并用 $\psi_2=h+(p_1+p_2)\psi_1-p_1^2q\ge0$。等号允许边界接触。推广到一般二阶系统时，[PEN-020](TheoremIndex.md#pen-020) 给出充分条件。更高阶可以使用[紧域连续性或统一损失界](Chapter4Coverage.md#positive)。这些条件只解决指定域上的单行输入选择。
 
 **原书 ACC 初值。** [例 4.1–4.2 的初值检验](Chapter4Coverage.md#acc)显示，二次增益的第一权重至少为 $611/810000$ 才保留该初值。零权时末行可行与初值被排除同时发生。该代数测试不对整个运行区间作保证。
+
+## 第 4.2 节引言与第 4.2.1 节 · 输入冲突和可行性保持
+
+[原书逐项对照](Chapter4Coverage.md#first-order) · [第 2.5 节的 OCP 反例](#ocp)
+
+| 要证明的结论 | 不能省略的检查 |
+| --- | --- |
+| 当前状态无冲突 | 定义 4.2 的[共同输入](../Tests/ConflictFree.lean#L19)可以随状态变化，但必须同时满足各行。引理 4.1 对单条仿射行保留可行性，放宽后找到的[具体输入可能越出原盒](../Tests/ConflictFree.lean#L38)。 |
+| 下一步仍可行 | [定义 4.1](../ILeanSafeAutonomyCBF/Feasibility/Recursive.lean#L23)明确给出允许的后继关系。合格状态须有后继，每个允许的后继都要可行。[多步迭代](../ILeanSafeAutonomyCBF/Feasibility/Recursive.lean#L41)还要保持状态域和辅助函数非负条件。 |
+| 沿解保持原行可行 | 定理 4.2 的[连续时间版本](../ILeanSafeAutonomyCBF/Feasibility/Invariant.lean#L67)要求在闭区间内有留在指定域的解、初始可行、固定极值输入、$C^1$ 裕度、负半轴保号的增益延拓及全程成立的式 (4.13)。它保证各时刻存在合法的原安全行输入，实际控制是否属于该集合仍须检查。 |
+| 存在全时域 OCP-CBF 轨迹 | [一组充分条件](../ILeanSafeAutonomyCBF/Synthesis/FeasibilityQP.lean#L123)为辅助函数持有 CBF 证书、初值合格、局部 Lipschitz 反馈在辅助安全集上始终满足两行和输入界、闭环前向完备。 |
+
+**两个执行层面的检验。** [采样保持](../Tests/FeasibilityStep.lean#L155)中，当前唯一最优输入满足辅助行，但保持两秒后下一步 QP 不可行。[连续反馈](../Tests/FeasibilityQP.lean#L170)中，原行与辅助行始终有共同输入，但实际执行的辅助行控制器仍可能违反原行。前者补充第 2 章采样案例，后者复用下方反例 61 的模型。
+
+<a id="units-60"></a>
+
+### 反例六十 · 例 4.3 的力与加速度
+
+式 (4.6) 写成 $u/M\le R$。在 $M>0,\ v>0$ 时，[可用力的区间](../Examples/ACCResistance.lean#L203)是 $[-c_dMg,\min(c_aMg,MR)]$，[非空当且仅当](../Examples/ACCResistance.lean#L213) $R\ge-c_dg$。式后文字把 $R$ 与力下界 $-c_dMg$ 直接比较，可能产生两种误判。
+
+取[测试参数](../Tests/ACCResistance.lean#L20) $c_a=c_d=1/10,\ g=10,\ v_p=0,\ l_0=v=p_2=1,\ f_0=f_1=f_2=M/6$。令间距 $z=1+1/p_1$，下列状态均满足 $b>0,\ \psi_1=0$。
+
+| $(M,p_1)$ | $R$ | 力下界 | 输入盒与安全行的交集 |
+| --- | --- | --- | --- |
+| [$(1/2,5/4)$](../Tests/Counterexamples/ACCUnits.lean#L24) | $-3/4$ | $-1/2$ | 文字判为冲突，实际可用 $u=-1/2$。 |
+| [$(2,2)$](../Tests/Counterexamples/ACCUnits.lean#L35) | $-3/2$ | $-2$ | 文字比较未检出冲突，实际为空。 |
+| [$(2,3/2)$](../Tests/ACCResistance.lean#L61) | $-1$ | $-2$ | 恰到正确阈值，递推行与展开行都仅允许 $u=-2$。 |
+
+这里只检查给定状态。含符号函数的阻力在静止时为零，右极限为 $f_0>0$，[原漂移不满足全域局部 Lipschitz 条件](../Examples/ACCResistance.lean#L79)。正速度模型的光滑延拓不能直接当作停车动力学。
+
+<a id="degree-61"></a>
+
+### 反例六十一 · 原屏障、可行性裕度与候选函数的相对阶
+
+令 $\dot x=ax-u,\ U=[-1,1],\ b=x,\ \alpha=\mathrm{id}$。当 $a\ge-1$ 时，原输出有[同一输入盒下的 CBF 证书](../Tests/Counterexamples/BarrierDegree.lean#L47)且相对阶为一。取使原安全行最大的 $u=-1$，得 $b_F=(a+1)x+1$。
+
+* [取 $a=-1$](../Tests/Counterexamples/BarrierDegree.lean#L68)，$b_F\equiv1$ 处处严格为正，$L_gb_F=0$。原输出的一阶相对阶不能直接用于式 (4.12) 的新函数。
+* [取 $a=0,\ \alpha_f=\mathrm{id}$](../Tests/Counterexamples/BarrierDegree.lean#L87)，$b_F=x+1$ 有一阶相对阶，式 (4.14) 的差值却恒为 $1$。它既无显式输入依赖，也无一阶相对阶，故须单独核对定义 4.3。
+* 仍取 $a=0,\ \alpha_f=\mathrm{id}$，改用 $\alpha(s)=2s$，则差值为 $1-u$，[确实依赖输入](../Tests/Counterexamples/BarrierDegree.lean#L149)。若把定义 4.3 后的单位斜率展开套用于此例，[在 $x=u=1$ 会算出 $2$，实际为 $0$](../Tests/Counterexamples/BarrierDegree.lean#L140)。线性增益的斜率也要进入链式法则。
+
+对相同的 $a=0$ 模型取 $\alpha=\mathrm{id},\ \alpha_f(s)=s/2$，得到一阶候选 $\varphi=(1-x)/2$。[线性系统的方向检验](../Tests/FeasibilityQP.lean#L210)给出 $L_g\varphi=1/2$，而 $L_g b=-1$。因此，针对给定增益，即使系统和原输出均为线性，仍须检查定理 4.3 中比例系数的符号。
+
+<a id="candidate-62"></a>
+
+### 反例六十二 · 定理 4.3 中只要求所选控制属于候选输入集
+
+在 $X=\{(x,y)\mid y\ge0\}$ 上取 $\dot x=2y-3-u,\ \dot y=1,\ U=[-1,1],\ b=x$，增益为 $\alpha=\alpha_u=\mathrm{id},\ \alpha_f(s)=2s$。此时 $b_F=x+2y-2$，一阶候选 $\varphi=x+4y-2$ 满足 $L_f\varphi=2y+1\ge0,\ L_g\varphi=L_gb=-1$。[初值](../Tests/Counterexamples/Candidate.lean#L214) $(2,0)$ 上 $b_F=\varphi=0$，$u=-1$ 同时满足原安全行、可行性行与候选行。
+
+[Lean 反例 62](../Tests/Counterexamples/Candidate.lean#L233) 取局部 Lipschitz 控制 $u(t)=-1+\min(3t,3/4)$。沿实际闭环解，所有 $t\ge0$ 都有 $u(t)\in U\cap U_s,\ b>0,\ \varphi\ge0$。但在 $0\le t\le1/4$，$y=t,\ x=2-2t-t^2/2$，故 $b_F=-t^2/2$。在 $t=1/4$ 裕度已降至 $-1/32$，此时 $K\cap U=\varnothing$。
+
+这排除了“任取满足候选行和输入界的控制就能保持原行可行”的读法。同一初值使用[恒定控制 $u=-1$](../Tests/Counterexamples/Candidate.lean#L257)可全程满足三行。一般情形可要求[沿解同时执行两行](../ILeanSafeAutonomyCBF/Feasibility/Candidate.lean#L89)，或在相应初值、正则性和解存在条件下使用[固定极值输入](../ILeanSafeAutonomyCBF/Feasibility/Candidate.lean#L126)。
+
+**与已有反例的关系。** [反例六](../Tests/Counterexamples/OCP.lean#L94)在初始时刻就排除了全部 OCP-CBF 候选。[反例七](../Tests/Counterexamples/FiniteEscape.lean#L176)保留 CBF 证书，通过有限时间逃逸排除覆盖指定区间的解。反例六十二从联合可行的初值出发，解全程存在，失败发生在特定控制所到达的后续状态。它未假设 $b$ 在同一输入盒下已有全域 CBF 证书，也未证明整个 OCP-CBF 不可行或某个 QP 求解器必会选中这条控制。
+
+**重启检验。** 从[原初值](../Tests/Candidate.lean#L142)可构造式 (4.17) 的可行轨迹。若将初值改为[上述轨迹在四分之一时刻到达的状态](../Tests/Candidate.lean#L156) $(47/32,1/4)$，保持时域长度为 1 及其他全部数据不变，原 OCP 可行，候选值为 $15/32$，但初始 QP 与式 (2.20) 均不可行。此处排除的是从新初值出发的全部候选轨迹。
+
+<a id="symmetric-63"></a>
+
+### 反例六十三 · 对称输入盒上精确裕度在变号点不可微
+
+令 $\dot x=xu_1-u_2,\ U=[-1,1]^2,\ b=x+1,\ \alpha=\mathrm{id}$。$L_gb=(x,-1)$ 始终非零，第一分量却能变号。[精确最大裕度](../Tests/Counterexamples/SymmetricBox.lean#L99)为 $x+2+|x|$。[在 $x=0$](../Tests/Counterexamples/SymmetricBox.lean#L110)，$b=1$、裕度为 $2$，左右导数分别为 $0$ 和 $2$。即使原输出有 CBF 证书且相对阶为一，也不能直接对该裕度使用经典 Lie 导数。
+
+[合法控制 $(0,-1)$](../Tests/Counterexamples/SymmetricBox.lean#L83) 产生 $x(t)=t-1$，全程满足原行并在 $t=1$ 穿过变号点。安全集上[不存在统一最大化输入](../Tests/Counterexamples/SymmetricBox.lean#L132)。固定该合法控制可取[光滑下界](../Tests/Counterexamples/SymmetricBox.lean#L146) $x+2$，与精确裕度相差 $|x|$。式 (4.18)–(4.21) 的对称化可用于逐点比较，原盒含零时取[内接对称盒](../ILeanSafeAutonomyCBF/Constraints/SymmetricBox.lean#L45)也可能缩小可行集，仍须单独验证可微性。
 
 ## 更新规则
 
