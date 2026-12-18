@@ -220,7 +220,7 @@
 架构阶段 4 · PDF 第 47–68 页 · 复用 7、8
 
 - [x] 定理 4.1 [`exists_nonneg_penalty_of_extrema`](../ILeanSafeAutonomyCBF/Feasibility/Zero.lean#L65) 与推论 4.1 [`exists_nonneg_penalty_of_zero_input`](../ILeanSafeAutonomyCBF/Feasibility/Zero.lean#L77) 的非负罚权存在性。证明输入盒判据 [`feasible_euclidean_iff`](../ILeanSafeAutonomyCBF/Constraints/BoxSupport.lean#L90) 和严格正权充分条件 [`exists_positive_penalty`](../ILeanSafeAutonomyCBF/Feasibility/Positive.lean#L75)，验证[反例 58、59](../Tests/Counterexamples/Penalty.lean)及 [ACC 初值](../Tests/ACCPenalty.lean)。见[第 4.1 节逐项核查](Chapter4Coverage.md#penalty)。
-- [ ] 定义 4.1–4.3、引理 4.1 与定理 4.2–4.3。形式化共同输入、无冲突条件、候选函数和一阶可行性保持。
+- [x] 定义 4.1–4.3 的[采样后继](../ILeanSafeAutonomyCBF/Feasibility/Recursive.lean#L23)、[共同输入](../ILeanSafeAutonomyCBF/Constraints/ConflictFree.lean#L27)和[候选函数](../ILeanSafeAutonomyCBF/Feasibility/Barrier.lean#L43)。证明引理 4.1 的双向版本 [`safeInputs_nonempty_iff_slab`](../ILeanSafeAutonomyCBF/Feasibility/Invariant.lean#L32)、定理 4.2 的[沿解保持](../ILeanSafeAutonomyCBF/Feasibility/Invariant.lean#L67)和定理 4.3 的[固定顶点构造](../ILeanSafeAutonomyCBF/Feasibility/Candidate.lean#L126)。核对例 4.3、式 (4.2)–(4.21) 及[反例 60–63](Assumptions.md#units-60)，见[第 4.2 节引言和第 4.2.1 节逐项核查](Chapter4Coverage.md#first-order)。
 - [ ] 定理 4.4–4.5。验证高相对阶推广及巡航控制案例，分开证明连续可行域保持与给定后继关系下的递归可行。
 
 <a id="step-9a"></a>

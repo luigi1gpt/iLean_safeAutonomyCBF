@@ -1,5 +1,13 @@
 # 版本记录
 
+## 开发中 · 第 4.2 节引言与第 4.2.1 节
+
+以 `v0.3.0` 为稳定基线、`cbd70aa` 为开发基线。本轮增加 7 个专题模块、33 条公开定理与引理（CON-024–033、FEAS-001–023）和[反例 60–63](docs/Assumptions.md#units-60)。保留版本、工具链及既有接口。
+
+- [定义 4.1–4.3、例 4.3 与引理 4.1](docs/Chapter4Coverage.md#first-order)覆盖采样后继、ACC 力约束、共同输入、单行投影和候选残差。
+- [定理 4.2](docs/Chapter4Coverage.md#barrier)区分初始可行、沿解保持与共同反馈。[定理 4.3](docs/Chapter4Coverage.md#candidate)验证正比例行的共同输入，给出可执行的固定顶点构造。
+- [式 (4.17)](docs/Chapter4Coverage.md#augmented)验证两种额外硬行与具体最优解。[式 (4.18)–(4.21)](docs/Chapter4Coverage.md#sign)给出对称内盒、精确裕度与不可微反例。新增[独立下游验证](integration/Downstream/IntegralDemo/Feasibility.lean)。
+
 ## 开发中 · 第 4.1 节
 
 以 [v0.3.0](docs/Release.md#v0-3-0) 为基线，新增 7 个专题模块、28 条公开定理与引理、[反例 58 和 59](docs/Assumptions.md#penalty-58)。保留全部历史接口、标签及工具链版本。

@@ -409,3 +409,36 @@ v0.4.0-dev	PEN-017	add	SafeAutonomyCBF.ControlAffineSystem.penalty_feasible_of_e
 v0.4.0-dev	PEN-018	add	SafeAutonomyCBF.ControlAffineSystem.mem_linear_penalty_region_iff	12312909279332960936	二阶线性增益的初值判据
 v0.4.0-dev	PEN-019	add	SafeAutonomyCBF.ControlAffineSystem.linear_penalty_values	14525196026450584759	二阶递推行与展开行的精确修正项
 v0.4.0-dev	PEN-020	add	SafeAutonomyCBF.ControlAffineSystem.compatible_linear_penalty_of_margin	11542810035707872039	二阶有界输出与裕度充分条件
+v0.4.0-dev	CON-024	add	SafeAutonomyCBF.isConflictFreeOn_iff	14085432592936022708	逐状态无冲突的共同输入判据
+v0.4.0-dev	CON-025	add	SafeAutonomyCBF.AffineConstraint.minCorner_of_nonneg	11602478505909954562	非负系数下的最小化顶点
+v0.4.0-dev	CON-026	add	SafeAutonomyCBF.AffineConstraint.boxSlab_of_nonneg	9811548125719438198	非负系数下的投影区间约束
+v0.4.0-dev	CON-027	add	SafeAutonomyCBF.AffineConstraint.euclidean_subset_boxSlab	13560590174547325564	输入盒包含于单行投影的放宽集
+v0.4.0-dev	CON-028	add	SafeAutonomyCBF.AffineConstraint.boxSlab_feasible_iff	7345167541762372390	投影放宽与原输入盒的单行可行性等价
+v0.4.0-dev	CON-029	add	SafeAutonomyCBF.InputBox.symmetricRadius_spec	4897015747683051044	含零区间的最大对称内区间
+v0.4.0-dev	CON-030	add	SafeAutonomyCBF.InputBox.euclidean_symmetric_subset	4302516092547627343	逐分量对称化后的输入盒包含关系
+v0.4.0-dev	CON-031	add	SafeAutonomyCBF.InputBox.neg_mul_mem_symmetric	7682593634023968256	任意符号下单个输入分量的投影界
+v0.4.0-dev	CON-032	add	SafeAutonomyCBF.InputBox.symmetric_projection_subset	16803736071388821404	非正系数下内区间的投影包含关系
+v0.4.0-dev	CON-033	add	SafeAutonomyCBF.AffineConstraint.margin_symmetric	3282334019615011449	对称盒上的精确最大裕度
+v0.4.0-dev	FEAS-001	add	SafeAutonomyCBF.isFeasibilityConstraintOn_of_preserved	12961399028863071493	由保持性和后继存在性推出一步可行
+v0.4.0-dev	FEAS-002	add	SafeAutonomyCBF.IsFeasibilityConstraintOn.along	10896959956656967808	允许转移链上的逐步可行性
+v0.4.0-dev	FEAS-003	add	SafeAutonomyCBF.ControlAffineSystem.HasCertifiedHold.endpoint	12142399427258371042	有证书的保持段终点仍满足水平约束
+v0.4.0-dev	FEAS-004	add	SafeAutonomyCBF.ControlAffineSystem.safeInputs_nonempty_iff_slab	4552924054242762938	原 CBF 行在输入盒与投影条带上的等价可行性
+v0.4.0-dev	FEAS-005	add	SafeAutonomyCBF.ControlAffineSystem.isFeasibilityCorner_of_nonpos	14333656810984020206	非正控制系数下的统一最优顶点
+v0.4.0-dev	FEAS-006	add	SafeAutonomyCBF.ControlAffineSystem.IsFeasibilityCorner.feasible_iff	3204376664782367995	可行性障碍的精确水平判据
+v0.4.0-dev	FEAS-007	add	SafeAutonomyCBF.ControlAffineSystem.cbfValue_feasibilityBarrier_nonneg	5908349909739675280	由原行和非负残差推出辅助行
+v0.4.0-dev	FEAS-008	add	SafeAutonomyCBF.ControlAffineSystem.feasibilityResidual_direct_iff	10962944681658002980	残差直接依赖输入的充要条件
+v0.4.0-dev	FEAS-009	add	SafeAutonomyCBF.ControlAffineSystem.feasibilityResidual_linear	3525230298653603554	一般线性增益下的精确残差展开
+v0.4.0-dev	FEAS-010	add	SafeAutonomyCBF.ControlAffineSystem.safeInputs_nonempty_on_of_feasibilityBarrier	3314599885099044398	沿解保持原安全输入集非空
+v0.4.0-dev	FEAS-011	add	SafeAutonomyCBF.ControlAffineSystem.feasible_on_of_residual	663773065044429394	原行与直接残差保持可行性水平
+v0.4.0-dev	FEAS-012	add	SafeAutonomyCBF.ControlAffineSystem.safeInputs_inter_of_parallel	5267236022247650234	正比例控制行的共同输入
+v0.4.0-dev	FEAS-013	add	SafeAutonomyCBF.ControlAffineSystem.CandidateConditions.candidate	11121318984322977900	由状态残差证书取得候选性
+v0.4.0-dev	FEAS-014	add	SafeAutonomyCBF.ControlAffineSystem.CandidateConditions.common_input	18386557682476805461	两级非负水平下三行有共同输入
+v0.4.0-dev	FEAS-015	add	SafeAutonomyCBF.ControlAffineSystem.CandidateConditions.preserve	4184508775517597377	沿共同控制保持两个非负水平
+v0.4.0-dev	FEAS-016	add	SafeAutonomyCBF.ControlAffineSystem.CandidateConditions.corner_solution	15973117900018308026	固定顶点控制同时实现三行
+v0.4.0-dev	FEAS-017	add	SafeAutonomyCBF.ControlAffineSystem.mem_residualRow_iff	10933159398329196360	直接残差行的成员判据
+v0.4.0-dev	FEAS-018	add	SafeAutonomyCBF.OCP.CBFData.pointwiseWithRow_isFeasible_iff	15898282980019292446	增广点问题可行的充要条件
+v0.4.0-dev	FEAS-019	add	SafeAutonomyCBF.OCP.CBFData.exists_slack_withRow_iff	1873172977133321345	增广轨迹问题的松弛消去
+v0.4.0-dev	FEAS-020	add	SafeAutonomyCBF.OCP.CBFData.isFeasibilityConstraintOn_of_holds	12301205970367044615	由保持段证书推出下一次 QP 可行
+v0.4.0-dev	FEAS-021	add	SafeAutonomyCBF.OCP.CBFData.pointwiseWithRow_on_of_feasibilityBarrier	3680843570224799241	沿解保证增广点问题可行
+v0.4.0-dev	FEAS-022	add	SafeAutonomyCBF.OCP.CBFData.isFeasible_of_common_feedback	16034597084028943225	共同反馈给出有限时域可行轨迹
+v0.4.0-dev	FEAS-023	add	SafeAutonomyCBF.OCP.CBFData.exists_slack_of_candidate	7930162577720906391	状态候选给出增广问题的可行控制

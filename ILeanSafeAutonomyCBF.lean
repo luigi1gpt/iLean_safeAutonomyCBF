@@ -5,6 +5,7 @@ public import ILeanSafeAutonomyCBF.CBF.Violation
 public import ILeanSafeAutonomyCBF.CLF.ExponentialStability
 public import ILeanSafeAutonomyCBF.Constraints.JointFeasibility
 public import ILeanSafeAutonomyCBF.Constraints.ScalarBounds
+public import ILeanSafeAutonomyCBF.Constraints.SymmetricBox
 public import ILeanSafeAutonomyCBF.Dynamics.GlobalExistence
 public import ILeanSafeAutonomyCBF.Dynamics.RelativeDegree
 public import ILeanSafeAutonomyCBF.Feasibility.Positive
@@ -28,6 +29,7 @@ public import ILeanSafeAutonomyCBF.OptimalControl.PiecewiseClassical
 public import ILeanSafeAutonomyCBF.OptimalControl.PiecewiseCost
 public import ILeanSafeAutonomyCBF.Optimization.ScalarInterval
 public import ILeanSafeAutonomyCBF.Synthesis.CBFQP
+public import ILeanSafeAutonomyCBF.Synthesis.FeasibilityQP
 public import ILeanSafeAutonomyCBF.Synthesis.FeedbackTracking
 public import ILeanSafeAutonomyCBF.Synthesis.HeldCBF
 public import ILeanSafeAutonomyCBF.Synthesis.HeldProjection

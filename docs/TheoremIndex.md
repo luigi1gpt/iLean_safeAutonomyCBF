@@ -8,10 +8,14 @@
 
 **按第 3 章原书编号反查**　[公式](Chapter3Coverage.md#formulas) · [定义](Chapter3Coverage.md#definitions) · [三条定理](Chapter3Coverage.md#theorems) · [式 (3.19) 的量词](Chapter3Coverage.md#quantifiers) · [例与注记](Chapter3Coverage.md#examples) · [无编号主张](Chapter3Coverage.md#applications) · [图示](Chapter3Coverage.md#figures) · [反例](Chapter3Coverage.md#limits)。相关条目的“来源”栏可直接返回对应行。
 
-**第 4 章开发中**　以 `v0.3.0` 为基线，[第 4.1 节](Chapter4Coverage.md#penalty)新增 28 条，当前工作树共 410 条。下列新增编号尚未收入正式标签。
+**第 4 章开发中**　以 `v0.3.0` 为基线，[第 4.1 节](Chapter4Coverage.md#penalty)新增 28 条，[第 4.2 节引言和第 4.2.1 节](Chapter4Coverage.md#first-order)新增 33 条，当前工作树共 443 条。下列新增编号尚未收入正式标签。
 
 | 想证明什么 | 选用哪条结果 |
 | --- | --- |
+| 当前 QP 可行，保持到下一时刻还可行吗 | [一步 FEAS-001](#feas-001) · [迭代 FEAS-002](#feas-002) · [保持段 FEAS-020](#feas-020) |
+| 如何检查单行冲突与符号变化 | [共同输入 CON-024](#con-024) · [引理 4.1 FEAS-004](#feas-004) · [对称盒 CON-033](#con-033) |
+| 定理 4.2 能从逐点可行推出轨迹可行吗 | [沿解 FEAS-010](#feas-010) · [增广问题 FEAS-021](#feas-021) · [共同反馈 FEAS-022](#feas-022) |
+| 定理 4.3 应该执行哪个控制 | [残差 FEAS-009](#feas-009) · [共同输入 FEAS-014](#feas-014) · [固定顶点 FEAS-016](#feas-016) · [式 (4.17) FEAS-023](#feas-023) |
 | 定理 4.1 和推论 4.1 能否用非负罚权实现 | [全局比较 PEN-012](#pen-012) · [零输入 PEN-013](#pen-013) · [零权与证书 PEN-003](#pen-003) |
 | 小正罚权何时足够，如何保留指定初值 | [紧域 PEN-016](#pen-016) · [损失界 PEN-017](#pen-017) · [二阶 PEN-020](#pen-020) · [反例 58、59](Assumptions.md#penalty-58) |
 | 如何计算单条 HOCBF 行的最大裕度 | [输入盒 CON-022](#con-022) · [紧输入 HQP-024](#hqp-024) · [顶点判据 HQP-025](#hqp-025) |
@@ -5927,6 +5931,470 @@ import ILeanSafeAutonomyCBF
 | 数学结论 | 整个指定域与加权交集相交处存在同时满足两种末行的合法输入。 |
 | Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.compatible_linear_penalty_of_margin`](../ILeanSafeAutonomyCBF/Feasibility/SecondOrder.lean#L71) |
 | 适用限制 | 不要求速度有界。一般系统仅有充分性，双积分器的精确阈值见[反例 59](Assumptions.md#penalty-59)。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+## 第 4.2 节引言与第 4.2.1 节 · 一阶可行性保证
+
+<a id="con-024"></a>
+
+### CON-024 · 逐状态无冲突的共同输入判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Common inputs at each state |
+| 来源 | [§4.2.1 · 定义 4.2](Chapter4Coverage.md#slab) |
+| 数学假设 | 给定状态域 X、各状态的允许输入域 D(x) 和约束族 Cᵢ(x)。 |
+| 数学结论 | 无冲突当且仅当每个 x ∈ X 都存在同一个 u ∈ D(x) 满足所有 u ∈ Cᵢ(x)。 |
+| Lean 声明 | [`SafeAutonomyCBF.isConflictFreeOn_iff`](../ILeanSafeAutonomyCBF/Constraints/ConflictFree.lean#L31) |
+| 适用限制 | 输入可随状态变化。结论不保证能选出连续反馈，见[逐状态示例](../Tests/ConflictFree.lean#L19)。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="con-025"></a>
+
+### CON-025 · 非负系数下的最小化顶点
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Lower corner for nonnegative coefficients |
+| 来源 | [§4.2.1 · 式 (4.9)](Chapter4Coverage.md#slab) |
+| 数学假设 | 有限维欧氏空间，线性行 a 的每个坐标系数均非负。 |
+| 数学结论 | 按系数符号构造的最小化顶点恰为下界向量 l。 |
+| Lean 声明 | [`SafeAutonomyCBF.AffineConstraint.minCorner_of_nonneg`](../ILeanSafeAutonomyCBF/Constraints/ConflictFree.lean#L47) |
+| 适用限制 | 零系数也选下界。顶点属于原盒还须 l ≤ h，见 [CON-021](#con-021)。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="con-026"></a>
+
+### CON-026 · 非负系数下的投影区间约束
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Slab for nonnegative coefficients |
+| 来源 | [§4.2.1 · 式 (4.10)](Chapter4Coverage.md#slab) |
+| 数学假设 | 有限维欧氏空间，线性行 a 的各分量非负。 |
+| 数学结论 | 按符号选择两端顶点得到的放宽集等于满足 a(l) ≤ a(u) ≤ a(h) 的输入集。 |
+| Lean 声明 | [`SafeAutonomyCBF.AffineConstraint.boxSlab_of_nonneg`](../ILeanSafeAutonomyCBF/Constraints/ConflictFree.lean#L54) |
+| 适用限制 | 这里只限制线性投影。当 a = 0 时放宽集是整个输入空间。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="con-027"></a>
+
+### CON-027 · 输入盒包含于单行投影的放宽集
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Box inclusion in the projected slab |
+| 来源 | [§4.2.1 · 式 (4.9)–(4.10) 的任意符号推广](Chapter4Coverage.md#slab) |
+| 数学假设 | 有限维欧氏输入盒，线性行系数的符号任意。 |
+| 数学结论 | 每个盒内输入的线性投影均位于按系数符号选择的两个顶点的投影之间。 |
+| Lean 声明 | [`SafeAutonomyCBF.AffineConstraint.euclidean_subset_boxSlab`](../ILeanSafeAutonomyCBF/Constraints/ConflictFree.lean#L60) |
+| 适用限制 | 原盒为空时包含关系仍成立。反向包含一般不成立，见[越界输入](../Tests/ConflictFree.lean#L38)。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="con-028"></a>
+
+### CON-028 · 投影放宽与原输入盒的单行可行性等价
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Single-row feasibility under slab relaxation |
+| 来源 | [§4.2.1 · 引理 4.1 的双向版本](Chapter4Coverage.md#slab) |
+| 数学假设 | 有限维欧氏输入盒满足 l ≤ h，按同一仿射行的线性部分构造放宽集。 |
+| 数学结论 | 该行与放宽集有公共输入当且仅当它与原盒有公共输入。由放宽集返回原盒时可选最小化顶点。 |
+| Lean 声明 | [`SafeAutonomyCBF.AffineConstraint.boxSlab_feasible_iff`](../ILeanSafeAutonomyCBF/Constraints/ConflictFree.lean#L88) |
+| 适用限制 | 保留的是单行可行性。放宽后的具体输入可能越界，换到顶点时其他硬约束须重新核对。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="con-029"></a>
+
+### CON-029 · 含零区间的最大对称内区间
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Largest centered subinterval |
+| 来源 | [§4.2.1 · 式 (4.19)–(4.20)](Chapter4Coverage.md#sign) |
+| 数学假设 | 标量上下界满足 l ≤ 0 ≤ h。 |
+| 数学结论 | 半径 r = min(−l, h) 非负，区间 [−r,r] 包含于 [l,h]，任何以零为中心的内区间半径均不超过 r。 |
+| Lean 声明 | [`SafeAutonomyCBF.InputBox.symmetricRadius_spec`](../ILeanSafeAutonomyCBF/Constraints/SymmetricBox.lean#L30) |
+| 适用限制 | 一端为零时只保留零输入。原区间不含零时不适用。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="con-030"></a>
+
+### CON-030 · 逐分量对称化后的输入盒包含关系
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Inclusion of the inner symmetric box |
+| 来源 | [§4.2.1 · 式 (4.19)–(4.20) 的向量形式](Chapter4Coverage.md#sign) |
+| 数学假设 | 有限维欧氏输入盒逐坐标含零，分别取 rᵢ = min(−lᵢ, hᵢ)。 |
+| 数学结论 | 各坐标限制在 [−rᵢ,rᵢ] 内的输入均属于原盒。 |
+| Lean 声明 | [`SafeAutonomyCBF.InputBox.euclidean_symmetric_subset`](../ILeanSafeAutonomyCBF/Constraints/SymmetricBox.lean#L45) |
+| 适用限制 | 缩小后的盒可能丢失原可行输入，见[严格包含示例](../Tests/ConflictFree.lean#L62)。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="con-031"></a>
+
+### CON-031 · 任意符号下单个输入分量的投影界
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Projected bounds for either coefficient sign |
+| 来源 | [§4.2.1 · 式 (4.18)、(4.21) 的任意符号推广](Chapter4Coverage.md#sign) |
+| 数学假设 | 实系数 a 任意，标量输入 u ∈ [−r,r]。 |
+| 数学结论 | 投影 −au 落在以零为中心、半径为 $\lvert a\rvert r$ 的闭区间内。 |
+| Lean 声明 | [`SafeAutonomyCBF.InputBox.neg_mul_mem_symmetric`](../ILeanSafeAutonomyCBF/Constraints/SymmetricBox.lean#L53) |
+| 适用限制 | 系数为零时投影恒为零。对状态变化的系数只给逐点界。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="con-032"></a>
+
+### CON-032 · 非正系数下内区间的投影包含关系
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Projected interval inclusion for a nonpositive coefficient |
+| 来源 | [§4.2.1 · 式 (4.18)–(4.21)](Chapter4Coverage.md#sign) |
+| 数学假设 | l ≤ 0 ≤ h，a ≤ 0，取 r = min(−l, h)。 |
+| 数学结论 | 内区间的投影 [ar,−ar] 包含于原投影 [−al,−ah]。 |
+| Lean 声明 | [`SafeAutonomyCBF.InputBox.symmetric_projection_subset`](../ILeanSafeAutonomyCBF/Constraints/SymmetricBox.lean#L61) |
+| 适用限制 | a = 0 时两区间都退化为单点。正系数下须调换投影端点的次序。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="con-033"></a>
+
+### CON-033 · 对称盒上的精确最大裕度
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Exact affine margin on a symmetric box |
+| 来源 | [§4.2.1 · 式 (4.18)–(4.21) 的裕度推论](Chapter4Coverage.md#sign) |
+| 数学假设 | 有限维欧氏输入盒 [−r,r] 逐分量半径非负，仿射行为 a(u) ≤ d。 |
+| 数学结论 | 最大裕度恰为 $d+\sum_i\lvert a_i\rvert r_i$，其中 $a_i$ 是线性部分在第 i 个标准基向量上的值。 |
+| Lean 声明 | [`SafeAutonomyCBF.AffineConstraint.margin_symmetric`](../ILeanSafeAutonomyCBF/Constraints/SymmetricBox.lean#L75) |
+| 适用限制 | 等式逐状态成立。系数变号时裕度可能不可微，见[反例 63](Assumptions.md#symmetric-63)。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-001"></a>
+
+### FEAS-001 · 由保持性和后继存在性推出一步可行
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | One-step feasibility from a preserved level |
+| 来源 | [§4.2 · 定义 4.1](Chapter4Coverage.md#successor) |
+| 数学假设 | 域内非负水平蕴含原问题可行。合格状态至少有一个后继，每个允许后继均保持域和非负水平。 |
+| 数学结论 | 规定转移关系下，当前可行且水平非负时，每个允许后继均可行。 |
+| Lean 声明 | [`SafeAutonomyCBF.isFeasibilityConstraintOn_of_preserved`](../ILeanSafeAutonomyCBF/Feasibility/Recursive.lean#L30) |
+| 适用限制 | 须指定允许的控制选择与后继，不能用空转移关系充当证明。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-002"></a>
+
+### FEAS-002 · 允许转移链上的逐步可行性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Feasibility along permitted transitions |
+| 来源 | [§4.2 · 定义 4.1 的迭代](Chapter4Coverage.md#successor) |
+| 数学假设 | 一步可行性成立，转移保持域和非负水平，给定符合关系的状态序列与合格初值。 |
+| 数学结论 | 每个自然数下标的状态均在域内、原问题可行且水平非负。 |
+| Lean 声明 | [`SafeAutonomyCBF.IsFeasibilityConstraintOn.along`](../ILeanSafeAutonomyCBF/Feasibility/Recursive.lean#L41) |
+| 适用限制 | 没有从一步定义推断增广问题自动可行，也不涉及采样时刻发散。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-003"></a>
+
+### FEAS-003 · 有证书的保持段终点仍满足水平约束
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Endpoint of a certified hold |
+| 来源 | [§4.2 · 定义 4.1 的保持段条件](Chapter4Coverage.md#successor) |
+| 数学假设 | 合法常值输入的正时长解在域内，整段满足辅助行，初始水平非负，水平函数连续可微，辅助增益在负半轴非正。 |
+| 数学结论 | 终点仍在域内且水平非负。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.HasCertifiedHold.endpoint`](../ILeanSafeAutonomyCBF/Feasibility/Recursive.lean#L67) |
+| 适用限制 | 仅在采样点验证辅助行不足以应用此结论。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-004"></a>
+
+### FEAS-004 · 原 CBF 行在输入盒与投影条带上的等价可行性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Equivalent feasibility of a CBF row on a box and its slab |
+| 来源 | [§4.2.1 · 引理 4.1](Chapter4Coverage.md#slab) |
+| 数学假设 | 有限维欧氏输入，输入集恰为逐分量下界不超过上界的盒。 |
+| 数学结论 | 给定状态时，合法安全输入存在当且仅当 CBF 半空间与投影条带相交。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.safeInputs_nonempty_iff_slab`](../ILeanSafeAutonomyCBF/Feasibility/Invariant.lean#L32) |
+| 适用限制 | 针对单行。不能把条带中的任意见证直接作为执行输入。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-005"></a>
+
+### FEAS-005 · 非正控制系数下的统一最优顶点
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | A common maximizing corner for nonpositive coefficients |
+| 来源 | [§4.2.1 · 式 (4.9)–(4.12)](Chapter4Coverage.md#barrier) |
+| 数学假设 | 欧氏输入盒非空，在域内每个标准基方向的控制 Lie 导数非正。 |
+| 数学结论 | 整个状态域都可选输入下界向量最大化控制项。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.isFeasibilityCorner_of_nonpos`](../ILeanSafeAutonomyCBF/Feasibility/Invariant.lean#L42) |
+| 适用限制 | 系数变号时须另证统一顶点或采用逐点支持值。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-006"></a>
+
+### FEAS-006 · 可行性障碍的精确水平判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Exact feasibility test at an extremizing input |
+| 来源 | [§4.2.1 · 式 (4.11)–(4.12)](Chapter4Coverage.md#barrier) |
+| 数学假设 | 同一合法输入在域内处处最大化原行控制项，当前状态在域内。 |
+| 数学结论 | 存在满足原行及输入界的输入当且仅当可行性障碍值非负。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.IsFeasibilityCorner.feasible_iff`](../ILeanSafeAutonomyCBF/Feasibility/Barrier.lean#L53) |
+| 适用限制 | 这是单个状态的判据，不保证沿解保持。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-007"></a>
+
+### FEAS-007 · 由原行和非负残差推出辅助行
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | The original row and nonnegative residual imply the auxiliary row |
+| 来源 | [§4.2.1 · 式 (4.14)–(4.15)](Chapter4Coverage.md#candidate) |
+| 数学假设 | 同一状态和输入下，原行与精确残差都非负。 |
+| 数学结论 | 可行性障碍对应的 CBF 行非负。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.cbfValue_feasibilityBarrier_nonneg`](../ILeanSafeAutonomyCBF/Feasibility/Barrier.lean#L61) |
+| 适用限制 | 输入界须另行验证，两个不同输入的见证不够。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-008"></a>
+
+### FEAS-008 · 残差直接依赖输入的充要条件
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Criterion for direct control dependence |
+| 来源 | [§4.2.1 · 定义 4.3](Chapter4Coverage.md#candidate) |
+| 数学假设 | 固定状态、原行、顶点及两级增益。 |
+| 数学结论 | 存在两个输入使残差不同，当且仅当可行性障碍与原障碍的控制线性映射不相等。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.feasibilityResidual_direct_iff`](../ILeanSafeAutonomyCBF/Feasibility/Barrier.lean#L68) |
+| 适用限制 | 输入在环境空间中取值。映射相等后仍须独立验证状态函数的一阶相对阶。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-009"></a>
+
+### FEAS-009 · 一般线性增益下的精确残差展开
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Residual expansion for an arbitrary linear gain |
+| 来源 | [§4.2.1 · 定义 4.3 后的展开](Chapter4Coverage.md#candidate) |
+| 数学假设 | 原增益为 k 倍恒等函数，原输出、漂移 Lie 导数和固定输入的控制项在该点可微。 |
+| 数学结论 | 展开得到二阶项、固定控制项的导数、(k−1) 倍原输出变化率及 αf(bF)−kb。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.feasibilityResidual_linear`](../ILeanSafeAutonomyCBF/Feasibility/Barrier.lean#L87) |
+| 适用限制 | 原书简式在单位斜率下成立，一般斜率有额外项。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-010"></a>
+
+### FEAS-010 · 沿解保持原安全输入集非空
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Preservation of nonempty safe inputs along a solution |
+| 来源 | [§4.2.1 · 定理 4.2](Chapter4Coverage.md#barrier) |
+| 数学假设 | 存在统一顶点，闭区间解留域，初始原行可行，bF 连续可微，辅助增益在负半轴非正，实际控制整段满足辅助行。 |
+| 数学结论 | 整段每个状态都有满足输入界及原行的输入。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.safeInputs_nonempty_on_of_feasibilityBarrier`](../ILeanSafeAutonomyCBF/Feasibility/Invariant.lean#L67) |
+| 适用限制 | 结论中的输入可以不同于当前控制，未证明实际控制满足原行。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-011"></a>
+
+### FEAS-011 · 原行与直接残差保持可行性水平
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Preserving the feasibility level via a direct residual |
+| 来源 | [§4.2.1 · 式 (4.15)](Chapter4Coverage.md#candidate) |
+| 数学假设 | 统一顶点、域内闭区间解、初始原行可行、bF 连续可微和负半轴增益符号成立。实际控制整段满足原行及残差行。 |
+| 数学结论 | 整段可行性障碍值非负。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.feasible_on_of_residual`](../ILeanSafeAutonomyCBF/Feasibility/Invariant.lean#L84) |
+| 适用限制 | 不从原行与残差行分别可行推出二者有共同输入。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-012"></a>
+
+### FEAS-012 · 正比例控制行的共同输入
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | A common input for positively proportional rows |
+| 来源 | [§4.2.1 · 定理 4.3 的几何步骤](Chapter4Coverage.md#candidate) |
+| 数学假设 | 第一行有合法输入，零是第二行的合法输入，第二个控制线性映射是第一个的严格正倍数。 |
+| 数学结论 | 存在同时满足两行的合法输入。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.safeInputs_inter_of_parallel`](../ILeanSafeAutonomyCBF/Feasibility/Candidate.lean#L32) |
+| 适用限制 | 共同见证可以依赖状态，未证明所有满足第二行的输入都满足第一行。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-013"></a>
+
+### FEAS-013 · 由状态残差证书取得候选性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | A certified state residual is a candidate |
+| 来源 | [§4.2.1 · 定义 4.3](Chapter4Coverage.md#candidate) |
+| 数学假设 | 满足状态型候选条件，特别是残差恒等式和一阶相对阶。 |
+| 数学结论 | 将状态函数视为忽略控制参数的函数后满足候选定义。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.CandidateConditions.candidate`](../ILeanSafeAutonomyCBF/Feasibility/Candidate.lean#L60) |
+| 适用限制 | 该结构还携带定理 4.3 的条件，候选性本身不要求这些附加条件。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-014"></a>
+
+### FEAS-014 · 两级非负水平下三行有共同输入
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | One admissible input satisfies all three rows |
+| 来源 | [§4.2.1 · 定理 4.3](Chapter4Coverage.md#candidate) |
+| 数学假设 | 状态型候选条件、固定顶点、当前状态在域内，bF 与候选值均非负，候选增益在非负半轴为 K 类。 |
+| 数学结论 | 同一个合法输入满足原行、候选行与可行性障碍行。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.CandidateConditions.common_input`](../ILeanSafeAutonomyCBF/Feasibility/Candidate.lean#L70) |
+| 适用限制 | 需要两个水平条件，结论是逐点存在。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-015"></a>
+
+### FEAS-015 · 沿共同控制保持两个非负水平
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Both levels persist under joint enforcement |
+| 来源 | [§4.2.1 · 定理 4.3](Chapter4Coverage.md#candidate) |
+| 数学假设 | 域内解，状态型候选条件及统一顶点，初始原行可行且候选值非负。两输出连续可微，两增益在负半轴非正。控制全程满足输入界、原行和候选行。 |
+| 数学结论 | 沿该解候选值及可行性障碍值保持非负。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.CandidateConditions.preserve`](../ILeanSafeAutonomyCBF/Feasibility/Candidate.lean#L89) |
+| 适用限制 | 须验证实际共同控制，单独执行候选行会失败。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-016"></a>
+
+### FEAS-016 · 固定顶点控制同时实现三行
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Constructive simultaneous enforcement at a fixed corner |
+| 来源 | [§4.2.1 · 定理 4.3 的构造性修正](Chapter4Coverage.md#candidate) |
+| 数学假设 | 状态型候选条件及统一顶点，该常值控制的解存在且留域，两个初值非负，bF 域内可微，辅助增益在负半轴非正，候选增益在非负半轴为 K 类。 |
+| 数学结论 | 沿解候选值非负，顶点本身全程合法且满足原行、候选行和可行性障碍行。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.CandidateConditions.corner_solution`](../ILeanSafeAutonomyCBF/Feasibility/Candidate.lean#L126) |
+| 适用限制 | 证明特定控制器可行。对任意候选行控制器及轨迹全局存在性没有承诺。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-017"></a>
+
+### FEAS-017 · 直接残差行的成员判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Membership in the direct residual row |
+| 来源 | [§4.2.1 · 式 (4.15)](Chapter4Coverage.md#augmented) |
+| 数学假设 | 给定原 CBF 数据、固定输入、辅助增益和当前状态。 |
+| 数学结论 | 输入属于残差仿射行当且仅当式 (4.14) 的精确残差非负。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.mem_residualRow_iff`](../ILeanSafeAutonomyCBF/Synthesis/FeasibilityQP.lean#L36) |
+| 适用限制 | 行本身不含物理输入界。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-018"></a>
+
+### FEAS-018 · 增广点问题可行的充要条件
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Feasibility of an augmented point problem |
+| 来源 | [§4.2.1 · 式 (4.17) 的逐点约束](Chapter4Coverage.md#augmented) |
+| 数学假设 | 给定点问题和一条额外硬行，CLF 松弛量可自由取实数。 |
+| 数学结论 | 增广问题可行当且仅当原安全输入集与额外硬行有公共元素。 |
+| Lean 声明 | [`SafeAutonomyCBF.OCP.CBFData.pointwiseWithRow_isFeasible_iff`](../ILeanSafeAutonomyCBF/Synthesis/FeasibilityQP.lean#L58) |
+| 适用限制 | 不要求目标取到最小值，不能从逐点存在性推得整段控制。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-019"></a>
+
+### FEAS-019 · 增广轨迹问题的松弛消去
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Slack elimination on an augmented trajectory |
+| 来源 | [§4.2.1 · 式 (4.17)](Chapter4Coverage.md#augmented) |
+| 数学假设 | 固定状态轨迹、输入轨迹和附加仿射行。 |
+| 数学结论 | 存在可行松弛函数当且仅当轨迹符合原动力学、初值和输入界且全程执行共同硬约束。 |
+| Lean 声明 | [`SafeAutonomyCBF.OCP.CBFData.exists_slack_withRow_iff`](../ILeanSafeAutonomyCBF/Synthesis/FeasibilityQP.lean#L75) |
+| 适用限制 | 仅消去自由松弛，不涉及代价可积性或最优性。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-020"></a>
+
+### FEAS-020 · 由保持段证书推出下一次 QP 可行
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Successor QP feasibility from certified holds |
+| 来源 | [§4.2 · 定义 4.1 与式 (4.13)](Chapter4Coverage.md#successor) |
+| 数学假设 | 统一顶点、连续可微的可行性障碍和负半轴非正增益。域内每个可行状态至少有一个允许后继，所有允许转移均有整段证书。 |
+| 数学结论 | 可行性障碍在该转移关系下满足定义 4.1。 |
+| Lean 声明 | [`SafeAutonomyCBF.OCP.CBFData.isFeasibilityConstraintOn_of_holds`](../ILeanSafeAutonomyCBF/Synthesis/FeasibilityQP.lean#L89) |
+| 适用限制 | 结论针对原点问题。用优化器定义转移时，须检查其实际保持段。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-021"></a>
+
+### FEAS-021 · 沿解保证增广点问题可行
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Augmented pointwise feasibility along a solution |
+| 来源 | [§4.2.1 · 定理 4.2 的增广逐点版本](Chapter4Coverage.md#barrier) |
+| 数学假设 | 统一顶点、域内解、初始点问题可行、bF 连续可微、负半轴增益符号和实际辅助行成立。域内原行可行时可兼容附加行。 |
+| 数学结论 | 每一时刻的增广点问题有可行决策。 |
+| Lean 声明 | [`SafeAutonomyCBF.OCP.CBFData.pointwiseWithRow_on_of_feasibilityBarrier`](../ILeanSafeAutonomyCBF/Synthesis/FeasibilityQP.lean#L105) |
+| 适用限制 | 用于原书时附加行取式 (4.13)。兼容性须对同一输入验证。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-022"></a>
+
+### FEAS-022 · 共同反馈给出有限时域可行轨迹
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Finite-horizon feasibility from common feedback |
+| 来源 | [§4.2.1 · 定理 4.2 的轨迹版本](Chapter4Coverage.md#barrier) |
+| 数学假设 | 辅助障碍有 CBF 证书且初值在其安全集内，局部 Lipschitz 反馈在该集合同时满足两行及输入界，闭环前向完备。 |
+| 数学结论 | 存在满足式 (2.20) 的状态、输入和松弛轨迹。 |
+| Lean 声明 | [`SafeAutonomyCBF.OCP.CBFData.isFeasible_of_common_feedback`](../ILeanSafeAutonomyCBF/Synthesis/FeasibilityQP.lean#L123) |
+| 适用限制 | 反馈和解的存在条件须独立核查，不声称取得最优值。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-023"></a>
+
+### FEAS-023 · 状态候选给出增广问题的可行控制
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | A state candidate realizes the augmented trajectory constraints |
+| 来源 | [§4.2.1 · 定理 4.3 与式 (4.17)](Chapter4Coverage.md#augmented) |
+| 数学假设 | 满足固定顶点构造的候选、可微性、增益及两个初值条件，给定从指定初值出发且全程留域的顶点控制解。 |
+| 数学结论 | 存在松弛轨迹，使该解和常值输入同时满足式 (2.20) 与式 (4.16)。 |
+| Lean 声明 | [`SafeAutonomyCBF.OCP.CBFData.exists_slack_of_candidate`](../ILeanSafeAutonomyCBF/Synthesis/FeasibilityQP.lean#L139) |
+| 适用限制 | 只证明该控制可行，不推出其最优性或任意候选控制均可行。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
 <a id="maintenance"></a>
