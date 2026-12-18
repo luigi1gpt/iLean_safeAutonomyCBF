@@ -8,7 +8,9 @@ public import ILeanSafeAutonomyCBF.Constraints.ScalarBounds
 public import ILeanSafeAutonomyCBF.Constraints.SymmetricBox
 public import ILeanSafeAutonomyCBF.Dynamics.GlobalExistence
 public import ILeanSafeAutonomyCBF.Dynamics.RelativeDegree
+public import ILeanSafeAutonomyCBF.Feasibility.CandidateDomain
 public import ILeanSafeAutonomyCBF.Feasibility.Comparison
+public import ILeanSafeAutonomyCBF.Feasibility.LowerBound
 public import ILeanSafeAutonomyCBF.Feasibility.Positive
 public import ILeanSafeAutonomyCBF.Feasibility.SecondOrder
 public import ILeanSafeAutonomyCBF.HOCBF.AlongSolution
@@ -31,9 +33,12 @@ public import ILeanSafeAutonomyCBF.OptimalControl.PiecewiseCost
 public import ILeanSafeAutonomyCBF.Optimization.RelaxedInterval
 public import ILeanSafeAutonomyCBF.Optimization.ScalarInterval
 public import ILeanSafeAutonomyCBF.Synthesis.CBFQP
+public import ILeanSafeAutonomyCBF.Synthesis.DirectResidual
 public import ILeanSafeAutonomyCBF.Synthesis.FeasibilityQP
 public import ILeanSafeAutonomyCBF.Synthesis.FeedbackTracking
 public import ILeanSafeAutonomyCBF.Synthesis.HeldCBF
+public import ILeanSafeAutonomyCBF.Synthesis.HeldEndpoint
+public import ILeanSafeAutonomyCBF.Synthesis.HeldFeasibility
 public import ILeanSafeAutonomyCBF.Synthesis.HeldProjection
 public import ILeanSafeAutonomyCBF.Synthesis.HeldSafety
 public import ILeanSafeAutonomyCBF.Synthesis.HighOrderFeasibility

@@ -8,10 +8,15 @@
 
 **按第 3 章原书编号反查**　[公式](Chapter3Coverage.md#formulas) · [定义](Chapter3Coverage.md#definitions) · [三条定理](Chapter3Coverage.md#theorems) · [式 (3.19) 的量词](Chapter3Coverage.md#quantifiers) · [例与注记](Chapter3Coverage.md#examples) · [无编号主张](Chapter3Coverage.md#applications) · [图示](Chapter3Coverage.md#figures) · [反例](Chapter3Coverage.md#limits)。相关条目的“来源”栏可直接返回对应行。
 
-**第 4 章开发中**　以 `v0.3.0` 为基线，[第 4.1 节](Chapter4Coverage.md#penalty)新增 28 条，[第 4.2 节引言和第 4.2.1 节](Chapter4Coverage.md#first-order)新增 33 条，[第 4.2.2 节一般理论](Chapter4Coverage.md#high-order)新增 30 条，[例 4.4](Chapter4Coverage.md#acc-example44)新增 5 条，[第 4.3 节](Chapter4Coverage.md#acc-optimum)新增 5 条，[第 4 章 P1-01](Chapter4Remediation.md#p1-01)新增 4 条，[P1-02](Chapter4Remediation.md#p1-02)新增 4 条，[P1-03](Chapter4Remediation.md#p1-03)新增 1 条，当前工作树共 492 条。下列新增编号尚未收入正式标签。
+**第 4 章开发中**　以 `v0.3.0` 为基线，[第 4.1 节](Chapter4Coverage.md#penalty)新增 28 条，[第 4.2 节引言和第 4.2.1 节](Chapter4Coverage.md#first-order)新增 33 条，[第 4.2.2 节一般理论](Chapter4Coverage.md#high-order)新增 30 条，[例 4.4](Chapter4Coverage.md#acc-example44)新增 5 条，[第 4.3 节](Chapter4Coverage.md#acc-optimum)新增 5 条，[第 4 章 P1-01](Chapter4Remediation.md#p1-01)新增 4 条，[P1-02](Chapter4Remediation.md#p1-02)新增 4 条，[P1-03](Chapter4Remediation.md#p1-03)新增 1 条，[P2-01](Chapter4Remediation.md#p2-01)新增 15 条，[P2-02](Chapter4Remediation.md#p2-02)新增 9 条，[P2-03](Chapter4Remediation.md#p2-03)新增 12 条，[P2-04](Chapter4Remediation.md#p2-04)新增 11 条，[P2-05](Chapter4Remediation.md#p2-05)新增 10 条，当前工作树共 549 条。下列新增编号尚未收入正式标签。
 
 | 想证明什么 | 选用哪条结果 |
 | --- | --- |
+| 式 (4.27) 的直接约束何时缩小可行域 | [严格保守 FEAS-107](#feas-107) · [控制区间 FEAS-108](#feas-108) · [非空 FEAS-109](#feas-109) · [逐点 FEAS-111](#feas-111) · [整段 FEAS-112](#feas-112) · [反例 76](Assumptions.md#direct-residual-76) |
+| 只检查切换前的控制，终点是否还有可行输入 | [左极限 CBF-012](#cbf-012) · [比较 CBF-013](#cbf-013) · [高阶见证 FEAS-099](#feas-099) · [行值 FEAS-101](#feas-101) · [候选 FEAS-104](#feas-104) · [实际保持 SD-034](#sd-034) · [反例 75](Assumptions.md#endpoint-switch-75) |
+| 怎样确认端点证书对应实际保持段 | [常输入唯一性 DYN-024](#dyn-024) · [沿段 FEAS-091](#feas-091) · [忘掉执行数据 FEAS-095](#feas-095) · [恢复条件 FEAS-097](#feas-097) · [拼接 SD-032](#sd-032) · [反例 74](Assumptions.md#rotation-hold-74) |
+| 系数变号时怎样保持可行性 | [合法见证 FEAS-082](#feas-082) · [精确裕度 FEAS-085](#feas-085) · [逐点判据 FEAS-087](#feas-087) · [一阶 FEAS-089](#feas-089) · [高阶 FEAS-090](#feas-090) · [反例 63](Assumptions.md#symmetric-63) · [初值反例 73](Assumptions.md#lower-initial-73) |
+| 域内同值能否替换候选函数 | [空域 FEAS-067](#feas-067) · [局部分支 FEAS-070](#feas-070) · [行相等判据 FEAS-074](#feas-074) · [边界 FEAS-078](#feas-078) · [切向 FEAS-079](#feas-079) · [延拓替换 FEAS-081](#feas-081) · [反例 72](Assumptions.md#candidate-extension-72) |
 | 如何把逐次最优决策接成完整执行 | [采样执行构造 SD-029](#sd-029) · [五组 ACC 增益](Chapter4Coverage.md#optimal-holds) · [反例 71](Assumptions.md#hold-conservative-71) |
 | 每个状态都有共同输入，能否保证整段可行 | [删行 FEAS-063](#feas-063) · [存在性 FEAS-064](#feas-064) · [冗余行 FEAS-065](#feas-065) · [共同反馈 FEAS-066](#feas-066) · [反例 70](Assumptions.md#candidate-escape-70) |
 | 代数残差何时等于实际轨迹上两条障碍行的裕度差 | [证书 FEAS-059](#feas-059) · [沿解 FEAS-060](#feas-060) · [安全 FEAS-061](#feas-061) · [残差行 FEAS-062](#feas-062) · [反例 69](Assumptions.md#candidate-kink-69) |
@@ -6290,7 +6295,7 @@ import ILeanSafeAutonomyCBF
 | 数学假设 | 域内解，状态型候选条件及统一顶点，初始原行可行且候选值非负。两输出连续可微，两增益在负半轴非正。控制全程满足输入界、原行和候选行。 |
 | 数学结论 | 沿该解候选值及可行性障碍值保持非负。 |
 | Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.CandidateConditions.preserve`](../ILeanSafeAutonomyCBF/Feasibility/Candidate.lean#L89) |
-| 适用限制 | 须验证实际共同控制，单独执行候选行会失败。 |
+| 适用限制 | 须验证实际共同控制，单独执行候选行会失败。余量可直接由原行成员关系推出。只知道行值时见 [FEAS-103](#feas-103)。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
 <a id="feas-016"></a>
@@ -6586,7 +6591,7 @@ import ILeanSafeAutonomyCBF
 | 数学假设 | 具备统一最优顶点和域内闭区间解，初始高阶末行可行，可行性障碍连续可微，辅助增益在负半轴非正。实际输入全程合法并同时使原末行值与残差非负。 |
 | 数学结论 | 可行性障碍值沿解全程非负。 |
 | Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.highBarrier_on_of_residual`](../ILeanSafeAutonomyCBF/Feasibility/HighOrderControl.lean#L45) |
-| 适用限制 | 允许残差直接依赖输入，也无需预设可行性障碍有一阶相对阶。 |
+| 适用限制 | 允许残差直接依赖输入，也无需预设可行性障碍有一阶相对阶。全程合法且通过末行已足以逐点推出余量非负。比较证明可用 [FEAS-101](#feas-101)，只知切换前合法可行时见 [FEAS-099](#feas-099)。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
 <a id="feas-037"></a>
@@ -6628,7 +6633,7 @@ import ILeanSafeAutonomyCBF
 | 数学假设 | 满足状态型候选条件，存在统一最优顶点和域内闭区间解。初始末行可行且候选值非负，两函数连续可微，两增益在负半轴非正。实际输入全程合法并满足原高阶末行和候选行。 |
 | 数学结论 | 沿解候选值和高阶可行性障碍值均保持非负。 |
 | Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.CandidateConditions.high_preserve`](../ILeanSafeAutonomyCBF/Feasibility/HighOrderControl.lean#L87) |
-| 适用限制 | 适用于实际满足两行的控制器。单独执行候选行不足以引用此定理。 |
+| 适用限制 | 适用于实际满足两行的控制器。单独执行候选行不足以引用此定理。余量分量由成员关系直接给出。分开比较两水平见 [FEAS-104](#feas-104)。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
 <a id="feas-040"></a>
@@ -7099,6 +7104,804 @@ import ILeanSafeAutonomyCBF
 | 数学结论 | 存在从指定初态出发、相邻段端点相接的保持执行。每一采样点都在域内，所选决策满足该点的选取关系。 |
 | Lean 声明 | [`SafeAutonomyCBF.SampledData.exists_heldExecution_of_step`](../ILeanSafeAutonomyCBF/SampledData/IntervalSafety.lean#L156) |
 | 适用限制 | 只保证至少一条执行。任意执行的安全性、段内留域和时钟覆盖须另证。见[独立下游](../integration/Downstream/IntegralDemo/Held.lean#L145)。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-067"></a>
+
+### FEAS-067 · 空域上的原判据与局部判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Empty domain for the original and local candidate tests |
+| 来源 | [第 4 章 P2-01](Chapter4Coverage.md#candidate-domain) · 定义 4.3 |
+| 数学假设 | 状态域为空，系统、函数和输入参数任意。 |
+| 数学结论 | 原代数候选条件成立，局部候选条件不成立。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.candidate_empty`](../ILeanSafeAutonomyCBF/Feasibility/CandidateDomain.lean#L44) |
+| 适用限制 | 原直接分支只是在空域上自动成立，不能从中提取状态或不同输入。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-068"></a>
+
+### FEAS-068 · 从指定延拓恢复全空间纯状态表示
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | State representative from a chosen extension |
+| 来源 | [第 4 章 P2-01](Chapter4Coverage.md#candidate-domain) · 定义 4.3 |
+| 数学假设 | 输入表达式在域内由指定一阶状态延拓表示，并与残差一致。 |
+| 数学结论 | 忽略输入并取该状态函数，在原接口下取得候选资格。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.IsStateCandidateOn.candidate`](../ILeanSafeAutonomyCBF/Feasibility/CandidateDomain.lean#L50) |
+| 适用限制 | 结论适用于重选的代表元，原表达式在域外可以依赖输入。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-069"></a>
+
+### FEAS-069 · 指定状态延拓给出局部候选资格
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Local membership from a state extension |
+| 来源 | [第 4 章 P2-01](Chapter4Coverage.md#candidate-domain) · 定义 4.3 |
+| 数学假设 | 给定 `IsStateCandidateOn` 证书。 |
+| 数学结论 | 输入表达式具有局部候选资格。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.IsStateCandidateOn.localCandidate`](../ILeanSafeAutonomyCBF/Feasibility/CandidateDomain.lean#L55) |
+| 适用限制 | 忘掉具体延拓后，局部资格本身不能指定式 (4.16) 的行。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-070"></a>
+
+### FEAS-070 · 局部候选的两个分支
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Direct or state branch of the local candidate test |
+| 来源 | [第 4 章 P2-01](Chapter4Coverage.md#candidate-domain) · 定义 4.3 与式 (4.14) |
+| 数学假设 | 给定系统、残差数据、工作域及输入表达式。 |
+| 数学结论 | 局部资格等价于非空域上逐点满足残差恒等式且直接依赖输入，或存在满足要求的一阶状态延拓。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.isLocalCandidateOn_iff`](../ILeanSafeAutonomyCBF/Feasibility/CandidateDomain.lean#L61) |
+| 适用限制 | 直接分支量化环境输入，不要求见证输入合法。这里的局部性只涉及域内取值。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-071"></a>
+
+### FEAS-071 · 局部候选资格对域内同值的保持
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Local candidate under equality on the domain |
+| 来源 | [第 4 章 P2-01](Chapter4Coverage.md#candidate-domain) · 式 (4.14) |
+| 数学假设 | 原表达式具有局部资格，两表达式在域内对所有输入同值。 |
+| 数学结论 | 更换表达式后仍具局部资格。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.IsLocalCandidateOn.congr`](../ILeanSafeAutonomyCBF/Feasibility/CandidateDomain.lean#L76) |
+| 适用限制 | 不推出任意两种延拓给出相同的 Lie 导数。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-072"></a>
+
+### FEAS-072 · 局部候选限制到非空子域
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Restriction of a local candidate to a nonempty subset |
+| 来源 | [第 4 章 P2-01](Chapter4Coverage.md#candidate-domain) · 定义 4.3 |
+| 数学假设 | 已有局部资格，给定非空子集。 |
+| 数学结论 | 同一输入表达式在该子集上保留局部资格。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.IsLocalCandidateOn.mono`](../ILeanSafeAutonomyCBF/Feasibility/CandidateDomain.lean#L82) |
+| 适用限制 | 不能删去非空条件，亦不保证扩大定义域后仍成立。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-073"></a>
+
+### FEAS-073 · 从定理 4.3 的条件取得指定延拓证书
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | State extension from the hypotheses of Theorem 4.3 |
+| 来源 | [第 4 章 P2-01](Chapter4Coverage.md#candidate-domain) · 定理 4.3 |
+| 数学假设 | 给定 `CandidateConditions`，输入表达式在工作域内与相应状态函数一致。 |
+| 数学结论 | 以该函数为指定延拓得到 `IsStateCandidateOn`。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.CandidateConditions.stateCandidateOn`](../ILeanSafeAutonomyCBF/Feasibility/CandidateDomain.lean#L91) |
+| 适用限制 | 使用证书中的一阶相对阶，不能从残差的值独立推断。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-074"></a>
+
+### FEAS-074 · 候选仿射行完全相等的充要条件
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Characterization of equality of affine candidate rows |
+| 来源 | [第 4 章 P2-01](Chapter4Coverage.md#candidate-domain) · 式 (4.16) |
+| 数学假设 | 两状态函数在指定点取值相同，采用相同增益。 |
+| 数学结论 | 两条仿射行完全相等当且仅当漂移 Lie 导数和输入 Lie 导数分别相等。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.sameCandidateRowAt_iff_cbfRow_eq`](../ILeanSafeAutonomyCBF/Feasibility/CandidateDomain.lean#L103) |
+| 适用限制 | 比较给定系数与右端。仅由半空间相等或与输入盒相交后相等，不能反推系数相等。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-075"></a>
+
+### FEAS-075 · 候选行相同保持物理可行输入集
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Equality of admissible inputs for matching candidate rows |
+| 来源 | [第 4 章 P2-01](Chapter4Coverage.md#candidate-domain) · 式 (4.16) |
+| 数学假设 | 两函数在同一点的取值与两项 Lie 导数分别相同。 |
+| 数学结论 | 任意共同增益下，两行与同一物理输入集相交后的集合相同。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.SameCandidateRowAt.safeInputs`](../ILeanSafeAutonomyCBF/Feasibility/CandidateDomain.lean#L115) |
+| 适用限制 | 集合相同不保证集合非空。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-076"></a>
+
+### FEAS-076 · 邻域一致时的候选行一致性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Candidate rows from equality in a neighborhood |
+| 来源 | [第 4 章 P2-01](Chapter4Coverage.md#candidate-domain) · 式 (4.16) |
+| 数学假设 | 两函数在指定点的某个环境邻域内相等。 |
+| 数学结论 | 函数值、漂移项和输入项在该点相同。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.sameCandidateRowAt_of_eventuallyEq`](../ILeanSafeAutonomyCBF/Feasibility/CandidateDomain.lean#L121) |
+| 适用限制 | 代数相等不自动给出经典可微性。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-077"></a>
+
+### FEAS-077 · 开域上同值的候选行一致性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Candidate rows from agreement on an open set |
+| 来源 | [第 4 章 P2-01](Chapter4Coverage.md#candidate-domain) · 式 (4.16) |
+| 数学假设 | 两函数在开集上相等，指定点在该开集内。 |
+| 数学结论 | 该点的函数值和两项 Lie 导数分别一致。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.sameCandidateRowAt_of_isOpen`](../ILeanSafeAutonomyCBF/Feasibility/CandidateDomain.lean#L127) |
+| 适用限制 | 不直接适用于仅在闭包中的点，未证明全空间表示相等。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-078"></a>
+
+### FEAS-078 · 唯一微分点上的候选行一致性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Candidate rows at a point of unique differentiation |
+| 来源 | [第 4 章 P2-01](Chapter4Coverage.md#candidate-domain) · 式 (4.16) |
+| 数学假设 | 两延拓在域内一致，在指定域内点均环境可微，且该点满足 `UniqueDiffWithinAt`。 |
+| 数学结论 | 该点的两项 Lie 导数与函数值一致。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.sameCandidateRowAt_of_uniqueDiffWithinAt`](../ILeanSafeAutonomyCBF/Feasibility/CandidateDomain.lean#L133) |
+| 适用限制 | 包含部分闭域边界。唯一微分性对这一结论是充分条件。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-079"></a>
+
+### FEAS-079 · 沿系统切向方向的候选行一致性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Candidate rows from tangency of system directions |
+| 来源 | [第 4 章 P2-01](Chapter4Coverage.md#candidate-domain) · 式 (4.16) |
+| 数学假设 | 两延拓在域内一致且在指定域内点环境可微。漂移方向与每个环境输入产生的方向都属于该点的切锥。 |
+| 数学结论 | 即使环境导数不唯一，两项 Lie 导数与函数值仍相同。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.sameCandidateRowAt_of_tangent`](../ILeanSafeAutonomyCBF/Feasibility/CandidateDomain.lean#L144) |
+| 适用限制 | 切向条件只用于比较该点的导数，不推出整个域的不变性。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-080"></a>
+
+### FEAS-080 · 同一残差的两个指定延拓给出相同行
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Matching rows for two state extensions of the same residual |
+| 来源 | [第 4 章 P2-01](Chapter4Coverage.md#candidate-domain) · 式 (4.14)–(4.16) |
+| 数学假设 | 同一残差数据、同一工作域，两份指定延拓证书，指定点在域内且具有唯一微分性。 |
+| 数学结论 | 两份证书的延拓在该点给出相同的函数值和 Lie 项。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.IsStateCandidateOn.sameRow`](../ILeanSafeAutonomyCBF/Feasibility/CandidateDomain.lean#L154) |
+| 适用限制 | 两输入表示可以不同。单点域一般不能省去几何条件。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-081"></a>
+
+### FEAS-081 · 定理 4.3 的状态条件沿等值延拓转移
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Transfer of candidate conditions under a change of extension |
+| 来源 | [第 4 章 P2-01](Chapter4Coverage.md#candidate-domain) · 定理 4.3 |
+| 数学假设 | 原函数满足 `CandidateConditions`，替换函数在域内同值且逐点环境可微，工作域满足 `UniqueDiffOn`。 |
+| 数学结论 | 以相同比例系数转移残差、一阶相对阶、漂移非负、平行控制方向与零输入条件。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.CandidateConditions.congr`](../ILeanSafeAutonomyCBF/Feasibility/CandidateDomain.lean#L163) |
+| 适用限制 | 不自动转移整段解存在性、全空间光滑性或最优控制性质。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-082"></a>
+
+### FEAS-082 · 固定合法输入给出可行下界
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Lower bound from a fixed admissible input |
+| 来源 | [第 4 章 P2-02](Chapter4Coverage.md#lower-bound) · 式 (4.18)–(4.21) |
+| 数学假设 | 固定输入属于物理输入集，缩放系数非负，且该输入的原行值在工作域上支配缩放下界。 |
+| 数学结论 | 得到逐点可行下界证书，无需该输入取得最大值。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.HasFeasibilityLowerBound.of_input`](../ILeanSafeAutonomyCBF/Feasibility/LowerBound.lean#L35) |
+| 适用限制 | 下界本身可取负值。要推得原行可行还须检查其符号。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-083"></a>
+
+### FEAS-083 · 统一极值输入下的下界等价判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Lower bound criterion with a uniform maximizer |
+| 来源 | [第 4 章 P2-02](Chapter4Coverage.md#lower-bound) · 式 (4.11)–(4.12) |
+| 数学假设 | 同一个合法输入在工作域内各点最大化原行。 |
+| 数学结论 | 下界证书等价于缩放系数非负且缩放下界逐点不超过该输入的行值。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.IsFeasibilityCorner.lowerBound_iff`](../ILeanSafeAutonomyCBF/Feasibility/LowerBound.lean#L41) |
+| 适用限制 | [反例 63](Assumptions.md#symmetric-63) 的跨零区间没有统一最大化输入。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-084"></a>
+
+### FEAS-084 · 零缩放等价于全域逐点可行
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Zero scaling and pointwise feasibility on a domain |
+| 来源 | [第 4 章 P2-02](Chapter4Coverage.md#lower-bound) · 下界修正的退化情形 |
+| 数学假设 | 缩放系数为零，工作域和下界函数任意。 |
+| 数学结论 | 证书成立当且仅当域内每点原行都有合法可行输入。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.HasFeasibilityLowerBound.zero_iff`](../ILeanSafeAutonomyCBF/Feasibility/LowerBound.lean#L52) |
+| 适用限制 | 不能用这个退化情形从更弱条件获得可行性或正裕度。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-085"></a>
+
+### FEAS-085 · 紧输入集上的精确裕度判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Lower bounds via the exact margin on compact input sets |
+| 来源 | [第 4 章 P2-02](Chapter4Coverage.md#lower-bound) · 式 (4.18)–(4.21) |
+| 数学假设 | 物理输入集非空且紧。 |
+| 数学结论 | 证书等价于缩放系数非负且缩放下界不超过原行在输入集上的精确裕度。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.HasFeasibilityLowerBound.compact_iff`](../ILeanSafeAutonomyCBF/Feasibility/LowerBound.lean#L66) |
+| 适用限制 | 紧性用于确保上确界可达。该等价关系不保证裕度可微。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-086"></a>
+
+### FEAS-086 · 自治高阶末行的逐点下界判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Pointwise lower bounds for the autonomous last row |
+| 来源 | [第 4 章 P2-02](Chapter4Coverage.md#lower-bound) · 式 (4.22)–(4.24) |
+| 数学假设 | 使用正阶自治递推输出和同一组增益，固定任意时刻。 |
+| 数学结论 | 上一级输出的下界证书等价于缩放系数非负且每点存在合法输入使末行值达到缩放下界。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.HasFeasibilityLowerBound.high_iff`](../ILeanSafeAutonomyCBF/Feasibility/LowerBound.lean#L77) |
+| 适用限制 | 只改写递推末行。对应原书展开式仍需验证展开条件。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-087"></a>
+
+### FEAS-087 · 非负下界推出原行可行
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Feasibility at a nonnegative lower level |
+| 来源 | [第 4 章 P2-02](Chapter4Coverage.md#lower-bound) · 定理 4.2 的逐点充分条件 |
+| 数学假设 | 存在逐点下界证书，所考察状态在工作域内且下界非负。 |
+| 数学结论 | 物理输入集与原安全行的可行输入集有公共元素。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.HasFeasibilityLowerBound.feasible`](../ILeanSafeAutonomyCBF/Feasibility/LowerBound.lean#L85) |
+| 适用限制 | 保守下界为负时原行仍可能可行。见[反例 73](Assumptions.md#lower-initial-73)的初态。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-088"></a>
+
+### FEAS-088 · 沿轨迹逐点可微的下界保持
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Propagation with differentiability at visited states |
+| 来源 | [第 4 章 P2-02](Chapter4Coverage.md#lower-bound) · 定理 4.2 的局部比较条件 |
+| 数学假设 | 下界证书、留域的闭环解、非负下界初值、所经状态处环境可微、辅助增益在负半轴非正，下界为负时实际输入满足辅助行。 |
+| 数学结论 | 整个闭区间内下界非负，且各时刻原行均有合法可行输入。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.HasFeasibilityLowerBound.along_of_differentiable`](../ILeanSafeAutonomyCBF/Feasibility/LowerBound.lean#L92) |
+| 适用限制 | 条件检查所有可能的负值时刻。只在零水平集上检查不足以直接调用。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-089"></a>
+
+### FEAS-089 · 光滑下界沿实际闭环解保持可行性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Feasibility along a solution via a smooth lower bound |
+| 来源 | [第 4 章 P2-02](Chapter4Coverage.md#lower-bound) · 定理 4.2 与式 (4.18)–(4.21) 的补充条件 |
+| 数学假设 | 下界证书、留域的闭环解、非负下界初值、连续可微下界、辅助增益在负半轴非正，实际输入全程满足下界比较行。 |
+| 数学结论 | 下界全程非负，原行在每个所经状态可行。见证可以随状态变化。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.HasFeasibilityLowerBound.along`](../ILeanSafeAutonomyCBF/Feasibility/LowerBound.lean#L108) |
+| 适用限制 | 不保证实际输入满足原行，也不构造闭环解。见[反例 73](Assumptions.md#lower-initial-73)。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-090"></a>
+
+### FEAS-090 · 自治高阶末行沿实际闭环解保持可行性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Feasibility of the autonomous last row along a solution |
+| 来源 | [第 4 章 P2-02](Chapter4Coverage.md#lower-bound) · 定理 4.4 的补充条件 |
+| 数学假设 | 对正阶自治末行给出下界证书，实际解留域，下界连续可微且初始非负，增益在负半轴非正，实际输入始终满足比较行。 |
+| 数学结论 | 沿全段解，下界非负且每个时刻的高阶末行均有合法可行输入。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.HasFeasibilityLowerBound.high_along`](../ILeanSafeAutonomyCBF/Feasibility/LowerBound.lean#L117) |
+| 适用限制 | 不推出多行联合可行、实际控制安全或整段最优控制问题可解。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="dyn-023"></a>
+
+### DYN-023 · 常输入解平移至局部时钟
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Time translation of a constant-input solution |
+| 来源 | [第 4 章 P2-03](Chapter4Coverage.md#certified-hold) · 式 (2.11) 与第 34 页 |
+| 数学假设 | 自治控制仿射系统在闭区间上有给定常输入解。 |
+| 数学结论 | 以起始时刻为时间原点，平移后的轨迹在相应的局部时间区间上仍满足同一常输入方程。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.constantInput_shift`](../ILeanSafeAutonomyCBF/Dynamics/ConstantInput.lean#L30) |
+| 适用限制 | 仅平移时间。未自动改变反馈律、输入或时间尺度。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="dyn-024"></a>
+
+### DYN-024 · 同初态同常输入的闭区间解唯一性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Uniqueness on a closed interval with a fixed input |
+| 来源 | [第 4 章 P2-03](Chapter4Coverage.md#certified-hold) · 式 (2.11) 与定义 4.1 |
+| 数学假设 | 同一系统在同一闭区间有两条常输入解，输入相同、初态相同。漂移和增益满足系统内置的局部 Lipschitz 条件。 |
+| 数学结论 | 两条解在该区间逐点相等。证明只需在两条轨迹像集的并上取统一 Lipschitz 界。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.constantInput_unique`](../ILeanSafeAutonomyCBF/Dynamics/ConstantInput.lean#L41) |
+| 适用限制 | 没有给出解的存在性，也不推出区间外的函数相等。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-091"></a>
+
+### FEAS-091 · 指定保持段的域与辅助水平保持
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Domain membership and nonnegative level on a specified hold |
+| 来源 | [第 4 章 P2-03](Chapter4Coverage.md#certified-hold) · 定义 4.1 与式 (4.13) |
+| 数学假设 | 指定保持段证书、连续可微的辅助水平、负半轴非正的增益、非负的初始水平。 |
+| 数学结论 | 实际轨迹在闭段内始终留域且辅助水平非负。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.IsCertifiedHoldOn.along`](../ILeanSafeAutonomyCBF/Feasibility/CertifiedHold.lean#L37) |
+| 适用限制 | 留域是证书中单独核验的条件。辅助水平安全不自动包含其他约束。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-092"></a>
+
+### FEAS-092 · 指定保持段的终点性质
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Terminal state of a specified hold |
+| 来源 | [第 4 章 P2-03](Chapter4Coverage.md#certified-hold) · 定义 4.1 |
+| 数学假设 | 给定指定保持段证书以及沿段保持所需的正则性、增益符号和初值。 |
+| 数学结论 | 指定解的右端点留域且辅助水平非负。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.IsCertifiedHoldOn.endpoint`](../ILeanSafeAutonomyCBF/Feasibility/CertifiedHold.lean#L43) |
+| 适用限制 | 若要保证下一次增广 QP 可行，仍须处理附加行的相容性。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-093"></a>
+
+### FEAS-093 · 相同初态与常输入下转移保持证书
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Transfer of a hold certificate to a solution with the same initial state |
+| 来源 | [第 4 章 P2-03](Chapter4Coverage.md#certified-hold) · 定义 4.1 |
+| 数学假设 | 已有指定保持段的证书。另一条解使用相同系统、输入和时间区间，初值相同。 |
+| 数学结论 | 第二条解也取得该段的证书，终点相同无需另行假设。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.IsCertifiedHoldOn.of_same_initial`](../ILeanSafeAutonomyCBF/Feasibility/CertifiedHold.lean#L50) |
+| 适用限制 | 仅有首末状态相同不保证可以转移，见[反例 74](Assumptions.md#rotation-hold-74)。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-094"></a>
+
+### FEAS-094 · 指定保持段证书平移到零起点
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Rebasing a hold certificate to local time zero |
+| 来源 | [第 4 章 P2-03](Chapter4Coverage.md#certified-hold) · 定义 4.1 |
+| 数学假设 | 给定绝对时钟下的指定保持段证书。 |
+| 数学结论 | 原输入和时间平移后的轨迹在零起点、相同时长的局部区间上通过全部证书条件。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.IsCertifiedHoldOn.shift`](../ILeanSafeAutonomyCBF/Feasibility/CertifiedHold.lean#L61) |
+| 适用限制 | 要求所用向量场与辅助行在该常输入下自治。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-095"></a>
+
+### FEAS-095 · 由指定保持段得到端点证书
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Forgetting execution data in a certified hold |
+| 来源 | [第 4 章 P2-03](Chapter4Coverage.md#certified-hold) · 定义 4.1 |
+| 数学假设 | 正时长、合法常输入、指定轨迹满足方程、全段留域且辅助行非负。 |
+| 数学结论 | 两端状态满足原有 `HasCertifiedHold` 关系。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.IsCertifiedHoldOn.forget`](../ILeanSafeAutonomyCBF/Feasibility/CertifiedHold.lean#L69) |
+| 适用限制 | 结论保留一条合格连接的存在性。不得据此指定另一执行过程。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-096"></a>
+
+### FEAS-096 · 端点证书的存在量词分解
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Existential characterization of an endpoint certificate |
+| 来源 | [第 4 章 P2-03](Chapter4Coverage.md#certified-hold) · 定义 4.1 |
+| 数学假设 | 给定系统、辅助水平、增益、工作域及两个端点。 |
+| 数学结论 | 原端点证书等价于存在时长、输入与轨迹，使零起点的指定证书成立且两端匹配。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.hasCertifiedHold_iff_exists`](../ILeanSafeAutonomyCBF/Feasibility/CertifiedHold.lean#L76) |
+| 适用限制 | 存在量词内的输入、时长和轨迹可以与实际执行不同。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-097"></a>
+
+### FEAS-097 · 按实际输入和时长恢复指定保持段证书
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Characterization by an aligned local witness |
+| 来源 | [第 4 章 P2-03](Chapter4Coverage.md#certified-hold) · 定义 4.1 |
+| 数学假设 | 给定实际闭区间解及其常输入。 |
+| 数学结论 | 实际证书等价于存在一条同初态、同输入、同持续时间的局部合格解，终点由解唯一性确定。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.isCertifiedHoldOn_iff_aligned`](../ILeanSafeAutonomyCBF/Feasibility/CertifiedHold.lean#L87) |
+| 适用限制 | 不能忽略输入或时长。见[旋转系统的时长检验](../Tests/CertifiedHold.lean#L36)。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="sd-030"></a>
+
+### SD-030 · 从实际零阶保持段核验拼接状态证书
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Certification of a stitched zero-order hold |
+| 来源 | [第 4 章 P2-03](Chapter4Coverage.md#certified-hold) · 定义 4.1 与零阶保持 |
+| 数学假设 | 有实际保持执行，指定分段解全段留域，按该段命令计算的辅助行全段非负。 |
+| 数学结论 | 拼接状态在相应闭区间上具有指定命令和实际时钟的证书。 |
+| Lean 声明 | [`SafeAutonomyCBF.SampledData.IsHeldExecution.certifiedHoldOn`](../ILeanSafeAutonomyCBF/Synthesis/HeldFeasibility.lean#L28) |
+| 适用限制 | 右端点使用本段命令计算左侧导数。下一段可以立即切换输入。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="sd-031"></a>
+
+### SD-031 · 半开保持区间上的实际输入与辅助行
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Auxiliary row for the active held signal |
+| 来源 | [第 4 章 P2-03](Chapter4Coverage.md#certified-hold) · 第 34 页的半开保持区间 |
+| 数学假设 | 指定闭段证书使用该段的采样命令，所考察时刻在左闭右开区间。 |
+| 数学结论 | 零阶保持信号在该时刻属于指定轨迹上的合法辅助输入集。 |
+| Lean 声明 | [`SafeAutonomyCBF.SampledData.Schedule.hold_mem_of_certified`](../ILeanSafeAutonomyCBF/Synthesis/HeldFeasibility.lean#L41) |
+| 适用限制 | 右端点由新命令接管，旧证书不能保证新命令满足辅助行。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="sd-032"></a>
+
+### SD-032 · 逐段匹配的局部证书保证覆盖时域上的保持
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Propagation along a held execution with aligned local witnesses |
+| 来源 | [第 4 章 P2-03](Chapter4Coverage.md#certified-hold) · 定义 4.1 的多段应用 |
+| 数学假设 | 实际保持执行覆盖目标时间集，初态留域、辅助水平初始非负且满足比较正则性。每个合格采样状态有同初态、同命令、同段长的局部证书。 |
+| 数学结论 | 拼接状态在所有覆盖时刻留域，辅助水平非负。 |
+| Lean 声明 | [`SafeAutonomyCBF.SampledData.IsHeldExecution.along_of_aligned_holds`](../ILeanSafeAutonomyCBF/Synthesis/HeldFeasibility.lean#L51) |
+| 适用限制 | 目标时间集需被段覆盖。未假定采样时钟发散，未证明整条执行存在或最优。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="cbf-012"></a>
+
+### CBF-012 · 半开区间上的非负值延伸到右端点
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Nonnegativity at a left limit |
+| 来源 | [第 4 章 P2-04](Chapter4Coverage.md#hold-endpoint) · 终点闭包引理 |
+| 数学假设 | 实函数在 $[a,d)$ 非负，$a<d$，且在 $d$ 沿该区间连续。 |
+| 数学结论 | 函数在 $d$ 处仍非负。 |
+| Lean 声明 | [`SafeAutonomyCBF.nonneg_endpoint_of_Ico`](../ILeanSafeAutonomyCBF/CBF/HalfOpen.lean#L24) |
+| 适用限制 | 空区间不能提供逼近终点的点。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="cbf-013"></a>
+
+### CBF-013 · 只在切换前检查的区间障碍比较
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Barrier comparison up to a switch |
+| 来源 | [第 4 章 P2-04](Chapter4Coverage.md#hold-endpoint) · 式 (2.11) 与区间解 |
+| 数学假设 | 在 $[a,d)$ 上满足方程和障碍行，状态左极限等于终值，障碍连续可微、初值非负，增益在负半轴非正。 |
+| 数学结论 | 障碍在 $[a,d]$ 上非负。 |
+| Lean 声明 | [`SafeAutonomyCBF.IsSolutionOn.safe_of_cbf_Ico`](../ILeanSafeAutonomyCBF/CBF/HalfOpen.lean#L41) |
+| 适用限制 | 不保证终点处的命令满足行约束。单点区间使用给定初值。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-098"></a>
+
+### FEAS-098 · 由切换前逐点可行推出终点的一阶见证
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | First-order endpoint witness from feasibility before a switch |
+| 来源 | [第 4 章 P2-04](Chapter4Coverage.md#hold-endpoint) · 式 (4.12) |
+| 数学假设 | 正时长，固定合法角点在域内使行值最大，轨迹在半开段留域且逐点存在合法输入，角点余量在终点左连续。 |
+| 数学结论 | 终点余量非负且同一角点属于终点安全输入集。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.IsFeasibilityCorner.endpoint_of_nonempty_Ico`](../ILeanSafeAutonomyCBF/Feasibility/Endpoint.lean#L29) |
+| 适用限制 | 不要求轨迹终点属于原域，不证明候选行或下一段可行。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-099"></a>
+
+### FEAS-099 · 由切换前逐点可行推出终点的高阶见证
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | High-order endpoint witness from feasibility before a switch |
+| 来源 | [第 4 章 P2-04](Chapter4Coverage.md#hold-endpoint) · 式 (4.22)–(4.24) |
+| 数学假设 | 自治正阶末行在半开段逐点可行，正时长，段内留域且固定合法角点最大化该行，其余量在终点左连续。 |
+| 数学结论 | 终点高阶余量非负，角点通过终点高阶行和物理输入界。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.IsFeasibilityCorner.high_endpoint_of_nonempty_Ico`](../ILeanSafeAutonomyCBF/Feasibility/Endpoint.lean#L41) |
+| 适用限制 | 逐点见证可以不同，未假设极限控制存在。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-100"></a>
+
+### FEAS-100 · 从一阶行值和残差恢复指定输入
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | A prescribed first-order witness from numerical rows |
+| 来源 | [第 4 章 P2-04](Chapter4Coverage.md#hold-endpoint) · 式 (4.13)–(4.15) |
+| 数学假设 | 固定输入合法，其余量连续可微且初值非负。半开段解左连续至终点，原行及残差非负，辅助增益在负半轴非正。 |
+| 数学结论 | 整个闭段上余量非负，固定输入通过原行。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.barrier_of_values_Ico`](../ILeanSafeAutonomyCBF/Feasibility/Endpoint.lean#L53) |
+| 适用限制 | 驱动轨迹的控制可能不合法。固定输入无须最大化。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-101"></a>
+
+### FEAS-101 · 从切换前的高阶行值和残差恢复指定输入
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | A specified HOCBF witness from half-open numerical rows |
+| 来源 | [第 4 章 P2-04](Chapter4Coverage.md#hold-endpoint) · 式 (4.25)–(4.26) |
+| 数学假设 | 自治正阶，固定合法输入对应的余量连续可微且初始非负，辅助增益在负半轴非正。只在半开段要求解、末行及残差条件，终点有状态左连续性。 |
+| 数学结论 | 高阶余量在闭段非负，指定输入在每一点都是合法高阶见证。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.highBarrier_of_values_Ico`](../ILeanSafeAutonomyCBF/Feasibility/Endpoint.lean#L69) |
+| 适用限制 | 未断言该输入产生给定轨迹，也未证明整条高阶链安全。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-102"></a>
+
+### FEAS-102 · 闭区间解上的高阶行值比较
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Numerical high-order comparison on a closed interval |
+| 来源 | [第 4 章 P2-04](Chapter4Coverage.md#hold-endpoint) · 定理 4.4 的行值版本 |
+| 数学假设 | 给定闭段解，固定合法输入余量连续可微、初始非负，增益在负半轴非正，实际高阶行值与残差非负。 |
+| 数学结论 | 高阶余量非负并恢复固定合法见证。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.highBarrier_of_values`](../ILeanSafeAutonomyCBF/Feasibility/Endpoint.lean#L84) |
+| 适用限制 | 从 FEAS-036 的旧假设可推出本条的适用条件，非空段使用初始角点判据。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-103"></a>
+
+### FEAS-103 · 沿半开段依次比较候选值与可行性余量
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Successive comparison of candidate and feasibility margins |
+| 来源 | [第 4 章 P2-04](Chapter4Coverage.md#hold-endpoint) · 式 (4.14) 与定理 4.3 |
+| 数学假设 | 给定半开段解与终点左连续性，固定输入合法，候选值沿实际解等于残差。两个水平连续可微、初始非负，两增益在负半轴非正，原行与候选行值非负。 |
+| 数学结论 | 闭段上两水平非负且指定输入通过原行。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.preserve_of_values_Ico`](../ILeanSafeAutonomyCBF/Feasibility/Endpoint.lean#L101) |
+| 适用限制 | 仅用沿解等式，未推出指定输入通过候选行。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-104"></a>
+
+### FEAS-104 · 切换前高阶行值与候选行值的两次比较
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | High-order candidate comparison before a switch |
+| 来源 | [第 4 章 P2-04](Chapter4Coverage.md#hold-endpoint) · 定理 4.5 的状态候选分支 |
+| 数学假设 | 给定末级候选条件、固定合法输入、半开段留域解与终点左连续性。两个水平连续可微且初始非负，两增益在负半轴非正，末行与候选行值非负。 |
+| 数学结论 | 闭段上候选值和高阶余量非负，固定输入通过原高阶行。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.CandidateConditions.high_preserve_of_values_Ico`](../ILeanSafeAutonomyCBF/Feasibility/Endpoint.lean#L119) |
+| 适用限制 | 比较使用候选条件中的残差等式，未将逐点共同可行提升为任意反馈保证。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="sd-033"></a>
+
+### SD-033 · 实际保持信号的辅助行保证下一采样点可行
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | First-order feasibility through the next sample |
+| 来源 | [第 4 章 P2-04](Chapter4Coverage.md#hold-endpoint) · 定义 4.1 与式 (4.13) |
+| 数学假设 | 实际零阶保持执行，固定输入合法，初始余量非负且余量连续可微，增益在负半轴非正。仅在活动半开段检查辅助行。 |
+| 数学结论 | 拼接状态在闭段上余量非负，固定输入始终通过原行。 |
+| Lean 声明 | [`SafeAutonomyCBF.SampledData.IsHeldExecution.feasible_of_hold_Ico`](../ILeanSafeAutonomyCBF/Synthesis/HeldEndpoint.lean#L28) |
+| 适用限制 | 不需上一命令延续到下一采样点，不认证新命令。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="sd-034"></a>
+
+### SD-034 · 实际高阶保持段的合法见证延伸至切换点
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | High-order feasibility through the next sample |
+| 来源 | [第 4 章 P2-04](Chapter4Coverage.md#hold-endpoint) · 定义 4.1 与式 (4.25) |
+| 数学假设 | 实际零阶保持执行，固定合法输入的高阶余量初始非负且连续可微，增益在负半轴非正，半开段内实际输入通过辅助行。 |
+| 数学结论 | 直到下一采样点（含该点）均有指定的高阶合法见证。 |
+| Lean 声明 | [`SafeAutonomyCBF.SampledData.IsHeldExecution.high_feasible_of_hold_Ico`](../ILeanSafeAutonomyCBF/Synthesis/HeldEndpoint.lean#L45) |
+| 适用限制 | 未验证下一命令、其余硬约束或未来轨迹存在性。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-105"></a>
+
+### FEAS-105 · 高阶直接残差约束的输入判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Membership in the direct residual input set |
+| 来源 | [第 4 章 P2-05](Chapter4Coverage.md#direct-residual) · 式 (4.26)–(4.27) |
+| 数学假设 | 自治正阶末行 $H$ 和由固定参考输入定义的辅助行 $H_F$，在同一时刻、状态和输入上取值。 |
+| 数学结论 | 输入属于直接分支当且仅当它合法且 $0\le H\le H_F$。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.mem_highResidualInputs_iff`](../ILeanSafeAutonomyCBF/Synthesis/DirectResidual.lean#L38) |
+| 适用限制 | 行值恒等式不提供动力学或最优性结论。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-106"></a>
+
+### FEAS-106 · 直接残差保证原行与辅助行同时成立
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Direct residual implies simultaneous high-order and auxiliary feasibility |
+| 来源 | [第 4 章 P2-05](Chapter4Coverage.md#direct-residual) · 式 (4.22)、(4.25)–(4.27) |
+| 数学假设 | 同一物理输入通过高阶末行及直接残差行。 |
+| 数学结论 | 直接分支输入集包含于原行和辅助行的合法输入交集。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.highResidualInputs_subset_auxiliary`](../ILeanSafeAutonomyCBF/Synthesis/DirectResidual.lean#L47) |
+| 适用限制 | 反向包含可失败，见[反例 76](Assumptions.md#direct-residual-76)。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-107"></a>
+
+### FEAS-107 · 相对两行联合执行的严格保守性判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Strict loss relative to simultaneous enforcement |
+| 来源 | [第 4 章 P2-05](Chapter4Coverage.md#direct-residual) · 式 (4.26) 的充分性 |
+| 数学假设 | 固定状态、时刻和参考输入，对每个合法控制比较原行与辅助行。 |
+| 数学结论 | 直接分支严格缩小两行交集，当且仅当存在合法控制满足 $0\le H_F<H$。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.highResidualInputs_ssubset_auxiliary_iff`](../ILeanSafeAutonomyCBF/Synthesis/DirectResidual.lean#L57) |
+| 适用限制 | 严格缩小仍可能保留其他可行输入。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-108"></a>
+
+### FEAS-108 · 标量直接分支的精确控制区间
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Exact scalar input interval for the direct branch |
+| 来源 | [第 4 章 P2-05](Chapter4Coverage.md#direct-residual) · 式 (4.27) 的标量特例 |
+| 数学假设 | 输入盒为 $[l,h]$，对所有输入有 $H=r-u$、$H_F=s-2u$。 |
+| 数学结论 | 直接分支恰为 $[l,\min\{h,r,s-r\}]$。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.highResidualInputs_eq_Icc`](../ILeanSafeAutonomyCBF/Synthesis/DirectResidual.lean#L78) |
+| 适用限制 | 上界低于下界时区间为空。斜率假设需独立验证。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-109"></a>
+
+### FEAS-109 · 标量直接分支的可行域非空判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Nonempty scalar residual interval |
+| 来源 | [第 4 章 P2-05](Chapter4Coverage.md#direct-residual) · 式 (4.27) 的标量特例 |
+| 数学假设 | 输入盒为 $[l,h]$，原行和辅助行分别为 $r-u$ 和 $s-2u$。 |
+| 数学结论 | 可行域非空当且仅当 $l\le h$、$l\le r$ 且 $l\le s-r$。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.highResidualInputs_nonempty_iff`](../ILeanSafeAutonomyCBF/Synthesis/DirectResidual.lean#L92) |
+| 适用限制 | 只涉及该时刻给定的两行和输入界。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-110"></a>
+
+### FEAS-110 · 相对原高阶行的严格收缩判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Strict reduction of the original scalar input set |
+| 来源 | [第 4 章 P2-05](Chapter4Coverage.md#direct-residual) · 式 (4.27) 的标量特例 |
+| 数学假设 | 输入盒为 $[l,h]$，原行和辅助行分别为 $r-u$ 和 $s-2u$。 |
+| 数学结论 | 直接分支严格缩小原输入集当且仅当 $l\le\min(h,r)$ 且 $s-r<\min(h,r)$。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.highResidualInputs_ssubset_iff`](../ILeanSafeAutonomyCBF/Synthesis/DirectResidual.lean#L100) |
+| 适用限制 | 此处比较基准只含原行和输入界。与两行交集比较见 [FEAS-107](#feas-107)。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-111"></a>
+
+### FEAS-111 · 直接残差逐点问题与物理可行输入等价
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Pointwise feasibility with a singleton residual row |
+| 来源 | [第 4 章 P2-05](Chapter4Coverage.md#direct-residual) · 式 (4.27) 的逐点问题 |
+| 数学假设 | 高阶逐点问题附加一条直接残差硬约束，CLF 使用自由实值松弛。 |
+| 数学结论 | 逐点问题可行当且仅当对应的直接分支输入集非空。 |
+| Lean 声明 | [`SafeAutonomyCBF.OCP.CBFData.highPointwise_residual_iff`](../ILeanSafeAutonomyCBF/Synthesis/DirectResidual.lean#L129) |
+| 适用限制 | 未断言取得最优值。增加其他硬行时须另验共同输入。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-112"></a>
+
+### FEAS-112 · 直接残差轨迹的充要条件
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Exact trajectory criterion for the direct residual |
+| 来源 | [第 4 章 P2-05](Chapter4Coverage.md#direct-residual) · 式 (4.27) 的整段问题 |
+| 数学假设 | 给定状态、控制及松弛三条轨迹，比较空附加族与单条直接残差。 |
+| 数学结论 | 增广轨迹可行当且仅当未增广轨迹可行且全程 $H\le H_F$。 |
+| Lean 声明 | [`SafeAutonomyCBF.OCP.CBFData.highFeasible_residual_iff`](../ILeanSafeAutonomyCBF/Synthesis/DirectResidual.lean#L138) |
+| 适用限制 | 初值、动力学、时域和松弛均相同。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-113"></a>
+
+### FEAS-113 · 同一轨迹由直接残差转为辅助行
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Trajectory feasibility under replacement by the auxiliary row |
+| 来源 | [第 4 章 P2-05](Chapter4Coverage.md#direct-residual) · 式 (4.25) 与 (4.27) |
+| 数学假设 | 给定直接分支的完整可行轨迹。 |
+| 数学结论 | 保留原高阶行，将残差行替换为辅助行后，同一状态、控制及松弛仍可行。 |
+| Lean 声明 | [`SafeAutonomyCBF.OCP.CBFData.highFeasible_auxiliary_of_residual`](../ILeanSafeAutonomyCBF/Synthesis/DirectResidual.lean#L154) |
+| 适用限制 | 反向推断还需行值次序。未证明替换后最优性不变。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-114"></a>
+
+### FEAS-114 · 初始逐点冲突排除所有高阶可行轨迹
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Initial infeasibility excludes every high-order trajectory |
+| 来源 | [第 4 章 P2-05](Chapter4Coverage.md#direct-residual) · 式 (4.27) 的初始必要条件 |
+| 数学假设 | 给定高阶约束和任意附加行族，规定初态处的逐点问题不可行。 |
+| 数学结论 | 不存在满足相同约束的整段状态、控制与松弛轨迹。 |
+| Lean 声明 | [`SafeAutonomyCBF.OCP.CBFData.not_exists_highFeasible_of_initial`](../ILeanSafeAutonomyCBF/Synthesis/DirectResidual.lean#L165) |
+| 适用限制 | 成立于起点也执行全部硬行的经典轨迹接口。反向一般需构造轨迹。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
 <a id="maintenance"></a>

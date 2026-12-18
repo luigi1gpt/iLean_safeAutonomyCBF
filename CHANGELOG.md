@@ -1,5 +1,35 @@
 # 版本记录
 
+## 开发中 · 第 4 章 P2-05 及前五项 P2 联合验收
+
+- [式 (4.27) 直接分支](docs/Chapter4Coverage.md#direct-residual)新增 `highResidualInputs` 和 FEAS-105–114。给出严格保守性判据、精确标量区间、逐点与整段接口及初始冲突的后果。
+- [二阶正例](Tests/DirectTrajectory.lean#L161)验证固定零控制的适用范围。允许重新选择输入时，[常值控制解](Tests/DirectTrajectory.lean#L186)证明本例中初始逐点可行足以构造有限代价轨迹。[反例 76](docs/Assumptions.md#direct-residual-76)证明直接残差可与物理界冲突。
+- [P2-01 至 P2-05 联合验收](docs/Chapter4Remediation.md#p2-first)共新增 57 条公开结果及反例 72–76。开发版累计 110 个专题模块、549 条公开定理与引理、76 个编号反例。[第 4 章整改](docs/Chapter4Remediation.md)完成 8/15，项目版本保持 `0.3.0`。
+
+## 开发中 · 第 4 章 P2-04
+
+- [半开段比较与终点见证](docs/Chapter4Coverage.md#hold-endpoint)新增 CBF-012–013、FEAS-098–104 和 SD-033–034。原 FEAS-015、036、039 保留，新增[从弱化条件恢复原结论的测试](Tests/Endpoint.lean)。
+- [反例 75](docs/Assumptions.md#endpoint-switch-75)区分终点存在与新命令的可行性。另验证初始余量、残差、正时长和左连续性的作用，并在[独立下游](integration/Downstream/IntegralDemo/Comparison.lean#L210)调用二阶结果。
+- 开发版累计 109 个专题模块、539 条公开定理与引理、75 个编号反例。[第 4 章整改](docs/Chapter4Remediation.md#p2-04)完成 7/15，项目版本仍为 `0.3.0`。
+
+## 开发中 · 第 4 章 P2-03
+
+- 新增 [`Dynamics.ConstantInput`](ILeanSafeAutonomyCBF/Dynamics/ConstantInput.lean)、[`Feasibility.CertifiedHold`](ILeanSafeAutonomyCBF/Feasibility/CertifiedHold.lean) 和 [`Synthesis.HeldFeasibility`](ILeanSafeAutonomyCBF/Synthesis/HeldFeasibility.lean)。由已有局部 Lipschitz 条件证明常输入解唯一性，给出指定保持段、原端点证书及实际零阶保持之间的[转移条件](docs/Chapter4Coverage.md#certified-hold)。
+- [反例 74](docs/Assumptions.md#rotation-hold-74)验证相同端点下的不同执行。[一阶与高阶调用](Tests/CertifiedHoldQP.lean)复用旧接口，[独立下游](integration/Downstream/IntegralDemo/Held.lean#L224)核对切换点与非零起始时刻。
+- 开发版累计 106 个专题模块、528 条公开定理与引理、74 个编号反例。[第 4 章整改](docs/Chapter4Remediation.md#p2-03)完成 6/15，项目版本仍为 `0.3.0`。
+
+## 开发中 · 第 4 章 P2-02
+
+- 新增 [`Feasibility.LowerBound`](ILeanSafeAutonomyCBF/Feasibility/LowerBound.lean) 与 [FEAS-082–090](docs/Chapter4Coverage.md#lower-bound)。合法见证可随状态变化，在实际闭环解上证明一阶行和正阶自治 HOCBF 末行逐点可行。保留固定极值输入的原有接口。
+- [反例 63](Tests/LowerBoundCrossing.lean#L115)通过两种下界跨越变号点。[反例 73](docs/Assumptions.md#lower-initial-73)检验保守下界的初值。[独立下游](integration/Downstream/IntegralDemo/Comparison.lean#L142)检验严格次优见证、移动轨迹和二阶平衡轨迹。
+- 开发版累计 103 个专题模块、516 条公开定理与引理、73 个编号反例。[第 4 章整改](docs/Chapter4Remediation.md#p2-02)完成 5/15，项目版本仍为 `0.3.0`。
+
+## 开发中 · 第 4 章 P2-01
+
+- 以 `0aa3c6a` 为基线，保留定义 4.3 的原有接口。新增 [`Feasibility.CandidateDomain`](ILeanSafeAutonomyCBF/Feasibility/CandidateDomain.lean) 与 [FEAS-067–081](docs/Chapter4Coverage.md#candidate-domain)，区分局部候选资格、指定状态延拓及候选行一致性。
+- [反例 65 的限制版本](docs/Assumptions.md#restricted-65)检验全空间表示与域内同值的差别。[反例 72](docs/Assumptions.md#candidate-extension-72)独立登记。另证开域、闭半空间、切向方向和[独立下游](integration/Downstream/IntegralDemo/Feasibility.lean#L356)的替换条件。
+- 开发版累计 102 个专题模块、507 条公开定理与引理、72 个编号反例。[第 4 章整改](docs/Chapter4Remediation.md#p2-01)完成 4/15，项目版本未变。
+
 ## 开发中 · 第 4 章 P1 联合验收
 
 - 从 `836dd73` 起合并验收 [P1-01 至 P1-03](docs/Chapter4Remediation.md#p1)。保留经典候选和整段可行性接口，新增 [SD-029](docs/TheoremIndex.md#sd-029)，从逐段解和后继留域构造完整采样执行。[独立下游](integration/Downstream/IntegralDemo/Held.lean#L145)验证随状态变化的决策和拼接安全性。

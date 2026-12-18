@@ -2,9 +2,9 @@
 
 [项目首页](../README.md) · [路线 9](BookMap.md#step-9) · [定理索引](TheoremIndex.md) · [假设与反例](Assumptions.md#penalty-58) · [调用方法](LibraryUsage.md#penalty)
 
-[第 4.1 节 · 罚函数方法](#penalty) · [第 4.2 节引言与第 4.2.1 节](#first-order) · [定理 4.2](#barrier) · [定理 4.3](#candidate) · [反例 60–63](Assumptions.md#units-60) · [经典候选与反例 69](#classical-candidate) · [整段解与反例 70](#realized-input)
+[第 4.1 节 · 罚函数方法](#penalty) · [第 4.2 节引言与第 4.2.1 节](#first-order) · [定理 4.2](#barrier) · [定理 4.3](#candidate) · [反例 60–63](Assumptions.md#units-60) · [经典候选与反例 69](#classical-candidate) · [整段解与反例 70](#realized-input) · [候选的定义域与反例 72](#candidate-domain) · [变号下界与反例 73](#lower-bound) · [实际保持段与反例 74](#certified-hold)
 
-[第 4.2.2 节一般理论](#high-order) · [反例 64](#high-degree) · [定理 4.4–4.5 与反例 65](#high-control) · [式 (4.27)](#high-ocp) · [注 4.1](#high-family)
+[第 4.2.2 节一般理论](#high-order) · [反例 64](#high-degree) · [定理 4.4–4.5 与反例 65](#high-control) · [终点可行性与反例 75](#hold-endpoint) · [式 (4.27)](#high-ocp) · [直接残差与反例 76](#direct-residual) · [注 4.1](#high-family)
 
 [例 4.4 与式 (4.28)–(4.35)](#acc-example44) · [保守辅助障碍与共同控制](#acc-comparison) · [反例 66 与正例](#acc-evidence)
 
@@ -139,10 +139,63 @@ $$
 
 要求至少有一个允许的后继，排除“没有解所以所有后继都可行”的空真。若只执行一种策略，转移就只含该策略的后继。若允许多个最优控制，则须覆盖所有允许结果。水平非负足以推出可行、各步能实施且保持域和水平时，可用 [FEAS-001](TheoremIndex.md#feas-001)。多步归纳 [FEAS-002](TheoremIndex.md#feas-002) 还需证明下一次仍符合适用条件。欲验证增广问题，需把 $F$ 也改成增广可行性。
 
-[FEAS-003](TheoremIndex.md#feas-003) 对合法常值输入、正段长和实际解，使用整段辅助不等式证明终点合格。[FEAS-020](TheoremIndex.md#feas-020) 将该条件接到 `D.pointwise`。这是一组充分条件，可由保持段裕度等方法来验证。单个采样值不够。
+[FEAS-003](TheoremIndex.md#feas-003) 从存在一条合格保持段推出终点合格。指定实际输入、时长和轨迹时可用[更强的执行证书](#certified-hold)。[FEAS-020](TheoremIndex.md#feas-020) 将该条件接到 `D.pointwise`。这是一组充分条件，可由保持段裕度等方法来验证。单个采样值不够。
 
 * **正例**　$\dot x=u,\ U=[-1,0],\ b=b_F=x$，从 $1$ 出发，每秒取 $u=-x_n/2$ 并保持。[逐段证书与归纳](../Tests/FeasibilityStep.lean#L96)给出 $x_n=2^{-n}$ 和逐步 QP 可行性。
 * **采样对照**　同一系统在 $x=1$ 取 $V=x^2,\ \epsilon=3$，最小化 $u^2+\delta^2$。[唯一最优决策](../Tests/FeasibilityStep.lean#L137)为 $(-1,1)$，式 (4.13) 取等。保持两秒后 $x=-1$，原行要求 $u\ge1$，与输入上界冲突。[更换并列最优解也无法避开该后继](../Tests/FeasibilityStep.lean#L169)。这是第 2 章采样问题的补充检验。
+
+<a id="certified-hold"></a>
+
+### P2-03 · 从端点关系到实际保持段
+
+**问题和接口。** 原书第 34 页在 $[a,d)$ 施加求解得到的同一个常输入，并在 $d$ 检查新状态。[初审报告第 18 页](第4章_可行性保证理论库只读审查报告_5d70dc5.pdf)指出，[原端点关系](../ILeanSafeAutonomyCBF/Feasibility/Recursive.lean#L60)允许用任意合格的连接证明后继状态的性质。若还要判断执行中的每一个时刻，需要指定保持过程。
+
+给定常输入 $u$ 和轨迹 $y$，[`IsCertifiedHoldOn`](../ILeanSafeAutonomyCBF/Feasibility/CertifiedHold.lean#L25) 把 $a,d,u,y$ 作为参数。记这一谓词为 $C(a,d,u,y)$。其前提逐项为
+
+$$
+\begin{aligned}
+&a<d,\qquad u\in U,\\
+&\dot y(t)=f(y(t))+g(y(t))u,\qquad y(t)\in X,\qquad t\in[a,d],\\
+&L_fB(y(t))+L_gB(y(t))u+\alpha_f(B(y(t)))\ge0,\qquad t\in[a,d].
+\end{aligned}
+$$
+
+右端点使用本段常输入对应的左导数。下一段从相同的状态开始，命令可以变化。检查该段辅助行时不用下一段的命令替换 $u$。这里 $B$ 可以是可行性辅助水平。若希望用它证明原输出安全，仍要验证二者之间的关系。
+
+**两个方向。** 旧端点证书恰好保留以下存在命题
+
+$$
+\operatorname{HasCertifiedHold}(p,q)
+\iff \exists T,u,w,\quad C(0,T,u,w)\land w(0)=p\land w(T)=q.
+$$
+
+从 $C(a,d,u,y)$ 出发，取 $T=d-a$ 和 $w(s)=y(a+s)$ 即可。反向使用时，假定 $y$ 已经是 $[a,d]$ 上常输入 $u$ 的实际解，可以证明更精确的等价关系
+
+$$
+C(a,d,u,y)
+\iff \exists w,\quad C(0,d-a,u,w)\land w(0)=y(a).
+$$
+
+右侧固定实际输入和时长。两条轨迹在相同的局部时钟下服从同一常输入系统，初态相同。漂移和增益的局部 Lipschitz 性是 `ControlAffineSystem` 的已有条件。两条连续轨迹在闭区间上的像集之并紧，常输入向量场在该紧集上有统一 Lipschitz 界。解唯一性给出 $w(s)=y(a+s)$，所以连终点相等也无需额外假设。证明只比较已经存在的解，未要求全局 Lipschitz 界或前向完备性。
+
+| 公开结果 | 验证内容 |
+| --- | --- |
+| [DYN-023](TheoremIndex.md#dyn-023) | 时间平移保留常输入方程和闭段端点处的单侧导数。 |
+| [DYN-024](TheoremIndex.md#dyn-024) | 同初值、同常输入的两条解在给定闭区间上一致。 |
+| [FEAS-091](TheoremIndex.md#feas-091) | 若 $B$ 连续可微、$\alpha_f$ 在负半轴非正且 $B(y(a))\ge0$，则在已核验的域内，实际轨迹全程满足 $B\ge0$。 |
+| [FEAS-092](TheoremIndex.md#feas-092) | 在 $t=d$ 取得终点留域与水平非负，供下一次归纳使用。 |
+| [FEAS-093](TheoremIndex.md#feas-093) | 向同区间、同初态、同输入的另一条解转移完整证书。 |
+| [FEAS-094](TheoremIndex.md#feas-094) | 证书从绝对时钟移至局部时钟，保持时长与命令不变。 |
+| [FEAS-095](TheoremIndex.md#feas-095) | 忘掉执行数据，得到旧的端点证书，兼容一阶和高阶接口。 |
+| [FEAS-096](TheoremIndex.md#feas-096) | 精确刻画旧证书中时长、输入和连接轨迹的存在量词。 |
+| [FEAS-097](TheoremIndex.md#feas-097) | 匹配输入、时长、初态后，局部合格轨迹的存在等价于实际解合格。 |
+| [SD-030](TheoremIndex.md#sd-030) | 在 `IsHeldExecution` 的指定分段上核验留域与辅助行，得到拼接状态的闭段证书。 |
+| [SD-031](TheoremIndex.md#sd-031) | 在左闭右开区间读取实际保持信号的合法性和辅助行非负。 |
+| [SD-032](TheoremIndex.md#sd-032) | 每个合格采样状态有匹配的局部见证，加上初态与增益条件，即可沿实际拼接解归纳到时钟覆盖的全时域。 |
+
+**具体调用。** [一阶测试](../Tests/CertifiedHoldQP.lean#L28)从 $0\le x\le1$ 出发，一秒内取 $u=-x/2$。证明全程 $0\le y(t)\le1$ 后，用 `.forget` 接入 [FEAS-020](TheoremIndex.md#feas-020)。[高阶测试](../Tests/CertifiedHoldQP.lean#L72)沿用反例 65 的系统，选取 $u=-1$ 的非平衡轨迹，取其非负时间像集为工作域。在任意 $[a,a+1]$、$a\ge0$ 上构造证书，核验附加行相容性后接入 [FEAS-051](TheoremIndex.md#feas-051)，归纳得到[每个自然数采样点的 QP 可行性](../Tests/CertifiedHoldQP.lean#L95)。
+
+**结论边界。** [反例 74](Assumptions.md#rotation-hold-74)分别检验改变输入、改变时长、重复采样三种情况。[下游调用](LibraryUsage.md#certified-hold)核对切换点的旧行与新行。证书本身不选择最优输入，不独立证明轨迹留域，也不保证时钟覆盖所有未来时刻。P2-03 保留原有后继定理，未更改其假设。见[验收清单](Chapter4Remediation.md#p2-03)。
 
 <a id="acc-force"></a>
 
@@ -188,7 +241,7 @@ $$
 
 ### 定义 4.3 与定理 4.3 · 残差、共同输入与控制器
 
-按式 (4.14) [定义残差](../ILeanSafeAutonomyCBF/Feasibility/Barrier.lean#L37) $\varphi=H_F-H_b$。这里的 `IsCandidateOn` 检查代数关系。实际沿解导数还要核查[两项可微性](#classical-candidate)。原书把直接输入依赖称为零阶。Lean 要求在域内每一点存在两个环境输入使残差不同，等价于 $L_gb_F\ne L_gb$，见 [FEAS-008](TheoremIndex.md#feas-008)。若为纯状态函数，则单独要求一阶相对阶。常值残差落在两个分支之外。[反例 61](Assumptions.md#degree-61)还说明不能从 $b$ 的相对阶直接推得 $b_F$ 的相对阶。
+按式 (4.14) [定义残差](../ILeanSafeAutonomyCBF/Feasibility/Barrier.lean#L37) $\varphi=H_F-H_b$。这里的 `IsCandidateOn` 检查代数关系。实际沿解导数还要核查[两项可微性](#classical-candidate)。原书把直接输入依赖称为零阶。Lean 要求在域内每一点存在两个环境输入使残差不同，等价于 $L_gb_F\ne L_gb$，见 [FEAS-008](TheoremIndex.md#feas-008)。若为纯状态函数，则单独要求一阶相对阶。在非空域上，若把全空间常值函数本身交给原判据，它不属于任一分支。只规定域内的常值数据时，结果还取决于[所选延拓](#candidate-domain)。[反例 61](Assumptions.md#degree-61)还说明不能从 $b$ 的相对阶直接推得 $b_F$ 的相对阶。
 
 令 $\alpha(s)=ks$，$d(x)=L_g b(x)\bar u$。在所需导数存在时，[FEAS-009](TheoremIndex.md#feas-009) 给出
 
@@ -210,7 +263,7 @@ $$
 
 **两种修正及其证明。**
 
-1. 给定解上实际选择 $U\cap K\cap U_s$ 中的输入。利用两个合格初值、输出正则性和负半轴增益符号，先保持 $\psi\ge0$，再由 $H_F=H_b+\psi$ 保持 $b_F\ge0$，见 [FEAS-015](TheoremIndex.md#feas-015)。
+1. 给定解上实际选择 $U\cap K\cap U_s$ 中的输入。利用两个合格初值、输出正则性和负半轴增益符号，先保持 $\psi\ge0$，再由 $H_F=H_b+\psi$ 保持 $b_F\ge0$，见 [FEAS-015](TheoremIndex.md#feas-015)。 其中原行的逐点可行性也能由成员关系直接读出，见[两条弱化路线](#hold-endpoint)。
 2. 对统一极值输入 $\bar u$，若相应解存在且留域，可从两个非负初值直接构造控制。[FEAS-016](TheoremIndex.md#feas-016) 使用 $L_gb\,\bar u\ge L_gb\,0=0$ 推出 $\dot\psi\ge0$。此时 $\dot b_F+\alpha_f(b_F)=b_F+\psi$，故在 $b_F<0$ 处有 $\dot b_F\ge b_F$。对 $e^{-t}b_F$ 作区间比较即得 $b_F\ge0$。这里要求 $b_F$ 在域内可微、$\alpha_f$ 在负半轴非正、$\alpha_u$ 在非负半轴为 K 类。无需事先假设该输入全程满足原行。[同模型取 $u=-1$](../Tests/Candidate.lean#L69)可同时满足三行。
 
 <a id="classical-candidate"></a>
@@ -278,6 +331,44 @@ $$
 
 [反例 70 的共同反馈](../Tests/Counterexamples/CandidateEscape.lean#L135)不可能同时具有所需的前向完备性，[相应顶点控制](../Tests/Counterexamples/CandidateEscape.lean#L145)也不存在满足假设的整段留域解。换成零输入并缩短时域，FEAS-064 仍能给出正例。上述结果涉及约束可行性，不涉及最小值取得、积分代价或最优反馈的连续性。
 
+<a id="candidate-domain"></a>
+
+### P2-01 · 定义域、状态延拓与式 (4.16) 的一致性
+
+**核查依据。** 原书第 40–41 页（PDF 第 56–57 页）的定义 4.3 按输入是否直接出现区分两种情形。式 (4.14) 的残差恒等式和式 (4.15) 的符号检验只读函数值。式 (4.16) 对状态函数求导，因此在指定工作域 $X$ 上，还须说明用哪个环境空间函数求导。以下是本库对局部使用场景的补充。
+
+**原有接口。** [`IsCandidateOn`](../ILeanSafeAutonomyCBF/Feasibility/Barrier.lean#L43) 的残差恒等式只在 $X$ 上检验，直接分支量化 $X$ 中每个状态，状态分支要求输入表达式与忽略输入的函数在全空间相等。[`IsClassicalCandidateOn`](../ILeanSafeAutonomyCBF/Feasibility/Barrier.lean#L105) 另查 $b,B$ 的环境可微性。两者保持原语义。
+
+**域内判定。** [`IsLocalCandidateOn`](../ILeanSafeAutonomyCBF/Feasibility/CandidateDomain.lean#L35) 要求 $X$ 非空，且能找到一个通过原判据、在 $X$ 上与当前表达式相同的表示。相等对环境输入空间中的每个 $u$ 成立。状态分支使用 [`IsStateCandidateOn`](../ILeanSafeAutonomyCBF/Feasibility/CandidateDomain.lean#L27) 显式保留 $\psi$，核对 $\varphi(x,u)=\psi(x)=H_F(x,u)-H_b(x,u)$ 及 $\psi$ 在 $X$ 上的一阶相对阶。
+
+| 公开结果 | 用途 |
+| --- | --- |
+| [FEAS-067](TheoremIndex.md#feas-067) | 空域时原直接分支自动成立，新判据拒绝。即使补充经典可微性，空域也没有实际状态，见[测试](../Tests/CandidateDomain.lean#L27)。 |
+| [FEAS-068](TheoremIndex.md#feas-068) · [FEAS-069](TheoremIndex.md#feas-069) | 指定延拓可恢复全空间纯状态表示的原资格，也可给出输入表达式的局部资格。 |
+| [FEAS-070](TheoremIndex.md#feas-070) | 局部资格等价于非空的直接分支或存在指定延拓。实际的[直接输入例](../Tests/CandidateDomain.lean#L42)在单点域仍依赖输入。 |
+| [FEAS-071](TheoremIndex.md#feas-071) · [FEAS-072](TheoremIndex.md#feas-072) | 允许更换域内同值的表示，或限制到非空子域。 |
+| [FEAS-073](TheoremIndex.md#feas-073) | 从 `CandidateConditions` 恢复指定延拓证书，见[反例 65 的限制版本](../Tests/CandidateDomain.lean#L84)。 |
+
+**何时可替换状态延拓。** 固定 $x$ 和共同增益 $\alpha_u$，假定 $\psi(x)=\chi(x)$。按本库的上界写法，候选行的系数与右端分别为 $-L_g\psi(x)$ 和 $L_f\psi(x)+\alpha_u(\psi(x))$。因此
+
+$$
+\operatorname{row}_{\psi}(x)=\operatorname{row}_{\chi}(x)
+\iff
+L_f\psi(x)=L_f\chi(x)\ \land\ L_g\psi(x)=L_g\chi(x).
+$$
+
+[FEAS-074](TheoremIndex.md#feas-074) 给出上述充要条件。[FEAS-075](TheoremIndex.md#feas-075) 推出与物理输入集相交后仍同集。这里比较的是仿射行的系数及常数项。仅凭可行集相同不能反推两行完全相同，例如正比例缩放就保持半空间不变。
+
+| 可用的补充条件 | 已证明的范围 |
+| --- | --- |
+| [FEAS-076](TheoremIndex.md#feas-076) · [FEAS-077](TheoremIndex.md#feas-077) | 若两种延拓在某个环境邻域相等，或在包含该点的开域相等，则函数值和两项 Lie 导数一致。要作经典解释，仍需可微性依据。 |
+| [FEAS-078](TheoremIndex.md#feas-078) | 两者域内同值、在该点环境可微，且满足 `UniqueDiffWithinAt` 时，域内导数唯一，故两个环境导数相同。[闭半空间测试](../Tests/CandidateDomain.lean#L103)包括边界。 |
+| [FEAS-079](TheoremIndex.md#feas-079) | 两者域内同值且环境可微时，只要漂移 $f(x)$ 与每个输入方向 $g(x)u$ 在该点的切锥中，两导数就在这些方向相等。[坐标轴正例](../Tests/CandidateTangent.lean#L72)中，完整环境导数不同，原点的候选行仍相同。 |
+| [FEAS-080](TheoremIndex.md#feas-080) | 同一残差的两个状态证书自动提供域内同值和环境可微性。指定点具有唯一微分性就足以比较两行。 |
+| [FEAS-081](TheoremIndex.md#feas-081) | 在 `UniqueDiffOn` 域上，更换为域内同值且逐点环境可微的函数，可保留 `CandidateConditions` 全部条件和原比例系数。[独立下游](../integration/Downstream/IntegralDemo/Feasibility.lean#L349)核对闭半轴上的替换。 |
+
+[反例 72](Assumptions.md#candidate-extension-72)表明仅要求非空、光滑和域内同值仍不够。开域、环境邻域同值、完整导数唯一分别是可用的充分条件，并非都必需。无法证明替换合法时，直接保留所选状态延拓，并对它应用式 (4.16)。这些结论均不单独保证轨迹留域或整段解存在。见[调用方法](LibraryUsage.md#candidate-domain)。
+
 <a id="sign"></a>
 
 ### 式 (4.18)–(4.21) · 对称内盒和变号
@@ -286,9 +377,60 @@ $$
 
 对称盒上的精确最大裕度是 $L_fb+\alpha(b)+\sum_i |a_i|r_i$ [CON-033](TheoremIndex.md#con-033)。固定端点的乘积可以光滑，随符号切换的极值却可能有折点。[反例 63](Assumptions.md#symmetric-63)中 $\dot x=xu_1-u_2,\ b=x+1$，原 CBF 有证书，安全轨迹穿越零点，精确裕度 $x+2+|x|$ 在该点严格为正但不可微。使用固定合法输入得到的[光滑下界](../Tests/Counterexamples/SymmetricBox.lean#L146)为 $x+2$，保守量恰为 $|x|$。在符号变化的区域引用光滑比较定理前，需独立证明所选函数的正则性。
 
+<a id="lower-bound"></a>
+
+### P2-02 · 跨越变号点的可行性保持
+
+**适用问题。** 原书第 43–44 页式 (4.18)–(4.21) 给出对称区间和投影的处理。即使输入盒对称，精确最大值也可能包含绝对值。[初审报告第 18 页](第4章_可行性保证理论库只读审查报告_5d70dc5.pdf)提出的缺口是如何在同一轨迹跨过折点时继续证明原行可行。下列结论补充定理 4.2、4.4 的**单行沿解部分**，未把可微性归给精确最大值。
+
+**静态判据。** 记 $H(x,u)=L_fb(x)+L_gb(x)u+\alpha(b(x))$。给定工作域 $X$，取实函数 $L$ 和常数 $\sigma$。[`HasFeasibilityLowerBound`](../ILeanSafeAutonomyCBF/Feasibility/LowerBound.lean#L25) 要求
+
+$$
+\sigma\ge0,\qquad
+\forall x\in X,\quad\exists u\in U,\quad \sigma L(x)\le H(x,u).
+$$
+
+若 $L(x)\ge0$，上述见证就满足 $0\le\sigma L(x)\le H(x,u)$。这一推理不求导，也不要求存在连续的输入选择。$\sigma=0$ 时前提已包含全域逐点可行性。若希望利用下界的数值估计正裕度，应选 $\sigma>0$。
+
+**沿解证明。** 已知实际反馈 $k$ 在 $[a,d]$ 上的解 $y$ 留在 $X$，且 $L(y(a))\ge0$。令 $q=L\circ y$。在所经状态处要求 $L$ 环境可微，以便沿同一条解使用链式法则。设 $\beta(r)\le0$ 对 $r<0$ 成立。只要在 $q(t)<0$ 时有
+
+$$
+0\le L_f L(y(t))+L_g L(y(t))\,k(t,y(t))+\beta(q(t))
+=\dot q(t)+\beta(q(t)),
+$$
+
+就有 $\dot q(t)\ge-\beta(q(t))\ge0$。由[闭区间标量比较](../ILeanSafeAutonomyCBF/Foundations/Nonnegative.lean)可得 $q(t)\ge0$，再逐点使用静态判据。常用版本取 $L\in C^1$，要求实际输入全程满足比较行。两种版本都以给定解为前提。原行的见证不参与计算 $\dot q$。
+
+**为什么能跨过变号点。** 假设某个时刻 $s$ 有 $q(s)<0$。由连续性，在 $[a,s]$ 上存在最后一个 $q(r)\ge0$ 的时刻 $r$。在 $(r,s)$ 上，$q<0$ 使导数非负，因此 $q(s)\ge q(r)\ge0$，矛盾。这个论证只对 $q$ 使用中值定理。即使在 $r$ 与 $s$ 之间最大化输入多次切换，证明仍然成立。
+
+**增益的适用范围。** $\beta$ 在负值处非正是上面推导的充分条件。仅有非负半轴上的 K 类条件不能保证这一步。[第 2 章反例 8](../Tests/Counterexamples/CBFExtension.lean)中 $q(t)=-t^2$，负值处取增益值 $2$，即使比较行在 $[0,1]$ 上非负也不能保持 $q\ge0$。该例针对标量保号步骤，未断言所有其他增益延拓都会导致原行不可行。
+
+| 公开结果 | 数学内容与验证 |
+| --- | --- |
+| [FEAS-082](TheoremIndex.md#feas-082) | 固定合法输入满足下界不等式就足够，允许严格次优。见[下游见证](../integration/Downstream/IntegralDemo/Comparison.lean#L142)。 |
+| [FEAS-083](TheoremIndex.md#feas-083) | 有统一最大化输入时，新判据与使用该输入的缩放不等式及 $\sigma\ge0$ 等价。取精确下界和单位缩放后，初始原行可行恰好给出所需初值。[一阶原结论](../Tests/LowerBound.lean#L24)与[高阶原结论](../Tests/LowerBound.lean#L40)均可从新定理重新推出。 |
+| [FEAS-084](TheoremIndex.md#feas-084) | 零缩放的等价判据及[边界测试](../Tests/LowerBound.lean#L94)。 |
+| [FEAS-085](TheoremIndex.md#feas-085) | 非空紧输入集上，原行关于输入连续，最大裕度可达。可直接与最大值比较，见[对称盒绝对值公式的调用](../Tests/LowerBound.lean#L64)。 |
+| [FEAS-086](TheoremIndex.md#feas-086) | 对 $m=n+1$ 的自治递推末行，将输出与增益换成 $\psi_n,\alpha_n$（Lean 从零计数）。[任意时刻的静态判据](../Tests/LowerBound.lean#L52)无需先展开高阶 Lie 导数。 |
+| [FEAS-087](TheoremIndex.md#feas-087) | 下界非负给出原行可行。省略输入合法性或允许负缩放会破坏推论，见[数值检验](../Tests/LowerBound.lean#L81)。 |
+| [FEAS-088](TheoremIndex.md#feas-088) | 只在所经状态处要求可微，比较行只需在下界为负时成立。 |
+| [FEAS-089](TheoremIndex.md#feas-089) | 光滑版本同时返回沿解的下界非负和原行输入集非空。 |
+| [FEAS-090](TheoremIndex.md#feas-090) | 正阶自治 HOCBF 末行沿解保持可行，含 $m=1$。见[二阶调用](../integration/Downstream/IntegralDemo/Comparison.lean#L184)。 |
+
+**反例 63 的两条验证路线。** 取 $H=xu_1-u_2+x+1$，实际控制恒为 $(0,-1)$，解为 $x(t)=t-1$，$\sigma=1$、$\beta=\mathrm{id}$。只复用原例的解、系数及静态性质，沿程可行性由新定理推出。
+
+| 下界 | 合法见证与范围 | 实际轨迹上的比较 |
+| --- | --- | --- |
+| [$L_1=x+2$](../Tests/LowerBoundCrossing.lean#L53) | 取 $(0,-1)$，$x\ne0$ 时严格次优 | $\dot L_1+L_1=t+2$。对任意 $t\ge0$ 得到存在性，并由 $H(x,(0,-1))=L_1$ 另证实际输入可行。 |
+| [$L_2=x+2+x^2$](../Tests/LowerBoundCrossing.lean#L100) | 在 $[-1,1]$ 取 $(x,-1)$，两端点分别要求第一分量为 $-1$ 和 $1$，[不存在统一见证](../Tests/LowerBoundCrossing.lean#L82)。 | $\dot L_2+L_2=(x+3/2)^2+3/4$。得到整个 $[0,2]$ 可行，并核验[变号前、当时及之后](../Tests/LowerBoundCrossing.lean#L115)。 |
+
+$L_2$ 在该区间内比 $L_1$ 多出 $x^2$，与精确值还差 $|x|-x^2$。穿越 $x=0$ 时这两个光滑下界都等于 $2$。这不改变[反例 63](Assumptions.md#symmetric-63)关于精确裕度不可微的结论。
+
+**适用限制。** [反例 73](Assumptions.md#lower-initial-73)检验下界初值、沿程比较和实际输入三者的差别。结论没有给出多行共同输入、可执行的反馈选择、整段解存在、原输出安全或 OCP 最优性。调用方式见[使用指南](LibraryUsage.md#lower-bound)，验收见[整改清单](Chapter4Remediation.md#p2-02)。
+
 <a id="first-order-checks"></a>
 
-### 本地验收
+### 第 4.2.1 节初次入库时的本地验收
 
 - `lake build` 与以 `cbd70aa` 为历史基线的 `lake test` 通过。公理审查覆盖 250 个模块、5,178 个声明（含自动生成项）。443 条公开定理与引理均通过索引、总入口和编号历史检查。本轮新增 CON-024–033 与 FEAS-001–023。
 - 内核重放覆盖主库 96 个模块（含总入口）、示例 34 个、测试 120 个。补充线性增益和重启检验后，对变更的 `Tests.FeasibilityQP` 和 `Tests.Candidate` 分别再次重放。
@@ -351,7 +493,7 @@ $$
 
 **为何还要检查具体控制。** 在反例 65 的系统上另取初值 $(0,0)$，执行 $u=\max(0,\min(y+1,1))$。沿解 $y=e^{-t}-1$，故 $B=e^{-t}>0$，$H_F=e^{-t}$，而 $H_2=y-u=-1$。每个时刻都有共同输入 $-1$，实际反馈却使原输出在 $3\log4$ 时为负。见[辅助行单独执行测试](../Tests/HighOrderControl.lean#L217)。这限定了定理 4.4 中“任意控制器”的结论范围。即使沿解始终有可行输入，所选反馈仍可能使输出越界。
 
-**式 (4.26)。** [FEAS-031](TheoremIndex.md#feas-031)证明 $H_m+\varphi=H_F$。同一输入若实际满足原高阶行和残差非负，便能用[直接分支 FEAS-036](TheoremIndex.md#feas-036)保持初始非负的 $B$。状态分支则要求精确残差只依赖状态，且具有一阶相对阶。原书条件 $L_f\varphi\ge0$、$L_g\varphi=\gamma L_gL_f^n b$、$\gamma>0$ 及 $0\in U$ 通过[FEAS-037](TheoremIndex.md#feas-037)传给末级候选接口。
+**式 (4.26)。** [FEAS-031](TheoremIndex.md#feas-031)证明 $H_m+\varphi=H_F$。同一输入若全程合法并实际满足原高阶行和残差非负，便能用[直接分支 FEAS-036](TheoremIndex.md#feas-036)保持初始非负的 $B$。仅有数值不等式时可改用[行值比较](#hold-endpoint)。状态分支则要求精确残差只依赖状态，且具有一阶相对阶。原书条件 $L_f\varphi\ge0$、$L_g\varphi=\gamma L_gL_f^n b$、$\gamma>0$ 及 $0\in U$ 通过[FEAS-037](TheoremIndex.md#feas-037)传给末级候选接口。
 
 **反例 65。** 取 $\dot x=y-x/6,\ \dot y=-u,\ U=[-1,1]$，有 $H_2=y-u,\ B=y+1,\ \varphi=y+2$。从 $(6,1)$ 出发，执行将 $(y+2)/3$ 截断至 $[0,1]$ 的反馈。该反馈在整个候选安全集上合法且满足候选行，初始时还满足原行和辅助行。在 $\tau=3\log4$ 时，$b=3/2,\ \psi_1=-5/4,\ \varphi=3/4,\ B=-1/4$。因此即便物理输出尚为正，此时已经不存在合法输入使原行非负。见[详细计算与证书](Assumptions.md#high-candidate-65)、[闭环反例](../Tests/Counterexamples/HighOrderCandidate.lean#L156)及[同一初值的零控制解](../Tests/Counterexamples/HighOrderCandidate.lean#L184)。这否定了仅执行候选行即可保证后续可行的全称读法。
 
@@ -362,6 +504,45 @@ $$
 3. [FEAS-040](TheoremIndex.md#feas-040)直接取 $\bar u$。若该常值控制有留域解、两初值非负、$B$ 在域内可微，且增益满足相应符号和 $\mathcal K$ 条件，则 $L_gw\,\bar u\ge L_gw\,0=0$，因而 $\dot\varphi\ge0$。利用 $\dot B+\alpha_f(B)=B+\varphi$，在 $B<0$ 处有 $\dot B\ge B$，由积分因子排除变负。由此在整段上构造共同输入，无须预设该解已经满足原行。见[非恒定轨迹](../Tests/HighOrderControl.lean#L138)。
 
 **回到原输出。** 另给完整高阶初始交集、结构链及每级增益在负半轴非正的条件，[FEAS-041](TheoremIndex.md#feas-041)从实际执行末行推出各级约束及 $b\ge0$ 沿解保持。单独的 $B\ge0$ 不能代替这些初始条件。
+
+<a id="hold-endpoint"></a>
+
+### P2-04 · 从切换前的条件推出终点可行性
+
+**问题的量词。** 对原书第 45–46 页式 (4.25)–(4.26) 和定理 4.4–4.5，记原行值为 $H(x,u)$，固定合法参考输入为 $\ell$，令 $B(x)=H(x,\ell)$。对自治高阶约束，$H$ 取 $m=n+1$ 阶递推末行，按 [FEAS-028](TheoremIndex.md#feas-028) 使用前一级函数的一阶判据。要证明的是存在 $u\in U$ 通过原行。实际控制、某个合法见证和下一段的命令可以各不相同。
+
+**旧条件能直接给出什么。** 若 $\ell$ 在 $X$ 上最大化原行，且某一时刻 $x(t)\in X$、$k(t)\in U$、$H(x(t),k(t))\ge0$，则 $B(x(t))\ge H(x(t),k(t))\ge0$。这就给出了 [FEAS-036](TheoremIndex.md#feas-036) 的全部结论及 [FEAS-015](TheoremIndex.md#feas-015)、[FEAS-039](TheoremIndex.md#feas-039) 的余量分量。[逐点证明](../Tests/Endpoint.lean#L18)不使用轨迹、初值或残差。[候选分量](../Tests/Endpoint.lean#L31)仍要比较。原证明成立，对余量分量而言，初值与残差等条件可以省去。[FEAS-035](TheoremIndex.md#feas-035) 只执行辅助行，[FEAS-040](TheoremIndex.md#feas-040) 构造固定控制，两条结果仍独立适用。
+
+#### 路线 A · 数值行与比较
+
+沿给定解写 $H_F(x,u)=L_f B(x)+L_g B(x)u+\alpha_f(B(x))$，残差为 $R=H_F-H$。取任一固定 $\ell\in U$，要求 $B(x(a))\ge0$、$B$ 连续可微且 $\alpha_f$ 在负半轴非正。对同一个驱动输入，仅要求原行和残差的**数值**非负。于是
+
+$$
+\frac{d}{dt} B(x(t))+\alpha_f(B(x(t)))=H(x(t),k(t))+R(x(t),k(t))\ge0 .
+$$
+
+在 $B<0$ 的区间上导数非负。对任意 $a\le t<d$，将方程与行值限制到 $[a,t]$，由 [闭区间比较 CBF-006](../ILeanSafeAutonomyCBF/CBF/Interval.lean#L26) 得到 $B(x(t))\ge0$。若 $x$ 在 $d$ 左连续，余量也左连续，故 [CBF-012](TheoremIndex.md#cbf-012) 将非负性传到 $d$。[CBF-013](TheoremIndex.md#cbf-013) 封装这个论证。$a=d$ 时直接读取初值。全程无需 $\ell$ 最大化原行，也无需驱动输入属于 $U$。若要称驱动轨迹为可执行控制轨迹，必须另证输入合法。
+
+| 证明分支 | 一阶 | 高阶 |
+| --- | --- | --- |
+| 直接残差 | [FEAS-100](TheoremIndex.md#feas-100) 由 $H,R\ge0$ 得 $H_F\ge0$ | [FEAS-101](TheoremIndex.md#feas-101) 只检查半开段，[FEAS-102](TheoremIndex.md#feas-102) 适配闭段解 |
+| 状态候选 | [FEAS-103](TheoremIndex.md#feas-103) 先比较 $\varphi$，再以沿解等式 $\varphi=R$ 比较 $B$ | [FEAS-104](TheoremIndex.md#feas-104) 从候选条件取出残差等式，终点不要求留域 |
+| 实际零阶保持 | [SD-033](TheoremIndex.md#sd-033) 仅对半开段的实际信号检查式 (4.13) | [SD-034](TheoremIndex.md#sd-034) 直接检查式 (4.25)，无需预设原行全程可行 |
+
+状态分支还要给出候选初值非负、连续可微性、候选增益在负半轴非正及实际候选行非负。恢复的 $\ell$ 通过原行，未自动获得候选行、完整高阶交集或其他硬约束。[原三条签名](../Tests/Endpoint.lean#L40)均可由新结果推出。实际保持时由拼接解给出状态左极限，旧段证书可通过 [SD-031](TheoremIndex.md#sd-031) [提供半开段的实际行](../Tests/Endpoint.lean#L98)。
+
+#### 路线 B · 逐点见证与左极限
+
+设 $a<d$，只在 $[a,d)$ 要求留域和逐点存在合法原行见证。固定合法角点 $\ell$ 在域内最大化原行，故 $B(x(t))\ge0$ 对所有 $t<d$（且 $t\ge a$）成立。若 $B\circ x$ 在 $d$ 沿该半开段连续，则
+
+$$
+B(x(d))=\lim_{t\uparrow d} B(x(t))\ge0,\qquad
+\ell\in\{u\in U:H(x(d),u)\ge0\}.
+$$
+
+[FEAS-098](TheoremIndex.md#feas-098) 处理一阶，[FEAS-099](TheoremIndex.md#feas-099) 处理自治正阶。任意逐时合法控制都可以提供前提中的见证。这里不需要初值、方程、导数、残差、控制极限或终点留域。左连续性施加在余量上，单有状态连续性时还需确保余量沿轨迹连续。
+
+**可检验的边界。** [反例 75](Assumptions.md#endpoint-switch-75)在真实切换时刻恢复可行见证，同时排除新命令自动合格。改变终值或取空半开段会破坏纯极限推论。[二阶数值测试](../Tests/EndpointValues.lean#L70)另检验初值与残差的作用。[下游算例](LibraryUsage.md#hold-endpoint)在终点恰好离开比较域。以上结论限于给定轨迹上的原行可行性，整段最优控制问题的存在性、下一步执行与递归可行性仍需各自的证明。见[整改清单](Chapter4Remediation.md#p2-04)。
 
 <a id="high-ocp"></a>
 
@@ -374,6 +555,50 @@ $$
 * **逐点。** [FEAS-047](TheoremIndex.md#feas-047)给出所有硬行共享同一输入的充要条件。[FEAS-048](TheoremIndex.md#feas-048)在有限指标、有限维实内积输入空间中给出有限 QP 表示。[FEAS-049](TheoremIndex.md#feas-049)从可行轨迹提取每个时刻的可行决策。若在 $X\cap\{B\ge0\}$ 上额外行与原行共同可行，定理 4.4 的沿解结论可提升为[沿解增广点问题可行 FEAS-050](TheoremIndex.md#feas-050)。反例 65 的失效状态则[既无点决策也无重启轨迹](../Tests/HighOrderFeasibility.lean#L112)。
 * **后继。** 若可行状态均有允许后继，且每个允许后继都能由正时长、全段留域且执行辅助行的常值保持段实现，[FEAS-051](TheoremIndex.md#feas-051)结合上述相容性给出定义 4.1。见[一秒平衡保持段](../Tests/HighOrderFeasibility.lean#L152)。仅在采样点检查辅助行不包含这份整段证据。
 * **存在性。** [FEAS-052](TheoremIndex.md#feas-052)从辅助 CBF、初始非负性、局部 Lipschitz 共同反馈和闭环前向完备性构造一条增广可行轨迹。[测试](../Tests/HighOrderFeasibility.lean#L166)验证了从任意状态出发的解。状态候选分支还可用[FEAS-053](TheoremIndex.md#feas-053)从固定顶点的留域解直接取得可行松弛，见[实际调用](../Tests/HighOrderFeasibility.lean#L106)。
+
+<a id="direct-residual"></a>
+
+#### P2-05 · 式 (4.27) 的直接残差会排除哪些控制
+
+**原书与接口。** 第 45 页式 (4.26) 给出残差分解，第 46 页式 (4.27) 的直接分支要求该残差非负。记原高阶末行为 $H$，式 (4.25) 的辅助行为 $H_F$，残差 $R=H_F-H$。所有行使用同一时刻、状态和物理控制。前面的 $1+u\ge0$ 在 $[-1,1]$ 上自动满足。这里保留原测试，另检验附加行确实改变解集的情况。
+
+**保守性判据。** 定义 $K=\{u\in U:H\ge0\}$、$K_F=\{u\in K:H_F\ge0\}$。直接分支的集合为
+
+$$
+K_R=\{u\in K:R\ge0\}=\{u\in U:0\le H\le H_F\}\subseteq K_F\subseteq K .
+$$
+
+[FEAS-105](TheoremIndex.md#feas-105) 与 [FEAS-106](TheoremIndex.md#feas-106) 证明等式和包含关系。[FEAS-107](TheoremIndex.md#feas-107) 证明 $K_R\subsetneq K_F$ 当且仅当有合法控制满足 $0\le H_F<H$。因此，同时执行原行和辅助行时，额外要求 $R\ge0$ 是充分的，反向一般不成立。若两行已经共同成立，恰好还需 $H\le H_F$ 才能保留原控制。
+
+**标量判据。** 对 $U=[l,h]$、$H=r-u$、$H_F=s-2u$，原行要求 $u\le r$，直接行要求 $u\le s-r$。由 [FEAS-108](TheoremIndex.md#feas-108) 得 $K_R=[l,\min\{h,r,s-r\}]$。[FEAS-109](TheoremIndex.md#feas-109) 给出非空的三个条件 $l\le h,\ l\le r,\ l\le s-r$。[FEAS-110](TheoremIndex.md#feas-110) 给出与原行比较的严格收缩判据 $l\le\min(h,r)$ 且 $s-r<\min(h,r)$。上界低于下界时按空集处理。
+
+**逐点与整段。** [FEAS-111](TheoremIndex.md#feas-111) 将单条直接残差下的 `highPointwise` 可行性化为 $K_R$ 非空。[FEAS-112](TheoremIndex.md#feas-112) 对同一组状态、控制和松弛轨迹给出 `HighFeasible` 的充要条件，即未增广轨迹可行且逐时 $H\le H_F$。[FEAS-113](TheoremIndex.md#feas-113) 将直接残差替换成辅助行时保留这组轨迹。[FEAS-114](TheoremIndex.md#feas-114) 由规定初态处的逐点冲突排除任意整段增广可行解。松弛只能放宽 CLF 行。
+
+**具体模型。** 沿用反例 64 的动力学 $\dot x=v,\ \dot v=-x-2v-u$ 和 $b=x$，改取 $\alpha_1=\mathrm{id},\ \alpha_2=3\,\mathrm{id},\ \alpha_f=\mathrm{id}$。Lean 中前两级增益编号是 `0` 和 `1`。取 $W=x+v$，于是
+
+$$
+\dot W=-W-u,\quad H=2W-u,\quad B=2W+1,\quad H_F=1-2u,\quad R=1-2W-u .
+$$
+
+[模型与证书](../Tests/DirectPlant.lean#L35)验证相对阶、原书展开式与递推末行、精确可行性余量、经典直接候选及辅助障碍。由此得到[精确区间](../Tests/Counterexamples/DirectResidual.lean#L34)及[逐点充要条件](../Tests/Counterexamples/DirectResidual.lean#L77)
+
+$$
+K_R=[-1,\min\{1,2W,1-2W\}],\qquad
+K_R\ne\varnothing\ \Longleftrightarrow\ -\tfrac12\le W\le1 .
+$$
+
+| $W$ 的范围 | 原行与增广行 |
+| --- | --- |
+| $W<-1/2$ | 原行已经不可行 |
+| $-1/2\le W\le1/4$ | 直接行不改变原区间 $[-1,2W]$ |
+| $1/4<W\le1$ | 直接行将上界降为 $1-2W$，可行域仍非空 |
+| $W>1$ | 原行允许全盒，控制 $0$ 同时通过辅助行，直接行与输入下界冲突 |
+
+[相对原行](../Tests/Counterexamples/DirectResidual.lean#L49)和[相对两行交集](../Tests/Counterexamples/DirectResidual.lean#L60)的严格收缩都恰好发生在 $W>1/4$。后者可用 $u=1/2$ 见证，此时 $H_F=0<H$。[独立下游](../integration/Downstream/IntegralDemo/Direct.lean#L126)核对两端 $W=-1/2,1$ 都只允许 $-1$。
+
+**整段存在的额外证明。** 本例在 $[0,1]$ 采用自由实值 CLF 松弛。必要性来自初始逐点判据。充分性使用[恒定命令 $-1$ 的显式解](../Tests/DirectTrajectory.lean#L186)，沿解 $W(t)=1+(W(0)-1)e^{-t}$ 始终介于初始值和 $1$ 之间。取实际 CLF 行值为松弛，得到[整段可行且代价可积](../Tests/DirectTrajectory.lean#L212)。因此本例的[整段存在及有限代价判据](../Tests/Counterexamples/DirectResidual.lean#L130)与初始逐点可行性等价。这一逆向推论依赖显式解。要由高阶行保持物理安全还需初始交集 $x(0)\ge0,\ W(0)\ge0$，不能单凭 $K_R\ne\varnothing$ 推出。这里没有声称达到积分最优值。
+
+**案例对照。** [正例](../Tests/DirectTrajectory.lean#L161)与[反例 76](Assumptions.md#direct-residual-76)分别验证区间收缩和冲突。对固定零输入、初态 $(a,0)$ 的解析轨迹，存在可行松弛[当且仅当](../Tests/DirectTrajectory.lean#L138) $0\le a\le1/2$。允许重新选择控制时，可行范围扩大为 $-1/2\le a\le1$。参阅[下游调用](LibraryUsage.md#direct-residual)与[整改验收](Chapter4Remediation.md#p2-05)。
 
 <a id="high-family"></a>
 

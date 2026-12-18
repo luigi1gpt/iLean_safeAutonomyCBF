@@ -2,7 +2,7 @@
 
 [第 4.1 节 · 罚权与高阶初值](#penalty) · [反例 58 · 推论](#penalty-58) · [反例 59 · 定理](#penalty-59)
 
-[第 4.2 节引言与第 4.2.1 节](Chapter4Coverage.md#first-order) · [反例 60 · 力与加速度](#units-60) · [反例 61 · 相对阶](#degree-61) · [反例 62 · 控制选择](#candidate-62) · [反例 63 · 变号点](#symmetric-63) · [反例 69 · 候选折点](#candidate-kink-69) · [反例 70 · 共同输入与有限时间逃逸](#candidate-escape-70)
+[第 4.2 节引言与第 4.2.1 节](Chapter4Coverage.md#first-order) · [反例 60 · 力与加速度](#units-60) · [反例 61 · 相对阶](#degree-61) · [反例 62 · 控制选择](#candidate-62) · [反例 63 · 变号点](#symmetric-63) · [反例 69 · 候选折点](#candidate-kink-69) · [反例 70 · 共同输入与有限时间逃逸](#candidate-escape-70) · [反例 65 的限制版本](#restricted-65) · [反例 72 · 状态延拓](#candidate-extension-72) · [反例 73 · 保守下界初值](#lower-initial-73) · [反例 74 · 同端点与实际保持段](#rotation-hold-74) · [反例 75 · 切换时刻的可行见证与实际命令](#endpoint-switch-75) · [反例 76 · 直接残差与输入界冲突](#direct-residual-76)
 
 [第 4.2.2 节 · 一般理论](Chapter4Coverage.md#high-order) · [反例 64 · 高阶裕度退化](#high-degree-64) · [反例 65 · 候选反馈与高阶交集](#high-candidate-65)
 
@@ -2459,6 +2459,8 @@ $$
 
 [合法控制 $(0,-1)$](../Tests/Counterexamples/SymmetricBox.lean#L83) 产生 $x(t)=t-1$，全程满足原行并在 $t=1$ 穿过变号点。安全集上[不存在统一最大化输入](../Tests/Counterexamples/SymmetricBox.lean#L132)。固定该合法控制可取[光滑下界](../Tests/Counterexamples/SymmetricBox.lean#L146) $x+2$，与精确裕度相差 $|x|$。式 (4.18)–(4.21) 的对称化可用于逐点比较，原盒含零时取[内接对称盒](../ILeanSafeAutonomyCBF/Constraints/SymmetricBox.lean#L45)也可能缩小可行集，仍须单独验证可微性。
 
+**跨越折点的修正。** [P2-02](Chapter4Coverage.md#lower-bound) 用上述线性下界证明所有非负时刻均可行。在 $[0,2]$ 上还可用更紧的 $x+2+x^2$，合法见证 $(x,-1)$ 随状态变化，[不存在满足该下界的固定见证](../Tests/LowerBoundCrossing.lean#L82)。实际控制仍为 $(0,-1)$，比较行在变号点两侧及该点均严格为正。
+
 ## 第 4.2.2 节 · 高相对阶可行性保证的一般理论
 
 [原书逐项对照](Chapter4Coverage.md#high-order) · 印刷第 44–46 页，PDF 第 60–62 页，式 (4.22)–(4.27) 及注 4.1。
@@ -2724,6 +2726,149 @@ $$
 3. [严格性引理](../Tests/Counterexamples/ACCHoldConservative.lean#L28)证明，对任意正增益和正时长，检查通过就要求起点的两条导数行均有严格余量。即使加速度为零，也要求 $d>0$，因而用 $v+d\Delta$ 估算相对速度会严格收紧候选行。起点的等号排除了[所有实数 $d$](../Tests/Counterexamples/ACCHoldConservative.lean#L126)。
 
 **结论范围。** 检查仍是充分条件。拒绝时既可能像[反例 68](#acc-hold-68)一样失去可行性，也可能像本例一样保留唯一最优解。[对照测试](../Tests/ACCOptimalExecution.lean#L71)还验证两例均未从表中初态出发。五组增益的[多步证明](Chapter4Coverage.md#optimal-holds)直接跟踪状态和重新求解的裕度，无需每步通过该检查。
+
+<a id="restricted-65"></a>
+
+## 反例 65 的限制版本 · 同值表达式的候选资格
+
+沿用[反例 65](#high-candidate-65)的系统和状态残差 $\psi(x,y)=y+2$。在 $D=\{y\ge0\}$ 及其内部 $D^\circ=\{y>0\}$ 考察
+
+$$
+\varphi_1(x,y,u)=y+2,\qquad
+\varphi_2(x,y,u)=y+2+\min(y,0)^2u.
+$$
+
+两表达式在两个域上对任意输入相同，都等于式 (4.14) 的残差，第二个表达式[关于状态与输入联合连续可微](../Tests/Counterexamples/RestrictedCandidate.lean#L89)。但在域外点 $(0,-1)$，合法输入 $0,1$ 使第二个表达式分别取 $1,2$。因此它在域内没有直接输入依赖，又无法写成全空间忽略输入的函数。[原判据](../Tests/Counterexamples/RestrictedCandidate.lean#L97)在两个域均接受第一种表示、拒绝第二种。
+
+[新接口](../Tests/CandidateDomain.lean#L84)允许对两者指定同一状态延拓 $\psi$。固定任意输入取切片，在[开域](../Tests/CandidateDomain.lean#L96)及[包含边界的闭域](../Tests/CandidateDomain.lean#L103)均验证 Lie 项相同。这个变体检验原模型在限制定义域后的表示问题，沿用编号 65，不改变原反例针对控制器量词的结论。
+
+<a id="candidate-extension-72"></a>
+
+## 反例 72 · 同一单点域的两种光滑状态延拓
+
+**被否定的推断。** 只要工作域非空、两种延拓在域内同值且都满足定理 4.3 的状态条件，式 (4.16) 就唯一确定。[反例总声明](../Tests/Counterexamples/CandidateExtension.lean#L111)来自原书第 40–41 页的定义 4.3 与初审报告第 12 页的延拓问题。
+
+复用[反例 61](#degree-61)的零漂移模型 $\dot x=-u$，$U=[-1,1]$，$b=x$，$\alpha=\alpha_f=\mathrm{id}$，固定最大化输入 $-1$。此时 $B=x+1$，故 $H_F-H_b\equiv1$。仅在 $X=\{0\}$ 指定候选数据，取 $\psi_k(x)=1+kx$。任意 $k>0$ 时它在该域取值为 1，满足[状态条件](../Tests/Counterexamples/CandidateExtension.lean#L43)和[经典候选要求](../Tests/Counterexamples/CandidateExtension.lean#L58)。漂移项为零，输入项为 $-ku$，平行系数 $\gamma=k$。
+
+| 单位增益下的量 | $\psi_1$ | $\psi_2$ |
+| --- | --- | --- |
+| 式 (4.16) 在零点的行值 | $1-u$ | $1-2u$ |
+| 原始半空间 | $u\le1$ | $u\le1/2$ |
+| 与物理输入界相交 | $[-1,1]$ | $[-1,1/2]$ |
+| 合法输入 $3/4$ | 通过 | 拒绝 |
+
+[阈值与区间](../Tests/Counterexamples/CandidateExtension.lean#L68)、[分离输入与严格包含](../Tests/Counterexamples/CandidateExtension.lean#L85)均已验证。同一个常值表示在新接口下可选这两种延拓，但在零点既不具备域内唯一微分性，两个延拓也不在任何环境邻域内相等，见[单点域测试](../Tests/CandidateDomain.lean#L64)。
+
+**结论边界。** 原安全行在该点已经要求 $u\le0$，所以和它再相交后，两种情况下的[联合输入集相同](../Tests/Counterexamples/CandidateExtension.lean#L99)。本例否定的是仅由域内函数值确定候选行及其输入集，不否定给定延拓后的共同输入定理。完整导数不同也未必导致行不同，见[切向正例](../Tests/CandidateTangent.lean#L72)和[替换条件](Chapter4Coverage.md#candidate-domain)。
+
+<a id="lower-initial-73"></a>
+
+## 反例 73 · 初始原行可行不能替代保守下界初始非负
+
+[Lean 声明](../Tests/Counterexamples/LowerBound.lean#L73) · [沿实际闭环解的定理](TheoremIndex.md#feas-089) · [第 4 章 P2-02](Chapter4Remediation.md#p2-02)
+
+**检验的命题。** 沿一条给定轨迹，已找到光滑的可行下界，且实际输入始终满足下界比较行。如果只知道初始原行可行，能否保证以后每个状态的原行都有合法可行输入？
+
+取 $\dot x=-u$、$U=[-1,1]$、$b(x)=x$、$\alpha=\beta=\mathrm{id}$。原行是 $H(x,u)=x-u\ge0$，最大裕度为 $x+1$。实际控制 $k=1$ 合法，解 $x(t)=1-t$ 在 $[0,3]$ 上留在 $X=[-2,1]$。原输出具备 CBF 证书。
+
+1. **下界确实成立。** 取 $\sigma=1$，$L(x)=-2e^{x+2}$。对 $x\in X$，$L(x)\le-2\le x=H(x,0)$，因而 $u=0$ 是[合法见证](../Tests/Counterexamples/LowerBound.lean#L61)。它无需最大化原行。
+2. **实际比较处处成立。** $L$ 光滑且 $dL/dx=L$。由于 $\dot x=-1$，有 $\dot L+L=0$，见[精确等式](../Tests/Counterexamples/LowerBound.lean#L66)。但 $L(x(0))=-2e^3<0$，比较等式允许下界一直从负侧靠近零。
+3. **初末情况相反。** $H(1,1)=0$，所以初始时刻连实际输入都满足原行。到 $t=3$ 时，任意合法输入都有 $H(-2,u)\le-1<0$，[输入集为空](../Tests/Counterexamples/LowerBound.lean#L48)。
+
+**结论边界。** 反例排除了在一般保守下界定理中直接用初始原行可行替换 $L(x(0))\ge0$。下界非负是这一路径的充分条件，不能由负下界判断原行无解。改用可达的精确最大裕度时，初始原行可行等价于初始裕度非负。此例另外选择了不始终执行原行的控制器，未否定执行原安全行的前向不变性定理。
+
+**同一轨迹上的对照。** 改用精确下界 $L_*(x)=x+1$ 和 $\beta(r)=2r$，比较行值为 $3-2t$。初值和初始比较行均严格为正，[只检查初始时刻](../Tests/Counterexamples/LowerBound.lean#L98)仍无法保证 $t=3$ 可行。在 $[0,3/2]$ 内比较条件确实全程成立，[Lean 验证](../Tests/Counterexamples/LowerBound.lean#L105)了原行始终可行，同时实际输入在 $0<t\le3/2$ 时均违反原行，因为 $H(1-t,1)=-t$。
+
+**缩放和输入界的独立检验。** 同一模型在 $x=-2$ 处取 $L=1$。非法输入 $u=-3$ 能给出 $H=1$。另取合法输入 $u=-1$ 和负缩放 $\sigma=-1$，仍有 $\sigma L=H=-1$。两种数值比较都无法给出合法可行输入，见[边界检验](../Tests/LowerBound.lean#L81)。$\sigma=0$ 则已预设全域逐点可行，见[零缩放判据](TheoremIndex.md#feas-084)。
+
+<a id="rotation-hold-74"></a>
+
+## 反例 74 · 相同端点不能确定实际保持段是否合格
+
+[Lean 打包声明](../Tests/Counterexamples/RotationHold.lean#L118) · [时长与重复执行](../Tests/CertifiedHold.lean#L36) · [P2-03 的修正条件](Chapter4Coverage.md#certified-hold)
+
+**检验的推论。** 设某对端点已通过 `HasCertifiedHold` 验证。若实际保持段也连接这两个端点，能否直接推断该段全程留域、满足辅助行且水平非负？
+
+取 $U=[0,1]$、初态 $p=(1,0)$，保持时长 $2\pi$。系统与检验水平为
+
+$$
+\dot x=-uy,\qquad \dot y=ux,\qquad B(x,y)=x,\qquad \alpha_f(r)=r.
+$$
+
+沿常输入解，辅助行值 $H_B=\dot B+\alpha_f(B)=x-uy$。两条轨迹在每个时刻都满足各自的微分方程，且输入合法。
+
+| 比较项 | 静止段 | 旋转段 |
+| --- | --- | --- |
+| 常输入 | $0$ | $1$ |
+| [真实解](../Tests/Counterexamples/RotationHold.lean#L67) | $(1,0)$ | $(\cos t,\sin t)$ |
+| 起点与终点 | 均为 $p$ | 均为 $p$ |
+| 起点和终点的辅助行值 | $1$ | $1$ |
+| $t=\pi$ 时的水平与辅助行值 | $1,\ 1$ | $-1,\ -1$ |
+| $B$ 的全段最小值 | $1$ | [$-1$](../Tests/Counterexamples/RotationHold.lean#L92) |
+| 指定执行证书 | 成立 | 不成立 |
+
+**第一项检验，改变输入。** 在单点工作域 $X=\{p\}$ 上，静止段能给出原端点证书。旋转段在半程到达 $(-1,0)$，既离开工作域，也违反辅助行。把工作域放宽到整个状态空间后，离域问题消失，旋转段仍违反辅助行。[两个域的证明](../Tests/Counterexamples/RotationHold.lean#L111)说明仅凭端点证书不能给指定执行出具全段保证。保持输入 $1$ 和时长 $2\pi$ 固定时，解唯一性还排除了[改用另一条合格解](../Tests/CertifiedHold.lean#L20)的可能。
+
+**第二项检验，改变时长。** 仍取 $p$ 和输入 $1$。在 $[0,\pi/4]$ 上，$\cos t-\sin t\ge0$，短段通过认证。延长至 $9\pi/4$，终点仍是 $(\cos(\pi/4),\sin(\pi/4))$，但长段经过 $t=\pi$。因此即使输入和端点都一致，也要核对时长。见[同一旋转系统的时长对照](../Tests/CertifiedHold.lean#L36)。
+
+**第三项检验，重复采样。** 令采样周期为 $2\pi$。恒定命令 $1$ 产生[真实保持执行](../Tests/CertifiedHold.lean#L67)，每次采样都回到 $p$，每对相邻采样状态都可由静止段给出旧证书，实际状态仍在首段内越界。改用[恒零命令](../Tests/CertifiedHold.lean#L85)后，各段局部证明与实际执行匹配，可验证整个非负时间轴上的留域和水平非负。
+
+**适用边界。** 此例检验的是定义 4.1 中从端点性质推断执行过程的量词。$B$ 连续可微，但在原点有 $B=0$、$L_gB=0$，Lean 已验证它[不满足本库定义 2.3 的全局 CBF 判据](../Tests/Counterexamples/RotationHold.lean#L56)。反例不否定原有终点定理，也没有给旋转输入附加 QP 最优性假设。对于已有的实际常输入解，给出同初值、同输入和同时长的合格局部解即可[恢复指定证书](TheoremIndex.md#feas-097)。
+
+<a id="endpoint-switch-75"></a>
+
+## 反例 75 · 终点存在合法见证，切换后的命令仍可违反原行
+
+**被检验的推断。** 在 $[a,d)$ 实际执行合法控制，且原行与残差均非负，状态连续到 $d$。能否直接判定 $k(d)$ 通过终点原行？[Lean 反例](../Tests/Counterexamples/EndpointSwitch.lean#L146)给出否定答案。此例对应[第 4 章 P2-04](Chapter4Coverage.md#hold-endpoint)，区分终点存在量词与新命令的成员关系。
+
+**系统与时钟。** 取 $\dot x=u$，$U=[-1,0]$，$b(x)=x$，两个增益均为恒等函数。原行 $H(x,u)=x+u$ 在 $\ell=0$ 时最大，所以 $B(x)=x$，辅助行等于原行，残差恒为零。取采样时刻 $t_i=i$、初值 $x(0)=0$，首个命令为 $0$，以后所有命令为 $-1$。各段是[满足状态拼接条件的真实常输入解](../Tests/Counterexamples/EndpointSwitch.lean#L39)。
+
+| 时刻 | 状态与实际命令 | 结论 |
+| --- | --- | --- |
+| $0\le t<1$ | $x=0,\ u=0$ | 物理合法，$H=R=0$，首段也具备[指定证书](../Tests/Counterexamples/EndpointSwitch.lean#L66) |
+| $t=1$ | $x=0,\ u=-1$ | $0$ 仍是合法见证，逐点 QP 可行。新命令满足输入界，但 $H=-1$ |
+| $1<t\le2$ | $x=1-t,\ u=-1$ | $B=1-t<0$，任一合法输入的行值都严格为负 |
+
+**终点证明为何有效。** 以首段为例，[数值比较](../Tests/Counterexamples/EndpointSwitch.lean#L127)从零初值保持 $B\ge0$，[左极限证明](../Tests/Counterexamples/EndpointSwitch.lean#L138)从切换前存在见证恢复 $0$。切换点处旧段的左导数为 $0$，新命令给出的导数为 $-1$。Lean [通过导数唯一性证明](../Tests/Counterexamples/EndpointSwitch.lean#L94)，实际信号对应的方程不能直接从 $[0,1)$ 改成 $[0,1]$。这与旧命令驱动的闭段解相容。下一段仍需检查新命令。
+
+**同一模型的两个边界检验。**
+
+- [去掉终点左连续性](../Tests/Counterexamples/EndpointSwitch.lean#L168)。保留 $[0,1)$ 上的状态、控制、方程与两行，把终点状态单独改为 $-1$。该点仍属于 $X=(-\infty,1]$，却没有可行输入。这条改动后的路径只在半开段上解方程，不满足实际拼接条件。
+- [去掉正时长且不给初值](../Tests/Counterexamples/EndpointSwitch.lean#L197)。在 $[1,1)$ 上逐点可行的全称命题为空真，常值路径 $x=-1$ 连续但终点不可行。比较路线在单点段上仍可直接使用非负初值。
+
+**二阶对照。** 以下是同一整改项的行值条件测试，沿用[反例 65 的模型](#high-candidate-65)，不另编反例号。此时 $U=[-1,1]$，$H_2=y-u$，$\alpha_f(s)=2s$。
+
+1. [数值前提严格更弱](../Tests/EndpointValues.lean#L70)。取 $k=-2$ 和实际方程解 $(x,y)=(12t+6r-72,2t+r)$。对 $\ell=-1$，有 $B=2t+r+1$、$H_2=R=2t+r+2$。$r\ge-1$ 时闭段上能恢复合法输入 $-1$，虽然驱动值 $-2$ 始终越界。这是数学前提的独立性检验，不能将该驱动值用作物理命令。
+2. [去掉初值条件](../Tests/EndpointValues.lean#L100)。改取 $r=-2$，两行仍非负，且在 $t=1/4$ 时均为 $1/2$，此刻最大余量却为 $-1/2$，整个合法输入集里没有见证。
+3. [去掉残差条件](../Tests/EndpointValues.lean#L140)。改取实际命令 $1/2$、固定参考输入 $\ell=1$ 和轨迹 $(24-3t,1-t/2)$。参考输入起初合格，残差为 $-1-t/2$，终点 $t=1$ 时参考输入失效。实际命令 $1/2$ 仍可行。此处检验的是指定见证的保持，$\ell=1$ 并非极大角点。
+
+**使用建议。** 若目标只涉及终点输入集非空，按[终点接口](LibraryUsage.md#hold-endpoint)取出见证。要在下一段继续执行，应另证所选新命令的约束及段内保持条件。此例未给新命令附加最优性假设，也未否定原定理在给定闭段解和全程成员关系下的结论。
+
+<a id="direct-residual-76"></a>
+
+## 反例 76 · 原行和辅助行共同可行，直接残差却与输入界冲突
+
+**检验的推断。** 同一个输入使原高阶行 $H$ 和辅助行 $H_F$ 都非负，能否保证式 (4.27) 的直接分支可行？[Lean 反例](../Tests/Counterexamples/DirectResidual.lean#L169)同时排除逐点可行性与整段可行性。两行非负只限制各自的符号，直接分支额外要求 $H_F\ge H$。
+
+**固定模型。** 取 $U=[-1,1]$、$\dot x=v$、$\dot v=-x-2v-u$，输出 $b=x$，两级增益为恒等函数和三倍恒等函数，辅助增益为恒等函数。令 $W=x+v$。由[原行与辅助行计算](../Tests/DirectPlant.lean#L86)得到 $H=2W-u$、$H_F=1-2u$、$R=1-2W-u$。两例均在 $[0,1]$ 上使用同一个目标、权重和 CLF，松弛取实际 CLF 行值。
+
+| 初态 | 原行允许的输入 | 原行与辅助行的交集 | 原行与直接残差的交集 |
+| --- | --- | --- | --- |
+| $(1/2,0)$ | $[-1,1]$ | $[-1,1/2]$ | $[-1,0]$ |
+| $(2,0)$ | $[-1,1]$ | $[-1,1/2]$ | 空集 |
+
+**正例与反例共用的轨迹。** 令 $(x(0),v(0))=(a,0)$，控制恒为 $0$。解析解为
+
+$$
+x(t)=a(1+t)e^{-t},\qquad v(t)=-at e^{-t},\qquad W(t)=a e^{-t}.
+$$
+
+对每个 $a\ge0$，这条轨迹[满足原高阶行](../Tests/DirectTrajectory.lean#L108)和[辅助行](../Tests/DirectTrajectory.lean#L117)，具有[可积代价](../Tests/DirectTrajectory.lean#L99)，且[保持高阶交集与原输出安全](../Tests/DirectTrajectory.lean#L152)。
+
+- **正例。** 取 $a=1/2$，则 $R=1-e^{-t}\ge0$。在初始时刻约束取等号，[输入区间严格缩小](../Tests/Counterexamples/DirectResidual.lean#L83)。[整段解](../Tests/DirectTrajectory.lean#L161)给出各时刻真实的逐点可行决策。
+- **反例。** 取 $a=2$，初始时 $H(0)=4$、$H_F(0)=1$（均按零输入计算），但 $R(0)=-3$。即便换输入，初始直接行仍要求 $u\le-3$，与 $u\ge-1$ 冲突。[初态逐点问题](../Tests/Counterexamples/DirectResidual.lean#L143)已经无解。任何整段可行轨迹都须在规定初态提供合法决策，所以任意控制和任意 CLF 松弛都无法恢复增广可行性。
+
+**结论边界。** 在反例中，直接残差本身就与输入界冲突。原行和辅助行全程有共同物理输入，且原高阶初值合格。该例否定由两行共同可行反推残差分支可行，保留由直接分支推出辅助行的充分性。若希望允许所有满足原行与辅助行的控制，可直接执行这两行，须明确这会改变式 (4.27) 直接分支的可行域。若必须保持原问题，应另外核验[精确非空条件](Chapter4Coverage.md#direct-residual)。本例没有比较最优控制或最优代价。
 
 ## 更新规则
 

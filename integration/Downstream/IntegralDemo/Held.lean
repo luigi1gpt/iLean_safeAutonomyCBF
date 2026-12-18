@@ -176,3 +176,102 @@ theorem halfExecution :
 end
 
 end IntegralDemo.Held
+
+namespace IntegralDemo.Held
+
+@[expose] public noncomputable section
+
+/-! ## Two consecutive certificates for the physical integrator
+
+Use the remaining distance to the upper limit as the auxiliary level.
+The domain only gives a lower bound on the state.
+-/
+
+def remaining (x : ℝ) : ℝ := 1 - x
+
+private theorem remainingDeriv (x : ℝ) :
+    HasFDerivAt remaining (-(ContinuousLinearMap.id ℝ ℝ)) x :=
+  (hasFDerivAt_id (𝕜 := ℝ) x).const_sub 1
+
+theorem remainingRow (x u : ℝ) :
+    plant.cbfValue remaining id x u = 1 - x - u := by
+  simp only [ControlAffineSystem.cbfValue, ControlAffineSystem.lieF, ControlAffineSystem.lieG,
+    plant, (remainingDeriv x).fderiv, ContinuousLinearMap.comp_apply, id_eq, neg_apply,
+    ContinuousLinearMap.id_apply, remaining]
+  ring
+
+/-- The sampled control halves the gap in one second. Check the actual
+trace on that second without invoking the safety conclusion of halfExecution. -/
+theorem halfCertificate {u : ℕ → ℝ} {r : ℕ → ℝ → ℝ}
+    (hr : IsHeldExecution clock plant u r) (n : ℕ)
+    (hx : 0 ≤ r n (clock.tick n)) (hu : u n = (1 - r n (clock.tick n)) / 2) :
+    plant.IsCertifiedHoldOn remaining id (Ici 0)
+      (clock.tick n) (clock.tick (n + 1)) (u n) (clock.stitch r) := by
+  have hp : 0 ≤ u n := (hr.inputs n).1
+  refine hr.certifiedHoldOn n ?_ ?_
+  · intro t ht
+    rw [affineTrace (hr.execution.solution n) t ht]
+    exact add_nonneg hx (mul_nonneg (sub_nonneg.mpr ht.1) hp)
+  · intro t ht
+    rw [remainingRow, affineTrace (hr.execution.solution n) t ht]
+    have hl : t - clock.tick n ≤ 1 := by
+      have h : clock.tick (n + 1) = clock.tick n + 1 := by simp [tick]
+      linarith [ht.2]
+    linarith [mul_le_of_le_one_left hp hl]
+
+/-- At t = 1 the old row is tight. The new input raises the row to 1/4.
+Forget the second certificate only after checking the actual interval [1,2]. -/
+theorem certifiedSwitch :
+    ∃ (u : ℕ → ℝ) (r : ℕ → ℝ → ℝ), IsHeldExecution clock plant u r ∧
+      u 0 = 1 / 2 ∧ clock.hold u 1 = 1 / 4 ∧
+      clock.stitch r 1 = 1 / 2 ∧ clock.stitch r 2 = 3 / 4 ∧
+      plant.IsCertifiedHoldOn remaining id (Ici 0) 0 1 (u 0) (clock.stitch r) ∧
+      plant.IsCertifiedHoldOn remaining id (Ici 0) 1 2 (u 1) (clock.stitch r) ∧
+      plant.cbfValue remaining id (clock.stitch r 1) (u 0) = 0 ∧
+      plant.cbfValue remaining id (clock.stitch r 1) (clock.hold u 1) = 1 / 4 ∧
+      (∀ t ∈ Icc (1 : ℝ) 2, clock.stitch r t ∈ Ici 0 ∧ 0 ≤ remaining (clock.stitch r t)) ∧
+      plant.HasCertifiedHold remaining id (Ici 0) (1 / 2) (3 / 4) := by
+  obtain ⟨d, r, h₀, hr, _, hd₀, hd₁, _⟩ := halfExecution
+  let u := fun n ↦ (d n).1
+  have hu₀ : u 0 = 1 / 2 := by simp [u, hd₀]
+  have hu₁ : u 1 = 1 / 4 := by simp [u, hd₁]
+  have h₁ : r 1 (clock.tick 1) = 1 / 2 := by
+    rw [← hr.execution.join 0, affineTrace (hr.execution.solution 0) _
+      (right_mem_Icc.mpr (clock.strict (Nat.lt_succ_self 0)).le), h₀, hd₀]
+    norm_num [tick]
+  have c₀ := halfCertificate (u := u) hr 0 (by norm_num [h₀]) (by norm_num [hu₀, h₀])
+  have c₁ := halfCertificate (u := u) hr 1 (by norm_num [h₁]) (by norm_num [hu₁, h₁])
+  norm_num [tick] at c₀ c₁
+  have x₁ : clock.stitch r 1 = 1 / 2 := by
+    have h := hr.execution.stitch_eq (left_mem_Icc.mpr (clock.strict (Nat.lt_succ_self 1)).le)
+    simpa [tick] using h.trans h₁
+  have x₂ : clock.stitch r 2 = 3 / 4 := by
+    rw [affineTrace c₁.solution 2 (by norm_num), x₁, hu₁]
+    norm_num
+  have he : clock.hold u 1 = 1 / 4 := by simpa [tick] using (clock.hold_tick u 1).trans hu₁
+  have hs : ContDiff ℝ 1 remaining := by
+    refine contDiff_one_iff_fderiv.mpr ⟨fun x ↦ (remainingDeriv x).differentiableAt, ?_⟩
+    rw [show fderiv ℝ remaining = fun _ ↦ -(ContinuousLinearMap.id ℝ ℝ) from
+      funext fun x ↦ (remainingDeriv x).fderiv]
+    exact continuous_const
+  refine ⟨u, r, hr, hu₀, he, x₁, x₂, c₀, c₁, ?_, ?_, ?_, ?_⟩
+  · norm_num [remainingRow, x₁, hu₀]
+  · norm_num [remainingRow, x₁, he]
+  · exact c₁.along hs (fun _ h ↦ h.le) (by norm_num [x₁, remaining])
+  · simpa only [x₁, x₂] using c₁.forget
+
+/-- A separately supplied solution of the second hold needs only the same
+initial value. Its endpoint and certificate follow from uniqueness. -/
+theorem recoverSecond {z : ℝ → ℝ}
+    (hz : IsSolutionOn (plant.closedLoop fun _ ↦ 1 / 4) z (Icc 1 2)) (hi : z 1 = 1 / 2) :
+    plant.IsCertifiedHoldOn remaining id (Ici 0) 1 2 (1 / 4) z ∧ z 2 = 3 / 4 := by
+  obtain ⟨u, r, _, _, he, x₁, x₂, _, c₁, _⟩ := certifiedSwitch
+  have hs : clock.hold u 1 = u 1 := by simpa [tick] using clock.hold_tick u 1
+  rw [hs.symm.trans he] at c₁
+  have ha := x₁.trans hi.symm
+  have eqn := ControlAffineSystem.constantInput_unique c₁.solution hz ha
+  exact ⟨c₁.of_same_initial hz ha, (eqn (right_mem_Icc.mpr c₁.lt.le)).symm.trans x₂⟩
+
+end
+
+end IntegralDemo.Held

@@ -282,3 +282,90 @@ theorem realized (T : ℝ) (hT : 0 < T) :
 end
 
 end IntegralDemo.Feasibility
+
+namespace IntegralDemo.Feasibility
+
+noncomputable section
+
+open Filter Topology
+
+/-- On the negative half-line add x². At the boundary the new term is o(x). -/
+def χ (x : ℝ) := ψ x + min x 0 * x
+
+def altered (x u : ℝ) := ψ x + min x 0 * x * u
+
+theorem sameOnRay : EqOn ψ χ (Ici 0) := by
+  intro x hx
+  simp [χ, min_eq_right (mem_Ici.mp hx)]
+
+theorem differentNearZero : ¬ ψ =ᶠ[𝓝 0] χ := by
+  intro he
+  obtain ⟨a, b, h, heq⟩ := mem_nhds_iff_exists_Ioo_subset.mp
+    (show {x | ψ x = χ x} ∈ 𝓝 0 from he)
+  obtain ⟨x, ha, hx⟩ := exists_between h.1
+  have hh : ψ x = χ x := heq ⟨ha, hx.trans h.2⟩
+  rw [χ, min_eq_left hx.le] at hh
+  exact (lt_add_of_pos_right _ (mul_self_pos.mpr hx.ne)).ne hh
+
+private theorem extensionDiff : ∀ x ∈ Ici (0 : ℝ), DifferentiableAt ℝ χ x := by
+  intro x hx
+  have hd : DifferentiableAt ℝ ψ x := differentiableAt_id.add_const 2
+  rcases eq_or_lt_of_le (mem_Ici.mp hx) with rfl | hp
+  · have ht : Tendsto (fun x : ℝ ↦ min x 0) (𝓝 0) (𝓝 0) := by
+      simpa using (continuous_id.min (continuous_const (y := (0 : ℝ)))).tendsto 0
+    have h : HasFDerivAt (fun x : ℝ ↦ min x 0 * x) (0 : ℝ →L[ℝ] ℝ) 0 := by
+      rw [hasFDerivAt_iff_isLittleO_nhds_zero]
+      simpa using ((Asymptotics.isLittleO_one_iff ℝ).mpr ht).mul_isBigO
+        (Asymptotics.isBigO_refl (fun t : ℝ ↦ t) (𝓝 0))
+    exact hd.add h.differentiableAt
+  · apply hd.congr_of_eventuallyEq
+    exact (eventually_mem_set.mpr (Ioi_mem_nhds hp)).mono
+      fun _ h ↦ (sameOnRay (mem_Ioi.mp h).le).symm
+
+private theorem rayConditions : plant.CandidateConditions id id 1 αf (Ici 0) ψ 1 :=
+  ⟨fun x _ ↦ conditions.residual x (mem_univ _),
+    conditions.degree.mono (subset_univ _) ⟨0, self_mem_Ici⟩,
+    fun x _ ↦ conditions.drift x (mem_univ _), conditions.pos,
+    fun x _ ↦ conditions.parallel x (mem_univ _), conditions.zero⟩
+
+theorem alteredAgrees : EqOn altered (fun x _ ↦ ψ x) (Ici 0) := by
+  intro x hx
+  funext u
+  simp [altered, min_eq_right (mem_Ici.mp hx)]
+
+/-- Two admissible inputs distinguish the rewritten expression outside the domain. -/
+theorem outside : ψ (-1) ≠ χ (-1) ∧ altered (-1) 0 ≠ altered (-1) 1 := by
+  simp [χ, altered]
+
+theorem globalFailure : ¬ plant.IsCandidateOn id id 1 αf (Ici 0) altered := by
+  intro h
+  rcases h.2 with hd | ⟨f, he, _⟩
+  · obtain ⟨u, v, huv⟩ := hd 0 self_mem_Ici
+    apply huv
+    rw [alteredAgrees self_mem_Ici]
+  · exact outside.2 (by rw [he])
+
+/-- All of Theorem 4.3's state conditions transfer across the closed domain. -/
+theorem extensionConditions : plant.CandidateConditions id id 1 αf (Ici 0) χ 1 :=
+  rayConditions.congr sameOnRay extensionDiff (uniqueDiffOn_Ici 0)
+
+theorem alteredLocal : plant.IsLocalCandidateOn id id 1 αf (Ici 0) altered :=
+  (rayConditions.stateCandidateOn alteredAgrees).localCandidate
+
+/-- Both choices of extension give the same physical constraint, even at zero. -/
+theorem rayRows (x : ℝ) (hx : x ∈ Ici 0) :
+    plant.lieF ψ x = plant.lieF χ x ∧ plant.lieG ψ x = plant.lieG χ x ∧
+      plant.cbfRow ψ id x = plant.cbfRow χ id x ∧
+      plant.safeInputs ψ id x = plant.safeInputs χ id x := by
+  have hχ : EqOn altered (fun y _ ↦ χ y) (Ici 0) := by
+    intro y hy
+    simp [alteredAgrees hy, sameOnRay hy]
+  have hr := (rayConditions.stateCandidateOn alteredAgrees).sameRow
+    (extensionConditions.stateCandidateOn hχ) hx (uniqueDiffOn_Ici 0 x hx)
+  exact ⟨hr.drift, hr.control,
+    (sameCandidateRowAt_iff_cbfRow_eq (S := plant) (αu := id) hr.value).mp hr,
+    hr.safeInputs id⟩
+
+end
+
+end IntegralDemo.Feasibility
