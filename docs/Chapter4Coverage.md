@@ -1,6 +1,6 @@
 # 第 4 章逐项核查 · 可行性保证
 
-[持续检查](TheoremAdmission.md#evidence-checks) · [P3 联合验收](Chapter4Remediation.md#p3-final) · [项目首页](../README.md) · [路线 9](BookMap.md#step-9) · [定理索引](TheoremIndex.md) · [假设与反例](Assumptions.md#penalty-58) · [调用方法](LibraryUsage.md#penalty)
+[最终复审报告](第4章_最终复审与版本发布条件核查_6f3184f.pdf) · [复审修订](Chapter4Remediation.md#final-review) · [持续检查](TheoremAdmission.md#evidence-checks) · [P3 联合验收](Chapter4Remediation.md#p3-final) · [项目首页](../README.md) · [路线 9](BookMap.md#step-9) · [定理索引](TheoremIndex.md) · [假设与反例](Assumptions.md#penalty-58) · [调用方法](LibraryUsage.md#penalty)
 
 [第 4.1 节 · 罚函数方法](#penalty) · [第 4.2 节引言与第 4.2.1 节](#first-order) · [后继求解与终点](#finite-horizon) · [定理 4.2](#barrier) · [定理 4.3](#candidate) · [反例 60–63](Assumptions.md#units-60) · [经典候选与反例 69](#classical-candidate) · [整段解与反例 70](#realized-input) · [候选的定义域与反例 72](#candidate-domain) · [变号下界与反例 73](#lower-bound) · [实际保持段与反例 74](#certified-hold)
 
@@ -121,7 +121,7 @@ $$
 | 5 · 式 (4.11)–(4.13)、定理 4.2 | 39 / 55 | [可行性障碍与三个层次的结论](#barrier)。保留初始行可行性、解存在及反馈选择条件。 |
 | 6 · 式 (4.14)、定义 4.3 | 40–41 / 56–57 | [候选残差](#candidate)。检查一般线性斜率和相对阶退化。 |
 | 7 · 式 (4.15)–(4.16)、定理 4.3 | 41–42 / 57–58 | [直接约束与状态候选](#candidate)。验证共同输入、沿解保持及固定输入构造。 |
-| 8 · 式 (4.17)、图 4.4 | 42–43 / 58–59 | [增广问题](#augmented)。验证离线条件与在线行约束的衔接，未实现通用数值求解器。 |
+| 8 · 式 (4.17)、图 4.4 | 42–43 / 58–59 | [增广问题](#augmented)与[图 4.4 的末段求解条件](#figure-4-4)。验证离线条件与在线行约束的衔接，未实现通用数值求解器。 |
 | 9 · 式 (4.18)–(4.21) | 43–44 / 59–60 | [对称化与变号](#sign)。保留投影包含关系，单独审查精确裕度可微性。 |
 | 10 · 综合检验 | 同上 | [反例 60–63](Assumptions.md#units-60)、[同模型正例](../Tests/Candidate.lean#L69)、[独立下游](../integration/Downstream/IntegralDemo/Feasibility.lean#L53)与[本地验收](#first-order-checks)。 |
 
@@ -345,6 +345,12 @@ $$
 
 * [直接分支](../Tests/FeasibilityQP.lean#L132)取 $\dot x=u,\ U=[-1,0],\ b=x,\ \alpha(s)=2s,\ \alpha_f=\mathrm{id}$。额外行恰为 $u\ge0$。初值和目标均为零时，恒零状态、输入与松弛量[取得全局最小值零](../Tests/FeasibilityQP.lean#L145)。
 * [状态分支 FEAS-023](TheoremIndex.md#feas-023) 对固定顶点解构造松弛函数，得到满足式 (4.17) 全部约束的轨迹，见[初值为 1 的调用](../Tests/FeasibilityQP.lean#L110)。一般情形未断言最优解存在、唯一或具备反馈正则性。
+
+<a id="figure-4-4"></a>
+
+**图 4.4 的末段求解条件。** 图中先划分 $[0,T]$，执行完 $[t_i,t_{i+1})$ 后先令 $k\leftarrow k+1$，把索引从 $i$ 增至 $i+1$，再判断 $t_{k+1}>T$。比较的是下一段的右端点 $t_{i+2}$。若 $t_{i+2}=T$，仍在 $t_{i+1}$ 求解并执行最后一整段，无须在 $T$ 另解一次 QP。
+
+[有限时域接口](#finite-horizon)允许给定独立于 $T$ 的固定采样时钟。此时把下一段截为 $[t_{i+1},\min(t_{i+2},T))$，只要 $t_{i+1}<T$ 就仍有正时长。例如采样时刻为 $0,2,4,\ldots$ 秒且 $T=3$ 秒，首段结束后仍须在第 2 秒求解，输入只保持到第 3 秒。这个例子仅说明求解时刻，不保证 QP 有解。
 
 <a id="realized-input"></a>
 
@@ -720,15 +726,17 @@ $$
 
 ### 定理 4.4–4.5 在保守辅助障碍下的修正
 
-本轮新增的[比较条件](../ILeanSafeAutonomyCBF/Feasibility/Comparison.lean#L43)适用于一般自治高阶行。设 $\bar u$ 是统一最大化输入，$B=H(\bar u)$，$\sigma>0$，满足 $\sigma L\le B$、$\dot L+\sigma L=H+\varphi$，且在 $\bar u$ 下 $\dot\varphi\ge0$。例 4.4 取 $\bar u=-MD,\ \sigma=A$，有 $B-AL=r$。这些条件在[正速域](../Examples/ACCComparison.lean#L42)内由模型推出。
+一般自治高阶行的[比较条件](../ILeanSafeAutonomyCBF/Feasibility/Comparison.lean#L43)要求统一最大化输入 $\bar u$、$B(x)=H(x,\bar u)$、$\sigma>0$ 及 $\sigma L\le B$。在域内每个状态，`row` 对每个输入 $u$ 要求 $L_fL+L_gL\,u+\sigma L=H(x,u)+\varphi(x)$，`rate` 要求 $L_f\varphi+L_g\varphi\,\bar u\ge0$。例 4.4 取 $\bar u=-MD,\ \sigma=A$，有 $B-AL=r$。这些条件在[正速域](../Examples/ACCComparison.lean#L42)内由模型推出。
+
+**点态行值与沿解导数。** FEAS-055 和 FEAS-056 只比较 [`cbfValue`](../ILeanSafeAutonomyCBF/CBF/Basic.lean#L38) 与 Lie 行的数值，未假设 $L,\varphi$ 可微。要把 $L_fh+L_gh\,u$ 写成沿实际解的经典导数 $\dot h$，须验证相应的可微性并代入实际输入。特别地，`rate` 只检验 $\bar u$，不能推出任意控制下 $\dot\varphi\ge0$。
 
 | 证明目标 | 可调用的定理 | 必须区分的假设与结论 |
 | --- | --- | --- |
 | 定理 4.4 的沿解结论 | [FEAS-054](TheoremIndex.md#feas-054) | 只需缩放下界、最大化输入、留域解、保守初值与辅助行的比较条件。保持 $L\ge0$ 即可推出 $B\ge0$，从而每时刻有可行输入。见 [ACC 版本](../Examples/ACCComparison.lean#L103)。 |
 | 选取一个共同输入 | [FEAS-055](TheoremIndex.md#feas-055) | $B,\varphi\ge0$ 且候选增益为非负半轴上的 K 类时，$\bar u$ 同时满足原行、候选行和辅助行。此处无需 $L\ge0$。 |
 | 点态联合可行的精确条件 | [FEAS-056](TheoremIndex.md#feas-056) | 在速度上界成立的前提下，三行和力界联合可行当且仅当 $B\ge0$。见 [ACC 联合判据](../Examples/ACCComparison.lean#L90)。 |
-| 实际执行与安全 | [FEAS-057](TheoremIndex.md#feas-057) | 初始 $L,\varphi\ge0$ 时，共同执行原行和候选行，配合可微性与增益符号，保持两水平并推出辅助行。另有完整高阶初值和结构链时，[沿解保持车距](../Examples/ACCComparison.lean#L125)。 |
-| 构造共同控制 | [FEAS-058](TheoremIndex.md#feas-058) | 在给定留域的极值输入解上，先由 $\dot\varphi\ge0$ 得 $\varphi\ge0$，再用 $\dot L=B-\sigma L+\varphi\ge0$。这给出整段共同控制，不预设它沿解已可行。 |
+| 实际执行与安全 | [FEAS-057](TheoremIndex.md#feas-057) | 要求 $L,\varphi$ 均为 $C^1$ 且初值非负。实际控制沿留域解共同执行原行和候选行，候选增益在负半轴非正，则两水平保持非负且辅助行成立。另有完整高阶初值和结构链时，[沿解保持车距](../Examples/ACCComparison.lean#L125)。 |
+| 构造共同控制 | [FEAS-058](TheoremIndex.md#feas-058) | 要求 $L,\varphi$ 在域内各点可微、初值非负，候选增益在非负半轴为 K 类。给定恒用 $\bar u$ 的留域解，先由 $\dot\varphi\ge0$ 得 $\varphi\ge0$，再用 $\dot L=B-\sigma L+\varphi\ge0$。这给出整段共同控制，不预设它沿解已可行。 |
 
 **存在时长。** [最大制动版本](../Examples/ACCComparison.lean#L145)针对给定正速解。[局部存在证明](../Examples/ACCComparison.lean#L169)从正速初值对光滑延拓使用局部常微分方程存在定理，再用连续性截取正速度闭区间。若完整高阶初值、$\widehat B(0)\ge0$ 与式 (4.35) 的初值条件成立，则存在某个 $T>0$ 及最大制动解，在 $[0,T]$ 上同时满足各行、速度上界和车距安全，见[局部制动定理](../Examples/ACCComparison.lean#L192)。$T$ 可以依赖初值，这里不保证预先指定的时长或制动到零速之后的行为。
 

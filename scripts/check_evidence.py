@@ -5,6 +5,7 @@ matches the project's inline links, explicit anchors and theorem tables.
 Lean's declaration ranges and public API remain checked by lake test.
 """
 
+import csv
 import re
 import sys
 from collections import defaultdict
@@ -15,7 +16,9 @@ from urllib.parse import unquote
 from check_architecture import check_architecture
 from check_lean_source import check_line
 
+ROOT = Path(__file__).resolve().parents[1]
 INDEX = "TheoremIndex.md"
+HISTORY = Path("docs") / "TheoremHistory.tsv"
 ID = r"[A-Z]+-[0-9]{3,}"
 ENTRY = re.compile(rf"^### ({ID}) · ")
 ANCHOR = re.compile(r'<a id="([^"]+)">')
@@ -102,6 +105,18 @@ def check_links(root: Path, pages: dict, targets: dict, errors: list[str]) -> st
     return f"{len(pages)} documents, {total} local links, {lines} Lean line references"
 
 
+def chapter4_ids(history: Path) -> set[str]:
+    """The reviewed v0.4.0 additions belong to Chapter 4. Later batches may mix chapters."""
+    ids = set()
+    with history.open(encoding="utf-8-sig", newline="") as stream:
+        for row in csv.DictReader(stream, delimiter="\t", quoting=csv.QUOTE_NONE):
+            if row["action"] == "add" and row["version"] in {"v0.4.0-dev", "v0.4.0"}:
+                ids.add(row["id"])
+            elif row["action"] == "retire":
+                ids.discard(row["id"])
+    return ids
+
+
 def check_coverage(pages: dict, errors: list[str]) -> str:
     """Every source section must link back. Secondary references are allowed."""
     index = Path("docs") / INDEX
@@ -154,9 +169,18 @@ def check_coverage(pages: dict, errors: list[str]) -> str:
         for uid, section in sorted(expected - actual):
             errors.append(f"{index}:{entries[uid]}: {uid} missing backlink in {path}#{section}")
         cited = {uid for uid, _ in actual}
+        sourced = {uid for uid, _ in expected}
         if chapter != "2":
-            for uid in sorted(cited - {uid for uid, _ in expected}):
+            for uid in sorted(cited - sourced):
                 errors.append(f"{path}: {uid} has no source in {index} for this chapter")
+        if chapter == "4":
+            # The checks above diagnose a missing link in either direction.
+            # History still identifies the theorem if both links disappear.
+            required_ids = chapter4_ids(ROOT / HISTORY)
+            if not required_ids:
+                errors.append(f"{HISTORY}: no active v0.4.0 additions for {path}")
+            for uid in sorted(required_ids - sourced - cited):
+                errors.append(f"{HISTORY}: {uid} missing both source in {index} and backlink in {path}")
         if not cited:
             errors.append(f"{path}: no theorem links found")
         details = "BookMap" if chapter == "2" else f"{len(expected)} source links"
@@ -167,15 +191,14 @@ def check_coverage(pages: dict, errors: list[str]) -> str:
 
 
 def main() -> int:
-    root = Path(__file__).resolve().parents[1]
     errors = []
     paths = [Path("README.md"), Path("CHANGELOG.md")]
-    paths += sorted(p.relative_to(root) for p in (root / "docs").glob("*.md"))
-    pages = {p: list(prose(root / p)) for p in paths}
+    paths += sorted(p.relative_to(ROOT) for p in (ROOT / "docs").glob("*.md"))
+    pages = {p: list(prose(ROOT / p)) for p in paths}
     targets = {p: anchors(p, rows, errors) for p, rows in pages.items()}
-    print("Evidence:", check_links(root, pages, targets, errors))
+    print("Evidence:", check_links(ROOT, pages, targets, errors))
     print("Coverage:", check_coverage(pages, errors))
-    print("Architecture:", check_architecture(root, errors))
+    print("Architecture:", check_architecture(ROOT, errors))
     for error in errors:
         print(error, file=sys.stderr)
     if errors:
