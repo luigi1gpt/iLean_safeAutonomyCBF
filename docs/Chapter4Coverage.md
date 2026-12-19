@@ -1,6 +1,6 @@
 # 第 4 章逐项核查 · 可行性保证
 
-[最终复审报告](第4章_最终复审与版本发布条件核查_6f3184f.pdf) · [复审修订](Chapter4Remediation.md#final-review) · [持续检查](TheoremAdmission.md#evidence-checks) · [P3 联合验收](Chapter4Remediation.md#p3-final) · [项目首页](../README.md) · [路线 9](BookMap.md#step-9) · [定理索引](TheoremIndex.md) · [假设与反例](Assumptions.md#penalty-58) · [调用方法](LibraryUsage.md#penalty)
+[v0.4.0 发布验证](Release.md#v0-4-0) · [最终复审报告](第4章_最终复审与版本发布条件核查_6f3184f.pdf) · [复审修订](Chapter4Remediation.md#final-review) · [持续检查](TheoremAdmission.md#evidence-checks) · [P3 联合验收](Chapter4Remediation.md#p3-final) · [项目首页](../README.md) · [路线 9](BookMap.md#step-9) · [定理索引](TheoremIndex.md) · [假设与反例](Assumptions.md#penalty-58) · [调用方法](LibraryUsage.md#penalty)
 
 [第 4.1 节 · 罚函数方法](#penalty) · [第 4.2 节引言与第 4.2.1 节](#first-order) · [后继求解与终点](#finite-horizon) · [定理 4.2](#barrier) · [定理 4.3](#candidate) · [反例 60–63](Assumptions.md#units-60) · [经典候选与反例 69](#classical-candidate) · [整段解与反例 70](#realized-input) · [候选的定义域与反例 72](#candidate-domain) · [变号下界与反例 73](#lower-bound) · [实际保持段与反例 74](#certified-hold)
 

@@ -12,12 +12,23 @@
 正式项目标签采用 `vX.Y.Z`。工具链使用自己的版本号。例如，`v0.1.0`、`v0.2.0`、`v0.3.0` 均使用 Lean 与 Mathlib `v4.37.0-rc2`。定理历史的 `v0.2.0-dev` 与 `v0.3.0-dev` 标记保留了开发阶段的新增记录。使用已发布的代码时，请引用正式版本标签。
 
 <a id="candidate-v0-4-0"></a>
+<a id="v0-4-0"></a>
 
-## v0.4.0 候选版本
+## v0.4.0 发布验证记录
 
-第 4 章[最终复审报告](第4章_最终复审与版本发布条件核查_6f3184f.pdf)对应 [`6f3184f`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/6f3184f6f27cce64229952a45ec11fbfea114b98)，该提交的 [Lean Action CI](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/50431433856) 已通过。报告中列出的[四项 P3 和两项版本条件](Chapter4Remediation.md#final-review)在候选版本落实。[项目版本](../lakefile.toml)为 `0.4.0`，[变更记录](../CHANGELOG.md)日期为 2026 年 12 月 19 日。保留 `v0.3.0` 的 382 个编号与 197 条 `v0.4.0-dev` 新增历史，未改 Lean 源码或依赖。
+**[v0.4.0](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/releases/tag/v0.4.0) 于 2026 年 12 月 19 日正式发布。** 第 4 章新增 35 个专题模块、197 条公开定理与引理和 24 个编号反例。保留 `v0.3.0` 的 382 个编号。全库共 116 个专题模块、579 条公开定理与引理、81 个编号反例。Lean 与 Mathlib 保持 `v4.37.0-rc2`，新增编号的历史记录保留 `v0.4.0-dev` 标记。
 
-当前正式标签为 [`v0.3.0`](#v0-3-0)。预检必须使用准备工作合入后 `master` 的完整提交号，先核对同一提交最新一次 `push` 的两个 CI 任务，再以 `tag = v0.4.0` 和该提交号运行下方的只读预检。预检结果须按实际提交查阅 [CI 运行记录](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/workflows/lean_action_ci.yml)和[发布预检记录](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/workflows/release-check.yml)。预检通过后仍须单独决定是否建立标签和发布。
+| 核验环节 | 证据与结果 |
+| --- | --- |
+| 复审与准备 | [最终复审报告](第4章_最终复审与版本发布条件核查_6f3184f.pdf)核查了 [`6f3184f`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/6f3184f6f27cce64229952a45ec11fbfea114b98)。[PR #38](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/pull/38) 完成[四项 P3 及两项版本准备](Chapter4Remediation.md#final-review)，保留 Lean 源码、依赖锁和定理编号历史。 |
+| 发布基线 | [主分支 CI](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/50436617126) 与[只读发布预检](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/50437648001)均通过，验证提交 [`2027c3f10c8523db4437c9fc71184c00d9484672`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/2027c3f10c8523db4437c9fc71184c00d9484672)。 |
+| 标签身份 | 附注标签 `v0.4.0` 的对象号为 `36db837d6db1d727dc87faee6fba1cd81ccee3e5`。远端解引用后的提交与上述基线一致。 |
+| 标签推送 | [标签 CI](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/50438220871) 的 `build` 和 `release-check-tests` 均通过，覆盖 Lean 构建与审计、文档和架构、下游、内核重放及 13 项离线发布脚本测试。 |
+| 外部引用 | 全新 Lake 工程以 [Git 依赖](LibraryUsage.md#public-dependency)拉取标签。锁文件中 `inputRev` 为 `v0.4.0`，`rev` 为 `2027c3f10c8523db4437c9fc71184c00d9484672`。 |
+
+**独立下游复验。** 复用 9 个锁定的第三方依赖缓存，从标签源码构建全部 117 个主库模块（含总入口）。仅导入 `ILeanSafeAutonomyCBF` 即可逐一核对 579 条公开声明。3 条不依赖公理，其余只依赖 `propext`、`Classical.choice` 和 `Quot.sound` 中的公理。`Tank` 与 `IntegralDemo` 的 16 个模块均通过编译和内核重放，警告按错误处理。
+
+**复现方式。** 使用[正式标签的示例](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/tree/v0.4.0/integration/Downstream)及[独立工程配置](LibraryUsage.md#downstream-examples)。仓库内的路径依赖用于本地联调。标签快照保留预检通过时的候选说明，主分支另行收录正式发布记录。标签已存在，再次以同一版本运行发布预检会触发重复标签检查。
 
 <a id="candidate-v0-3-0"></a>
 <a id="v0-3-0"></a>
