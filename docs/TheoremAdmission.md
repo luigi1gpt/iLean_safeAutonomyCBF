@@ -145,6 +145,14 @@ lean --run scripts/Roadmap.lean --check
 | 端点证书能否用于当前采样段？ | 明确时钟、正时长、保持输入、解和端点。若结论涉及段内时刻，给出[指定保持段证书](Chapter4Coverage.md#certified-hold)或证明局部见证与实际解匹配。核验闭段旧命令和切换后新命令的区别，检查[反例 74](Assumptions.md#rotation-hold-74)及[下游切换测试](../integration/Downstream/IntegralDemo/Held.lean#L224)。 |
 | 终点结论是否已经包含在假设中？ | 先测试用给定输入作见证能否直接推出余量非负。需要比较时分开写行值、输入合法性和初值。若只检查半开段，明确正时长或单点初值、左极限和切换规则。分别验证终点存在、实际新命令及下一段，参见[两条证明路线](Chapter4Coverage.md#hold-endpoint)和[反例 75](Assumptions.md#endpoint-switch-75)。 |
 | 附加残差是否真正约束控制？ | 分别核对输入界内的原行、原行与辅助行交集、原行与残差交集。用[严格收缩正例](../Tests/Counterexamples/DirectResidual.lean#L83)与[反例 76](Assumptions.md#direct-residual-76)检验空集和保守性。逐点可行、固定轨迹可行、允许换控制的整段存在与积分最优性分别举证。 |
+| 全域一阶能否直接推出 CBF 证书？ | 分别核验正则性和输入上确界。零水平集上检查所有合法输入的统一上界，见[反例 77](Assumptions.md#acc-boundary-77)。受限证书说明限制的量词、增益覆盖范围和域保持所需的额外依据。 |
+| 精确裕度和保守水平能否共用一个状态残差？ | 先在有效域内求导，再比较同一状态下两个不同合法输入的残差。区分内部退化、零水平集正则性和系数匹配，见[反例 78](Assumptions.md#acc-degree-78)。多行可行性另给[共同输入](../Tests/ACCRestricted.lean#L46)。 |
+| 目标被允许，是否能由指定控制器触达？ | 依次核对参数条件、可行轨迹、指定策略的执行存在性和所有执行的触达结论。区分精确触达、容差内接近及长期极限，参阅[反例 79](Assumptions.md#optimal-target-79)。 |
+| 误差估计需要几次决策？ | 核对每个保持段的实际动力学和时长。仅给出 $N$ 个决策时，检查首点、段内及终点是否仍成立，避免预设第 $N+1$ 个决策。分别测试[零段和单段](../Tests/ACCOptimalPrefix.lean)、[独立下游](../integration/Downstream/IntegralDemo/TrackingError.lean)。 |
+| 制动距离集内的点态可行能否跨越保持段？ | 固定实际硬行、代价及松弛项，给出同一初态的最优性、真实解存在性、段内界与后继全部输入的判据。区分旧输入继续合格和可以重选输入，核查加速度界是否覆盖全段。参见[反例 80](Assumptions.md#stopping-hold-80)。 |
+| 间距判据的必要性针对哪些轨迹？ | 写明初始闭合速度符号和轨迹量词。检查见证是否属于实际模型，分别核验[固定控制的保守性](../Tests/ACCStoppingHold.lean#L98)与[初始远离时的全轨迹正例](../integration/Downstream/IntegralDemo/StoppingMargin.lean#L109)。
+| 点态最优能否推广到积分最优？ | 核对初值、时域、可行集、实际解、松弛、终端条件与可积性。区分同一状态的决策比较和各自状态上的轨迹比较，参阅[反例 81](Assumptions.md#acc-cost-81)。 |
+| 目标平移是否保持最小点？ | 对照[积分差判据](TheoremIndex.md#ocp-029)验证平移总量相同或逐条控制差值。仅有移项不同不足以证明排序逆转，须提供[严格不等式](../integration/Downstream/IntegralDemo/CostComparison.lean#L146)。
 | 光滑下界中的见证与实际控制分别承担什么条件？ | 对照[下界判据](Chapter4Coverage.md#lower-bound)，逐项核对缩放符号、物理输入集、下界初值、所经状态可微性、解留域以及实际比较行。说明有无统一极值输入，区分逐点存在、实际输入满足原行及多行联合可行。核验[跨越折点](../Tests/LowerBoundCrossing.lean#L100)和[反例 73](Assumptions.md#lower-initial-73)。 |
 | 逐点共同输入是否由整段解实现？ | 固定初值、时域和问题数据，查明作用于实际轨迹的输入。证明[整段可行](Chapter4Coverage.md#realized-input)时核验解存在的依据，区分控制器选择失败和所有合法输入均失败。参见[反例 70](Assumptions.md#candidate-escape-70)、[短时域正例](../Tests/Counterexamples/CandidateEscape.lean#L175)及[完整反馈正例](../integration/Downstream/IntegralDemo/Feasibility.lean#L252)。 |
 | 能否把一步最优保持推广到任意步？ | 分别核查[实际分段解的存在](TheoremIndex.md#sd-029)、所有允许后继留域、时钟覆盖和闭段安全。逐时重新求解与旧输入持续满足硬行须区分。对照[反例 68](Assumptions.md#acc-hold-68)和[反例 71](Assumptions.md#hold-conservative-71)，给出[同一执行上的多步测试](../Tests/ACCOptimalExecution.lean#L63)。 |

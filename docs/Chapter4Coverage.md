@@ -6,9 +6,9 @@
 
 [第 4.2.2 节一般理论](#high-order) · [反例 64](#high-degree) · [定理 4.4–4.5 与反例 65](#high-control) · [终点可行性与反例 75](#hold-endpoint) · [式 (4.27)](#high-ocp) · [直接残差与反例 76](#direct-residual) · [注 4.1](#high-family)
 
-[例 4.4 与式 (4.28)–(4.35)](#acc-example44) · [保守辅助障碍与共同控制](#acc-comparison) · [反例 66 与正例](#acc-evidence)
+[例 4.4 与式 (4.28)–(4.35)](#acc-example44) · [保守辅助障碍与共同控制](#acc-comparison) · [反例 66 与正例](#acc-evidence) · [受限证书与反例 77、78](#acc-certificate)
 
-[第 4.3 节](#acc-case) · [矩阵与反例 67](#acc-matrix) · [逐点最优性](#acc-optimum) · [式 (4.37)](#acc-target) · [式 (4.38)](#acc-stop) · [采样与反例 68](#acc-holds) · [最优多步执行与反例 71](#optimal-holds) · [图表](#acc-figures)
+[第 4.3 节](#acc-case) · [矩阵与反例 67](#acc-matrix) · [积分代价与反例 81](#acc-cost) · [逐点最优性](#acc-optimum) · [式 (4.37)](#acc-target) · [采样误差与反例 79](#optimal-target) · [式 (4.38)](#acc-stop) · [真实保持与反例 80](#stopping-hold) · [采样与反例 68](#acc-holds) · [最优多步执行与反例 71](#optimal-holds) · [图表](#acc-figures)
 
 <a id="penalty"></a>
 
@@ -640,7 +640,7 @@ $$
 | --- | --- | --- |
 | (4.28) | [力界等价变换](../Examples/ACCMargin.lean#L29) | $-D\le u/M\le c_ag$，上下界除以同一正质量，$u/M$ 与实际加速度相差 $r$。 |
 | (4.29) | [极值输入](../Examples/ACCMargin.lean#L96)、[精确裕度](../Examples/ACCMargin.lean#L102)和[可行判据](../Examples/ACCMargin.lean#L114) | $u_{\min}=-MD$ 使 $H$ 最大，$B=r+Aw+Pb+D$。原高阶输入集非空当且仅当 $B\ge0$。 |
-| (4.30) | [差值与充分性](../Examples/ACCMargin.lean#L120)、[一阶相对阶](../Examples/ACCCandidate.lean#L100) | $\widehat B=Aw+Pb+D$，$B-\widehat B=r>0$。$\widehat B\ge0$ 足够，反向不成立。$L_g\widehat B=-A/M\ne0$。 |
+| (4.30) | [差值与充分性](../Examples/ACCMargin.lean#L120)、[一阶相对阶](../Examples/ACCCandidate.lean#L100) | $\widehat B=Aw+Pb+D$，$B-\widehat B=r>0$。$\widehat B\ge0$ 足够，反向不成立。$L_g\widehat B=-A/M\ne0$，但[全域证书仍可失败](#acc-certificate)。 |
 | (4.31) | [正缩放](../Examples/ACCCandidate.lean#L120)与[控制力上界](../Examples/ACCCandidate.lean#L131) | 取 $L=\widehat B/A$。原辅助行除以 $A$ 后为 $\dot L+kL\ge0$，其中 $L_g L=-1/M$。 |
 | (4.32) | [系数匹配的唯一解](../Examples/ACCCandidate.lean#L33) | 当 $p_1,p_2>0$ 时，$kP/A=P$ 当且仅当 $k=A$。唯一性限于消去残差中的车距项这一要求。 |
 | (4.33) | [归一化行恒等式](../Examples/ACCCandidate.lean#L142) | 选 $k=A$ 后，对每个输入均有 $\dot L+AL=H+\varphi$。 |
@@ -706,6 +706,60 @@ $$
 * 内核重放覆盖主库 101 个模块（含总入口）、示例 37 个、测试 129 个与独立下游 9 个。补充局部制动解及实际调用后，分别单独重放最终版本的 `Examples.ACCComparison` 和 `Tests.ACCComparison`。
 * [独立下游项目](../integration/Downstream/IntegralDemo/Comparison.lean#L45)从总入口调用五条新增定理。对 $B=y+1$、$L=y+1/4$、$\sigma=2$ 和 $y\le1/4$，证明严格下界，检验 $L<0$ 但联合可行的状态、固定极值输入轨迹和另一条平衡轨迹。见[复用步骤](LibraryUsage.md#acc-example44-demo)。
 
+<a id="acc-certificate"></a>
+
+#### P2-06 · 辅助障碍在哪些状态上有证书
+
+原书印刷第 46–47 页（PDF 第 62–63 页）从式 (4.30) 的相对阶转向 CBF 约束。要判断这一步的适用范围，先分清三个问题。**相对阶**检验输入系数，**证书**检验每个安全点上的合法输入上确界和零水平集上的正则性，**共同执行**还要求一个输入同时通过多行。初审报告第 20 页用 $v-v_p$ 作为速度差。下文沿用本节及 Lean 的 $w=v_p-v$，并记 $B_c=\widehat B$。
+
+下文固定 $p_1,p_2>0$。[受限证书](../ILeanSafeAutonomyCBF/CBF/Restricted.lean#L26)只缩小上确界与边界正则性的状态检验范围，仍要求障碍函数在整个状态空间上为 $C^1$，且增益满足原有 `IsClassKFor` 条件。域的非空性与轨迹是否留在域内需另外核验。
+
+在正速域内，$r=F_r(v)/M$，$r'=(f_1+2f_2v)/M$，$A=p_1+p_2$，$P=p_1p_2$，$D=c_dg$。合法力区间为 $[-MD,Mc_ag]$。三者对照如下。
+
+| 水平 | 数值 | 对力的系数 | 可据此判断 |
+| --- | --- | --- | --- |
+| 精确裕度 $B$ | $r+Aw+Pb+D$ | $(r'-A)/M$ | $B\ge0$ 等价于原行存在可行力。其相对阶可能退化。 |
+| 保守水平 $B_c$ | $Aw+Pb+D$ | $-A/M$ | $B_c\ge0$ 推出 $B>0$。全域一阶仍可能在零水平集无解。 |
+| 归一化水平 $L$ | $B_c/A$ | $-1/M$ | 匹配增益 $k=A$ 时，$\dot L+AL=H+\varphi$。 |
+
+**精确裕度的相对阶与残差。** [正速邻域的求导](../Examples/ACCExactDegree.lean#L40)保留阻力项。对完全位于正速域的 $X$，[一阶相对阶成立](../Examples/ACCExactDegree.lean#L64)当且仅当 $X$ 非空且处处 $r'\ne A$。符号阻力在零速处发生跳跃，这里只对正速点使用局部光滑性。[邻域内恒等](../Examples/ACCExactDegree.lean#L75)还把结果传给库中 `highFeasibilityBarrier`。
+
+若在式 (4.26) 中使用未缩放的精确 $B$，令 $R_B(u)=\dot B(u)+\alpha_F(B)-H(u)$。对同一状态和任意增益，[残差差值](../Examples/ACCExactDegree.lean#L84)为
+
+$$
+R_B(u_1)-R_B(u_2)=(r'-A+1)(u_1-u_2)/M.
+$$
+
+因力区间含两个不同合法值，残差[与力无关当且仅当](../Examples/ACCExactDegree.lean#L96) $r'-A=-1$。该条件只判断原尺度下的输入依赖性，尚未辨认状态项是否等于式 (4.34)。[反例 78](Assumptions.md#acc-degree-78)中 $r'=A$，即使乘固定比例也无法匹配。[式 (4.33) 的恒等式](../Examples/ACCCandidate.lean#L142)来自 $L$，继续适用。
+
+**受限域与最强制动。** 记 $\varphi=D+(P/A)w$、$\rho(v)=r(v)+\varphi(v)$。对各自满足 `IsClassKFor` 的增益 $\alpha,\beta$，[归一化行](../Examples/ACCRestricted.lean#L29)与[原尺度行](../Examples/ACCRestricted.lean#L48)都在 $u=-MD$ 处取到最大值
+
+$$
+\max_u(\dot L+\alpha(L))=\rho(v)+\alpha(L),\qquad
+\max_u(\dot B_c+\beta(B_c))=A\rho(v)+\beta(B_c).
+$$
+
+在 $B_c=L=0$ 上两项增益同时消失。[反例 77](Assumptions.md#acc-boundary-77)的 $\rho<0$ 排除了两种全域证书。另一方面，在正速域 $X$ 内，只要每个 $B_c\ge0$ 的点都有 $\rho\ge0$，最强制动就给出[两种受限证书](../Examples/ACCRestricted.lean#L86)。两个增益可以独立选择。
+
+若 $X=\{(v,z)\mid v\in V,\ z\in\mathbb R\}$ 且 $V\subseteq(0,\infty)$，每个允许速度都可取 $z=l_0-(Aw+D)/P$ 使两水平为零。因此对 $h=L$ 和 $h=B_c$ 及其各自的指定增益 $\alpha_h$，分别有[充要条件](../Examples/ACCRestricted.lean#L108)
+
+$$
+\operatorname{IsCBFWithOn}(h,\alpha_h,X)\quad\Longleftrightarrow\quad
+\forall v\in V,\ \rho(v)\ge0 .
+$$
+
+对另有限制车距的域，边界点可能被排除，不能直接沿用必要性。式 (4.35) 保证 $\varphi\ge0$，由 $r>0$ 得到[整条速度带上的证书](../Examples/ACCRestricted.lean#L146)。表 4.1 单位增益时，速度 $22$ 超过 $21.738$，但 $\rho=299/33000>0$。[扩大域检验](../Tests/ACCRestricted.lean#L77)表明辅助证书可覆盖这个额外速度，未声称此时满足候选初值。
+
+**共同力与解段。** 在 $v>0,\ \varphi\ge0,\ B_c\ge0$ 下，[同一最强制动](../Examples/ACCRestricted.lean#L155)同时通过原高阶行、候选行和两条辅助行。候选增益需在非负半轴满足 K 类条件。表 4.1 取 $p_1=p_2=1$、$(v,z)=(21.738,21.772)$，此时 $b=11.772,\ \psi_1=3.924$，$B_c=L=\varphi=0$。[共同力](../Tests/ACCRestricted.lean#L46)为 $-6474.6$ N。[局部安全解](../Tests/ACCRestricted.lean#L59)另用两层初值、局部解存在性和已有保持证明。证书本身没有给出域不变性、任意反馈安全性或无限时域结论。[反例 66](Assumptions.md#acc-candidate-66)针对原高阶输出和控制选择，三项结论分开引用。
+
+| 公开接口 | 作用 |
+| --- | --- |
+| [CBF-014](TheoremIndex.md#cbf-014) · [CBF-015](TheoremIndex.md#cbf-015) · [CBF-016](TheoremIndex.md#cbf-016) | 从全域限制到子域、继续缩域、全空间与定义 2.3 等价 |
+| [CBF-017](TheoremIndex.md#cbf-017) | 用合法输入见证建立受限证书 |
+| [CBF-018](TheoremIndex.md#cbf-018) · [CBF-019](TheoremIndex.md#cbf-019) | 任一边界行统一上界必须非负。严格负上界排除所有全域增益。 |
+
+[整改记录](Chapter4Remediation.md#p2-06) · [调用方法与独立下游](LibraryUsage.md#acc-certificate)
+
 <a id="acc-case"></a>
 
 ## 第 4.3 节 · ACC 的可行性条件
@@ -716,13 +770,13 @@ $$
 |---|---|---|
 | 1 · 记号与范围 | 第 47–52 页 | 式 (4.2) 的阻力模型、式 (4.3) 的力界、式 (4.6) 的高阶行和式 (4.35) 的上界。速度为正时与光滑延拓一致。 |
 | 2 · 参数 | 表 4.1 | [精确有理数](../Examples/ACCTable.lean)，增益来自图例或单独声明。 |
-| 3 · 目标 | (4.36) | [固定状态下的常数移位](../Examples/ACCMatrix.lean#L79)及完整最优决策等价。 |
+| 3 · 目标 | (4.36) | [固定状态下的常数移位](../Examples/ACCMatrix.lean#L79)及完整最优决策等价。另验[积分代价与逐点最优性](#acc-cost)。 |
 | 4 · 输入行 | (4.3)、(4.36) | [两个版本](#acc-matrix)保留相同的跟踪、安全及候选行。 |
 | 5 · 反例 67 | 项目检验 | [印刷版有决策、物理版无解](../Tests/Counterexamples/ACCMatrix.lean#L49)。 |
 | 6 · 完整 QP | (4.36) | [同一个力与松弛量](../Examples/ACCQP.lean#L61)接入通用 HOCBF-QP。 |
 | 7 · 可行与最优 | (4.36) | [硬区间、取到最小值及唯一性](#acc-optimum)。 |
-| 8 · 增益和目标 | (4.37) | [兼容、有限时间触达、长期极限](#acc-target)。 |
-| 9 · 制动距离 | (4.38) 和第 52 页 | [等速退化、单行和联合可行性](#acc-stop)。 |
+| 8 · 增益和目标 | (4.37) | [兼容、有限时间触达、长期极限](#acc-target)及[最优执行的误差下界](#optimal-target)。 |
+| 9 · 制动距离 | (4.38) 和第 52 页 | [等速退化、单行和联合可行性](#acc-stop)，以及[单行替换后的一步失效与两种修正](#stopping-hold)。 |
 | 10 · 零阶保持 | 第 48–49 页 | [实际保持段、非阻塞、后继可行、反例 68](#acc-holds)。 |
 | 11 · 案例核查 | 图 4.5–4.8 | [初值、增益、最优首步及比较范围](#acc-figures)。[整改后补证完整最优执行](#optimal-holds)。 |
 | 12 · 入库 | 项目验收 | [主库索引、全量审查和独立下游](#acc-acceptance)。 |
@@ -747,6 +801,52 @@ $$
 $$
 
 因此在同一物理可行集上，[两种最优决策谓词等价](../Examples/ACCMatrix.lean#L86)。随轨迹变化的 $F_r$ 不能当作时域优化中的公共常数。本证明也不把逐点最优性提升为全局轨迹最优性。
+
+<a id="acc-cost"></a>
+
+#### P2-09 · 一次 QP 的最优力是否也使整段加速度平方积分最小
+
+**三个代价。** 原书第 36、47–49 页涉及纯加速度平方积分、松弛跟踪及矩阵 QP。记 $r(v)=F_r(v)/M$、$a=u/M-r(v)$。同一条轨迹上分别考虑
+$$
+J_a=\int_0^T a(t)^2\,dt,\qquad L=a^2+p_{\rm acc}\delta^2,\qquad
+L_{\rm mat}=L-r(v)^2.
+$$
+$J_a$ 衡量整段的加速度平方。式 (4.36) 在采样点优化 $L_{\rm mat}$。在固定状态和同一可行集上，$L_{\rm mat}$ 与 $L$ 有[相同的最小点](../Examples/ACCCost.lean#L28)。从 $L$ 过渡到 $J_a$ 还涉及松弛项的取舍及优化时域的变化。
+
+**共同可行域。** 按表 4.1 取 $(v_0,z_0)=(6,100)$、$v_p=13.89$、$v_d=24$、$M=1650$、$(p_1,p_2)=(1,2)$，$T=0.1$ 秒。使用物理力界 $[-6474.6,6474.6]$ N、高阶安全行、候选行及可松弛的速度跟踪行。两条轨迹均从相同初态开始并在整个闭区间执行恒力，均不要求终点达到目标速度。
+
+[共同谓词](../Examples/ACCCostFlow.lean#L28)包含真实非线性动力学、正速度、安全域、候选条件和全段可行性。[所有合法恒力](../Examples/ACCCostFlow.lean#L53)均有整段解，每条这样的解均满足该谓词。取 $\delta(t)=2(v(t)-24)a(t)+10(v(t)-24)^2$ 可得到[连续松弛见证](../Tests/ACCCost.lean#L30)。恒力执行允许松弛随时间调整。$J_a$ 不收取松弛费，也没有终端罚项。
+
+| 比较项 | 恒速执行 | 首步 QP 最优执行 |
+| --- | --- | --- |
+| 物理力 | $F_r(6)=39.1$ N | $6474.6$ N |
+| 初始松弛 | $3240$ | $852387/275$ |
+| 初始 QP 排序 | [任何可行松弛下均严格次优](../Tests/ACCCost.lean#L54) | [决策对唯一最优](../Tests/ACCCost.lean#L19) |
+| 真实保持段 | [显式解](../Examples/ACCCostFlow.lean#L109) $v=6$，$z=100+7.89t$ | [解存在](../Examples/ACCCostFlow.lean#L128)，$a(0)=12871/3300$，全段 $a(t)\ge3.89$ |
+| $J_a$ | [等于零](../Examples/ACCCost.lean#L69) | [至少为 $0.1\cdot3.89^2=1.51321$](../Examples/ACCCost.lean#L92) |
+
+**反例 81。** [合并命题](../Tests/Counterexamples/ACCCost.lean#L42)包含两条执行的存在性和对每个起点最优决策、每条对应物理解的严格比较。实际加速度连续，平方可积。第一条执行达到非负积分的全局下界。对任一可行恒力，积分为零等价于全段 $a=0$，代入初值可得 $u=39.1$ N，反向由[全段零加速度判据](../Examples/ACCCostFlow.lean#L95)保证。因此[纯积分最优力唯一](../Examples/ACCCost.lean#L73)。这个唯一性结论限定在恒力类中。任何仍包含这两条执行且采用相同 $J_a$ 的更大可行类，都不能使最大推进这条执行成为最优。
+
+**状态移项。** 对任一可行解和连续松弛，[积分恒等式](../Examples/ACCCost.lean#L105)为
+$$
+\int_0^T L_{\rm mat}\,dt=\int_0^T L\,dt-\int_0^T r(v(t))^2\,dt .
+$$
+最大推进的速度满足 $v(t)\ge6+3.89t$，所以其 $r(v)^2$ 在每个正时刻都较恒速执行严格大。[两个平移积分严格不同](../Examples/ACCCost.lean#L121)。这一事实排除了用同一个常数消项的理由。它本身并不证明两种带松弛的积分目标发生排序逆转。
+
+**可复用条件。** 以下定理均为项目推广。令 $I(f)=\int_a^b f(t)\,dt$，$F_y,R_y$ 分别为可行轨迹 $y$ 的运行代价和平移项。
+
+| 主库条目 | 用途 |
+| --- | --- |
+| [OCP-026](TheoremIndex.md#ocp-026) | 固定状态、共同可行集、与决策无关的加性常数保持最小点。 |
+| [OCP-027](TheoremIndex.md#ocp-027) · [OCP-028](TheoremIndex.md#ocp-028) | 两条轨迹比较时保留各自的积分差。只要平移积分相同，即使函数不同也能保序。 |
+| [OCP-029](TheoremIndex.md#ocp-029) | 给定可行 $x$，它最小化平移后积分当且仅当每个可行 $y$ 都满足 $I(R_y)-I(R_x)\le I(F_y)-I(F_x)$。 |
+| [OCP-030](TheoremIndex.md#ocp-030) | 若逐时刻比较双方各自的轨迹且 $F_x(t)\le F_y(t)$ 对所有竞争者成立，则可推出积分最优。单个采样状态的输入比较缺少该前提。 |
+| [OCP-031](TheoremIndex.md#ocp-031) · [OCP-032](TheoremIndex.md#ocp-032) | 验证连续信号的平方可积性与积分非负性，避免把不可积信号的默认积分值用作实际代价。 |
+| [OCP-033](TheoremIndex.md#ocp-033) · [OCP-034](TheoremIndex.md#ocp-034) | 正时长下，连续信号平方积分为零当且仅当全段为零。初值非零即足以给出严格正性。 |
+
+**独立下游。** [单积分器](../integration/Downstream/IntegralDemo/CostComparison.lean#L108)满足 $\dot x=u$，$x(0)=0$，$0\le u\le1$。在 $[0,1]$ 上按恒力比较，$\int_0^1(u^2-cx^2)\,dt=(1-c/3)u^2$。零输入保持最优当且仅当 $c\le3$。取 $c=4$ 时，$u=0,1$ 的积分从 $(0,1)$ 变成 $(0,-1/3)$，发生[严格逆序](../integration/Downstream/IntegralDemo/CostComparison.lean#L146)。[相同平移总量](../integration/Downstream/IntegralDemo/CostComparison.lean#L155)给出正例。以上用于检验通用定理，不另占 ACC 反例编号。
+
+[反例登记](Assumptions.md#acc-cost-81) · [调用方法](LibraryUsage.md#acc-cost) · [整改记录](Chapter4Remediation.md#p2-09)
 
 <a id="acc-optimum"></a>
 
@@ -779,8 +879,78 @@ $$
 固定 $p_2=q>0$，设 $d=(v_d-v_p)q-D$。当 $d\le0$ 时任意 $p_1>0$ 都满足式 (4.37)。当 $d>0$ 时，[充要条件](../Examples/ACCGains.lean#L40)为 $p_1\le Dq/d$。表 4.1 中取 $q=1$ 得到锐界 $654/1031$。
 
 1. **等号。** 目标等于速度上界时，从严格下方出发并连续执行单位增益候选行，候选函数保留严格正的指数下界。[任意有限时刻不能触达](../Tests/ACCTracking.lean#L42)。对实际分段恒力解，在采样初速为正、各段短于 1 秒、时钟发散且各采样点满足硬行时，利用阻力单调性仍有[严格上界](../Examples/ACCGains.lean#L131)。[周期 0.1 秒的实例](../Tests/ACCTracking.lean#L56)只在更新时检查硬行。
-2. **有限触达。** 取 $(p_1,p_2)=(0.5,1)$，连续施加 $u=F_r(v)+1.5M$，从表中初态得到 $v=6+1.5t$、$z=100+7.89t-0.75t^2$。[12 秒时](../Tests/ACCTracking.lean#L120)达到 $(24,86.68)$，全段各时刻同一力均有可用松弛。这里使用连续补偿，不声称这是图 4.8 的采样最优轨迹。
+2. **连续补偿可行控制的有限触达。** 取 $(p_1,p_2)=(0.5,1)$，连续施加 $u=F_r(v)+1.5M$，从表中初态得到 $v=6+1.5t$、$z=100+7.89t-0.75t^2$。[12 秒时](../Tests/ACCTracking.lean#L120)达到 $(24,86.68)$，全段各时刻同一力均有可用松弛。这里使用连续补偿，不声称这是图 4.8 的采样最优轨迹。
 3. **长期跟踪。** 若 $v(t)$ 收敛到严格高于前车速度的极限，则从某时刻起 $\dot z$ 有严格负的常数上界，与有限车距和长期安全矛盾。已分别证明[连续解](../Examples/ACCGains.lean#L143)及[采样拼接解](../Examples/ACCGains.lean#L182)的限制。后者只需在发散的采样时钟上保持车距下界，收敛指拼接速度在连续时间上的极限。
+
+<a id="optimal-target"></a>
+
+#### P2-07 · 速度上限允许目标，最优采样执行能否达到
+
+原书印刷第 48–49、51 页（PDF 第 64–65、67 页），式 (4.36)–(4.37)、表 4.1 与图 4.8。初审报告第 16 页要求把有限前缀上的误差证明与整条执行的存在性分开。以下固定已校正输入下界的[物理 QP](#acc-matrix)，保留原高阶行、候选行、软跟踪行和表中权重。在 $t_n=0.1n$ 求完整最优决策 $(u_n,\delta_n)$，段内只保持力，速度和阻力继续按微分方程变化。
+
+**1. 最优加速度上界。** 段首记 $e=24-v>0$，$a=(u-F_r(v))/M$。在同一状态去除目标中与决策无关的项，可将目标写为 $J=a^2+\delta^2$，软行等价于 $2ea+\delta\ge10e^2$。定义
+
+$$
+D=\frac{10e^2}{1+4e^2},\qquad A=2eD=\frac{20e^3}{1+4e^2}.
+$$
+
+此处 $D$ 只表示比较决策的松弛量。由 $2eA+D=10e^2$，对任意软行可行决策，
+
+$$
+J-(A^2+D^2)=(a-A)^2+(\delta-D)^2+2D(2ea+\delta-10e^2).
+$$
+
+假设最优加速度 $a^*>A$。比较力 $F_r(v)+MA$ 为正且小于原力，所以满足物理下界，并保留所有力上界。配合松弛量 $D$ 可行，且上式表明代价严格下降，矛盾。因此 [`accel_le_cubic`](../Examples/ACCOptimalRate.lean#L37) 给出 $a^*\le A$。由 $5e-A=5e/(1+4e^2)>0$ 还可知 $A<5e$。证明只在假设 $a^*>A$ 时构造比较输入，未假设无约束解总满足硬行。
+
+**2. 从采样点到整个保持段。** 令 $s=t-t_i$，$e_i=24-v(t_i)$。若速度超过直线 $v(t_i)+A s$，则已高于段首速度，正速域内阻力单调增加。在同一恒力下，此时加速度至多为段首的 $a_i^*\le A$。用标量微分比较得到[段内下界](../Examples/ACCOptimalRate.lean#L80)
+
+$$
+e(t_i+s)\ge e_i-\frac{20e_i^3}{1+4e_i^2}s
+\quad (0\le s\le0.1).
+$$
+
+在右端点，[单步递推](../Examples/ACCOptimalTarget.lean#L74)给出 $e_{i+1}\ge e_i(1+2e_i^2)/(1+4e_i^2)>e_i/2$。[几何下界](../Examples/ACCOptimalTarget.lean#L91)随即成立。
+
+**3. 累加逆平方界。** 主库抽象为 $y\ge x-Lx^3s/(1+Kx^2)$，其中 $x>0$、$s,L\ge0$、$2Ls\le K$。令 $z=Lsx^2$。由分母 $1+Kx^2\ge1+2z$ 得到 $y\ge x(1+z)/(1+2z)>0$。利用 $(1+z)^2\ge1+2z$ 得
+
+$$
+\frac{1}{y^2}\le\frac{1}{x^2}+2Ls.
+$$
+
+逐段相加时，只累加已经执行的时长，最后一段可不完整。车辆取 $L=20,K=4$。对于[任意有限最优前缀](../Examples/ACCOptimalTarget.lean#L28)，只假设两级增益为正、$0<v(0)<24$、每段全程正速、段首最优及真实恒力解。由归纳恢复各段首误差正性，无需先给出 $v(t)<24$。对 $0\le t\le t_N$，[得到](../Examples/ACCOptimalTarget.lean#L68)
+
+$$
+e(t)\ge\frac{1}{\sqrt{1/e(0)^2+40t}}>0 .
+$$
+
+前 $N$ 段只需 $i<N$ 的决策，终点无需再解一次 QP。[零段检验](../Tests/ACCOptimalPrefix.lean#L19)允许任意决策数据。[单段正例](../Tests/ACCOptimalPrefix.lean#L26)取 $(p_1,p_2)=(1/4,1)$，超出 P1-03 的整条执行增益范围，直接构造真实解并保留所有后续决策的自由度。
+
+**4. 代入表 4.1。** 对 $1/2\le p_1\le4,\ 1\le p_2\le4$ 的固定增益，[P1-03](#optimal-holds)已证明执行存在和所有执行保持正速。[`Run.toPrefix`](../Examples/ACCOptimalTarget.lean#L104)将任意一条这样的执行限制到前 $N$ 段。因 $e(0)=18$，[任意时刻](../Examples/ACCOptimalTarget.lean#L133)及[整个闭区间](../Examples/ACCOptimalTarget.lean#L123)分别满足
+
+$$
+e(t)\ge\frac{1}{\sqrt{1/324+40t}},\qquad
+\forall t\in[0,0.1N],\quad e(t)\ge\frac{1}{\sqrt{1/324+4N}}.
+$$
+
+在采样点仍保留 [`Run.error`](../Examples/ACCOptimalExecution.lean#L183) 的 $18\cdot 2^{-n}$ 下界。两个下界可取较大者。首步几何界为 $9$，逆平方界不足 $0.5$。在采样点比较两个正数的平方，逆平方估计严格更大恰好等价于 $4^n>1+1296n$。代入 $n=0,\ldots,7$ 可知首次严格改进在 $n=7$。此后左侧每步扩大为四倍，右侧每步只增加 $1296$，故该改进保持。见[同时取两界的调用](LibraryUsage.md#optimal-target)。两者都不能推出误差趋于零。
+
+| 同一执行上的闭区间 | 逐时刻保证，单位为 m/s |
+| --- | --- |
+| $[0,12]$ | $24-v(t)>0.045$ |
+| $[0,30]$ | $24-v(t)>0.028$ |
+| $[0,60]$ | $24-v(t)>0.020$ |
+
+[五组增益](../Tests/ACCOptimalTarget.lean#L64)及[临界增益](../Tests/ACCOptimalTarget.lean#L75)均同时验证执行存在、所有执行的上述下界和长期限制。若某时刻 $e(t)\le\varepsilon$，则[必要条件](../Examples/ACCOptimalTarget.lean#L143)为 $40t\ge1/\varepsilon^2-1/324$。特别地，[采样点误差不超过 0.01 m/s](../Tests/ACCOptimalTarget.lean#L83)要求 $n\ge2500$，即采样时刻至少为 250 秒。该整数界只适用于采样点，亦不保证此后进入容差带。
+
+**5. 图 4.8 的量词。** 取 $(1/2,1)$。速度上限严格高于目标，连续补偿力可在 12 秒达到目标，但每次取物理 QP 精确最优解并保持 0.1 秒的执行均不能在有限时间达到目标。[反例 79](Assumptions.md#optimal-target-79)将两种执行及其首力放在同一命题中。该结论针对实数等号。图线接近、显示舍入、以某种容差判定到达或数值算法的实际误差，需要另有依据。长期不可能安全收敛到 24 的结论来自[车距动力学](../Tests/ACCOptimalTarget.lean#L42)。
+
+| 主库接口 | 用途 |
+| --- | --- |
+| [SD-035](TheoremIndex.md#sd-035) · [SD-036](TheoremIndex.md#sd-036) | 单段正性与逆平方界、恢复误差下界 |
+| [SD-037](TheoremIndex.md#sd-037) · [SD-038](TheoremIndex.md#sd-038) | 有限前缀累加、任意时刻下界 |
+| [SD-039](TheoremIndex.md#sd-039) · [SD-040](TheoremIndex.md#sd-040) | 闭时域统一下界、容差所需时间的必要条件 |
+
+[整改记录](Chapter4Remediation.md#p2-07) · [调用及独立下游](LibraryUsage.md#optimal-target)
 
 <a id="acc-stop"></a>
 
@@ -791,6 +961,61 @@ $$
 原书取斜率 $k=2$。[制动距离行值](../Examples/ACCStopping.lean#L86)为 $w_v(D+u/M-r)/D+k B_s$。按 $w_v$ 的符号选力区间的相应端点即得[精确判据](../Examples/ACCStopping.lean#L121)。同时保留高阶行时，应先用式 (4.6) 截短物理力区间，再[检验公共输入](../Examples/ACCStopping.lean#L127)。
 
 在表 4.1 参数、$v>0$ 且 $B_s\ge0$ 时，[单独的制动距离行总与物理力界相容](../Tests/ACCStopping.lean#L32)。追近时可制动，拉开时可用不超过推进上限的阻力补偿。取图 4.8 的增益并另加原高阶行，联合可行等价于原高阶精确裕度非负。两组[自选诊断状态](../Tests/ACCStopping.lean#L63)说明差别。$(24,31)$ 的制动距离行可满足，原高阶行已不可行。$(24,20)$ 仍满足基本车距，但 $B_s<0$，制动距离行本身与力界冲突。要解释图中失效，需取得当时状态、实际硬行集合及求解记录。
+
+<a id="stopping-hold"></a>
+
+#### P2-08 · 从制动距离集内出发，下一步为何会无解
+
+[初审报告第 21 页](第4章_可行性保证理论库只读审查报告_5d70dc5.pdf)给出的候选已验证为[反例 80](Assumptions.md#stopping-hold-80)。这里令 $w=v-v_p=-w_v$，正号表示追近。记 $b=z-l_0$、$D=c_dg=3.924$、$S=B_s=b-w^2/(2D)$。表 4.1 的前车速度恒定，故 $\dot b=-w$，$\dot w=a$。
+
+**起点的决策。** [制动距离 QP](../Examples/ACCStoppingQP.lean#L24) 保留表 4.1 的力限幅、松弛跟踪约束和 $a^2+\delta^2$ 目标。安全硬行只有 $R(u)=-w(D+a)/D+2S\ge0$。可行力集是[允许为空的闭区间](../Examples/ACCStoppingQP.lean#L55)，可行等价于[存在唯一最优决策](../Examples/ACCStoppingQP.lean#L75)。由于松弛只作用于跟踪，制动行冲突时不能靠增大松弛恢复可行。
+
+自选初态 $(v,z)=(13.90,10.025)$，故 $w_0=0.01$，$b_0=0.025$，$S_0>0$。最大推进力 $U=6474.6$ N 使 [行值严格大于 0.03](../Examples/ACCStoppingQP.lean#L91)。此时松弛须满足 $\delta\ge1020.1-20.2a$。记 $a_U=a(U)<4$，$\delta_U=1020.1-20.2a_U>0$。任意可行力均有 $a\le a_U$，因此
+
+$$
+\begin{aligned}
+a^2+\delta^2-a_U^2-\delta_U^2
+&=(a_U-a)^2+(\delta-\delta_U)^2+2\delta_U(\delta-\delta_U)-2a_U(a_U-a)\\
+&\ge (a_U-a)^2+(\delta-\delta_U)^2+2(20.2\delta_U-a_U)(a_U-a)\ge0 .
+\end{aligned}
+$$
+
+这证明 [$(U,\delta_U)$ 最优](../Examples/ACCStoppingQP.lean#L101)。若保留原式 (4.6) 且增益为 $(1/2,1)$，起点还须满足 [$a\le-0.0025$](../Examples/ACCStoppingQP.lean#L128)。最大推进由此被排除，零力则同时满足两行。这个对照也说明为何不能将反例外推到带高阶行的模型。
+
+**实际保持与终点。** 固定 $u=U$，阻力随速度变化。[整段解存在](../Examples/ACCStoppingFlow.lean#L31)。对每条这样的解，$0\le t\le0.1$ 时有 $13.90\le v\le14.30$ 和 $3.8\le a\le4$。两次使用导数比较得[整段界](../Examples/ACCStoppingFlow.lean#L85)
+
+$$
+0.01+3.8t\le w(t)\le0.01+4t,\qquad
+0.025-0.01t-2t^2\le b(t)\le0.025-0.01t-1.9t^2.
+$$
+
+由此 $b(t)\ge0.004$ 米。终点 $0.39\le w\le0.41$，$0.004\le b\le0.005$，单位质量阻力 $r<0.08$。因此 $S\le0.005-0.39^2/7.848<-0.014$。下次决策可在整个物理力区间重新选力，但 $D+u/M\ge0$，故
+
+$$
+R(u)=-\frac{w}{D}\left(D+\frac uM-r\right)+2S
+\le\frac{wr}{D}+2S<\frac{0.41\cdot0.08}{3.924}-0.028<-0.019 .
+$$
+
+[所有合法力均失败](../Tests/Counterexamples/ACCStoppingHold.lean#L34)，包括最大制动。这里同时证明了正净间距与后继 QP 无解，两者可以共存。前述正速度域上的点态相容性定理仍成立，因为终点已离开 $S\ge0$ 的集合。
+
+**保持前可检查的充分条件。** 给定区间 $[s,s+h]$、$D>0$ 和全段 $\lvert\dot w\rvert\le C$，令 $q=\lvert w(s)\rvert$。以下四条均为项目推广。
+
+| 公开结果 | 数学作用 |
+| --- | --- |
+| [SD-041](TheoremIndex.md#sd-041) | $\lvert w(s+\tau)\rvert\le q+C\tau$，允许闭合速度变号。 |
+| [SD-042](TheoremIndex.md#sd-042) | 仅用 $\dot w\le C$ 就有 $b(s+\tau)\ge b(s)-w(s)\tau-C\tau^2/2$。 |
+| [SD-043](TheoremIndex.md#sd-043) | 若 $G=qh+Ch^2/2+(q+Ch)^2/(2D)\le b(s)$，则整段 $S\ge0$，包含右端点。 |
+| [SD-044](TheoremIndex.md#sd-044) | 初始 $w(s)\ge0$ 且要求对全部允许的标量轨迹成立时，上式亦必要。取恒定 $\dot w=C$ 的轨迹在终点取等。 |
+
+[车辆上的应用](../Examples/ACCStoppingHold.lean#L40)还使用实际恒力解和全段正速度，将 $S\ge0$ 转成每个状态可重新求解且最优决策唯一。给定车辆未必能实现最坏的恒定加速度，故必要性不能直接移植。初始远离时，绝对值条件也可能过强，见[独立下游](../integration/Downstream/IntegralDemo/StoppingMargin.lean#L109)。
+
+| 同一起点的执行 | 所需净间距 $G$ 与初值 0.025 米的比较 | 结果 |
+| --- | --- | --- |
+| 最大推进，保持 0.1 秒 | $C=4$ 时 $G\approx0.04242>0.025$ | [真实转移](../Tests/Counterexamples/ACCStoppingHold.lean#L59)证明终点无解。单凭条件不成立无法得出此结论。 |
+| 最大推进，保持 0.05 秒 | $C=4$ 时 $G\approx0.01112<0.025$ | [前半段](../Tests/ACCStoppingHold.lean#L30)全程可以重新求解，保留起点最优性。 |
+| 恒力抵消初速下的阻力，保持 0.1 秒 | 速度恒定，$C=0$ 时 $G\approx0.00101<0.025$ | [显式解](../Tests/ACCStoppingHold.lean#L64)全程满足硬行。该力在起点非最优。取较松的 $C=4$ 无法通过间距检查。 |
+
+表中 $G$ 为近似显示，[Lean 比较](../Tests/ACCStoppingHold.lean#L24)使用精确有理数。这些结果保证了给定一段上的性质。多段执行仍需在各段建立相应界与初始条件。区分保持段内可以另选输入和同一输入始终满足导数约束，见[使用指南](LibraryUsage.md#stopping-hold)。图 4.8 具体失效时的状态、采用的行和求解记录仍未给出。
 
 <a id="acc-holds"></a>
 
@@ -844,7 +1069,7 @@ $$
 | 4.5 | $(1,2)$ 的速度界为 19.776。$(20,100)$ [超界时仍有唯一最优解](../Tests/ACCQP.lean#L82)。$(24,100)$ [增加候选行后变为不可行](../Tests/ACCVariants.lean#L67)。 | 超速不能单独诊断原行不可行。自选状态不代表图中采样点。 |
 | 4.6 | $(1,1),(1,2),(2,2),(4,4)$ 的[速度界](../Tests/ACCTracking.lean#L29)分别为 21.738、19.776、17.814、15.852 m/s。在速度界内，[有无候选行的逐点可行性等价](../Tests/ACCVariants.lean#L40)，但在 $(19,100)$ 时[允许的力集合可以变小](../Tests/ACCVariants.lean#L47)。 | 加一行不能修复同一状态的空可行集。对未来状态的作用取决于实际决策。 |
 | 4.7 | 高阶交集在有证书的实际保持段上保持；反例 68 的两层值在 QP 失效时仍为正。 | 两层值非负不能替代输入可行性或全域不变性证明。 |
-| 4.8 | $(0.5,1)$ 的上界为 25.662 m/s。验证目标速度可触达、长期限制以及制动距离行的精确条件。 | [五组初始决策](../Tests/ACCQP.lean#L72)和[30、60 秒全程保证](../Tests/ACCOptimalExecution.lean#L63)均已验证。限于带候选行的物理模型，未复现曲线或推断其他控制器的失效原因。 |
+| 4.8 | $(0.5,1)$ 的上界为 25.662 m/s。连续补偿可触达目标，[最优采样控制却不能精确触达](#optimal-target)。另验长期限制和[单独制动距离行的失效路径](#stopping-hold)。 | [五组初始决策](../Tests/ACCQP.lean#L72)和[30、60 秒全程保证](../Tests/ACCOptimalExecution.lean#L63)均已验证。限于带候选行的物理模型，未复现曲线或推断其他控制器的失效原因。 |
 
 <a id="acc-acceptance"></a>
 

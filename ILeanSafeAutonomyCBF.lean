@@ -1,6 +1,7 @@
 module
 
 public import ILeanSafeAutonomyCBF.CBF.ForwardInvariance
+public import ILeanSafeAutonomyCBF.CBF.Restricted
 public import ILeanSafeAutonomyCBF.CBF.Violation
 public import ILeanSafeAutonomyCBF.CLF.ExponentialStability
 public import ILeanSafeAutonomyCBF.Constraints.JointFeasibility
@@ -27,11 +28,15 @@ public import ILeanSafeAutonomyCBF.HOCBF.Strict
 public import ILeanSafeAutonomyCBF.Invariance.Intersection
 public import ILeanSafeAutonomyCBF.Invariance.Nagumo
 public import ILeanSafeAutonomyCBF.Invariance.SafeExistence
+public import ILeanSafeAutonomyCBF.OptimalControl.CostShift
 public import ILeanSafeAutonomyCBF.OptimalControl.Feasibility
 public import ILeanSafeAutonomyCBF.OptimalControl.PiecewiseClassical
 public import ILeanSafeAutonomyCBF.OptimalControl.PiecewiseCost
+public import ILeanSafeAutonomyCBF.OptimalControl.SquaredEffort
 public import ILeanSafeAutonomyCBF.Optimization.RelaxedInterval
 public import ILeanSafeAutonomyCBF.Optimization.ScalarInterval
+public import ILeanSafeAutonomyCBF.SampledData.StoppingMargin
+public import ILeanSafeAutonomyCBF.SampledData.TrackingError
 public import ILeanSafeAutonomyCBF.Synthesis.CBFQP
 public import ILeanSafeAutonomyCBF.Synthesis.DirectResidual
 public import ILeanSafeAutonomyCBF.Synthesis.FeasibilityQP

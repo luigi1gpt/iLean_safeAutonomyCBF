@@ -1,5 +1,29 @@
 # 版本记录
 
+## 开发中 · 第 4 章 P2-09 与后四项 P2 联合验收
+
+- 新增 [`OptimalControl.CostShift`](ILeanSafeAutonomyCBF/OptimalControl/CostShift.lean) 和 [`OptimalControl.SquaredEffort`](ILeanSafeAutonomyCBF/OptimalControl/SquaredEffort.lean)，登记 [OCP-026–034](docs/Chapter4Coverage.md#acc-cost)。
+- [反例 81](docs/Assumptions.md#acc-cost-81)从相同初态比较首步 QP 最优执行和恒速执行。证明纯加速度平方积分的最优恒力为 39.1 N，最优推进的积分至少为 1.51321。另证车辆的平移积分不同，并用[独立下游](integration/Downstream/IntegralDemo/CostComparison.lean)验证积分排序可以逆转。
+- [P2-06 至 P2-09 联合验收](docs/Chapter4Remediation.md#p2-final)涵盖 25 条公开结果及反例 77–81。第 4 章整改完成 12/15，全部 9 项 P2 已验收。版本保持 `0.3.0`。
+
+## 开发中 · 第 4 章 P2-08
+
+- 新增 [`SampledData.StoppingMargin`](ILeanSafeAutonomyCBF/SampledData/StoppingMargin.lean) 与 [SD-041–044](docs/Chapter4Coverage.md#stopping-hold)，证明整段制动距离的充分条件及初始闭合时对全部有界加速度轨迹的充要条件。
+- [反例 80](docs/Assumptions.md#stopping-hold-80) 证明仅用制动行时，起点唯一最优力保持 0.1 秒后可能使下一步无解。另验原高阶行的影响，以及[短步与恒速两种修正](Tests/ACCStoppingHold.lean)。
+- [下游双积分器](integration/Downstream/IntegralDemo/StoppingMargin.lean) 验证保持时长判据、换力及初始远离的情形。第 4 章[初审整改](docs/Chapter4Remediation.md#p2-08)已本地验收 11/15 项。项目版本保持 `0.3.0`。
+
+## 开发中 · 第 4 章 P2-07
+
+- 在 `7b54fc6` 和本地 P2-06 的基础上新增 [`SampledData.TrackingError`](ILeanSafeAutonomyCBF/SampledData/TrackingError.lean) 与 [SD-035–040](docs/Chapter4Coverage.md#optimal-target)，给出有限前缀的误差下界及达到容差所需时间的必要条件。开发版共 112 个专题模块、561 条公开定理与引理、79 个编号反例。
+- [最优加速度三次上界](Examples/ACCOptimalRate.lean#L37)与[任意时刻误差界](Examples/ACCOptimalTarget.lean#L133)适用于表 4.1 规定的物理模型。[反例 79](docs/Assumptions.md#optimal-target-79)分开验证目标兼容、连续控制可达及最优采样控制不可精确触达。
+- [五组增益与临界值](Tests/ACCOptimalTarget.lean#L64)、[有限步实例](Tests/ACCOptimalPrefix.lean)及[独立下游](integration/Downstream/IntegralDemo/TrackingError.lean)均已验证。第 4 章[初审整改](docs/Chapter4Remediation.md#p2-07)进度为 10/15，项目版本保持 `0.3.0`。
+
+## 开发中 · 第 4 章 P2-06
+
+- 基于 `7b54fc6` 新增 [`CBF.Restricted`](ILeanSafeAutonomyCBF/CBF/Restricted.lean) 与 [CBF-014–019](docs/Chapter4Coverage.md#acc-certificate)，保留定义 2.3 的原有全域接口。开发版累计 111 个专题模块、555 条公开定理与引理、78 个编号反例。
+- [反例 77](docs/Assumptions.md#acc-boundary-77)排除两种辅助水平的全域证书。[反例 78](docs/Assumptions.md#acc-degree-78)验证精确裕度在正速点退化及直接残差对输入的依赖性。
+- [受限域判据](Examples/ACCRestricted.lean#L108)给出不限车距时的充要条件。[共同制动](Tests/ACCRestricted.lean#L46)与[独立下游](integration/Downstream/IntegralDemo/Restricted.lean#L69)分别检验轨迹复用和证书范围。第 4 章[初审整改](docs/Chapter4Remediation.md#p2-06)已完成 9/15 项，版本仍为 `0.3.0`。
+
 ## 开发中 · 第 4 章 P2-05 及前五项 P2 联合验收
 
 - [式 (4.27) 直接分支](docs/Chapter4Coverage.md#direct-residual)新增 `highResidualInputs` 和 FEAS-105–114。给出严格保守性判据、精确标量区间、逐点与整段接口及初始冲突的后果。

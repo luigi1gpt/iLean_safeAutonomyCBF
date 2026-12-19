@@ -227,7 +227,7 @@
 
 **例 4.4 已完成。** [式 (4.28)–(4.35)](Chapter4Coverage.md#acc-example44)区分精确裕度、保守下界、归一化残差和速度条件。已证明[联合可行判据](TheoremIndex.md#feas-056)及[局部安全制动解存在性](../Examples/ACCComparison.lean#L192)，并用[反例 66 与两条正例](Assumptions.md#acc-candidate-66)检验充分性、必要性和控制器量词。
 
-**第 4 章路线完成 3/3 项。** 本轮覆盖至式 (4.38) 及第 52 页讨论。图 4.5–4.8 的检验区分最优采样执行、条件性推论与自选状态，未复现原书数值轨迹。下一项理论主题由清单自动显示，当前工作为[第 4 章初审整改](Chapter4Remediation.md)，独立计数 8/15。[P1-01](Chapter4Coverage.md#classical-candidate) 已补充定义 4.3 的经典导数条件并验证[反例 69](Assumptions.md#candidate-kink-69)。 [P1-02](Chapter4Coverage.md#realized-input) 已验证共同输入和整段可行解之间的区别及[反例 70](Assumptions.md#candidate-escape-70)。 [P1-03](Chapter4Coverage.md#optimal-holds) 已从表中初态证明五组增益的逐次最优执行存在、递归可行及采样间安全，并用[反例 71](Assumptions.md#hold-conservative-71)检验保守检查的必要性。[三项 P1 已联合验收](Chapter4Remediation.md#p1)。
+**第 4 章路线完成 3/3 项。** 本轮覆盖至式 (4.38) 及第 52 页讨论。图 4.5–4.8 的检验区分最优采样执行、条件性推论与自选状态，未复现原书数值轨迹。下一项理论主题由清单自动显示，当前工作为[第 4 章初审整改](Chapter4Remediation.md)，独立计数 12/15。[P1-01](Chapter4Coverage.md#classical-candidate) 已补充定义 4.3 的经典导数条件并验证[反例 69](Assumptions.md#candidate-kink-69)。 [P1-02](Chapter4Coverage.md#realized-input) 已验证共同输入和整段可行解之间的区别及[反例 70](Assumptions.md#candidate-escape-70)。 [P1-03](Chapter4Coverage.md#optimal-holds) 已从表中初态证明五组增益的逐次最优执行存在、递归可行及采样间安全，并用[反例 71](Assumptions.md#hold-conservative-71)检验保守检查的必要性。[三项 P1 已联合验收](Chapter4Remediation.md#p1)。
 
 **[P2-01](Chapter4Remediation.md#p2-01) 已联合验收。** [定义 4.3 的域条件](Chapter4Coverage.md#candidate-domain)补充空域检验、非空域上的表示替换、式 (4.16) 的行相等判据和定理 4.3 的证书转移。验证[反例 65 的限制版本](Assumptions.md#restricted-65)及[反例 72](Assumptions.md#candidate-extension-72)。本次沿用路线第 9 项，未新增全书路线条目。
 
@@ -238,6 +238,14 @@
 **[P2-04](Chapter4Remediation.md#p2-04) 已联合验收。** 第 45–46 页式 (4.25)–(4.26) 与定理 4.4–4.5，以及定理 4.3 的对应结论，已按[行值比较与左极限](Chapter4Coverage.md#hold-endpoint)分别验证。CBF-012–013 给出半开区间比较，FEAS-098–104 恢复一阶与高阶合法见证，SD-033–034 接入实际采样执行。[反例 75](Assumptions.md#endpoint-switch-75)区分终点可行、切换后的新输入和下一段保持。
 
 **[P2-05](Chapter4Remediation.md#p2-05) 已联合验收。** [式 (4.27) 直接分支](Chapter4Coverage.md#direct-residual)新增 FEAS-105–114。用[正例](../Tests/DirectTrajectory.lean#L161)验证可行区间严格缩小时的整段轨迹，用[反例 76](Assumptions.md#direct-residual-76)排除由原行和辅助行共同可行反推直接分支可行。初审的[前五项 P2](Chapter4Remediation.md#p2-first)已完成，不增加原书路线的计数。
+
+**[P2-06](Chapter4Remediation.md#p2-06) 已联合验收。** [例 4.4 的受限证书](Chapter4Coverage.md#acc-certificate)新增 CBF-014–019。[反例 77](Assumptions.md#acc-boundary-77)检验辅助行的边界上界，[反例 78](Assumptions.md#acc-degree-78)检验精确裕度的相对阶与输入匹配。[正例](../Tests/ACCRestricted.lean#L46)在三项初值同时取零时验证同一制动力及局部安全解。
+
+**[P2-07](Chapter4Remediation.md#p2-07) 已联合验收。** [式 (4.37) 与目标触达](Chapter4Coverage.md#optimal-target)新增 SD-035–040。先对有限个最优保持段建立定量误差下界，再接入 P1-03 的实际执行。[反例 79](Assumptions.md#optimal-target-79)说明严格满足速度上限条件仍不足以保证最优采样控制精确达到目标。另见[临界值与容差检验](../Tests/ACCOptimalTarget.lean#L75)。
+
+**[P2-08](Chapter4Remediation.md#p2-08) 已联合验收。** [式 (4.38) 的保持段](Chapter4Coverage.md#stopping-hold)新增 SD-041–044。[反例 80](Assumptions.md#stopping-hold-80)在表 4.1 参数、自选初态和单独制动行下，验证真实最优保持后下一步无解。另验保留高阶行时起点的差别、缩短时长和阻力补偿。
+
+**[P2-09](Chapter4Remediation.md#p2-09) 已联合验收。** [积分代价与逐点最优](Chapter4Coverage.md#acc-cost)新增 OCP-026–034，区分固定状态平移、轨迹上的平移积分与纯加速度平方积分。[反例 81](Assumptions.md#acc-cost-81)验证同一初态及 0.1 秒时域上的严格代价差。[P2-06 至 P2-09 联合验收](Chapter4Remediation.md#p2-final)覆盖反例 77–81。
 
 <a id="step-9a"></a>
 
