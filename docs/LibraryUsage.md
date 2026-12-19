@@ -1987,7 +1987,10 @@ Lean 检查形式化模型下的数学推断。MATLAB、Simulink 或 Python 可�
 | 首发版的 23 条公开定理与引理，包括定理 2.1、2.2 和[组合证明](../Examples/SafeAndConvergent.lean)所用的结论 | `"v0.1.0"` | [`b2a4970`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/b2a4970ccb94db99be8af383ce5040413f3b1093) |
 | 第 2 章 P2 整改完成时的历史快照 | `"5f1059484325c9cfd6cbd50758763903ee080710"` | [`5f10594`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/5f1059484325c9cfd6cbd50758763903ee080710) |
 | [第 2 章最终复审](Chapter2Remediation.md#final-review)所用的历史快照 | `"91edd4980c509e8ee6bf5263a23c917f732d9078"` | [`91edd49`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/91edd4980c509e8ee6bf5263a23c917f732d9078) |
+| [第 4 章最终复审](Chapter4Remediation.md#final-review)的 579 条公开定理与引理 | `"6f3184f6f27cce64229952a45ec11fbfea114b98"` | [`6f3184f`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/6f3184f6f27cce64229952a45ec11fbfea114b98) |
 | [第 3 章最终复审](Chapter3Remediation.md#final-review)所用快照，含 382 条公开定理与引理 | `"a4645ac902df58bf9b321233ea7b6de544bf4aa8"` | [`a4645ac`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/a4645ac902df58bf9b321233ea7b6de544bf4aa8) |
+
+**复用第 4 章**　[`v0.4.0` 仍处于候选阶段](Release.md#candidate-v0-4-0)。要直接使用本章新增的 197 条公开定理与引理，可将下方配置的 `rev` 改为上表中第 4 章复审提交的完整 SHA，并在更新后核对 `inputRev` 和 `rev` 均为这一提交。使用该快照的[下游示例](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/tree/6f3184f6f27cce64229952a45ec11fbfea114b98/integration/Downstream)构建 `Tank` 及 `IntegralDemo` 共 16 个模块。候选版本与复审快照的 Lean 源码相同。
 
 **复用第 3 章**　推荐固定 [`v0.3.0`](Release.md#v0-3-0)。复审快照 `a4645ac` 与正式版的 Lean 源码一致。正式版还包含[最终复审报告](第3章_最终复审与版本发布条件核查_a4645ac.pdf)和[五项说明修订](Chapter3Remediation.md#final-review)。
 

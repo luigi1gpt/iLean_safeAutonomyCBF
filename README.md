@@ -12,11 +12,13 @@
 
 <a id="chapter4-review"></a>
 
-## 当前进度 · 第 4 章审查整改
+## 当前进度 · 第 4 章最终复审与 v0.4.0 发布准备
+
+**[v0.4.0 候选版本](docs/Release.md#candidate-v0-4-0)**　[最终复审报告（PDF）](docs/第4章_最终复审与版本发布条件核查_6f3184f.pdf)以 [`6f3184f`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/6f3184f6f27cce64229952a45ec11fbfea114b98) 为基线。原有 15 项整改均通过，未发现新增 P0、P1 或 P2 问题。[四项 P3 与两项版本准备](docs/Chapter4Remediation.md#final-review)已落实。正式版仍为 `v0.3.0`，第 4 章接口可按[复审提交](docs/LibraryUsage.md#public-dependency)引用。
 
 [第 4 章路线](docs/BookMap.md#step-9)完成 **3 / 3**，[初审整改](docs/Chapter4Remediation.md)已验收 **15 / 15**。[只读审查报告](docs/第4章_可行性保证理论库只读审查报告_5d70dc5.pdf)以 `5d70dc5` 为基线，经 [PR #33](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/pull/33) 合并至 `836dd73`，[主分支验证](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/50350079086)通过。该检查点仅归档报告。
 
-**[P3-03 · 文档与架构持续检查](docs/Chapter4Remediation.md#p3-03)**　[检查程序](scripts/check_evidence.py)核对定理来源回链、Lean 声明位置和实际模块依赖。删除回链、错移声明行、改接依赖三组故障均能检出并在恢复后通过。[三项 P3 联合验收](docs/Chapter4Remediation.md#p3-final)完成，第 4 章初审的 15 项整改全部通过本地验证。
+**[P3-03 · 文档与架构持续检查](docs/Chapter4Remediation.md#p3-03)**　[检查程序](scripts/check_evidence.py)核对定理来源回链、Lean 声明位置和实际模块依赖。除原有的缺失回链、错移声明行与改接依赖外，现也能检出来源与回链同时缺失。[三项 P3 联合验收](docs/Chapter4Remediation.md#p3-final)完成，第 4 章初审的 15 项整改全部通过本地验证。
 
 **[P3-02 · 图 4.8 的纵轴单位](docs/Chapter4Remediation.md#p3-02)**　表 4.1 的最大推进力为 6474.6 N，对应 $u/M=3.924$ m/s² 和 $u/(Mg)=0.4$。图中虚线约在 $\pm0.4$，与重力倍数相符，实际绘图变量仍待确认。见[换算证明与图面核查](docs/Chapter4Coverage.md#acc-units)和[四种误判](docs/Assumptions.md#acc-unit-checks)。
 
@@ -188,7 +190,7 @@ rev = "v0.3.0"
 全书路线已完成前 **9 / 15** 项。[第 2 章](docs/Chapter2Coverage.md#decisions)已验收 **19 / 19**，[第 3 章](docs/Chapter3Coverage.md#decisions)已验收 **7 / 7**，[第 4 章](docs/Chapter4Coverage.md)已验收 **3 / 3**。全书路线和审查整改分别计数，[第 4 章整改](docs/Chapter4Remediation.md)为 **15 / 15**。
 
 <details>
-<summary>展开全书路线。表内“下一步”指首个未完成的理论主题。当前停在第 4 章，正在按初审报告逐项整改。</summary>
+<summary>展开全书路线。表内“下一步”指首个未完成的理论主题。第 4 章最终复审已完成，当前准备 v0.4.0。</summary>
 
 <!-- roadmap:start -->
 

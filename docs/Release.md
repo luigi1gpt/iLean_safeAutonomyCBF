@@ -11,6 +11,14 @@
 
 正式项目标签采用 `vX.Y.Z`。工具链使用自己的版本号。例如，`v0.1.0`、`v0.2.0`、`v0.3.0` 均使用 Lean 与 Mathlib `v4.37.0-rc2`。定理历史的 `v0.2.0-dev` 与 `v0.3.0-dev` 标记保留了开发阶段的新增记录。使用已发布的代码时，请引用正式版本标签。
 
+<a id="candidate-v0-4-0"></a>
+
+## v0.4.0 候选版本
+
+第 4 章[最终复审报告](第4章_最终复审与版本发布条件核查_6f3184f.pdf)对应 [`6f3184f`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/6f3184f6f27cce64229952a45ec11fbfea114b98)，该提交的 [Lean Action CI](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/50431433856) 已通过。报告中列出的[四项 P3 和两项版本条件](Chapter4Remediation.md#final-review)在候选版本落实。[项目版本](../lakefile.toml)为 `0.4.0`，[变更记录](../CHANGELOG.md)日期为 2026 年 12 月 19 日。保留 `v0.3.0` 的 382 个编号与 197 条 `v0.4.0-dev` 新增历史，未改 Lean 源码或依赖。
+
+当前正式标签为 [`v0.3.0`](#v0-3-0)。预检必须使用准备工作合入后 `master` 的完整提交号，先核对同一提交最新一次 `push` 的两个 CI 任务，再以 `tag = v0.4.0` 和该提交号运行下方的只读预检。预检结果须按实际提交查阅 [CI 运行记录](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/workflows/lean_action_ci.yml)和[发布预检记录](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/workflows/release-check.yml)。预检通过后仍须单独决定是否建立标签和发布。
+
 <a id="candidate-v0-3-0"></a>
 <a id="v0-3-0"></a>
 
