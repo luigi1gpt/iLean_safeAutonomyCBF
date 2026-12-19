@@ -573,3 +573,8 @@ v0.4.0-dev	OCP-031	add	SafeAutonomyCBF.OptimalControl.sq_intervalIntegrable	1728
 v0.4.0-dev	OCP-032	add	SafeAutonomyCBF.OptimalControl.integral_sq_nonneg	17619053001465225443	平方积分非负
 v0.4.0-dev	OCP-033	add	SafeAutonomyCBF.OptimalControl.integral_sq_eq_zero_iff	3665465241492098798	连续信号平方积分为零的充要条件
 v0.4.0-dev	OCP-034	add	SafeAutonomyCBF.OptimalControl.integral_sq_pos_of_left	18149537203119663272	初值非零推出平方积分严格为正
+v0.4.0-dev	FEAS-115	add	SafeAutonomyCBF.SampledData.Schedule.hasNextSolve_iff_nonempty	18280607831774379740	下一次求解与截断后非空输入区间
+v0.4.0-dev	FEAS-116	add	SafeAutonomyCBF.SampledData.Schedule.hasNextSolve_tick_iff	7556009540500706041	采样时刻恰为终点时的后继索引
+v0.4.0-dev	FEAS-117	add	SafeAutonomyCBF.SampledData.Schedule.isFeasibilityConstraintUntil_iff_clock	17035815428716888607	有限时域可行性与带时钟的原定义等价
+v0.4.0-dev	FEAS-118	add	SafeAutonomyCBF.SampledData.Schedule.isFeasibilityConstraintUntil_const_iff	6226276756838915579	固定转移规则下的有限时域判据
+v0.4.0-dev	FEAS-119	add	SafeAutonomyCBF.SampledData.Schedule.IsFeasibilityConstraintUntil.along	5176396907676636294	有限时域内已给执行的后继可行性归纳

@@ -1,14 +1,14 @@
 # 第 4 章逐项核查 · 可行性保证
 
-[项目首页](../README.md) · [路线 9](BookMap.md#step-9) · [定理索引](TheoremIndex.md) · [假设与反例](Assumptions.md#penalty-58) · [调用方法](LibraryUsage.md#penalty)
+[持续检查](TheoremAdmission.md#evidence-checks) · [P3 联合验收](Chapter4Remediation.md#p3-final) · [项目首页](../README.md) · [路线 9](BookMap.md#step-9) · [定理索引](TheoremIndex.md) · [假设与反例](Assumptions.md#penalty-58) · [调用方法](LibraryUsage.md#penalty)
 
-[第 4.1 节 · 罚函数方法](#penalty) · [第 4.2 节引言与第 4.2.1 节](#first-order) · [定理 4.2](#barrier) · [定理 4.3](#candidate) · [反例 60–63](Assumptions.md#units-60) · [经典候选与反例 69](#classical-candidate) · [整段解与反例 70](#realized-input) · [候选的定义域与反例 72](#candidate-domain) · [变号下界与反例 73](#lower-bound) · [实际保持段与反例 74](#certified-hold)
+[第 4.1 节 · 罚函数方法](#penalty) · [第 4.2 节引言与第 4.2.1 节](#first-order) · [后继求解与终点](#finite-horizon) · [定理 4.2](#barrier) · [定理 4.3](#candidate) · [反例 60–63](Assumptions.md#units-60) · [经典候选与反例 69](#classical-candidate) · [整段解与反例 70](#realized-input) · [候选的定义域与反例 72](#candidate-domain) · [变号下界与反例 73](#lower-bound) · [实际保持段与反例 74](#certified-hold)
 
 [第 4.2.2 节一般理论](#high-order) · [反例 64](#high-degree) · [定理 4.4–4.5 与反例 65](#high-control) · [终点可行性与反例 75](#hold-endpoint) · [式 (4.27)](#high-ocp) · [直接残差与反例 76](#direct-residual) · [注 4.1](#high-family)
 
 [例 4.4 与式 (4.28)–(4.35)](#acc-example44) · [保守辅助障碍与共同控制](#acc-comparison) · [反例 66 与正例](#acc-evidence) · [受限证书与反例 77、78](#acc-certificate)
 
-[第 4.3 节](#acc-case) · [矩阵与反例 67](#acc-matrix) · [积分代价与反例 81](#acc-cost) · [逐点最优性](#acc-optimum) · [式 (4.37)](#acc-target) · [采样误差与反例 79](#optimal-target) · [式 (4.38)](#acc-stop) · [真实保持与反例 80](#stopping-hold) · [采样与反例 68](#acc-holds) · [最优多步执行与反例 71](#optimal-holds) · [图表](#acc-figures)
+[第 4.3 节](#acc-case) · [矩阵与反例 67](#acc-matrix) · [积分代价与反例 81](#acc-cost) · [逐点最优性](#acc-optimum) · [式 (4.37)](#acc-target) · [采样误差与反例 79](#optimal-target) · [式 (4.38)](#acc-stop) · [真实保持与反例 80](#stopping-hold) · [采样与反例 68](#acc-holds) · [最优多步执行与反例 71](#optimal-holds) · [图表](#acc-figures) · [图 4.8 的输入单位](#acc-units)
 
 <a id="penalty"></a>
 
@@ -142,7 +142,50 @@ $$
 [FEAS-003](TheoremIndex.md#feas-003) 从存在一条合格保持段推出终点合格。指定实际输入、时长和轨迹时可用[更强的执行证书](#certified-hold)。[FEAS-020](TheoremIndex.md#feas-020) 将该条件接到 `D.pointwise`。这是一组充分条件，可由保持段裕度等方法来验证。单个采样值不够。
 
 * **正例**　$\dot x=u,\ U=[-1,0],\ b=b_F=x$，从 $1$ 出发，每秒取 $u=-x_n/2$ 并保持。[逐段证书与归纳](../Tests/FeasibilityStep.lean#L96)给出 $x_n=2^{-n}$ 和逐步 QP 可行性。
-* **采样对照**　同一系统在 $x=1$ 取 $V=x^2,\ \epsilon=3$，最小化 $u^2+\delta^2$。[唯一最优决策](../Tests/FeasibilityStep.lean#L137)为 $(-1,1)$，式 (4.13) 取等。保持两秒后 $x=-1$，原行要求 $u\ge1$，与输入上界冲突。[更换并列最优解也无法避开该后继](../Tests/FeasibilityStep.lean#L169)。这是第 2 章采样问题的补充检验。
+* **采样对照**　同一系统在 $x=1$ 取 $V=x^2,\ \epsilon=3$，最小化 $u^2+\delta^2$。[两秒原例](../Tests/FeasibilityStep.lean#L155)证明终点处的点态 QP 不可行，也否定无时钟的后继条件。此时 $t=2=T$，时域内没有下一段。另设 [四秒时域](../Tests/FeasibilityHorizon.lean#L24)，即可在 $t=2<T$ 验证下一次必须求解的 QP 无解。
+
+<a id="finite-horizon"></a>
+
+### P3-01 · 有限时域内，何时还需要下一次求解
+
+**原书与项目约定。** 原书定义 4.1（印刷第 34 页，PDF 第 50 页）将当前时刻限定在 $[0,T)$，并讨论下一时间区间的 QP 可行性。这里采用半开控制区间。若终点恰为采样时刻，仍可评价终点状态，但不额外安排一次终点 QP。若下一段只剩部分时长，只要长度为正，就需要在段首求解。这是项目对有限时域执行的明确约定。
+
+给定严格递增时刻 $t_i$，定义 [`HasNextSolve`](../ILeanSafeAutonomyCBF/Feasibility/FiniteHorizon.lean#L25) 为 $0\le t_i$ 且 $t_{i+1}<T$。当 $t_i\ge0$ 时，等价于
+
+$$
+[t_{i+1},\min(t_{i+2},T))\ne\varnothing.
+$$
+
+对每个满足条件的 $i$，[`IsFeasibilityConstraintUntil`](../ILeanSafeAutonomyCBF/Feasibility/FiniteHorizon.lean#L42)在原定义中使用转移 $R_i$。每个 $x\in X$ 若当前可行且 $B(x)\ge0$，就必须有至少一个允许后继，且每个允许后继都可行。只筛选转移的起点索引。即使 $t_{i+1}$ 是最后一个决策时刻，也不能漏掉它的可行性检查。
+
+| 公开结果 | 结论 |
+| --- | --- |
+| [FEAS-115](TheoremIndex.md#feas-115) | 后继求解条件等价于截短后的下一输入段非空。 |
+| [FEAS-116](TheoremIndex.md#feas-116) | 若 $t_0\ge0$ 且 $T=t_n$，需检查的转移索引恰为 $i+1<n$。 |
+| [FEAS-117](TheoremIndex.md#feas-117) | 把索引纳入状态 $(i,x)$，按 $(i,x)\to(i+1,z)$ 转移，即可复用原定义。 |
+| [FEAS-118](TheoremIndex.md#feas-118) | 每步转移相同时，只要存在一次应检查的转移，有限时域条件就等价于原后继条件。 |
+| [FEAS-119](TheoremIndex.md#feas-119) | 在给定执行上保持域和非负水平，可递推出每个 $t_n<T$ 的可行性。 |
+
+**同一条首段轨迹。** 两个问题均取 $\dot x=u$、$u\in[-1,0]$、$x(0)=1$、$b(x)=B(x)=x$，采样周期为 2 秒。只调整总时域，[每个状态的点态 QP 完全相同](../Tests/FeasibilityHorizon.lean#L36)。在 $x=1$，跟踪松弛须满足 $\delta\ge2u+3\ge1$。由 $u^2+\delta^2\ge u^2+(2u+3)^2$，右侧在 $[-1,0]$ 上严格递增，故[唯一最优决策](../Tests/FeasibilityHorizon.lean#L38)为 $(-1,1)$。起点满足式 (4.13) 等号。
+
+[端点关系与实际解等价](../Tests/FeasibilityHorizon.lean#L45)。任意实现该决策的首段解都满足 $x(t)=1-t$，$0\le t\le2$。需要分别检验以下三个事实。
+
+| 问题 | 首段上的精确结论 |
+| --- | --- |
+| 旧输入是否满足辅助行 | 行值为 $u+x(t)=-t$，仅在 $t=0$ 取等，之后为负。 |
+| 允许重新选输入，QP 能否求解 | 新输入须满足 $u'\ge t-1$ 和 $-1\le u'\le0$。可行当且仅当 $t\le1$，包括 $t=1$。两项结论见[沿解检验](../Tests/FeasibilityHorizon.lean#L73)。 |
+| 何时必须重算 | 由时钟决定。控制保持至 $t=2$ 时 $x=-1$，需要 $u'\ge1$，所有合法输入均失败。 |
+
+| 总时域 | 实际需要决策的时刻 | 第一段之后的结论 |
+| --- | --- | --- |
+| $T=2$ | $0$ | [终点检查](../Tests/FeasibilityHorizon.lean#L91)为不可行。没有时域内后继，有限时域条件因无待检验的转移而成立。原无时钟条件仍被否定。 |
+| $T=4$ | $0,2$ | [第二段非空](../Tests/FeasibilityHorizon.lean#L104)，区间为 $[2,4)$。首段允许后继存在且唯一，下一次 QP 无解，[有限时域条件不成立](../Tests/FeasibilityHorizon.lean#L134)。 |
+
+[无法延续](../Tests/FeasibilityHorizon.lean#L115)的证明只需下一段的左端点。任意与首段在 $t=2$ 相接的状态函数都必须从 $-1$ 出发，故即使尚未要求第二段满足动力学，也不存在全段逐点可行的决策函数。第二段在时间上非空，并没有可行的第二段执行。
+
+[精确分界](../Tests/FeasibilityHorizon.lean#L150)进一步给出，对于这套固定时钟、状态域及采样规则，有限时域后继条件成立当且仅当 $T\le2$。这个分界仅描述是否需要验证失败的后继。安全性另需检验。$t>1$ 时首段上的状态已违反 $b\ge0$。因此本例也不能用来否定要求整段执行辅助行的定理。
+
+**适用范围。** 一般时钟仅要求严格递增。有限的 $T$ 本身不能保证采样次数有限或覆盖整个时域。调用者还需把 $R_i$ 与实际时长及轨迹对应。若有终端要求，应独立验证。参阅[使用示例](LibraryUsage.md#finite-horizon)、[独立下游](../integration/Downstream/IntegralDemo/FiniteHorizon.lean#L79)及[整改记录](Chapter4Remediation.md#p3-01)。
 
 <a id="certified-hold"></a>
 
@@ -778,7 +821,7 @@ $$
 | 8 · 增益和目标 | (4.37) | [兼容、有限时间触达、长期极限](#acc-target)及[最优执行的误差下界](#optimal-target)。 |
 | 9 · 制动距离 | (4.38) 和第 52 页 | [等速退化、单行和联合可行性](#acc-stop)，以及[单行替换后的一步失效与两种修正](#stopping-hold)。 |
 | 10 · 零阶保持 | 第 48–49 页 | [实际保持段、非阻塞、后继可行、反例 68](#acc-holds)。 |
-| 11 · 案例核查 | 图 4.5–4.8 | [初值、增益、最优首步及比较范围](#acc-figures)。[整改后补证完整最优执行](#optimal-holds)。 |
+| 11 · 案例核查 | 图 4.5–4.8 | [初值、增益、最优首步及比较范围](#acc-figures)。[核查三幅图的纵轴](#acc-units)。[整改后补证完整最优执行](#optimal-holds)。 |
 | 12 · 入库 | 项目验收 | [主库索引、全量审查和独立下游](#acc-acceptance)。 |
 
 <a id="acc-matrix"></a>
@@ -1069,7 +1112,61 @@ $$
 | 4.5 | $(1,2)$ 的速度界为 19.776。$(20,100)$ [超界时仍有唯一最优解](../Tests/ACCQP.lean#L82)。$(24,100)$ [增加候选行后变为不可行](../Tests/ACCVariants.lean#L67)。 | 超速不能单独诊断原行不可行。自选状态不代表图中采样点。 |
 | 4.6 | $(1,1),(1,2),(2,2),(4,4)$ 的[速度界](../Tests/ACCTracking.lean#L29)分别为 21.738、19.776、17.814、15.852 m/s。在速度界内，[有无候选行的逐点可行性等价](../Tests/ACCVariants.lean#L40)，但在 $(19,100)$ 时[允许的力集合可以变小](../Tests/ACCVariants.lean#L47)。 | 加一行不能修复同一状态的空可行集。对未来状态的作用取决于实际决策。 |
 | 4.7 | 高阶交集在有证书的实际保持段上保持；反例 68 的两层值在 QP 失效时仍为正。 | 两层值非负不能替代输入可行性或全域不变性证明。 |
-| 4.8 | $(0.5,1)$ 的上界为 25.662 m/s。连续补偿可触达目标，[最优采样控制却不能精确触达](#optimal-target)。另验长期限制和[单独制动距离行的失效路径](#stopping-hold)。 | [五组初始决策](../Tests/ACCQP.lean#L72)和[30、60 秒全程保证](../Tests/ACCOptimalExecution.lean#L63)均已验证。限于带候选行的物理模型，未复现曲线或推断其他控制器的失效原因。 |
+| 4.8 | $(0.5,1)$ 的上界为 25.662 m/s。连续补偿可触达目标，[最优采样控制却不能精确触达](#optimal-target)。另验长期限制和[单独制动距离行的失效路径](#stopping-hold)。 | [五组初始决策](../Tests/ACCQP.lean#L72)和[30、60 秒全程保证](../Tests/ACCOptimalExecution.lean#L63)均已验证。限于带候选行的物理模型，未复现曲线或推断其他控制器的失效原因。[纵轴尺度仍待原始资料确认](#acc-units)。 |
+
+<a id="acc-units"></a>
+
+### P3-02 · 图 4.8 的纵轴与 ACC 输入换算
+
+**读图结论。** 图 4.8 下图的两条虚线约在 $\pm0.4$，与表 4.1 的无量纲系数相符。若按图中 $c_a g,-c_d g$ 的标注及式 (4.28) 解释，界线应在 $\pm3.924$。仅凭印刷图无法确定绘图程序究竟使用了哪种缩放。
+
+#### 用同一个物理输入换算
+
+原书印刷第 35、46、48–51 页（PDF 第 51、62、64–67 页）。式 (4.2) 的输入 $u$ 是力。记 $r(v)=F_r(v)/M$。质量 $M>0$，重力加速度 $g>0$。对同一个 $u$ 依次除以正数，不等号方向保持不变，两端都允许取等。制动和推进系数可以不同。
+
+$$
+\begin{aligned}
+-c_d Mg\le u\le c_a Mg
+&\iff -c_d g\le u/M\le c_a g\\
+&\iff -c_d\le u/(Mg)\le c_a\\
+&\iff -c_d g-r(v)\le a(v,u)\le c_a g-r(v).
+\end{aligned}
+$$
+
+前三种写法对应[力界与式 (4.28)](../Examples/ACCMargin.lean#L29)、[两种归一化的直接等价](../Examples/ACCUnits.lean#L44)和[重力归一化判据](../Examples/ACCUnits.lean#L50)。最后一种写法使用 $a(v,u)=(u-F_r(v))/M$，[上下限同时减去单位质量阻力](../Examples/ACCUnits.lean#L88)。在 $v>0$ 时，模型的[速度导数](../Examples/ACCResistance.lean#L116)等于该实际加速度，[严格小于](../Examples/ACCUnits.lean#L82) $u/M$。零速处需区分符号阻力和正速度分支的光滑延拓。
+
+给定读数 $s$，按三种定义反算的力依次为 $Ms$、$Mgs$、$Ms+F_r(v)$。将这些力代回，得到[单位质量驱动力](../Examples/ACCUnits.lean#L55)、[重力倍数](../Examples/ACCUnits.lean#L66)和[实际加速度](../Examples/ACCUnits.lean#L96)的完整取值区间，每个区间内的值均有力界内的原像。这里只考虑执行器限幅。加入安全行和跟踪行后，允许决策还要满足相应的约束。
+
+式 (4.36) 的决策仍为 $(u,\delta)$。对任意松弛，已验证[校正后的物理输入块](../Tests/ACCUnits.lean#L21)与前两种归一化判据分别等价。印刷版下界行的符号问题见[反例 67](Assumptions.md#acc-matrix-67)。正比例换算保留不等号方向，不能消除该符号问题。这里保持 QP、代价与所执行的物理力不变。
+
+#### 表 4.1 的精确界值
+
+取 $M=1650$ kg、$g=9.81$ m/s²、$c_a=c_d=0.4$。在 $v=6$ m/s 时，$F_r(6)=0.1+5\cdot6+0.25\cdot6^2=39.1$ N。下表给出仅受力界限制的范围。
+
+| 量 | 允许的最小值 | 允许的最大值 | 单位 |
+|---|---:|---:|---|
+| 驱动力 $u$ | $-6474.6$ | $6474.6$ | N |
+| 单位质量驱动力 $u/M$ | $-3.924$ | $3.924$ | m/s² |
+| 重力归一化驱动力 $u/(Mg)$ | $-0.4$ | $0.4$ | 无量纲 |
+| 初速处实际加速度 $a(6,u)$ | $-65137/16500\approx-3.947697$ | $12871/3300\approx3.900303$ | m/s² |
+
+[前三个范围](../Tests/ACCUnits.lean#L29)和[实际加速度范围](../Tests/ACCUnits.lean#L42)均用有理数精确验证。对任意合法或越界的力均可调用[初速判据](../Tests/ACCUnits.lean#L49)。见[四个误判反例和阻力补偿正例](Assumptions.md#acc-unit-checks)。
+
+#### 从图面可以核对到哪一步
+
+图 4.5、4.6、4.8 下图的纵轴均用 $u(t)$、$M$ 和加速度单位标记，上下虚线标为 $c_ag$ 和 $-c_dg$。用 PDF 内嵌位图的刻度做线性插值。下表按每张原始位图从顶向下、首行为 0 计数，位置取近似值。用虚线间距的一半除以每单位像素数即可估计对称限幅的大小。
+
+| 原图 | 刻度与标定 | 上、下虚线所在行 | 估读幅值 |
+|---|---|---|---:|
+| 4.5（532 × 369） | $2$ 与 $-2$ 约在 202.5、266.5 行，每单位 16 像素 | 171.5、297.5 | 约 3.94 |
+| 4.6（532 × 501） | $0$ 与 $-5$ 约在 278.5、324.5 行，每单位 9.2 像素 | 242.5、314.5 | 约 3.91 |
+| 4.8（532 × 341） | $0.5$ 与 $-0.5$ 约在 174、300 行，每单位 126 像素 | 186.5、287.5 | 约 0.40 |
+
+前两幅图的读数精度与 $3.924$ 相容。图 4.8 的零线约在第 237 行，纵轴显示范围只有 $[-0.5,0.5]$。若沿用 $u/M$，两条物理界线均应超出该范围。若采用 $u/(Mg)$，则应标明无量纲，界线应写成 $c_a$ 与 $-c_d$。这些读数来自图像，受线宽与分辨率影响。
+
+**用首步最优力交叉检查。** 图 4.8 中带可行性约束的分支取 $(p_1,p_2)=(1/2,1)$。在表中初态，[唯一首步最优决策](../Tests/ACCQP.lean#L65)的力取上界。[同一决策的三个预测值](../Tests/ACCUnits.lean#L70)为 $3.924$、$0.4$、$12871/3300$。选取 $[0.39,0.41]$ 作为粗略的读数比较区间，[只有重力倍数落在其中](../Tests/ACCUnits.lean#L88)。该区间由项目选取，用来检验区分度，不代表原书给出了误差范围。
+
+反过来，若假定一个读数精确为 $0.4$，[按三种尺度解出的力](../Tests/ACCUnits.lean#L79)分别为 $660$ N、$6474.6$ N、$699.1$ N。仅第二个值等于模型的首步最优力。要确认图中实际使用的变量，还需原始数据、绘图代码或作者说明。上述对照不能确定红线所用控制器、具体失效状态或求解器结果。参阅[调用示例](LibraryUsage.md#acc-units)和[验收记录](Chapter4Remediation.md#p3-02)。
 
 <a id="acc-acceptance"></a>
 

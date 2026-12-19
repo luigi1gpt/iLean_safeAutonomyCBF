@@ -1,5 +1,23 @@
 # 版本记录
 
+## 开发中 · 第 4 章 P3-03 与三项 P3 联合验收
+
+- [文档与架构检查](scripts/check_evidence.py)核对本地链接、Lean 声明位置、定理来源回链和主库导入图。修订若干链接的指向和标签，区分模块名、声明名与调用说明。
+- [回归测试](scripts/test_evidence.py)在隔离副本删除回链、移错声明行和改接依赖，逐项验证报错与恢复。[持续集成](.github/workflows/lean_action_ci.yml)在 `build` 中运行两个检查步骤。
+- [三项 P3 联合验收](docs/Chapter4Remediation.md#p3-final)完成。第 4 章初审 15 项全部整改，保留 579 条主库公开结果、81 个编号反例和 `0.3.0` 版本。
+
+## 开发中 · 第 4 章 P3-02
+
+- 在 [`Examples.ACCUnits`](Examples/ACCUnits.lean) 中验证物理力界、单位质量驱动力界和重力倍数界等价，给出扣除阻力后的实际加速度区间。沿用原有车辆模型和物理 QP。
+- [表 4.1 的精确测试](Tests/ACCUnits.lean)核对首步最优力及读数。[四种误判](Tests/ACCUnitMismatch.lean)覆盖误拒和误收。[图 4.8](docs/Chapter4Coverage.md#acc-units)的虚线读数接近重力倍数，绘图尺度尚待原始资料确认。
+- [第 4 章整改](docs/Chapter4Remediation.md#p3-02)已验收 14/15 项。主库 579 条公开结果、81 个编号反例和项目版本 `0.3.0` 均保持不变。
+
+## 开发中 · 第 4 章 P3-01
+
+- 为定义 4.1 新增 [`Feasibility.FiniteHorizon`](ILeanSafeAutonomyCBF/Feasibility/FiniteHorizon.lean) 与 [FEAS-115–119](docs/Chapter4Coverage.md#finite-horizon)。用下一输入段是否非空区分终点与时域内的决策时刻。
+- 保留[两秒原例](Tests/FeasibilityStep.lean#L155)，[四秒算例](Tests/FeasibilityHorizon.lean#L134)证明首段唯一后继在 $t=2$ 不可行，无法接续至第二段。[独立下游](integration/Downstream/IntegralDemo/FiniteHorizon.lean)检验末段截短与后继量词。
+- [第 4 章整改](docs/Chapter4Remediation.md#p3-01)已验收 13/15 项，编号反例保持 81 个。项目版本保持 `0.3.0`。
+
 ## 开发中 · 第 4 章 P2-09 与后四项 P2 联合验收
 
 - 新增 [`OptimalControl.CostShift`](ILeanSafeAutonomyCBF/OptimalControl/CostShift.lean) 和 [`OptimalControl.SquaredEffort`](ILeanSafeAutonomyCBF/OptimalControl/SquaredEffort.lean)，登记 [OCP-026–034](docs/Chapter4Coverage.md#acc-cost)。
@@ -33,7 +51,7 @@
 ## 开发中 · 第 4 章 P2-04
 
 - [半开段比较与终点见证](docs/Chapter4Coverage.md#hold-endpoint)新增 CBF-012–013、FEAS-098–104 和 SD-033–034。原 FEAS-015、036、039 保留，新增[从弱化条件恢复原结论的测试](Tests/Endpoint.lean)。
-- [反例 75](docs/Assumptions.md#endpoint-switch-75)区分终点存在与新命令的可行性。另验证初始余量、残差、正时长和左连续性的作用，并在[独立下游](integration/Downstream/IntegralDemo/Comparison.lean#L210)调用二阶结果。
+- [反例 75](docs/Assumptions.md#endpoint-switch-75)区分终点存在与新命令的可行性。另验证初始余量、残差、正时长和左连续性的作用，并在[独立下游](integration/Downstream/IntegralDemo/Comparison.lean#L223)调用二阶结果。
 - 开发版累计 109 个专题模块、539 条公开定理与引理、75 个编号反例。[第 4 章整改](docs/Chapter4Remediation.md#p2-04)完成 7/15，项目版本仍为 `0.3.0`。
 
 ## 开发中 · 第 4 章 P2-03

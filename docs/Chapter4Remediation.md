@@ -1,8 +1,8 @@
 # 第 4 章审查整改清单
 
-[项目首页](../README.md#chapter4-review) · [初审报告](第4章_可行性保证理论库只读审查报告_5d70dc5.pdf) · [第 4 章覆盖表](Chapter4Coverage.md) · [原书路线](BookMap.md#step-9) · [P1-01](#p1-01) · [P1-02](#p1-02) · [P1-03](#p1-03) · [P1 联合验收](#p1) · [P2-01](#p2-01) · [P2-02](#p2-02) · [P2-03](#p2-03) · [P2-04](#p2-04) · [P2-05](#p2-05) · [前五项 P2 联合验收](#p2-first) · [P2-06](#p2-06) · [P2-07](#p2-07) · [P2-08](#p2-08) · [P2-09](#p2-09) · [后四项 P2 联合验收](#p2-final)
+[项目首页](../README.md#chapter4-review) · [初审报告](第4章_可行性保证理论库只读审查报告_5d70dc5.pdf) · [第 4 章覆盖表](Chapter4Coverage.md) · [原书路线](BookMap.md#step-9) · [P1-01](#p1-01) · [P1-02](#p1-02) · [P1-03](#p1-03) · [P1 联合验收](#p1) · [P2-01](#p2-01) · [P2-02](#p2-02) · [P2-03](#p2-03) · [P2-04](#p2-04) · [P2-05](#p2-05) · [前五项 P2 联合验收](#p2-first) · [P2-06](#p2-06) · [P2-07](#p2-07) · [P2-08](#p2-08) · [P2-09](#p2-09) · [后四项 P2 联合验收](#p2-final) · [P3-01](#p3-01) · [P3-02](#p3-02) · [P3-03](#p3-03) · [三项 P3 联合验收](#p3-final)
 
-**已验收 12 / 15 项。** 初审没有 P0 项。三项 P1 和九项 P2 已分批联合验收，尚余三项 P3。第 4 章原书路线 3/3 与整改分开计数。稳定版仍为 [v0.3.0](Release.md#v0-3-0)。
+**已验收 15 / 15 项。** 初审没有 P0 项。三项 P1、九项 P2 和三项 P3 已分批联合验收。第 4 章原书路线 3/3 与整改分开计数。稳定版仍为 [v0.3.0](Release.md#v0-3-0)。
 
 <a id="checkpoint"></a>
 
@@ -28,9 +28,9 @@
 | [P2-07](#p2-07) | 式 (4.37) 物理最优控制下有限步误差与目标触达 | 已联合验收 |
 | [P2-08](#p2-08) | 制动距离行的真实保持段与后继冲突 | 已联合验收 |
 | [P2-09](#p2-09) | 同初值、同时域下积分代价与逐点最优性 | 已联合验收 |
-| P3-01 | 两秒算例的终点与下一段求解时刻 | 待处理 |
-| P3-02 | 力、归一化加速度与图 4.8 读数 | 待处理 |
-| P3-03 | 章节覆盖回链和架构比对的持续检查 | 待处理 |
+| [P3-01](#p3-01) | 两秒算例的终点与下一段求解时刻 | 已联合验收 |
+| [P3-02](#p3-02) | 力、归一化与图 4.8 读数 | 已联合验收 |
+| [P3-03](#p3-03) | 章节覆盖回链和架构比对的持续检查 | 已联合验收 |
 
 <a id="p1-01"></a>
 
@@ -209,7 +209,7 @@
 | 4 · 状态候选与旧接口 | [FEAS-103–104](TheoremIndex.md#feas-103) 先证明候选值非负，再用残差等式比较余量。分别恢复 [FEAS-015](../Tests/Endpoint.lean#L40)、[FEAS-036](../Tests/Endpoint.lean#L60)、[FEAS-039](../Tests/Endpoint.lean#L75) 原结论。 |
 | 5 · 路线 B | [CBF-012–013](TheoremIndex.md#cbf-012) 分离左极限和动态比较。[FEAS-098–099](TheoremIndex.md#feas-098) 在正时长、段内留域和固定极大角点条件下，只用切换前逐点可行及余量左连续性直接恢复终点见证。 |
 | 6 · 正反检验 | [反例 75](Assumptions.md#endpoint-switch-75)证明终点 QP 可行且新指令违反原行。另验终点跳变、空半开段、[缺失初值](../Tests/EndpointValues.lean#L100)和[缺失残差](../Tests/EndpointValues.lean#L140)的不同后果。 |
-| 7 · 实际执行与复用 | [SD-033–034](TheoremIndex.md#sd-033) 在活动半开段上只要求实际辅助行，接入[指定保持证书](../Tests/Endpoint.lean#L98)。[独立下游](../integration/Downstream/IntegralDemo/Comparison.lean#L210)检验二阶切换反馈、终点离域和两条证明路线。 |
+| 7 · 实际执行与复用 | [SD-033–034](TheoremIndex.md#sd-033) 在活动半开段上只要求实际辅助行，接入[指定保持证书](../Tests/Endpoint.lean#L98)。[独立下游](../integration/Downstream/IntegralDemo/Comparison.lean#L223)检验二阶切换反馈、终点离域和两条证明路线。 |
 | 8 · 工程验收 | 同步[索引](TheoremIndex.md#cbf-012)、[历史](TheoremHistory.tsv)、[架构](Architecture.md#migration)、[使用指南](LibraryUsage.md#hold-endpoint)、[入库标准](TheoremAdmission.md)和[路线](BookMap.md#step-9)。 |
 
 **本地验证。** 主库、`Checks`、本地路径独立下游构建通过。以 `0aa3c6a` 和 `v0.3.0` 分别运行 `lake --no-cache test`，均覆盖 321 个模块、6,895 项声明（含生成项）。539 条公开结果的索引、总入口及编号历史通过审计。逐条检查新增 11 条公开定理、44 条测试结果和 12 条下游结果，公理依赖限于 `propext`、`Classical.choice`、`Quot.sound`。
@@ -365,4 +365,98 @@
 | 内核 | `leanchecker` 重放主库 116 个模块（含入口）、示例 61 个、测试 172 个、独立下游 15 个，共 364 个。各组重放清单与源码逐一匹配。 |
 | 文档与结构 | 第 4 章 192 条公开结果与覆盖表同节双向关联。主库 115 个专题、182 条项目内直接依赖与架构表一致，50 个直接导入与总入口一致。原书路线保持 9/15，13 项离线发布检查测试均通过。 |
 
-本次通过 [P2-06 至 P2-09 整改分支的合并请求](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/pulls?q=is%3Apr+head%3Acodex%2Fchapter-4-p2-06-to-09)统一同步。线上状态见 [GitHub Actions](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/workflows/lean_action_ci.yml)。
+[PR #36](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/pull/36) 合并至 [`44b7a71`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/44b7a7188d02296b1f0e306886be47244c671194)。[分支](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/50421073251)、[合并请求](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/50421111925)和[主分支](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/50422556501)验证全部通过。
+
+<a id="p3-01"></a>
+
+## P3-01 · 终点检查与时域内的后继求解
+
+**整改基线。** `44b7a71`。依据原书定义 4.1（印刷第 34 页）和初审报告第 22 页，保留原无时钟定义与原两秒算例，补充[带采样时钟的后继性质](Chapter4Coverage.md#finite-horizon)。不新增编号反例。
+
+| 步骤 | 数学与工程证据 |
+| --- | --- |
+| 1 · 还原时间范围 | 原书将当前时刻限定在 $[0,T)$。本项目对下一输入段采用半开区间，末段在 $T$ 截断。终点条件可另设。 |
+| 2 · 保留旧例 | [`sample_only`](../Tests/FeasibilityStep.lean#L155)直接复用。两秒时域内的[终点 QP 无解](../Tests/FeasibilityHorizon.lean#L91)与没有后续决策并存，原无时钟后继条件仍被否定。 |
+| 3 · 表达下一次求解 | [`HasNextSolve`](../ILeanSafeAutonomyCBF/Feasibility/FiniteHorizon.lean#L25)要求 $0\le t_i$ 且 $t_{i+1}<T$。符合条件的索引保留后继存在性和对全部允许后继的可行性要求。 |
+| 4 · 建立四秒算例 | 独立定义 [`P4` 和 `D4`](../Tests/FeasibilityHorizon.lean#L24)，仅将总时域延长至 4 秒。所有状态的点态 QP 均与原例相同。 |
+| 5 · 验证初值和最优性 | 在 $x=1$ 证明[唯一最优决策](../Tests/FeasibilityHorizon.lean#L38)为 $(-1,1)$，输入合法且辅助行在起点取等号。 |
+| 6 · 验证实际执行 | [首段解](../Tests/FeasibilityHorizon.lean#L45)为 $x(t)=1-t$，任一允许首段都有相同终点 $-1$。第二段 $[2,4)$ 非空，左端点所需的 $u\ge1$ 与 $u\le0$ 冲突，[不存在逐点可行的延续](../Tests/FeasibilityHorizon.lean#L115)。 |
+| 7 · 核对量词 | [四秒时域的否证](../Tests/FeasibilityHorizon.lean#L134)有真实允许后继。对同一时钟与规则，[精确条件](../Tests/FeasibilityHorizon.lean#L150)是 $T\le2$。该条件只衡量后继求解义务，首段能重选输入的时刻另有[分界 $t\le1$](../Tests/FeasibilityHorizon.lean#L73)。 |
+| 8 · 入库及复用 | 登记 [FEAS-115–119](TheoremIndex.md#feas-115)和历史记录。[独立下游](../integration/Downstream/IntegralDemo/FiniteHorizon.lean#L79)另验终点为 4 秒与 4.5 秒的差别、允许好坏分支、无允许分支以及始终取零的正例。 |
+
+### P3-01 本地复验
+
+- 主库、`Checks` 和独立下游构建通过。分别以 `44b7a71` 和 `v0.3.0` 为历史基线执行 `lake --no-cache test`，两次均审计 351 个模块、7,428 项声明（含生成项），579 条公开结果的索引、总入口与编号历史全部通过。
+- 对 5 条主库、14 条测试及 15 条下游定理逐项核对公理，共 34 条，仅涉及 `propext`、`Classical.choice` 和 `Quot.sound`。
+- [使用指南示例](LibraryUsage.md#finite-horizon)已在主项目和独立下游严格编译。原书路线保持 9/15，13 项离线发布检查测试通过。
+- `leanchecker` 重放主库 117 个模块（含入口）、示例 61 个、测试 173 个和独立下游 16 个，共 367 个，逐项与源码清单一致。
+- 第 4 章 197 条公开结果均与覆盖表对应章节双向关联。主库 116 个专题模块、184 条项目内直接依赖和总入口的 51 个直接导入均与文档一致。
+- 原两秒算例及原无时钟模块保持不变。版本仍为 `0.3.0`，依赖和工具链未调整。后续验证见[三项 P3 联合验收](#p3-final)。
+
+<a id="p3-02"></a>
+
+## P3-02 · 物理力、两种归一化与图 4.8 的读数
+
+**整改基线。** `44b7a71`，保留 P3-01 的本地成果。按[初审报告](第4章_可行性保证理论库只读审查报告_5d70dc5.pdf)第 22 页核查输入单位。图面读数与重力归一化的数值相符，图上仍标有 $c_a g$ 和 $-c_d g$。原始绘图变量待确认。项目已给出每种解读的精确预测及判断范围。
+
+| 步骤 | 数学与工程证据 |
+|---|---|
+| 1 · 核对原书 | 核对式 (4.2)、(4.3)、(4.28)、(4.36)、表 4.1 及图 4.5、4.6、4.8。对照[式 (4.36) 的两个版本](Chapter4Coverage.md#acc-matrix)，换算以校正后的物理输入块为准。 |
+| 2 · 区分物理量 | 沿用力输入 $u$ 与原模型的实际加速度，新增 [`forcePerMass` 和 `forceRatio`](../Examples/ACCUnits.lean#L22)，给出[反算关系](../Examples/ACCUnits.lean#L32)。 |
+| 3 · 证明等价 | 对任意正质量与正重力加速度，复用 [`force_iff`](../Examples/ACCMargin.lean#L29)，证明[两种归一化判据等价](../Examples/ACCUnits.lean#L44)，再证明[净加速度的精确区间](../Examples/ACCUnits.lean#L96)。 |
+| 4 · 验证精确界值 | 在[表 4.1](../Tests/ACCUnits.lean#L29)下，最大力 $6474.6$ N，对应 $3.924$ m/s² 和 $0.4$。初速 6 m/s 时扣除 $39.1$ N 阻力，最大净加速度为 $12871/3300$ m/s²。 |
+| 5 · 检验误判 | [四个误判反例](Assumptions.md#acc-unit-checks)覆盖混用尺度和忽略阻力各自的误拒与误收。另核对[零力滑行及阻力补偿](../Tests/ACCUnitMismatch.lean#L57)。 |
+| 6 · 核对图面 | [原始位图估读](Chapter4Coverage.md#acc-units)分列三图的刻度和虚线位置。用[首步最优决策](../Tests/ACCUnits.lean#L70)及[假设精确读数的反算](../Tests/ACCUnits.lean#L79)交叉核查，不从图中推定仿真程序或求解器的行为。 |
+| 7 · 更新资料 | 车辆专用声明留在案例层。补充[查找入口](TheoremIndex.md#acc-units-guide)、[调用示例](LibraryUsage.md#acc-units)与[架构说明](Architecture.md)。四个算例用于检验错误的单位换算，编号反例仍为 81 个。 |
+| 8 · 本地复验 | 对新增声明单独核对公理，并对主库、案例、测试和独立下游做全量回归。 |
+
+### P3-02 本地复验
+
+- 主库、`Checks` 和独立下游均构建通过。分别以 `44b7a71` 和 `v0.3.0` 为历史基线执行 `lake --no-cache test`。两次均通过 354 个模块、7,472 项声明（含生成项）的公理审计。579 条公开结果的索引、总入口及编号历史均通过。
+- 新增 2 个定义和 24 条定理，其中 11 条换算定理、8 条表格及读数测试、5 条误判与补偿测试。逐项核对仅涉及 `propext`、`Classical.choice` 和 `Quot.sound`。
+- [调用示例](LibraryUsage.md#acc-units)在主项目与本地路径依赖的下游环境均通过严格编译，显式导入已构建的示例模块。另以不对称制动与推进界验证两个端点及超限输入。车辆换算未加入主库总入口。
+- `leanchecker` 内核重放覆盖主库 117 个模块（含入口）、示例 62 个、测试 175 个和独立下游 16 个，共 370 个。各组清单逐项与源码一致。
+- 第 4 章 197 条公开结果与覆盖表同节双向对应。原书路线检查和 13 项离线发布检查测试通过。与本轮开始时的文件校验值对照，P3-01 的主库、测试和下游 Lean 文件、总入口及编号历史均保持不变。
+- 版本仍为 `0.3.0`，原书路线保持 9/15。成果纳入[三项 P3 联合验收](#p3-final)。
+
+<a id="p3-03"></a>
+
+## P3-03 · 章节覆盖回链与模块依赖的持续检查
+
+依据[初审报告](第4章_可行性保证理论库只读审查报告_5d70dc5.pdf)第 22 页。以 `44b7a71` 和两项已通过本地验证的 P3 成果为起点。保留 `lake test` 对完整 Lean 声明的核验，增加可在编译前单独运行的文档与架构检查。
+
+| 步骤 | 实现与验收依据 |
+|---|---|
+| 1 · 保存基线 | 核对远端与本地提交，记录 P3-01 和 P3-02 的 18 个本地文件。对照两个阶段的源文件、总入口和编号历史。 |
+| 2 · 核对回链 | 按[索引来源](TheoremIndex.md#maintenance)逐个核对章节锚点。第 2 章沿用清单，验证 53 个被引用编号。第 3 章 136 个编号有 140 条来源链接。第 4 章 197 个编号有 197 条来源链接。 |
+| 3 · 核对源码 | [检查声明起始行和具名标签](../scripts/check_lean_source.py)，修订指向命名空间、字段赋值或证明正文的链接。文字标签另行复核含义。 |
+| 4 · 核对架构 | [逐边比较](../scripts/check_architecture.py) 116 个主库专题模块与 184 条直接依赖，核对 51 个入口导入和公开可达性。22 个规划模块及其 43 条边单独计数。 |
+| 5 · 提供本地入口 | 在仓库根目录运行 `python -B scripts/check_evidence.py`。诊断随问题给出文档位置、定理编号或模块名，发现错误即非零退出。 |
+| 6 · 注入故障 | 运行 `python -B scripts/test_evidence.py -v`，在临时副本逐组修改、断言诊断、恢复并重跑。 |
+| 7 · 纳入自动验证 | [Lean CI](../.github/workflows/lean_action_ci.yml) 的 `build` 在编译前运行上述两条命令。使用 Python 标准库。见[入库流程](TheoremAdmission.md#evidence-checks)。 |
+| 8 · 联合验收 | 复核 P3-01 的时间量词、P3-02 的尺度及三项 P3 共同工作区的完整构建结果。 |
+
+### 三组故障与恢复
+
+| 在隔离副本中引入的单一改动 | 检查器应报告的差异 | 实测 |
+|---|---|---|
+| 从 `finite-horizon` 小节移除 FEAS-115 回链，保留文字 | FEAS-115 在指定来源小节缺失回链 | 检出，恢复后通过 |
+| 把 FEAS-115 的声明行从第 29 行换到第 35 行 | 应为 `hasNextSolve_iff_nonempty`，实际指向 FEAS-116 的 `hasNextSolve_tick_iff` | 检出，恢复后通过 |
+| 在附录中把 `Feasibility/FiniteHorizon` 的 `SampledData/Schedule` 改成 `SampledData/PrefixIntegral` | 前者只出现在源码，后者只出现在文档。边数未变 | 检出，恢复后通过 |
+
+[测试程序](../scripts/test_evidence.py)还验证行注释、嵌套注释、字符串中的注释符、具名字段和越界行号。测试保留真实源码不变。数学含义、量词与原书的一致性仍由研究者审查。
+
+<a id="p3-final"></a>
+
+## 第 4 章三项 P3 联合验收
+
+| 范围 | 验收证据 |
+|---|---|
+| [P3-01](#p3-01) | 保留两秒终点对照，四秒算例在必须再次求解时无解。FEAS-115–119 和独立下游复用均纳入全量验证。 |
+| [P3-02](#p3-02) | 三种力界判据、净加速度区间、四个误判反例和阻力补偿正例均纳入全量验证。图 4.8 的实际绘图变量仍待原始资料确认。 |
+| [P3-03](#p3-03) | 工作区一致性检查、三组故障及各自的恢复验证、源码注释与字段测试均通过。 |
+| Lean 4 | 主库、`Checks` 和独立下游构建通过。以 `44b7a71` 和 `v0.3.0` 为历史基线分别运行 `lake --no-cache test`，审计 354 个模块、7,472 项声明（含生成项）。579 条公开结果的索引、导出和编号历史均通过。 |
+| 内核 | `leanchecker` 重放 117 个主库模块（含入口）、62 个示例模块、175 个测试模块和 16 个独立下游模块，共 370 个。各组重放清单逐项与源码一致。 |
+| 工程 | 15 份文档中的 8,446 个本地链接和 2,948 处 Lean 行号引用通过检查。原书路线检查与 13 项离线发布检查测试通过。 |
+
+**检查点范围。** 初审共 15 项整改已联合验收。P3-01、P3-02 的 Lean 文件、总入口和编号历史与本轮开始时的文件校验值相同。保持 81 个编号反例、项目版本 `0.3.0` 与原书路线 9/15，不变更工具链和依赖。本记录对应第 4 章初审整改，最终复审与发布条件核查另行进行。

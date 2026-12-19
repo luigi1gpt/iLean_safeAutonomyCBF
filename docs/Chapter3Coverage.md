@@ -338,4 +338,4 @@
 1. 按书页核对 40 个编号入口，保留各行锚点。增加无编号主张时列在[应用表](#applications)，不改变编号对象数、路线分母或整改分母。
 2. 公开定理使用[稳定编号](TheoremIndex.md#maintenance)，并在其“来源”栏链接回本表对应行。定义、示例、测试直接指向声明。从索引页首可反查没有定理编号的[例与注记](#examples)、[图示](#figures)和[反例](#limits)。
 3. 分别核查原命题、条件版、否定读法、解析候选和未复现部分。新增证明时记录实际量词、初值与时间域，更新[整改证据](Chapter3Remediation.md#update)和[入库记录](TheoremAdmission.md#verify)，保留初审 PDF。
-4. 运行 `lake test` 和 `lean --run scripts/Roadmap.lean --check`。这两项检查不替代逐行核对覆盖表、索引反向链接、声明行号和范围差异。
+4. 运行 `lake test` 和 `lean --run scripts/Roadmap.lean --check`。另运行[文档与架构检查](TheoremAdmission.md#evidence-checks)核对索引来源回链、声明位置和导入关系，逐行复核结论与适用范围。
