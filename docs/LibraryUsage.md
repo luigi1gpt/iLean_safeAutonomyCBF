@@ -1,6 +1,6 @@
 # CBF 理论库的使用方式与最终定位
 
-**开发版新增**　[第 4.1 节 · 罚权与输入可行性](#penalty) · [第 4.2 节引言与第 4.2.1 节 · 输入冲突、共同控制与后继可行性](#first-order) · [第 4.2.2 节一般理论 · 高阶约束与实际轨迹安全](#high-order) · [例 4.4 · 保守下界与速度上界](#acc-example44) · [第 4.3 节 · 区间 QP](#acc-case) · [经典候选与实际导数](#classical-candidate) · [共同输入与整段可行性](#realized-input) · [候选函数的域与延拓](#candidate-domain) · [变号与可行下界](#lower-bound) · [核验实际保持段](#certified-hold) · [切换前的条件与终点可行性](#hold-endpoint) · [式 (4.27) 直接残差](#direct-residual)
+**开发版新增**　[第 4.1 节 · 罚权与输入可行性](#penalty) · [第 4.2 节引言与第 4.2.1 节 · 输入冲突、共同控制与后继可行性](#first-order) · [第 4.2.2 节一般理论 · 高阶约束与实际轨迹安全](#high-order) · [例 4.4 · 保守下界与速度上界](#acc-example44) · [第 4.3 节 · 区间 QP](#acc-case) · [经典候选与实际导数](#classical-candidate) · [共同输入与整段可行性](#realized-input) · [候选函数的域与延拓](#candidate-domain) · [变号与可行下界](#lower-bound) · [核验实际保持段](#certified-hold) · [切换前的条件与终点可行性](#hold-endpoint) · [式 (4.27) 直接残差](#direct-residual) · [受限 CBF 证书与边界反证](#acc-certificate) · [有限前缀误差与目标触达](#optimal-target)
 
 **本库的长期目标是成为安全控制研究中可独立引用、可复用、可追溯的 Lean 4 数学基础库。** 研究者可以引入已验证的定理，为自己的模型证明适用条件，再将所得结论用于控制器验证、论文或新的数学研究。
 
@@ -8,7 +8,7 @@
 
 ## 目前可以使用哪些成果
 
-开发版含 110 个专题模块、549 条公开定理与引理、76 个编号反例。[总入口](../ILeanSafeAutonomyCBF.lean)直接导入 45 个模块，其余专题通过公开依赖导出。第 4 章接口可在[本地路径下游](#downstream-examples)复用，正式标签 `v0.3.0` 的范围见[版本对照](#public-dependency)。
+开发版含 115 个专题模块、574 条公开定理与引理、81 个编号反例。[总入口](../ILeanSafeAutonomyCBF.lean)直接导入 50 个模块，其余专题通过公开依赖导出。第 4 章接口可在[本地路径下游](#downstream-examples)复用，正式标签 `v0.3.0` 的范围见[版本对照](#public-dependency)。
 
 先在[定理索引](TheoremIndex.md)按问题选取合适的版本，复制条目中的完整 Lean 声明名，用 `#check` 查看类型。例如，[CBF-001](TheoremIndex.md#cbf-001) 需要对所有安全状态验证实际反馈，[CLF-004](TheoremIndex.md#clf-004) 只要求沿给定解在整个时间半轴验证实际输入。
 
@@ -17,6 +17,8 @@
 | 速度上界可否替代高阶可行性检查？ | [例 4.4](#acc-example44)区分精确裕度、归一化下界与候选约束。[独立下游](#acc-example44-demo)演示五条定理的用法。 |
 | 有非零松弛时怎样判断最优解唯一？ | 使用[区间 QP 判据](#acc-case)。[独立下游](../integration/Downstream/IntegralDemo/RelaxedInterval.lean)给出具体调用。 |
 | 高阶末行始终可行，实际输出就安全吗？ | [定理 4.4–4.5 的调用](#high-order)区分逐点存在、实际控制与整段安全。[独立二阶示例](#high-order-demo)给出三种证明。 |
+| 速度上限已经允许目标，最优控制何时能达到？ | [有限前缀与容差](#optimal-target)检验每段误差的变化，给出指定时刻和整个时域的下界。 |
+| 相对阶为一，为什么边界上仍可能无解？ | [受限证书与边界上界](#acc-certificate)给出构造证书和排除全域证书的两种调用。 |
 | 原行与辅助行都合格，还需要检查直接残差吗？ | [直接分支的调用](#direct-residual)核对两行的大小次序，计算实际可行区间。 |
 | 输入有界时，怎样判断一阶安全行是否可行？ | [单行判据与共同输入](#first-order)区分盒内见证与放宽区域中的输入。例 4.3 还要区分力与加速度。 |
 | 当前可行，下一次求解还会可行吗？ | [给定闭环解与允许后继](#first-order)分别需要整段辅助行与后继证书。[独立下游](#first-order-demo)演示怎样验证一个固定控制。 |
@@ -1569,6 +1571,45 @@ example {E U : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 lake -d integration/Downstream --no-cache build IntegralDemo.Comparison
 ```
 
+<a id="acc-certificate"></a>
+
+#### P2-06 · 怎样判断辅助障碍在哪些状态上能用
+
+给定状态域 $X$，用 `S.IsCBFWithOn b α X` 表达受限证书。障碍仍须在整个状态空间上连续可微，`IsClassKFor` 仍覆盖全部安全函数值。只把上确界和边界正则性检验限制到 $X$。当 $X$ 为空时，两项逐点检验自动成立。实际使用时还需给出域内初态、轨迹留域的依据以及同时满足其它行的输入。
+
+```lean
+module
+import ILeanSafeAutonomyCBF
+
+open Set SafeAutonomyCBF SafeAutonomyCBF.ControlAffineSystem
+
+variable {E U : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [NormedAddCommGroup U] [NormedSpace ℝ U] {S : ControlAffineSystem E U}
+  {b : E → ℝ} {α : ℝ → ℝ} {X Y : Set E}
+
+example (hs : ContDiff ℝ 1 b) (hk : IsClassKFor α b)
+    (hr : ∀ x ∈ X, b x = 0 → S.lieG b x ≠ 0)
+    (hw : ∀ x ∈ X, 0 ≤ b x → (S.safeInputs b α x).Nonempty)
+    (hYX : Y ⊆ X) : S.IsCBFWithOn b α Y :=
+  (IsCBFWithOn.of_witness hs hk hr hw).mono hYX
+
+example (h : S.IsCBFWith b α) : S.IsCBFWithOn b α X := h.restrict X
+
+example (h : S.IsCBFWithOn b α univ) : S.IsCBF b :=
+  ⟨α, isCBFWithOn_univ_iff.mp h⟩
+
+example {x : E} {c : ℝ} (hb : b x = 0) (hc : c < 0)
+    (hu : ∀ u ∈ S.inputs, S.cbfValue b (fun _ ↦ 0) x u ≤ c) :
+    ¬ S.IsCBF b :=
+  not_isCBF_of_boundary_bound hb hc hu
+```
+
+- **已有证书时**，用 `h.restrict X` 从全域得到子域证书，用 `isCBFWithOn_univ_iff` 恢复原定义。若坏点 $x$ 落在域内，`h.boundary_bound` 可直接导出 $0\le c$。这里的零函数仅用于计算边界行，因为每个合法增益都满足 $\alpha(0)=0$。
+- **独立下游验证**使用[平面系统](../integration/Downstream/IntegralDemo/Restricted.lean#L23) $\dot x=v+u,\ \dot v=0,\ |u|\le1$ 和 $b=x$。虽然 $L_g b=1$，在 $(0,-2)$ 行最大值却为 $-1$。对 $v\in V$、位置任意的域，[证书存在当且仅当](../integration/Downstream/IntegralDemo/Restricted.lean#L69) $V\subseteq[-1,\infty)$。正向构造可取恒定输入 $1$ 和恒等增益。
+- **ACC 实例**中，[`restricted_iff`](../Examples/ACCRestricted.lean#L108)给出不限车距时的精确速度判据。[`common_braking`](../Examples/ACCRestricted.lean#L155)另要求式 (4.35) 和保守初值，显式选择同一合法力。[正例](../Tests/ACCRestricted.lean#L46)再用既有轨迹定理证明非零时长的安全制动。示例和反例不从库入口导出。
+
+参阅[推导与符号](Chapter4Coverage.md#acc-certificate)、[全域证书失败](Assumptions.md#acc-boundary-77)与[精确裕度退化](Assumptions.md#acc-degree-78)。
+
 <a id="acc-case"></a>
 
 ### 第 4.3 节 · 带偏移和尺度的区间 QP
@@ -1626,6 +1667,134 @@ example : ∃ d r, Run 1 2 d r ∧
 ```
 
 [五组调用](../Tests/ACCOptimalExecution.lean#L63)展示如何检验两个指定时域与终点。`Good.distance` 给出车距，`Good.first` 给出第一层递推值，`Good.margin` 用于重新求解。段内存在最优决策不要求上一采样点的力在此刻仍最优。[反例 71](Assumptions.md#hold-conservative-71)说明，即便旧决策处处最优，保守检查也可能失败。
+
+<a id="optimal-target"></a>
+
+#### P2-07 · 从逐段估计推出目标不能提前触达
+
+从主库调用 [`SampledData.TrackingError`](../ILeanSafeAutonomyCBF/SampledData/TrackingError.lean)，只需提供误差轨迹 $e$、时钟、两个常数 $L,K$ 和前 $N$ 段的估计。这里的 $e$ 是**有符号误差**，初值严格为正。单段条件只在段首误差为正时使用。由库定理把这一条件传给下一段。
+
+```lean
+module
+import ILeanSafeAutonomyCBF
+
+open Set SafeAutonomyCBF.SampledData
+
+variable {τ : Schedule} {N : ℕ} {e : ℝ → ℝ} {L K t ε : ℝ}
+
+example (he : 0 < e (τ.tick 0)) (hL : 0 ≤ L)
+    (hk : ∀ i < N, 2 * L * (τ.tick (i + 1) - τ.tick i) ≤ K)
+    (hs : ∀ i < N, 0 < e (τ.tick i) → ∀ s ∈ Icc (τ.tick i) (τ.tick (i + 1)),
+      e (τ.tick i) - L * e (τ.tick i) ^ 3 / (1 + K * e (τ.tick i) ^ 2) *
+        (s - τ.tick i) ≤ e s)
+    (ht : t ∈ Icc (τ.tick 0) (τ.tick N)) :
+    1 / Real.sqrt (1 / e (τ.tick 0) ^ 2 + 2 * L * (t - τ.tick 0)) ≤ e t ∧
+    (e t ≤ ε → 1 / ε ^ 2 - 1 / e (τ.tick 0) ^ 2 ≤ 2 * L * (t - τ.tick 0)) :=
+  ⟨Schedule.error_prefix he hL hk hs ht, Schedule.tolerance_time he hL hk hs ht⟩
+```
+
+- **只知道前几段。** 用 `Schedule.inv_sq_prefix` 提取正性和逆平方界，或用 `Schedule.error_horizon` 得到整个闭区间的统一下界。$N=0$ 时只检查初值。无需时钟发散或终点处的新决策。
+- **已知车辆的分段解。** 仓库内导入 `Examples.ACCOptimalTarget`，由 [`OptimalPrefix`](../Examples/ACCOptimalTarget.lean#L28) 录入增益、初速、正速保持段、动力学及段首最优性。若已有 P1-03 的 `Run`，可用 `h.toPrefix hg N`，或直接调用 `h.error_time hg t ht` 和 `h.error_horizon hg N t ht`。车辆数据由示例层提供。
+- **独立下游。** [单积分器](../integration/Downstream/IntegralDemo/TrackingError.lean#L64)从 $e_0=1$ 出发，每秒更新一次并保持 $u_i=-e_i^3/(1+2e_i^2)$。第一步到达 $2/3$，随后改变输入。取 $L=1,K=2$ 得[全过程下界](../integration/Downstream/IntegralDemo/TrackingError.lean#L101) $1/\sqrt{1+2t}$。若误差降至 $0.1$ 或以下，[所需时间](../integration/Downstream/IntegralDemo/TrackingError.lean#L115)至少为 $49.5$ 秒。这个估计没有承诺届时一定达到该精度。
+
+**同一采样点合并两种估计。** 下面的示例在本仓库内编译。几何下界在最初几步更紧，因此同时取两个下界中的较大者。两界针对同一条执行和同一时刻。最后一个例子检验比较两界后得到的整数不等式，逆平方估计从第 7 步起严格更紧。
+
+```lean
+module
+import Examples.ACCOptimalTarget
+import Mathlib.Tactic.IntervalCases
+import Mathlib.Tactic.NormNum
+
+open Set SafeAutonomyCBF.SampledData Examples.ACCResistance.Optimal
+
+example {p q : ℝ} {d : ℕ → ℝ × ℝ} {r : ℕ → ℝ → ℝ × ℝ}
+    (h : Run p q d r) (hg : Gains p q) (n : ℕ) :
+    max (18 * (1 / 2 : ℝ) ^ n) (1 / Real.sqrt (1 / 324 + 4 * (n : ℝ))) ≤
+      24 - (clock.stitch r (clock.tick n)).1 := by
+  have h₀ : 0 ≤ clock.tick n := by
+    simpa [clock, Schedule.periodic] using clock.strict.monotone (Nat.zero_le n)
+  refine max_le ?_ (h.error_horizon hg n _ ⟨h₀, le_rfl⟩)
+  rw [h.held.execution.stitch_eq (left_mem_Icc.mpr (clock.strict n.lt_succ_self).le)]
+  exact h.error hg n
+
+-- Squared bounds reduce the crossover test to a natural-number inequality.
+example (n : ℕ) : 1 + 1296 * n < 4 ^ n ↔ 7 ≤ n := by
+  constructor
+  · intro h
+    by_contra! hn
+    interval_cases n <;> norm_num at h
+  · intro h
+    induction n, h using Nat.le_induction with
+    | base => norm_num
+    | succ n hn ih => rw [pow_succ]; omega
+```
+
+参阅[物理 QP 的三次误差界](Chapter4Coverage.md#optimal-target)、[反例 79](Assumptions.md#optimal-target-79)和[本地验收](Chapter4Remediation.md#p2-07)。
+
+<a id="stopping-hold"></a>
+
+#### P2-08 · 保持一段时间前，检查净间距能否覆盖制动需求
+
+令 $w$ 为自车相对前车的闭合速度，$b$ 为扣除最小车距后的净间距。给定 $D>0$、预定时长 $h\ge0$ 以及整段相对加速度绝对值的上界 $C$，从当前状态计算
+
+$$
+G(q,C,h)=qh+\frac{Ch^2}{2}+\frac{(q+Ch)^2}{2D},\qquad q=\lvert w(0)\rvert .
+$$
+
+前两项估计可能损失的间距，末项覆盖段内最大的制动距离需求。以下调用用 $G\le b(0)$ 保证整段 $S\ge0$。若只关心下一采样点，取 $t=h$。这里使用区间内导数，允许控制在相邻两段切换。
+
+```lean
+module
+import ILeanSafeAutonomyCBF
+
+open Set SafeAutonomyCBF.SampledData
+
+example {w b acc : ℝ → ℝ} {D C h : ℝ} (hD : 0 < D) (hC : 0 ≤ C)
+    (hw : ∀ s ∈ Icc 0 h, HasDerivWithinAt w (acc s) (Icc 0 h) s)
+    (hb : ∀ s ∈ Icc 0 h, HasDerivWithinAt b (-w s) (Icc 0 h) s)
+    (ha : ∀ s ∈ Icc 0 h, |acc s| ≤ C)
+    (hg : |w 0| * h + C * h ^ 2 / 2 + (|w 0| + C * h) ^ 2 / (2 * D) ≤ b 0)
+    (t : ℝ) (ht : t ∈ Icc 0 h) : 0 ≤ b t - w t ^ 2 / (2 * D) :=
+  stopping_safe_of_accel_bound hD hC hw hb ha (by rwa [sub_zero]) ht
+```
+
+- **固定车辆。** [`safe_segment`](../Examples/ACCStoppingHold.lean#L40) 还要求表 4.1 的实际恒力解、正速度和全段加速度界，由此得到每个状态重新求解的可行性与唯一最优性。仅测量采样点加速度不足以调用。若 $G>b(0)$，可以缩短时长或为所选控制证明更紧的上界，参见[两种执行](../Tests/ACCStoppingHold.lean#L24)。
+- **所有标量轨迹。** 初始 $w(0)\ge0$ 且量词覆盖所有满足给定加速度界和运动学的轨迹时，[SD-044](TheoremIndex.md#sd-044)给出充要条件。[独立下游](../integration/Downstream/IntegralDemo/StoppingMargin.lean#L98)在 $D=C=1$、初值 $(0,1/2)$ 得到 $h^2\le1/2$。改成初值 $(-1,1/2)$ 时，即使 $G=7/2$，所有允许轨迹在 $[0,1]$ 上仍安全。
+- **重算控制。** [下游换力例](../integration/Downstream/IntegralDemo/StoppingMargin.lean#L71)在 $t=1/2$ 仍可制动，而旧输入的行值已为 $-1/2$。若继续保持至 $t=1$，合法输入集为空。参见[反例 80](Assumptions.md#stopping-hold-80)及[适用条件](Chapter4Coverage.md#stopping-hold)。
+
+<a id="acc-cost"></a>
+
+#### P2-09 · 将固定状态的最优性与整段代价比较分开
+
+从总入口打开 `SafeAutonomyCBF.OptimalControl`。先给出共同的可行轨迹集合 $S$。用 $F_y(t)$ 表示每条轨迹自身的运行代价，$R_y(t)$ 表示将要减去的平移量。若 $x$ 已经最小化原积分，且每个竞争者的平移积分都与它相同，就能沿用该最小点。下面的例子直接在可行轨迹上检查条件。
+
+```lean
+module
+import ILeanSafeAutonomyCBF
+
+open Set MeasureTheory SafeAutonomyCBF.OptimalControl
+
+example {X : Type*} {S : Set X} {x : X} {a b : ℝ} {F R : X → ℝ → ℝ}
+    (hx : x ∈ S)
+    (hf : ∀ y ∈ S, IntervalIntegrable (F y) volume a b)
+    (hr : ∀ y ∈ S, IntervalIntegrable (R y) volume a b)
+    (hm : IsMinOn (fun y ↦ ∫ t in a..b, F y t) S x)
+    (he : ∀ y ∈ S, (∫ t in a..b, R y t) = ∫ t in a..b, R x t) :
+    IsMinOn (fun y ↦ ∫ t in a..b, F y t - R y t) S x := by
+  apply (isMinOn_integral_sub_iff hx hf hr).mpr
+  intro y hy
+  rw [he y hy, sub_self]
+  exact sub_nonneg.mpr (isMinOn_iff.mp hm y hy)
+```
+
+| 目的 | 推荐接口及核查点 |
+| --- | --- |
+| 比较固定状态下的决策 | [`isMinOn_iff_of_shift`](TheoremIndex.md#ocp-026) 要求在同一可行集上验证同一常数。可参考[矩阵 QP 调用](../Examples/ACCCost.lean#L28)。 |
+| 两条轨迹的平移积分不等 | 用 [`integral_sub_le_iff`](TheoremIndex.md#ocp-027) 计算精确差值。若要保住某个最小点，按上面例子的 [OCP-029](TheoremIndex.md#ocp-029) 检查每个竞争者的额外平移是否超过原代价差。 |
+| 用逐点比较推出积分最优 | [`isMinOn_integral_of_pointwise`](TheoremIndex.md#ocp-030) 要求在每个时刻比较所有可行轨迹各自的值。在当前车辆状态重算 QP 只比较该状态的决策。 |
+| 检查纯平方积分 | 先用 [OCP-031](TheoremIndex.md#ocp-031) 证可积。对正时长、连续信号，使用 [OCP-033](TheoremIndex.md#ocp-033) 判定零代价，或用 [OCP-034](TheoremIndex.md#ocp-034) 从初值非零推出严格正性。 |
+
+[独立下游工程](../integration/Downstream/IntegralDemo/CostComparison.lean#L41)只依赖主库及下游自己的单积分器。对 $\dot x=u$、$x(0)=0$，从全部 OCP 可行输入中验证零输入最小化纯平方积分，再限制到 $u\in[0,1]$ 的恒定执行检验状态移项。[临界值](../integration/Downstream/IntegralDemo/CostComparison.lean#L123) $c=3$ 时所有恒定输入的平移后积分相等。$c>3$ 时零输入失去最优性。参阅[车辆实例](Chapter4Coverage.md#acc-cost)和[反例 81](Assumptions.md#acc-cost-81)。
 
 <a id="research"></a>
 
@@ -1785,7 +1954,7 @@ lake env leanchecker --verbose Tank
 lake env leanchecker --verbose IntegralDemo
 ```
 
-**在仓库内联调。** [仓库自带的独立工程](../integration/Downstream/lakefile.toml)默认构建同样的两个目标，通过 `path = "../.."` 使用本地主库，并复用本仓库已下载的依赖。在**本仓库根目录**按 [README 的下游验证说明](../README.md#独立下游验证)运行即可。当前开发版共构建 11 个模块。在正式版五个模块的基础上，[`IntegralDemo.Penalty`](../integration/Downstream/IntegralDemo/Penalty.lean) 调用定理 4.1、推论 4.1 及单行裕度判据，[`IntegralDemo.Feasibility`](#first-order-demo) 验证一阶共同输入、沿解保持、[经典导数](#classical-candidate)及[整段解构造](#realized-input)，[`IntegralDemo.HighOrder`](#high-order-demo) 验证二阶系统上的定理 4.4–4.5 及输出安全，[`IntegralDemo.Comparison`](#acc-example44-demo) 在同一系统上验证带缩放的保守下界和两种输入，[`IntegralDemo.RelaxedInterval`](#acc-case) 验证正松弛下的唯一最优决策，[`IntegralDemo.Direct`](#direct-residual) 检验直接残差引起的收缩和冲突。这种方式只验证本地源码。
+**在仓库内联调。** [仓库自带的独立工程](../integration/Downstream/lakefile.toml)默认构建同样的两个目标，通过 `path = "../.."` 使用本地主库，并复用本仓库已下载的依赖。在**本仓库根目录**按 [README 的下游验证说明](../README.md#独立下游验证)运行即可。当前开发版共构建 15 个模块。在正式版五个模块的基础上，[`IntegralDemo.Penalty`](../integration/Downstream/IntegralDemo/Penalty.lean) 调用定理 4.1、推论 4.1 及单行裕度判据，[`IntegralDemo.Feasibility`](#first-order-demo) 验证一阶共同输入、沿解保持、[经典导数](#classical-candidate)及[整段解构造](#realized-input)，[`IntegralDemo.HighOrder`](#high-order-demo) 验证二阶系统上的定理 4.4–4.5 及输出安全，[`IntegralDemo.Comparison`](#acc-example44-demo) 在同一系统上验证带缩放的保守下界和两种输入，[`IntegralDemo.RelaxedInterval`](#acc-case) 验证正松弛下的唯一最优决策，[`IntegralDemo.Direct`](#direct-residual) 检验直接残差引起的收缩和冲突，[`IntegralDemo.Restricted`](#acc-certificate) 判定速度域上能否取得证书，[`IntegralDemo.TrackingError`](#optimal-target) 检验有限前缀下界和容差所需时间。[`IntegralDemo.StoppingMargin`](#stopping-hold) 检验加速度界、保持时长和重新选力。[`IntegralDemo.CostComparison`](#acc-cost) 检验积分代价和状态移项。这种方式只验证本地源码。
 
 [Tank.lean](../integration/Downstream/Tank.lean) 只导入主库总入口。水箱模型为 $\dot x=-1+u$，允许输入为 $u\in[0,1]$。取 $b(x)=x$、$\alpha(s)=s$ 和恒定输入 $u=1$，安全约束化为 $-1+1+x=x\ge 0$。
 

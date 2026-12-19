@@ -14,7 +14,15 @@
 
 ## 当前进度 · 第 4 章审查整改
 
-[第 4 章路线](docs/BookMap.md#step-9)完成 **3 / 3**，[初审整改](docs/Chapter4Remediation.md)已验收 **8 / 15**。[只读审查报告](docs/第4章_可行性保证理论库只读审查报告_5d70dc5.pdf)以 `5d70dc5` 为基线，经 [PR #33](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/pull/33) 合并至 `836dd73`，[主分支验证](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/50350079086)通过。该检查点仅归档报告。
+[第 4 章路线](docs/BookMap.md#step-9)完成 **3 / 3**，[初审整改](docs/Chapter4Remediation.md)已验收 **12 / 15**。[只读审查报告](docs/第4章_可行性保证理论库只读审查报告_5d70dc5.pdf)以 `5d70dc5` 为基线，经 [PR #33](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/pull/33) 合并至 `836dd73`，[主分支验证](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/50350079086)通过。该检查点仅归档报告。
+
+**[P2-09 · 逐点 QP 与积分代价](docs/Chapter4Remediation.md#p2-09)**　同一初态和 0.1 秒时域下，首步 QP 唯一最优力为 6474.6 N，实际加速度平方积分至少为 1.51321。恒力 39.1 N 的积分为零。[反例 81](docs/Assumptions.md#acc-cost-81)限定在不计松弛和终端代价的纯积分上。[后四项 P2 联合验收](docs/Chapter4Remediation.md#p2-final)覆盖反例 77–81。
+
+**[P2-08 · 式 (4.38) 的制动距离与下一步可行性](docs/Chapter4Remediation.md#p2-08)**　[反例 80](docs/Assumptions.md#stopping-hold-80) 从制动距离集内出发。单独用制动行时，唯一最优推进力保持 0.1 秒后，普通车距仍合格，下一步却无合法输入。[缩短至 0.05 秒或改用阻力补偿](docs/Chapter4Coverage.md#stopping-hold)均能保住这一段的可行性。该例采用自选初态，未据此推断图 4.8 的失效原因。
+
+**[P2-07 · 式 (4.37) 与目标速度触达](docs/Chapter4Remediation.md#p2-07)**　同一组车辆参数和初态下，连续补偿控制可在 12 秒时达到 24 m/s。逐次最优、每 0.1 秒更新的物理 QP 在每个有限时刻均低于目标速度。[反例 79](docs/Assumptions.md#optimal-target-79)给出两种控制的对照，[误差下界](docs/Chapter4Coverage.md#optimal-target)覆盖切换时刻和采样间。见[有限前缀调用](docs/LibraryUsage.md#optimal-target)。
+
+**[P2-06 · 例 4.4 的证书范围](docs/Chapter4Remediation.md#p2-06)**　[反例 77](docs/Assumptions.md#acc-boundary-77)中，辅助障碍全域一阶，边界却无可行输入。[反例 78](docs/Assumptions.md#acc-degree-78)中，精确裕度在可行域内部失去一阶相对阶。对正速、车距不限的域，[两种辅助证书各自的充要条件](docs/Chapter4Coverage.md#acc-certificate)是每个允许速度满足 $r+\varphi\ge0$。[共同制动正例](Tests/ACCRestricted.lean#L46)验证同一输入满足四行，并得到局部安全解。参阅[调用方法](docs/LibraryUsage.md#acc-certificate)。
 
 **[P2-05 · 直接残差何时改变可行域](docs/Chapter4Remediation.md#p2-05)**　对所选二阶系统，[式 (4.27) 直接分支](docs/Chapter4Coverage.md#direct-residual)在 $-1/2\le x+v\le1$ 时恰有可行输入，并可构造整段有限代价轨迹。$x+v>1/4$ 时可行域严格缩小。[反例 76](docs/Assumptions.md#direct-residual-76)给出原行和辅助行共同可行、直接行与物理输入界冲突的初态。参见[使用指南](docs/LibraryUsage.md#direct-residual)和[P2-01 至 P2-05 联合验收](docs/Chapter4Remediation.md#p2-first)。
 
@@ -32,13 +40,14 @@
 
 **[P1-01 · 经典候选的可微性](docs/Chapter4Remediation.md#p1-01)**　`IsCandidateOn` 保留代数判别。新增 [`IsClassicalCandidateOn`](ILeanSafeAutonomyCBF/Feasibility/Barrier.lean#L105) 核验原输出和辅助障碍在域内各点可微，给出[沿解导数与残差行的对应关系](docs/Chapter4Coverage.md#classical-candidate)。[反例 69](docs/Assumptions.md#candidate-kink-69) 中，代数辅助行值为 $3/2$，沿同一输入的实际右导数计算却得到 $-1/2$。参阅[光滑正例](Tests/ClassicalCandidate.lean)和[独立下游](docs/LibraryUsage.md#classical-candidate)。
 
-开发版共 **110 个专题模块、549 条公开定理与引理、76 个编号反例**。P2-05 新增 [FEAS-105–114](docs/Chapter4Coverage.md#direct-residual)。P2-04 新增 [CBF-012–013、FEAS-098–104、SD-033–034](docs/Chapter4Coverage.md#hold-endpoint)。P2-03 新增 [DYN-023–024、FEAS-091–097、SD-030–032](docs/Chapter4Coverage.md#certified-hold)。P2-02 新增 [FEAS-082–090](docs/TheoremIndex.md#feas-082)，P2-01 新增 [FEAS-067–081](docs/TheoremIndex.md#feas-067)。三项 P1 共新增 FEAS-059–066 和 [SD-029](docs/TheoremIndex.md#sd-029)，稳定版本仍为 `v0.3.0`。
+开发版共 **115 个专题模块、574 条公开定理与引理、81 个编号反例**。P2-09 新增 [OCP-026–034](docs/Chapter4Coverage.md#acc-cost)。P2-08 新增 [SD-041–044](docs/Chapter4Coverage.md#stopping-hold)。P2-07 新增 [SD-035–040](docs/Chapter4Coverage.md#optimal-target)。P2-06 新增 [CBF-014–019](docs/Chapter4Coverage.md#acc-certificate)。P2-05 新增 [FEAS-105–114](docs/Chapter4Coverage.md#direct-residual)。P2-04 新增 [CBF-012–013、FEAS-098–104、SD-033–034](docs/Chapter4Coverage.md#hold-endpoint)。P2-03 新增 [DYN-023–024、FEAS-091–097、SD-030–032](docs/Chapter4Coverage.md#certified-hold)。P2-02 新增 [FEAS-082–090](docs/TheoremIndex.md#feas-082)，P2-01 新增 [FEAS-067–081](docs/TheoremIndex.md#feas-067)。三项 P1 共新增 FEAS-059–066 和 [SD-029](docs/TheoremIndex.md#sd-029)，稳定版本仍为 `v0.3.0`。
 
 ### 第 4.3 节 · ACC 可行性案例
 
 - **式 (4.36)**　[印刷版](Examples/ACCMatrix.lean#L37)把力下界写成了第二个上界。两增益为正且松弛自由时，印刷版在任意状态有可行决策。[反例 67](docs/Assumptions.md#acc-matrix-67)在同一状态验证印刷版可行、物理版不可行。按式 (4.3) 修正后，[共同输入区间及最优解判据](Examples/ACCInterval.lean#L41)适用于非零松弛。
 - **采样**　表 4.1 的初值和图中五组增益从[首段验证](Tests/ACCFirstHold.lean#L41)推广至[任意时刻](Examples/ACCOptimalExecution.lean#L174)。另一组初值和增益给出[反例 68](docs/Assumptions.md#acc-hold-68)，当前唯一最优力保持 0.1 秒后下一次 QP 无解。[采样时的充分条件](Examples/ACCSampled.lean#L27)可用于证明整段安全和后继可行。
-- **式 (4.37) 与 (4.38)**　[速度界容纳目标](Tests/ACCTracking.lean#L35)、[有限时间到达](Tests/ACCTracking.lean#L120)和[长期跟踪](Tests/ACCTracking.lean#L137)有不同条件。制动距离行在[等速处失去输入系数](Examples/ACCStopping.lean#L58)，仍须按状态核对[与物理力界的相容性](Tests/ACCStopping.lean#L32)。
+- **式 (4.36) 的代价**　[固定状态的常数平移](Examples/ACCCost.lean#L28)保持最小点。跨轨迹比较可使用[平移积分的精确条件](docs/LibraryUsage.md#acc-cost)。
+- **式 (4.37) 与 (4.38)**　[速度界容纳目标](Tests/ACCTracking.lean#L35)、[有限时间到达](Tests/ACCTracking.lean#L120)和[长期跟踪](Tests/ACCTracking.lean#L137)有不同条件。制动距离行在[等速处失去输入系数](Examples/ACCStopping.lean#L58)，仍须按状态核对[与物理力界的相容性](Tests/ACCStopping.lean#L32)。 [整段间距估计](docs/LibraryUsage.md#stopping-hold)说明何时能在下一采样点重新选力。
 
 第 4 章接口尚未发布，可查阅[本地调用方法](docs/LibraryUsage.md#acc-case)。该节对图 4.5–4.8 的数学主张逐项检验，没有复现 MATLAB 数值曲线。
 
@@ -170,7 +179,7 @@ rev = "v0.3.0"
 
 ## 形式化路线
 
-全书路线已完成前 **9 / 15** 项。[第 2 章](docs/Chapter2Coverage.md#decisions)已验收 **19 / 19**，[第 3 章](docs/Chapter3Coverage.md#decisions)已验收 **7 / 7**，[第 4 章](docs/Chapter4Coverage.md)已验收 **3 / 3**。全书路线和审查整改分别计数，[第 4 章整改](docs/Chapter4Remediation.md)为 **8 / 15**。
+全书路线已完成前 **9 / 15** 项。[第 2 章](docs/Chapter2Coverage.md#decisions)已验收 **19 / 19**，[第 3 章](docs/Chapter3Coverage.md#decisions)已验收 **7 / 7**，[第 4 章](docs/Chapter4Coverage.md)已验收 **3 / 3**。全书路线和审查整改分别计数，[第 4 章整改](docs/Chapter4Remediation.md)为 **12 / 15**。
 
 <details>
 <summary>展开全书路线。表内“下一步”指首个未完成的理论主题。当前停在第 4 章，正在按初审报告逐项整改。</summary>
@@ -231,13 +240,14 @@ rev = "v0.3.0"
 
 [完整架构设计方案](docs/Architecture.md)说明模块依赖和七阶段路线。`v0.3.0` 主库收录 81 个专题模块、382 条公开定理与引理，测试累计覆盖 57 个编号反例。式 (2.20) 的有限时域安全性与[采样执行](docs/Architecture.md#sampled)共用[任意起点的区间安全判据](docs/TheoremIndex.md#cbf-006)。式 (2.21) 的逐点最优性、[连续反馈下的跟踪](docs/Architecture.md#relaxed)和保持期间的安全性各有独立条件。
 
-使用 `import ILeanSafeAutonomyCBF` 即可访问主库的全部公开声明，命名空间为 `SafeAutonomyCBF`。开发版[总入口](ILeanSafeAutonomyCBF.lean)直接公开导入以下 45 个模块，传递覆盖[全部 110 个专题模块](docs/Architecture.md#modules)。正式标签 `v0.3.0` 只含其中的 32 个。开发版增加 `Constraints.SymmetricBox`、`Feasibility.CandidateDomain`、`Feasibility.Comparison`、`Feasibility.LowerBound`、`Feasibility.Positive`、`Feasibility.SecondOrder`、`Optimization.RelaxedInterval`、`Synthesis.DirectResidual`、`Synthesis.FeasibilityQP`、`Synthesis.HeldEndpoint`、`Synthesis.HeldFeasibility`、`Synthesis.HighOrderFeasibility` 和 `Synthesis.HOCBFMargin`。
+使用 `import ILeanSafeAutonomyCBF` 即可访问主库的全部公开声明，命名空间为 `SafeAutonomyCBF`。开发版[总入口](ILeanSafeAutonomyCBF.lean)直接公开导入以下 50 个模块，传递覆盖[全部 115 个专题模块](docs/Architecture.md#modules)。正式标签 `v0.3.0` 只含其中的 32 个。开发版增加 `CBF.Restricted`、`Constraints.SymmetricBox`、`Feasibility.CandidateDomain`、`Feasibility.Comparison`、`Feasibility.LowerBound`、`Feasibility.Positive`、`Feasibility.SecondOrder`、`OptimalControl.CostShift`、`OptimalControl.SquaredEffort`、`Optimization.RelaxedInterval`、`SampledData.StoppingMargin`、`SampledData.TrackingError`、`Synthesis.DirectResidual`、`Synthesis.FeasibilityQP`、`Synthesis.HeldEndpoint`、`Synthesis.HeldFeasibility`、`Synthesis.HighOrderFeasibility` 和 `Synthesis.HOCBFMargin`。
 
 <details>
-<summary>展开开发版 45 个模块的导入语句</summary>
+<summary>展开开发版 50 个模块的导入语句</summary>
 
 ```lean
 import ILeanSafeAutonomyCBF.CBF.ForwardInvariance
+import ILeanSafeAutonomyCBF.CBF.Restricted
 import ILeanSafeAutonomyCBF.CBF.Violation
 import ILeanSafeAutonomyCBF.CLF.ExponentialStability
 import ILeanSafeAutonomyCBF.Constraints.JointFeasibility
@@ -264,11 +274,15 @@ import ILeanSafeAutonomyCBF.HOCBF.Strict
 import ILeanSafeAutonomyCBF.Invariance.Intersection
 import ILeanSafeAutonomyCBF.Invariance.Nagumo
 import ILeanSafeAutonomyCBF.Invariance.SafeExistence
+import ILeanSafeAutonomyCBF.OptimalControl.CostShift
 import ILeanSafeAutonomyCBF.OptimalControl.Feasibility
 import ILeanSafeAutonomyCBF.OptimalControl.PiecewiseClassical
 import ILeanSafeAutonomyCBF.OptimalControl.PiecewiseCost
+import ILeanSafeAutonomyCBF.OptimalControl.SquaredEffort
 import ILeanSafeAutonomyCBF.Optimization.RelaxedInterval
 import ILeanSafeAutonomyCBF.Optimization.ScalarInterval
+import ILeanSafeAutonomyCBF.SampledData.StoppingMargin
+import ILeanSafeAutonomyCBF.SampledData.TrackingError
 import ILeanSafeAutonomyCBF.Synthesis.CBFQP
 import ILeanSafeAutonomyCBF.Synthesis.DirectResidual
 import ILeanSafeAutonomyCBF.Synthesis.FeasibilityQP
@@ -343,8 +357,12 @@ lean --run scripts/Roadmap.lean --check
 - [`IntegralDemo.Comparison`](integration/Downstream/IntegralDemo/Comparison.lean) 为该二阶系统构造严格小于精确裕度的下界，验证共同输入、固定极值控制及平衡解上的保持性。
 - [`IntegralDemo.RelaxedInterval`](integration/Downstream/IntegralDemo/RelaxedInterval.lean) 验证带偏移的区间 QP 中需要正松弛的唯一最优解。
 - [`IntegralDemo.Direct`](integration/Downstream/IntegralDemo/Direct.lean) 独立验证式 (4.27) 的逐点判据、边界单点、区间收缩与整段不可行性。
+- [`IntegralDemo.Restricted`](integration/Downstream/IntegralDemo/Restricted.lean) 独立证明速度域上的受限证书判据，验证全域相对阶为一时仍可能没有全域证书。
+- [`IntegralDemo.TrackingError`](integration/Downstream/IntegralDemo/TrackingError.lean) 在单积分器的实际保持解上验证误差下界与达到指定精度所需的最短时间下界。
+- [`IntegralDemo.StoppingMargin`](integration/Downstream/IntegralDemo/StoppingMargin.lean) 在双积分器上检验制动距离、保持时长和换力条件。
+- [`IntegralDemo.CostComparison`](integration/Downstream/IntegralDemo/CostComparison.lean) 在单积分器上验证纯积分最优性及状态相关的平移何时改变排序。
 
-这里验证本地路径依赖，共 11 个下游模块。正式标签 `v0.3.0` 对应前五个模块，参阅[下游示例配置](docs/LibraryUsage.md#downstream-examples)。
+这里验证本地路径依赖，共 15 个下游模块。正式标签 `v0.3.0` 对应前五个模块，参阅[下游示例配置](docs/LibraryUsage.md#downstream-examples)。
 
 ### 示例和回归测试
 
@@ -417,6 +435,7 @@ lean --run scripts/Roadmap.lean --check
 | 式 (2.20)–(2.21) · 从可行性到闭环性质 | `exists_quadratic_bounds`、`FeasibleFeedback.forwardInvariant`、`safe_and_tendsto` | [OptimalControl/QuadraticBounds](ILeanSafeAutonomyCBF/OptimalControl/QuadraticBounds.lean) · [Synthesis/FeedbackSafety](ILeanSafeAutonomyCBF/Synthesis/FeedbackSafety.lean) · [Synthesis/FeedbackTracking](ILeanSafeAutonomyCBF/Synthesis/FeedbackTracking.lean) |
 | 任意起点和区间 CBF 判据 | `IsForwardInvariantOn`、`IsForwardInvariantFrom`、`IsSolutionOn.safe_of_cbf` | [Invariance/Interval](ILeanSafeAutonomyCBF/Invariance/Interval.lean) · [Foundations/Nonnegative](ILeanSafeAutonomyCBF/Foundations/Nonnegative.lean) · [CBF/Interval](ILeanSafeAutonomyCBF/CBF/Interval.lean) |
 | 有限分段 OCP | `PiecewiseAdmissible`、`PiecewiseFeasible`、`MatchingVelocities`、`cost_eq_sum`、`cbfCost_eq_sum` | [分段模型](ILeanSafeAutonomyCBF/OptimalControl/Piecewise.lean) · [经典解转换](ILeanSafeAutonomyCBF/OptimalControl/PiecewiseClassical.lean) · [代价](ILeanSafeAutonomyCBF/OptimalControl/PiecewiseCost.lean) |
+| 跨轨迹积分代价比较 | `isMinOn_integral_sub_iff`、`isMinOn_integral_of_pointwise`、`integral_sq_eq_zero_iff` | [使用示例](docs/LibraryUsage.md#acc-cost) |
 | 采样、零阶保持和分段解 | `Schedule.hold`、`IsSampledFeedback`、`IsHeldExecution`、`IsExecution.safe_of_invariant` | [SampledData/Schedule](ILeanSafeAutonomyCBF/SampledData/Schedule.lean) · [SampledData/IntervalSafety](ILeanSafeAutonomyCBF/SampledData/IntervalSafety.lean) |
 | 保持期间的安全判据 | `IsHeldExecution.safe_of_cbf`、`IsHeldExecution.safe_of_margin` | [Synthesis/HeldCBF](ILeanSafeAutonomyCBF/Synthesis/HeldCBF.lean) |
 | 第 3.5 节 · 高阶逐点控制 | `hocbfQP`、`ihocbfQP`、`BarrierQP.hasUniqueOptimum` | [逐点约束](ILeanSafeAutonomyCBF/Synthesis/HOCBFQP.lean) · [优化条件](ILeanSafeAutonomyCBF/Synthesis/HOCBFQPGeometry.lean) |

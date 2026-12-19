@@ -8,10 +8,15 @@
 
 **按第 3 章原书编号反查**　[公式](Chapter3Coverage.md#formulas) · [定义](Chapter3Coverage.md#definitions) · [三条定理](Chapter3Coverage.md#theorems) · [式 (3.19) 的量词](Chapter3Coverage.md#quantifiers) · [例与注记](Chapter3Coverage.md#examples) · [无编号主张](Chapter3Coverage.md#applications) · [图示](Chapter3Coverage.md#figures) · [反例](Chapter3Coverage.md#limits)。相关条目的“来源”栏可直接返回对应行。
 
-**第 4 章开发中**　以 `v0.3.0` 为基线，[第 4.1 节](Chapter4Coverage.md#penalty)新增 28 条，[第 4.2 节引言和第 4.2.1 节](Chapter4Coverage.md#first-order)新增 33 条，[第 4.2.2 节一般理论](Chapter4Coverage.md#high-order)新增 30 条，[例 4.4](Chapter4Coverage.md#acc-example44)新增 5 条，[第 4.3 节](Chapter4Coverage.md#acc-optimum)新增 5 条，[第 4 章 P1-01](Chapter4Remediation.md#p1-01)新增 4 条，[P1-02](Chapter4Remediation.md#p1-02)新增 4 条，[P1-03](Chapter4Remediation.md#p1-03)新增 1 条，[P2-01](Chapter4Remediation.md#p2-01)新增 15 条，[P2-02](Chapter4Remediation.md#p2-02)新增 9 条，[P2-03](Chapter4Remediation.md#p2-03)新增 12 条，[P2-04](Chapter4Remediation.md#p2-04)新增 11 条，[P2-05](Chapter4Remediation.md#p2-05)新增 10 条，当前工作树共 549 条。下列新增编号尚未收入正式标签。
+**第 4 章开发中**　以 `v0.3.0` 为基线，[第 4.1 节](Chapter4Coverage.md#penalty)新增 28 条，[第 4.2 节引言和第 4.2.1 节](Chapter4Coverage.md#first-order)新增 33 条，[第 4.2.2 节一般理论](Chapter4Coverage.md#high-order)新增 30 条，[例 4.4](Chapter4Coverage.md#acc-example44)新增 5 条，[第 4.3 节](Chapter4Coverage.md#acc-optimum)新增 5 条，[第 4 章 P1-01](Chapter4Remediation.md#p1-01)新增 4 条，[P1-02](Chapter4Remediation.md#p1-02)新增 4 条，[P1-03](Chapter4Remediation.md#p1-03)新增 1 条，[P2-01](Chapter4Remediation.md#p2-01)新增 15 条，[P2-02](Chapter4Remediation.md#p2-02)新增 9 条，[P2-03](Chapter4Remediation.md#p2-03)新增 12 条，[P2-04](Chapter4Remediation.md#p2-04)新增 11 条，[P2-05](Chapter4Remediation.md#p2-05)新增 10 条，[P2-06](Chapter4Remediation.md#p2-06)新增 6 条，[P2-07](Chapter4Remediation.md#p2-07)新增 6 条，[P2-08](Chapter4Remediation.md#p2-08)新增 4 条，[P2-09](Chapter4Remediation.md#p2-09)新增 9 条，当前工作树共 574 条。下列新增编号尚未收入正式标签。
 
 | 想证明什么 | 选用哪条结果 |
 | --- | --- |
+| 固定状态下的目标移项能否用于整段最优性？ | [固定状态 OCP-026](#ocp-026) · [两条轨迹 OCP-027](#ocp-027) · [等积分 OCP-028](#ocp-028) · [精确条件 OCP-029](#ocp-029) · [逐时刻支配 OCP-030](#ocp-030) |
+| 如何证明平方积分为零或严格为正？ | [可积性 OCP-031](#ocp-031) · [非负性 OCP-032](#ocp-032) · [零值 OCP-033](#ocp-033) · [严格正性 OCP-034](#ocp-034) · [反例 81](Assumptions.md#acc-cost-81) |
+| 保持一个采样周期需要预留多少净间距？ | [速度 SD-041](#sd-041) · [间距 SD-042](#sd-042) · [充分条件 SD-043](#sd-043) · [全轨迹充要条件 SD-044](#sd-044) · [反例 80](Assumptions.md#stopping-hold-80) |
+| 速度上限允许目标值，采样最优控制能否达到？ | [单步 SD-035](#sd-035) · [误差换算 SD-036](#sd-036) · [累加 SD-037](#sd-037) · [任意时刻 SD-038](#sd-038) · [闭区间 SD-039](#sd-039) · [容差 SD-040](#sd-040) · [反例 79](Assumptions.md#optimal-target-79) |
+| 全域一阶能否保证全域 CBF，如何限制状态域 | [限制 CBF-014](#cbf-014) · [缩域 CBF-015](#cbf-015) · [全空间 CBF-016](#cbf-016) · [见证 CBF-017](#cbf-017) · [边界 CBF-018](#cbf-018) · [排除 CBF-019](#cbf-019) · [例 4.4 与反例 77、78](Chapter4Coverage.md#acc-certificate) |
 | 式 (4.27) 的直接约束何时缩小可行域 | [严格保守 FEAS-107](#feas-107) · [控制区间 FEAS-108](#feas-108) · [非空 FEAS-109](#feas-109) · [逐点 FEAS-111](#feas-111) · [整段 FEAS-112](#feas-112) · [反例 76](Assumptions.md#direct-residual-76) |
 | 只检查切换前的控制，终点是否还有可行输入 | [左极限 CBF-012](#cbf-012) · [比较 CBF-013](#cbf-013) · [高阶见证 FEAS-099](#feas-099) · [行值 FEAS-101](#feas-101) · [候选 FEAS-104](#feas-104) · [实际保持 SD-034](#sd-034) · [反例 75](Assumptions.md#endpoint-switch-75) |
 | 怎样确认端点证书对应实际保持段 | [常输入唯一性 DYN-024](#dyn-024) · [沿段 FEAS-091](#feas-091) · [忘掉执行数据 FEAS-095](#feas-095) · [恢复条件 FEAS-097](#feas-097) · [拼接 SD-032](#sd-032) · [反例 74](Assumptions.md#rotation-hold-74) |
@@ -7902,6 +7907,356 @@ import ILeanSafeAutonomyCBF
 | 数学结论 | 不存在满足相同约束的整段状态、控制与松弛轨迹。 |
 | Lean 声明 | [`SafeAutonomyCBF.OCP.CBFData.not_exists_highFeasible_of_initial`](../ILeanSafeAutonomyCBF/Synthesis/DirectResidual.lean#L165) |
 | 适用限制 | 成立于起点也执行全部硬行的经典轨迹接口。反向一般需构造轨迹。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="cbf-014"></a>
+
+### CBF-014 · 全域 CBF 证书在状态域上的限制
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Restriction of a global CBF certificate |
+| 来源 | [第 4 章 P2-06](Chapter4Coverage.md#acc-certificate) · 定义 2.3 与例 4.4 |
+| 数学假设 | 给定固定增益 $\alpha$ 的全域证书以及任意状态集 $X$。 |
+| 数学结论 | 同一增益给出 $X$ 上的 `IsCBFWithOn` 证书。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.IsCBFWith.restrict`](../ILeanSafeAutonomyCBF/CBF/Restricted.lean#L35) |
+| 适用限制 | 没有断言轨迹留在该域内。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="cbf-015"></a>
+
+### CBF-015 · 受限 CBF 证书的缩域性质
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Restriction to a smaller state domain |
+| 来源 | [第 4 章 P2-06](Chapter4Coverage.md#acc-certificate) · 定义 2.3 与例 4.4 |
+| 数学假设 | 已知 $X$ 上的受限证书，且 $Y\subseteq X$。 |
+| 数学结论 | 同一障碍和增益在 $Y$ 上仍有受限证书。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.IsCBFWithOn.mono`](../ILeanSafeAutonomyCBF/CBF/Restricted.lean#L39) |
+| 适用限制 | 不能反向扩大定义域。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="cbf-016"></a>
+
+### CBF-016 · 全空间上的受限证书与原定义等价
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Equivalence on the full state space |
+| 来源 | [第 4 章 P2-06](Chapter4Coverage.md#acc-certificate) · 定义 2.3 |
+| 数学假设 | 固定系统、障碍函数和同一增益。 |
+| 数学结论 | `IsCBFWithOn` 在全空间上等价于 `IsCBFWith`。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.isCBFWithOn_univ_iff`](../ILeanSafeAutonomyCBF/CBF/Restricted.lean#L43) |
+| 适用限制 | 一般子域上的证书可能无法推广至全空间。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="cbf-017"></a>
+
+### CBF-017 · 用逐点合法输入构造受限 CBF 证书
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Restricted certificate from admissible witnesses |
+| 来源 | [第 4 章 P2-06](Chapter4Coverage.md#acc-certificate) · 定义 2.3 与式 (4.30)–(4.31) |
+| 数学假设 | 障碍全局 $C^1$，增益满足 `IsClassKFor`，域内零水平集上 $L_g b\ne0$，域内每个安全点有合法输入使行值非负。 |
+| 数学结论 | 得到 $X$ 上的受限证书，无需输入集紧致。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.IsCBFWithOn.of_witness`](../ILeanSafeAutonomyCBF/CBF/Restricted.lean#L48) |
+| 适用限制 | 逐点见证未必给出连续反馈，也不保证其它行可同时执行。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="cbf-018"></a>
+
+### CBF-018 · 受限证书在零水平集上的必要条件
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Boundary upper bound for a restricted CBF |
+| 来源 | [第 4 章 P2-06](Chapter4Coverage.md#acc-certificate) · 定义 2.3 与式 (4.30) |
+| 数学假设 | $x\in X$、$b(x)=0$，已有受限证书，且所有合法输入上的零增益行均不超过实数 $c$。 |
+| 数学结论 | $0\le c$，与证书所用的增益无关。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.IsCBFWithOn.boundary_bound`](../ILeanSafeAutonomyCBF/CBF/Restricted.lean#L59) |
+| 适用限制 | 只检查边界一般不足以推出整个域上都有证书。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="cbf-019"></a>
+
+### CBF-019 · 负的边界行上界排除所有全域 CBF 增益
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Global CBF obstruction from a negative boundary bound |
+| 来源 | [第 4 章 P2-06](Chapter4Coverage.md#acc-certificate) · 定义 2.3 与式 (4.30) |
+| 数学假设 | 某点 $b(x)=0$，存在统一的 $c<0$ 使每个合法输入满足 $L_f b(x)+L_g b(x)u\le c$。 |
+| 数学结论 | 不存在使 `IsCBFWith` 成立的增益，即 $\neg$ `IsCBF`。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.not_isCBF_of_boundary_bound`](../ILeanSafeAutonomyCBF/CBF/Restricted.lean#L67) |
+| 适用限制 | 单个输入失败不够。无需上确界取到，参见[反例 77](Assumptions.md#acc-boundary-77)。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="sd-035"></a>
+
+### SD-035 · 三次速率约束下单段误差的逆平方界
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Inverse-square estimate on one hold |
+| 来源 | [第 4 章 P2-07](Chapter4Coverage.md#optimal-target) · 式 (4.36)–(4.37) 的项目推广 |
+| 数学假设 | $x>0$、$s,L\ge0$、$2Ls\le K$，且 $y\ge x-Lx^3s/(1+Kx^2)$。 |
+| 数学结论 | $y>0$ 且 $1/y^2\le1/x^2+2Ls$。 |
+| Lean 声明 | [`SafeAutonomyCBF.SampledData.inv_sq_step`](../ILeanSafeAutonomyCBF/SampledData/TrackingError.lean#L28) |
+| 适用限制 | 只要求该次变化的下界，可用于未走完的保持段。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="sd-036"></a>
+
+### SD-036 · 从逆平方上界恢复正误差下界
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Positive error from an inverse-square bound |
+| 来源 | [第 4 章 P2-07](Chapter4Coverage.md#optimal-target) · 式 (4.36)–(4.37) 的项目推广 |
+| 数学假设 | $x>0$ 且 $1/x^2\le B$。 |
+| 数学结论 | $1/\sqrt B\le x$。 |
+| Lean 声明 | [`SafeAutonomyCBF.SampledData.error_of_inv_sq`](../ILeanSafeAutonomyCBF/SampledData/TrackingError.lean#L56) |
+| 适用限制 | 需要误差符号，平方估计本身不能排除负值。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="sd-037"></a>
+
+### SD-037 · 有限采样前缀上的误差正性与逆平方累加
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Positive tracking error and inverse-square growth on a prefix |
+| 来源 | [第 4 章 P2-07](Chapter4Coverage.md#optimal-target) · 式 (4.36)–(4.37) 的项目推广 |
+| 数学假设 | 初值 $e_0>0$，$L\ge0$，前 $N$ 段各满足 $2L\Delta_i\le K$。当段首 $e_i>0$ 时，段内有 $e(t)\ge e_i-Le_i^3(t-t_i)/(1+K e_i^2)$。 |
+| 数学结论 | 每个 $t\in[t_0,t_N]$ 均有 $e(t)>0$ 及 $1/e(t)^2\le1/e_0^2+2L(t-t_0)$。 |
+| Lean 声明 | [`SafeAutonomyCBF.SampledData.Schedule.inv_sq_prefix`](../ILeanSafeAutonomyCBF/SampledData/TrackingError.lean#L75) |
+| 适用限制 | 不要求时钟发散、后续段存在或终点重新优化。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="sd-038"></a>
+
+### SD-038 · 闭前缀内任意时刻的跟踪误差下界
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Time-resolved tracking error on a closed prefix |
+| 来源 | [第 4 章 P2-07](Chapter4Coverage.md#optimal-target) · 式 (4.36)–(4.37) 的项目推广 |
+| 数学假设 | 初值 $e_0>0$，$L\ge0$，前 $N$ 段各满足 $2L\Delta_i\le K$。当段首 $e_i>0$ 时，段内有 $e(t)\ge e_i-Le_i^3(t-t_i)/(1+K e_i^2)$。 |
+| 数学结论 | 每个 $t\in[t_0,t_N]$ 均有 $e(t)\ge1/\sqrt{1/e_0^2+2L(t-t_0)}$。 |
+| Lean 声明 | [`SafeAutonomyCBF.SampledData.Schedule.error_prefix`](../ILeanSafeAutonomyCBF/SampledData/TrackingError.lean#L96) |
+| 适用限制 | 下界随时间下降，不能由此推断实际误差下降或收敛。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="sd-039"></a>
+
+### SD-039 · 有限闭时间区间的统一误差下界
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Uniform tracking error bound on a finite horizon |
+| 来源 | [第 4 章 P2-07](Chapter4Coverage.md#optimal-target) · 式 (4.36)–(4.37) 的项目推广 |
+| 数学假设 | 初值 $e_0>0$，$L\ge0$，前 $N$ 段各满足 $2L\Delta_i\le K$。当段首 $e_i>0$ 时，段内有 $e(t)\ge e_i-Le_i^3(t-t_i)/(1+K e_i^2)$。 |
+| 数学结论 | 整个 $[t_0,t_N]$ 上有 $e(t)\ge1/\sqrt{1/e_0^2+2L(t_N-t_0)}$。 |
+| Lean 声明 | [`SafeAutonomyCBF.SampledData.Schedule.error_horizon`](../ILeanSafeAutonomyCBF/SampledData/TrackingError.lean#L102) |
+| 适用限制 | 包含两个端点和 $N=0$，通常弱于使用实际时刻的下界。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="sd-040"></a>
+
+### SD-040 · 进入跟踪误差容差带的必要时间
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Necessary elapsed time for a tracking tolerance |
+| 来源 | [第 4 章 P2-07](Chapter4Coverage.md#optimal-target) · 式 (4.36)–(4.37) 的项目推广 |
+| 数学假设 | 初值 $e_0>0$，$L\ge0$，前 $N$ 段各满足 $2L\Delta_i\le K$。当段首 $e_i>0$ 时，段内有 $e(t)\ge e_i-Le_i^3(t-t_i)/(1+K e_i^2)$。某个 $t\in[t_0,t_N]$ 满足 $e(t)\le\varepsilon$。 |
+| 数学结论 | $1/\varepsilon^2-1/e_0^2\le2L(t-t_0)$。 |
+| Lean 声明 | [`SafeAutonomyCBF.SampledData.Schedule.tolerance_time`](../ILeanSafeAutonomyCBF/SampledData/TrackingError.lean#L110) |
+| 适用限制 | 只给必要条件，未断言此后一定进入容差带。$L=0$ 时不能除以速率。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="sd-041"></a>
+
+### SD-041 · 闭合速度的绝对值上界
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Absolute closing speed bound |
+| 来源 | [第 4 章 P2-08](Chapter4Coverage.md#stopping-hold) · 式 (4.38) 的项目推广 |
+| 数学假设 | $t\in[a,d]$，$w$ 的区间内导数为 $A$，全段满足 $\lvert A\rvert\le C$。 |
+| 数学结论 | $\lvert w(t)\rvert\le\lvert w(a)\rvert+C(t-a)$。 |
+| Lean 声明 | [`SafeAutonomyCBF.SampledData.closing_speed_bound`](../ILeanSafeAutonomyCBF/SampledData/StoppingMargin.lean#L38) |
+| 适用限制 | 允许追近和远离相互切换。该界本身不约束净间距。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="sd-042"></a>
+
+### SD-042 · 单侧加速度界下的净间距下界
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Lower gap bound with one-sided acceleration control |
+| 来源 | [第 4 章 P2-08](Chapter4Coverage.md#stopping-hold) · 式 (4.38) 的项目推广 |
+| 数学假设 | 在 $[a,d]$ 上，$w$ 和 $b$ 的区间内导数分别为 $A$ 和 $-w$，$t\in[a,d]$，全段满足 $A\le C$。 |
+| 数学结论 | $b(t)\ge b(a)-w(a)(t-a)-C(t-a)^2/2$。 |
+| Lean 声明 | [`SafeAutonomyCBF.SampledData.gap_lower_of_accel_bound`](../ILeanSafeAutonomyCBF/SampledData/StoppingMargin.lean#L51) |
+| 适用限制 | 初始闭合速度带符号。单侧界足以控制间距损失，不能据此控制速度平方。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="sd-043"></a>
+
+### SD-043 · 加速度有界时的整段制动距离保证
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Stopping margin under bounded acceleration |
+| 来源 | [第 4 章 P2-08](Chapter4Coverage.md#stopping-hold) · 式 (4.38) 的项目推广 |
+| 数学假设 | 在 $[a,d]$ 上，$w$ 和 $b$ 的区间内导数分别为 $A$ 和 $-w$，$t\in[a,d]$，$D>0$，$C\ge0$，$\lvert A\rvert\le C$。令 $q=\lvert w(a)\rvert$，$h=d-a$，假设 $b(a)\ge qh+Ch^2/2+(q+Ch)^2/(2D)$。 |
+| 数学结论 | $b(t)-w(t)^2/(2D)\ge0$，包括右端点。 |
+| Lean 声明 | [`SafeAutonomyCBF.SampledData.stopping_safe_of_accel_bound`](../ILeanSafeAutonomyCBF/SampledData/StoppingMargin.lean#L71) |
+| 适用限制 | 必须验证整段加速度界。结论不含旧输入全程满足导数约束或后续无限步可行。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="sd-044"></a>
+
+### SD-044 · 初始闭合时全轨迹制动安全的充要条件
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Exact robust stopping margin for nonnegative initial closing speed |
+| 来源 | [第 4 章 P2-08](Chapter4Coverage.md#stopping-hold) · 式 (4.38) 的项目推广 |
+| 数学假设 | $a\le d$，$D>0$，$C\ge0$，$v\ge0$。令 $h=d-a$。对给定 $g$，考虑所有 $w(a)=v$、$b(a)=g$、区间内导数满足 $w'=A$、$b'=-w$、$\lvert A\rvert\le C$ 的标量轨迹。 |
+| 数学结论 | 所有这些轨迹在 $[a,d]$ 上均有 $b-w^2/(2D)\ge0$，当且仅当 $vh+Ch^2/2+(v+Ch)^2/(2D)\le g$。 |
+| Lean 声明 | [`SafeAutonomyCBF.SampledData.stopping_robust_iff`](../ILeanSafeAutonomyCBF/SampledData/StoppingMargin.lean#L93) |
+| 适用限制 | 必要性使用恒定加速度 $C$。固定车辆的可执行轨迹族可能更小，初始远离时绝对值条件也可能保守。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="ocp-026"></a>
+
+### OCP-026 · 共同常数平移保持最小点
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Common additive shifts preserve minimizers |
+| 来源 | [第 4 章 P2-09](Chapter4Coverage.md#acc-cost) · 第 4.3 节与式 (4.36) 的项目推广 |
+| 数学假设 | $x\in S$。对每个 $y\in S$ 均有 $F(y)+c=G(y)$，$c$ 相同。 |
+| 数学结论 | $x$ 最小化 $F$ 当且仅当它在同一 $S$ 上最小化 $G$。 |
+| Lean 声明 | [`SafeAutonomyCBF.OptimalControl.isMinOn_iff_of_shift`](../ILeanSafeAutonomyCBF/OptimalControl/CostShift.lean#L25) |
+| 适用限制 | 必须在共同可行集上核对平移。固定状态允许省去仅依赖状态的常数。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="ocp-027"></a>
+
+### OCP-027 · 两条轨迹各自平移后的积分比较
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Pairwise order after trajectory-dependent shifts |
+| 来源 | [第 4 章 P2-09](Chapter4Coverage.md#acc-cost) · 第 4.3 节与式 (4.36) 的项目推广 |
+| 数学假设 | $I(f)=\int_a^b f(t)\,dt$。$f,g,r,s$ 在该区间可积。 |
+| 数学结论 | $I(f-r)\le I(g-s)$ 当且仅当 $I(f)-I(g)\le I(r)-I(s)$。 |
+| Lean 声明 | [`SafeAutonomyCBF.OptimalControl.integral_sub_le_iff`](../ILeanSafeAutonomyCBF/OptimalControl/CostShift.lean#L32) |
+| 适用限制 | 比较前需要计入各条轨迹的平移量。仅有初值相同不足以抵消。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="ocp-028"></a>
+
+### OCP-028 · 平移量积分相等时的保序条件
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Order preservation for equal integrated offsets |
+| 来源 | [第 4 章 P2-09](Chapter4Coverage.md#acc-cost) · 第 4.3 节与式 (4.36) 的项目推广 |
+| 数学假设 | $I(f)=\int_a^b f(t)\,dt$。$f,g,r,s$ 区间可积，$I(r)=I(s)$。 |
+| 数学结论 | $I(f-r)\le I(g-s)$ 当且仅当 $I(f)\le I(g)$。 |
+| Lean 声明 | [`SafeAutonomyCBF.OptimalControl.integral_sub_le_iff_of_eq`](../ILeanSafeAutonomyCBF/OptimalControl/CostShift.lean#L41) |
+| 适用限制 | 允许两条平移函数逐时刻不同。等积分是保序的充分条件。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="ocp-029"></a>
+
+### OCP-029 · 候选轨迹最小化平移后积分的充要条件
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Exact minimizer criterion for shifted running costs |
+| 来源 | [第 4 章 P2-09](Chapter4Coverage.md#acc-cost) · 第 4.3 节与式 (4.36) 的项目推广 |
+| 数学假设 | $I(f)=\int_a^b f(t)\,dt$。$x\in S$，对每个 $y\in S$，$F_y,R_y$ 都区间可积。 |
+| 数学结论 | $x$ 最小化 $I(F_y-R_y)$ 当且仅当对所有 $y\in S$ 均有 $I(R_y)-I(R_x)\le I(F_y)-I(F_x)$。 |
+| Lean 声明 | [`SafeAutonomyCBF.OptimalControl.isMinOn_integral_sub_iff`](../ILeanSafeAutonomyCBF/OptimalControl/CostShift.lean#L50) |
+| 适用限制 | 针对给定候选和给定轨迹集合。未预设平移前该候选最优。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="ocp-030"></a>
+
+### OCP-030 · 沿各自轨迹的逐时刻支配推出积分最优
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Pointwise dominance along paths implies integral optimality |
+| 来源 | [第 4 章 P2-09](Chapter4Coverage.md#acc-cost) · 第 4.3 节与式 (4.36) 的项目推广 |
+| 数学假设 | $a\le b$，$x\in S$，每条可行轨迹的运行代价 $F_y$ 区间可积。对所有 $t\in[a,b]$ 和 $y\in S$ 有 $F_x(t)\le F_y(t)$。 |
+| 数学结论 | $x$ 在 $S$ 上最小化 $\int_a^b F_y(t)\,dt$。 |
+| Lean 声明 | [`SafeAutonomyCBF.OptimalControl.isMinOn_integral_of_pointwise`](../ILeanSafeAutonomyCBF/OptimalControl/CostShift.lean#L63) |
+| 适用限制 | 比较双方各自的状态与输入，单一状态上的 QP 最优性不能直接提供此前提。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="ocp-031"></a>
+
+### OCP-031 · 闭区间连续信号的平方可积性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Integrability of squared continuous effort |
+| 来源 | [第 4 章 P2-09](Chapter4Coverage.md#acc-cost) · 第 4.3 节与式 (4.36) 的项目推广 |
+| 数学假设 | $a\le b$，实值 $f$ 在 $[a,b]$ 上连续。 |
+| 数学结论 | $f^2$ 在该区间可积。 |
+| Lean 声明 | [`SafeAutonomyCBF.OptimalControl.sq_intervalIntegrable`](../ILeanSafeAutonomyCBF/OptimalControl/SquaredEffort.lean#L22) |
+| 适用限制 | 允许零时长。分段信号可先对单段使用。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="ocp-032"></a>
+
+### OCP-032 · 平方积分非负
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Nonnegative squared effort integral |
+| 来源 | [第 4 章 P2-09](Chapter4Coverage.md#acc-cost) · 第 4.3 节与式 (4.36) 的项目推广 |
+| 数学假设 | $a\le b$，$f$ 为实值函数。 |
+| 数学结论 | $0\le\int_a^b f(t)^2\,dt$。 |
+| Lean 声明 | [`SafeAutonomyCBF.OptimalControl.integral_sq_nonneg`](../ILeanSafeAutonomyCBF/OptimalControl/SquaredEffort.lean#L27) |
+| 适用限制 | Lean 中积分是全函数。将其用作实际代价时须另证可积性。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="ocp-033"></a>
+
+### OCP-033 · 连续信号平方积分为零的充要条件
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Vanishing squared effort for a continuous signal |
+| 来源 | [第 4 章 P2-09](Chapter4Coverage.md#acc-cost) · 第 4.3 节与式 (4.36) 的项目推广 |
+| 数学假设 | $a<b$，实值 $f$ 在 $[a,b]$ 上连续。 |
+| 数学结论 | $\int_a^b f(t)^2\,dt=0$ 当且仅当 $f$ 在整个闭区间上恒为零。 |
+| Lean 声明 | [`SafeAutonomyCBF.OptimalControl.integral_sq_eq_zero_iff`](../ILeanSafeAutonomyCBF/OptimalControl/SquaredEffort.lean#L32) |
+| 适用限制 | 正时长和连续性保证结论覆盖端点。一般可积信号只由零积分推出几乎处处为零。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="ocp-034"></a>
+
+### OCP-034 · 初值非零推出平方积分严格为正
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Strictly positive squared effort from a nonzero initial value |
+| 来源 | [第 4 章 P2-09](Chapter4Coverage.md#acc-cost) · 第 4.3 节与式 (4.36) 的项目推广 |
+| 数学假设 | $a<b$，实值 $f$ 在 $[a,b]$ 上连续且 $f(a)\ne0$。 |
+| 数学结论 | $0<\int_a^b f(t)^2\,dt$。 |
+| Lean 声明 | [`SafeAutonomyCBF.OptimalControl.integral_sq_pos_of_left`](../ILeanSafeAutonomyCBF/OptimalControl/SquaredEffort.lean#L49) |
+| 适用限制 | 初值非零为充分条件。仅在孤立点取非零值的非连续信号不能直接使用。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
 <a id="maintenance"></a>

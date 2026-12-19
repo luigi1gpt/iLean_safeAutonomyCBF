@@ -548,3 +548,28 @@ v0.4.0-dev	FEAS-111	add	SafeAutonomyCBF.OCP.CBFData.highPointwise_residual_iff	5
 v0.4.0-dev	FEAS-112	add	SafeAutonomyCBF.OCP.CBFData.highFeasible_residual_iff	5138328147568538189	直接残差轨迹的充要条件
 v0.4.0-dev	FEAS-113	add	SafeAutonomyCBF.OCP.CBFData.highFeasible_auxiliary_of_residual	10548334103751449454	同一轨迹由直接残差转为辅助行
 v0.4.0-dev	FEAS-114	add	SafeAutonomyCBF.OCP.CBFData.not_exists_highFeasible_of_initial	7330765078649630085	初始逐点冲突排除所有高阶可行轨迹
+v0.4.0-dev	CBF-014	add	SafeAutonomyCBF.ControlAffineSystem.IsCBFWith.restrict	11329079344159493361	全域 CBF 证书在状态域上的限制
+v0.4.0-dev	CBF-015	add	SafeAutonomyCBF.ControlAffineSystem.IsCBFWithOn.mono	11016491151376051972	受限 CBF 证书的缩域性质
+v0.4.0-dev	CBF-016	add	SafeAutonomyCBF.ControlAffineSystem.isCBFWithOn_univ_iff	4304788533493433377	全空间上的受限证书与原定义等价
+v0.4.0-dev	CBF-017	add	SafeAutonomyCBF.ControlAffineSystem.IsCBFWithOn.of_witness	9238037488807680392	用逐点合法输入构造受限 CBF 证书
+v0.4.0-dev	CBF-018	add	SafeAutonomyCBF.ControlAffineSystem.IsCBFWithOn.boundary_bound	6244231156375365746	受限证书在零水平集上的必要条件
+v0.4.0-dev	CBF-019	add	SafeAutonomyCBF.ControlAffineSystem.not_isCBF_of_boundary_bound	1541786833019301941	负的边界行上界排除所有全域 CBF 增益
+v0.4.0-dev	SD-035	add	SafeAutonomyCBF.SampledData.inv_sq_step	3601778226062334892	三次速率约束下单段误差的逆平方界
+v0.4.0-dev	SD-036	add	SafeAutonomyCBF.SampledData.error_of_inv_sq	6992446403031613029	从逆平方上界恢复正误差下界
+v0.4.0-dev	SD-037	add	SafeAutonomyCBF.SampledData.Schedule.inv_sq_prefix	4405338824863892217	有限采样前缀上的误差正性与逆平方累加
+v0.4.0-dev	SD-038	add	SafeAutonomyCBF.SampledData.Schedule.error_prefix	8711462173799043874	闭前缀内任意时刻的跟踪误差下界
+v0.4.0-dev	SD-039	add	SafeAutonomyCBF.SampledData.Schedule.error_horizon	13719877752586605138	有限闭时间区间的统一误差下界
+v0.4.0-dev	SD-040	add	SafeAutonomyCBF.SampledData.Schedule.tolerance_time	14751300801601709411	进入跟踪误差容差带的必要时间
+v0.4.0-dev	SD-041	add	SafeAutonomyCBF.SampledData.closing_speed_bound	18291104949950476308	闭合速度的绝对值上界
+v0.4.0-dev	SD-042	add	SafeAutonomyCBF.SampledData.gap_lower_of_accel_bound	6784274728854052320	单侧加速度界下的净间距下界
+v0.4.0-dev	SD-043	add	SafeAutonomyCBF.SampledData.stopping_safe_of_accel_bound	3381008462348777753	加速度有界时的整段制动距离保证
+v0.4.0-dev	SD-044	add	SafeAutonomyCBF.SampledData.stopping_robust_iff	1067808472207552802	初始闭合时全轨迹制动安全的充要条件
+v0.4.0-dev	OCP-026	add	SafeAutonomyCBF.OptimalControl.isMinOn_iff_of_shift	8625520589650211670	共同常数平移保持最小点
+v0.4.0-dev	OCP-027	add	SafeAutonomyCBF.OptimalControl.integral_sub_le_iff	10004745817321989532	两条轨迹各自平移后的积分比较
+v0.4.0-dev	OCP-028	add	SafeAutonomyCBF.OptimalControl.integral_sub_le_iff_of_eq	12732636944006438438	平移量积分相等时的保序条件
+v0.4.0-dev	OCP-029	add	SafeAutonomyCBF.OptimalControl.isMinOn_integral_sub_iff	6382844531376357340	候选轨迹最小化平移后积分的充要条件
+v0.4.0-dev	OCP-030	add	SafeAutonomyCBF.OptimalControl.isMinOn_integral_of_pointwise	12799743808783773789	沿各自轨迹的逐时刻支配推出积分最优
+v0.4.0-dev	OCP-031	add	SafeAutonomyCBF.OptimalControl.sq_intervalIntegrable	17285980307650536795	闭区间连续信号的平方可积性
+v0.4.0-dev	OCP-032	add	SafeAutonomyCBF.OptimalControl.integral_sq_nonneg	17619053001465225443	平方积分非负
+v0.4.0-dev	OCP-033	add	SafeAutonomyCBF.OptimalControl.integral_sq_eq_zero_iff	3665465241492098798	连续信号平方积分为零的充要条件
+v0.4.0-dev	OCP-034	add	SafeAutonomyCBF.OptimalControl.integral_sq_pos_of_left	18149537203119663272	初值非零推出平方积分严格为正
