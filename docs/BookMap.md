@@ -10,7 +10,7 @@
 
 ## 第 2 章的基础库补充
 
-第 2 章路线 1–7 的 19 项验收已完成，原审查的 15 项整改均已验收，并已通过[最终复审](Chapter2Remediation.md#final-review)。第 2 章核心成果已随 [`v0.2.0`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/releases/tag/v0.2.0) 发布。[`v0.3.0`](Release.md#v0-3-0) 收录了[第 3 章的七项验收](#step-8)，包括定义 3.1–3.5、定理 3.1–3.3 的条件版及对应反例、第 3.3 节 ACC、第 3.4 节积分型高阶控制障碍函数和第 3.5 节的逐点优化、采样与机器人案例。逐式范围与尚缺的证明分别见[第 2 章](Chapter2Coverage.md#decisions)及[第 3 章](Chapter3Coverage.md#decisions)覆盖表。下列补充结果不另计路线项，具体条件与反例见[数学假设清单](Assumptions.md)。
+第 2 章路线 1–7 的 19 项验收已完成，原审查的 15 项整改均已验收，并已通过[最终复审](Chapter2Remediation.md#final-review)。第 2 章核心成果已随 [`v0.2.0`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/releases/tag/v0.2.0) 发布。[`v0.3.0`](Release.md#v0-3-0) 收录了[第 3 章的七项验收](#step-8)，包括定义 3.1–3.5、定理 3.1–3.3 的条件版及对应反例、第 3.3 节 ACC、第 3.4 节积分型高阶控制障碍函数和第 3.5 节的逐点优化、采样与机器人案例。[`v0.4.0`](Release.md#v0-4-0) 收录[第 4 章的三项验收](#step-9)，涵盖罚权、可行性保证和 ACC 案例。逐式范围与证明边界见[第 2 章](Chapter2Coverage.md#decisions)、[第 3 章](Chapter3Coverage.md#decisions)及[第 4 章](Chapter4Coverage.md)覆盖表。下列补充结果不另计路线项，具体条件与反例见[数学假设清单](Assumptions.md)。
 
 * [组合示例](../Examples/SafeAndConvergent.lean)在同一解上证明安全与收敛。[单积分器](../Examples/SingleIntegrator.lean)给出具体系统，[第 2 章测试](../Tests/Chapter2.lean)核对两者的组合。
 * [式 (2.6) 的正则边界判据](../ILeanSafeAutonomyCBF/Invariance/Nagumo.lean)分别给出[自治场](TheoremIndex.md#inv-016)和[时变场](TheoremIndex.md#inv-015)的充要条件。[调用测试](../Tests/Nagumo.lean)与[反例二十、二十一](Assumptions.md#nagumo)检验正则性、可解性和起始时刻。
@@ -227,7 +227,7 @@
 
 **例 4.4 已完成。** [式 (4.28)–(4.35)](Chapter4Coverage.md#acc-example44)区分精确裕度、保守下界、归一化残差和速度条件。已证明[联合可行判据](TheoremIndex.md#feas-056)及[局部安全制动解存在性](../Examples/ACCComparison.lean#L192)，并用[反例 66 与两条正例](Assumptions.md#acc-candidate-66)检验充分性、必要性和控制器量词。
 
-**第 4 章路线完成 3/3 项。** 本轮覆盖至式 (4.38) 及第 52 页讨论。图 4.5–4.8 的检验区分最优采样执行、条件性推论与自选状态，未复现原书数值轨迹。[第 4 章初审整改](Chapter4Remediation.md)独立计数 15/15。[最终复审报告](第4章_最终复审与版本发布条件核查_6f3184f.pdf)以 `6f3184f` 为基线，[复审修订](Chapter4Remediation.md#final-review)已纳入 [v0.4.0 发布准备](Release.md#candidate-v0-4-0)。[P1-01](Chapter4Coverage.md#classical-candidate) 已补充定义 4.3 的经典导数条件并验证[反例 69](Assumptions.md#candidate-kink-69)。 [P1-02](Chapter4Coverage.md#realized-input) 已验证共同输入和整段可行解之间的区别及[反例 70](Assumptions.md#candidate-escape-70)。 [P1-03](Chapter4Coverage.md#optimal-holds) 已从表中初态证明五组增益的逐次最优执行存在、递归可行及采样间安全，并用[反例 71](Assumptions.md#hold-conservative-71)检验保守检查的必要性。[三项 P1 已联合验收](Chapter4Remediation.md#p1)。
+**第 4 章路线完成 3/3 项。** 本轮覆盖至式 (4.38) 及第 52 页讨论。图 4.5–4.8 的检验区分最优采样执行、条件性推论与自选状态，未复现原书数值轨迹。[第 4 章初审整改](Chapter4Remediation.md)独立计数 15/15。[最终复审报告](第4章_最终复审与版本发布条件核查_6f3184f.pdf)以 `6f3184f` 为基线，[复审修订](Chapter4Remediation.md#final-review)已随 [v0.4.0](Release.md#v0-4-0) 发布。[P1-01](Chapter4Coverage.md#classical-candidate) 已补充定义 4.3 的经典导数条件并验证[反例 69](Assumptions.md#candidate-kink-69)。 [P1-02](Chapter4Coverage.md#realized-input) 已验证共同输入和整段可行解之间的区别及[反例 70](Assumptions.md#candidate-escape-70)。 [P1-03](Chapter4Coverage.md#optimal-holds) 已从表中初态证明五组增益的逐次最优执行存在、递归可行及采样间安全，并用[反例 71](Assumptions.md#hold-conservative-71)检验保守检查的必要性。[三项 P1 已联合验收](Chapter4Remediation.md#p1)。
 
 **[P2-01](Chapter4Remediation.md#p2-01) 已联合验收。** [定义 4.3 的域条件](Chapter4Coverage.md#candidate-domain)补充空域检验、非空域上的表示替换、式 (4.16) 的行相等判据和定理 4.3 的证书转移。验证[反例 65 的限制版本](Assumptions.md#restricted-65)及[反例 72](Assumptions.md#candidate-extension-72)。本次沿用路线第 9 项，未新增全书路线条目。
 

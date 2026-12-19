@@ -1,10 +1,8 @@
 # 版本记录
 
-## 未发布
-
-下方日期为候选版本整理日期。正式标签和发布状态以 [GitHub Releases](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/releases) 为准。
-
 ## v0.4.0 · 2026-12-19
+
+[GitHub Release](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/releases/tag/v0.4.0) · [发布提交 `2027c3f`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/2027c3f10c8523db4437c9fc71184c00d9484672) · [发布验证记录](docs/Release.md#v0-4-0)
 
 第 4 章研究输入受限时的可行性保证。相对 `v0.3.0`，主库专题模块从 81 个增至 116 个，公开定理与引理从 382 条增至 579 条，编号反例从 57 个增至 81 个。保留原有接口与编号历史，Lean 和 Mathlib 继续固定为 `v4.37.0-rc2`。
 
@@ -12,7 +10,7 @@
 - [第 4.2 节](docs/Chapter4Coverage.md#first-order)区分逐点共同输入、沿解保持与整段解存在，覆盖经典候选、变号下界、[高阶末行](docs/Chapter4Coverage.md#high-order)和切换端点。
 - [第 4.3 节](docs/Chapter4Coverage.md#acc-case)在修正的物理力界下，对表 4.1 的指定初态、周期和增益范围证明最优采样执行存在、递归可行与采样间安全。分别检验目标触达、制动距离和积分代价。
 - [最终复审报告](docs/第4章_最终复审与版本发布条件核查_6f3184f.pdf)核对 15 项初审整改、反例 58–81 和工程验收。[复审修订](docs/Chapter4Remediation.md#final-review)统一进度，澄清导数和截短末段，增加定理来源与回链同时缺失的检测。
-- [下游复用](docs/LibraryUsage.md#public-dependency)可按已公开的复审提交核验第 4 章接口。候选状态与预检条件见[版本说明](docs/Release.md#candidate-v0-4-0)。
+- [独立下游](docs/LibraryUsage.md#public-dependency)通过 `v0.4.0` 标签解析至 `2027c3f10c8523db4437c9fc71184c00d9484672`。已从总入口核查 579 条公开声明及公理依赖，编译并重放 16 个下游模块。
 
 ### 第 4 章 P3-03 与三项 P3 联合验收
 
