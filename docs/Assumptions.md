@@ -8,7 +8,7 @@
 
 [例 4.4 · 含阻力的 ACC](Chapter4Coverage.md#acc-example44) · [反例 66 · 速度上界与控制选择](#acc-candidate-66) · [反例 77 · 边界无解](#acc-boundary-77) · [反例 78 · 精确裕度的一阶退化](#acc-degree-78)
 
-[第 4.3 节 · 逐点与采样](Chapter4Coverage.md#acc-case) · [反例 67 · 输入下界符号](#acc-matrix-67) · [反例 68 · 采样最优与后继不可行](#acc-hold-68) · [反例 71 · 保守检查的必要性](#hold-conservative-71) · [反例 79 · 最优采样与目标触达](#optimal-target-79) · [反例 80 · 制动距离与后继无解](#stopping-hold-80) · [反例 81 · QP 与纯积分最优性](#acc-cost-81)
+[第 4.3 节 · 逐点与采样](Chapter4Coverage.md#acc-case) · [图 4.8 与力界误判](#acc-unit-checks) · [反例 67 · 输入下界符号](#acc-matrix-67) · [反例 68 · 采样最优与后继不可行](#acc-hold-68) · [反例 71 · 保守检查的必要性](#hold-conservative-71) · [反例 79 · 最优采样与目标触达](#optimal-target-79) · [反例 80 · 制动距离与后继无解](#stopping-hold-80) · [反例 81 · QP 与纯积分最优性](#acc-cost-81)
 
 [返回项目首页](../README.md) · [定理索引](TheoremIndex.md) · [按原书查进度](BookMap.md) · [第 3 章覆盖表](Chapter3Coverage.md) · [调用示例](LibraryUsage.md) · [定理入库标准](TheoremAdmission.md)
 
@@ -1719,7 +1719,7 @@ $$
 
 [完整定义](../ILeanSafeAutonomyCBF/HOCBF/Integral.lean#L132)在给定通道分组及状态、输入类型下对阶数、增广系统与增益取存在量词，检查原方向、最大阶、阶差与重构。[固定证书](../ILeanSafeAutonomyCBF/HOCBF/Integral.lean#L66)保留具体的辅助系统和增益，直接验证增广主链与所有边界链。项目的全局证书沿用定义 3.3 的全空间正则性、正相对阶和递推输入行条件。角度或距离奇点需另做区域或沿解论证。
 
-[式 (3.17)–(3.18)](../ILeanSafeAutonomyCBF/HOCBF/AuxiliaryBounds.lean#L37)对每个辅助通道分别构造下界和上界两条链。[辅助允许集](../ILeanSafeAutonomyCBF/HOCBF/AuxiliaryBounds.lean#L50)要求同一个辅助控制属于辅助系统 $A$ 的输入域，并同时通过全部末级不等式。对单积分器 $\dot z=\nu$，若原界为 $[l,h]$、两侧均用单位增益，则 $U_a(z)=A.\mathrm{inputs}\cap[l-z,h-z]$。项目示例取[全实数输入域](../Examples/SingleIntegrator.lean#L29)，因此[辅助允许区间](../Examples/IntegralBounds.lean#L96)恰为 $[l-z,h-z]$。
+[式 (3.17)–(3.18)](../ILeanSafeAutonomyCBF/HOCBF/AuxiliaryBounds.lean#L37)对每个辅助通道分别构造下界和上界两条链。[辅助允许集](../ILeanSafeAutonomyCBF/HOCBF/AuxiliaryBounds.lean#L50)要求同一个辅助控制属于辅助系统 $A$ 的输入域，并同时通过全部末级不等式。对单积分器 $\dot z=\nu$，若原界为 $[l,h]$、两侧均用单位增益，则 $U_a(z)=A.\mathrm{inputs}\cap[l-z,h-z]$。项目示例取[全实数输入域](../Examples/SingleIntegrator.lean#L26)，因此[辅助允许区间](../Examples/IntegralBounds.lean#L96)恰为 $[l-z,h-z]$。
 
 [式 (3.19) 的量词对照](Chapter3Coverage.md#quantifiers)区分证书、决策与原解投影。式 (3.19) 在每个主交集点对 $U_n\times U_a(z)$ 取扩展实数上确界。空集上确界为负无穷。实际联合选择能推出这个条件，反向在[当前域紧](TheoremIndex.md#ihocbf-008)时可取到最大值。仅凭上确界非负不能把任意控制代入安全定理。逐点选择也不产生反馈正则性、闭环解存在性或全局完备性。关于上确界不取到的一般风险，参见[反例三十八](../Tests/Counterexamples/Unattained.lean#L174)。
 
@@ -2403,11 +2403,15 @@ $$
 | 要证明的结论 | 不能省略的检查 |
 | --- | --- |
 | 当前状态无冲突 | 定义 4.2 的[共同输入](../Tests/ConflictFree.lean#L19)可以随状态变化，但必须同时满足各行。引理 4.1 对单条仿射行保留可行性，放宽后找到的[具体输入可能越出原盒](../Tests/ConflictFree.lean#L38)。 |
-| 下一步仍可行 | [定义 4.1](../ILeanSafeAutonomyCBF/Feasibility/Recursive.lean#L23)明确给出允许的后继关系。合格状态须有后继，每个允许的后继都要可行。[多步迭代](../ILeanSafeAutonomyCBF/Feasibility/Recursive.lean#L41)还要保持状态域和辅助函数非负条件。 |
+| 下一步仍可行 | [定义 4.1](../ILeanSafeAutonomyCBF/Feasibility/Recursive.lean#L23)明确给出允许的后继关系。对于[有限时域](Chapter4Coverage.md#finite-horizon)，仅在下一输入段仍有正时长时检查该转移。合格状态须有后继，每个允许的后继都要可行。[多步迭代](../ILeanSafeAutonomyCBF/Feasibility/Recursive.lean#L41)还要保持状态域和辅助函数非负条件。 |
 | 沿解保持原行可行 | 定理 4.2 的[连续时间版本](../ILeanSafeAutonomyCBF/Feasibility/Invariant.lean#L67)要求在闭区间内有留在指定域的解、初始可行、固定极值输入、$C^1$ 裕度、负半轴保号的增益延拓及全程成立的式 (4.13)。它保证各时刻存在合法的原安全行输入，实际控制是否属于该集合仍须检查。 |
 | 存在全时域 OCP-CBF 轨迹 | [一组充分条件](../ILeanSafeAutonomyCBF/Synthesis/FeasibilityQP.lean#L123)为辅助函数持有 CBF 证书、初值合格、局部 Lipschitz 反馈在辅助安全集上始终满足两行和输入界、闭环前向完备。 |
 
-**两个执行层面的检验。** [采样保持](../Tests/FeasibilityStep.lean#L155)中，当前唯一最优输入满足辅助行，但保持两秒后下一步 QP 不可行。[连续反馈](../Tests/FeasibilityQP.lean#L170)中，原行与辅助行始终有共同输入，但实际执行的辅助行控制器仍可能违反原行。前者补充第 2 章采样案例，后者复用下方反例 61 的模型。
+**采样保持与时间边界。** [原两秒算例](../Tests/FeasibilityStep.lean#L155)在首段保持唯一最优输入 $-1$，$x(t)=1-t$。在 $t=2=T$ 评价 QP 已无解，原无时钟后继条件被否定，但时域内没有第二段。保留全部点态数据，将总时域延长到 4 秒，[同一后继失效](../Tests/FeasibilityHorizon.lean#L134)发生在必须重新求解的内部时刻 $0<2<4$。两例均只在采样点检验辅助行，旧输入在任何正时刻都违反该行。重新选输入的 QP 在首段上[可行当且仅当 $t\le1$](../Tests/FeasibilityHorizon.lean#L73)。
+
+[`HasNextSolve`](../ILeanSafeAutonomyCBF/Feasibility/FiniteHorizon.lean#L25) 的下一时刻严格小于 $T$。无后继求解义务不保证终点可行、终端安全或采样间安全。原例与扩展共同说明同一采样机制，沿用原登记，不另增反例编号。详见[定义 4.1 的时间量词](Chapter4Coverage.md#finite-horizon)。
+
+**连续反馈的对照。** [反例 61 的模型](../Tests/FeasibilityQP.lean#L170)中，原行与辅助行始终有共同输入，但实际执行的辅助行控制器仍可能违反原行。
 
 <a id="units-60"></a>
 
@@ -2592,6 +2596,23 @@ $$
 
 ## 第 4.3 节 · 物理可行性与递归可行性
 
+<a id="acc-unit-checks"></a>
+
+### 混用归一化尺度或忽略阻力的四种误判
+
+下面的反例逐一否定错误的力界判据。它们只检查给定力能否通过执行器限幅。与[反例 60](#units-60)的力界和安全行求交、[反例 67](#acc-matrix-67)的印刷符号分别核对。表 4.1 取 $M=1650$、$g=9.81$、$c_a=c_d=0.4$，物理力区间为 $[-6474.6,6474.6]$ N。
+
+| 被误用的判据 | 输入 $u$（N） | 错误判断与物理结果 |
+|---|---:|---|
+| 将 $u/M$ 与 $\pm0.4$ 比较 | [1650](../Tests/ACCUnitMismatch.lean#L18) | $u/M=1$，错误判据拒绝了合法力。 |
+| 将 $u/(Mg)$ 与 $\pm3.924$ 比较 | [16186.5](../Tests/ACCUnitMismatch.lean#L26) | $u/(Mg)=1$，错误判据放过了超限力。 |
+| 将 $a(6,u)$ 与 $\pm3.924$ 比较 | [$-6474.6$](../Tests/ACCUnitMismatch.lean#L37) | $a=-65137/16500<-3.924$，错误判据拒绝了合法制动力。 |
+| 仍将 $a(6,u)$ 与 $\pm3.924$ 比较 | [6513.7](../Tests/ACCUnitMismatch.lean#L47) | $a=3.924$，错误判据允许驱动力超过上界 $39.1$ N。 |
+
+**修正与正例。** 对 $u/M$ 用 $\pm3.924$ m/s²，对 $u/(Mg)$ 用 $\pm0.4$。用实际加速度判别时，两端都要减去 $F_r(v)/M$。在 $v=6$ m/s 时，[零力与阻力补偿力](../Tests/ACCUnitMismatch.lean#L57)都合法，前者产生 $-391/16500$ m/s² 的加速度，后者取 $39.1$ N 恰好令加速度为零。
+
+这些算例服务于[图 4.8 单位核查](Chapter4Coverage.md#acc-units)，不另设全库反例编号。它们没有把任何一种错误判据归于原书程序。
+
 <a id="acc-matrix-67"></a>
 
 ### 反例 67 · 印刷矩阵允许超过制动能力的力
@@ -2668,7 +2689,7 @@ $$
 \dot x=-u,\qquad \dot y=64(x-1/4)_+(1-u)y^2.
 $$
 
-[系统](../Tests/Counterexamples/CandidateEscapeModel.lean#L38)的漂移和输入系数局部 Lipschitz。令 $X=\{x\ge0\}$，$b=x$，$\alpha=\alpha_u=\mathrm{id}$，$\alpha_f(s)=2s$。固定最大化输入 $-1$。原障碍和辅助障碍[均有 CBF 证书](../Tests/Counterexamples/CandidateEscapeModel.lean#L114)，且 [`CandidateConditions`](../Tests/Counterexamples/CandidateEscapeModel.lean#L135) 与 [P1-01 经典候选证书](../Tests/Counterexamples/CandidateEscapeModel.lean#L150)成立。
+[系统](../Tests/Counterexamples/CandidateEscapeModel.lean#L38)的漂移和输入系数局部 Lipschitz。令 $X=\{x\ge0\}$，$b=x$，$\alpha=\alpha_u=\mathrm{id}$，$\alpha_f(s)=2s$。固定最大化输入 $-1$。原障碍和辅助障碍[均有 CBF 证书](../Tests/Counterexamples/CandidateEscapeModel.lean#L114)，且 [`CandidateConditions` 的证明](../Tests/Counterexamples/CandidateEscapeModel.lean#L135) 与 [P1-01 经典候选证书](../Tests/Counterexamples/CandidateEscapeModel.lean#L150)成立。
 
 | 函数 | 对应约束行 | 在 $X$ 取 $u=0$ |
 | --- | --- | --- |

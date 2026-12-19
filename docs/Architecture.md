@@ -2,7 +2,7 @@
 
 [查看当前进度](../README.md#形式化路线) · [按原书逐项验收](BookMap.md) · [数学假设与反例](Assumptions.md)　本文的七个阶段按数学依赖划分。路线表按原书编号列出研究任务，每项注明所属的架构阶段。
 
-**当前进度 · 第 4 章初审整改**　稳定基线为 [v0.3.0](Release.md#v0-3-0)，报告检查点为 `836dd73`。[路线 9](BookMap.md#step-9)完成 3/3 项，[审查整改](Chapter4Remediation.md)完成 12/15 项。[P1-01](Chapter4Coverage.md#classical-candidate) 在原有三个模块内新增经典候选证书及四条公开定理。[P1-02](Chapter4Coverage.md#realized-input) 在 `Synthesis.DirectResidual`、`Synthesis.FeasibilityQP` 中加入增广问题整段可行性和四条公开定理。[P1-03](Chapter4Coverage.md#optimal-holds) 在 `SampledData.IntervalSafety` 中补充由逐段解构造完整执行的公开定理。[P2-01](Chapter4Coverage.md#candidate-domain) 新增一个专题模块和 15 条公开结果。[P2-02](Chapter4Coverage.md#lower-bound) 新增一个专题模块和 9 条公开结果。[P2-03](Chapter4Coverage.md#certified-hold) 新增三个专题模块和 12 条公开结果。[P2-04](Chapter4Coverage.md#hold-endpoint) 新增三个专题模块和 11 条公开结果。[P2-05](Chapter4Coverage.md#direct-residual) 新增一个专题模块和 10 条公开结果。[P2-06](Chapter4Coverage.md#acc-certificate) 新增一个专题模块和 6 条公开结果。[P2-07](Chapter4Coverage.md#optimal-target) 新增一个专题模块和 6 条公开结果。[P2-08](Chapter4Coverage.md#stopping-hold) 新增一个专题模块和 4 条公开结果。[P2-09](Chapter4Coverage.md#acc-cost) 新增两个专题模块和 9 条公开结果。主库共 [115 个专题模块](#migration)、182 条项目内直接依赖、[574 条公开定理与引理](TheoremIndex.md)。[反例清单](Assumptions.md)共 81 项。[附录](#modules)另列 22 个规划模块。
+**当前进度 · 第 4 章初审整改**　稳定基线为 [v0.3.0](Release.md#v0-3-0)，报告检查点为 `836dd73`。[路线 9](BookMap.md#step-9)完成 3/3 项，[审查整改](Chapter4Remediation.md)完成 15/15 项。[P1-01](Chapter4Coverage.md#classical-candidate) 在原有三个模块内新增经典候选证书及四条公开定理。[P1-02](Chapter4Coverage.md#realized-input) 在 `Synthesis.DirectResidual`、`Synthesis.FeasibilityQP` 中加入增广问题整段可行性和四条公开定理。[P1-03](Chapter4Coverage.md#optimal-holds) 在 `SampledData.IntervalSafety` 中补充由逐段解构造完整执行的公开定理。[P2-01](Chapter4Coverage.md#candidate-domain) 新增一个专题模块和 15 条公开结果。[P2-02](Chapter4Coverage.md#lower-bound) 新增一个专题模块和 9 条公开结果。[P2-03](Chapter4Coverage.md#certified-hold) 新增三个专题模块和 12 条公开结果。[P2-04](Chapter4Coverage.md#hold-endpoint) 新增三个专题模块和 11 条公开结果。[P2-05](Chapter4Coverage.md#direct-residual) 新增一个专题模块和 10 条公开结果。[P2-06](Chapter4Coverage.md#acc-certificate) 新增一个专题模块和 6 条公开结果。[P2-07](Chapter4Coverage.md#optimal-target) 新增一个专题模块和 6 条公开结果。[P2-08](Chapter4Coverage.md#stopping-hold) 新增一个专题模块和 4 条公开结果。[P2-09](Chapter4Coverage.md#acc-cost) 新增两个专题模块和 9 条公开结果。[P3-01](Chapter4Coverage.md#finite-horizon) 新增一个专题模块和 5 条公开结果。[P3-02](Chapter4Coverage.md#acc-units) 在车辆案例层增加一个示例模块和两个测试模块。[P3-03](Chapter4Remediation.md#p3-03) 接入来源回链、声明位置与实际依赖检查。主库共 [116 个专题模块](#migration)、184 条项目内直接依赖、[579 条公开定理与引理](TheoremIndex.md)。[反例清单](Assumptions.md)共 81 项。[附录](#modules)另列 22 个规划模块。
 
 **[v0.3.0](Release.md#v0-3-0) · 2026-12-18**　[路线 8](BookMap.md#step-8)已完成 7/7 项，覆盖[定义 3.1 · 相对阶](#relative-degree)、[定义 3.2 · HOBF](#hobf)、[定义 3.3 · HOCBF](#hocbf)、[第 3.3 节 ACC](#acc)、[定义 3.4–3.5 · 分通道相对阶和 iHOCBF](#ihocbf)与[第 3.5 节 · 高阶 QP、采样间安全和机器人案例](#hocbf-qp)。定理 3.1–3.3 均有条件证明。第 3.5 节新增 3 个专题模块、33 条公开定理与引理。[P1-02](Chapter3Remediation.md#p1-02) 为定义 3.5 增加[直达通道保留条件](#direct-channels)及 7 条公开定理。[P1-03](Chapter3Remediation.md#p1-03) 补充[二阶直达系数](#direct-coefficient)的 9 条公开定理。[P2-01](Chapter3Remediation.md#p2-01) 增补[有限段保持、解延拓与安全解存在性](#continuation)的 14 条公开定理。[P2-02](Chapter3Remediation.md#p2-02) 在[定理 3.2 的沿解条件](#book-inputs-from)中新增一个定义和两条公开定理。[P2-03](Chapter3Remediation.md#p2-03-evidence) 用两个模块、13 条公开定理区分[物理输入与完整辅助状态有界](#auxiliary-boundedness)。[P2-04](Chapter3Remediation.md#p2-04) 新增 3 个模块、11 条公开定理，处理[正阶输出提取与时间覆盖下的执行投影](#covered-projection)。[P2-05](Chapter3Remediation.md#p2-05) 为[标量区间投影与采样对照](#scalar-projection)新增 1 个模块、2 条公开定理。[P2-06](Chapter3Remediation.md#p2-06-evidence) 的[机器人保持段验证](#robot-effort-55)限定在测试层。[P2-07](Chapter3Remediation.md#p2-07-evidence) 的[对称性与目标不可达性](#robot-symmetry)由示例和测试承载。[P2-08](Chapter3Remediation.md#p2-08-evidence) 在案例层补充[ACC 正速度域](#acc-speed)。[P2-09](Chapter3Remediation.md#p2-09-evidence) 在库内与下游[独立调用三条定理](#integral-witnesses)。[P2-10](Chapter3Remediation.md#p2-10-evidence) 新增[初值增益与严格保持](#strict-initial)两个模块和 11 条公开定理。[P3-02](Chapter3Remediation.md#p3-02-evidence) 在原有模块中补充[方向族与最大元见证](#channel-family)的 4 条公开定理。该标签包含 81 个专题模块、125 条项目内直接依赖和 382 条公开定理与引理。
 
@@ -426,7 +426,7 @@ $$
 | --- | --- |
 | [`Examples.ACCSpeedFeasibility`](../Examples/ACCSpeedFeasibility.lean) | 复用 `ACCFeasibility`。`SpeedRow` 将下端点提高至 $\max(\ell,-\kappa v)$。支持任意一族上界，以及线性、二次或两种车距行的精确输入区间。 |
 | [`Examples.ACCSpeed`](../Examples/ACCSpeed.lean) | 复用速度约束、`Foundations.RelaxedBound` 与 `Invariance.Interval`。通过 $-v$ 的指数比较得到有限段和半轴严格正性，对全状态反馈给出开集前向不变性。 |
-| [`Tests.Counterexamples.ACCSpeed`](../Tests/Counterexamples/ACCSpeed.lean#L142) | 仅依赖原有 ACC 可行性模块和 Mathlib。独立证明[反例 56](Assumptions.md#acc-speed-56)，不预设新增速度约束。 |
+| [模块 `Tests.Counterexamples.ACCSpeed`](../Tests/Counterexamples/ACCSpeed.lean#L142) | 仅依赖原有 ACC 可行性模块和 Mathlib。独立证明[反例 56](Assumptions.md#acc-speed-56)，不预设新增速度约束。 |
 | [`Tests.ACCSpeed`](../Tests/ACCSpeed.lean) | 汇合新接口、原有轨迹和制动反例，检验沿解正性、联合可行性与停车前失效的精确时刻范围。 |
 
 <a id="ihocbf"></a>
@@ -515,12 +515,12 @@ $$
 
 <a id="integral-witnesses"></a>
 
-**紧域与兼容提升的调用测试（P2-09）。** 原混合系统允许任意直达输入，其决策域不紧。[`Examples.CompactIntegral`](../Examples/CompactIntegral.lean#L39) 复用 `Examples.IntegralBounds` 的双侧辅助链，另取有界直达输入并修改漂移，得到当前紧域和对全部原安全初值解有效的提升。两个模型分别保留，见[假设和计算](Assumptions.md#integral-witnesses)。
+**紧域与兼容提升的调用测试（P2-09）。** 原混合系统允许任意直达输入，其决策域不紧。[模块 `Examples.CompactIntegral`](../Examples/CompactIntegral.lean#L39) 复用 `Examples.IntegralBounds` 的双侧辅助链，另取有界直达输入并修改漂移，得到当前紧域和对全部原安全初值解有效的提升。两个模型分别保留，见[假设和计算](Assumptions.md#integral-witnesses)。
 
 | 入口 | 使用边界 |
 | --- | --- |
-| [`Tests.CompactIntegral`](../Tests/CompactIntegral.lean#L45) | 通过示例证书验证最大点、辅助初值限制，并对任意安全初值给出显式全局解。 |
-| [`Tests.HeldEquations`](../Tests/HeldEquations.lean#L28) | 复用 `Tests.HeldSafety` 和 `Tests.HeldProjection` 的执行及状态拼接，直接验证 HSD-008 和切换点的左右导数。 |
+| [模块 `Tests.CompactIntegral`](../Tests/CompactIntegral.lean#L45) | 通过示例证书验证最大点、辅助初值限制，并对任意安全初值给出显式全局解。 |
+| [模块 `Tests.HeldEquations`](../Tests/HeldEquations.lean#L28) | 复用 `Tests.HeldSafety` 和 `Tests.HeldProjection` 的执行及状态拼接，直接验证 HSD-008 和切换点的左右导数。 |
 | [`IntegralDemo.Model`](../integration/Downstream/IntegralDemo/Model.lean) 与 [`IntegralDemo.Held`](../integration/Downstream/IntegralDemo/Held.lean) | 独立 Lake 工程仅通过主库总入口取得项目接口，重新构造标量系统。`Held` 依赖下游的 `Model`。两者都不引用上游示例或测试模块。 |
 | [`IntegralDemo.Margins`](../integration/Downstream/IntegralDemo/Margins.lean) | [P3-01](Chapter3Remediation.md#p3-01-evidence) 复用下游 `Held` 的轨迹及 `Model` 的辅助行公式。以主库公开接口分别验证 HSD-007、HSD-010 的直接返回值，以及由 HSD-002 和输入约束得到的逐段决策条件。 |
 | [`IntegralDemo.ChannelFamily`](../integration/Downstream/IntegralDemo/ChannelFamily.lean) | 只导入下游 `Model`，验证空方向族和单通道的量词，以及固定扩展与原系统证书对通道指标的不同要求。 |
@@ -867,6 +867,7 @@ $$
 
 | 证明对象 | 依赖关系与职责 |
 |---|---|
+| [力与加速度换算](../Examples/ACCUnits.lean) | 只导入 `Examples.ACCMargin`，复用 `Model.force_iff`。表 4.1、QP 输入块及首步最优性在[测试层](../Tests/ACCUnits.lean)实例化。[误判测试](../Tests/ACCUnitMismatch.lean)直接用原物理输入集和实际加速度作对照。 |
 | [物理 QP](../Examples/ACCQP.lean) | 复用例 4.4 的联合判据、速度跟踪输出及通用 `hocbfQP`。加速度代价使用含阻力的实际输入关系。 |
 | [矩阵](../Examples/ACCMatrix.lean)和[区间](../Examples/ACCInterval.lean) | 保留原印刷行，用显式坐标验证两个符号。约化后通过主库接口证明最优解存在、唯一的条件。 |
 | [增益](../Examples/ACCGains.lean)与[制动距离](../Examples/ACCStopping.lean) | 复用导数比较、实际保持执行和相对阶定义，检查速度上界与独立的制动距离约束。 |
@@ -928,7 +929,7 @@ iLean_safeAutonomyCBF/
 │  ├─ Optimization/{QuadraticCost, QuadraticProgram, ScalarInterval, RelaxedInterval}
 │  ├─ Feasibility/
 │  │  ├─ {Penalty, Extrema, Zero, Positive, SecondOrder}
-│  │  ├─ {Barrier, Invariant, Recursive, CertifiedHold, Candidate, CandidateDomain}
+│  │  ├─ {Barrier, Invariant, Recursive, FiniteHorizon, CertifiedHold, Candidate, CandidateDomain}
 │  │  └─ {HighOrder, HighOrderControl, Endpoint, Comparison, LowerBound}
 │  ├─ SampledData/{Schedule, StoppingMargin, TrackingError, Coverage, IntervalSafety, PrefixIntegral}
 │  ├─ Adaptive/{PACBF, RACBF}
@@ -966,6 +967,7 @@ iLean_safeAutonomyCBF/
 │  ├─ ACCComparison.lean                # 正速度域中的共同输入与沿解保持
 │  ├─ ACCExactDegree.lean               # 正速域的精确裕度与残差输入系数
 │  ├─ ACCRestricted.lean                # 受限证书、速度判据与共同制动力
+│  ├─ ACCUnits.lean                     # 力、两种归一化和净加速度区间
 │  ├─ {ACCTable, ACCQP, ACCMatrix, ACCInterval}  # 表 4.1 和式 (4.36)
 │  ├─ {ACCGains, ACCStopping}            # 式 (4.37)–(4.38)
 │  ├─ {ACCStoppingQP, ACCStoppingFlow, ACCStoppingHold}  # 制动行、恒力解和后继可行
@@ -1060,6 +1062,7 @@ iLean_safeAutonomyCBF/
 │  ├─ ConflictFree.lean                 # 共同见证、盒放宽和有符号投影
 │  ├─ Candidate.lean                    # 反例 62 的同初值正例与沿解保持
 │  ├─ FeasibilityStep.lean              # 保持段后继与仅检查采样点的对照
+│  ├─ FeasibilityHorizon.lean           # 终点及内部求解时刻的两秒和四秒对照
 │  ├─ FeasibilityQP.lean                # 增广逐点问题与式 (4.17) 的实例
 │  ├─ HighOrderControl.lean             # 定理 4.4–4.5 的二阶模型与控制对照
 │  ├─ HighOrderFeasibility.lean         # 式 (4.27) 与高阶逐点问题
@@ -1067,6 +1070,7 @@ iLean_safeAutonomyCBF/
 │  ├─ ACCBraking.lean                   # 反例 66 的同初值制动与超出速度界的可行轨迹
 │  ├─ ACCComparison.lean                # 例 4.4 的通用比较接口调用
 │  ├─ ACCRestricted.lean                # 例 4.4 的共同制动、局部安全与扩大域检验
+│  ├─ {ACCUnits, ACCUnitMismatch}       # 表 4.1 的界值、图 4.8 读数和误判
 │  ├─ {ACCQP, ACCVariants, ACCFirstHold}  # 饱和力、约束对照及真实首步
 │  ├─ {ACCTracking, ACCStopping, ACCSampled}  # 速度、制动距离与多步可行
 │  ├─ ClassicalCandidate.lean           # 经典候选的直接分支
@@ -1135,6 +1139,7 @@ iLean_safeAutonomyCBF/
 │     ├─ TrackingError.lean             # 单积分器误差下界和达到容差所需时间
 │     ├─ StoppingMargin.lean            # 双积分器制动距离与保持时长
 │     ├─ CostComparison.lean            # 单积分器的积分比较与目标逆序
+│     ├─ FiniteHorizon.lean             # 截短的末段、后继量词与有限前缀
 │     └─ RelaxedInterval.lean           # 非零松弛下的唯一最优解
 ├─ docs/
 │  ├─ Architecture.md                   # 模块职责与导入方向
@@ -1156,7 +1161,11 @@ iLean_safeAutonomyCBF/
 ├─ scripts/
 │  ├─ CheckAxioms.lean                  # 测试入口、传递公理审查与索引核对
 │  ├─ TheoremHistory.lean               # 编号历史重放和版本基线比对
-│  └─ Roadmap.lean                      # 从清单更新或检查 README 进度表
+│  ├─ Roadmap.lean                      # 从清单更新或检查 README 进度表
+│  ├─ check_evidence.py                 # 文档检查入口与来源回链
+│  ├─ check_lean_source.py              # Lean 注释与声明起始行
+│  ├─ check_architecture.py             # 直接依赖、总入口与架构附录
+│  └─ test_evidence.py                  # 隔离故障测试
 ├─ .github/
 │  ├─ scripts/                          # 磁盘用量、发布预检与离线回归
 │  └─ workflows/                        # Lean CI、依赖更新与手动只读预检
@@ -1169,9 +1178,9 @@ iLean_safeAutonomyCBF/
 
 ### 导入规则
 
-- [总入口](../ILeanSafeAutonomyCBF.lean)通过 `public import` 直接导入 50 个专题模块，传递覆盖全部 115 个专题模块。使用 `import ILeanSafeAutonomyCBF` 即可访问全部公开声明。直接导入的模块为 `CBF.ForwardInvariance`、`CBF.Restricted`、`CBF.Violation`、`CLF.ExponentialStability`、`Constraints.JointFeasibility`、`Constraints.ScalarBounds`、`Constraints.SymmetricBox`、`Dynamics.GlobalExistence`、`Dynamics.RelativeDegree`、`Feasibility.CandidateDomain`、`Feasibility.Comparison`、`Feasibility.LowerBound`、`Feasibility.Positive`、`Feasibility.SecondOrder`、`HOCBF.AlongSolution`、`HOCBF.AuxiliaryBoundedness`、`HOCBF.DirectChannels`、`HOCBF.DirectCoefficient`、`HOCBF.ForwardInvariance`、`HOCBF.HOBF`、`HOCBF.InitialGains`、`HOCBF.IntegralSafety`、`HOCBF.Interval`、`HOCBF.OutputSafety`、`HOCBF.Strict`、`Invariance.Intersection`、`Invariance.Nagumo`、`Invariance.SafeExistence`、`OptimalControl.CostShift`、`OptimalControl.Feasibility`、`OptimalControl.PiecewiseClassical`、`OptimalControl.PiecewiseCost`、`OptimalControl.SquaredEffort`、`Optimization.RelaxedInterval`、`Optimization.ScalarInterval`、`SampledData.StoppingMargin`、`SampledData.TrackingError`、`Synthesis.CBFQP`、`Synthesis.DirectResidual`、`Synthesis.FeasibilityQP`、`Synthesis.FeedbackTracking`、`Synthesis.HeldCBF`、`Synthesis.HeldEndpoint`、`Synthesis.HeldFeasibility`、`Synthesis.HeldProjection`、`Synthesis.HeldSafety`、`Synthesis.HighOrderFeasibility`、`Synthesis.HOCBFMargin`、`Synthesis.HOCBFQP` 和 `Synthesis.HOCBFQPGeometry`。
+- [总入口](../ILeanSafeAutonomyCBF.lean)通过 `public import` 直接导入 51 个专题模块，传递覆盖全部 116 个专题模块。使用 `import ILeanSafeAutonomyCBF` 即可访问全部公开声明。直接导入的模块为 `CBF.ForwardInvariance`、`CBF.Restricted`、`CBF.Violation`、`CLF.ExponentialStability`、`Constraints.JointFeasibility`、`Constraints.ScalarBounds`、`Constraints.SymmetricBox`、`Dynamics.GlobalExistence`、`Dynamics.RelativeDegree`、`Feasibility.CandidateDomain`、`Feasibility.Comparison`、`Feasibility.FiniteHorizon`、`Feasibility.LowerBound`、`Feasibility.Positive`、`Feasibility.SecondOrder`、`HOCBF.AlongSolution`、`HOCBF.AuxiliaryBoundedness`、`HOCBF.DirectChannels`、`HOCBF.DirectCoefficient`、`HOCBF.ForwardInvariance`、`HOCBF.HOBF`、`HOCBF.InitialGains`、`HOCBF.IntegralSafety`、`HOCBF.Interval`、`HOCBF.OutputSafety`、`HOCBF.Strict`、`Invariance.Intersection`、`Invariance.Nagumo`、`Invariance.SafeExistence`、`OptimalControl.CostShift`、`OptimalControl.Feasibility`、`OptimalControl.PiecewiseClassical`、`OptimalControl.PiecewiseCost`、`OptimalControl.SquaredEffort`、`Optimization.RelaxedInterval`、`Optimization.ScalarInterval`、`SampledData.StoppingMargin`、`SampledData.TrackingError`、`Synthesis.CBFQP`、`Synthesis.DirectResidual`、`Synthesis.FeasibilityQP`、`Synthesis.FeedbackTracking`、`Synthesis.HeldCBF`、`Synthesis.HeldEndpoint`、`Synthesis.HeldFeasibility`、`Synthesis.HeldProjection`、`Synthesis.HeldSafety`、`Synthesis.HighOrderFeasibility`、`Synthesis.HOCBFMargin`、`Synthesis.HOCBFQP` 和 `Synthesis.HOCBFQPGeometry`。
 - [第 4.1 节](#penalty)可按用途独立导入。`Feasibility.Zero` 汇合 `Extrema` 与 `Penalty`，`Feasibility.SecondOrder` 经它导出定理和推论。`Feasibility.Positive` 只依赖 `Feasibility.Penalty`，两条罚权分支都无需引入 QP。只需约束几何时使用 `Constraints.BoxSupport`，通过 `Synthesis.HOCBFMargin` 可将其用于 `Synthesis.HOCBFQP` 中的实际主行。
-- [第 4.2.1 节](#first-order)有两条几何分支。`Constraints.ConflictFree` 经 `Feasibility.Invariant` 接入实际 CBF 行。`Constraints.SymmetricBox` 直接从总入口导出。只需给定闭环解上的一阶结论时导入 `Feasibility.Invariant`，在它之上分别导入 `Feasibility.Candidate` 或 `Feasibility.Recursive`。需要连接第 2 章逐点问题或式 (4.17) 时再导入 `Synthesis.FeasibilityQP`。 [变号点的可行性保持](Chapter4Coverage.md#lower-bound)可单独导入 `Feasibility.LowerBound`，无需依赖 QP。
+- [第 4.2.1 节](#first-order)有两条几何分支。`Constraints.ConflictFree` 经 `Feasibility.Invariant` 接入实际 CBF 行。`Constraints.SymmetricBox` 直接从总入口导出。只需给定闭环解上的一阶结论时导入 `Feasibility.Invariant`，在它之上分别导入 `Feasibility.Candidate` 或 `Feasibility.Recursive`。需要连接第 2 章逐点问题或式 (4.17) 时再导入 `Synthesis.FeasibilityQP`。 [变号点的可行性保持](Chapter4Coverage.md#lower-bound)可单独导入 `Feasibility.LowerBound`，无需依赖 QP。 若要检查哪些采样点还需验证下一次求解，导入 `Feasibility.FiniteHorizon` 即可。它将 `SampledData.Schedule` 的时钟和 `Feasibility.Recursive` 的允许转移结合起来。
 - [第 4.2.2 节一般理论](#high-order)在 `Feasibility.HighOrder` 把自治高阶末行接入一阶可行性判据，`Feasibility.HighOrderControl` 另引入候选函数和第 3 章沿解结论。二者均可独立于 QP 与最优控制导入。只需式 (4.27) 的有限时域接口时导入 `OptimalControl.HighOrder`，需要逐点问题、后继证明或多行判据时导入 `Synthesis.HighOrderFeasibility`。
 - [例 4.4](#acc-example44)引出的 `Feasibility.Comparison` 只直接导入 `Feasibility.HighOrderControl`。比较定理不依赖车辆参数、阻力模型或最优控制。具体车辆数据与轨迹留在 `Examples` 和 `Tests` 中。
 - [定义 3.1](#relative-degree)可单独导入 `ILeanSafeAutonomyCBF.Dynamics.RelativeDegree`。它公开导入 `Dynamics.TotalDerivative`，后者复用 `Dynamics.LieDerivative` 和 `Dynamics.Trajectory`。这条分支不依赖 CBF、CLF 或优化模块。
@@ -1313,6 +1322,7 @@ iLean_safeAutonomyCBF/
 | [`Feasibility.Barrier`](../ILeanSafeAutonomyCBF/Feasibility/Barrier.lean) | 极值输入、式 (4.12)、(4.14) 和定义 4.3 | `IsFeasibilityCorner`、`feasibilityBarrier`、`feasibilityResidual`、`IsCandidateOn`、`IsClassicalCandidateOn`、`IsCandidateOn.classical_of_differentiable`、`IsFeasibilityCorner.feasible_iff`、`cbfValue_feasibilityBarrier_nonneg`、`feasibilityResidual_direct_iff`、`feasibilityResidual_linear` |
 | [`Feasibility.Invariant`](../ILeanSafeAutonomyCBF/Feasibility/Invariant.lean) | 实际 CBF 行的盒判据与定理 4.2 的沿解版本 | `safeInputs_nonempty_iff_slab`、`isFeasibilityCorner_of_nonpos`、`safeInputs_nonempty_on_of_feasibilityBarrier`、`feasible_on_of_residual`、`IsClassicalCandidateOn.along`、`IsClassicalCandidateOn.safe_on` |
 | [`Feasibility.Recursive`](../ILeanSafeAutonomyCBF/Feasibility/Recursive.lean) | 定义 4.1、后继保持归纳与保持段证书 | `IsFeasibilityConstraintOn`、`isFeasibilityConstraintOn_of_preserved`、`IsFeasibilityConstraintOn.along`、`HasCertifiedHold`、`HasCertifiedHold.endpoint` |
+| [`Feasibility.FiniteHorizon`](../ILeanSafeAutonomyCBF/Feasibility/FiniteHorizon.lean) | 定义 4.1 的有限时域解释、带时钟的等价形式和前缀归纳 | `SampledData.Schedule` 下的 `HasNextSolve`、`IsFeasibilityConstraintUntil` 及 [FEAS-115–119](Chapter4Coverage.md#finite-horizon) |
 | [`Feasibility.CertifiedHold`](../ILeanSafeAutonomyCBF/Feasibility/CertifiedHold.lean) | 指定时长、输入及轨迹的证书与原端点关系 | `IsCertifiedHoldOn`、`.along`、`.endpoint`、`.of_same_initial`、`.shift`、`.forget`、`hasCertifiedHold_iff_exists`、`isCertifiedHoldOn_iff_aligned` |
 | [`Feasibility.Candidate`](../ILeanSafeAutonomyCBF/Feasibility/Candidate.lean) | 共同输入、选定控制及定理 4.3 的固定极值输入版本 | `safeInputs_inter_of_parallel`、`CandidateConditions` 及其 `candidate`、`common_input`、`preserve`、`corner_solution` |
 | [`Feasibility.CandidateDomain`](../ILeanSafeAutonomyCBF/Feasibility/CandidateDomain.lean) | 非空域、选择状态延拓、比较候选行及转移定理 4.3 条件 | `IsLocalCandidateOn`、`IsStateCandidateOn`、`SameCandidateRowAt`、`candidate_empty`、`isLocalCandidateOn_iff`、`CandidateConditions.stateCandidateOn`、`CandidateConditions.congr` 等，见 [FEAS-067–081](Chapter4Coverage.md#candidate-domain) |
@@ -1394,7 +1404,8 @@ iLean_safeAutonomyCBF/
 - [例 4.1–4.2 的 ACC 测试](../Tests/ACCPenalty.lean)调用推论 4.1。原书初值留在二阶交集内当且仅当第一项二次罚权至少为 $611/810000$。两个罚权同为 $p\ge0.02$ 时，初始时刻整个加速度区间 $[-3.924,3.924]$ 均可用。
 - [例 4.3](../Examples/ACCResistance.lean)在正速度域将 $u/M\le R$ 与力界相交。[阈值测试](../Tests/ACCResistance.lean)和[反例 60](Assumptions.md#units-60)分别检验 $R=-c_dg$ 的等号及加速度与力混用导致的两类误判。
 - [输入盒放宽测试](../Tests/ConflictFree.lean)核查共同输入、放宽区域内越出原盒的见证、混合符号与对称投影。[反例 61](Assumptions.md#degree-61)检验相对阶和直接输入依赖能否传递。[反例 62](Assumptions.md#candidate-62)与[同初值正例](../Tests/Candidate.lean)比较任意候选行输入和固定极值输入。[反例 63](Assumptions.md#symmetric-63)检验精确裕度的可微性。
-- [后继测试](../Tests/FeasibilityStep.lean)为一秒保持构造可行状态序列 $2^{-n}$。另取采样点唯一最优输入并保持两秒，后继 $-1$ 失去可行性。[增广问题测试](../Tests/FeasibilityQP.lean)复用第 2 章 OCP 反例核查初值，验证增广逐点可行、候选控制的全时域可行及一个零代价最优解。
+- [后继测试](../Tests/FeasibilityStep.lean)为一秒保持构造可行状态序列 $2^{-n}$。另取采样点唯一最优输入并保持两秒，终点 $-1$ 失去可行性。[增广问题测试](../Tests/FeasibilityQP.lean)复用第 2 章 OCP 反例核查初值，验证增广逐点可行、候选控制的全时域可行及一个零代价最优解。
+- [P3-01](Chapter4Remediation.md#p3-01) 将原两秒例保留在 `Tests.FeasibilityStep`。[新测试](../Tests/FeasibilityHorizon.lean) 仅在测试层复用原问题和点态决策，证明四秒时域下的内部求解失败及无法延续。主库提供一般时钟和关系的组合，不依赖具体 QP。[独立下游](../integration/Downstream/IntegralDemo/FiniteHorizon.lean)使用另一组输入界，检验非整周期终点、后继存在性和全称条件。
 - [独立下游中的单积分器](../integration/Downstream/IntegralDemo/Feasibility.lean)取 $\dot x=u,\ U=[0,1],\ b=\alpha=\mathrm{id},\ \alpha_f(r)=2r$。得到 $b_F=x+1,\ \psi=x+2$。`common_input` 在 $x\ge-1$ 给出共同输入。对初值 $x(0)=0$ 与解 $x(t)=t$，分别调用定理 4.2 的沿解版本和定理 4.3 的 `corner_solution`，验证 $t\ge0$ 时原行可行且 $u=1$ 同时满足三行。
 - [反例 64](../Tests/Counterexamples/HighOrderDegree.lean)检验相对阶退化。[反例 65 的模型](../Tests/Counterexamples/HighOrderPlant.lean)和[闭环解](../Tests/Counterexamples/HighOrderCandidate.lean)检验候选行与输入界始终满足、原行却失去可行性的情形。[控制对照](../Tests/HighOrderControl.lean)复用同一模型，为零输入和固定极值输入证明三行兼容与高阶交集保持，并另构造一条满足辅助行、仍有共同输入可选、实际末行值却恒为 $-1$ 的解。
 - [高阶增广问题测试](../Tests/HighOrderFeasibility.lean)核对式 (4.27) 的整段可行性与逐点决策。[多行测试](../Tests/HighOrderFamily.lean)核对注 4.1 中多条约束的共同输入条件。
@@ -1448,15 +1459,19 @@ lake env leanchecker --verbose ILeanSafeAutonomyCBF
 lake env leanchecker --verbose Examples
 lake env leanchecker --verbose Tests
 lean --run scripts/Roadmap.lean --check
+python -B scripts/check_evidence.py
+python -B scripts/test_evidence.py -v
 ```
 
 公理审查使用 `Lean.collectAxioms` 检查主库、示例与测试声明的传递依赖，包括文件私有声明。只允许 `propext`、`Classical.choice`、`Quot.sound`，发现 `sorryAx` 或其他公理即失败。`leanchecker` 分别重放三个范围的声明，进度脚本检查清单与 README 的一致性。还须人工核对原文与 Lean 命题的定义域、量词、实际输入、正则性和解存在性。
+
+[架构检查](../scripts/check_architecture.py)按路径将附录与主库逐文件配对，提取导入头中每行一条的 `import` 或 `public import`。附录的直接依赖只列本项目的专题模块。检查程序核对每条边的方向和端点、模块及边的计数、依赖先于使用方的顺序，并对照总入口的公开导入列表、README 导入示例及传递可达性。尚无源码的规划行单独计数，不要求提前建立文件。新增或移动模块时应一起更新附录、总入口和文档中的当前数字。详见[检查范围](TheoremAdmission.md#evidence-checks)。
 
 <a id="modules"></a>
 
 ## 附录　逐文件依赖清单
 
-下表按拓扑顺序列出 **137 个模块和 225 条直接依赖**，不计 Mathlib、总入口、脚本、案例和测试。路径省略库前缀和 `.lean`。每个依赖项均在使用方之前列出。“仅 Mathlib”表示没有项目内直接依赖。
+下表按拓扑顺序列出 **138 个模块和 227 条直接依赖**，不计 Mathlib、总入口、脚本、案例和测试。路径省略库前缀和 `.lean`。每个依赖项均在使用方之前列出。“仅 Mathlib”表示没有项目内直接依赖。
 
 | 范围 | 专题模块 | 项目内直接依赖 |
 |---|---:|---:|
@@ -1476,7 +1491,8 @@ lean --run scripts/Roadmap.lean --check
 | 第 4 章 P2-07 新增（采样跟踪误差） | 1 | 1 |
 | 第 4 章 P2-08 新增（制动距离与保持时长） | 1 | 1 |
 | 第 4 章 P2-09 新增（代价平移与平方积分） | 2 | 0 |
-| **当前已实现** | **115** | **182** |
+| 第 4 章 P3-01 新增（有限时域后继可行性） | 1 | 2 |
+| **当前已实现** | **116** | **184** |
 | 规划中（第 3 组的 `CBF/Reciprocal`、第 4 组的两个学习模块以及第 5–7 组） | 22 | 43 |
 
 清单已检查模块重名、悬空引用、拓扑顺序、顶层目录环路与阶段倒置。另核对高阶不变性不依赖一阶定理 2.1 或 QP，第 8 章的 OCBF 不依赖第 4–7 章的专门定理。这些检查针对设计清单，未编译规划中的模块。
@@ -1601,6 +1617,7 @@ lean --run scripts/Roadmap.lean --check
 | `Feasibility/Barrier` | 已实现固定极值输入、可行裕度、候选残差及直接输入依赖判据 | `Constraints/BarrierRows`、`Dynamics/RelativeDegree` |
 | `Feasibility/Invariant` | 已实现实际 CBF 行的盒判据与给定闭环解上的可行性保持 | `Feasibility/Barrier`、`Constraints/ConflictFree`、`CBF/Interval` |
 | `Feasibility/Recursive` | 已实现允许后继、保持归纳与实际保持段的端点条件 | `Feasibility/Invariant` |
+| `Feasibility/FiniteHorizon` | 已实现下一输入段非空判据、带时钟的状态等价及有限时域归纳 | `Feasibility/Recursive`、`SampledData/Schedule` |
 | `Feasibility/CertifiedHold` | 已实现指定保持段、端点证书与同初值转移 | `Dynamics/ConstantInput`、`Feasibility/Recursive` |
 | `Synthesis/HeldFeasibility` | 已实现实际保持段验证、半开区间控制和覆盖时域上的证书转移 | `Feasibility/CertifiedHold`、`SampledData/IntervalSafety` |
 | `Feasibility/Candidate` | 已实现候选函数的平行行共同见证与固定控制的沿解保持 | `Feasibility/Invariant` |

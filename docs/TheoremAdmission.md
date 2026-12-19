@@ -115,16 +115,36 @@ lake env leanchecker --verbose ILeanSafeAutonomyCBF
 lake env leanchecker --verbose Examples
 lake env leanchecker --verbose Tests
 lean --run scripts/Roadmap.lean --check
+python -B scripts/check_evidence.py
+python -B scripts/test_evidence.py -v
 ```
 
 1. **构建与调用。** `lake build` 构建主库。`lake test` 确保主库已构建，并按 [Lake 配置](../lakefile.toml)递归编译 `Examples/` 和 `Tests/` 下的 Lean 模块。这两处的编译警告均视为错误。新增示例与测试可放在子目录，无须在 CI 逐个列出文件。
 2. **公理依赖。** `lake test` 随后运行[公理检查程序](../scripts/CheckAxioms.lean)，对总入口、主库各模块、示例与测试的声明逐一调用 `Lean.collectAxioms`，包括私有声明。发现 `sorryAx` 或其他未获准的公理时，程序报告模块、声明与公理名，并以失败状态退出。
 3. **公开接口与编号历史。** `lake test` 核对[索引](TheoremIndex.md)覆盖、唯一性与源码行号，在只导入主库总入口的公开环境中查询所有声明，再[重放历史](../scripts/TheoremHistory.lean)并比较编号、名称和类型指纹。核查命题变化后再填写修订理由，特别注意同名定义的含义变化可能不改变指纹。翻译、来源、量词、结论和适用限制仍需人工核对。
 4. **内核重放。** 三条 `leanchecker` 命令按模块名前缀分别重放主库、示例和测试的编译结果。若删除或移动过文件，可按[本地验证说明](../README.md#本地验证)清理本项目的旧编译产物后重新构建。
-5. **路线同步。** 最后一条命令检查 [README 进度表](../README.md#形式化路线)与[原书清单](BookMap.md#update)的一致性。进度变更时，先在清单写明声明名、源码链接与必要的假设说明，运行 `lean --run scripts/Roadmap.lean` 刷新表格，再运行带 `--check` 的命令。[进度脚本](../scripts/Roadmap.lean)核对清单结构与已勾选项的 Lean 文件路径。按[链接复核方法](BookMap.md#evidence)逐项核对源码行、声明名和引用的定理编号。第 3、4 章的覆盖表若引用主库编号，须从索引的“来源”栏反查到对应行，复核条件版、反例和未覆盖范围。匿名测试链接到实际 `example` 行，注明调用的具名声明。声明类型和调用方式由 Lean 测试检验。
-6. **下游复用。** 按 [README 的独立下游验证](../README.md#独立下游验证)构建下游工程，分别重放 [Tank](../integration/Downstream/Tank.lean) 和 [IntegralDemo](LibraryUsage.md#integral-demo)。下游案例从主库总入口引入项目接口，在独立工程中给出满足前提的见证并检验实际结论。发布时按[发布预检流程](Release.md)核对[版本记录](../CHANGELOG.md)、编号历史和默认分支完整提交号。保留已写入的开发版历史。预检通过后才可另行在同一提交上建立对应标签。
+5. **路线同步。** `Roadmap.lean` 检查 [README 进度表](../README.md#形式化路线)与[原书清单](BookMap.md#update)的一致性。进度变更时，先在清单写明声明名、源码链接与必要的假设说明，运行 `lean --run scripts/Roadmap.lean` 刷新表格，再运行带 `--check` 的命令。[进度脚本](../scripts/Roadmap.lean)核对清单结构与已勾选项的 Lean 文件路径。按[链接复核方法](BookMap.md#evidence)逐项核对源码行、声明名和引用的定理编号。第 3、4 章的覆盖表若引用主库编号，须从索引的“来源”栏反查到对应行，复核条件版、反例和未覆盖范围。匿名测试链接到实际 `example` 行，注明调用的具名声明。声明类型和调用方式由 Lean 测试检验。
+6. **文档和架构。** 用 Python 3.10 或更新版本运行最后两条命令。先检查工作区，再在隔离副本中验证三组故障。无需安装第三方 Python 包，Linux 可将命令中的 `python` 换为 `python3`。见[具体规则](#evidence-checks)。
+7. **下游复用。** 按 [README 的独立下游验证](../README.md#独立下游验证)构建下游工程，分别重放 [Tank](../integration/Downstream/Tank.lean) 和 [IntegralDemo](LibraryUsage.md#integral-demo)。下游案例从主库总入口引入项目接口，在独立工程中给出满足前提的见证并检验实际结论。发布时按[发布预检流程](Release.md)核对[版本记录](../CHANGELOG.md)、编号历史和默认分支完整提交号。保留已写入的开发版历史。预检通过后才可另行在同一提交上建立对应标签。
 
 检查程序的 `unsafe def main` 用于加载模块及 Lean 的公理依赖缓存。主库、示例与测试均不导入该程序。公理审查核对证明依赖，内核重放检验声明本身。
+
+<a id="evidence-checks"></a>
+
+### 如何维护来源、声明和模块依赖
+
+[检查入口](../scripts/check_evidence.py)与[故障测试](../scripts/test_evidence.py)在 [GitHub Actions](../.github/workflows/lean_action_ci.yml) 的 `build` 任务中分别运行。任一步失败都将阻止该任务通过。先按诊断定位文件和编号，再核对下列对应关系。
+
+| 对象 | 维护要求 |
+|---|---|
+| 文档链接 | 扫描 README、CHANGELOG 和 `docs/` 顶层 Markdown 的本地行内链接。文件应存在。跨页定位优先使用显式 `<a id="…">`，也可引用 README 的简单标题。代码围栏和 HTML 注释不计入证据，不访问外部网址。 |
+| 覆盖表 | 第 2 章查编号和目标锚点，原书定位沿用 [BookMap](BookMap.md#evidence)。第 3、4 章按章节比对覆盖表引用与[索引](TheoremIndex.md#maintenance)来源栏。每个来源锚点到下一锚点之间都必须出现对应编号的回链，其他位置的补充引用可以保留。多来源条目逐个核对。 |
+| Lean 行号 | `#L` 指向声明起始行。若标签只有一个反引号包裹的标识符，检查其名称与源码匹配。具名结构字段可用限定名指向字段行，匿名测试指向 `example`。描述性标签能检查目标行是否为声明，错指另一条合法声明仍需人工识别。主库的完整声明名、模块和行号另由 `lake test` 根据 Lean 环境精确核验。 |
+| 直接依赖 | 对照[架构附录](Architecture.md#modules)与每个主库文件头部的导入，核对公开入口和 README。保持一行一个导入，依赖列只写直接依赖。已实现文件和规划文件分别计数。 |
+
+[源码检查](../scripts/check_lean_source.py)按仓库当前的单行声明开头和导入语法读取，跳过行注释及嵌套块注释。若引入新的书写格式，应补充对应测试。检查结果无法判定理论解释是否忠实于原书，也不能取代证明和公理审计。
+
+### 入库验收举例
 
 | 验收问题 | 检查位置 |
 | --- | --- |
@@ -153,11 +173,13 @@ lean --run scripts/Roadmap.lean --check
 | 间距判据的必要性针对哪些轨迹？ | 写明初始闭合速度符号和轨迹量词。检查见证是否属于实际模型，分别核验[固定控制的保守性](../Tests/ACCStoppingHold.lean#L98)与[初始远离时的全轨迹正例](../integration/Downstream/IntegralDemo/StoppingMargin.lean#L109)。
 | 点态最优能否推广到积分最优？ | 核对初值、时域、可行集、实际解、松弛、终端条件与可积性。区分同一状态的决策比较和各自状态上的轨迹比较，参阅[反例 81](Assumptions.md#acc-cost-81)。 |
 | 目标平移是否保持最小点？ | 对照[积分差判据](TheoremIndex.md#ocp-029)验证平移总量相同或逐条控制差值。仅有移项不同不足以证明排序逆转，须提供[严格不等式](../integration/Downstream/IntegralDemo/CostComparison.lean#L146)。
+| 有限时域内是否还需下一次求解？ | 明确时域端点、采样周期和末段截短约定。核对当前及下一采样时刻、第二段非空性、实际轨迹的端点、后继存在性和所有允许分支的可行性。分开记录终点检查、域内求解和整段安全，见[两秒与四秒对照](Chapter4Coverage.md#finite-horizon)。
 | 光滑下界中的见证与实际控制分别承担什么条件？ | 对照[下界判据](Chapter4Coverage.md#lower-bound)，逐项核对缩放符号、物理输入集、下界初值、所经状态可微性、解留域以及实际比较行。说明有无统一极值输入，区分逐点存在、实际输入满足原行及多行联合可行。核验[跨越折点](../Tests/LowerBoundCrossing.lean#L100)和[反例 73](Assumptions.md#lower-initial-73)。 |
 | 逐点共同输入是否由整段解实现？ | 固定初值、时域和问题数据，查明作用于实际轨迹的输入。证明[整段可行](Chapter4Coverage.md#realized-input)时核验解存在的依据，区分控制器选择失败和所有合法输入均失败。参见[反例 70](Assumptions.md#candidate-escape-70)、[短时域正例](../Tests/Counterexamples/CandidateEscape.lean#L175)及[完整反馈正例](../integration/Downstream/IntegralDemo/Feasibility.lean#L252)。 |
 | 能否把一步最优保持推广到任意步？ | 分别核查[实际分段解的存在](TheoremIndex.md#sd-029)、所有允许后继留域、时钟覆盖和闭段安全。逐时重新求解与旧输入持续满足硬行须区分。对照[反例 68](Assumptions.md#acc-hold-68)和[反例 71](Assumptions.md#hold-conservative-71)，给出[同一执行上的多步测试](../Tests/ACCOptimalExecution.lean#L63)。 |
 | 高阶推广能否继承一阶结论？ | 对照[式 (4.22)–(4.27)](Chapter4Coverage.md#high-order)核验递推末行与展开式、最高控制系数及新障碍导数的消去项。区分[选到共同输入](TheoremIndex.md#feas-038)、实际执行、整段解和每个后继。用[反例 64](Assumptions.md#high-degree-64)、[反例 65](Assumptions.md#high-candidate-65)、[多约束测试](../Tests/HighOrderFamily.lean)和[独立下游](../integration/Downstream/IntegralDemo/HighOrder.lean)核验边界。 |
 | 使用保守裕度或归一化时如何保留原结论？ | 对照[例 4.4](Chapter4Coverage.md#acc-example44)检查不等式方向、缩放的正性、实际求导的函数及残差是否仍只依赖状态。分别验证点态共同输入、实际执行、给定时域和局部解存在性，用[反例 66 和正例](Assumptions.md#acc-candidate-66)核对量词及全域证书的适用边界。 |
+| 如何核对输入约束与图中单位？ | 在同一决策上写清单位、正比例因子和阻力等平移项。核对上下界与反算公式，分别检查误拒和误收。把[模型精确值与位图估读](Chapter4Coverage.md#acc-units)分列，标明待确认的绘图变量。 |
 | 如何审查带松弛的采样 QP？ | [式 (4.36)](Chapter4Coverage.md#acc-matrix)逐行核对系数与右端符号、单位、松弛权限及目标常数。分别验证逐点可行、最优解、保持段存在、采样间安全和后继可行。用[反例 67–68](Assumptions.md#acc-matrix-67)检查是否误用了物理约束或量词。 |
 | 索引中的数学结论是否与 Lean 返回类型一致？ | [P3-01](Chapter3Remediation.md#p3-01-evidence) 将 HSD-007、HSD-010 直接返回的集合成员关系放在“数学结论”栏。将证明用到的逐行符号和输入条件另列为“中间事实”，注明提取接口和额外假设，分别用库内及独立下游调用核验。 |
 | 全称条件能否提供所需的存在见证？ | [P3-02](Chapter3Remediation.md#p3-02-evidence) 分别测试空指标类型和非空实例。检查极值假设是否包含取到极值的指标，并区分给定扩展的证书与原系统的方向族条件。见[量词对照](Assumptions.md#channel-family)。 |

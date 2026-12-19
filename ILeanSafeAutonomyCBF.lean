@@ -11,6 +11,7 @@ public import ILeanSafeAutonomyCBF.Dynamics.GlobalExistence
 public import ILeanSafeAutonomyCBF.Dynamics.RelativeDegree
 public import ILeanSafeAutonomyCBF.Feasibility.CandidateDomain
 public import ILeanSafeAutonomyCBF.Feasibility.Comparison
+public import ILeanSafeAutonomyCBF.Feasibility.FiniteHorizon
 public import ILeanSafeAutonomyCBF.Feasibility.LowerBound
 public import ILeanSafeAutonomyCBF.Feasibility.Positive
 public import ILeanSafeAutonomyCBF.Feasibility.SecondOrder

@@ -126,7 +126,7 @@
 | 核查项 | 结论与证据 |
 | --- | --- |
 | 1. 原书范围 | [式 (3.15)、(3.17)–(3.20) 和定理 3.3](Chapter3Coverage.md#auxiliary-boundedness)区分物理坐标、辅助块和原系统状态。式 (3.20) 的单积分器特例不含隐藏坐标。 |
-| 2. 既有接口 | [`AuxiliaryBounds`](../ILeanSafeAutonomyCBF/HOCBF/AuxiliaryBounds.lean#L37) 的物理盒只检查所列坐标。反例 42 的轨迹、初值和反馈保持不变。 |
+| 2. 既有接口 | [`AuxiliaryBounds.box`](../ILeanSafeAutonomyCBF/HOCBF/AuxiliaryBounds.lean#L37) 表示的物理盒只检查所列坐标。反例 42 的轨迹、初值和反馈保持不变。 |
 | 3. 两类有界性 | [`CoordinatesBoundedFrom`](../ILeanSafeAutonomyCBF/HOCBF/AuxiliaryBoundedness.lean#L32) 允许各通道分别取界。[`IsStateBoundedFrom`](../ILeanSafeAutonomyCBF/Dynamics/Boundedness.lean#L25) 约束整个状态范数。 |
 | 4. 物理界 | 从既有闭盒保持得到[逐坐标有界](TheoremIndex.md#ihocbf-034)。[增广解上的推论](TheoremIndex.md#ihocbf-040)使用同一实际决策，要求主链和双侧辅助链的全部初值。 |
 | 5. 高阶初值正例 | [原反馈下](../Tests/AuxiliaryInitial.lean#L104)，令 $(z_0,w_0)=(1,0)$，四项初始余量均为 1。对所有 $z_0,z_0+w_0\in[0,2]$，两侧交集保持，完整状态最大范数不超过 2。 |

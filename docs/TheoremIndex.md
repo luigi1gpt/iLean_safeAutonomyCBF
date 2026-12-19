@@ -8,10 +8,11 @@
 
 **按第 3 章原书编号反查**　[公式](Chapter3Coverage.md#formulas) · [定义](Chapter3Coverage.md#definitions) · [三条定理](Chapter3Coverage.md#theorems) · [式 (3.19) 的量词](Chapter3Coverage.md#quantifiers) · [例与注记](Chapter3Coverage.md#examples) · [无编号主张](Chapter3Coverage.md#applications) · [图示](Chapter3Coverage.md#figures) · [反例](Chapter3Coverage.md#limits)。相关条目的“来源”栏可直接返回对应行。
 
-**第 4 章开发中**　以 `v0.3.0` 为基线，[第 4.1 节](Chapter4Coverage.md#penalty)新增 28 条，[第 4.2 节引言和第 4.2.1 节](Chapter4Coverage.md#first-order)新增 33 条，[第 4.2.2 节一般理论](Chapter4Coverage.md#high-order)新增 30 条，[例 4.4](Chapter4Coverage.md#acc-example44)新增 5 条，[第 4.3 节](Chapter4Coverage.md#acc-optimum)新增 5 条，[第 4 章 P1-01](Chapter4Remediation.md#p1-01)新增 4 条，[P1-02](Chapter4Remediation.md#p1-02)新增 4 条，[P1-03](Chapter4Remediation.md#p1-03)新增 1 条，[P2-01](Chapter4Remediation.md#p2-01)新增 15 条，[P2-02](Chapter4Remediation.md#p2-02)新增 9 条，[P2-03](Chapter4Remediation.md#p2-03)新增 12 条，[P2-04](Chapter4Remediation.md#p2-04)新增 11 条，[P2-05](Chapter4Remediation.md#p2-05)新增 10 条，[P2-06](Chapter4Remediation.md#p2-06)新增 6 条，[P2-07](Chapter4Remediation.md#p2-07)新增 6 条，[P2-08](Chapter4Remediation.md#p2-08)新增 4 条，[P2-09](Chapter4Remediation.md#p2-09)新增 9 条，当前工作树共 574 条。下列新增编号尚未收入正式标签。
+**第 4 章开发中**　以 `v0.3.0` 为基线，[第 4.1 节](Chapter4Coverage.md#penalty)新增 28 条，[第 4.2 节引言和第 4.2.1 节](Chapter4Coverage.md#first-order)新增 33 条，[第 4.2.2 节一般理论](Chapter4Coverage.md#high-order)新增 30 条，[例 4.4](Chapter4Coverage.md#acc-example44)新增 5 条，[第 4.3 节](Chapter4Coverage.md#acc-optimum)新增 5 条，[第 4 章 P1-01](Chapter4Remediation.md#p1-01)新增 4 条，[P1-02](Chapter4Remediation.md#p1-02)新增 4 条，[P1-03](Chapter4Remediation.md#p1-03)新增 1 条，[P2-01](Chapter4Remediation.md#p2-01)新增 15 条，[P2-02](Chapter4Remediation.md#p2-02)新增 9 条，[P2-03](Chapter4Remediation.md#p2-03)新增 12 条，[P2-04](Chapter4Remediation.md#p2-04)新增 11 条，[P2-05](Chapter4Remediation.md#p2-05)新增 10 条，[P2-06](Chapter4Remediation.md#p2-06)新增 6 条，[P2-07](Chapter4Remediation.md#p2-07)新增 6 条，[P2-08](Chapter4Remediation.md#p2-08)新增 4 条，[P2-09](Chapter4Remediation.md#p2-09)新增 9 条，[P3-01](Chapter4Remediation.md#p3-01)新增 5 条，当前工作树共 579 条。下列新增编号尚未收入正式标签。
 
 | 想证明什么 | 选用哪条结果 |
 | --- | --- |
+| 有限时域内哪些采样点还需验证后继 QP？ | [下一段 FEAS-115](#feas-115) · [终点 FEAS-116](#feas-116) · [带时钟的状态 FEAS-117](#feas-117) · [固定转移 FEAS-118](#feas-118) · [迭代 FEAS-119](#feas-119) · [两秒与四秒](Chapter4Coverage.md#finite-horizon) |
 | 固定状态下的目标移项能否用于整段最优性？ | [固定状态 OCP-026](#ocp-026) · [两条轨迹 OCP-027](#ocp-027) · [等积分 OCP-028](#ocp-028) · [精确条件 OCP-029](#ocp-029) · [逐时刻支配 OCP-030](#ocp-030) |
 | 如何证明平方积分为零或严格为正？ | [可积性 OCP-031](#ocp-031) · [非负性 OCP-032](#ocp-032) · [零值 OCP-033](#ocp-033) · [严格正性 OCP-034](#ocp-034) · [反例 81](Assumptions.md#acc-cost-81) |
 | 保持一个采样周期需要预留多少净间距？ | [速度 SD-041](#sd-041) · [间距 SD-042](#sd-042) · [充分条件 SD-043](#sd-043) · [全轨迹充要条件 SD-044](#sd-044) · [反例 80](Assumptions.md#stopping-hold-80) |
@@ -6911,6 +6912,10 @@ import ILeanSafeAutonomyCBF
 
 ## 第 4.3 节 · 区间上的松弛跟踪二次规划
 
+<a id="acc-units-guide"></a>
+
+第 4 章 [ACC 输入换算](Chapter4Coverage.md#acc-units)的 [`input_iff_forcePerMass`](../Examples/ACCUnits.lean#L38)、[`input_iff_forceRatio`](../Examples/ACCUnits.lean#L50) 和 [`input_iff_acceleration`](../Examples/ACCUnits.lean#L88) 可由 `Examples.ACCUnits` 导入。[调用示例](LibraryUsage.md#acc-units)与[误判反例](Assumptions.md#acc-unit-checks)按案例检索，不占用主库定理编号。
+
 <a id="opt-016"></a>
 
 ### OPT-016 · 有限仿射约束下二次规划的可行集凸性
@@ -8259,6 +8264,76 @@ import ILeanSafeAutonomyCBF
 | 适用限制 | 初值非零为充分条件。仅在孤立点取非零值的非连续信号不能直接使用。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
+<a id="feas-115"></a>
+
+### FEAS-115 · 下一次求解与截断后非空输入区间
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Next solve and nonempty clipped input interval |
+| 来源 | [第 4 章 P3-01](Chapter4Coverage.md#finite-horizon) · 定义 4.1 的有限时域解释 |
+| 数学假设 | 采样时刻 $t_i$ 严格递增，$0\le t_i$。 |
+| 数学结论 | 当前步有时域内的下一次求解，当且仅当 $[t_{i+1},\min(t_{i+2},T))$ 非空。 |
+| Lean 声明 | [`SafeAutonomyCBF.SampledData.Schedule.hasNextSolve_iff_nonempty`](../ILeanSafeAutonomyCBF/Feasibility/FiniteHorizon.lean#L29) |
+| 适用限制 | 末段允许不足一个采样周期。终点是否另设约束须由模型指定。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-116"></a>
+
+### FEAS-116 · 采样时刻恰为终点时的后继索引
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Successor indices for a horizon ending at a tick |
+| 来源 | [第 4 章 P3-01](Chapter4Coverage.md#finite-horizon) · 定义 4.1 的有限时域解释 |
+| 数学假设 | 采样时刻严格递增，$t_0\ge0$，终点为 $T=t_n$。 |
+| 数学结论 | 第 $i$ 步有时域内的下一次求解，当且仅当 $i+1<n$。 |
+| Lean 声明 | [`SafeAutonomyCBF.SampledData.Schedule.hasNextSolve_tick_iff`](../ILeanSafeAutonomyCBF/Feasibility/FiniteHorizon.lean#L35) |
+| 适用限制 | 当 $n=1$ 时没有需验证的后继，仍有第 0 步的初始决策。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-117"></a>
+
+### FEAS-117 · 有限时域可行性与带时钟的原定义等价
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Finite-horizon feasibility on clocked states |
+| 来源 | [第 4 章 P3-01](Chapter4Coverage.md#finite-horizon) · 定义 4.1 的有限时域解释 |
+| 数学假设 | 给定时钟、终点 $T$、状态域 $X$、可行性 $F$、水平 $B$ 与各步关系 $R_i$。 |
+| 数学结论 | 有限时域后继条件等价于在 $(i,x)$ 上调用原定义，当前域限制为 $x\in X$、$0\le t_i$、$t_{i+1}<T$，转移为 $(i,x)\to(i+1,z)$ 且 $R_i(x,z)$。 |
+| Lean 声明 | [`SafeAutonomyCBF.SampledData.Schedule.isFeasibilityConstraintUntil_iff_clock`](../ILeanSafeAutonomyCBF/Feasibility/FiniteHorizon.lean#L50) |
+| 适用限制 | 检查所有合格状态及全部允许后继，同时要求后继存在。下一状态无需再拥有一个后继才受本次检查。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-118"></a>
+
+### FEAS-118 · 固定转移规则下的有限时域判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Finite-horizon criterion for a fixed transition |
+| 来源 | [第 4 章 P3-01](Chapter4Coverage.md#finite-horizon) · 定义 4.1 的有限时域解释 |
+| 数学假设 | 所有时刻都采用同一关系 $R$，状态域、可行性和水平固定。 |
+| 数学结论 | 有限时域后继条件等价于如下蕴含，若存在 $i$ 满足 $0\le t_i$ 且 $t_{i+1}<T$，则 $R$ 满足原来的后继条件。 |
+| Lean 声明 | [`SafeAutonomyCBF.SampledData.Schedule.isFeasibilityConstraintUntil_const_iff`](../ILeanSafeAutonomyCBF/Feasibility/FiniteHorizon.lean#L65) |
+| 适用限制 | 不存在这样的采样索引时，后继义务为空。不能据此判断终点可行或整段安全。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-119"></a>
+
+### FEAS-119 · 有限时域内已给执行的后继可行性归纳
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Feasibility along a supplied execution before the horizon |
+| 来源 | [第 4 章 P3-01](Chapter4Coverage.md#finite-horizon) · 定义 4.1 的有限时域解释 |
+| 数学假设 | $0\le t_0$，初始状态在域内、可行且水平非负。每个有下一次求解的索引满足有限时域后继条件，给定执行遵循相应转移，合格状态的后继仍在域内且水平非负。 |
+| 数学结论 | 对每个 $t_n<T$，执行的第 $n$ 个状态在域内、可行且水平非负。 |
+| Lean 声明 | [`SafeAutonomyCBF.SampledData.Schedule.IsFeasibilityConstraintUntil.along`](../ILeanSafeAutonomyCBF/Feasibility/FiniteHorizon.lean#L77) |
+| 适用限制 | 结论限于给定链上的采样时刻。未假定采样时刻趋于无穷，不保证覆盖整个时域。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
 <a id="maintenance"></a>
 
 ## 索引维护规则
@@ -8266,7 +8341,7 @@ import ILeanSafeAutonomyCBF
 1. **确定范围。** 收录 `ILeanSafeAutonomyCBF` 主库中公开具名的定理和引理。定义与结构见[现有声明的归属](Architecture.md#migration)，示例和反例见[使用指南](LibraryUsage.md)和[假设清单](Assumptions.md)。私有证明、结构投影和 Lean 自动生成的辅助声明不单列。
 2. **分配编号。** 在对应主题内顺延编号，采用大写字母、短横线和至少三位数字。一个声明一个编号，原书同一命题的不同版本各有编号。新增主题可用新前缀。编号用于稳定引用，不替代原书编号。
 3. **登记与修订。** 复制同类条目的锚点、三级标题和表格，更新页首导航。锚点为编号的小写形式。改名或移动时保留编号，同步更新完整声明名和源码行链接。删除或合并时移除旧条目和失效链接，在[变更记录](#history)中注明去向，已使用编号不再分配。
-4. **验收。** 按[定理入库流程](TheoremAdmission.md#verify)运行 `lake test`、内核重放和下游验证。自动检查核对声明覆盖、编号与声明唯一性、锚点、条目字段、源码位置、总入口可见性和编号历史。遇到漏登或行号变化时，检查输出会给出应填写的 Lean 声明行。由研究者复核名称、来源、假设、结论、适用限制与验证状态。涉及原书进度时同步[验收清单](BookMap.md#update)。按[第 3 章维护规则](Chapter3Coverage.md#update)和[第 4 章覆盖表](Chapter4Coverage.md#penalty)逐行核对覆盖表中的公开编号与本索引“来源”栏的反向链接。
+4. **验收。** 按[定理入库流程](TheoremAdmission.md#verify)运行 `lake test`、内核重放和下游验证。自动检查核对声明覆盖、编号与声明唯一性、锚点、条目字段、源码位置、总入口可见性和编号历史。遇到漏登或行号变化时，检查输出会给出应填写的 Lean 声明行。由研究者复核名称、来源、假设、结论、适用限制与验证状态。涉及原书进度时同步[验收清单](BookMap.md#update)。对[第 3 章](Chapter3Coverage.md#update)与[第 4 章](Chapter4Coverage.md#penalty)，在“来源”栏分别链接每个适用小节，确保各节都有该编号的回链。运行[文档与架构检查](TheoremAdmission.md#evidence-checks)，逐项复核结果。
 
 <a id="history"></a>
 
