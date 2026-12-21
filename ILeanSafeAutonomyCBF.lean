@@ -29,6 +29,7 @@ public import ILeanSafeAutonomyCBF.HOCBF.Strict
 public import ILeanSafeAutonomyCBF.Invariance.Intersection
 public import ILeanSafeAutonomyCBF.Invariance.Nagumo
 public import ILeanSafeAutonomyCBF.Invariance.SafeExistence
+public import ILeanSafeAutonomyCBF.Learning.Replay
 public import ILeanSafeAutonomyCBF.OptimalControl.CostShift
 public import ILeanSafeAutonomyCBF.OptimalControl.Feasibility
 public import ILeanSafeAutonomyCBF.OptimalControl.PiecewiseClassical

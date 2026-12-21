@@ -1,6 +1,6 @@
 # 按原书推进的 Lean 4 形式化清单
 
-[返回进度总表](../README.md#形式化路线) · [第 2 章整改](Chapter2Remediation.md) · [第 2 章覆盖](Chapter2Coverage.md) · [第 3 章整改](Chapter3Remediation.md) · [第 3 章覆盖](Chapter3Coverage.md) · [第 2 章](#step-1) · [第 3 章](#step-8) · [可行性与学习](#step-9) · [自适应与事件触发](#step-10) · [最优控制与应用](#step-12) · [更新方法](#update)
+[返回进度总表](../README.md#形式化路线) · [第 2 章整改](Chapter2Remediation.md) · [第 2 章覆盖](Chapter2Coverage.md) · [第 3 章整改](Chapter3Remediation.md) · [第 3 章覆盖](Chapter3Coverage.md) · [第 2 章](#step-1) · [第 3 章](#step-8) · [可行性](#step-9) · [参数学习](#step-9a) · [自适应与事件触发](#step-10) · [最优控制与应用](#step-12) · [更新方法](#update)
 
 按研究问题查找已证明的结果，请打开[定理索引](TheoremIndex.md)。本清单按原书推进，先完成第 2、3 章的核心理论，让一阶和高阶安全性证明都能单独复用。之后研究如何在输入受限、采样和模型不确定时保持安全，再把结果用于交通和机器人。
 
@@ -259,7 +259,7 @@
 
 架构阶段 4 · PDF 第 69–88 页 · 复用 8、9 的联合可行性结论
 
-- [ ] §5.1。定义在线与离线问题、首次激活指标、参数搜索及其可行性判据。
+- [x] §5.1。[SP1 在线执行](../ILeanSafeAutonomyCBF/Learning/Online.lean#L124)、[首次激活评分](../ILeanSafeAutonomyCBF/Learning/Activation.lean#L37)、[SP2 与方向 LP](../ILeanSafeAutonomyCBF/Learning/GuidedStep.lean#L39)、[算法 1 的双分支复核](../ILeanSafeAutonomyCBF/Learning/ParameterSearch.lean#L76)及 [`Online.run_safe`](../ILeanSafeAutonomyCBF/Learning/Replay.lean#L91)。[逐式核查](Chapter5Coverage.md)登记 LEARN-001–041、[反例 82–87](Assumptions.md#fit-82)及[独立下游](../integration/Downstream/IntegralDemo/ParameterSearch.lean#L75)。保持结论要求沿解正则性及逐段裕度，未证明训练准确率或全局寻优。
 - [ ] 定义 5.1–5.2、定理 5.1。显式要求分类器接受区域包含于真实可行域，在共享控制器下证明保持性，并区分有限样本精度和全域保证。
 
 <a id="step-10"></a>
@@ -336,6 +336,6 @@ lean --run scripts/Roadmap.lean --check
 - **路线表**　[路线脚本](../scripts/Roadmap.lean)核对阶段结构、任务计数及 README 总表。每条已勾选项至少要有一个 `../` 开头的 Lean 源码链接。脚本逐个检查识别出的 `.lean` 文件是否存在，忽略 `#L` 行号。
 - **定理索引**　[索引检查](../scripts/CheckAxioms.lean)随 `lake test` 运行，核对[定理索引](TheoremIndex.md)中主库公开具名定理和引理的编号锚点，以及“Lean 声明”栏的全名、文件和声明行号。
 - **逐项复核**　更新清单时另行打开源码链接，核对目标行的声明或测试。若引用定理编号，沿编号进入索引，再核对声明及其数学假设。数学解释、量词及适用范围由研究者核对。
-- **文档与依赖**　[持续检查](TheoremAdmission.md#evidence-checks)另外核查本页的本地链接和 Lean 声明起始行。第 2 章沿用本清单作为来源，第 3、4 章还要在索引来源栏与章节覆盖表间建立双向引用。
+- **文档与依赖**　[持续检查](TheoremAdmission.md#evidence-checks)另外核查本页的本地链接和 Lean 声明起始行。第 2 章沿用本清单作为来源，第 3、4、5 章还要在索引来源栏与章节覆盖表间建立双向引用。
 
 新增路线时，沿用 `### 编号 · 理论内容 · 对应原书` 三级标题，在其前放置对应的 `<a id="step-编号"></a>`。每个验收项写在一行。需要说明假设或记录障碍时，在该组下方另加段落。
