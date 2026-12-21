@@ -578,3 +578,44 @@ v0.4.0-dev	FEAS-116	add	SafeAutonomyCBF.SampledData.Schedule.hasNextSolve_tick_i
 v0.4.0-dev	FEAS-117	add	SafeAutonomyCBF.SampledData.Schedule.isFeasibilityConstraintUntil_iff_clock	17035815428716888607	有限时域可行性与带时钟的原定义等价
 v0.4.0-dev	FEAS-118	add	SafeAutonomyCBF.SampledData.Schedule.isFeasibilityConstraintUntil_const_iff	6226276756838915579	固定转移规则下的有限时域判据
 v0.4.0-dev	FEAS-119	add	SafeAutonomyCBF.SampledData.Schedule.IsFeasibilityConstraintUntil.along	5176396907676636294	有限时域内已给执行的后继可行性归纳
+v0.5.0-dev	LEARN-001	add	SafeAutonomyCBF.Learning.powerGain_of_nonneg	18427361381233436638	非负层上的幂增益
+v0.5.0-dev	LEARN-002	add	SafeAutonomyCBF.Learning.powerGain_hasDerivWithinAt	8786434359464218399	实幂增益在非负半轴的导数
+v0.5.0-dev	LEARN-003	add	SafeAutonomyCBF.Learning.powerGain_isClassK	1529053574968696828	有界非负区间上的 K 类幂增益
+v0.5.0-dev	LEARN-004	add	SafeAutonomyCBF.Learning.Online.psi_step	5875086864391576600	SP1 漂移递推的幂函数展开
+v0.5.0-dev	LEARN-005	add	SafeAutonomyCBF.Learning.Online.isQP_box	9100558507039785742	有限输入盒与二次代价下的 SP1
+v0.5.0-dev	LEARN-006	add	SafeAutonomyCBF.Learning.Online.feasible_iff	14434588023989666594	在线决策满足全部约束的判据
+v0.5.0-dev	LEARN-007	add	SafeAutonomyCBF.Learning.Online.isFeasible_iff	10559432890959501058	SP1 逐点可行的共同输入判据
+v0.5.0-dev	LEARN-008	add	SafeAutonomyCBF.Learning.Online.hasOptimum_iff	3229626345893284484	紧输入集上的 SP1 最优解存在判据
+v0.5.0-dev	LEARN-009	add	SafeAutonomyCBF.Learning.Online.Solves.sample	6025837035074231109	从 SP1 执行提取共同决策
+v0.5.0-dev	LEARN-010	add	SafeAutonomyCBF.Learning.Online.Solves.safe_of_rows	4411220933777272755	保持段的 HOCBF 行推出全部障碍安全
+v0.5.0-dev	LEARN-011	add	SafeAutonomyCBF.Learning.Online.Solves.safe_of_margin	901435864714386757	逐障碍保持裕度推出 SP1 轨迹安全
+v0.5.0-dev	LEARN-012	add	SafeAutonomyCBF.Learning.Observation.First.unique	11344093418873273603	首次激活时刻唯一
+v0.5.0-dev	LEARN-013	add	SafeAutonomyCBF.Learning.Observation.Score.unique	5164282159243203319	同一观测的评分唯一
+v0.5.0-dev	LEARN-014	add	SafeAutonomyCBF.Learning.Observation.no_score	16971586089050271370	从未激活时评分缺失
+v0.5.0-dev	LEARN-015	add	SafeAutonomyCBF.Learning.Observation.score_exists_iff	17451725505885120183	紧时窗的首次激活判据
+v0.5.0-dev	LEARN-016	add	SafeAutonomyCBF.Learning.Observation.score_exists_iff_finite	7492303026926396742	有限采样集的首次激活判据
+v0.5.0-dev	LEARN-017	add	SafeAutonomyCBF.Learning.Offline.label_positive_iff	7927267078098796999	正标签的准确含义
+v0.5.0-dev	LEARN-018	add	SafeAutonomyCBF.Learning.Offline.label_negative_iff	16385341093125713941	负标签与未筛入的区别
+v0.5.0-dev	LEARN-019	add	SafeAutonomyCBF.Learning.Offline.transfer_iff	6656678520602538830	预测可评分点转为真实可行点的充要条件
+v0.5.0-dev	LEARN-020	add	SafeAutonomyCBF.Learning.Offline.Best.transfer	17340076618596446790	预测最优解继承真实最优性的充分条件
+v0.5.0-dev	LEARN-021	add	SafeAutonomyCBF.Learning.Offline.sound_of_cover	3022094707679783711	用裕度覆盖证明分类器可靠
+v0.5.0-dev	LEARN-022	add	SafeAutonomyCBF.Learning.zero_mem_guidedDirections	6519615125469227861	分类器接受时的零方向
+v0.5.0-dev	LEARN-023	add	SafeAutonomyCBF.Learning.guidedDirections_nonempty_iff	1430122107726831894	最大分类器斜率判据
+v0.5.0-dev	LEARN-024	add	SafeAutonomyCBF.Learning.exists_guidedMin	8336417516441574751	紧方向盒上的引导最优解
+v0.5.0-dev	LEARN-025	add	SafeAutonomyCBF.Learning.exists_exactGuidedMin_euclidean	11236438807727972887	欧氏方向盒上的精确 LP 取优
+v0.5.0-dev	LEARN-026	add	SafeAutonomyCBF.Learning.MinimizesSlope.nonpos	10039670536163271650	最优线性目标的非正性
+v0.5.0-dev	LEARN-027	add	SafeAutonomyCBF.Learning.IsExactGuidedMin.nonpos	3106399114577210349	精确 LP 的真实斜率非正
+v0.5.0-dev	LEARN-028	add	SafeAutonomyCBF.Learning.IsParameterFlow.hasDerivWithinAt	16586959915166142	搜索时间上的目标链式法则
+v0.5.0-dev	LEARN-029	add	SafeAutonomyCBF.Learning.IsParameterFlow.accepted	6118800490341363049	连续执行分类器行的接受性保持
+v0.5.0-dev	LEARN-030	add	SafeAutonomyCBF.Learning.IsParameterFlow.accepted_antitone	13363888313877184068	连续精确寻优保持接受且目标不增
+v0.5.0-dev	LEARN-031	add	SafeAutonomyCBF.Learning.accepted_descent_smallStep	13241293381978974573	严格下降方向的短步保证
+v0.5.0-dev	LEARN-032	add	SafeAutonomyCBF.Learning.MinimizesSlope.descent_of_error	13050079170479111932	估计斜率的单侧误差裕度
+v0.5.0-dev	LEARN-033	add	SafeAutonomyCBF.Learning.Search.exists_run	12798118189556897043	有限预算搜索有返回结果
+v0.5.0-dev	LEARN-034	add	SafeAutonomyCBF.Learning.Search.Run.verified	5522362534474624886	两条分支复核后保持可行且评分不增
+v0.5.0-dev	LEARN-035	add	SafeAutonomyCBF.Learning.Search.Run.preserve_best	7753449795197907942	已知最优记录的保持
+v0.5.0-dev	LEARN-036	add	SafeAutonomyCBF.Learning.Search.score_only_iff	708097717604391514	仅比较分数的更新何时可靠
+v0.5.0-dev	LEARN-037	add	SafeAutonomyCBF.Learning.IsParameterFlow.success	15971960474796789473	连续参数搜索沿途的在线成功条件
+v0.5.0-dev	LEARN-038	add	SafeAutonomyCBF.Learning.Online.sampled_score_iff	7918080509954374568	采样评分与实测行等号等价
+v0.5.0-dev	LEARN-039	add	SafeAutonomyCBF.Learning.Online.physical_first_at_tick	3986246082699809981	连续首次激活恰在采样点
+v0.5.0-dev	LEARN-040	add	SafeAutonomyCBF.Learning.Online.run_solves	17062419929187034684	返回参数通过原在线问题
+v0.5.0-dev	LEARN-041	add	SafeAutonomyCBF.Learning.Online.run_safe	9415957270193841640	从搜索结果到实际连续安全

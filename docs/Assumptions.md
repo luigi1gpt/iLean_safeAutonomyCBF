@@ -1,5 +1,7 @@
 # 数学假设与反例清单
 
+[第 5.1 节](Chapter5Coverage.md) · [82 分类器假阳性](#fit-82) · [83 回退分支](#retry-83) · [84 有限步](#overshoot-84) · [85 方向 LP](#empty-85) · [86 机器人](#robot-86) · [87 保持段](#hold-87)
+
 [第 4.1 节 · 罚权与高阶初值](#penalty) · [反例 58 · 推论](#penalty-58) · [反例 59 · 定理](#penalty-59)
 
 [第 4.2 节引言与第 4.2.1 节](Chapter4Coverage.md#first-order) · [反例 60 · 力与加速度](#units-60) · [反例 61 · 相对阶](#degree-61) · [反例 62 · 控制选择](#candidate-62) · [反例 63 · 变号点](#symmetric-63) · [反例 69 · 候选折点](#candidate-kink-69) · [反例 70 · 共同输入与有限时间逃逸](#candidate-escape-70) · [反例 65 的限制版本](#restricted-65) · [反例 72 · 状态延拓](#candidate-extension-72) · [反例 73 · 保守下界初值](#lower-initial-73) · [反例 74 · 同端点与实际保持段](#rotation-hold-74) · [反例 75 · 切换时刻的可行见证与实际命令](#endpoint-switch-75) · [反例 76 · 直接残差与输入界冲突](#direct-residual-76)
@@ -2971,6 +2973,83 @@ $$
 | 目标移项 | 两条轨迹的阻力平方移项[积分不同](../Tests/ACCCost.lean#L65)。固定状态可以消项，跨轨迹比较须计入差值。[独立下游](../integration/Downstream/IntegralDemo/CostComparison.lean#L146)另证状态移项可能逆转积分排序。 |
 
 **适用边界。** 纯积分不含松弛惩罚、终端罚项和终端硬跟踪要求。把这些条件加入后应重新验证可行性和排序。此例没有断言原书声称了上述蕴含，也不否定既有的采样安全性、递归可行性或固定状态最优性。详见[积分比较的充要条件与充分条件](Chapter4Coverage.md#acc-cost)。
+
+<a id="fit-82"></a>
+
+## 反例 82 · 拟合正确、分类器行始终成立，仍可在第三次求解失败
+
+**待检验的推断。** 原书式 (5.8)–(5.10)，印刷 57–59 / PDF 73–75。若分类样本全对、搜索从真实可行点出发并连续满足方向约束，则新参数必使 (5.3) 在整个时域可行。原书随后也指出分类误差可能导致失败。本例检验把预测当作保证时需要补充的前提。
+
+**构造。** 取[标量系统](../Tests/Counterexamples/ParameterSearch.lean#L27) $\dot x=-1+u$，$0\le u\le 13/16$，$x(0)=2$，障碍 $b=x$。控制保持一秒，在 $t=0,1,2$ 解三次，至 $t=3$ 停止，无额外终端目标。取 $q=1$，增益 $p>0$，$V=x^2$，衰减率 $1/2$。每次最小化 $u^2+\delta^2$，硬行和软行分别为
+
+$$
+-1+px+u\ge0,\qquad 2x(-1+u)+x^2/2\le\delta .
+$$
+
+下表的两种评分均取首次行等号时的 $x$。失败行只给出已执行前缀的观测，不能作为成功记录。
+
+| 增益 | 最优输入序列 | 采样状态至停止 | 采样评分 | 物理评分 | SP1 |
+| --- | --- | --- | --- | --- | --- |
+| $1/2$ | $0,1/2,3/4$ | $2,1,1/2,1/4$ | 2 | 2 | 完成 |
+| $3/4$ | $0,1/4,13/16$ | $2,1,1/4,1/16$ | 1 | $4/3$ | 完成 |
+| $1$ | $0,0$ | $2,1,0$ | 1 | 1 | 第三次无解 |
+
+[最优性](../Tests/Counterexamples/ParameterSearch.lean#L87)用输入下界和零松弛证明。[两次成功执行](../Tests/Counterexamples/ParameterSearch.lean#L198)和[失败前缀](../Tests/Counterexamples/ParameterSearch.lean#L209)分别验证实际 ODE。对每个 $p\ge1$，头两次零成本迫使输入为零，恒定输入的解唯一，第三次必到 $x=0$，硬行要求 $u\ge1$。因此[排除全部最优回放](../Tests/Counterexamples/ParameterSearch.lean#L131)。换成非最优控制策略属于另一个问题。
+
+取 $H(p)=3/2-p$，样本 $1/2,2$ 的正负标签均正确。令搜索参数 $p(s)=1/2+s/2$，$0\le s\le1$，$\beta=\mathrm{id}$。始终有 $H\ge1/2$、$\dot H+H\ge0$。终点 $p=1$ 仍被接受。见[样本检验](../Tests/Counterexamples/ParameterSearch.lean#L281)、[连续搜索](../Tests/Counterexamples/ParameterSearch.lean#L363)及[两种评分的比较](../Tests/Counterexamples/ParameterSearch.lean#L388)。
+
+**修正。** 若只关心可评分记录，所需的[充要条件](TheoremIndex.md#learn-019)只在筛选域内且有评分的接受点上排除假阳性。若要求整条搜索路径上的每个点都成功，可用[定量覆盖](TheoremIndex.md#learn-021)证明可靠性，再用[连续传递](TheoremIndex.md#learn-037)。
+
+<a id="retry-83"></a>
+
+## 反例 83 · GD 回退只比较前缀评分可能接受失败参数
+
+**待检验的推断。** 算法 1（印刷 60 / PDF 76）重新求解 GD 点后，若仍能读取一个较小的数值，单凭该数值即可更新记录。
+
+沿用反例 82。采样模式下由两个成功点 $1/2,3/4$ 得到[前向差商](../Tests/Counterexamples/ParameterSearch.lean#L298) $(1-2)/(1/4)=-4$。物理模式中第二个点在 $t=2/3$ 已激活，其评分为 $4/3$，两种评分不可混用。方向限制为 $[-1/2,1/2]$，起点 $1/2$。[带分类行与去掉该行的两个 LP](../Tests/Counterexamples/ParameterSearch.lean#L319)都能取最优方向 $1/2$。
+
+- 步长 1 时两分支都提出 $p=1$，前缀评分 1 小于初值 2，但第三次无解。受检版本拒绝回退更新，保留初值。
+- 步长 $1/2$ 时提出 $p=3/4$，评分同为 1，三次求解和实际执行全部完成。两次运行都由[同一验收规则](../Tests/Counterexamples/ParameterSearch.lean#L338)验证。由此也可见，停止时保留可行记录不蕴含全局最优。
+
+**适用边界。** 反例针对失败后仍比较前缀数值的实现。如果求解器在任何失败时使评分不可用，并强制拒绝此次更新，该路径已被排除。可用[评分更新判据](TheoremIndex.md#learn-036)核查实现。
+
+<a id="overshoot-84"></a>
+
+## 反例 84 · 起点的严格下降方向不能保证任意有限步改善
+
+对式 (5.10)–(5.12) 作参数层检验。取 $H(p,q)=2-p$，$D(p,q)=(p-2)^2$，方向盒为 $[-1,1]^2$，$\beta=\mathrm{id}$。从 $(1,2)$ 出发，最优方向 $(1,0)$ 的真实斜率为 $-2$。步长 3 到 $(4,2)$ 时，H 从 1 变为 −2，D 从 1 升至 4。见[精确 LP 反例](../Tests/GuidedStep.lean#L61)。
+
+这里 D 是自选光滑目标，仅检验从导数推出有限变化的逻辑。可逐时施加约束或用[严格内向条件下的短步](../Tests/GuidedStep.lean#L67)。带估计误差时需核验[真实下降所需的斜率差](TheoremIndex.md#learn-032)。
+
+<a id="empty-85"></a>
+
+## 反例 85 · 参数约束相对阶为一仍可能无合法方向
+
+沿用反例 84 的积分器、方向盒和 H。其[相对阶在全空间为一](../Tests/GuidedStep.lean#L82)。在 $(4,2)$ 处 $H=-2$，分类器行要求 $-\nu_1\ge2$，但最大值只有 1。
+
+式 (5.12) 在接受域内、H 可微、增益范围合格且方向盒含零时有[零方向见证](TheoremIndex.md#learn-022)。这个反例位于接受域外，针对不附带域限制的可行性推断。任意点可用[最大斜率判据](TheoremIndex.md#learn-023)。
+
+<a id="robot-86"></a>
+
+## 反例 86 · 离圆障碍仍有一米裕度，高阶初值合格但首步无解
+
+原书第 5.1.5 节，印刷 62–63 / PDF 78–79。使用书中 $(p_1,p_2,q_1,q_2)=(0.7426,1.9745,1.9148,0.7024)$、圆心 $(32,25)$ 与安全半径 7。选取新初态 $(24,25,0,0.7426)$。速度和位置合格，$b=1$，$\psi_1=-v+p_1 b^{q_1}=0$。由[二阶行精确展开](../Examples/RobotLearning.lean#L306)及 $u_2\ge-0.5$ 得
+
+$$
+\psi_2=-u_2-1.9148\,(0.7426)^2\le -0.555925574448<0 .
+$$
+
+[初值筛选通过但硬约束冲突](../Examples/RobotLearning.lean#L316)，无论怎样改变 CLF 松弛都无法消除冲突。[同位置静止](../Examples/RobotLearning.lean#L343)时零输入可行。[原训练初态](../Examples/RobotLearning.lean#L372)的 $b=20$ 且 $\psi_1\ge145$。取目标横向偏移 0 和自选跟踪函数，验证[零输入第一段 0.1 秒最优且安全](../Tests/RobotLearning.lean#L44)，再仅改初态得到[可行性差异](../Tests/RobotLearning.lean#L79)。未断言原仿真途经这个自选状态。
+
+第二指数 $0.7024<1$ 落在实验采样域内，超出式 (5.4) 的指数域。第二增益在任何 $[0,d)$ 上[不满足本库 K 类所需的 Lipschitz 条件](../Examples/RobotLearning.lean#L188)。仅要求 $b$ 远离零仍可使 $\psi_1=0$。对第二增益的实际自变量给出[正下界和有限上界](../Examples/RobotLearning.lean#L178)可恢复区间 Lipschitz 性，输入可行性仍要单独检查。
+
+<a id="hold-87"></a>
+
+## 反例 87 · 评分相同、完整 SP1 成功，保持段安全性却不同
+
+取 [一段两秒的系统](../Tests/Online.lean#L23) $\dot x=-1+u$，$u\in[-1,1]$，$p=q=1$，$b=x$。从 $a\in[1,4]$ 出发，唯一需解的采样点有零输入、零松弛的[最优解](../Tests/Online.lean#L99)，且 $x(t)=a-t$。不要求额外终端目标。
+
+对 $1\le a\le3$，连续首次激活在 $a-1$，故[物理评分均为 1](../Tests/Online.lean#L200)。$a>1$ 时[只查看采样点没有评分](../Tests/Online.lean#L210)。闭段安全[当且仅当 $a\ge2$](../Tests/Online.lean#L132)，而本例的行值[保持裕度当且仅当 $a\ge3$](../Tests/Online.lean#L145)。取 $a=1$ 即得到[完整 SP1 成功但越界](../Tests/Online.lean#L160)。取 $a=2$ 验证裕度条件只充分，取 $a=3$ 验证安全定理。
 
 ## 更新规则
 

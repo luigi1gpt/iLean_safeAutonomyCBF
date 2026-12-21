@@ -2,7 +2,9 @@
 
 [查看当前进度](../README.md#形式化路线) · [按原书逐项验收](BookMap.md) · [数学假设与反例](Assumptions.md)　本文的七个阶段按数学依赖划分。路线表按原书编号列出研究任务，每项注明所属的架构阶段。
 
-**[v0.4.0](Release.md#v0-4-0) · 2026-12-19**　第 4 章可行性保证以 `v0.3.0` 为开发基线，初审报告检查点为 `836dd73`。[最终复审及修订](Chapter4Remediation.md#final-review)完成后，以 `2027c3f` 发布。[路线 9](BookMap.md#step-9)完成 3/3 项，[审查整改](Chapter4Remediation.md)完成 15/15 项。[P1-01](Chapter4Coverage.md#classical-candidate) 在原有三个模块内新增经典候选证书及四条公开定理。[P1-02](Chapter4Coverage.md#realized-input) 在 `Synthesis.DirectResidual`、`Synthesis.FeasibilityQP` 中加入增广问题整段可行性和四条公开定理。[P1-03](Chapter4Coverage.md#optimal-holds) 在 `SampledData.IntervalSafety` 中补充由逐段解构造完整执行的公开定理。[P2-01](Chapter4Coverage.md#candidate-domain) 新增一个专题模块和 15 条公开结果。[P2-02](Chapter4Coverage.md#lower-bound) 新增一个专题模块和 9 条公开结果。[P2-03](Chapter4Coverage.md#certified-hold) 新增三个专题模块和 12 条公开结果。[P2-04](Chapter4Coverage.md#hold-endpoint) 新增三个专题模块和 11 条公开结果。[P2-05](Chapter4Coverage.md#direct-residual) 新增一个专题模块和 10 条公开结果。[P2-06](Chapter4Coverage.md#acc-certificate) 新增一个专题模块和 6 条公开结果。[P2-07](Chapter4Coverage.md#optimal-target) 新增一个专题模块和 6 条公开结果。[P2-08](Chapter4Coverage.md#stopping-hold) 新增一个专题模块和 4 条公开结果。[P2-09](Chapter4Coverage.md#acc-cost) 新增两个专题模块和 9 条公开结果。[P3-01](Chapter4Coverage.md#finite-horizon) 新增一个专题模块和 5 条公开结果。[P3-02](Chapter4Coverage.md#acc-units) 在车辆案例层增加一个示例模块和两个测试模块。[P3-03](Chapter4Remediation.md#p3-03) 接入来源回链、声明位置与实际依赖检查。主库共 [116 个专题模块](#migration)、184 条项目内直接依赖、[579 条公开定理与引理](TheoremIndex.md)。[反例清单](Assumptions.md)共 81 项。[附录](#modules)另列 22 个规划模块。
+**开发版 · [第 5.1 节](Chapter5Coverage.md)**　主库共 [121 个专题模块](#migration)、192 条项目内直接依赖、[620 条公开定理与引理](TheoremIndex.md)。[反例清单](Assumptions.md#fit-82)共 87 项。[附录](#modules)另列 21 个规划模块。参数搜索与物理系统解耦，由 `Learning.Replay` 固定同一条试验记录并连接两者。
+
+**[v0.4.0](Release.md#v0-4-0) · 2026-12-19**　第 4 章可行性保证以 `v0.3.0` 为开发基线，初审报告检查点为 `836dd73`。[最终复审及修订](Chapter4Remediation.md#final-review)完成后，以 `2027c3f` 发布。[路线 9](BookMap.md#step-9)完成 3/3 项，[审查整改](Chapter4Remediation.md)完成 15/15 项。[P1-01](Chapter4Coverage.md#classical-candidate) 在原有三个模块内新增经典候选证书及四条公开定理。[P1-02](Chapter4Coverage.md#realized-input) 在 `Synthesis.DirectResidual`、`Synthesis.FeasibilityQP` 中加入增广问题整段可行性和四条公开定理。[P1-03](Chapter4Coverage.md#optimal-holds) 在 `SampledData.IntervalSafety` 中补充由逐段解构造完整执行的公开定理。[P2-01](Chapter4Coverage.md#candidate-domain) 新增一个专题模块和 15 条公开结果。[P2-02](Chapter4Coverage.md#lower-bound) 新增一个专题模块和 9 条公开结果。[P2-03](Chapter4Coverage.md#certified-hold) 新增三个专题模块和 12 条公开结果。[P2-04](Chapter4Coverage.md#hold-endpoint) 新增三个专题模块和 11 条公开结果。[P2-05](Chapter4Coverage.md#direct-residual) 新增一个专题模块和 10 条公开结果。[P2-06](Chapter4Coverage.md#acc-certificate) 新增一个专题模块和 6 条公开结果。[P2-07](Chapter4Coverage.md#optimal-target) 新增一个专题模块和 6 条公开结果。[P2-08](Chapter4Coverage.md#stopping-hold) 新增一个专题模块和 4 条公开结果。[P2-09](Chapter4Coverage.md#acc-cost) 新增两个专题模块和 9 条公开结果。[P3-01](Chapter4Coverage.md#finite-horizon) 新增一个专题模块和 5 条公开结果。[P3-02](Chapter4Coverage.md#acc-units) 在车辆案例层增加一个示例模块和两个测试模块。[P3-03](Chapter4Remediation.md#p3-03) 接入来源回链、声明位置与实际依赖检查。该标签的主库共 [116 个专题模块](#migration)、184 条项目内直接依赖、[579 条公开定理与引理](TheoremIndex.md)。[反例清单](Assumptions.md)共 81 项。[附录](#modules)另列 22 个规划模块。
 
 **[v0.3.0](Release.md#v0-3-0) · 2026-12-18**　[路线 8](BookMap.md#step-8)已完成 7/7 项，覆盖[定义 3.1 · 相对阶](#relative-degree)、[定义 3.2 · HOBF](#hobf)、[定义 3.3 · HOCBF](#hocbf)、[第 3.3 节 ACC](#acc)、[定义 3.4–3.5 · 分通道相对阶和 iHOCBF](#ihocbf)与[第 3.5 节 · 高阶 QP、采样间安全和机器人案例](#hocbf-qp)。定理 3.1–3.3 均有条件证明。第 3.5 节新增 3 个专题模块、33 条公开定理与引理。[P1-02](Chapter3Remediation.md#p1-02) 为定义 3.5 增加[直达通道保留条件](#direct-channels)及 7 条公开定理。[P1-03](Chapter3Remediation.md#p1-03) 补充[二阶直达系数](#direct-coefficient)的 9 条公开定理。[P2-01](Chapter3Remediation.md#p2-01) 增补[有限段保持、解延拓与安全解存在性](#continuation)的 14 条公开定理。[P2-02](Chapter3Remediation.md#p2-02) 在[定理 3.2 的沿解条件](#book-inputs-from)中新增一个定义和两条公开定理。[P2-03](Chapter3Remediation.md#p2-03-evidence) 用两个模块、13 条公开定理区分[物理输入与完整辅助状态有界](#auxiliary-boundedness)。[P2-04](Chapter3Remediation.md#p2-04) 新增 3 个模块、11 条公开定理，处理[正阶输出提取与时间覆盖下的执行投影](#covered-projection)。[P2-05](Chapter3Remediation.md#p2-05) 为[标量区间投影与采样对照](#scalar-projection)新增 1 个模块、2 条公开定理。[P2-06](Chapter3Remediation.md#p2-06-evidence) 的[机器人保持段验证](#robot-effort-55)限定在测试层。[P2-07](Chapter3Remediation.md#p2-07-evidence) 的[对称性与目标不可达性](#robot-symmetry)由示例和测试承载。[P2-08](Chapter3Remediation.md#p2-08-evidence) 在案例层补充[ACC 正速度域](#acc-speed)。[P2-09](Chapter3Remediation.md#p2-09-evidence) 在库内与下游[独立调用三条定理](#integral-witnesses)。[P2-10](Chapter3Remediation.md#p2-10-evidence) 新增[初值增益与严格保持](#strict-initial)两个模块和 11 条公开定理。[P3-02](Chapter3Remediation.md#p3-02-evidence) 在原有模块中补充[方向族与最大元见证](#channel-family)的 4 条公开定理。该标签包含 81 个专题模块、125 条项目内直接依赖和 382 条公开定理与引理。
 
@@ -72,7 +74,8 @@ flowchart BT
   A["CBF-QP、HOCBF-QP、iHOCBF-QP 与 OCBF"]
   G["连续时间反馈<br/>闭环安全、交集与固定目标跟踪"]
   E["误差界与事件触发安全"]
-  W["参数学习与区域证书"]
+  W["第 5.1 节<br/>在线 SP1、参数搜索与实际回放"]
+  WR["规划中的区域证书"]
   T["规则优先级与覆盖几何"]
   Y["按场景组合的交通与机器人应用"]
   M --> F
@@ -146,11 +149,16 @@ flowchart BT
   H --> E
   S --> E
   X --> E
-  V --> W
+  V --> WR
+  H --> WR
   A --> W
+  J --> W
+  F --> W
+  X --> W
   A --> Y
   H --> Y
   W --> Y
+  WR --> Y
   T --> Y
 ```
 
@@ -887,7 +895,8 @@ $$
 | 方向 | 可共享的结果 | 接入前独立核查的条件 |
 |---|---|---|
 | 第 4 章可行性 | [单行裕度与罚权可行条件](#penalty)、[一阶可行域保持与后继条件](#first-order)、[高阶末行与共同控制](#high-order)、[保守辅助障碍比较](#acc-example44) | 新增硬行须共用输入。原 OCP 初始可行、强化后的末行初始可行、高阶初值、闭环沿解保持及实际采样后继可行分别核查 |
-| 第 5 章学习 | 定理 3.2、可行域内近似 | 对分类器接受的区域证明其包含于真实联合可行域，核对高阶初值与同一个控制器。有限样本准确率不能替代定理 5.1 的全域前提 |
+| 第 5.1 节参数学习 | 标准 SP1、搜索 LP、实际回放 | [评分与回放](Chapter5Coverage.md#replay)沿同一轨迹，区分预测域、方向可行集和物理输入集 |
+| 第 5 章后续计划 | 定理 3.2、可行域内近似 | 对分类器接受的区域证明其包含于真实联合可行域，核对高阶初值与同一个控制器。有限样本准确率不能替代定理 5.1 的全域前提 |
 | 第 6 章自适应 | 非负标量递推、增广与投影 | PACBF 允许 $p_i=0$ 时证明带权比较。RACBF 同时维持 $b-r\ge0$ 和 $r\ge0$。严格正性、必要性和每步 QP 可行性分别核验 |
 | 第 7 章事件触发 | 误差界、分段解、定理 3.2 | 真实系统相对阶、触发前的误差界、重置、时间覆盖各有前提。避免在证明安全前假设整段已经安全 |
 | 第 8 章 OCBF | 参考输入与在线 QP、跟踪误差 | 计入参考信号的时间导数。软 CLF 下降式保留松弛项。逐点 QP 最优不蕴含原轨迹全局最优。有限时间恢复需要定量增长界 |
@@ -945,12 +954,13 @@ iLean_safeAutonomyCBF/
 │  │  ├─ {AdaptiveQP, AdaptiveFeasibility}
 │  │  └─ OCBF
 │  ├─ Recovery/PositiveDegree
-│  ├─ Learning/{ParameterSearch, CertifiedRegion}
+│  ├─ Learning/{Online, Activation, GuidedStep, ParameterSearch, Replay, CertifiedRegion}
 │  ├─ Specifications/TORQ
 │  ├─ Geometry/DiskCover
 │  ├─ Applications/Traffic/{Headway, Coordination, Scenarios}
 │  └─ Applications/Robotics/{GroundRobot, RuleDriving, Quadrotor}
 ├─ Examples/
+│  ├─ RobotLearning.lean                 # 式 (5.13)–(5.19)，学习参数的适用域
 │  ├─ SingleIntegrator.lean             # 单积分器模型、证书与显式解
 │  ├─ SafeAndConvergent.lean            # 同一条解上的安全性与收敛性
 │  ├─ SampledIntegrator.lean            # 采样单积分器的执行与精确周期界
@@ -1000,6 +1010,7 @@ iLean_safeAutonomyCBF/
 │  ├─ RobotReachability.lean           # 连续安全直线轨迹的距离界
 │  └─ RobotSampled.lean                # 采样点取优、段间归纳与目标不可达
 ├─ Tests/
+│  ├─ {Online, Offline, GuidedStep, RobotLearning}.lean  # 第 5.1 节的执行、搜索及机器人
 │  ├─ Chapter2.lean                     # 实例调用、组合回归与原有两个反例
 │  ├─ Intersection.lean                 # 二元交、任意交和空族
 │  ├─ Interval.lean                     # 区间与半轴不变性、解的限制与延拓
@@ -1088,6 +1099,7 @@ iLean_safeAutonomyCBF/
 │  ├─ Foundations.lean                  # 直接导入轨迹与指数估计模块
 │  ├─ HighOrder.lean                    # 二阶、时变与多输入测试
 │  └─ Counterexamples/
+│     ├─ ParameterSearch.lean           # 错误接受、GD 回退与缩步修正
 │     ├─ {Intersection, BoundedCLF, JointFeasibility}
 │     ├─ {OCP, CBFExtension, FiniteEscape, Pointwise}
 │     ├─ {RelaxedCLF, OptimalRelaxation, SampledData}
@@ -1126,6 +1138,7 @@ iLean_safeAutonomyCBF/
 ├─ integration/Downstream/              # 独立 Lake 下游工程
 │  ├─ Tank.lean                         # 第 2 章水箱与采样控制
 │  └─ IntegralDemo/
+│     ├─ ParameterSearch.lean           # 受检搜索与实际安全
 │     ├─ Model.lean                     # 标量积分扩展、紧域与逐解提升
 │     ├─ Held.lean                      # 保持段、切换点和同初态转移
 │     ├─ Margins.lean                   # 保持段的中间裕度
@@ -1150,6 +1163,7 @@ iLean_safeAutonomyCBF/
 │  ├─ Chapter3Remediation.md            # 第 3 章整改记录
 │  ├─ Chapter4Coverage.md               # 第 4 章已开展部分的证据与范围
 │  ├─ Chapter4Remediation.md            # 第 4 章审查整改、验收与检查点
+│  ├─ Chapter5Coverage.md               # 从首激活评分到实际可行性
 │  ├─ TheoremIndex.md                   # 主库定理的稳定编号、适用条件与源码链接
 │  ├─ TheoremHistory.tsv                # 编号、声明名与类型修订历史
 │  ├─ Assumptions.md                    # 假设差异、反例与适用域
@@ -1178,7 +1192,7 @@ iLean_safeAutonomyCBF/
 
 ### 导入规则
 
-- [总入口](../ILeanSafeAutonomyCBF.lean)通过 `public import` 直接导入 51 个专题模块，传递覆盖全部 116 个专题模块。使用 `import ILeanSafeAutonomyCBF` 即可访问全部公开声明。直接导入的模块为 `CBF.ForwardInvariance`、`CBF.Restricted`、`CBF.Violation`、`CLF.ExponentialStability`、`Constraints.JointFeasibility`、`Constraints.ScalarBounds`、`Constraints.SymmetricBox`、`Dynamics.GlobalExistence`、`Dynamics.RelativeDegree`、`Feasibility.CandidateDomain`、`Feasibility.Comparison`、`Feasibility.FiniteHorizon`、`Feasibility.LowerBound`、`Feasibility.Positive`、`Feasibility.SecondOrder`、`HOCBF.AlongSolution`、`HOCBF.AuxiliaryBoundedness`、`HOCBF.DirectChannels`、`HOCBF.DirectCoefficient`、`HOCBF.ForwardInvariance`、`HOCBF.HOBF`、`HOCBF.InitialGains`、`HOCBF.IntegralSafety`、`HOCBF.Interval`、`HOCBF.OutputSafety`、`HOCBF.Strict`、`Invariance.Intersection`、`Invariance.Nagumo`、`Invariance.SafeExistence`、`OptimalControl.CostShift`、`OptimalControl.Feasibility`、`OptimalControl.PiecewiseClassical`、`OptimalControl.PiecewiseCost`、`OptimalControl.SquaredEffort`、`Optimization.RelaxedInterval`、`Optimization.ScalarInterval`、`SampledData.StoppingMargin`、`SampledData.TrackingError`、`Synthesis.CBFQP`、`Synthesis.DirectResidual`、`Synthesis.FeasibilityQP`、`Synthesis.FeedbackTracking`、`Synthesis.HeldCBF`、`Synthesis.HeldEndpoint`、`Synthesis.HeldFeasibility`、`Synthesis.HeldProjection`、`Synthesis.HeldSafety`、`Synthesis.HighOrderFeasibility`、`Synthesis.HOCBFMargin`、`Synthesis.HOCBFQP` 和 `Synthesis.HOCBFQPGeometry`。
+- [总入口](../ILeanSafeAutonomyCBF.lean)通过 `public import` 直接导入 52 个专题模块，传递覆盖全部 121 个专题模块。使用 `import ILeanSafeAutonomyCBF` 即可访问全部公开声明。直接导入的模块为 `CBF.ForwardInvariance`、`CBF.Restricted`、`CBF.Violation`、`CLF.ExponentialStability`、`Constraints.JointFeasibility`、`Constraints.ScalarBounds`、`Constraints.SymmetricBox`、`Dynamics.GlobalExistence`、`Dynamics.RelativeDegree`、`Feasibility.CandidateDomain`、`Feasibility.Comparison`、`Feasibility.FiniteHorizon`、`Feasibility.LowerBound`、`Feasibility.Positive`、`Feasibility.SecondOrder`、`HOCBF.AlongSolution`、`HOCBF.AuxiliaryBoundedness`、`HOCBF.DirectChannels`、`HOCBF.DirectCoefficient`、`HOCBF.ForwardInvariance`、`HOCBF.HOBF`、`HOCBF.InitialGains`、`HOCBF.IntegralSafety`、`HOCBF.Interval`、`HOCBF.OutputSafety`、`HOCBF.Strict`、`Invariance.Intersection`、`Invariance.Nagumo`、`Invariance.SafeExistence`、`Learning.Replay`、`OptimalControl.CostShift`、`OptimalControl.Feasibility`、`OptimalControl.PiecewiseClassical`、`OptimalControl.PiecewiseCost`、`OptimalControl.SquaredEffort`、`Optimization.RelaxedInterval`、`Optimization.ScalarInterval`、`SampledData.StoppingMargin`、`SampledData.TrackingError`、`Synthesis.CBFQP`、`Synthesis.DirectResidual`、`Synthesis.FeasibilityQP`、`Synthesis.FeedbackTracking`、`Synthesis.HeldCBF`、`Synthesis.HeldEndpoint`、`Synthesis.HeldFeasibility`、`Synthesis.HeldProjection`、`Synthesis.HeldSafety`、`Synthesis.HighOrderFeasibility`、`Synthesis.HOCBFMargin`、`Synthesis.HOCBFQP` 和 `Synthesis.HOCBFQPGeometry`。
 - [第 4.1 节](#penalty)可按用途独立导入。`Feasibility.Zero` 汇合 `Extrema` 与 `Penalty`，`Feasibility.SecondOrder` 经它导出定理和推论。`Feasibility.Positive` 只依赖 `Feasibility.Penalty`，两条罚权分支都无需引入 QP。只需约束几何时使用 `Constraints.BoxSupport`，通过 `Synthesis.HOCBFMargin` 可将其用于 `Synthesis.HOCBFQP` 中的实际主行。
 - [第 4.2.1 节](#first-order)有两条几何分支。`Constraints.ConflictFree` 经 `Feasibility.Invariant` 接入实际 CBF 行。`Constraints.SymmetricBox` 直接从总入口导出。只需给定闭环解上的一阶结论时导入 `Feasibility.Invariant`，在它之上分别导入 `Feasibility.Candidate` 或 `Feasibility.Recursive`。需要连接第 2 章逐点问题或式 (4.17) 时再导入 `Synthesis.FeasibilityQP`。 [变号点的可行性保持](Chapter4Coverage.md#lower-bound)可单独导入 `Feasibility.LowerBound`，无需依赖 QP。 若要检查哪些采样点还需验证下一次求解，导入 `Feasibility.FiniteHorizon` 即可。它将 `SampledData.Schedule` 的时钟和 `Feasibility.Recursive` 的允许转移结合起来。
 - [第 4.2.2 节一般理论](#high-order)在 `Feasibility.HighOrder` 把自治高阶末行接入一阶可行性判据，`Feasibility.HighOrderControl` 另引入候选函数和第 3 章沿解结论。二者均可独立于 QP 与最优控制导入。只需式 (4.27) 的有限时域接口时导入 `OptimalControl.HighOrder`，需要逐点问题、后继证明或多行判据时导入 `Synthesis.HighOrderFeasibility`。
@@ -1352,6 +1366,18 @@ iLean_safeAutonomyCBF/
 |---|---|---|
 | [`Optimization.RelaxedInterval`](../ILeanSafeAutonomyCBF/Optimization/RelaxedInterval.lean) | 可行集凸性、唯一解的必要条件、带松弛的区间 QP | `IsQuadraticProgram.convex`、`HasUniqueOptimum.weight_pos`、`isQuadraticProgram_relaxed_Icc`、`hasOptimum_iff_relaxed_Icc`、`hasUniqueOptimum_iff_relaxed_Icc` |
 
+### 第 5.1 节的五个学习模块
+
+| 模块 | 数学职责 | 主要声明 |
+| --- | --- | --- |
+| [Online](../ILeanSafeAutonomyCBF/Learning/Online.lean) | SP1、幂增益、共用输入、初值、采样与安全 | `Online.Solves`、`Online.Feasible`、`Online.Solves.safe_of_margin` |
+| [Activation](../ILeanSafeAutonomyCBF/Learning/Activation.lean) | 首次激活、部分评分、真实与预测的可行图 | `Observation.Score`、`Offline.Verified`、`Offline.transfer_iff` |
+| [GuidedStep](../ILeanSafeAutonomyCBF/Learning/GuidedStep.lean) | 参数流、精确或估计方向 LP、步长 | `MinimizesSlope`、`IsParameterFlow.accepted_antitone` |
+| [ParameterSearch](../ILeanSafeAutonomyCBF/Learning/ParameterSearch.lean) | 估计器、FGO、GD 回退及有限轮验收 | `Search.Run`、`Search.Run.verified` |
+| [Replay](../ILeanSafeAutonomyCBF/Learning/Replay.lean) | 观测方式、试验记录到搜索问题的转换及返回值保证 | `Online.offline`、`Online.run_solves`、`Online.run_safe` |
+
+参数空间分类器的可靠性与给定物理执行的安全性需要不同证据。见[第 5.1 节覆盖表](Chapter5Coverage.md)及[独立下游的积分器验证](../integration/Downstream/IntegralDemo/ParameterSearch.lean#L75)。
+
 ### 七个阶段与验收信号
 
 | 阶段 | 研究内容 | 最小可验收成果 |
@@ -1359,7 +1385,7 @@ iLean_safeAutonomyCBF/
 | 1 模块拆分与基础完善 | 分离数学基础、解、正则边界、交集、CBF 与 CLF | 保留原有声明和两个反例，验证任意交、两个独立示例及两个新增反例。统一测试并审查公理依赖 |
 | 2 补齐第 2.5 节（已完成，5/5） | 共同输入、有限时域与逐点问题、松弛估计、跟踪与分段执行 | 完成联合可行性、式 (2.17)–(2.21)、连续反馈安全、常目标跟踪与采样执行。证明区间安全拼接及单积分器的精确周期界，验证两秒保持反例 |
 | 3 第 3 章（已完成，7/7） | 相对阶、标量递推、HOBF、HOCBF、增广、逐点优化与保持执行 | 已实现定义 3.1–3.5 和定理 3.1–3.3 的条件版。验证时间混合项、ACC 两类增益、独轮车三阶展开与辅助界。完成高阶 QP 和采样间安全的充分条件，检验机器人相对阶退化与代价选择。用区间投影对照连续与采样执行 |
-| 4 第 4–5 章（进行中，第 4 章 3/3） | 罚权、联合可行性、可行域不变性、后继保持、学习区域 | [第 4.1 节](#penalty)覆盖单行判据与罚权存在性。[第 4.2 节引言与第 4.2.1 节](#first-order)覆盖输入冲突、一阶行保持、共同控制与后继条件。第三项已完成[第 4.2.2 节一般理论](#high-order)、[例 4.4](#acc-example44)及[第 4.3 节](#acc-case)。初审各项的验收状态见[第 4 章整改清单](Chapter4Remediation.md)。 |
+| 4 第 4–5 章（进行中，第 4 章 3/3，第 5 章 1/2） | 罚权、联合可行性、可行域不变性、后继保持、学习区域 | [第 4.1 节](#penalty)覆盖单行判据与罚权存在性。[第 4.2 节引言与第 4.2.1 节](#first-order)覆盖输入冲突、一阶行保持、共同控制与后继条件。第三项已完成[第 4.2.2 节一般理论](#high-order)、[例 4.4](#acc-example44)及[第 4.3 节](#acc-case)。初审各项的验收状态见[第 4 章整改清单](Chapter4Remediation.md)。[第 5.1 节](Chapter5Coverage.md)已核验搜索返回点与实际可行性的关系。 |
 | 5 第 6–7 章 | 参数与松弛自适应、误差界和事件触发 | 验证辅助变量非负与联合输入。事件触发独立提供区间安全和时间覆盖条件，两支可分开实现 |
 | 6 第 8 章 | 分层规划、跟踪与越界恢复 | 给定参考轨迹，证明适用的硬约束结论及含松弛项的跟踪估计。单列恢复时间界。其研究可在阶段 3 后提前开展 |
 | 7 第 9–10 章 | 组合应用和独立的规则、几何引理 | 先做跟车约束切换与圆盘相切边界，再扩展到真实场景。清楚标记证明、条件性命题及仿真观察 |
@@ -1471,7 +1497,7 @@ python -B scripts/test_evidence.py -v
 
 ## 附录　逐文件依赖清单
 
-下表按拓扑顺序列出 **138 个模块和 227 条直接依赖**，不计 Mathlib、总入口、脚本、案例和测试。路径省略库前缀和 `.lean`。每个依赖项均在使用方之前列出。“仅 Mathlib”表示没有项目内直接依赖。
+下表按拓扑顺序列出 **142 个模块和 233 条直接依赖**，不计 Mathlib、总入口、脚本、案例和测试。路径省略库前缀和 `.lean`。每个依赖项均在使用方之前列出。“仅 Mathlib”表示没有项目内直接依赖。
 
 | 范围 | 专题模块 | 项目内直接依赖 |
 |---|---:|---:|
@@ -1492,8 +1518,9 @@ python -B scripts/test_evidence.py -v
 | 第 4 章 P2-08 新增（制动距离与保持时长） | 1 | 1 |
 | 第 4 章 P2-09 新增（代价平移与平方积分） | 2 | 0 |
 | 第 4 章 P3-01 新增（有限时域后继可行性） | 1 | 2 |
-| **当前已实现** | **116** | **184** |
-| 规划中（第 3 组的 `CBF/Reciprocal`、第 4 组的两个学习模块以及第 5–7 组） | 22 | 43 |
+| 第 5.1 节新增（参数搜索与在线复核） | 5 | 8 |
+| **当前已实现** | **121** | **192** |
+| 规划中（第 3 组的 `CBF/Reciprocal`、第 4 组的 `Learning/CertifiedRegion` 以及第 5–7 组） | 21 | 41 |
 
 清单已检查模块重名、悬空引用、拓扑顺序、顶层目录环路与阶段倒置。另核对高阶不变性不依赖一阶定理 2.1 或 QP，第 8 章的 OCBF 不依赖第 4–7 章的专门定理。这些检查针对设计清单，未编译规划中的模块。
 
@@ -1633,7 +1660,11 @@ python -B scripts/test_evidence.py -v
 | `Synthesis/HighOrderFeasibility` | 已实现高阶逐点问题、后继可行、整段共同控制与多行判据 | `OptimalControl/HighOrder`、`Synthesis/HOCBFQPGeometry`、`Synthesis/FeasibilityQP`、`Feasibility/Recursive` |
 | `Synthesis/DirectResidual` | 已实现直接残差、区间收缩、逐点与整段可行性判据 | `Synthesis/HighOrderFeasibility` |
 | `Optimization/RelaxedInterval` | 已实现带偏移与尺度的松弛区间 QP、最优解存在性及唯一性 | `Optimization/QuadraticProgram`、`Constraints/InputGeometry`、`Optimization/QuadraticCost` |
-| `Learning/ParameterSearch` | 首次激活指标、在线评估与离线 FGO 的接口 | `Synthesis/HOCBFQP`、`SampledData/Schedule` |
+| `Learning/Online` | 已实现 SP1、幂增益及有限采样执行 | `Synthesis/HOCBFQPGeometry`、`Synthesis/HeldSafety` |
+| `Learning/Activation` | 已实现首次激活、离线评分与标签转移 | 仅 Mathlib |
+| `Learning/GuidedStep` | 已实现参数流、方向 LP 与短步性质 | `Foundations/Comparison`、`Constraints/InputGeometry` |
+| `Learning/ParameterSearch` | 已实现参数估计接口与受检的有限轮 FGO | `Learning/Activation`、`Learning/GuidedStep` |
+| `Learning/Replay` | 已实现在线执行与搜索结果之间的连接 | `Learning/Online`、`Learning/ParameterSearch` |
 | `Learning/CertifiedRegion` | 分类区域包含关系与共享控制下的可行性保持 | `Feasibility/Invariant`、`HOCBF/ForwardInvariance` |
 
 ### 5　自适应和事件触发

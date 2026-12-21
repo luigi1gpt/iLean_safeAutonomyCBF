@@ -1,5 +1,7 @@
 # CBF 理论库的使用方式与最终定位
 
+**开发版**　[第 5.1 节 · 从学习参数到执行验证](#learning) · [公式与适用条件](Chapter5Coverage.md) · [反例 82–87](Assumptions.md#fit-82)。以下学习接口只在开发工作树中提供。已发布版本的统计和依赖配置单独保留。
+
 **[v0.4.0](Release.md#v0-4-0) 新增**　[第 4.1 节 · 罚权与输入可行性](#penalty) · [第 4.2 节引言与第 4.2.1 节 · 输入冲突、共同控制与后继可行性](#first-order) · [第 4.2.2 节一般理论 · 高阶约束与实际轨迹安全](#high-order) · [例 4.4 · 保守下界与速度上界](#acc-example44) · [第 4.3 节 · 区间 QP](#acc-case) · [经典候选与实际导数](#classical-candidate) · [共同输入与整段可行性](#realized-input) · [候选函数的域与延拓](#candidate-domain) · [变号与可行下界](#lower-bound) · [核验实际保持段](#certified-hold) · [切换前的条件与终点可行性](#hold-endpoint) · [式 (4.27) 直接残差](#direct-residual) · [受限 CBF 证书与边界反证](#acc-certificate) · [有限前缀误差与目标触达](#optimal-target)
 
 **本库的长期目标是成为安全控制研究中可独立引用、可复用、可追溯的 Lean 4 数学基础库。** 研究者可以引入已验证的定理，为自己的模型证明适用条件，再将所得结论用于控制器验证、论文或新的数学研究。
@@ -8,7 +10,7 @@
 
 ## 目前可以使用哪些成果
 
-`v0.4.0` 含 116 个专题模块、579 条公开定理与引理、81 个编号反例。[总入口](../ILeanSafeAutonomyCBF.lean)直接导入 51 个模块，其余专题通过公开依赖导出。独立项目可按[版本对照](#public-dependency)固定正式标签，也可在[本地路径下游](#downstream-examples)联调。
+`v0.4.0` 含 116 个专题模块、579 条公开定理与引理、81 个编号反例。[发布版总入口](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/blob/v0.4.0/ILeanSafeAutonomyCBF.lean)直接导入 51 个模块，其余专题通过公开依赖导出。独立项目可按[版本对照](#public-dependency)固定正式标签，也可在[本地路径下游](#downstream-examples)联调。
 
 先在[定理索引](TheoremIndex.md)按问题选取合适的版本，复制条目中的完整 Lean 声明名，用 `#check` 查看类型。例如，[CBF-001](TheoremIndex.md#cbf-001) 需要对所有安全状态验证实际反馈，[CLF-004](TheoremIndex.md#clf-004) 只要求沿给定解在整个时间半轴验证实际输入。
 
@@ -2017,6 +2019,19 @@ lake build ILeanSafeAutonomyCBF
 
 若两个仓库位于同一父目录，联调时可将 `git` 和 `rev` 两行一起换成 `path = "../iLean_safeAutonomyCBF"`。切换依赖来源后重新运行 `lake update iLean_safeAutonomyCBF`。本地路径使用当前工作区的源码，验证公开标签时请恢复 `git` 和 `rev` 并重新核对锁文件。论文归档时请记录实际使用的提交号，保存 `lean-toolchain` 和 `lake-manifest.json`。
 
+<a id="learning"></a>
+
+### 在开发版核验第 5.1 节的返回值
+
+使用本地路径依赖，在项目根目录执行 `lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.ParameterSearch`。独立示例通过公开入口导入学习模块。
+
+1. 按[单积分器示例](../integration/Downstream/IntegralDemo/ParameterSearch.lean#L19)配置 `Learning.Online`。固定每个参数对应的试验、已完成段数、障碍及终点目标。选择 `Online.offline` 的最后一个布尔参数，`false` 只读采样点，`true` 读取物理时窗。
+2. 证明[种子记录有效](../integration/Downstream/IntegralDemo/ParameterSearch.lean#L68)。未激活的轨迹没有原式评分。目标集取 `Set.univ` 时不检查到达误差。
+3. 用 `Search.exists_run` 得到受检搜索的一次运行，或自行提交候选方向和 LP 证明。用 `Search.Run.verified` 提取返回点和评分界，再以 `Online.run_solves` 提取相同记录下的完整执行。
+4. 对每个保持段和障碍另证行值损失上界及沿解正则性，调用 [`Online.run_safe`](../ILeanSafeAutonomyCBF/Learning/Replay.lean#L91)。[下游完整证明](../integration/Downstream/IntegralDemo/ParameterSearch.lean#L75)给出可行、安全和评分上界三项结论。
+
+应区分估计梯度和真实导数。检验实际更新分支可参考[差商与 LP 两分支](../Tests/Counterexamples/ParameterSearch.lean#L338)，检验参数流能否转移到 SP1 可参考[覆盖正例](../Tests/Offline.lean#L64)。
+
 <a id="downstream-examples"></a>
 
 ### 2. 用独立 Lake 项目验证公共接口
@@ -2034,7 +2049,7 @@ name = "IntegralDemo"
 globs = ["IntegralDemo.+"]
 ```
 
-在**下游项目根目录**构建两个目标，随后可用 Lean 内核重放全部 16 个模块，其中 `Tank` 为一个模块，`IntegralDemo` 包含 15 个模块。
+在**下游项目根目录**构建两个目标。按上述 `v0.4.0` 示例可重放 16 个模块。当前开发版另有 [`IntegralDemo.ParameterSearch`](../integration/Downstream/IntegralDemo/ParameterSearch.lean)，合计 17 个下游模块，使用时需依赖本地开发版。
 
 ```powershell
 lake build Tank IntegralDemo

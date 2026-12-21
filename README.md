@@ -10,9 +10,19 @@
 
 定理索引按研究问题组织，可按中英文名称、稳定编号或 Lean 声明名检索。常用入口包括[定理 2.1 的状态反馈版](docs/TheoremIndex.md#cbf-001)、[定理 2.2 的状态反馈版](docs/TheoremIndex.md#clf-001)和[交集不变性](docs/TheoremIndex.md#inv-002)。
 
+<a id="chapter5-learning"></a>
+
+## 当前进度 · 第 5.1 节的参数搜索与实际可行性
+
+开发版共 **121 个专题模块、620 条公开定理与引理、87 个编号反例**。以 [v0.4.0](docs/Release.md#v0-4-0) 为稳定基线，在 [586fab9](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/586fab9ea41e51f323ee8dc07a007c1cdf4f1cf2) 上新增 5 个专题模块、[41 条公开结果](docs/TheoremIndex.md#learn-001)和[反例 82–87](docs/Assumptions.md#fit-82)。第 5 章路线 1/2。学习模块目前通过本地开发版使用。
+
+- **参数如何验收**　[在线 SP1](docs/Chapter5Coverage.md#online)固定初值、同一组障碍和实际采样执行。[离线 SP2](docs/Chapter5Coverage.md#classifier)分开检查评分、预测和整段执行。三步算例中，参数从 1/2 改为 1 后首次激活评分由 2 降至 1，第三次 QP 却无解。
+- **能证明什么**　[FGO 与 GD 共同复核](docs/Chapter5Coverage.md#search)从已验证的初值出发，有限轮后仍有真实可执行的记录，评分不增。进一步证明[采样间安全](docs/Chapter5Coverage.md#replay)时需核验沿解正则性与保持裕度。
+- **如何复用**　[逐式覆盖 (5.1)–(5.19)](docs/Chapter5Coverage.md) · [机器人参数边界](docs/Assumptions.md#robot-86) · [下游调用示例](docs/LibraryUsage.md#learning)。
+
 <a id="chapter4-review"></a>
 
-## 当前进度 · 第 4 章可行性保证理论库正式发布
+## 稳定版本 · 第 4 章可行性保证理论库正式发布
 
 **[v0.4.0](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/releases/tag/v0.4.0) 已于 2026 年 12 月 19 日发布。** 附注标签指向 [`2027c3f`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/2027c3f10c8523db4437c9fc71184c00d9484672)。本版在第 2、3 章的基础上新增 35 个专题模块、197 条公开定理与引理和 24 个编号反例，覆盖罚权、共同控制、整段轨迹存在性、高阶约束与 ACC 采样执行。可查阅[逐式覆盖表](docs/Chapter4Coverage.md)、[定理索引](docs/TheoremIndex.md)及[下游配置](docs/LibraryUsage.md#public-dependency)。
 
@@ -50,7 +60,7 @@
 
 **[P1-01 · 经典候选的可微性](docs/Chapter4Remediation.md#p1-01)**　`IsCandidateOn` 保留代数判别。新增 [`IsClassicalCandidateOn`](ILeanSafeAutonomyCBF/Feasibility/Barrier.lean#L105) 核验原输出和辅助障碍在域内各点可微，给出[沿解导数与残差行的对应关系](docs/Chapter4Coverage.md#classical-candidate)。[反例 69](docs/Assumptions.md#candidate-kink-69) 中，代数辅助行值为 $3/2$，沿同一输入的实际右导数计算却得到 $-1/2$。参阅[光滑正例](Tests/ClassicalCandidate.lean)和[独立下游](docs/LibraryUsage.md#classical-candidate)。
 
-开发版共 **116 个专题模块、579 条公开定理与引理、81 个编号反例**。P3-01 新增 [FEAS-115–119](docs/Chapter4Coverage.md#finite-horizon)。P2-09 新增 [OCP-026–034](docs/Chapter4Coverage.md#acc-cost)。P2-08 新增 [SD-041–044](docs/Chapter4Coverage.md#stopping-hold)。P2-07 新增 [SD-035–040](docs/Chapter4Coverage.md#optimal-target)。P2-06 新增 [CBF-014–019](docs/Chapter4Coverage.md#acc-certificate)。P2-05 新增 [FEAS-105–114](docs/Chapter4Coverage.md#direct-residual)。P2-04 新增 [CBF-012–013、FEAS-098–104、SD-033–034](docs/Chapter4Coverage.md#hold-endpoint)。P2-03 新增 [DYN-023–024、FEAS-091–097、SD-030–032](docs/Chapter4Coverage.md#certified-hold)。P2-02 新增 [FEAS-082–090](docs/TheoremIndex.md#feas-082)，P2-01 新增 [FEAS-067–081](docs/TheoremIndex.md#feas-067)。三项 P1 共新增 FEAS-059–066 和 [SD-029](docs/TheoremIndex.md#sd-029)。以上结果均已收入 `v0.4.0`。
+`v0.4.0` 共 **116 个专题模块、579 条公开定理与引理、81 个编号反例**。P3-01 新增 [FEAS-115–119](docs/Chapter4Coverage.md#finite-horizon)。P2-09 新增 [OCP-026–034](docs/Chapter4Coverage.md#acc-cost)。P2-08 新增 [SD-041–044](docs/Chapter4Coverage.md#stopping-hold)。P2-07 新增 [SD-035–040](docs/Chapter4Coverage.md#optimal-target)。P2-06 新增 [CBF-014–019](docs/Chapter4Coverage.md#acc-certificate)。P2-05 新增 [FEAS-105–114](docs/Chapter4Coverage.md#direct-residual)。P2-04 新增 [CBF-012–013、FEAS-098–104、SD-033–034](docs/Chapter4Coverage.md#hold-endpoint)。P2-03 新增 [DYN-023–024、FEAS-091–097、SD-030–032](docs/Chapter4Coverage.md#certified-hold)。P2-02 新增 [FEAS-082–090](docs/TheoremIndex.md#feas-082)，P2-01 新增 [FEAS-067–081](docs/TheoremIndex.md#feas-067)。三项 P1 共新增 FEAS-059–066 和 [SD-029](docs/TheoremIndex.md#sd-029)。以上结果均已收入 `v0.4.0`。
 
 ### 第 4.3 节 · ACC 可行性案例
 
@@ -192,13 +202,13 @@ rev = "v0.4.0"
 全书路线已完成前 **9 / 15** 项。[第 2 章](docs/Chapter2Coverage.md#decisions)已验收 **19 / 19**，[第 3 章](docs/Chapter3Coverage.md#decisions)已验收 **7 / 7**，[第 4 章](docs/Chapter4Coverage.md)已验收 **3 / 3**。全书路线和审查整改分别计数，[第 4 章整改](docs/Chapter4Remediation.md)为 **15 / 15**。
 
 <details>
-<summary>展开全书路线。表内“下一步”指首个未完成的理论主题。第 4 章已随 v0.4.0 发布。</summary>
+<summary>展开全书路线。表内“下一步”指首个未完成的理论主题。第 5.1 节已在开发版中完成。</summary>
 
 <!-- roadmap:start -->
 
 **已完成 9 / 15 项**　每项对应表中一行，按验收清单计数。
 
-**下一步**　[第 9a 项 · 学习与可行域认证](docs/BookMap.md#step-9a)　§5.1。定义在线与离线问题、首次激活指标、参数搜索及其可行性判据。
+**下一步**　[第 9a 项 · 学习与可行域认证](docs/BookMap.md#step-9a)　定义 5.1–5.2、定理 5.1。显式要求分类器接受区域包含于真实可行域，在共享控制器下证明保持性，并区分有限样本精度和全域保证。
 
 | 阶段 | 理论内容 | 对应原书 | 当前进度 |
 | --- | --- | --- | --- |
@@ -211,7 +221,7 @@ rev = "v0.4.0"
 | 7 | [CBF–CLF–QP](docs/BookMap.md#step-7) | 第 2.5 节 | ✅ 已完成 |
 | 8 | [高阶控制障碍函数 HOCBF](docs/BookMap.md#step-8) | 第 3 章 | ✅ 已完成 |
 | 9 | [可行性保证](docs/BookMap.md#step-9) | 第 4 章 | ✅ 已完成 |
-| 9a | [学习与可行域认证](docs/BookMap.md#step-9a) | 第 5 章 | ▶️ 下一步 0/2 |
+| 9a | [学习与可行域认证](docs/BookMap.md#step-9a) | 第 5 章 | 🟡 进行中 1/2 |
 | 10 | [自适应控制障碍函数 AdaCBF](docs/BookMap.md#step-10) | 第 6 章 | 待开展 0/3 |
 | 11 | [未知动力学与事件触发](docs/BookMap.md#step-11) | 第 7 章 | 待开展 0/3 |
 | 12 | [分层最优控制与安全恢复](docs/BookMap.md#step-12) | 第 8 章 | 待开展 0/3 |
@@ -250,10 +260,12 @@ rev = "v0.4.0"
 
 [完整架构设计方案](docs/Architecture.md)说明模块依赖和七阶段路线。`v0.4.0` 主库收录 116 个专题模块、579 条公开定理与引理，测试累计覆盖 81 个编号反例。式 (2.20) 的有限时域安全性与[采样执行](docs/Architecture.md#sampled)共用[任意起点的区间安全判据](docs/TheoremIndex.md#cbf-006)。式 (2.21) 的逐点最优性、[连续反馈下的跟踪](docs/Architecture.md#relaxed)和保持期间的安全性各有独立条件。
 
-使用 `import ILeanSafeAutonomyCBF` 即可访问主库的全部公开声明，命名空间为 `SafeAutonomyCBF`。`v0.4.0` 的[总入口](ILeanSafeAutonomyCBF.lean)直接公开导入以下 51 个模块，传递覆盖[全部 116 个专题模块](docs/Architecture.md#modules)。相较 `v0.3.0` 的 32 个直接导入，本次增加 `CBF.Restricted`、`Constraints.SymmetricBox`、`Feasibility.CandidateDomain`、`Feasibility.Comparison`、`Feasibility.FiniteHorizon`、`Feasibility.LowerBound`、`Feasibility.Positive`、`Feasibility.SecondOrder`、`OptimalControl.CostShift`、`OptimalControl.SquaredEffort`、`Optimization.RelaxedInterval`、`SampledData.StoppingMargin`、`SampledData.TrackingError`、`Synthesis.DirectResidual`、`Synthesis.FeasibilityQP`、`Synthesis.HeldEndpoint`、`Synthesis.HeldFeasibility`、`Synthesis.HighOrderFeasibility` 和 `Synthesis.HOCBFMargin`。
+使用 `import ILeanSafeAutonomyCBF` 即可访问主库的全部公开声明，命名空间为 `SafeAutonomyCBF`。开发版[总入口](ILeanSafeAutonomyCBF.lean)直接公开导入以下 52 个模块，传递覆盖[全部 121 个专题模块](docs/Architecture.md#modules)。其中新增的 `Learning.Replay` 导出第 5.1 节的五个模块。
+
+`v0.4.0` 比 `v0.3.0` 多 19 个直接导入，分别是 `CBF.Restricted`、`Constraints.SymmetricBox`、`Feasibility.CandidateDomain`、`Feasibility.Comparison`、`Feasibility.FiniteHorizon`、`Feasibility.LowerBound`、`Feasibility.Positive`、`Feasibility.SecondOrder`、`OptimalControl.CostShift`、`OptimalControl.SquaredEffort`、`Optimization.RelaxedInterval`、`SampledData.StoppingMargin`、`SampledData.TrackingError`、`Synthesis.DirectResidual`、`Synthesis.FeasibilityQP`、`Synthesis.HeldEndpoint`、`Synthesis.HeldFeasibility`、`Synthesis.HighOrderFeasibility` 和 `Synthesis.HOCBFMargin`。
 
 <details>
-<summary>展开开发版 51 个模块的导入语句</summary>
+<summary>展开开发版 52 个模块的导入语句</summary>
 
 ```lean
 import ILeanSafeAutonomyCBF.CBF.ForwardInvariance
@@ -285,6 +297,7 @@ import ILeanSafeAutonomyCBF.HOCBF.Strict
 import ILeanSafeAutonomyCBF.Invariance.Intersection
 import ILeanSafeAutonomyCBF.Invariance.Nagumo
 import ILeanSafeAutonomyCBF.Invariance.SafeExistence
+import ILeanSafeAutonomyCBF.Learning.Replay
 import ILeanSafeAutonomyCBF.OptimalControl.CostShift
 import ILeanSafeAutonomyCBF.OptimalControl.Feasibility
 import ILeanSafeAutonomyCBF.OptimalControl.PiecewiseClassical
@@ -334,7 +347,7 @@ python -B scripts/test_evidence.py -v
 
 随后三条 `leanchecker` 命令让 Lean 内核分别重放主库、示例与测试。`Roadmap.lean` 核对本页路线表、清单和已勾选项中的 Lean 文件路径。
 
-最后两条命令使用 Python 3.10 及以上版本的标准库。Linux 可用 `python3`。[文档与架构检查](scripts/check_evidence.py)核对本地链接、声明位置、第 3、4 章的来源回链和主库导入关系。[回归测试](scripts/test_evidence.py)在临时副本中改坏三处证据，分别检查诊断与恢复结果。[持续集成](.github/workflows/lean_action_ci.yml)在 `build` 开始时运行这两步。文档对数学命题的解释仍须[人工复核](docs/TheoremAdmission.md#evidence-checks)。
+最后两条命令使用 Python 3.10 及以上版本的标准库。Linux 可用 `python3`。[文档与架构检查](scripts/check_evidence.py)核对本地链接、声明位置、第 3、4、5 章的来源回链和主库导入关系。[回归测试](scripts/test_evidence.py)在临时副本中注入四组故障，分别检查诊断与恢复结果。[持续集成](.github/workflows/lean_action_ci.yml)在 `build` 开始时运行这两步。文档对数学命题的解释仍须[人工复核](docs/TheoremAdmission.md#evidence-checks)。
 
 若内核重放时内存占用过高，可在单独的 PowerShell 会话中先运行 `$env:LEAN_NUM_THREADS = "2"`，再依次执行上述三条 `leanchecker` 命令。此设置限制并发数，检查范围不变。
 
@@ -377,8 +390,9 @@ python -B scripts/test_evidence.py -v
 - [`IntegralDemo.StoppingMargin`](integration/Downstream/IntegralDemo/StoppingMargin.lean) 在双积分器上检验制动距离、保持时长和换力条件。
 - [`IntegralDemo.CostComparison`](integration/Downstream/IntegralDemo/CostComparison.lean) 在单积分器上验证纯积分最优性及状态相关的平移何时改变排序。
 - [`IntegralDemo.FiniteHorizon`](integration/Downstream/IntegralDemo/FiniteHorizon.lean) 检验末段只剩半秒时的后继求解、多个允许输入和无后继的情况。
+- [`IntegralDemo.ParameterSearch`](integration/Downstream/IntegralDemo/ParameterSearch.lean) 验证有限搜索返回的可执行性和逐段安全。
 
-这里验证本地路径依赖，共 16 个下游模块。使用 Git 依赖时，请按[下游示例配置](docs/LibraryUsage.md#downstream-examples)同时固定主库和示例的版本。`v0.4.0` 包含全部 16 个模块，`v0.3.0` 包含其中 5 个。
+这里验证本地路径依赖，共 17 个下游模块。使用 Git 依赖时，请按[下游示例配置](docs/LibraryUsage.md#downstream-examples)同时固定主库和示例的版本。`v0.4.0` 包含其中 16 个模块，`v0.3.0` 包含其中 5 个。
 
 ### 示例和回归测试
 

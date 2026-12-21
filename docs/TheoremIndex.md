@@ -4,6 +4,8 @@
 
 每条主库公开具名定理或引理都有独立编号。按下表选择要证明的结论，也可用 Ctrl+F 搜索中文、英文、编号或 Lean 名称。条目中的完整声明名链接到源码对应行，复制名称即可在 Lean 中查询。
 
+**开发版 · [第 5.1 节](Chapter5Coverage.md)**　新增 LEARN-001–041，全库共 620 条公开定理与引理。可从[首次激活](#learn-012)、[分类结果转移](#learn-019)、[有限搜索](#learn-034)和[返回轨迹安全](#learn-041)查起。
+
 **版本范围**　[`v0.4.0`](Release.md#v0-4-0) 包含 579 条公开定理与引理，保留 [`v0.3.0` 的 382 个编号](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/blob/v0.3.0/docs/TheoremIndex.md)，新增 197 条。按正式标签使用时可查阅[发布快照](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/blob/v0.4.0/docs/TheoremIndex.md)及[下游引用方法](LibraryUsage.md#public-dependency)。
 
 **按第 3 章原书编号反查**　[公式](Chapter3Coverage.md#formulas) · [定义](Chapter3Coverage.md#definitions) · [三条定理](Chapter3Coverage.md#theorems) · [式 (3.19) 的量词](Chapter3Coverage.md#quantifiers) · [例与注记](Chapter3Coverage.md#examples) · [无编号主张](Chapter3Coverage.md#applications) · [图示](Chapter3Coverage.md#figures) · [反例](Chapter3Coverage.md#limits)。相关条目的“来源”栏可直接返回对应行。
@@ -12,6 +14,8 @@
 
 | 想证明什么 | 选用哪条结果 |
 | --- | --- |
+| 分类器接受或求解 LP 能否保证 SP1 可行？ | [充要条件 LEARN-019](#learn-019) · [覆盖 LEARN-021](#learn-021) · [连续搜索 LEARN-037](#learn-037) · [反例 82](Assumptions.md#fit-82) |
+| 搜索返回的参数可否直接执行？ | [两分支复核 LEARN-034](#learn-034) · [在线执行 LEARN-040](#learn-040) · [安全 LEARN-041](#learn-041) · [反例 83](Assumptions.md#retry-83) |
 | 有限时域内哪些采样点还需验证后继 QP？ | [下一段 FEAS-115](#feas-115) · [终点 FEAS-116](#feas-116) · [带时钟的状态 FEAS-117](#feas-117) · [固定转移 FEAS-118](#feas-118) · [迭代 FEAS-119](#feas-119) · [两秒与四秒](Chapter4Coverage.md#finite-horizon) |
 | 固定状态下的目标移项能否用于整段最优性？ | [固定状态 OCP-026](#ocp-026) · [两条轨迹 OCP-027](#ocp-027) · [等积分 OCP-028](#ocp-028) · [精确条件 OCP-029](#ocp-029) · [逐时刻支配 OCP-030](#ocp-030) |
 | 如何证明平方积分为零或严格为正？ | [可积性 OCP-031](#ocp-031) · [非负性 OCP-032](#ocp-032) · [零值 OCP-033](#ocp-033) · [严格正性 OCP-034](#ocp-034) · [反例 81](Assumptions.md#acc-cost-81) |
@@ -8334,6 +8338,582 @@ import ILeanSafeAutonomyCBF
 | 适用限制 | 结论限于给定链上的采样时刻。未假定采样时刻趋于无穷，不保证覆盖整个时域。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
+## 第 5.1 节 · 在线执行、参数评分与可行性引导搜索
+
+<a id="learn-001"></a>
+
+### LEARN-001 · 非负层上的幂增益
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Power gain on a nonnegative level |
+| 来源 | [第 5.1 节](Chapter5Coverage.md#online) · 式 (5.4) |
+| 数学假设 | 当前递推层 s ≥ 0。 |
+| 数学结论 | 奇延拓与 p s^q 一致。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.powerGain_of_nonneg`](../ILeanSafeAutonomyCBF/Learning/Online.lean#L33) |
+| 适用限制 | 负层使用本库选定的奇延拓。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-002"></a>
+
+### LEARN-002 · 实幂增益在非负半轴的导数
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | One-sided derivative of the power gain |
+| 来源 | [第 5.1 节](Chapter5Coverage.md#online) · 式 (5.4) |
+| 数学假设 | q ≥ 1，s ≥ 0。 |
+| 数学结论 | 半轴内导数为 p q s^(q−1)。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.powerGain_hasDerivWithinAt`](../ILeanSafeAutonomyCBF/Learning/Online.lean#L37) |
+| 适用限制 | 零点在结论中取右导数。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-003"></a>
+
+### LEARN-003 · 有界非负区间上的 K 类幂增益
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Class K power gain on a bounded interval |
+| 来源 | [第 5.1 节](Chapter5Coverage.md#online) · 式 (5.4)、定义 2.1 |
+| 数学假设 | p > 0，q ≥ 1，d > 0。 |
+| 数学结论 | 在 [0,d) 上为 K 类，Lipschitz 界可取 p q d^(q−1)。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.powerGain_isClassK`](../ILeanSafeAutonomyCBF/Learning/Online.lean#L44) |
+| 适用限制 | 对 q > 1 未给出无界半轴统一常数。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-004"></a>
+
+### LEARN-004 · SP1 漂移递推的幂函数展开
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Power recursion along the drift in SP1 |
+| 来源 | [第 5.1 节](Chapter5Coverage.md#online) · 式 (5.4) |
+| 数学假设 | 当前层非负。 |
+| 数学结论 | 递推下一层为沿漂移的全导数加同类型共享的幂增益。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.Online.psi_step`](../ILeanSafeAutonomyCBF/Learning/Online.lean#L145) |
+| 适用限制 | 沿实际输入的导数另需低阶系数消失或补末行输入项。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-005"></a>
+
+### LEARN-005 · 有限输入盒与二次代价下的 SP1
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | SP1 as a quadratic program |
+| 来源 | [第 5.1 节](Chapter5Coverage.md#online) · 式 (5.3) |
+| 数学假设 | 有限维输入，有限障碍与盒约束，输入代价为二次函数。 |
+| 数学结论 | 输入、HOCBF 和松弛 CLF 构成二次规划。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.Online.isQP_box`](../ILeanSafeAutonomyCBF/Learning/Online.lean#L153) |
+| 适用限制 | 不推断严格凸性或可行性。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-006"></a>
+
+### LEARN-006 · 在线决策满足全部约束的判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | SP1 decision feasibility |
+| 来源 | [第 5.1 节](Chapter5Coverage.md#online) · 式 (5.3) |
+| 数学假设 | 给定参数、采样点及一对控制与松弛量。 |
+| 数学结论 | 决策可行等价于输入合法、全部 HOCBF 行非负、CLF 残差不超过松弛量。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.Online.feasible_iff`](../ILeanSafeAutonomyCBF/Learning/Online.lean#L160) |
+| 适用限制 | 松弛量只作用于 CLF。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-007"></a>
+
+### LEARN-007 · SP1 逐点可行的共同输入判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Common input criterion for SP1 |
+| 来源 | [第 5.1 节](Chapter5Coverage.md#online) · 式 (5.3) |
+| 数学假设 | 给定参数与采样点，标量松弛量无上界。 |
+| 数学结论 | 存在可行决策当且仅当同一合法输入满足所有 HOCBF 行。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.Online.isFeasible_iff`](../ILeanSafeAutonomyCBF/Learning/Online.lean#L167) |
+| 适用限制 | 不蕴含后继采样点可行。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-008"></a>
+
+### LEARN-008 · 紧输入集上的 SP1 最优解存在判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Attainment criterion for SP1 on compact input sets |
+| 来源 | [第 5.1 节](Chapter5Coverage.md#online) · 式 (5.3) |
+| 数学假设 | 合法输入集紧，输入范数的代价函数连续。 |
+| 数学结论 | 存在最优解当且仅当有满足全部硬约束的共同输入。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.Online.hasOptimum_iff`](../ILeanSafeAutonomyCBF/Learning/Online.lean#L177) |
+| 适用限制 | 不保证唯一性或整段解的存在。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-009"></a>
+
+### LEARN-009 · 从 SP1 执行提取共同决策
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Sampled witnesses from an SP1 replay |
+| 来源 | [第 5.1 节](Chapter5Coverage.md#online) · 式 (5.3)、算法 1 第 3 步 |
+| 数学假设 | 已给完整 SP1 执行，索引严格小于保持段数。 |
+| 数学结论 | 提取合法输入、全部硬约束和松弛 CLF 行。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.Online.Solves.sample`](../ILeanSafeAutonomyCBF/Learning/Online.lean#L185) |
+| 适用限制 | 终点无下一次决策义务。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-010"></a>
+
+### LEARN-010 · 保持段的 HOCBF 行推出全部障碍安全
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Safety of all obstacles from held HOCBF rows |
+| 来源 | [第 5.1 节](Chapter5Coverage.md#online) · 式 (5.1)、(5.3) 的补充条件 |
+| 数学假设 | 完整执行通过初值筛选，系数非负，沿轨迹各层可微、低阶输入项消失，保持输入使每一行全段非负。 |
+| 数学结论 | 闭时域内全部输出非负。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.Online.Solves.safe_of_rows`](../ILeanSafeAutonomyCBF/Learning/Online.lean#L202) |
+| 适用限制 | 仅在采样点测试行值不足。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-011"></a>
+
+### LEARN-011 · 逐障碍保持裕度推出 SP1 轨迹安全
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | SP1 safety from per-obstacle hold margins |
+| 来源 | [第 5.1 节](Chapter5Coverage.md#online) · 式 (5.1)、(5.3) 的补充条件 |
+| 数学假设 | 完整执行、沿轨迹正则条件，每段每个障碍的初始裕度覆盖实际行值损失。 |
+| 数学结论 | 整个有限闭时域满足 (5.1)。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.Online.Solves.safe_of_margin`](../ILeanSafeAutonomyCBF/Learning/Online.lean#L236) |
+| 适用限制 | 裕度为充分条件，反例 87 同组算例检验边界。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-012"></a>
+
+### LEARN-012 · 首次激活时刻唯一
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Uniqueness of the first activation |
+| 来源 | [第 5.1 节](Chapter5Coverage.md#score) · 式 (5.2) |
+| 数学假设 | 固定轨迹、控制、时窗及障碍，两个时刻都是行等号集的最小元。 |
+| 数学结论 | 两个时刻相等。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.Observation.First.unique`](../ILeanSafeAutonomyCBF/Learning/Activation.lean#L42) |
+| 适用限制 | 无存在性结论。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-013"></a>
+
+### LEARN-013 · 同一观测的评分唯一
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Uniqueness of the activation score |
+| 来源 | [第 5.1 节](Chapter5Coverage.md#score) · 式 (5.5) |
+| 数学假设 | 同一观测给出两个评分。 |
+| 数学结论 | 两次读到的障碍裕度相同。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.Observation.Score.unique`](../ILeanSafeAutonomyCBF/Learning/Activation.lean#L45) |
+| 适用限制 | 更换最优决策选择规则后须重查。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-014"></a>
+
+### LEARN-014 · 从未激活时评分缺失
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | No score without contact |
+| 来源 | [第 5.1 节](Chapter5Coverage.md#score) · 式 (5.2)、(5.5) |
+| 数学假设 | 窗内行值始终非零。 |
+| 数学结论 | 任意实数都不是这条观测的评分。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.Observation.no_score`](../ILeanSafeAutonomyCBF/Learning/Activation.lean#L50) |
+| 适用限制 | 空时窗也满足前提。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-015"></a>
+
+### LEARN-015 · 紧时窗的首次激活判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | First contact on a compact window |
+| 来源 | [第 5.1 节](Chapter5Coverage.md#score) · 式 (5.5) 的存在性 |
+| 数学假设 | 时窗紧，行值在窗上连续。 |
+| 数学结论 | 有评分当且仅当存在行值为零的时刻。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.Observation.score_exists_iff`](../ILeanSafeAutonomyCBF/Learning/Activation.lean#L56) |
+| 适用限制 | 切换可能造成跳跃。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-016"></a>
+
+### LEARN-016 · 有限采样集的首次激活判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | First contact on a finite grid |
+| 来源 | [第 5.1 节](Chapter5Coverage.md#score) · 式 (5.5) 的离散版本 |
+| 数学假设 | 观测时窗有限。 |
+| 数学结论 | 有评分当且仅当某个观测点激活。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.Observation.score_exists_iff_finite`](../ILeanSafeAutonomyCBF/Learning/Activation.lean#L68) |
+| 适用限制 | 不要求连续，不检查采样间等号。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-017"></a>
+
+### LEARN-017 · 正标签的准确含义
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Positive label criterion |
+| 来源 | [第 5.1 节](Chapter5Coverage.md#classifier) · 算法 1 第 2–3 步 |
+| 数学假设 | 固定筛选域和成功判据。 |
+| 数学结论 | 标签为 +1 当且仅当通过筛选且执行成功。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.Offline.label_positive_iff`](../ILeanSafeAutonomyCBF/Learning/Activation.lean#L118) |
+| 适用限制 | 成功必须按同一个实验解释。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-018"></a>
+
+### LEARN-018 · 负标签与未筛入的区别
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Negative label criterion |
+| 来源 | [第 5.1 节](Chapter5Coverage.md#classifier) · 算法 1 第 2–3 步 |
+| 数学假设 | 固定筛选域和成功判据。 |
+| 数学结论 | 标签为 −1 当且仅当通过筛选但执行失败。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.Offline.label_negative_iff`](../ILeanSafeAutonomyCBF/Learning/Activation.lean#L123) |
+| 适用限制 | 被筛掉的点没有标签，指定回放失败不排除其他回放。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-019"></a>
+
+### LEARN-019 · 预测可评分点转为真实可行点的充要条件
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Exact transfer on scored proposals |
+| 来源 | [第 5.1 节](Chapter5Coverage.md#classifier) · 式 (5.6)–(5.8) |
+| 数学假设 | 固定离线问题与分类器。 |
+| 数学结论 | 预测图包含于验证图当且仅当筛选域中每个被接受且有评分的参数都执行成功。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.Offline.transfer_iff`](../ILeanSafeAutonomyCBF/Learning/Activation.lean#L129) |
+| 适用限制 | 仅涉及有评分的点。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-020"></a>
+
+### LEARN-020 · 预测最优解继承真实最优性的充分条件
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Transfer of a predicted optimum |
+| 来源 | [第 5.1 节](Chapter5Coverage.md#classifier) · 式 (5.6)、(5.8) 的补充条件 |
+| 数学假设 | 分类器在筛选域无假阳性，预测问题有最优点，且至少一个真实最优点被接受。 |
+| 数学结论 | 预测最优点也是真实最优点，两个最小值相等。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.Offline.Best.transfer`](../ILeanSafeAutonomyCBF/Learning/Activation.lean#L140) |
+| 适用限制 | 不保证搜索迭代找到了全局最优点。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-021"></a>
+
+### LEARN-021 · 用裕度覆盖证明分类器可靠
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Margin cover for classifier soundness |
+| 来源 | [第 5.1 节](Chapter5Coverage.md#classifier) · 式 (5.8) 的定量补充条件 |
+| 数学假设 | 裕度非负足以保证成功，样本对域内点的裕度损失至多为 L 乘距离，每个接受点受某个样本裕度覆盖。 |
+| 数学结论 | 被接受且通过筛选的点均成功。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.Offline.sound_of_cover`](../ILeanSafeAutonomyCBF/Learning/Activation.lean#L149) |
+| 适用限制 | 需独立证明全程证书、损失界和覆盖，样本准确率不足。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-022"></a>
+
+### LEARN-022 · 分类器接受时的零方向
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Zero direction at an accepted parameter |
+| 来源 | [第 5.1 节](Chapter5Coverage.md#directions) · §5.1.4，式 (5.10)、(5.12) |
+| 数学假设 | H 在当前参数可微，β 属于区间 [−b,a) 上的扩展 K 类，0 ≤ H < a 且方向盒包含零。 |
+| 数学结论 | 零方向满足分类器行和方向界。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.zero_mem_guidedDirections`](../ILeanSafeAutonomyCBF/Learning/GuidedStep.lean#L45) |
+| 适用限制 | 无需梯度非零，只保证当前参数 LP 可行。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-023"></a>
+
+### LEARN-023 · 最大分类器斜率判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Maximum score slope criterion |
+| 来源 | [第 5.1 节](Chapter5Coverage.md#directions) · §5.1.4，式 (5.10)、(5.12) 的可行性审查 |
+| 数学假设 | H 在当前参数可微，给定盒内最大化 dH 的方向 ν。 |
+| 数学结论 | 可行方向存在当且仅当 dH ν + β(H) ≥ 0。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.guidedDirections_nonempty_iff`](../ILeanSafeAutonomyCBF/Learning/GuidedStep.lean#L55) |
+| 适用限制 | 也适用于 H < 0。最大方向需在给定盒内取到。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-024"></a>
+
+### LEARN-024 · 紧方向盒上的引导最优解
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Attainment of a guided linear objective |
+| 来源 | [第 5.1 节](Chapter5Coverage.md#directions) · §5.1.4，式 (5.12) 与算法 1 |
+| 数学假设 | 方向盒紧，分类器行与盒有共同解，目标系数为连续线性泛函。 |
+| 数学结论 | 存在满足方向约束并最小化该线性目标的方向。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.exists_guidedMin`](../ILeanSafeAutonomyCBF/Learning/GuidedStep.lean#L64) |
+| 适用限制 | 允许估计系数，不保证唯一解。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-025"></a>
+
+### LEARN-025 · 欧氏方向盒上的精确 LP 取优
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Exact LP attainment on a Euclidean box |
+| 来源 | [第 5.1 节](Chapter5Coverage.md#directions) · §5.1.4，式 (5.12) |
+| 数学假设 | 有限维欧氏空间，逐分量上下界包含零，H 和 D 在当前点可微，β 属于扩展 K 类且 H 落在其非负自变量区间。 |
+| 数学结论 | 存在使真实目标斜率最小的可行方向。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.exists_exactGuidedMin_euclidean`](../ILeanSafeAutonomyCBF/Learning/GuidedStep.lean#L76) |
+| 适用限制 | 只涉及当前点，未断言新参数可行。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-026"></a>
+
+### LEARN-026 · 最优线性目标的非正性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Nonpositive optimal linear cost |
+| 来源 | [第 5.1 节](Chapter5Coverage.md#directions) · §5.1.4，算法 1 的方向子问题 |
+| 数学假设 | 零方向可行，ν 在可行集上最小化给定线性目标 g。 |
+| 数学结论 | g ν ≤ 0。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.MinimizesSlope.nonpos`](../ILeanSafeAutonomyCBF/Learning/GuidedStep.lean#L89) |
+| 适用限制 | 估计斜率的符号需要另行转移到真实斜率。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-027"></a>
+
+### LEARN-027 · 精确 LP 的真实斜率非正
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Nonpositive exact objective slope |
+| 来源 | [第 5.1 节](Chapter5Coverage.md#directions) · §5.1.4，式 (5.11)–(5.12) |
+| 数学假设 | 求得精确最优方向，β 属于扩展 K 类，H 落在其非负自变量区间，方向盒包含零。 |
+| 数学结论 | 真实目标沿最优方向的导数非正。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.IsExactGuidedMin.nonpos`](../ILeanSafeAutonomyCBF/Learning/GuidedStep.lean#L94) |
+| 适用限制 | 可能为零，单点导数不能保证任意步长下降。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-028"></a>
+
+### LEARN-028 · 搜索时间上的目标链式法则
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Chain rule in search time |
+| 来源 | [第 5.1 节](Chapter5Coverage.md#directions) · §5.1.4，式 (5.9)、(5.11) |
+| 数学假设 | 参数轨迹在闭区间内满足辅助动力学，D 在所考察点可微。 |
+| 数学结论 | D 沿轨迹的区间内导数为 dD 作用于当前方向。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.IsParameterFlow.hasDerivWithinAt`](../ILeanSafeAutonomyCBF/Learning/GuidedStep.lean#L107) |
+| 适用限制 | 须先证明目标的可微性，搜索时间独立于系统时间。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-029"></a>
+
+### LEARN-029 · 连续执行分类器行的接受性保持
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Preservation of classifier acceptance |
+| 来源 | [第 5.1 节](Chapter5Coverage.md#directions) · §5.1.4，式 (5.8)–(5.10) |
+| 数学假设 | 给定辅助轨迹，起点被接受，β 为扩展 K 类，其下端点不高于沿程 H，整段满足引导方向约束。 |
+| 数学结论 | 整个搜索区间内 H ≥ 0。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.IsParameterFlow.accepted`](../ILeanSafeAutonomyCBF/Learning/GuidedStep.lean#L113) |
+| 适用限制 | 要推出在线可行仍需验证分类器接受集的可靠性。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-030"></a>
+
+### LEARN-030 · 连续精确寻优保持接受且目标不增
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Acceptance and nonincrease along exact LP flows |
+| 来源 | [第 5.1 节](Chapter5Coverage.md#directions) · §5.1.4，式 (5.9)–(5.12) |
+| 数学假设 | 给定起点被接受的辅助轨迹，沿程 H 在扩展 K 类区间内，方向盒含零且全程取得精确 LP 最优解。 |
+| 数学结论 | 沿整段搜索轨迹保持 H ≥ 0，D 关于搜索时间单调不增。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.IsParameterFlow.accepted_antitone`](../ILeanSafeAutonomyCBF/Learning/GuidedStep.lean#L127) |
+| 适用限制 | 未证明流的存在性或全局最优性。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-031"></a>
+
+### LEARN-031 · 严格下降方向的短步保证
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Accepted descent for sufficiently short steps |
+| 来源 | [第 5.1 节](Chapter5Coverage.md#directions) · §5.1.4，式 (5.11)–(5.12) 的离散补充条件 |
+| 数学假设 | H 和 D 在当前点可微，真实目标斜率严格负，H 严格正或 H 为零且分类器斜率严格正。 |
+| 数学结论 | 沿该方向所有充分小的正步长都使 H 严格正且 D 严格下降。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.accepted_descent_smallStep`](../ILeanSafeAutonomyCBF/Learning/GuidedStep.lean#L145) |
+| 适用限制 | 无固定步长界，参数定义域仍须独立检验。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-032"></a>
+
+### LEARN-032 · 估计斜率的单侧误差裕度
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | One-sided error margin for estimated slopes |
+| 来源 | [第 5.1 节](Chapter5Coverage.md#directions) · §5.1.4，算法 1 的扰动估计补充条件 |
+| 数学假设 | ν 最小化引导 LP 的估计斜率，D 可微，返回方向真实斜率减估计值至多 ε，某个可行方向的估计斜率小于 −ε，且起点严格被接受或在边界严格向内。 |
+| 数学结论 | 沿返回方向取充分小的正步长，H 严格正且真实目标 D 严格下降。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.MinimizesSlope.descent_of_error`](../ILeanSafeAutonomyCBF/Learning/GuidedStep.lean#L168) |
+| 适用限制 | 需独立给出误差界，随机扰动本身未提供该界。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-033"></a>
+
+### LEARN-033 · 有限预算搜索有返回结果
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Existence of a finite search result |
+| 来源 | [第 5.1 节](Chapter5Coverage.md#search) · 算法 1 修正版 |
+| 数学假设 | 给定估计器、初始记录和有限预算。 |
+| 数学结论 | 存在一次符合搜索规则的运行及返回记录。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.Search.exists_run`](../ILeanSafeAutonomyCBF/Learning/ParameterSearch.lean#L87) |
+| 适用限制 | 不要求估计存在，未验证的初值不能据此获得可行性。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-034"></a>
+
+### LEARN-034 · 两条分支复核后保持可行且评分不增
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Verified incumbent invariant |
+| 来源 | [第 5.1 节](Chapter5Coverage.md#search) · 算法 1 修正版 |
+| 数学假设 | 初始记录通过全部验证，运行遵守两分支共同验收规则。 |
+| 数学结论 | 返回点通过筛选、执行成功、评分有依据且不大于初始值。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.Search.Run.verified`](../ILeanSafeAutonomyCBF/Learning/ParameterSearch.lean#L105) |
+| 适用限制 | 不要求分类器准确，也未推出全局最优。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-035"></a>
+
+### LEARN-035 · 已知最优记录的保持
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Preservation of a known optimum |
+| 来源 | [第 5.1 节](Chapter5Coverage.md#search) · 算法 1 修正版 |
+| 数学假设 | 初始记录已在真实可行评分图上全局最优。 |
+| 数学结论 | 任意有限运行的结果仍最优，评分相等。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.Search.Run.preserve_best`](../ILeanSafeAutonomyCBF/Learning/ParameterSearch.lean#L115) |
+| 适用限制 | 可以更换同分参数。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-036"></a>
+
+### LEARN-036 · 仅比较分数的更新何时可靠
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Exact condition for a score-only update |
+| 来源 | [第 5.1 节](Chapter5Coverage.md#search) · 算法 1 的 GD 回退分支 |
+| 数学假设 | 固定当前点、预算和提案规则。 |
+| 数学结论 | 仅比较评分即能安全更新记录，当且仅当每个有合格分数的提案都通过筛选与实际执行。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.Search.score_only_iff`](../ILeanSafeAutonomyCBF/Learning/ParameterSearch.lean#L122) |
+| 适用限制 | 此处只保证记录有效，无采样间安全结论。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-037"></a>
+
+### LEARN-037 · 连续参数搜索沿途的在线成功条件
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Online success along a parameter flow |
+| 来源 | [第 5.1 节](Chapter5Coverage.md#search) · 式 (5.9)–(5.10) 的补充条件 |
+| 数学假设 | 初始被接受，参数流在筛选域内并持续执行分类行，扩展 K 类和取值下界有效，分类器可靠。 |
+| 数学结论 | 搜索区间内每个参数通过在线成功判据。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.IsParameterFlow.success`](../ILeanSafeAutonomyCBF/Learning/ParameterSearch.lean#L138) |
+| 适用限制 | 搜索时间与物理时间相互独立。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-038"></a>
+
+### LEARN-038 · 采样评分与实测行等号等价
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Sampled score and row equality |
+| 来源 | [第 5.1 节](Chapter5Coverage.md#replay) · 式 (5.3)、(5.5) |
+| 数学假设 | 指定有限个采样时刻、障碍及试验。 |
+| 数学结论 | 评分存在当且仅当某次求解的输入使该行取等号。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.Online.sampled_score_iff`](../ILeanSafeAutonomyCBF/Learning/Replay.lean#L53) |
+| 适用限制 | 不把终点算作额外求解。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-039"></a>
+
+### LEARN-039 · 连续首次激活恰在采样点
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Physical contact at an update |
+| 来源 | [第 5.1 节](Chapter5Coverage.md#replay) · 式 (5.2)、(5.5) |
+| 数学假设 | 实际首次激活时刻为执行窗内的决策时刻。 |
+| 数学结论 | 该时刻也是首次采样激活时刻。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.Online.physical_first_at_tick`](../ILeanSafeAutonomyCBF/Learning/Replay.lean#L66) |
+| 适用限制 | 切换点用新命令，逆向需另证。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-040"></a>
+
+### LEARN-040 · 返回参数通过原在线问题
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | SP1 replay at a checked search result |
+| 来源 | [第 5.1 节](Chapter5Coverage.md#replay) · 算法 1 与式 (5.3) |
+| 数学假设 | 初始化已验证，按同一输入记录、终点试验和计分模式完成搜索。 |
+| 数学结论 | 参数满足式 (5.4) 的域限制，给定轨迹全程逐步最优并通过终点测试，评分不增。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.Online.run_solves`](../ILeanSafeAutonomyCBF/Learning/Replay.lean#L81) |
+| 适用限制 | 取全空间目标时只核验给定时域。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-041"></a>
+
+### LEARN-041 · 从搜索结果到实际连续安全
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Physical safety at a checked search result |
+| 来源 | [第 5.1 节](Chapter5Coverage.md#replay) · 算法 1 与式 (5.1) |
+| 数学假设 | 已验证初值及受检运行，返回轨迹满足正则要求，逐段逐障碍有保持裕度。 |
+| 数学结论 | 同一实验的整条物理轨迹满足全部障碍约束。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.Online.run_safe`](../ILeanSafeAutonomyCBF/Learning/Replay.lean#L91) |
+| 适用限制 | 换初态或环境须重证裕度与运行条件。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
 <a id="maintenance"></a>
 
 ## 索引维护规则
@@ -8341,7 +8921,7 @@ import ILeanSafeAutonomyCBF
 1. **确定范围。** 收录 `ILeanSafeAutonomyCBF` 主库中公开具名的定理和引理。定义与结构见[现有声明的归属](Architecture.md#migration)，示例和反例见[使用指南](LibraryUsage.md)和[假设清单](Assumptions.md)。私有证明、结构投影和 Lean 自动生成的辅助声明不单列。
 2. **分配编号。** 在对应主题内顺延编号，采用大写字母、短横线和至少三位数字。一个声明一个编号，原书同一命题的不同版本各有编号。新增主题可用新前缀。编号用于稳定引用，不替代原书编号。
 3. **登记与修订。** 复制同类条目的锚点、三级标题和表格，更新页首导航。锚点为编号的小写形式。改名或移动时保留编号，同步更新完整声明名和源码行链接。删除或合并时移除旧条目和失效链接，在[变更记录](#history)中注明去向，已使用编号不再分配。
-4. **验收。** 按[定理入库流程](TheoremAdmission.md#verify)运行 `lake test`、内核重放和下游验证。自动检查核对声明覆盖、编号与声明唯一性、锚点、条目字段、源码位置、总入口可见性和编号历史。遇到漏登或行号变化时，检查输出会给出应填写的 Lean 声明行。由研究者复核名称、来源、假设、结论、适用限制与验证状态。涉及原书进度时同步[验收清单](BookMap.md#update)。对[第 3 章](Chapter3Coverage.md#update)与[第 4 章](Chapter4Coverage.md#penalty)，在“来源”栏分别链接每个适用小节，确保各节都有该编号的回链。运行[文档与架构检查](TheoremAdmission.md#evidence-checks)，逐项复核结果。
+4. **验收。** 按[定理入库流程](TheoremAdmission.md#verify)运行 `lake test`、内核重放和下游验证。自动检查核对声明覆盖、编号与声明唯一性、锚点、条目字段、源码位置、总入口可见性和编号历史。遇到漏登或行号变化时，检查输出会给出应填写的 Lean 声明行。由研究者复核名称、来源、假设、结论、适用限制与验证状态。涉及原书进度时同步[验收清单](BookMap.md#update)。对[第 3 章](Chapter3Coverage.md#update)、[第 4 章](Chapter4Coverage.md#penalty)和[第 5 章](Chapter5Coverage.md#online)，在“来源”栏分别链接每个适用小节，确保各节都有该编号的回链。运行[文档与架构检查](TheoremAdmission.md#evidence-checks)，逐项复核结果。
 
 <a id="history"></a>
 
