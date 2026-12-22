@@ -261,7 +261,7 @@
 
 - [x] §5.1。[SP1 在线执行](../ILeanSafeAutonomyCBF/Learning/Online.lean#L124)、[首次激活评分](../ILeanSafeAutonomyCBF/Learning/Activation.lean#L37)、[SP2 与方向 LP](../ILeanSafeAutonomyCBF/Learning/GuidedStep.lean#L39)、[算法 1 的双分支复核](../ILeanSafeAutonomyCBF/Learning/ParameterSearch.lean#L76)及 [`Online.run_safe`](../ILeanSafeAutonomyCBF/Learning/Replay.lean#L91)。[逐式核查](Chapter5Coverage.md)登记 LEARN-001–041、[反例 82–87](Assumptions.md#fit-82)及[独立下游](../integration/Downstream/IntegralDemo/ParameterSearch.lean#L75)。保持结论要求沿解正则性及逐段裕度，未证明训练准确率或全局寻优。
 - [x] §5.2.1–5.2.3。[定义 5.1 与单步、多步标签](Chapter5Coverage.md#state-labels)、[定义 5.2](Chapter5Coverage.md#def52)、[式 (5.20)](Chapter5Coverage.md#score52)、[式 (5.21)](Chapter5Coverage.md#row52)和[定理 5.1 条件版](Chapter5Coverage.md#theorem51)。LEARN-042–069、[反例 88–91](Assumptions.md#initial-88)及[下游正例](../integration/Downstream/IntegralDemo/CertifiedRegion.lean#L65)。仅检查初始分数的高阶版本在固定时长重启解释下由反例 90 否定。已证版本区分给定初态与全部可行初态。
-- [ ] 式 (5.22) 与 §5.2.4–5.2.5。研究增广 QP 的可行性、反馈训练与泛化的适用条件。
+- [x] 式 (5.22) 与 §5.2.4–5.2.5。[共同输入与最优代价](Chapter5Coverage.md#augmented)、[图 5.5 与停止条件](Chapter5Coverage.md#training)、[实际 QP 回放](Chapter5Coverage.md#feedback-replay)、[有限覆盖](Chapter5Coverage.md#generalization)及[同类障碍迁移](Chapter5Coverage.md#translation)。LEARN-070–105、[反例 92–96](Assumptions.md#augmented-92)及[下游调用](../integration/Downstream/IntegralDemo/AugmentedQP.lean#L30)。学习器与抽样要求单列，无条件单调改进和全域泛化均未成立。
 - [ ] §5.2.6。研究机器人案例中的非规则障碍、多步可行性和保守性。
 
 <a id="step-10"></a>

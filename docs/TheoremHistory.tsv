@@ -647,3 +647,39 @@ v0.5.0-dev	LEARN-066	add	SafeAutonomyCBF.Learning.StateClassifier.Regular.forwar
 v0.5.0-dev	LEARN-067	add	SafeAutonomyCBF.Learning.StateClassifier.Regular.forwardInvariant_of_exact	14854507229310261097	补全高阶初值的定理 5.1
 v0.5.0-dev	LEARN-068	add	SafeAutonomyCBF.Learning.StateClassifier.Regular.forwardInvariant_one	9151866014406936105	一阶精确分类的可行性保持
 v0.5.0-dev	LEARN-069	add	SafeAutonomyCBF.Learning.StateClassifier.Regular.ocp_restarts	7952266324886283615	同一物理系统上每次 OCP 均可重启
+v0.5.0-dev	LEARN-070	add	SafeAutonomyCBF.Learning.StateClassifier.mem_inputs_iff	6858475769655426788	学习行的仿射表示
+v0.5.0-dev	LEARN-071	add	SafeAutonomyCBF.Learning.Online.augmented_isQP_box	8388087318403575897	增广问题的二次规划表示
+v0.5.0-dev	LEARN-072	add	SafeAutonomyCBF.Learning.Online.augmented_feasible_iff	6320629177614455304	增广决策的可行性分解
+v0.5.0-dev	LEARN-073	add	SafeAutonomyCBF.Learning.Online.augmented_feasible_iff_autonomous	9018907313438349854	自治系统的两组展开式
+v0.5.0-dev	LEARN-074	add	SafeAutonomyCBF.Learning.Online.augmented_isFeasible_iff	7763679242856938648	增广可行的共同输入判据
+v0.5.0-dev	LEARN-075	add	SafeAutonomyCBF.Learning.Online.augmented_hasOptimum_iff	3085413154187758891	增广最优解存在的充要条件
+v0.5.0-dev	LEARN-076	add	SafeAutonomyCBF.Learning.Online.augmented_subset	2143739955301382087	增广决策域包含于原域
+v0.5.0-dev	LEARN-077	add	SafeAutonomyCBF.Learning.Online.augmented_cost	10595939214074209457	同一决策的代价保持
+v0.5.0-dev	LEARN-078	add	SafeAutonomyCBF.Learning.Online.cost_le_augmented	5052062824976079918	增广最优代价下界
+v0.5.0-dev	LEARN-079	add	SafeAutonomyCBF.Learning.Online.optimal_augmented_iff	18441071840540957074	原优化解保留判据
+v0.5.0-dev	LEARN-080	add	SafeAutonomyCBF.Learning.Online.cost_eq_augmented_iff	6651796497396930517	两个最小值相等的充要条件
+v0.5.0-dev	LEARN-081	add	SafeAutonomyCBF.Learning.Online.augmented_next	14970255977155800497	保持段终点的增广可行性
+v0.5.0-dev	LEARN-082	add	SafeAutonomyCBF.Learning.Feedback.admitted_none	15696369709396375082	首轮只筛初始安全
+v0.5.0-dev	LEARN-083	add	SafeAutonomyCBF.Learning.Feedback.admitted_some	10796545529415313609	后续轮同时筛初始分数
+v0.5.0-dev	LEARN-084	add	SafeAutonomyCBF.Learning.Feedback.Batch.stops_iff	1771886038010485951	停止判据的计数形式
+v0.5.0-dev	LEARN-085	add	SafeAutonomyCBF.Learning.Feedback.Batch.stops_iff_no_failures	9483546068954441257	小阈值下的零失败判据
+v0.5.0-dev	LEARN-086	add	SafeAutonomyCBF.Learning.Feedback.Batch.HasAccuracy.mono	16407975183616861148	固定标签的准确率比较
+v0.5.0-dev	LEARN-087	add	SafeAutonomyCBF.Learning.Feedback.shrink_iff	1217069791532970386	预测不可行域缩小的充要条件
+v0.5.0-dev	LEARN-088	add	SafeAutonomyCBF.Learning.Feedback.Protocol.Recorded.mem_iff	14344747241047560321	保留样本的精确判据
+v0.5.0-dev	LEARN-089	add	SafeAutonomyCBF.Learning.Feedback.Protocol.Recorded.counts	1857765389413145908	失败数与求解次数的界
+v0.5.0-dev	LEARN-090	add	SafeAutonomyCBF.Learning.Feedback.Protocol.Round.rate	17348288510449031003	单轮不可行率的范围
+v0.5.0-dev	LEARN-091	add	SafeAutonomyCBF.Learning.Feedback.Protocol.terminates_of_decrease	5807336663935915987	失败数严格下降时有限停止
+v0.5.0-dev	LEARN-092	add	SafeAutonomyCBF.Learning.Online.feedbackLabel_none_iff	9768676869077020416	无曲面回放与原标签一致
+v0.5.0-dev	LEARN-093	add	SafeAutonomyCBF.Learning.Online.feedbackLabel_calls	13590229224224552154	实际求解次数与标签
+v0.5.0-dev	LEARN-094	add	SafeAutonomyCBF.Learning.Online.feedbackLabel_one_iff	8677400640432362860	单次反馈标签的精确判据
+v0.5.0-dev	LEARN-095	add	SafeAutonomyCBF.Learning.Online.feedbackLabel_original	14648572733057351183	增广正标签沿途的原问题可行性
+v0.5.0-dev	LEARN-096	add	SafeAutonomyCBF.Learning.Online.augmented_mono	11844154033408741460	替换学习行时保持增广可行对
+v0.5.0-dev	LEARN-097	add	SafeAutonomyCBF.Learning.score_nonneg_of_cover	17818653593519158721	有限覆盖下的分数非负性
+v0.5.0-dev	LEARN-098	add	SafeAutonomyCBF.Learning.hiddenScore_permute	4119800363317503300	隐层单元置换保持分数
+v0.5.0-dev	LEARN-099	add	SafeAutonomyCBF.Learning.Online.hasQPPath_one_of_margin	1511639085989534853	硬约束裕量保证邻域内单步可行
+v0.5.0-dev	LEARN-100	add	SafeAutonomyCBF.Learning.Online.sound_one_of_cover	18245504181812551400	有限覆盖排除单步假阳性
+v0.5.0-dev	LEARN-101	add	SafeAutonomyCBF.Learning.Online.Translation.replaysTo_iff	13756621019888044349	平移保留最优执行前缀
+v0.5.0-dev	LEARN-102	add	SafeAutonomyCBF.Learning.Online.Translation.qpLabel_iff	14479796534866099693	平移保留同一执行的正负标签
+v0.5.0-dev	LEARN-103	add	SafeAutonomyCBF.Learning.Online.Translation.hasQPPath_iff	13130275496224946654	平移保留可行路径的存在性
+v0.5.0-dev	LEARN-104	add	SafeAutonomyCBF.Learning.Online.Translation.solves	1069325871828695819	完整 SP1 执行的平移迁移
+v0.5.0-dev	LEARN-105	add	SafeAutonomyCBF.Learning.Online.Translation.fitsStates	5861702793237893375	相对位置分类器的跨障碍迁移

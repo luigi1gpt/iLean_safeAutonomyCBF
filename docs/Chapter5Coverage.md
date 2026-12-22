@@ -4,6 +4,8 @@
 
 [状态标签与定义 5.1](#state-labels) · [定义 5.2](#def52) · [式 (5.20)](#score52) · [式 (5.21)](#row52) · [定理 5.1 条件版](#theorem51)
 
+[式 (5.22)](#augmented) · [图 5.5](#training) · [真实标签](#feedback-replay) · [有限覆盖](#generalization) · [平移复用](#translation) · [反例 92–96](Assumptions.md#augmented-92)
+
 ## 第 5.1 节 · 参数学习
 
 稳定基线为 [v0.4.0](Release.md#v0-4-0)，开发基线为 [586fab9](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/586fab9ea41e51f323ee8dc07a007c1cdf4f1cf2)。第 5.1 节正文覆盖印刷第 53–64 页（PDF 第 69–80 页）。图 5.3 和表 5.2 排在印刷第 65 页（PDF 第 81 页）第 5.2 节标题之前，归入第 5.1 节的实验材料。LEARN-001–041 是项目证明的性质及补充条件。原书本节没有编号定理。
@@ -120,7 +122,7 @@ $$
 
 ## 第 5.2.1–5.2.3 节 · 学习可行性约束
 
-稳定基线为 [v0.4.0](Release.md#v0-4-0)，开发基线为 [a5aa4f5](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/a5aa4f5f1909edd69419d77811f80a1479faad60)。范围为印刷第 65–68 页（PDF 第 81–84 页），止于定理 5.1 及证明后的精度讨论。LEARN-042–069 覆盖这一部分。后续增广优化问题、反馈训练和机器人实验仍待研究。
+稳定基线为 [v0.4.0](Release.md#v0-4-0)，开发基线为 [a5aa4f5](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/a5aa4f5f1909edd69419d77811f80a1479faad60)。范围为印刷第 65–68 页（PDF 第 81–84 页），止于定理 5.1 及证明后的精度讨论。LEARN-042–069 覆盖这一部分。增广优化问题和反馈训练另见[式 (5.22)](#augmented)。
 
 **结论**　对所有可行初态的前向不变性，需要说明这些初态如何进入保持性证明。只检查分类分数非负在二阶时可能失效，即使分类完全准确、控制器全局 Lipschitz 且每个初态都有全局解。[反例 90](Assumptions.md#ocp-90)把真实有限时域 OCP 的可行性与准确分类逐点对齐，并证明一次完整执行结束时仍可能无法重启。
 
@@ -203,8 +205,108 @@ $$
 
 独立下游按本地路径依赖构建并重放 18 个模块。路线、源码定位、双向索引、模块依赖和六项文档检查程序测试均通过。本记录限于本地验收。
 
+## 式 (5.22) 与第 5.2.4–5.2.5 节 · 增广 QP、反馈训练与泛化
+
+稳定基线 [v0.4.0](Release.md#v0-4-0)，开发基线 [ca675b1](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/ca675b1f8b0cead806ed687bebeba524fbbd2aeb)。本阶段核对印刷第 69–70 页（PDF 第 85–86 页），包括图 5.5 和注 5.3，止于第 5.2.5 节。该段没有新增的编号定理。以下结果均为项目对原文的形式化、反例或补充条件。
+
+**核心结论**　精确识别一个可行域并不保证加入学习约束后仍有解。相同分类也可能给出不同控制要求。先检查共同输入，再区分一次实际执行、一个训练批次和目标域上所有起点的保证。
+
+<a id="augmented"></a>
+
+### 式 (5.22) · 增广问题是否可行
+
+| 对照项 | 形式化与核查 |
+| --- | --- |
+| 采样点与变量 | 和式 (5.3) 共用 `Online`。周期网格取 $t_k=k\Delta t$，决策下标严格小于步数。每个采样点只有一个输入 $u$ 和一个松弛 $\delta_r$。 |
+| 目标与输入 | [构造](../ILeanSafeAutonomyCBF/Learning/AugmentedQP.lean#L55)保留 $\mathcal C(\lVert u\rVert)+p_t\delta_r^2$、原输入域和原 CLF 行。有限维、有限障碍与盒约束、二次努力项时才调用二次规划定理。一般代价下仍能讨论可行性。 |
+| 原障碍行 | 按式 (5.3) 使用 HOCBF 递推。对于自治输出，在链正则且时间非负时，[逐式等价](../ILeanSafeAutonomyCBF/Learning/AugmentedQP.lean#L87)给出印刷的 Lie 展开。 |
+| 学习行 | [学习仿射行](../ILeanSafeAutonomyCBF/Learning/AugmentedQP.lean#L25)直接表示式 (5.21)。将它解释为真实高阶导数时另用 `StateClassifier.Regular`，核验相对阶、可微性和递推展开。 |
+| 编号与阶数 | 式中 $S$ 逐个枚举约束实例，$S_t$ 标识类型。[按类型复用](../ILeanSafeAutonomyCBF/Learning/AugmentedQP.lean#L48)在各实例的相对特征上计算同一个函数，求导作用于复合函数。两组行均印作 $m$，库允许原输出和学习输出各取实际阶数，并覆盖两者相等的读法。 |
+| 软约束 | 只有 CLF 行可用无上界松弛。给定通过硬行的输入，可取 CLF 残差为松弛证明非空。求最小值时需另行优化松弛。 |
+
+令 $U_b(t,x)$ 为全部原硬行在允许输入中的交集，$U_H(x)$ 为共同学习输入集。[消去自由松弛](../ILeanSafeAutonomyCBF/Learning/AugmentedQP.lean#L109)得到
+
+$$
+(5.22)\ \text{可行}\quad\Longleftrightarrow\quad
+U_b(t,x)\cap U_H(x)\ne\varnothing .
+$$
+
+两边各有元素还不够。对同一点，增广可行对集合包含于原集合。同一决策的目标值不变，若两边均有最优解，则 $J^*_{5.3}\le J^*_{5.22}$，等号成立当且仅当至少一个原最优解通过学习行。此处没有对不同闭环轨迹的累积代价排序。
+
+**反例与修正。** [反例 92](Assumptions.md#augmented-92)给出混合阶数与同阶两套证据。前者的原单步可行域为 $q\ge0$，学习核心域为 $q\ge e^v$，增广可行域为 $q\ge\kappa e^v$。在 $(3/2,0)$ 前两项严格合格而第三项失败。后者两组输出均为一阶，失去整条开带。两例都使用真正的控制仿射动力学和原 OCP。
+
+**递归可行。** [一般单步定理](../ILeanSafeAutonomyCBF/Learning/AugmentedQP.lean#L165)假定实际保持解、初值属于学习核心域、学习链正则、整段保持输入通过全部学习行，且在下一采样时刻核心域内各点存在共同输入。先用定理 5.1 的核心域保持结论，再为终点选择下一控制。需要重复核验这些条件和解的存在性才能迭代。反例 92a 的核心域过大，改在较小的精确阈值域内用[显式解与唯一性](../Tests/Counterexamples/AugmentedQP.lean#L232)直接证明递归可行、采样间安全和原 OCP 持续可重启。
+
+[LEARN-070](TheoremIndex.md#learn-070) · [LEARN-071](TheoremIndex.md#learn-071) · [LEARN-072](TheoremIndex.md#learn-072) · [LEARN-073](TheoremIndex.md#learn-073) · [LEARN-074](TheoremIndex.md#learn-074) · [LEARN-075](TheoremIndex.md#learn-075) · [LEARN-076](TheoremIndex.md#learn-076) · [LEARN-077](TheoremIndex.md#learn-077) · [LEARN-078](TheoremIndex.md#learn-078) · [LEARN-079](TheoremIndex.md#learn-079) · [LEARN-080](TheoremIndex.md#learn-080) · [LEARN-081](TheoremIndex.md#learn-081)
+
+<a id="training"></a>
+
+### 第 5.2.4 节 · 图 5.5 的筛选、训练和停止
+
+[反馈训练协议](../ILeanSafeAutonomyCBF/Learning/FeedbackTraining.lean#L130)以编号保留重复抽样。`pool` 记录原始抽样，`rows` 记录保留编号。`Recorded` 同时要求不漏记通过初筛的样本，每个保留项也必须能追溯到通过初筛的原始抽样与实际标签。
+
+1. 每轮检查初始安全。首轮无曲面，用式 (5.3)。后续轮再检查当前式 (5.20) 非负，零分保留，通过后用式 (5.22)。被丢弃的点不记为负类。图中只检查分数，若要引用高阶保持定理还应检查全部初始层。
+2. 在有效批次上先检验停止，再决定是否划分训练集与测试集。两个集合均非空、编号互斥且来自保留集。学习器只接收训练记录。抽样无偏性作为外部要求单列，编号互斥无法排除相同特征重复或跨轮泄漏。
+3. 未停止时，用本轮学习输出替换原模型。`Run` 从无模型起步并记录首次达标的轮次，终止轮无需再训练。抽样机制和学习器由使用者提供，未指定 SVM、神经网络优化算法或概率分布。
+
+原书印刷第 70 页将不可行率定义为失败样本数除以 QP 求解总次数。在保留集 $I$ 中，$q_i$ 是实际求解次数，包含首次失败的那次。准确率另在固定非空评估集 $T$ 上按预测正确的样本数计算。
+
+$$
+r=\frac{\#\{i\in I:\ell_i=-1\}}{\sum_{i\in I}q_i},
+\qquad
+A_T=\frac{\#\{i\in T:\widehat\ell_i=\ell_i\}}{\#T}.
+$$
+
+分母为零时不定义比率。图 5.5 的停止条件是 $r<\varepsilon$，相等时继续。[计数测试](../Tests/FeedbackTraining.lean#L47)中两条保留样本共三次求解，一条失败，故 $1/3<2/5<1/2$，误用样本数作分母会改变决策。若 $0<\varepsilon\sum q_i\le1$，达标等价于本批零失败。
+
+[反例 93](Assumptions.md#accuracy-93)否定仅凭训练拟合推出固定测试准确率逐轮改善和预测不可行域逐轮缩小。[反例 94](Assumptions.md#stopping-94)分别展示初筛造成零失败和永不停止。它们使用抽象标签，检验流程的逻辑后果。若每一未停轮的正失败数严格下降，则首停所需替换次数不超过首轮失败数。这个充分条件不随模型更新自动成立。
+
+[LEARN-082](TheoremIndex.md#learn-082) · [LEARN-083](TheoremIndex.md#learn-083) · [LEARN-084](TheoremIndex.md#learn-084) · [LEARN-085](TheoremIndex.md#learn-085) · [LEARN-086](TheoremIndex.md#learn-086) · [LEARN-087](TheoremIndex.md#learn-087) · [LEARN-088](TheoremIndex.md#learn-088) · [LEARN-089](TheoremIndex.md#learn-089) · [LEARN-090](TheoremIndex.md#learn-090) · [LEARN-091](TheoremIndex.md#learn-091)
+
+<a id="feedback-replay"></a>
+
+### 从图 5.5 的抽象标签到实际 QP
+
+[具体协议](../ILeanSafeAutonomyCBF/Learning/FeedbackReplay.lean#L43)对单个障碍训练，可从 `O.isolated j` 构造。深度 1 严格按图在初态求解一次。深度大于 1 时采用前一节非规则障碍的多步解释。每个中间决策必须是当时问题的最优解，每段有实际常输入解，下一次求解使用该段终点。正标签要求全部决策可行，负标签必须在已执行前缀后遇到真实不可行的点。最小值未取到、缺少轨迹或求解器超时都不足以判为负类。
+
+无模型时，忘掉调用次数就恢复原 `QPLabel`。有模型时，正标签可以推出这条轨迹各采样点的原问题可行。原问题重新寻优可能走另一条轨迹。[任意正深度与提前失败](../Tests/AugmentedQP.lean#L70)分别在反例 92a 的两个起点验证。[同阶替换测试](../Tests/AugmentedQP.lean#L46)显示整个分数接受域不变，真实的增广标签仍能反转。保持旧的共同学习输入集是保证增广可行对不丢失的一种充分条件。
+
+[LEARN-092](TheoremIndex.md#learn-092) · [LEARN-093](TheoremIndex.md#learn-093) · [LEARN-094](TheoremIndex.md#learn-094) · [LEARN-095](TheoremIndex.md#learn-095) · [LEARN-096](TheoremIndex.md#learn-096)
+
+<a id="generalization"></a>
+
+### 第 5.2.5 节 · 未采样区域与参数对称性
+
+[反例 95](Assumptions.md#distant-95)说明任意有限训练集上的完美拟合加全局 Lipschitz 界仍可能拒绝距墙足够远的所有 $p>R$ 的可行状态。原文对远处可行性的判断依赖具体模型。若要给出可验证的充分条件，可用有限个闭球覆盖指定目标域。
+
+- **保证接受。** 每个半径 $\rho$ 的球上分数满足 Lipschitz 界 $L$，中心 $s$ 满足 $H(s)\ge L\rho$，则覆盖域内分数均非负。
+- **保证接受点单步可行。** 每个球要么满足 $H(s)+L\rho<0$，要么存在同一个允许输入，使每条物理硬行在中心的裕量都不小于该行的 Lipschitz 界乘半径。于是被接受者的式 (5.3) 有解。[两球测试](../Tests/Generalization.lean#L30)同时检验严格拒绝与真实物理见证。这不保证式 (5.22) 或多步可行。
+- **参数与函数。** [同步置换隐层单元及对应输出权重](../Tests/Generalization.lean#L125)可以得到不同参数和完全相同的分数函数。参数对称本身不能证明最优分类边界不同。反例 95 则给出可以在样本外改变判定的另一种延拓。
+
+[LEARN-097](TheoremIndex.md#learn-097) · [LEARN-098](TheoremIndex.md#learn-098) · [LEARN-099](TheoremIndex.md#learn-099) · [LEARN-100](TheoremIndex.md#learn-100)
+
+<a id="translation"></a>
+
+### 同类障碍的平移复用与注 5.3
+
+相对坐标不变可以保持分数。要迁移物理标签，另查[物理对称性](../ILeanSafeAutonomyCBF/Learning/Generalization.lean#L104)。给定平移 $d$，要求时钟一致、平移后向量场一致且每个对应点的整个式 (5.3) 问题相同，包含 CLF 和代价。在状态轨迹上加 $d$、保留控制和松弛，逐段导数与最优前缀对应。逆平移给出双向标签和成功路径存在性的等价。完整 SP1 重放还要核对步数、起点和目标初值层。
+
+[反例 96](Assumptions.md#transfer-96)同步平移障碍和初始绝对位置，保持相对特征及动力学参考点不变，得到相反的真实标签。[正例](../Tests/Generalization.lean#L52)同步平移动力学中的参考位置，连同[完整执行](../Tests/Generalization.lean#L120)一起迁移。这是充分条件。仅迁移单步标签时未必需要完整点问题相等。新增其他障碍或学习行时，必须再次核对共同输入与相应模型。
+
+**注 5.3 的界限。** 参数搜索固定增益后仍要检查具体初值和执行。采样学习可以改变判定深度，代价是新硬行可能排除原有最优解，甚至排除全部控制。这里用[反例 92 的严格代价上升](../Tests/Counterexamples/AugmentedQP.lean#L208)量化这种保守性。未把注中的经验判断提升为普遍性能排序，也未实现神经网络训练或可微求解器。
+
+[LEARN-101](TheoremIndex.md#learn-101) · [LEARN-102](TheoremIndex.md#learn-102) · [LEARN-103](TheoremIndex.md#learn-103) · [LEARN-104](TheoremIndex.md#learn-104) · [LEARN-105](TheoremIndex.md#learn-105)
+
+### 本阶段验收
+
+相对 `ca675b1`，本阶段增加四个主库模块、七个测试模块和一个独立下游模块。新增 LEARN-070–105 及反例 92–96。主库和总入口 129 个模块、示例 63 个、测试 193 个，共 385 个模块、8,674 个声明（含生成项）通过公理审计。684 条公开定理与引理通过索引、总入口与历史指纹核查。
+
+`lake build`、`lake build Checks` 和 `lake test` 通过。核对开发提交、稳定标签和只追加的索引历史。[独立下游](../integration/Downstream/IntegralDemo/AugmentedQP.lean)通过本地路径依赖构建。`leanchecker` 重放主工程 385 个模块和下游 19 个模块，逐一核对源码路径，无遗漏或陈旧模块。路线、双向索引与模块图纳入本地文档验收。
+
+本次只做本地验证。项目版本配置保持 `0.4.0`，新接口尚未随正式版本发布。
+
 <a id="update"></a>
 
 ## 更新方法
 
-每条新增公开结果在[索引](TheoremIndex.md#learn-001)登记来源和本节回链。修改评分窗口、终点检查、估计器或接受规则后，复核[反例记录](Assumptions.md#fit-82)、[使用示例](LibraryUsage.md#learning)及[验收流程](TheoremAdmission.md#verify)。修改分类目标、回放深度、学习输出或重启时域时，另核对[反例 88–91](Assumptions.md#initial-88)和[定理 5.1 的适用条件](#theorem51)。
+每条新增公开结果在[索引](TheoremIndex.md#learn-001)登记来源和本节回链。修改评分窗口、终点检查、估计器或接受规则后，复核[反例记录](Assumptions.md#fit-82)、[使用示例](LibraryUsage.md#learning)及[验收流程](TheoremAdmission.md#verify)。修改分类目标、回放深度、学习输出或重启时域时，另核对[反例 88–91](Assumptions.md#initial-88)和[定理 5.1 的适用条件](#theorem51)。变更反馈标签、筛选或迁移条件时，复核[反例 92–96](Assumptions.md#augmented-92)、[真实 QP 标签](#feedback-replay)与[下游例子](LibraryUsage.md#augmented)。
