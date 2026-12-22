@@ -1,6 +1,6 @@
 # CBF 理论库的使用方式与最终定位
 
-**开发版**　[第 5.1 节 · 从学习参数到执行验证](#learning) · [公式与适用条件](Chapter5Coverage.md) · [状态标签与定理 5.1](#certified-region) · [反例 82–87](Assumptions.md#fit-82) · [反例 88–91](Assumptions.md#initial-88)。以下学习接口只在开发工作树中提供。已发布版本的统计和依赖配置单独保留。
+**开发版**　[第 5.1 节 · 从学习参数到执行验证](#learning) · [公式与适用条件](Chapter5Coverage.md) · [状态标签与定理 5.1](#certified-region) · [反例 82–87](Assumptions.md#fit-82) · [反例 88–91](Assumptions.md#initial-88) · [式 (5.22) 与图 5.5](#augmented) · [反例 92–96](Assumptions.md#augmented-92)。以下学习接口只在开发工作树中提供。已发布版本的统计和依赖配置单独保留。
 
 **[v0.4.0](Release.md#v0-4-0) 新增**　[第 4.1 节 · 罚权与输入可行性](#penalty) · [第 4.2 节引言与第 4.2.1 节 · 输入冲突、共同控制与后继可行性](#first-order) · [第 4.2.2 节一般理论 · 高阶约束与实际轨迹安全](#high-order) · [例 4.4 · 保守下界与速度上界](#acc-example44) · [第 4.3 节 · 区间 QP](#acc-case) · [经典候选与实际导数](#classical-candidate) · [共同输入与整段可行性](#realized-input) · [候选函数的域与延拓](#candidate-domain) · [变号与可行下界](#lower-bound) · [核验实际保持段](#certified-hold) · [切换前的条件与终点可行性](#hold-endpoint) · [式 (4.27) 直接残差](#direct-residual) · [受限 CBF 证书与边界反证](#acc-certificate) · [有限前缀误差与目标触达](#optimal-target)
 
@@ -2019,6 +2019,18 @@ lake build ILeanSafeAutonomyCBF
 
 若两个仓库位于同一父目录，联调时可将 `git` 和 `rev` 两行一起换成 `path = "../iLean_safeAutonomyCBF"`。切换依赖来源后重新运行 `lake update iLean_safeAutonomyCBF`。本地路径使用当前工作区的源码，验证公开标签时请恢复 `git` 和 `rev` 并重新核对锁文件。论文归档时请记录实际使用的提交号，保存 `lean-toolchain` 和 `lake-manifest.json`。
 
+<a id="augmented"></a>
+
+### 复用式 (5.22)、图 5.5 与域外验证
+
+用本地开发版在主库根目录执行 `lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.AugmentedQP`。下游只需 `import ILeanSafeAutonomyCBF`，打开 `SafeAutonomyCBF` 和 `SafeAutonomyCBF.Learning`。
+
+1. **准备实例。** 给定 `O : Online P E U J`、参数 `θ` 和学习模型 `C : StateClassifier E J`。同类障碍可用 [`O.byFamily`](../ILeanSafeAutonomyCBF/Learning/AugmentedQP.lean#L48)共享模型。各自保留相对特征，原输出与学习输出分别验阶。
+2. **检查可行性。** 对 `(O.augmented θ C (t, x)).IsFeasible` 使用 `Online.augmented_isFeasible_iff.mpr`，给出同时满足所有学习行和原硬行的一个允许输入。若已有原最优对，可直接用 [`Online.optimal_augmented_iff` 的调用](../integration/Downstream/IntegralDemo/AugmentedQP.lean#L30)验证它是否保留。比较代价固定同一采样点。
+3. **检查保持段。** [下游零输入正例](../integration/Downstream/IntegralDemo/AugmentedQP.lean#L40)用 `Online.augmented_next` 验证整段学习行和终点可用的共同输入。仅有初始分数或单步最优解时，请先查[反例 92](Assumptions.md#augmented-92)。
+4. **记录训练。** 单个障碍用 `(O.isolated j).feedbackProtocol`，传入深度、初始安全谓词、抽样要求、拟合关系与正阈值。`none` 选择式 (5.3)，`some C` 选择当前式 (5.22)。[终止批次](../integration/Downstream/IntegralDemo/AugmentedQP.lean#L75)验证真实调用与停止，[多步回放](../Tests/AugmentedQP.lean#L70)核查成功与提前失败各用多少次求解。
+5. **说明迁移范围。** [分数覆盖](../integration/Downstream/IntegralDemo/AugmentedQP.lean#L86)保证分类符号。要保证原 QP 的单步真值，使用 `Online.sound_one_of_cover`。要把多步成功路径迁至同类障碍，先验证 [平移关系 `Online.Translation` 的实例](../Tests/Generalization.lean#L52)，再用 `hasQPPath_iff` 或 `fitsStates`。
+
 <a id="certified-region"></a>
 
 ### 验证学习约束能否保持可行性
@@ -2063,7 +2075,7 @@ name = "IntegralDemo"
 globs = ["IntegralDemo.+"]
 ```
 
-在**下游项目根目录**构建两个目标。按上述 `v0.4.0` 示例可重放 16 个模块。当前开发版另有 [`IntegralDemo.ParameterSearch`](../integration/Downstream/IntegralDemo/ParameterSearch.lean) 和 [`IntegralDemo.CertifiedRegion`](../integration/Downstream/IntegralDemo/CertifiedRegion.lean)，合计 18 个下游模块，使用时需依赖本地开发版。
+在**下游项目根目录**构建两个目标。按上述 `v0.4.0` 示例可重放 16 个模块。当前开发版另有 [`IntegralDemo.ParameterSearch`](../integration/Downstream/IntegralDemo/ParameterSearch.lean)、[`IntegralDemo.CertifiedRegion`](../integration/Downstream/IntegralDemo/CertifiedRegion.lean) 和 [`IntegralDemo.AugmentedQP`](../integration/Downstream/IntegralDemo/AugmentedQP.lean)，合计 19 个下游模块，使用时需依赖本地开发版。
 
 ```powershell
 lake build Tank IntegralDemo

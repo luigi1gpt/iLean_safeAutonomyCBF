@@ -12,13 +12,14 @@
 
 <a id="chapter5-learning"></a>
 
-## 当前进度 · 第 5.2.1–5.2.3 节的状态分类与可行性保持
+## 当前进度 · 式 (5.22) 与第 5.2.4–5.2.5 节
 
-开发版共 **124 个专题模块、648 条公开定理与引理、91 个编号反例**。稳定基线为 [v0.4.0](docs/Release.md#v0-4-0)。本次在 [a5aa4f5](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/a5aa4f5f1909edd69419d77811f80a1479faad60) 上新增 3 个专题模块、[28 条公开结果](docs/TheoremIndex.md#learn-042)和[反例 88–91](docs/Assumptions.md#initial-88)。第 5 章按[四项清单](docs/BookMap.md#step-9a)完成 2/4。学习模块通过本地开发版使用。
+开发版共 **128 个专题模块、684 条公开定理与引理、96 个编号反例**。稳定基线为 [v0.4.0](docs/Release.md#v0-4-0)。本次在 [ca675b1](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/ca675b1f8b0cead806ed687bebeba524fbbd2aeb) 上新增 4 个专题模块、[36 条公开结果](docs/TheoremIndex.md#learn-070)和[反例 92–96](docs/Assumptions.md#augmented-92)。第 5 章按[四项清单](docs/BookMap.md#step-9a)完成 3/4。学习模块通过本地开发版使用。
 
-- **定义与判据**　[定义 5.1](docs/Chapter5Coverage.md#state-labels)固定比较域与决策数，核查初态是否影响成功路径的存在。[定义 5.2](docs/Chapter5Coverage.md#def52)对每个可行初态的所有给定全局解要求逐时可行。原 OCP 每次按相同长度的时域重启。
-- **定理 5.1**　[反例 90](docs/Assumptions.md#ocp-90)的分类器完全准确，实际输入始终满足式 (5.21)，但从可行初态执行一秒后再求一秒的原 OCP 已无解。[修正证明](docs/Chapter5Coverage.md#theorem51)补足高阶初值，明确逐时共同控制和可行初态的覆盖条件。
-- **如何复用**　[分类区域与重启见证](docs/LibraryUsage.md#certified-region) · [下游调用](integration/Downstream/IntegralDemo/CertifiedRegion.lean) · [第 5.1 节参数学习](docs/Chapter5Coverage.md#online) · [搜索结果复核](docs/LibraryUsage.md#learning)。
+- **增广可行性**　[式 (5.22)](docs/Chapter5Coverage.md#augmented)有解当且仅当原硬行与学习行存在共同允许输入。[反例 92](docs/Assumptions.md#augmented-92)同时检验混合阶数和同为一阶的情形。精确分类、严格高阶初值和两组约束各自可行仍不足以保证共同可行。
+- **反馈训练**　[图 5.5](docs/Chapter5Coverage.md#training)用实际 QP 调用次数计算失败率。更新模型后，固定测试集的准确率可能下降。即使分类符号处处不变，[同一状态的增广可行性](Tests/AugmentedQP.lean#L46)也可能改变。
+- **泛化**　[有限覆盖与物理裕量](docs/Chapter5Coverage.md#generalization)可排除指定域上的单步假阳性。[平移复用](docs/Chapter5Coverage.md#translation)还需核对动力学和决策问题。训练器和无偏抽样条件由调用者提供。
+- **如何复用**　[增广 QP 与反馈标签](docs/LibraryUsage.md#augmented) · [独立下游](integration/Downstream/IntegralDemo/AugmentedQP.lean) · [定理 5.1 条件版](docs/Chapter5Coverage.md#theorem51) · [参数搜索](docs/LibraryUsage.md#learning)。
 
 <a id="chapter4-review"></a>
 
@@ -202,13 +203,13 @@ rev = "v0.4.0"
 全书路线已完成前 **9 / 15** 项。[第 2 章](docs/Chapter2Coverage.md#decisions)已验收 **19 / 19**，[第 3 章](docs/Chapter3Coverage.md#decisions)已验收 **7 / 7**，[第 4 章](docs/Chapter4Coverage.md)已验收 **3 / 3**。全书路线和审查整改分别计数，[第 4 章整改](docs/Chapter4Remediation.md)为 **15 / 15**。
 
 <details>
-<summary>展开全书路线。表内“下一步”指首个未完成的理论主题。开发版已覆盖第 5.1 节至定理 5.1 的条件版本。</summary>
+<summary>展开全书路线。表内“下一步”指首个未完成的理论主题。开发版已覆盖第 5.1 节至第 5.2.5 节。</summary>
 
 <!-- roadmap:start -->
 
 **已完成 9 / 15 项**　每项对应表中一行，按验收清单计数。
 
-**下一步**　[第 9a 项 · 学习与可行域认证](docs/BookMap.md#step-9a)　式 (5.22) 与 §5.2.4–5.2.5。研究增广 QP 的可行性、反馈训练与泛化的适用条件。
+**下一步**　[第 9a 项 · 学习与可行域认证](docs/BookMap.md#step-9a)　§5.2.6。研究机器人案例中的非规则障碍、多步可行性和保守性。
 
 | 阶段 | 理论内容 | 对应原书 | 当前进度 |
 | --- | --- | --- | --- |
@@ -221,7 +222,7 @@ rev = "v0.4.0"
 | 7 | [CBF–CLF–QP](docs/BookMap.md#step-7) | 第 2.5 节 | ✅ 已完成 |
 | 8 | [高阶控制障碍函数 HOCBF](docs/BookMap.md#step-8) | 第 3 章 | ✅ 已完成 |
 | 9 | [可行性保证](docs/BookMap.md#step-9) | 第 4 章 | ✅ 已完成 |
-| 9a | [学习与可行域认证](docs/BookMap.md#step-9a) | 第 5 章 | 🟡 进行中 2/4 |
+| 9a | [学习与可行域认证](docs/BookMap.md#step-9a) | 第 5 章 | 🟡 进行中 3/4 |
 | 10 | [自适应控制障碍函数 AdaCBF](docs/BookMap.md#step-10) | 第 6 章 | 待开展 0/3 |
 | 11 | [未知动力学与事件触发](docs/BookMap.md#step-11) | 第 7 章 | 待开展 0/3 |
 | 12 | [分层最优控制与安全恢复](docs/BookMap.md#step-12) | 第 8 章 | 待开展 0/3 |
@@ -260,12 +261,12 @@ rev = "v0.4.0"
 
 [完整架构设计方案](docs/Architecture.md)说明模块依赖和七阶段路线。`v0.4.0` 主库收录 116 个专题模块、579 条公开定理与引理，测试累计覆盖 81 个编号反例。式 (2.20) 的有限时域安全性与[采样执行](docs/Architecture.md#sampled)共用[任意起点的区间安全判据](docs/TheoremIndex.md#cbf-006)。式 (2.21) 的逐点最优性、[连续反馈下的跟踪](docs/Architecture.md#relaxed)和保持期间的安全性各有独立条件。
 
-使用 `import ILeanSafeAutonomyCBF` 即可访问主库的全部公开声明，命名空间为 `SafeAutonomyCBF`。开发版[总入口](ILeanSafeAutonomyCBF.lean)直接公开导入以下 53 个模块，传递覆盖[全部 124 个专题模块](docs/Architecture.md#modules)。`Learning.Replay` 导出第 5.1 节的五个模块。`Learning.CertifiedRegion` 同时导出 `Learning.StateLabels` 和 `Feasibility.Forward`。
+使用 `import ILeanSafeAutonomyCBF` 即可访问主库的全部公开声明，命名空间为 `SafeAutonomyCBF`。开发版[总入口](ILeanSafeAutonomyCBF.lean)直接公开导入以下 54 个模块，传递覆盖[全部 128 个专题模块](docs/Architecture.md#modules)。`Learning.Replay` 导出第 5.1 节的五个模块。`Learning.FeedbackReplay` 导出增广 QP、反馈训练和分类区域，`Learning.Generalization` 提供有限覆盖与平移复用。
 
 `v0.4.0` 比 `v0.3.0` 多 19 个直接导入，分别是 `CBF.Restricted`、`Constraints.SymmetricBox`、`Feasibility.CandidateDomain`、`Feasibility.Comparison`、`Feasibility.FiniteHorizon`、`Feasibility.LowerBound`、`Feasibility.Positive`、`Feasibility.SecondOrder`、`OptimalControl.CostShift`、`OptimalControl.SquaredEffort`、`Optimization.RelaxedInterval`、`SampledData.StoppingMargin`、`SampledData.TrackingError`、`Synthesis.DirectResidual`、`Synthesis.FeasibilityQP`、`Synthesis.HeldEndpoint`、`Synthesis.HeldFeasibility`、`Synthesis.HighOrderFeasibility` 和 `Synthesis.HOCBFMargin`。
 
 <details>
-<summary>展开开发版 53 个模块的导入语句</summary>
+<summary>展开开发版 54 个模块的导入语句</summary>
 
 ```lean
 import ILeanSafeAutonomyCBF.CBF.ForwardInvariance
@@ -297,7 +298,8 @@ import ILeanSafeAutonomyCBF.HOCBF.Strict
 import ILeanSafeAutonomyCBF.Invariance.Intersection
 import ILeanSafeAutonomyCBF.Invariance.Nagumo
 import ILeanSafeAutonomyCBF.Invariance.SafeExistence
-import ILeanSafeAutonomyCBF.Learning.CertifiedRegion
+import ILeanSafeAutonomyCBF.Learning.FeedbackReplay
+import ILeanSafeAutonomyCBF.Learning.Generalization
 import ILeanSafeAutonomyCBF.Learning.Replay
 import ILeanSafeAutonomyCBF.OptimalControl.CostShift
 import ILeanSafeAutonomyCBF.OptimalControl.Feasibility
@@ -393,7 +395,7 @@ python -B scripts/test_evidence.py -v
 - [`IntegralDemo.FiniteHorizon`](integration/Downstream/IntegralDemo/FiniteHorizon.lean) 检验末段只剩半秒时的后继求解、多个允许输入和无后继的情况。
 - [`IntegralDemo.ParameterSearch`](integration/Downstream/IntegralDemo/ParameterSearch.lean) 验证有限搜索返回的可执行性和逐段安全。
 
-这里验证本地路径依赖，共 18 个下游模块。使用 Git 依赖时，请按[下游示例配置](docs/LibraryUsage.md#downstream-examples)同时固定主库和示例的版本。`v0.4.0` 包含其中 16 个模块，`v0.3.0` 包含其中 5 个。
+这里验证本地路径依赖，共 19 个下游模块。使用 Git 依赖时，请按[下游示例配置](docs/LibraryUsage.md#downstream-examples)同时固定主库和示例的版本。`v0.4.0` 包含其中 16 个模块，`v0.3.0` 包含其中 5 个。
 
 ### 示例和回归测试
 

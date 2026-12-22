@@ -1,5 +1,7 @@
 # 数学假设与反例清单
 
+[式 (5.22) 与反馈训练](Chapter5Coverage.md#augmented) · [92 共同输入冲突](#augmented-92) · [93 精度下降](#accuracy-93) · [94 筛选与停止](#stopping-94) · [95 域外误判](#distant-95) · [96 平移失效](#transfer-96)
+
 [定理 5.1 复核](Chapter5Coverage.md#theorem51) · [88 高阶初值](#initial-88) · [89 有限标签](#labels-89) · [90 原 OCP](#ocp-90) · [91 共同输入](#joint-91)
 
 [第 5.1 节](Chapter5Coverage.md) · [82 分类器假阳性](#fit-82) · [83 回退分支](#retry-83) · [84 有限步](#overshoot-84) · [85 方向 LP](#empty-85) · [86 机器人](#robot-86) · [87 保持段](#hold-87)
@@ -3115,6 +3117,91 @@ $$
 取 $\dot x=-1+u,\ \dot y=-1-u$，$u\in[-1,1]$，两个安全输出和分类器分别取 $x,y$，均为单位增益一阶条件。[两条硬行](../Tests/Counterexamples/JointLabels.lean#L50)分别要求 $u\ge1-x$ 和 $u\le y-1$。[各自单步标签](../Tests/Counterexamples/JointLabels.lean#L61)在全平面上分别等价于 $x\ge0$ 和 $y\ge0$。在第一象限内，[联合可行当且仅当](../Tests/Counterexamples/JointLabels.lean#L78) $x+y\ge2$。
 
 在[原点](../Tests/Counterexamples/JointLabels.lean#L99)两个分类器都接受，但必须分别取 $1$ 和 $-1$，没有共同输入。在[点 $(1,1)$](../Tests/Counterexamples/JointLabels.lean#L111)则可以取零。该例检验从逐项判定到联合判定的缺口，不满足定理要求的共同控制器前提，不能据此否定补充该前提的版本。
+
+<a id="augmented-92"></a>
+
+## 反例 92 · 精确可行域与严格高阶初值不能保证式 (5.22) 可行
+
+**要检验的推断。** 固定同一状态，已知原 OCP、式 (5.3) 和学习约束各自有解，学习分类完全准确，初始各层严格为正。能否直接断言加入学习行的式 (5.22) 仍有解？下面两个模型都给出否定答案。它们检验同一个推断，按一个编号登记。原书的定理 5.1 讨论给定控制器下的可行性保持，未证明该控制器同时满足两组硬行。
+
+### 92a · 原障碍一阶，学习输出二阶
+
+沿用[反例 90](#ocp-90)的系统 $\dot q=-q-e^v,\ \dot v=u\in[-2,0]$。令 $c=1-e^{-1}$，$b=q+ce^v$，$H=q$。重启一秒的原 OCP 和式 (5.3) 的可行域均为 $q\ge0$。学习初值还需 $\psi_1=q-e^v\ge0$。两组硬行分别要求
+
+$$
+(1/c-1)q+c e^v u\ge0,\qquad -e^v(u+2)\ge0.
+$$
+
+输入盒和第二行强制 $u=-2$。代入第一行并利用 $0<c<1$ 得到[全域充要条件](../Tests/Counterexamples/AugmentedQP.lean#L116)
+
+$$
+\mathrm{Feasible}_{5.22}(q,v)\ \Longleftrightarrow\
+q\ge\kappa e^v,\qquad
+\kappa=\frac{2c^2}{1-c}=\frac{2(e-1)^2}{e},\quad \frac32<\kappa<3 .
+$$
+
+在[严格内点 $(3/2,0)$](../Tests/Counterexamples/AugmentedQP.lean#L135)，$\psi_1=1/2$。原最优对为 $(0,0)$，学习行单独允许 $-2$。后者代入原行得到 $(1/c-1)(3/2-\kappa)<0$。增加 CLF 松弛不会改变这一负值。沿 $-2$ 的实际轨迹甚至始终能重启原 OCP。
+
+**修正与正例。** [边界 $(\kappa,0)$ 与内点 $(3,0)$](../Tests/Counterexamples/AugmentedQP.lean#L190)分别使原行在 $-2$ 处取零和正值。两个点的增广最优对都是 $(-2,0)$，代价由 0 升至 4。[一般最优对](../Tests/Counterexamples/AugmentedQP.lean#L163)每次按当前 CLF 残差重算最佳松弛。由 $q(t)/e^{v(t)}=1+(q_0/e^{v_0}-1)e^t$ 及 $\kappa>1$，精确阈值在保持段内不丢失。[任意实际保持段](../Tests/Counterexamples/AugmentedQP.lean#L232)上逐时存在新的最优对，且原安全严格成立。[采样执行](../Tests/Counterexamples/AugmentedQP.lean#L257)从零时刻开始，可按任意严格递增采样网格连续执行任意多步。若网格有有限时间累积，覆盖整个时间半轴还需单独处理。
+
+### 92b · 两个输出均为一阶的补充核查
+
+[同阶模型](../Tests/Counterexamples/EqualOrderQP.lean#L78)使用欧氏输入 $(u,w)\in[-2,0]\times[-1,0]$，二次努力代价和单位增益。取
+
+$$
+\dot q=u,\quad
+\dot v=-1-\frac{4(2q-1)}{1+q^2}-2u+w,\qquad
+b=q,\quad H=q e^v .
+$$
+
+[两者的相对阶](../Tests/Counterexamples/EqualOrderQP.lean#L99)均为一，$L_gH=e^v(1-2q,q)$ 不会整体消失。安全域、[原 OCP 可行域](../Tests/Counterexamples/EqualOrderQP.lean#L258)、[原 QP 可行域](../Tests/Counterexamples/EqualOrderQP.lean#L173)和学习接受域均为 $q\ge0$。令 $r(q)=4q/(1+q^2)$，消去正因子 $e^v$ 后两行化为
+
+$$
+q+u\ge0,\qquad (1-2q)(u+r(q))+qw\ge0 .
+$$
+
+在 $q\ge0$ 上第一行可取零输入，第二行可取 $(-r(q),0)$。在[点 $(1,0)$](../Tests/Counterexamples/EqualOrderQP.lean#L281)前者要求 $u\ge-1$，后者要求 $u\le w-2\le-2$。更一般地，[精确增广可行域](../Tests/Counterexamples/EqualOrderQP.lean#L210)是 $q\ge0$ 且 $(q\le1/2\ \lor\ q^2\ge3)$。因此整条开带 $1/2<q<\sqrt3$ 都会丢失，两个边界仍有解。
+
+把旧学习函数 $q$ 替换成 $q e^v$，全域接受集不变。[同一状态的三次实际标记](../Tests/AugmentedQP.lean#L46)依次为原 QP 的 $+1$、旧增广 QP 的 $+1$ 和新增广 QP 的 $-1$。应对[共同输入集](TheoremIndex.md#learn-074)进行核查。比较两轮时，[保留旧学习输入](TheoremIndex.md#learn-096)是充分条件，单独保持分类符号不够。
+
+<a id="accuracy-93"></a>
+
+## 反例 93 · 训练全对，固定测试集准确率仍可下降
+
+[预训练批次](../Tests/Counterexamples/FeedbackTraining.lean#L57)编号为 4–7，未使用后续四点。后续批次编号 0–3 的标签依次为 $-1,+1,-1,+1$，取 0、1 训练并固定 2、3 测试。旧模型全部预测为正。新模型仅在 0、3 预测为负。[更新轮](../Tests/Counterexamples/FeedbackTraining.lean#L70)满足图 5.5 的筛选和替换关系，训练准确率为 1，测试准确率从 $1/2$ 降到 0，测试集上的预测不可行子集从空集扩大到 $\{3\}$。
+
+本例使用固定抽象标签，检查流程本身能推出什么。训练与测试各两条，替换轮两组都含正负标签。等量和编号互斥仅是划分条件，未建模概率无偏性。固定相同标签时，[保持原来判对的点](TheoremIndex.md#learn-086)可保证准确率不降。[保留原先接受的点](TheoremIndex.md#learn-087)刻画预测不可行域不扩大的条件。二者与真实增广可行性的关系另见反例 92b。
+
+<a id="stopping-94"></a>
+
+## 反例 94 · 筛选可使失败率归零，严格停止也可能永远不触发
+
+沿用四点固定标签，每点调用一次，阈值 $\varepsilon=1/2$。首轮失败率 $2/4$ 恰等于阈值，继续训练。取 1、3 训练并保留 0、2 测试。两个学习结果都拟合训练行。
+
+- [提前停止](../Tests/Counterexamples/FeedbackTraining.lean#L94)时，下一轮初筛剔除 0、2，只留下 1、3。保留集失败率为零，原抽样池没有变化，被剔除点的原失败也未消失。
+- [永不停止](../Tests/Counterexamples/FeedbackTraining.lean#L118)时，每轮都用全接受模型，所有轮次合法，失败率一直等于阈值，始终不满足严格小于。
+
+筛选后的比例描述条件样本。记录抽样池、剔除数、实际调用数和独立评估标签，才能解释跨轮变化。可用[未停轮失败数严格下降](TheoremIndex.md#learn-091)证明有限停止。该假设需要另证。若人为限制迭代次数，达到上限应与合格停止分别记录。
+
+<a id="distant-95"></a>
+
+## 反例 95 · 有限样本全对和全局 Lipschitz 界仍允许远处误判
+
+取 $\dot p=a-p+u,\ \dot v=-v,\ 0\le u\le1$，障碍输出 $p-(c+2)$，增益为 $2s$。[原单步 QP](../Tests/Counterexamples/Generalization.lean#L68) 可行当且仅当 $p+a\ge2c+3$。取 $a=c=0$。任给有限样本，选择 $R\ge3$ 不小于所有样本的第一坐标，令
+
+$$
+H(p,v)=\min(p-3,R-p).
+$$
+
+[Lean 证明](../Tests/Counterexamples/Generalization.lean#L84)该分数全局 1-Lipschitz，拟合全部样本，但把所有 $p>R$ 的可行状态判成负类。此处分数仅用于分类，不假定折点可微。若要把结论推广到一个指定域，可以补充[覆盖与分数裕量](TheoremIndex.md#learn-097)。若要排除假阳性，须另用[物理行证据](TheoremIndex.md#learn-100)。
+
+<a id="transfer-96"></a>
+
+## 反例 96 · 同类障碍的相对特征相同，真实单步标签相反
+
+仍取 $a=0$，仅将障碍参数和位置从 $(c,p,v)=(0,4,0)$ 改成 $(2,6,0)$。两处相对特征 $(p-c,v)$ 都为 $(4,0)$，安全输出都为 2。然而前者满足 $4\ge3$，后者不满足 $6\ge7$。[因此不存在一个相对分数同时拟合这两个标签](../Tests/Counterexamples/Generalization.lean#L108)。这里的动力学含有绝对位置项 $-p$。
+
+[正例](../Tests/Generalization.lean#L52)把 $a$ 也同步平移，核验时钟、向量场和完整点问题的对应关系。[迁移定理](TheoremIndex.md#learn-105)在此条件下把相对分数与多步路径真值一起迁移。对多个障碍，还须检查同一个允许输入满足全部约束。
 
 ## 更新规则
 

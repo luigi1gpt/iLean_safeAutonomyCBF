@@ -29,7 +29,8 @@ public import ILeanSafeAutonomyCBF.HOCBF.Strict
 public import ILeanSafeAutonomyCBF.Invariance.Intersection
 public import ILeanSafeAutonomyCBF.Invariance.Nagumo
 public import ILeanSafeAutonomyCBF.Invariance.SafeExistence
-public import ILeanSafeAutonomyCBF.Learning.CertifiedRegion
+public import ILeanSafeAutonomyCBF.Learning.FeedbackReplay
+public import ILeanSafeAutonomyCBF.Learning.Generalization
 public import ILeanSafeAutonomyCBF.Learning.Replay
 public import ILeanSafeAutonomyCBF.OptimalControl.CostShift
 public import ILeanSafeAutonomyCBF.OptimalControl.Feasibility
