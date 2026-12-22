@@ -97,7 +97,7 @@
 
 ## 第 5 章四项 P1 联合验收
 
-整改基线 `6fa3d86`，稳定版 `v0.4.0`。本批增加 4 个主库模块、9 个测试模块和 4 个独立下游模块。合计追加 47 条公开结果，原有声明和证明保留。四项整改分别约束同一条执行的不同环节。
+整改基线 `6fa3d86`，稳定版 `v0.4.0`。与 `6fa3d86` 相比，新增 4 个主库模块、10 个测试模块和 4 个独立下游模块。测试模块从 199 个增至 209 个，其中 5 个位于 `Tests/Counterexamples/`。合计追加 47 条公开结果，原有声明和证明保留。四项整改分别约束同一条执行的不同环节。
 
 | 问题 | 公开结果 | 反例 | 联合核对 |
 | --- | --- | --- | --- |
@@ -108,4 +108,6 @@
 
 **本地验收结果。** 从整改基线到本次联合验收，主库含总入口共 134 个模块、示例 73 个、测试 209 个。`lake build` 和 `lake test` 均通过。公理审计覆盖 416 个模块、9,612 个声明（含自动生成的声明），742 条公开定理与引理通过索引、总入口可见性和历史检查。独立下游 24 个模块构建通过。以模块名逐项比对 `leanchecker --verbose` 记录，主项目与下游共 440 个模块，均通过 Lean 内核重放，无遗漏或重复。
 
-**保留与范围。** 逐文件比对 P1-04 开始前的本地快照，P1-01 至 P1-03 的 13 个 Lean 文件逐字节一致。总入口仅追加 `Learning.AugmentedHold`，此前定理索引正文、历史表和验收记录均保留。文档证据、模块依赖图、路线一致性、6 项证据回归和 13 项发布检查脚本测试通过。项目版本仍为 `0.4.0`。本批仅覆盖四项 P1，可由[本批合并请求](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/pulls?q=is%3Apr+head%3Acodex%2Fch5-p1-01)与[主分支验证记录](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/workflows/lean_action_ci.yml?query=branch%3Amaster)追溯远端检查。
+**保留与范围。** 逐文件比对 P1-04 开始前的本地快照，P1-01 至 P1-03 的 14 个 Lean 文件逐字节一致，含 3 个主库模块、8 个测试模块、3 个独立下游模块。相较于前三项完成时，总入口仅追加 `Learning.AugmentedHold`，此前定理索引正文、历史表和验收记录均保留。文档证据、模块依赖图、路线一致性、6 项证据回归和 13 项发布检查脚本测试通过。项目版本仍为 `0.4.0`。
+
+**GitHub 检查点。** 四项 P1 在 [PR #45](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/pull/45) 统一提交，合并至 [bcfb3e9](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/bcfb3e90ba3602b72e4f0f7fdfa7ff38663dd700)。[工作分支推送](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/51156747189)、[合并请求](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/51156795611)和[主分支](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/51159308970)分别记录 `build` 与 `release-check-tests` 的结果。
