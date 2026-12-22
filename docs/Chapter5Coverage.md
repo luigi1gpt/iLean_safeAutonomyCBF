@@ -6,6 +6,8 @@
 
 [式 (5.22)](#augmented) · [图 5.5](#training) · [真实标签](#feedback-replay) · [有限覆盖](#generalization) · [平移复用](#translation) · [反例 92–96](Assumptions.md#augmented-92)
 
+[双圆盘](#composite) · [60 步与第 61 次判定](#sixty) · [局部陷阱](#trap) · [学习约束](#learned-robot) · [图 5.6–5.8 与表 5.3](#table53) · [反例 97–101](Assumptions.md#horizon-97)
+
 ## 第 5.1 节 · 参数学习
 
 稳定基线为 [v0.4.0](Release.md#v0-4-0)，开发基线为 [586fab9](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/586fab9ea41e51f323ee8dc07a007c1cdf4f1cf2)。第 5.1 节正文覆盖印刷第 53–64 页（PDF 第 69–80 页）。图 5.3 和表 5.2 排在印刷第 65 页（PDF 第 81 页）第 5.2 节标题之前，归入第 5.1 节的实验材料。LEARN-001–041 是项目证明的性质及补充条件。原书本节没有编号定理。
@@ -305,8 +307,90 @@ $$
 
 本次只做本地验证。项目版本配置保持 `0.4.0`，新接口尚未随正式版本发布。
 
+<a id="composite"></a>
+
+## 第 5.2.6 节 · 双圆盘机器人控制
+
+以 [v0.4.0](Release.md#v0-4-0) 为稳定基线，以 [a055996](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/a05599693117dc3c9390362e512c87a08ff35d30) 为开发基线。原书印刷第 71–72 页（PDF 第 87–88 页），参数回查第 5.1.5 节印刷第 61–63 页（PDF 第 77–79 页）。本节没有新增编号定理。下文的充要条件、反例与补充假设由项目提出。
+
+**先看区别。** 在相同的四维动力学、双圆盘、增益和代价下，仅改变初始横坐标和速度，可得到四种不同的执行结果。下表固定 $y=28$、$\theta=0$。一次判定从 $t=0$ 开始计数。
+
+| 初态 $(x,v)$ | 原始 QP 判定 | 真实保持段与物理结论 |
+| --- | --- | --- |
+| $(1,1.5)$ | 60 次均成功 | [匀速巡航](../Tests/Counterexamples/RobotHorizon.lean#L223)至 $x=10$。六秒安全，尚未到达目标。 |
+| $(12.5,1.5)$ | 第 2 次无解 | 首段与[六秒物理可行轨迹](../Examples/RobotDiskOCP.lean#L182)完全相同。第 2 次的最大硬行残差为 $-19/400$。 |
+| $(3.9,1.5)$ | 正深度 $n$ 可行当且仅当 $n\le60$ | [60 段连续安全](../Tests/Counterexamples/RobotDeadline.lean#L115)，第 61 次无解。 |
+| $(15,0)$ | 任意正深度均成功 | [全部最优执行静止](../Tests/Counterexamples/RobotStationary.lean#L42)，有另一条物理安全路线到达目标。 |
+
+### 几何、约束与比较域
+
+1. **重新核算重叠。** 圆心 $c_1=(22,28)$、$c_2=(31,19)$ 的距离为 $\sqrt{162}$ 米，[严格介于 12 与 14 之间](../Examples/RobotDiskGeometry.lean#L26)。沿用第 5.1.5 节的半径参数，半径 6 的两个[实体闭圆盘不相交](../Examples/RobotDiskGeometry.lean#L35)，半径 7 的两个[开禁入区相交](../Examples/RobotDiskGeometry.lean#L43)。中点到每个圆心的距离平方为 $40.5$，介于 $36$ 与 $49$ 之间。原文所说的重叠可以按安全距离理解。若专指实体，则与这组继承参数不符。边界距离 7 允许取等。安全位置是两禁入区并集的补集，使用[两条独立的距离约束](../Examples/RobotDiskGeometry.lean#L56)，避免对两距离的最小值在交界处求导。
+2. **对齐动力学与输入代价。** [式 (5.13)](../Examples/RobotDisks.lean#L46)使用 $(x,y,\theta,v)$ 和 $(\omega,a)$，导数为 $(v\cos\theta,v\sin\theta,\omega,a)$。[输入界](../Examples/RobotDisks.lean#L49)是 $|\omega|\le0.2$、$|a|\le0.5$。速度 $0\le v\le2$ 在真实轨迹上另验，未额外加入两条速度 CBF 行。[输入平方范数](../Examples/RobotDisks.lean#L56)采用欧氏范数，使最优转向的唯一性可以由 $\omega^2+a^2+\delta^2$ 推出。若沿用实数对的最大范数，固定加速度可能掩盖转向代价。保持周期为 $0.1$ 秒，$p_0=1$、$\epsilon=10$。
+3. **单列模型选择。** 原文采用线性 K 类函数和 SVM。这里两层增益均选恒等函数，目标点自选 $(45,28)$，参考速度取 $1.5$，用 $V=\theta^2+(v-1.5)^2$ 研究朝向目标的水平接近线。[跟踪行](../Examples/RobotDisks.lean#L108)在该线上恰为 $2(v-1.5)a+10(v-1.5)^2\le\delta$。离轴绕行单独检查物理条件。没有把固定参考航向推广到任意位置的式 (5.15)。本案例在评估时使用给定圆心，没有建模在线感知或圆心估计误差。
+4. **计算两盘二阶行。** 对每个圆心记相对位置 $(X,Y)$、半径 $\rho$、$b=\rho-7$，令 $N=(X\cos\theta+Y\sin\theta)/\rho$、$K=(Y\cos\theta-X\sin\theta)/\rho$。在 $\rho\ne0$ 上，[一阶初值](../Examples/RobotDiskRows.lean#L61)为 $vN+b$，末级行由[实际导数展开](../Examples/RobotDiskRows.lean#L85)为
+
+$$
+R=\frac{v^2(1-N^2)}{\rho}+vK\omega+Na+2vN+b.
+$$
+
+   [反例 98](Assumptions.md#tangent-98)中，静止且朝向与圆相切时输入行消失。全域二阶相对阶需要排除每个圆盘对应的退化点。直接沿给定解检查硬行和距离仍有意义。
+5. **确定非规则性的量词。** [物理比较域](../Examples/RobotDisks.lean#L74)按六秒输入界、速度界、两个距离约束和真实动力学解定义。式 (5.14) 的终端距离进入代价，未强制六秒内到达。把两条行始终作为一个障碍共同检查，固定参数、时钟和判定深度，要求域内每个起点物理可行，并有一个起点存在完整正回放，另一个起点没有任何正回放。由[两个起点与全物理域上的证据](../Tests/RobotComposite.lean#L28)得复合障碍非规则。[只保留近端圆盘](../Tests/RobotComposite.lean#L44)还满足原定义 5.1 的单障碍判据。几何重叠本身无法推出这种性质。
+
+**主库结果**　[LEARN-106](TheoremIndex.md#learn-106) · [LEARN-107](TheoremIndex.md#learn-107)
+
+<a id="sixty"></a>
+
+### 60 次求解、60 个保持段与第 61 次求解
+
+6. **明确时域。** 取 $H_t=60$。[正标签](../ILeanSafeAutonomyCBF/Learning/StateLabels.lean#L96)检验 $t_0,\ldots,t_{59}$ 的 60 次判定，前 59 次必须实际选择最优解并按常输入演化，末次只要求可行。最后一次判定时刻为 $5.9$ 秒。[完整窗口](../ILeanSafeAutonomyCBF/Learning/Horizon.lean#L34)还要求该次也选到最优解，并有最后一段解延至 $t_{60}=6$ 秒。只有加上第 61 次检查，才会核对该终点能否再次求解。正标签不自带初筛、约束沿段成立或目标进展。
+7. **检验失败前缀和延长窗口。** [反例 97](Assumptions.md#horizon-97)使用 $z=(12.5,28,0,1.5)$，唯一最优首控是 $(0,-0.5)$。最大制动保持到 $0.1$ 秒后，近端硬行连最优的允许输入也无法满足。对照的物理制动在 $3.5$ 秒停车，最小净空 $11/48$ 米。[加强版](../Tests/Counterexamples/RobotDeadline.lean#L138)更换初态为 $(3.9,28,0,1.5)$。前 55 个零输入保持段和后 5 个制动段按[分段最优性](../Examples/RobotDiskPolicy.lean)、[精确解](../Examples/RobotDiskHold.lean)和[闭段拼接](../Examples/RobotDiskPrefix.lean)逐一验证。第 61 次最大余量为 $-0.02519894246828125$。要得到持续的递归可行性，还需证明全部执行后继仍在相应的可行域内，并给出下一段最优解和轨迹的存在性。
+
+**主库结果**　[LEARN-108](TheoremIndex.md#learn-108) · [LEARN-109](TheoremIndex.md#learn-109) · [LEARN-111](TheoremIndex.md#learn-111)
+
+<a id="trap"></a>
+
+### 局部陷阱、安全绕行与目标进展
+
+8. **把局部陷阱表述为可检验的命题。** [反例 100](Assumptions.md#stationary-100)中，起点在近端圆盘的安全边界，零速度、航向正对圆心。任一时刻唯一最优决策均为 $(0,0,22.5)$。向量场为零，逐段利用常输入解唯一性，所有最优保持轨迹在每个实数时刻都停在原地。这里证明了一个静止点，没有主张其邻域内所有轨迹都会被吸引。
+9. **独立构造可达见证。** [分段物理路线](../Examples/RobotDiskDetour.lean#L124)包含原地转向和三段直线上的加速、匀速、制动。经 $y=40$ 绕行，耗时 $39+15\pi/2$ 秒。起始转向在原 QP 中可行，但多付 $1/25$。[对照窗口](../Tests/Counterexamples/RobotStationary.lean#L64)至少覆盖相同时间。若完整最优窗口存在，终端预算非负，命中前每步预算至少下降 $\delta>0$ 且初始预算除以 $\delta$ 小于步数，则必有一次采样命中。匀速正例以 $x\ge9$ 为子目标，[在采样编号 54（5.4 秒）首次命中](../Tests/RobotComposite.lean#L133)。目标 $x=45$ 未在这六秒内到达。
+
+**主库结果**　[LEARN-113](TheoremIndex.md#learn-113) · [LEARN-114](TheoremIndex.md#learn-114) · [LEARN-115](TheoremIndex.md#learn-115) · [LEARN-116](TheoremIndex.md#learn-116)
+
+<a id="learned-robot"></a>
+
+### 学习约束的保守性
+
+10. **在同一状态比较两个问题。** 选取[构造分数](../Examples/RobotDiskLearning.lean#L23) $H_k=1.5-v-k(x-1)$，两盘索引共享同一约束，重复要求等价于[单条学习行](../Examples/RobotDiskLearning.lean#L52) $-a-kv\cos\theta+H_k\ge0$。该输出[处处相对阶为 1](../Examples/RobotDiskLearning.lean#L38)。在 $(1,28,0,1.5)$ 处，$H_k=0$。固定 $k\ge0$ 后，首步增广 QP 可行当且仅当 $k\le1/3$，可行时[最优决策](../Examples/RobotDiskLearning.lean#L99)可以取 $(0,-1.5k,0)$，代价为 $(1.5k)^2$。[反例 101](Assumptions.md#conservative-101)展示拟合正确而代价严格增加、甚至无解的两种情形。
+11. **再比较整条执行。** 对固定的原最优窗口，保持这一条轨迹及其决策为增广最优解，等价于每个实际选择的输入都通过学习行。[原巡航完整保留当且仅当 $k=0$](../Tests/Counterexamples/RobotLearning.lean#L64)（限 $k\ge0$）。对停车点，若学习行保留原平衡输入，所有新增广最优解仍强制使用该输入。取 $k=1/10$ 可[同时分对三个起点并保留陷阱](../Tests/Counterexamples/RobotLearning.lean#L88)。要保证脱困，至少应消除强制静止的机制，还要给出可行延拓和进展证据。
+
+**主库结果**　[LEARN-110](TheoremIndex.md#learn-110) · [LEARN-112](TheoremIndex.md#learn-112)
+
+<a id="table53"></a>
+
+### 图 5.6–5.8 与表 5.3
+
+12. **核对图表和可复现范围。** 图 5.6 展示四维状态在平面上的投影。[反例 99](Assumptions.md#projection-99)证明相同位置甚至相同航向也可能有相反的首步标签。图 5.6(a) 标式 (5.3)，后两幅标式 (5.22)，表 5.3 表头统一写式 (5.22)。[三个报告值对](../Tests/RobotDiskTable.lean#L44)一致，第一轮按图注明原始求解，后两轮按增广求解理解。
+
+| 轮次 | 不可行率 | 分类准确率 | 训练 | 测试（保留原表括号） |
+| --- | ---: | ---: | ---: | ---: |
+| 1 | 0.0811 | 0.8280 | 5000 | 1000 (36668) |
+| 2 | 0.0109 | 0.8400 | 1200 | 800 (89656) |
+| 3 | 0.0021 | 0.9250 | 1000 | 200 (269051) |
+| 测试 | 0.0004 | 未列 | — | 100000 |
+| 泛化 | 0 | 1.0000 | — | 100000 |
+
+Lean 核对了[三轮报告值的严格升降](../Tests/RobotDiskTable.lean#L48)和[测试与泛化两行](../Tests/RobotDiskTable.lean#L62)。不可行率按实际 QP 调用总数计。若另有证据说明调用总数恰为 100000 且 0.0004 为精确值，才可[推出 40 次失败](../Tests/RobotDiskTable.lean#L70)。同一分母若采用四舍五入保留四位小数，[相容范围为 35–44 次](../Tests/RobotDiskTable.lean#L83)。没有把括号内数字直接当作分母。样本零失败不足以证明全域可行。
+
+图 5.7 记录两组成功到达的轨迹，图 5.8 比较采样法实线与参数法虚线，展示可能的过度约束与停车。原书未在本节给出逐步决策序列、训练样本和完整 SVM 曲面参数。此处通过构造模型分析这些现象的逻辑条件，没有从图片恢复控制器，也未证明两类学习法在所有场景中存在固定优劣顺序。
+
+### 本节验收
+
+新增一个主库模块、十个示例模块、六个测试模块和一个[独立下游模块](../integration/Downstream/IntegralDemo/Horizon.lean)。[使用说明](LibraryUsage.md#composite)与[架构](Architecture.md#composite)给出入口。共新增 LEARN-106–116 和反例 97–101。下游以零状态积分器验证原始与增广的 60 次判定、全窗口静止和进展假设失效。
+
+`lake build`、`lake build Checks`、`lake test` 通过。主库含总入口 130 个模块，示例 73 个，测试 199 个。402 个模块合计 9,126 个声明（含生成项）通过公理审计。695 条公开定理与引理通过索引、总入口可见性及编号历史检查。独立下游采用本地路径依赖。`leanchecker` 已逐一重放主工程 402 个模块及独立下游 20 个模块，并按源码路径核对清单。项目版本保持 `0.4.0`，此次只做本地验证。
+
 <a id="update"></a>
 
 ## 更新方法
 
-每条新增公开结果在[索引](TheoremIndex.md#learn-001)登记来源和本节回链。修改评分窗口、终点检查、估计器或接受规则后，复核[反例记录](Assumptions.md#fit-82)、[使用示例](LibraryUsage.md#learning)及[验收流程](TheoremAdmission.md#verify)。修改分类目标、回放深度、学习输出或重启时域时，另核对[反例 88–91](Assumptions.md#initial-88)和[定理 5.1 的适用条件](#theorem51)。变更反馈标签、筛选或迁移条件时，复核[反例 92–96](Assumptions.md#augmented-92)、[真实 QP 标签](#feedback-replay)与[下游例子](LibraryUsage.md#augmented)。
+每条新增公开结果在[索引](TheoremIndex.md#learn-001)登记来源和本节回链。修改评分窗口、终点检查、估计器或接受规则后，复核[反例记录](Assumptions.md#fit-82)、[使用示例](LibraryUsage.md#learning)及[验收流程](TheoremAdmission.md#verify)。修改分类目标、回放深度、学习输出或重启时域时，另核对[反例 88–91](Assumptions.md#initial-88)和[定理 5.1 的适用条件](#theorem51)。变更反馈标签、筛选或迁移条件时，复核[反例 92–96](Assumptions.md#augmented-92)、[真实 QP 标签](#feedback-replay)与[下游例子](LibraryUsage.md#augmented)。更改复合障碍、保持时域、学习行或目标判据时，核对[反例 97–101](Assumptions.md#horizon-97)和[独立调用](LibraryUsage.md#composite)。
