@@ -1,5 +1,7 @@
 # 第 5 章逐式核查 · 参数学习与状态可行性
 
+[第 5 章审查整改](Chapter5Remediation.md) · [P1-01 回放与选解](#replay-choice) · [反例 102](Assumptions.md#choice-102) · [P1-02 单步可靠性](#regular-depth) · [反例 103](Assumptions.md#depth-103) · [P1-03 停止与失败率](#stopping-rate) · [反例 104](Assumptions.md#rate-104) · [P1-04 增广最优保持](#augmented-hold) · [反例 105](Assumptions.md#hold-105)
+
 [路线 9a](BookMap.md#step-9a) · [反例 82–87](Assumptions.md#fit-82) · [调用方法](LibraryUsage.md#learning) · [定理索引](TheoremIndex.md#learn-001)
 
 [状态标签与定义 5.1](#state-labels) · [定义 5.2](#def52) · [式 (5.20)](#score52) · [式 (5.21)](#row52) · [定理 5.1 条件版](#theorem51)
@@ -136,7 +138,7 @@ $$
 | --- | --- |
 | §5.2.1、定义 5.1、图 5.4（65–66 / 81–82） | [不安全集](../ILeanSafeAutonomyCBF/Learning/StateLabels.lean#L66)由原输出严格为负定义。固定动力学、代价、参数、采样时钟和正的决策数，逐一[隔离障碍](../ILeanSafeAutonomyCBF/Learning/StateLabels.lean#L69)。在非空的 OCP 可行初态比较域上，成功路径的存在性恒定即[规则](../ILeanSafeAutonomyCBF/Learning/StateLabels.lean#L108)，真值不同的两个起点见证[非规则](../ILeanSafeAutonomyCBF/Learning/StateLabels.lean#L113)。图中形状是动机，形状本身不能完成证明。 |
 | §5.2.2（66–67 / 82–83） | 每个时域分别定义可行状态集。比较域由调用者指定并另证属于原 OCP 可行域，例如[时域为 1/2 的见证](../Tests/Counterexamples/StateLabels.lean#L70)。规则性允许常假。推广正结论要有至少一个成功起点。 |
-| §5.2.3、注记 5.2（67–68 / 83–84） | [采样深度](../ILeanSafeAutonomyCBF/Learning/StateLabels.lean#L119)对规则障碍取一次，对非规则障碍取大于一次的有限窗口。判断规则性时的比较时域先固定，避免循环定义。[相对坐标](../ILeanSafeAutonomyCBF/Learning/StateLabels.lean#L23)保留其他状态分量。同特征须有同一标签才能被任意确定性函数精确表示。 |
+| §5.2.3、注记 5.2（67–68 / 83–84） | [采样深度](../ILeanSafeAutonomyCBF/Learning/StateLabels.lean#L119)对规则障碍取一次，对非规则障碍取大于一次的有限窗口。判断规则性时的比较时域先固定，避免循环定义。一次判定能否替代整个窗口，需另验[单步可靠性](#regular-depth)。[相对坐标](../ILeanSafeAutonomyCBF/Learning/StateLabels.lean#L23)保留其他状态分量。同特征须有同一标签才能被任意确定性函数精确表示。 |
 
 [回放前缀](../ILeanSafeAutonomyCBF/Learning/StateLabels.lean#L88)要求此前每次决策最优且实际保持段满足 ODE。[正标签](../ILeanSafeAutonomyCBF/Learning/StateLabels.lean#L132)检查 $n>0$ 次 QP 和连接它们的 $n-1$ 个状态转移，末次只检查可行性。[负标签](../ILeanSafeAutonomyCBF/Learning/StateLabels.lean#L146)须有实际到达的无解决策。缺轨迹、求解器报错或最优值未取到均不能自行标负。给定记录上的两种标签互斥。`HasQPPath` 则量化存在某种选解成功，单条失败记录不能排除其他选解。
 
@@ -237,7 +239,7 @@ $$
 
 **反例与修正。** [反例 92](Assumptions.md#augmented-92)给出混合阶数与同阶两套证据。前者的原单步可行域为 $q\ge0$，学习核心域为 $q\ge e^v$，增广可行域为 $q\ge\kappa e^v$。在 $(3/2,0)$ 前两项严格合格而第三项失败。后者两组输出均为一阶，失去整条开带。两例都使用真正的控制仿射动力学和原 OCP。
 
-**递归可行。** [一般单步定理](../ILeanSafeAutonomyCBF/Learning/AugmentedQP.lean#L165)假定实际保持解、初值属于学习核心域、学习链正则、整段保持输入通过全部学习行，且在下一采样时刻核心域内各点存在共同输入。先用定理 5.1 的核心域保持结论，再为终点选择下一控制。需要重复核验这些条件和解的存在性才能迭代。反例 92a 的核心域过大，改在较小的精确阈值域内用[显式解与唯一性](../Tests/Counterexamples/AugmentedQP.lean#L232)直接证明递归可行、采样间安全和原 OCP 持续可重启。
+**递归可行。** [一般单步定理](../ILeanSafeAutonomyCBF/Learning/AugmentedQP.lean#L165)假定实际保持解、初值属于学习核心域、学习链正则、整段保持输入通过全部学习行，且在下一采样时刻核心域内各点存在共同输入。先用定理 5.1 的核心域保持结论，再为终点选择下一控制。需要重复核验这些条件和解的存在性才能迭代。反例 92a 的核心域过大，改在较小的精确阈值域内用[显式解与唯一性](../Tests/Counterexamples/AugmentedQP.lean#L232)直接证明递归可行、采样间安全和原 OCP 持续可重启。一般增广问题的有限步延拓见 [P1-04](#augmented-hold)。
 
 [LEARN-070](TheoremIndex.md#learn-070) · [LEARN-071](TheoremIndex.md#learn-071) · [LEARN-072](TheoremIndex.md#learn-072) · [LEARN-073](TheoremIndex.md#learn-073) · [LEARN-074](TheoremIndex.md#learn-074) · [LEARN-075](TheoremIndex.md#learn-075) · [LEARN-076](TheoremIndex.md#learn-076) · [LEARN-077](TheoremIndex.md#learn-077) · [LEARN-078](TheoremIndex.md#learn-078) · [LEARN-079](TheoremIndex.md#learn-079) · [LEARN-080](TheoremIndex.md#learn-080) · [LEARN-081](TheoremIndex.md#learn-081)
 
@@ -259,7 +261,7 @@ r=\frac{\#\{i\in I:\ell_i=-1\}}{\sum_{i\in I}q_i},
 A_T=\frac{\#\{i\in T:\widehat\ell_i=\ell_i\}}{\#T}.
 $$
 
-分母为零时不定义比率。图 5.5 的停止条件是 $r<\varepsilon$，相等时继续。[计数测试](../Tests/FeedbackTraining.lean#L47)中两条保留样本共三次求解，一条失败，故 $1/3<2/5<1/2$，误用样本数作分母会改变决策。若 $0<\varepsilon\sum q_i\le1$，达标等价于本批零失败。
+分母为零时不定义比率。图 5.5 的停止条件是 $r<\varepsilon$，相等时继续。[计数测试](../Tests/FeedbackTraining.lean#L47)中两条保留样本共三次求解，一条失败，故 $1/3<2/5<1/2$，误用样本数作分母会改变决策。若 $0<\varepsilon\sum q_i\le1$，达标等价于本批零失败。多步回放的两种分母、精确换算和模型存在条件见[整改 P1-03](#stopping-rate)。
 
 [反例 93](Assumptions.md#accuracy-93)否定仅凭训练拟合推出固定测试准确率逐轮改善和预测不可行域逐轮缩小。[反例 94](Assumptions.md#stopping-94)分别展示初筛造成零失败和永不停止。它们使用抽象标签，检验流程的逻辑后果。若每一未停轮的正失败数严格下降，则首停所需替换次数不超过首轮失败数。这个充分条件不随模型更新自动成立。
 
@@ -389,8 +391,164 @@ Lean 核对了[三轮报告值的严格升降](../Tests/RobotDiskTable.lean#L48)
 
 `lake build`、`lake build Checks`、`lake test` 通过。主库含总入口 130 个模块，示例 73 个，测试 199 个。402 个模块合计 9,126 个声明（含生成项）通过公理审计。695 条公开定理与引理通过索引、总入口可见性及编号历史检查。独立下游采用本地路径依赖。`leanchecker` 已逐一重放主工程 402 个模块及独立下游 20 个模块，并按源码路径核对清单。项目版本保持 `0.4.0`，此次只做本地验证。
 
+<a id="replay-choice"></a>
+
+## P1-01 · 同一初态的判定依据
+
+原书 §5.2.3–5.2.4（印刷 67–70 / PDF 83–86）从一组 QP 的执行结果生成标签。以下是项目对回放量词的补充。原有 [QPLabel](../ILeanSafeAutonomyCBF/Learning/StateLabels.lean#L96)、[feedbackLabel](../ILeanSafeAutonomyCBF/Learning/FeedbackReplay.lean#L32) 和原始训练协议保持不变。问题见以 `7fd4b10` 为基线的[初审报告](第5章_机器学习与可行性理论库只读审查报告_7fd4b10.pdf)第 9 页。报告归档提交 [6fa3d86](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/6fa3d86f4652a66379472cb326b371ef4b4c758f) 是本次整改的基线。
+
+| 要回答的问题 | 可用的证据 | 不足的证据 |
+| --- | --- | --- |
+| 一条选定试验能否同时为正和负？ | [同一试验互斥](TheoremIndex.md#learn-047)。 | 仅说起点相同。 |
+| 至少有一条正路径吗？ | `HasQPPath`，给出任一最优前缀及末次可行见证。 | 仅观察到另一条负记录。 |
+| 一套确定规则会得到什么？ | `ReplayLabel` 取 `useInput pick`，所有样本共用一个由编号和状态决定的函数。 | 每条记录分别能找到一个选择器。 |
+| 所有已有记录都成功吗？ | 记录非空且每条都为正。物理输入唯一时与存在正路径等价。 | 在没有任何记录时只写全称命题。 |
+
+**选择器与输入。** [回放模块](../ILeanSafeAutonomyCBF/Learning/ReplayChoice.lean)只筛选原目标下的最优决策。终次仍在原来的点问题或增广问题上查可行性，绝不把选择器排除的输入伪装成硬约束冲突。固定规则可以随采样编号和状态变化。`anyInput` 允许所有最优决策。[LEARN-117](TheoremIndex.md#learn-117) · [LEARN-118](TheoremIndex.md#learn-118) · [LEARN-119](TheoremIndex.md#learn-119) · [LEARN-129](TheoremIndex.md#learn-129)
+
+**同一记录值的证明。** 在所有遵守规则的可达前缀上，若还有后续调用，要求允许的最优物理输入唯一。两条回放在首时刻相等。假设第 i 个时刻相等，输入由上述条件确定，利用[常输入解唯一性](../ILeanSafeAutonomyCBF/Dynamics/ConstantInput.lean#L41)得到整个共同保持段相等。较短记录若提前停止，就会在同一点同时出现空可行集和另一条记录的最优见证，矛盾。故调用数相同，终次真值确定符号。同一批次中不同标识的相同状态也适用，前提是它们共用该规则。[LEARN-120](TheoremIndex.md#learn-120) · [LEARN-121](TheoremIndex.md#learn-121) · [LEARN-122](TheoremIndex.md#learn-122) · [LEARN-123](TheoremIndex.md#learn-123) · [LEARN-124](TheoremIndex.md#learn-124)
+
+**能否取得判定。** 对深度 $n>0$，`CanAdvance` 在每条符合规则的可达前缀上，若 $i+1<n$ 且点问题可行，就要求存在一个满足规则的最优决策和对应的整段解。逐段拼接至首个无解点或末次查询，连接处两边各自按所在闭段求导。在 `anyInput` 下，输入集紧且代价连续时可由 LEARN-125 复用取优定理，该接口要求每个可达非末步的每个最优输入都有整段解。固定选择器时须另证它选到最优输入且该输入可执行。正记录不需要末次最优解，更不要求末次保持段安全。[LEARN-125](TheoremIndex.md#learn-125) · [LEARN-126](TheoremIndex.md#learn-126) · [LEARN-127](TheoremIndex.md#learn-127) · [LEARN-128](TheoremIndex.md#learn-128) · [LEARN-130](TheoremIndex.md#learn-130)
+
+**验收。** [反例 102](Assumptions.md#choice-102)与[固定选择器](../Tests/ReplayChoice.lean#L32)对照。另验[有限逃逸](../Tests/ReplayMissing.lean#L61)、[最优值未取到](../Tests/ReplayMissing.lean#L155)、[非唯一松弛](../Tests/ReplayChoice.lean#L95)和[独立下游](../integration/Downstream/IntegralDemo/ReplayChoice.lean#L46)。[整改台账](Chapter5Remediation.md#p1-01)单列验证结果。
+
+<a id="regular-depth"></a>
+
+## P1-02 · 规则障碍何时可以只检查一次
+
+**原书与项目的分界。** 定义 5.1（印刷 66 / PDF 82）假设 OCP 可行，逐一比较障碍。§5.2.3 和注记 5.2（印刷 67–68 / PDF 83–84）对规则障碍在初态解一次式 (5.3)，对非规则障碍取 $H_t>1$ 次。原有 [LabelDepth](../ILeanSafeAutonomyCBF/Learning/StateLabels.lean#L119) 保持该采样方案。本项研究用短标签预测完整窗口这个额外推断。
+
+**比较口径。** 固定参数 $\theta$、时钟、同一个孤立障碍 $j$ 和完整查询数 $N$。调用者另证 $D$ 中各点物理 OCP 可行。记 $P_n(x)$ 为 `(O.isolated j).HasQPPath θ n x`，即存在一条正回放。通过 $n$ 次判定需 $n-1$ 个实际最优保持段，末次只查可行性。这里的[规则性](../ILeanSafeAutonomyCBF/Learning/StateLabels.lean#L108)要求 $D$ 非空、$N>0$ 且 $P_N$ 在 $D$ 上为常值，允许恒假。[单步可靠性](../ILeanSafeAutonomyCBF/Learning/RegularDepth.lean#L26)则逐点比较两个深度的真值。
+
+**充要条件。** 在上述规则性假设下，
+
+$$
+\bigl[\forall x\in D,\; P_1(x)\iff P_N(x)\bigr]
+\quad\Longleftrightarrow\quad
+\bigl[\exists x\in D,\;P_N(x)\bigr]\;\lor\;
+\bigl[\forall x\in D,\;\neg P_1(x)\bigr].
+$$
+
+1. **前缀。** 从一条完整正回放取同一试验的第一个判定，得 $P_N(x)\Rightarrow P_1(x)$。这一步只用 $N>0$。单步只可能误收。
+2. **必要性。** 假设两种判定逐点等价。若不存在完整正见证，任何首步通过点都会经等价式产生矛盾，故首步全域失败。
+3. **充分性。** 有一个完整正见证时，规则性将其传递到每个起点，前缀性质再给出首步全真。若首步全假，由前缀的逆否命题可知完整判定也全假。
+4. **实用检验。** 已证规则且找到某个首步通过点 $x_0$ 时，只需在该点核验 $P_N(x_0)$。若它失败，规则性排除所有完整正见证。若只测到一个首步失败点，不能据此断言全域首步失败。
+
+| 公开结果 | 验证内容 |
+| --- | --- |
+| [LEARN-131](TheoremIndex.md#learn-131) · [LEARN-132](TheoremIndex.md#learn-132) · [LEARN-133](TheoremIndex.md#learn-133) | 允许单步的判据、任意正深度的前缀、无假阳性等价式。 |
+| [LEARN-134](TheoremIndex.md#learn-134) · [LEARN-135](TheoremIndex.md#learn-135) | 完整正见证的充分性与覆盖两种情形的充要条件。 |
+| [LEARN-136](TheoremIndex.md#learn-136) · [LEARN-137](TheoremIndex.md#learn-137) | 失效条件与首步通过点上的检验。 |
+| [LEARN-138](TheoremIndex.md#learn-138) | 域内单步可靠、可延拓且物理输入唯一时，存在真实负记录等价于首个 QP 不可行。 |
+
+**回归。** 在反例 89 的同一物理可行比较域 $[1/2,2]$ 中，假阳性带[恰为](../Tests/RegularDepth.lean#L73) $[1,4/3)$。以下各子域非空且规则，均使用相同的最优控制问题。
+
+| 比较域 | 首步 | 两步 | 单步可靠性 |
+| --- | --- | --- | --- |
+| $[4/3,2]$ | 全真 | 全真 | [可靠](../Tests/RegularDepth.lean#L29)，左端点提供完整正见证。 |
+| $[1/2,3/4]$ | 全假 | 全假 | [可靠](../Tests/RegularDepth.lean#L45)，无完整正见证，有[真实负记录](../Tests/RegularDepth.lean#L54)。 |
+| $[1,5/4]$ | 全真 | 全假 | [反例 103](Assumptions.md#depth-103)，每点被误收，任意最优首段均在第二次失败。 |
+
+在[完整比较域](../Tests/RegularDepth.lean#L78)中存在正见证，但该域非规则，不能用它推出全域可靠。[空域和零深度](../Tests/RegularDepth.lean#L87)均不满足单步采样条件。$N=1$ 时[两判定按定义相同](../Tests/RegularDepth.lean#L94)。参见[独立下游](LibraryUsage.md#regular-depth)与[整改验收](Chapter5Remediation.md#p1-02)。
+
+**结论边界。** 上式处理存在性，不保证指定选解器成功。若要把“不存在正路径”读成“已观察到负记录”，还需实际负见证或[回放延拓和唯一性条件](#replay-choice)。该式不将有限次查询扩展到末次保持段、无限时域或多障碍联合可行性。
+
+<a id="stopping-rate"></a>
+
+## P1-03 · 达到停止阈值时，有多少保留样本失败
+
+**统计对象。** 图 5.5 与 §5.2.4（印刷 69–70 / PDF 85–86）采用失败样本数除以式 (5.3) 或 (5.22) 的求解总次数。项目保留 [HasRate 和 Stops](../ILeanSafeAutonomyCBF/Learning/FeedbackTraining.lean#L62)，另定义[样本失败率](../ILeanSafeAutonomyCBF/Learning/StoppingRate.lean#L26)。一次调用同时检查多个障碍行仍只计一次。按抽样编号计数，重复状态不合并。取保留样本数 $N>0$、失败样本数 $F$、调用总数 $Q=\sum_i q_i$，记
+
+$$
+r=F/Q,\qquad f=F/N.
+$$
+
+退样不计入 $N$ 或 $F$。若一个通过筛选的编号没有合法回放判定，批次无法满足 `Recorded`。缺失的判定不能按退样处理。对于统一深度 $H>0$，[真实反馈记录](../ILeanSafeAutonomyCBF/Learning/FeedbackReplay.lean#L68)满足 $1\le q_i\le H$，成功记录有 $q_i=H$，失败记录计入首次无解的调用。这些条件足以证明以下界，无需最优解唯一。
+
+**调用数。** 成功的 $N-F$ 行各花费 $H$ 次，每个失败行至少耗费一次，至多耗费 $H$ 次。逐项求和得到
+
+$$
+HN-(H-1)F\le Q\le HN.
+$$
+
+Lean 将左侧写成 $HN\le Q+(H-1)F$。下界取等当且仅当每个失败行都在第一次失败，上界取等当且仅当每个失败行都在最后一次失败。若没有失败行，这两个全称命题都成立。
+
+**比例换算。** 把 $F=rQ=fN$ 代入左侧，得到 $HN\le Q(1+(H-1)r)$。由 $HrN\le F(1+(H-1)r)$ 以及分母严格为正可得下界。从 $Q\le HN$ 得 $F=rQ\le HrN$，再用 $F\le N$ 得到
+
+$$
+\boxed{\frac{Hr}{1+(H-1)r}\le f\le\min(1,Hr)}.
+$$
+
+| 等式 | 充要条件 |
+| --- | --- |
+| $f=Hr/(1+(H-1)r)$ | 所有失败都在第一次发生。 |
+| $f=Hr$ | 所有失败都在第 $H$ 次发生。 |
+| $f=\min(1,Hr)$ | 全部保留样本都失败，或所有失败均在第 $H$ 次发生。 |
+| $r=f$ | $F=0$ 或 $Q=N$。在上述调用条件下，后者等价于每条记录只调用一次。 |
+
+**严格停止与修正。** 目标为 $f<\delta$，其中 $\delta>0$。若事先指定统一深度，可将固定阈值取为 $\delta/H$ 或更小。此时 $r<\delta/H$ 推出 $f\le Hr<\delta$。这个充分条件[可能偏保守](../Tests/StoppingRate.lean#L41)。完成计数之后，可用当批的 $N,Q$ 做[精确判定](TheoremIndex.md#learn-150)，
+
+$$
+r<\delta N/Q\quad\Longleftrightarrow\quad f<\delta.
+$$
+
+精确换算只要求两分母为正，可用于不同深度的记录。当批计数决定的阈值不能直接当作预先固定的协议参数。[等号处](../Tests/StoppingRate.lean#L51)两种严格测试都不停止。
+
+**模型是否存在。** 首次停止前已替换 $n$ 次，`Run` 保证当前模型存在当且仅当 $n>0$。在 $n=0$ 时当前值为 `none`。在 $n=k+1$ 时第 $k$ 轮未停，训练更新给出 `model (k+1) = some C`。若调用方既要模型又要求保留样本失败率达标，一组充分条件是已有替换、末批满足统一深度且协议阈值不大于 $\delta/H$。其中固定阈值的限制并非必要条件。这项结论对已经停止的运行成立，不保证最终一定停止。
+
+| 索引 | 对应结果 |
+| --- | --- |
+| [LEARN-139](TheoremIndex.md#learn-139) · [LEARN-140](TheoremIndex.md#learn-140) · [LEARN-141](TheoremIndex.md#learn-141) · [LEARN-142](TheoremIndex.md#learn-142) | 真实回放的调用条件、总次数界及两端取等。 |
+| [LEARN-143](TheoremIndex.md#learn-143) · [LEARN-144](TheoremIndex.md#learn-144) | 分母相等与两种失败率相等。 |
+| [LEARN-145](TheoremIndex.md#learn-145) · [LEARN-146](TheoremIndex.md#learn-146) · [LEARN-147](TheoremIndex.md#learn-147) · [LEARN-148](TheoremIndex.md#learn-148) | 两侧精确界及各自的取等条件，区分上界截断前后。 |
+| [LEARN-149](TheoremIndex.md#learn-149) · [LEARN-150](TheoremIndex.md#learn-150) | 固定深度下的充分条件和按实际计数的充要条件。 |
+| [LEARN-151](TheoremIndex.md#learn-151) · [LEARN-152](TheoremIndex.md#learn-152) | 退样的筛选含义与八项统计报告。 |
+| [LEARN-153](TheoremIndex.md#learn-153) · [LEARN-154](TheoremIndex.md#learn-154) | 模型存在的充要条件及模型与样本目标的联合保证。 |
+
+**检验范围。** [反例 104](Assumptions.md#rate-104)首轮停止且全批失败。[下游混合批次](../integration/Downstream/IntegralDemo/StoppingRate.lean#L106)在 $H=60$ 时达到下界。[全部样本首次调用即失败](../Tests/StoppingRate.lean#L61)说明截断上界的额外取等情形。另验[空批、零深度与无效调用数](../Tests/StoppingRate.lean#L77)和[发生一次替换的正例](../Tests/StoppingRate.lean#L125)。结论只涉及保留批次的观测失败率。分类准确率、未筛选总体风险、泛化和闭环安全需要各自的证据。参见[复用接口](LibraryUsage.md#stopping-rate)与[验收台账](Chapter5Remediation.md#p1-03)。
+
+<a id="augmented-hold"></a>
+
+## P1-04 · 式 (5.22) 的有限多步递归可行性与采样间安全
+
+**审查对象。** 印刷第 69 页（PDF 第 85 页）的[增广问题](#augmented)在 $t_i$ 处给出最优决策。原有单步结论要求学习行沿实际解成立。新结果保留原始代价、松弛变量和两组硬约束，说明怎样从采样证据推出闭段结论。[反例 105](Assumptions.md#hold-105)排除了仅凭当前最优性和静态共同输入作此推断的可能。
+
+### 分别控制两组残差的下降
+
+固定第 $i$ 段实际最优输入 $u_i$，令 $a=t_i$，$d=t_{i+1}$，$\Delta_i=d-a$。对每个障碍分别取物理递推末行和学习递推末行，均采用非负为可行的符号约定。把其中任意一行写成 $R(t,x)$，设闭段上
+
+$$
+\lVert x(t)-x(a)\rVert\le V(t-a),\qquad
+R(a,x(a))-R(t,x(t))\le A(t-a)+B\lVert x(t)-x(a)\rVert .
+$$
+
+若 $A,B,V\ge0$，采样残差 $R(a,x(a))\ge(A+BV)\Delta_i$，则整段 $R(t,x(t))\ge(A+BV)(d-t)\ge0$。各行常数可不同。自治学习行可取 $A=0$，也可绕过速度估计，直接给出沿解的单侧损失界。这里的裕量是对原最优解的检查，未给原问题添加新约束。
+
+### 两条证明路径
+
+1. **已有实际窗口。** 起始时间非负，每个物理障碍均须为正阶，初态须满足全部物理高阶初值并属于学习核心。给定增广最优执行及物理、学习两链的正则性。利用每段的两组裕量，学习链由定理 5.1 的条件版保持核心，物理链用高阶不变性保持各物理层。对相邻闭段归纳，得到含两端点的物理安全和核心隶属。另需 `CoreWitness` 假设，即对每个 $i\le N$ 和每个核心状态，都有一个同时满足全部物理行与学习行的允许输入。CLF 可松弛，故能重新求解。输入集紧且努力代价函数连续时，已有的取优定理给出最优值可达。
+2. **尚无完整窗口。** 给定时变状态域 $D_i$ 且 $x_0\in D_0$。每个 $i<N$、每个在 $D_i$ 与学习核心交集内的状态、每个增广最优决策，都应存在一段实际常输入解，满足两组裕量且段末进入 $D_{i+1}$。这只要求一段局部延拓。常输入解唯一性使该证据适用于所有实际最优前缀。再由核心见证和最优值可达性排除空最优集，复用 P1-01 的回放拼接定理，构造一条完整窗口。物理正则性在每条完整窗口上给出。
+
+**步数与终点。** 对 $N$ 段保持使用 $N+1$ 次查询预算，最后一次查询在终点进行。每个可达前缀的末端均可行，故无法以不可行分支提前结束。$N=0$ 时仅检验初态和初始决策。证书不承诺第 $N+1$ 段可执行，也不推出无限时域安全、物理 OCP 可行或反馈训练的泛化能力。
+
+| 公开结果 | 检验内容 |
+| --- | --- |
+| [LEARN-155](TheoremIndex.md#learn-155) | 从位移界与行损失界计算起点裕量。 |
+| [LEARN-156](TheoremIndex.md#learn-156) · [LEARN-157](TheoremIndex.md#learn-157) | 学习行全段有效，物理高阶集合保持。 |
+| [LEARN-158](TheoremIndex.md#learn-158) · [LEARN-159](TheoremIndex.md#learn-159) | 单步后继可行，给定实际最优窗口的连续安全与各采样点最优值可达性。 |
+| [LEARN-160](TheoremIndex.md#learn-160) · [LEARN-161](TheoremIndex.md#learn-161) | 任意最优前缀的末端条件，以及任意完整最优窗口的安全证书。 |
+| [LEARN-162](TheoremIndex.md#learn-162) · [LEARN-163](TheoremIndex.md#learn-163) | 局部延拓给出逐步进展，构造一条有安全证书的完整执行。 |
+
+**非静止正例与保守性。** 沿用反例 105 的模型，改用 $x_0=0.08$、$\Delta=0.02$。[三次最优决策](../Tests/AugmentedHold.lean#L42)依次为 $(-1,6),(-1,3),(-1,1)$。速度界为 1，灵敏度为 25，每段需储备 $0.5$。前两段的起点残差分别为 1 和 $0.5$，第二段恰好取等。[直接验算](../Tests/AugmentedHold.lean#L158)与[时变域延拓](../Tests/AugmentedHold.lean#L172)均通过。若再保持一段，起点残差为 0，[两行随即为负](../Tests/AugmentedHold.lean#L199)，但状态仍为正且可逐点重新求解。由此可见，缺少裕量不能直接判定已经失去安全性。另有[独立下游 60 段算例](LibraryUsage.md#augmented-hold)。
+
 <a id="update"></a>
 
 ## 更新方法
 
 每条新增公开结果在[索引](TheoremIndex.md#learn-001)登记来源和本节回链。修改评分窗口、终点检查、估计器或接受规则后，复核[反例记录](Assumptions.md#fit-82)、[使用示例](LibraryUsage.md#learning)及[验收流程](TheoremAdmission.md#verify)。修改分类目标、回放深度、学习输出或重启时域时，另核对[反例 88–91](Assumptions.md#initial-88)和[定理 5.1 的适用条件](#theorem51)。变更反馈标签、筛选或迁移条件时，复核[反例 92–96](Assumptions.md#augmented-92)、[真实 QP 标签](#feedback-replay)与[下游例子](LibraryUsage.md#augmented)。更改复合障碍、保持时域、学习行或目标判据时，核对[反例 97–101](Assumptions.md#horizon-97)和[独立调用](LibraryUsage.md#composite)。
+
+变更选解或采样深度时，应同时复核[同一初态下的选解差异](#replay-choice)和[规则域的单步判定](#regular-depth)。前者固定深度、改变最优回放，后者固定回放语义、改变判定深度。分别用[反例 102](Assumptions.md#choice-102)和[反例 103](Assumptions.md#depth-103)检验。
+
+改变保留集、失败调用的计数或停止阈值时，同时复验[退样统计](../Tests/StoppingRate.lean#L23)、[反例 104](Assumptions.md#rate-104)和[下游的两种判定](LibraryUsage.md#stopping-rate)。
+
+改动采样执行语义时，请分别核对[反例 105](Assumptions.md#hold-105)、[两段运动](../Tests/AugmentedHold.lean#L165)与[终点决策](../integration/Downstream/IntegralDemo/AugmentedHold.lean#L95)。

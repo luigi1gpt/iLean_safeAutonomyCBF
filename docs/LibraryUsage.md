@@ -1,6 +1,6 @@
 # CBF 理论库的使用方式与最终定位
 
-**开发版**　[第 5.1 节 · 从学习参数到执行验证](#learning) · [公式与适用条件](Chapter5Coverage.md) · [状态标签与定理 5.1](#certified-region) · [反例 82–87](Assumptions.md#fit-82) · [反例 88–91](Assumptions.md#initial-88) · [式 (5.22) 与图 5.5](#augmented) · [反例 92–96](Assumptions.md#augmented-92) · [第 5.2.6 节 · 多步可行性与目标触达](#composite) · [反例 97–101](Assumptions.md#horizon-97)。以下学习接口只在开发工作树中提供。已发布版本的统计和依赖配置单独保留。
+**开发版**　[第 5.1 节 · 从学习参数到执行验证](#learning) · [公式与适用条件](Chapter5Coverage.md) · [状态标签与定理 5.1](#certified-region) · [反例 82–87](Assumptions.md#fit-82) · [反例 88–91](Assumptions.md#initial-88) · [式 (5.22) 与图 5.5](#augmented) · [反例 92–96](Assumptions.md#augmented-92) · [第 5.2.6 节 · 多步可行性与目标触达](#composite) · [反例 97–101](Assumptions.md#horizon-97) · [回放选择与反例 102](#replay-choice) · [单步判定与反例 103](#regular-depth) · [停止指标与反例 104](#stopping-rate) · [增广保持与反例 105](#augmented-hold)。以下学习接口只在开发工作树中提供。已发布版本的统计和依赖配置单独保留。
 
 **[v0.4.0](Release.md#v0-4-0) 新增**　[第 4.1 节 · 罚权与输入可行性](#penalty) · [第 4.2 节引言与第 4.2.1 节 · 输入冲突、共同控制与后继可行性](#first-order) · [第 4.2.2 节一般理论 · 高阶约束与实际轨迹安全](#high-order) · [例 4.4 · 保守下界与速度上界](#acc-example44) · [第 4.3 节 · 区间 QP](#acc-case) · [经典候选与实际导数](#classical-candidate) · [共同输入与整段可行性](#realized-input) · [候选函数的域与延拓](#candidate-domain) · [变号与可行下界](#lower-bound) · [核验实际保持段](#certified-hold) · [切换前的条件与终点可行性](#hold-endpoint) · [式 (4.27) 直接残差](#direct-residual) · [受限 CBF 证书与边界反证](#acc-certificate) · [有限前缀误差与目标触达](#optimal-target)
 
@@ -10,7 +10,7 @@
 
 ## 目前可以使用哪些成果
 
-以 `a055996` 为开发基线的本地版本已完成[第 5 章的 4/4 项](Chapter5Coverage.md#composite)。[总入口](../ILeanSafeAutonomyCBF.lean)直接导入 54 个模块，覆盖 [129 个专题模块](Architecture.md#modules)和 [695 条公开定理与引理](TheoremIndex.md)。[编号反例](Assumptions.md)共 101 项。
+以 `6fa3d86` 为整改基线的开发版已完成[第 5 章的 4/4 项](Chapter5Coverage.md#composite)及审查整改 [P1-01](Chapter5Remediation.md#p1-01)、[P1-02](Chapter5Remediation.md#p1-02)、[P1-03](Chapter5Remediation.md#p1-03)、[P1-04](Chapter5Remediation.md#p1-04)。[总入口](../ILeanSafeAutonomyCBF.lean)直接导入 56 个模块，覆盖 [133 个专题模块](Architecture.md#modules)和 [742 条公开定理与引理](TheoremIndex.md)。[编号反例](Assumptions.md)共 105 项。
 
 `v0.4.0` 含 116 个专题模块、579 条公开定理与引理、81 个编号反例。[发布版总入口](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/blob/v0.4.0/ILeanSafeAutonomyCBF.lean)直接导入 51 个模块，其余专题通过公开依赖导出。独立项目可按[版本对照](#public-dependency)固定正式标签，也可在[本地路径下游](#downstream-examples)联调。
 
@@ -2021,6 +2021,79 @@ lake build ILeanSafeAutonomyCBF
 在自己的 Lean 模块中写入 `import ILeanSafeAutonomyCBF`，按[第一节](#reuse)查询并调用公开定理，然后运行下游项目的 `lake build`。总入口不导出 `Examples/` 和 `Tests/` 中的声明。若要复核第二节的组合证明，可把[首发版 SafeAndConvergent.lean](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/blob/b2a4970ccb94db99be8af383ce5040413f3b1093/Examples/SafeAndConvergent.lean) 复制到下游项目根目录，运行 `lake env lean -DwarningAsError=true SafeAndConvergent.lean`。
 
 若两个仓库位于同一父目录，联调时可将 `git` 和 `rev` 两行一起换成 `path = "../iLean_safeAutonomyCBF"`。切换依赖来源后重新运行 `lake update iLean_safeAutonomyCBF`。本地路径使用当前工作区的源码，验证公开标签时请恢复 `git` 和 `rev` 并重新核对锁文件。论文归档时请记录实际使用的提交号，保存 `lean-toolchain` 和 `lake-manifest.json`。
+
+<a id="replay-choice"></a>
+
+### 同一初态存在多个最优输入时，如何使用标签
+
+导入 `ILeanSafeAutonomyCBF.Learning.ReplayChoice` 或总入口。以下接口位于 `SafeAutonomyCBF.Learning.Online`。先固定系统、时钟、参数、旧模型及判定深度。旧模型 `none` 表示原问题，`some C` 表示加上学习行的增广问题。
+
+| 使用目标 | 接口与条件 |
+| --- | --- |
+| 询问是否存在一条成功的原始路径 | `O.HasQPPath θ n x`。一条负记录无法排除其他路径，见[反例 102](Assumptions.md#choice-102)。 |
+| 审核某个确定选择器 | 用 `O.ReplayLabel θ n old x (Online.useInput pick) ℓ q`。固定 `pick : ℕ → E → U`，另证被选输入来自原点问题的最优决策。 |
+| 同时保留所有最优决策 | `Online.replayLabel_any_iff` 与原 `feedbackLabel` 双向转换。比较不同记录时提供 `UniqueReplayInputs`。 |
+| 需要每个样本都有记录 | 正深度下可用 `CanAdvance`。不限制选解时，[canAdvance_of_compact](TheoremIndex.md#learn-125) 要求输入集紧、代价连续，每个可达非末步的每个最优输入均有闭段解。指定选择器时另证其选到最优输入且有对应解。 |
+| 核验同批同状态的两个标识 | [recorded_agree](TheoremIndex.md#learn-124) 要求两个标识均在保留集内，同一协议下的标签均服从共同规则，且可达前缀满足 `UniqueReplayInputs`。使用 `useInput pick` 时可直接用 [LEARN-119](TheoremIndex.md#learn-119)。 |
+
+以下调用直接使用[独立下游的证明](../integration/Downstream/IntegralDemo/ReplayChoice.lean#L41)中的假设。给定静止证书 `h`、正深度 `hn`，`advance h n` 与 `inputs h n` 分别证明可延拓和物理输入唯一。对原始、增广两类记录均可提取唯一结果。
+
+```lean
+obtain ⟨out, ho, hu⟩ := (advance h n).existsUnique (inputs h n) hn
+exact ⟨out, ho.feedbackLabel, fun z hz ↦ hu z (Online.replayLabel_any_iff.mpr hz)⟩
+```
+
+若只需比较两条已有记录，用 [feedbackLabel_unique](TheoremIndex.md#learn-122)，无需先证明任何记录存在。若要断言“不存在正路径，因此一定能取得负记录”，请检查[完整条件](TheoremIndex.md#learn-128)。选择器在首步没有选到最优输入、极小值未取到、常输入解无法覆盖保持段，都可能导致没有可用标签。
+
+<a id="regular-depth"></a>
+
+### 判断规则障碍能否用一次 QP 代表整个窗口
+
+导入 `ILeanSafeAutonomyCBF.Learning.RegularDepth` 或总入口。固定同一个 `O`、参数 `θ`、障碍 `j` 以及物理可行的比较域 `D`。给定 `h : O.IsRegularObstacle θ j D`，可由 `Online.labelDepth_one_iff.mpr h` 得到采样许可。若要把单步正标签解释成完整正路径，请先证明 `O.OneStepReliable θ j D`。
+
+| 已有证据 | Lean 调用 |
+| --- | --- |
+| 域内一点 `hx : x ∈ D` 和完整见证 `hp : (O.isolated j).HasQPPath θ O.steps x` | `h.oneStepReliable_of_witness hx hp` |
+| 所有起点的首个 QP 均不可行 | 先用 `Online.hasQPPath_one_iff` 逐点排除一步正路径，记为 `fails`。使用 `h.oneStepReliable_iff.mpr (.inr fails)`。 |
+| 已知域内一点首步通过 `ho`，想将全域问题化成该点的完整判定 | `(h.oneStepReliable_iff_of_one hx ho).mpr` 接收该点的完整正见证，反向用 `.mp`。 |
+| 已证全域可靠 `hr`，且该点首步通过 | `(hr x hx).mp ho` 给出完整正路径。没有规则性时也可以用 `Online.oneStepReliable_iff_no_false_positive` 直接证明可靠性。 |
+| 需要把首步不可行转成一次真实负记录 | 对同一孤立问题证明可延拓 `ha` 与物理输入唯一 `hu`，再用 `(hr.negative_iff hx h.2.1 ha hu).mpr`。 |
+
+[独立下游](../integration/Downstream/IntegralDemo/RegularDepth.lean)可用 `lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.RegularDepth` 检查。[无漂移积分器](../integration/Downstream/IntegralDemo/RegularDepth.lean#L61)在 $[0,\infty)$ 上从边界已有记录取得 60 次判定的正见证。[带漂移的积分器](../integration/Downstream/IntegralDemo/RegularDepth.lean#L83)在半秒内保持物理可行，采样周期为 $1/120$ 秒，在 $[1/2,3/4]$ 上[首步全失败](../integration/Downstream/IntegralDemo/RegularDepth.lean#L104)且[能取得负记录](../integration/Downstream/IntegralDemo/RegularDepth.lean#L117)。两种情形都能缩短判定。
+
+**常见误用。** 仅有 `h`、一个物理可行控制或一条单步正记录都不够。参见[反例 103](Assumptions.md#depth-103)。从一次失败观测排除其他正回放时，仍需核对[选解语义](#replay-choice)。
+
+<a id="stopping-rate"></a>
+
+### 从调用次数判断样本失败率与模型可用性
+
+导入 `ILeanSafeAutonomyCBF.Learning.StoppingRate` 或总入口，打开 `SafeAutonomyCBF.Learning.Feedback`。在批次 `b` 上，`b.HasRate r` 沿用原书的 $F/Q$，`b.HasSampleRate f` 表示保留样本中失败的比例 $F/N$。两者都要求各自的分母为正。首个无解的 QP 也计入调用数，同一编号至多记一次失败。
+
+1. **核对记录。** 给出 `rec : P.Recorded old b` 和 `hne : b.rows.Nonempty`。由 `rec.rejected_iff` 确认退样原因。统一深度 `H` 为正，每个保留编号都具有相同问题的真实反馈记录 `labels` 时，令 `hd := Batch.atDepth_of_feedbackLabel hH labels`。参见[从协议提取记录](../integration/Downstream/IntegralDemo/StoppingRate.lean#L95)。
+2. **读取计数。** `b.report H` 返回抽样数 `draws`、退样数 `rejected`、保留数 `retained`、失败数 `failed`、总调用数 `queries`、深度 `depth`、原书比例 `perCall`、样本率 `perSample`。零深度、无保留样本或无调用时返回 `none`。使用 `rec.report_spec hne hd` 将所有字段与原始记录对应。只读取报告不能验证深度和退样的正当性。[四抽两退示例](../Tests/StoppingRate.lean#L23)得到 $1/3$ 和 $1/2$。
+3. **选择阈值。** 已有 `hr : b.HasRate r`、`hf : b.HasSampleRate f` 时，`hd.rate_bounds hr hf` 给出两侧界。需要固定阈值时，以 `δ / (H : ℝ)` 检查 `Stops`，由 `hd.sample_lt_of_stops hf hs` 得到 $f<\delta$。若能使用已知计数，则用 `(Batch.stops_rescaled_iff hf hr.1).mp hs`，此处 `hs` 的阈值为 $\delta N/Q$。两种判定在各自阈值处均不停止。
+4. **读取模型。** 若 `run : P.Run model data n`，`run.has_model_iff` 给出当前模型存在与 `0 < n` 等价。要同时证明已有模型且达到样本目标，请使用 `run.model_and_sample hn hd he`，其中 `hn : 0 < n`，`hd` 针对终止批次 `data n`，且 `he : P.ε ≤ δ / (H : ℝ)`。模型取 `model n`，终止轮后的 `model (n+1)` 不受约束。[一次更新算例](../Tests/StoppingRate.lean#L104)与[首轮停止反例](Assumptions.md#rate-104)给出两种情况。
+
+可在项目根目录运行 `lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.StoppingRate`。下游积分器使用同一带漂移系统的[成功样本](../integration/Downstream/IntegralDemo/StoppingRate.lean#L30)与[首步失败样本](../integration/Downstream/IntegralDemo/StoppingRate.lean#L63)，得到 $N=2,F=1,Q=61$。此时 $r=1/61$ 而 $f=1/2$，达到[理论下界](../integration/Downstream/IntegralDemo/StoppingRate.lean#L106)。在目标 2% 下，[原阈值满足、固定修正阈值不满足](../integration/Downstream/IntegralDemo/StoppingRate.lean#L118)。另一个[使用增广约束的正例](../integration/Downstream/IntegralDemo/StoppingRate.lean#L131)通过修正阈值。两种比例都只描述本批保留样本。
+
+<a id="augmented-hold"></a>
+
+### 增广 QP 的输入能安全保持多长时间
+
+导入 `ILeanSafeAutonomyCBF.Learning.AugmentedHold` 或总入口，打开 `SafeAutonomyCBF.Learning`。固定 `O : Online P E U J`、参数 `θ` 与分类器 `C`。先确认要检查的是 `O.augmented θ C` 的最优决策。下表按已有的证据选择入口。
+
+| 手头证据 | 直接调用 | 能提取的结果 |
+| --- | --- | --- |
+| 已知单段解和两组裕量 `hm` | `hm.next` [调用示例](../Tests/AugmentedHold.lean#L149) | 段末仍在学习核心，允许重新选择下一控制。 |
+| 已给出最优窗口 `h` 和每段裕量 | `h.certify` [调用示例](../Tests/AugmentedHold.lean#L158) | 一条实际轨迹的闭段安全和全部采样点的取优保证。 |
+| 有 `SafeAdvance` 和最优前缀或窗口 | [`h.next_of_advance`](TheoremIndex.md#learn-160) 或 [`h.certify_of_advance`](TheoremIndex.md#learn-161) | 前缀末端可行且可取优，或任意完整窗口都有安全证书。 |
+| 只知道初值与局部延拓条件 | `Online.exists_augmented_safe` [调用示例](../integration/Downstream/IntegralDemo/AugmentedHold.lean#L69) | 构造实际最优窗口及其证书。 |
+
+**准备条件。** 使用 [`Online.holdMargin_of_speed`](TheoremIndex.md#learn-155) 时，为各行分别提供位移界、单侧损失界和起点储备。`CoreWitness` 要求同一个允许输入同时满足所有学习行与物理行。`SafeAdvance` 中的 `D i` 可限制每个采样时刻需检查的状态域。若只核验指定选解，请走已有窗口路径。[完整假设](Chapter5Coverage.md#augmented-hold)包括各路径所需的初值、正则性和取优条件。
+
+**读取证书。** `obtain ⟨r, h, hs⟩ := ...` 后，`h.optimal i hi` 和 `h.ode i hi` 需要 `i < O.steps`。`hs.safe t ht` 和 `hs.core t ht` 对闭区间上任意时刻成立。`hs.feasible i hi` 和 `hs.optimum i hi` 只需 `i ≤ O.steps`，所以 `hs.optimum O.steps le_rfl` 就给出终点最优解存在。终点的 `r.z O.steps` 本身未被要求取到最优。要执行下一段还须证明相应的保持条件。
+
+**复现。** 运行 `lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.AugmentedHold`。[独立积分器](../integration/Downstream/IntegralDemo/AugmentedHold.lean#L43)用 $D_i=\{0\}$ 检查边界静止解，零损失允许零裕量。[下游结论](../integration/Downstream/IntegralDemo/AugmentedHold.lean#L95)同时提取 60 段连续安全与 61 个采样点的可行性及最优值可达性。对运动情形可参考[两段算例](../Tests/AugmentedHold.lean#L165)及[反例 105](Assumptions.md#hold-105)。
 
 <a id="composite"></a>
 
