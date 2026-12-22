@@ -1,5 +1,7 @@
 # 数学假设与反例清单
 
+[双圆盘机器人](Chapter5Coverage.md#composite) · [97 有限窗口](#horizon-97) · [98 相对阶](#tangent-98) · [99 投影](#projection-99) · [100 局部陷阱](#stationary-100) · [101 学习行](#conservative-101)
+
 [式 (5.22) 与反馈训练](Chapter5Coverage.md#augmented) · [92 共同输入冲突](#augmented-92) · [93 精度下降](#accuracy-93) · [94 筛选与停止](#stopping-94) · [95 域外误判](#distant-95) · [96 平移失效](#transfer-96)
 
 [定理 5.1 复核](Chapter5Coverage.md#theorem51) · [88 高阶初值](#initial-88) · [89 有限标签](#labels-89) · [90 原 OCP](#ocp-90) · [91 共同输入](#joint-91)
@@ -3202,6 +3204,88 @@ $$
 仍取 $a=0$，仅将障碍参数和位置从 $(c,p,v)=(0,4,0)$ 改成 $(2,6,0)$。两处相对特征 $(p-c,v)$ 都为 $(4,0)$，安全输出都为 2。然而前者满足 $4\ge3$，后者不满足 $6\ge7$。[因此不存在一个相对分数同时拟合这两个标签](../Tests/Counterexamples/Generalization.lean#L108)。这里的动力学含有绝对位置项 $-p$。
 
 [正例](../Tests/Generalization.lean#L52)把 $a$ 也同步平移，核验时钟、向量场和完整点问题的对应关系。[迁移定理](TheoremIndex.md#learn-105)在此条件下把相对分数与多步路径真值一起迁移。对多个障碍，还须检查同一个允许输入满足全部约束。
+
+<a id="horizon-97"></a>
+
+## 反例 97 · 物理可行且首步最优可行，第二次 QP 仍无解
+
+**统一设置。** 反例 97–101 使用第 5.2.6 节的[四维模型与项目参数](Chapter5Coverage.md#composite)。固定两个半径 7 的避障约束、单位线性增益、周期 $0.1$ 秒、最小平方和代价。记 $z(x,v)=(x,28,0,v)$，决策为转向角速度 $\omega$、纵向加速度 $a$ 和 CLF 松弛量 $\delta$。在 $x\le15$ 的这条接近线上，近圆盘的末级硬约束为
+
+$$
+R=15-x-2v-a\ge0,\qquad -0.5\le a\le0.5.
+$$
+
+**候选初态。** $z(12.5,1.5)$ 的近端净空为 $2.5$，一阶初值为 $1$，两个圆盘的[所有起始层均通过](../Tests/Counterexamples/RobotHorizon.lean#L56)。此时必须 $a\le-0.5$。取 $a=-0.5$、$\omega=\delta=0$ 同时满足远端行和软行。由于代价为 $\omega^2+a^2+\delta^2$，这是[唯一最优决策](../Tests/Counterexamples/RobotHorizon.lean#L106)。
+
+第一段真实解为 $x(t)=12.5+1.5t-t^2/4$、$v(t)=1.5-t/2$。由[首段唯一性](../Tests/Counterexamples/RobotHorizon.lean#L164)，改变求解器的最优解选择无法改变末态。$t=0.1$ 时有
+
+$$
+x_1=\frac{5059}{400},\quad v_1=\frac{29}{20},\quad
+b_1=\frac{941}{400},\qquad
+\max_{u\in U}R=15-x_1-2v_1+\tfrac12=-\frac{19}{400}.
+$$
+
+[最大值在允许制动端点取得](../Tests/Counterexamples/RobotHorizon.lean#L139)。因此[第二次无解](../Tests/Counterexamples/RobotHorizon.lean#L179)，任意更长的正回放也不存在。这里的失败由硬行推出，增大 CLF 松弛量没有帮助。
+
+**物理可行性对照。** 在 $[0,2.5]$ 秒取 $a=-1/2$，接着一秒按 $a=(t-3.5)/2$ 连续释放制动，之后停车。首段与[最优执行完全一致](../Tests/RobotComposite.lean#L70)。该轨迹在六秒内满足输入与状态约束，两盘[最小净空](../Examples/RobotDiskOCP.lean#L157)为 $11/48$ 米。在第二次判定失败时，[物理轨迹仍然安全](../Tests/RobotComposite.lean#L90)。换到 $z(1,1.5)$ 则能按零输入匀速通过全部 60 次判定，且连续安全。两个起点的[深度比较](../Tests/RobotComposite.lean#L59)只在深度 1 给出相同标签。
+
+**加强版 · 正好跨过 60 步。** 保持同一组参数，改从 $z(3.9,1.5)$ 出发。令 $i$ 从 0 开始计数。第 $0$ 至 $54$ 个时刻均选零输入。在 $i=54$ 有 $x=12$。从 $i=55$ 到 $59$，近端行迫使制动。对这五步，$v\le1.5$，制动越强，所需的 CLF 松弛量越大。[唯一最优加速度](../Examples/RobotDiskPolicy.lean)为 $a_i=15-x_i-2v_i$，转向为零。按[恒加速度精确解](../Examples/RobotDiskHold.lean)更新
+
+$$
+x_{i+1}=x_i+v_i/10+a_i/200,\qquad v_{i+1}=v_i+a_i/10.
+$$
+
+| 时刻编号 $i$ | $x_i$ | $v_i$ | 硬行给出的加速度上界 |
+| --- | ---: | ---: | ---: |
+| 55 | 12.15 | 1.5 | −0.15 |
+| 56 | 12.29925 | 1.485 | −0.26925 |
+| 57 | 12.44640375 | 1.458075 | −0.36255375 |
+| 58 | 12.59039848125 | 1.421819625 | −0.43403773125 |
+| 59 | 12.73041025509375 | 1.378415851875 | −0.48724195884375 |
+| 60 | 12.86581563048703125 | 1.329691655990625 | −0.52519894246828125 |
+
+[拼接证明](../Examples/RobotDiskPrefix.lean)同时给出真实最优保持解存在性和任意最优选择的终点唯一性。以上均为精确小数。[所有 60 段都安全](../Tests/Counterexamples/RobotDeadline.lean#L115)，但在 $t=6$ 秒第 61 次调用时，最大残差恰为 $-0.02519894246828125$。对每个 $n>0$，[判定成功当且仅当 $n\le60$](../Tests/Counterexamples/RobotDeadline.lean#L138)。[同一试验](../Tests/Counterexamples/RobotDeadline.lean#L143)按深度 60 给正标签，按深度 61 给负标签。
+
+**补充条件。** 若要延长判定窗口，须先给出最后一次的最优输入和保持解，再在新状态检验共同输入。若要持续重启，可另证执行后继仍在有解域内且真实保持段可以延拓。终点位于安全集只解决了状态约束。
+
+<a id="tangent-98"></a>
+
+## 反例 98 · 离开圆心仍可能失去二阶相对阶
+
+对任一圆盘圆心 $(c_x,c_y)$，取静止状态 $(c_x,c_y+7,0,0)$。机器人正对水平方向，与该圆相切。另一圆盘的安全距离和速度界也成立。此处径向分量 $N=0$、速度 $v=0$，所以二阶输入行 $(vK,N)$ 为零。由于 $b=0$，该盘末级残差对所有输入都为零。[两处构造](../Examples/RobotDiskRows.lean#L254)同时否定[在整个安全集上的统一二阶相对阶](../Examples/RobotDiskRows.lean#L273)。
+
+**修正。** 在避开该圆心的非空域上，二阶相对阶[恰好要求](../Examples/RobotDiskRows.lean#L231)每个点都有 $v\ne0$ 或 $N\ne0$。两盘共同使用时逐盘检验。仍可直接计算退化点的残差，但不能在该点调用要求非零输入行的定理。
+
+<a id="projection-99"></a>
+
+## 反例 99 · 平面图上相同的位置具有相反的单步标签
+
+[首步判据](../Tests/RobotDiskTable.lean#L99)在 $x\le15$、$0\le v\le2$ 的接近线上为 $2v\le15-x+0.5$。取 $x=12.5$，右端为 3。$v=1$ 和 $v=2$ 都通过原高阶初筛，但前者有解，后者无解。两点的平面位置和航向相同。[不存在只看位置的精确分类器](../Tests/RobotDiskTable.lean#L131)能覆盖整个初筛域。
+
+**适用范围。** 这是单步标签的结论。原书图 5.6 已说明用二维图展示四维样本。图上点的重叠不能证明原分类器丢弃速度。若要降维，须检查[同一特征对应的标签一致](Chapter5Coverage.md#state-labels)。
+
+<a id="stationary-100"></a>
+
+## 反例 100 · 所有最优回放都静止，但目标在物理上可达
+
+初态 $z(15,0)$ 通过初筛。近端行要求 $a\le0$，软行要求 $\delta\ge22.5-3a$。[精确可行域](../Examples/RobotDiskStop.lean#L45)和[唯一最优决策](../Examples/RobotDiskStop.lean#L85)给出 $(0,0,22.5)$。向量场为零。每次求解都能成功，闭区间上[任意最优保持轨迹](../Tests/Counterexamples/RobotStationary.lean#L42)始终距目标 $(45,28)$ 横向相差 30 米。
+
+取 $\omega=0.2$、$a=0$，松弛量不变。这个[可行的起始转向](../Tests/Counterexamples/RobotStationary.lean#L51)仅多付 $1/25$。另有一条[十二段安全路线](../Examples/RobotDiskDetour.lean#L124)，途经 $(15,40)$ 和 $(45,40)$，在 $39+15\pi/2$ 秒后到达目标并停车。各段满足输入、速度、两盘净空和真实动力学，在接点匹配完整状态，允许输入切换。未要求绕行的每步都满足该 QP。[比较窗口覆盖完整绕行时长](../Tests/Counterexamples/RobotStationary.lean#L64)，因此结论不依赖六秒时域太短。
+
+**补充条件。** 若学习行继续允许平衡输入，[静止性仍保持](TheoremIndex.md#learn-112)。排除平衡输入后仍须证明替代方案可行且确有进展。一种充分条件是[目标外逐步下降及时间预算](TheoremIndex.md#learn-116)。
+
+<a id="conservative-101"></a>
+
+## 反例 101 · 拟合两个 60 步标签却提高代价或使增广 QP 无解
+
+为整个复合障碍构造 $H_k=1.5-v-k(x-1)$，使用一阶单位增益。每个 $k>0$ 都能[精确拟合反例 97 的两个起点](../Tests/Counterexamples/RobotLearning.lean#L23)。在正样本 $z(1,1.5)$，$H_k=0$ 且通过一阶初筛。然而学习行要求 $a\le-1.5k$。在 $k\ge0$ 下，[共同输入存在当且仅当 $k\le1/3$](../Examples/RobotDiskLearning.lean#L92)。
+
+- $k=1/4$ 时，[首步最优代价从 0 上升到 $9/64$](../Tests/Counterexamples/RobotLearning.lean#L49)，加速度为 $-3/8$。
+- $k=1/2$ 时，加速度必须不大于 $-3/4$，违反输入界。[增广问题无解](../Tests/Counterexamples/RobotLearning.lean#L40)。
+- $k=0$ 时，[原巡航的 60 段最优控制与连续安全性均保留](../Tests/Counterexamples/RobotLearning.lean#L79)，但两点的分类不再都正确。
+- $k=1/10$ 时，加入反例 100 的静止点后[三个标签都正确，最优回放仍静止](../Tests/Counterexamples/RobotLearning.lean#L88)。
+
+**适用范围。** 这些分数用于检验推论。代价比较固定同一时刻、状态和目标函数，只涉及当次 QP。保留整条原轨迹的[充要条件](TheoremIndex.md#learn-110)是沿原轨迹逐步检查同一输入满足学习行。轨迹变长、能耗上升或某次 SVM 训练的表现还需各自的证据。
 
 ## 更新规则
 

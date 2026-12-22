@@ -12,14 +12,14 @@
 
 <a id="chapter5-learning"></a>
 
-## 当前进度 · 式 (5.22) 与第 5.2.4–5.2.5 节
+## 当前进度 · 第 5.2.6 节双圆盘机器人
 
-开发版共 **128 个专题模块、684 条公开定理与引理、96 个编号反例**。稳定基线为 [v0.4.0](docs/Release.md#v0-4-0)。本次在 [ca675b1](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/ca675b1f8b0cead806ed687bebeba524fbbd2aeb) 上新增 4 个专题模块、[36 条公开结果](docs/TheoremIndex.md#learn-070)和[反例 92–96](docs/Assumptions.md#augmented-92)。第 5 章按[四项清单](docs/BookMap.md#step-9a)完成 3/4。学习模块通过本地开发版使用。
+以 [v0.4.0](docs/Release.md#v0-4-0) 为稳定基线，在 [a055996](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/a05599693117dc3c9390362e512c87a08ff35d30) 上增加 [Learning.Horizon](ILeanSafeAutonomyCBF/Learning/Horizon.lean)、[11 条公开结果](docs/TheoremIndex.md#learn-106)和[反例 97–101](docs/Assumptions.md#horizon-97)。开发版共 **129 个专题模块、695 条公开定理与引理、101 个编号反例**。[第 5 章四项清单](docs/BookMap.md#step-9a)已完成，尚待独立审查。学习模块通过本地开发版使用。
 
-- **增广可行性**　[式 (5.22)](docs/Chapter5Coverage.md#augmented)有解当且仅当原硬行与学习行存在共同允许输入。[反例 92](docs/Assumptions.md#augmented-92)同时检验混合阶数和同为一阶的情形。精确分类、严格高阶初值和两组约束各自可行仍不足以保证共同可行。
-- **反馈训练**　[图 5.5](docs/Chapter5Coverage.md#training)用实际 QP 调用次数计算失败率。更新模型后，固定测试集的准确率可能下降。即使分类符号处处不变，[同一状态的增广可行性](Tests/AugmentedQP.lean#L46)也可能改变。
-- **泛化**　[有限覆盖与物理裕量](docs/Chapter5Coverage.md#generalization)可排除指定域上的单步假阳性。[平移复用](docs/Chapter5Coverage.md#translation)还需核对动力学和决策问题。训练器和无偏抽样条件由调用者提供。
-- **如何复用**　[增广 QP 与反馈标签](docs/LibraryUsage.md#augmented) · [独立下游](integration/Downstream/IntegralDemo/AugmentedQP.lean) · [定理 5.1 条件版](docs/Chapter5Coverage.md#theorem51) · [参数搜索](docs/LibraryUsage.md#learning)。
+- **几何与非规则性**　[两个圆心](docs/Chapter5Coverage.md#composite)相距 $9\sqrt{2}$ 米。沿用原书半径时，实体圆盘分离，安全距离对应的禁入区重叠。两个起点均有六秒安全轨迹，原始 QP 却分别通过 60 次和仅通过 1 次判定。
+- **窗口边界**　[反例 97 加强版](Tests/Counterexamples/RobotDeadline.lean)更换起点后恰好能完成 60 个最优保持段，第 61 次无解。[反例 100](docs/Assumptions.md#stationary-100)从另一起点出发，任意多次最优求解均可行，机器人却始终停在距目标 30 米处。
+- **学习约束**　[反例 101](docs/Assumptions.md#conservative-101)中，构造的分数正确拟合两个起点的标签，加入学习行仍可能增加最优代价或排除所有输入。[图表核对](docs/Chapter5Coverage.md#table53)列出原书报告值和验证范围。
+- **如何复用**　[独立下游](integration/Downstream/IntegralDemo/Horizon.lean) · [窗口与进展条件](docs/LibraryUsage.md#composite) · [增广 QP 与反馈标签](docs/LibraryUsage.md#augmented) · [定理 5.1 条件版](docs/Chapter5Coverage.md#theorem51) · [参数搜索](docs/LibraryUsage.md#learning)。
 
 <a id="chapter4-review"></a>
 
@@ -200,16 +200,16 @@ rev = "v0.4.0"
 
 ## 形式化路线
 
-全书路线已完成前 **9 / 15** 项。[第 2 章](docs/Chapter2Coverage.md#decisions)已验收 **19 / 19**，[第 3 章](docs/Chapter3Coverage.md#decisions)已验收 **7 / 7**，[第 4 章](docs/Chapter4Coverage.md)已验收 **3 / 3**。全书路线和审查整改分别计数，[第 4 章整改](docs/Chapter4Remediation.md)为 **15 / 15**。
+全书路线已完成前 **10 / 15** 项。[第 2 章](docs/Chapter2Coverage.md#decisions)已验收 **19 / 19**，[第 3 章](docs/Chapter3Coverage.md#decisions)已验收 **7 / 7**，[第 4 章](docs/Chapter4Coverage.md)已验收 **3 / 3**，[第 5 章](docs/Chapter5Coverage.md)已完成 **4 / 4**。全书路线和审查整改分别计数，[第 4 章整改](docs/Chapter4Remediation.md)为 **15 / 15**。
 
 <details>
-<summary>展开全书路线。表内“下一步”指首个未完成的理论主题。开发版已覆盖第 5.1 节至第 5.2.5 节。</summary>
+<summary>展开全书路线。表内“下一步”指首个未完成的理论主题。开发版已覆盖至第 5.2.6 节，下一项尚未启动。</summary>
 
 <!-- roadmap:start -->
 
-**已完成 9 / 15 项**　每项对应表中一行，按验收清单计数。
+**已完成 10 / 15 项**　每项对应表中一行，按验收清单计数。
 
-**下一步**　[第 9a 项 · 学习与可行域认证](docs/BookMap.md#step-9a)　§5.2.6。研究机器人案例中的非规则障碍、多步可行性和保守性。
+**下一步**　[第 10 项 · 自适应控制障碍函数 AdaCBF](docs/BookMap.md#step-10)　定义 6.1、定理 6.1。形式化 PACBF 的增广状态、非负权重和安全性。
 
 | 阶段 | 理论内容 | 对应原书 | 当前进度 |
 | --- | --- | --- | --- |
@@ -222,8 +222,8 @@ rev = "v0.4.0"
 | 7 | [CBF–CLF–QP](docs/BookMap.md#step-7) | 第 2.5 节 | ✅ 已完成 |
 | 8 | [高阶控制障碍函数 HOCBF](docs/BookMap.md#step-8) | 第 3 章 | ✅ 已完成 |
 | 9 | [可行性保证](docs/BookMap.md#step-9) | 第 4 章 | ✅ 已完成 |
-| 9a | [学习与可行域认证](docs/BookMap.md#step-9a) | 第 5 章 | 🟡 进行中 3/4 |
-| 10 | [自适应控制障碍函数 AdaCBF](docs/BookMap.md#step-10) | 第 6 章 | 待开展 0/3 |
+| 9a | [学习与可行域认证](docs/BookMap.md#step-9a) | 第 5 章 | ✅ 已完成 |
+| 10 | [自适应控制障碍函数 AdaCBF](docs/BookMap.md#step-10) | 第 6 章 | ▶️ 下一步 0/3 |
 | 11 | [未知动力学与事件触发](docs/BookMap.md#step-11) | 第 7 章 | 待开展 0/3 |
 | 12 | [分层最优控制与安全恢复](docs/BookMap.md#step-12) | 第 8 章 | 待开展 0/3 |
 | 13 | [交通网络与多车协调](docs/BookMap.md#step-13) | 第 9 章 | 待开展 0/2 |
@@ -261,7 +261,7 @@ rev = "v0.4.0"
 
 [完整架构设计方案](docs/Architecture.md)说明模块依赖和七阶段路线。`v0.4.0` 主库收录 116 个专题模块、579 条公开定理与引理，测试累计覆盖 81 个编号反例。式 (2.20) 的有限时域安全性与[采样执行](docs/Architecture.md#sampled)共用[任意起点的区间安全判据](docs/TheoremIndex.md#cbf-006)。式 (2.21) 的逐点最优性、[连续反馈下的跟踪](docs/Architecture.md#relaxed)和保持期间的安全性各有独立条件。
 
-使用 `import ILeanSafeAutonomyCBF` 即可访问主库的全部公开声明，命名空间为 `SafeAutonomyCBF`。开发版[总入口](ILeanSafeAutonomyCBF.lean)直接公开导入以下 54 个模块，传递覆盖[全部 128 个专题模块](docs/Architecture.md#modules)。`Learning.Replay` 导出第 5.1 节的五个模块。`Learning.FeedbackReplay` 导出增广 QP、反馈训练和分类区域，`Learning.Generalization` 提供有限覆盖与平移复用。
+使用 `import ILeanSafeAutonomyCBF` 即可访问主库的全部公开声明，命名空间为 `SafeAutonomyCBF`。开发版[总入口](ILeanSafeAutonomyCBF.lean)直接公开导入以下 54 个模块，传递覆盖[全部 129 个专题模块](docs/Architecture.md#modules)。`Learning.Replay` 导出第 5.1 节的五个模块。`Learning.Generalization` 提供有限覆盖与平移复用。`Learning.Horizon` 导出完整窗口和进展判据，经 `Learning.FeedbackReplay` 导出增广 QP、反馈训练和分类区域。
 
 `v0.4.0` 比 `v0.3.0` 多 19 个直接导入，分别是 `CBF.Restricted`、`Constraints.SymmetricBox`、`Feasibility.CandidateDomain`、`Feasibility.Comparison`、`Feasibility.FiniteHorizon`、`Feasibility.LowerBound`、`Feasibility.Positive`、`Feasibility.SecondOrder`、`OptimalControl.CostShift`、`OptimalControl.SquaredEffort`、`Optimization.RelaxedInterval`、`SampledData.StoppingMargin`、`SampledData.TrackingError`、`Synthesis.DirectResidual`、`Synthesis.FeasibilityQP`、`Synthesis.HeldEndpoint`、`Synthesis.HeldFeasibility`、`Synthesis.HighOrderFeasibility` 和 `Synthesis.HOCBFMargin`。
 
@@ -298,8 +298,8 @@ import ILeanSafeAutonomyCBF.HOCBF.Strict
 import ILeanSafeAutonomyCBF.Invariance.Intersection
 import ILeanSafeAutonomyCBF.Invariance.Nagumo
 import ILeanSafeAutonomyCBF.Invariance.SafeExistence
-import ILeanSafeAutonomyCBF.Learning.FeedbackReplay
 import ILeanSafeAutonomyCBF.Learning.Generalization
+import ILeanSafeAutonomyCBF.Learning.Horizon
 import ILeanSafeAutonomyCBF.Learning.Replay
 import ILeanSafeAutonomyCBF.OptimalControl.CostShift
 import ILeanSafeAutonomyCBF.OptimalControl.Feasibility
@@ -395,7 +395,7 @@ python -B scripts/test_evidence.py -v
 - [`IntegralDemo.FiniteHorizon`](integration/Downstream/IntegralDemo/FiniteHorizon.lean) 检验末段只剩半秒时的后继求解、多个允许输入和无后继的情况。
 - [`IntegralDemo.ParameterSearch`](integration/Downstream/IntegralDemo/ParameterSearch.lean) 验证有限搜索返回的可执行性和逐段安全。
 
-这里验证本地路径依赖，共 19 个下游模块。使用 Git 依赖时，请按[下游示例配置](docs/LibraryUsage.md#downstream-examples)同时固定主库和示例的版本。`v0.4.0` 包含其中 16 个模块，`v0.3.0` 包含其中 5 个。
+这里验证本地路径依赖，共 20 个下游模块。使用 Git 依赖时，请按[下游示例配置](docs/LibraryUsage.md#downstream-examples)同时固定主库和示例的版本。`v0.4.0` 包含其中 16 个模块，`v0.3.0` 包含其中 5 个。
 
 ### 示例和回归测试
 
@@ -486,6 +486,9 @@ python -B scripts/test_evidence.py -v
 | 第 4.2.2 节一般理论 · 高阶可行性 | `highFeasibilityBarrier`、`hocbfInputs_nonempty_on_of_highBarrier`、`CandidateConditions.high_corner_solution`、`HighFeasible` | [末行判据](ILeanSafeAutonomyCBF/Feasibility/HighOrder.lean) · [沿解保持](ILeanSafeAutonomyCBF/Feasibility/HighOrderControl.lean) · [下游用法](docs/LibraryUsage.md#high-order) |
 | 例 4.4 · 式 (4.28)–(4.35) | `HighFeasibilityComparison`、`HighFeasibilityComparison.common_iff`、`HighFeasibilityComparison.corner_solution` | [比较定理](ILeanSafeAutonomyCBF/Feasibility/Comparison.lean) · [ACC 实例](Examples/ACCComparison.lean) · [下游用法](docs/LibraryUsage.md#acc-example44) |
 | 第 4.3 节 · 式 (4.36)–(4.38) | `PointProblem.hasUniqueOptimum_iff_relaxed_Icc`、`Model.program_iff`、`Model.recursive_of_selection` | [通用 QP](ILeanSafeAutonomyCBF/Optimization/RelaxedInterval.lean) · [ACC 逐项核查](docs/Chapter4Coverage.md#acc-case) · [下游调用](docs/LibraryUsage.md#acc-case) |
+| 第 5.1 节 · 参数学习 | `Online.Solves`、`Online.Safe` | [搜索与轨迹核查](docs/Chapter5Coverage.md) · [复用](docs/LibraryUsage.md#learning) |
+| 第 5.2.1–5.2.5 节 · 可行性学习 | `Online.HasQPPath`、`StateClassifier.core`、`Online.augmented`、`Online.feedbackLabel` | [状态标签](docs/Chapter5Coverage.md#state-labels) · [增广 QP 与泛化](docs/Chapter5Coverage.md#augmented) |
+| 第 5.2.6 节 · 机器人控制 | `Online.IrregularOn`、`Online.Window`、`Online.Stationary` | [窗口定理](ILeanSafeAutonomyCBF/Learning/Horizon.lean) · [双圆盘实例](docs/Chapter5Coverage.md#composite) |
 
 ### 定义中的约定
 

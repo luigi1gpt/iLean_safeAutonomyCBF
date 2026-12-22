@@ -4,7 +4,7 @@
 
 每条主库公开具名定理或引理都有独立编号。按下表选择要证明的结论，也可用 Ctrl+F 搜索中文、英文、编号或 Lean 名称。条目中的完整声明名链接到源码对应行，复制名称即可在 Lean 中查询。
 
-**开发版 · [第 5 章](Chapter5Coverage.md)**　全库共 684 条公开定理与引理。新增[增广可行性](#learn-074)、[反馈训练](#learn-082)、[实际求解标签](#learn-092)、[泛化与迁移](#learn-097)。前序工作包括[状态标签](#learn-042)、[定义 5.2](#learn-054)、[式 (5.21)](#learn-062)及[定理 5.1 条件版](#learn-067)。第 5.1 节对应 LEARN-001–041。可从[首次激活](#learn-012)、[分类结果转移](#learn-019)、[有限搜索](#learn-034)和[返回轨迹安全](#learn-041)查起。
+**开发版 · [第 5 章](Chapter5Coverage.md)**　全库共 695 条公开定理与引理。新增[复合障碍](#learn-106)、[完整保持窗口](#learn-108)、[学习行保留](#learn-110)、[静止陷阱与进展条件](#learn-113)。另见[增广可行性](#learn-074)、[反馈训练](#learn-082)、[实际求解标签](#learn-092)、[泛化与迁移](#learn-097)。前序工作包括[状态标签](#learn-042)、[定义 5.2](#learn-054)、[式 (5.21)](#learn-062)及[定理 5.1 条件版](#learn-067)。第 5.1 节对应 LEARN-001–041。可从[首次激活](#learn-012)、[分类结果转移](#learn-019)、[有限搜索](#learn-034)和[返回轨迹安全](#learn-041)查起。
 
 **版本范围**　[`v0.4.0`](Release.md#v0-4-0) 包含 579 条公开定理与引理，保留 [`v0.3.0` 的 382 个编号](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/blob/v0.3.0/docs/TheoremIndex.md)，新增 197 条。按正式标签使用时可查阅[发布快照](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/blob/v0.4.0/docs/TheoremIndex.md)及[下游引用方法](LibraryUsage.md#public-dependency)。
 
@@ -14,6 +14,7 @@
 
 | 想证明什么 | 选用哪条结果 |
 | --- | --- |
+| 60 次 QP 成功能保证到达目标吗？ | [窗口与标签 LEARN-111](#learn-111) · [静止陷阱 LEARN-115](#learn-115) · [进展条件 LEARN-116](#learn-116) · [反例 100](Assumptions.md#stationary-100) |
 | 分类正确能保证加入学习行后仍可行吗？ | [共同输入 LEARN-074](#learn-074) · [最小值相等 LEARN-080](#learn-080) · [模型替换 LEARN-096](#learn-096) · [反例 92](Assumptions.md#augmented-92) |
 | 何时能停止训练或迁移分类器？ | [停止 LEARN-091](#learn-091) · [有限覆盖 LEARN-100](#learn-100) · [同类障碍 LEARN-105](#learn-105) |
 | 如何从分类器证明可行性？ | [单项标签转移 LEARN-059](#learn-059) · [给定解 LEARN-065](#learn-065) · [全域 LEARN-067](#learn-067) · [固定时长 OCP LEARN-069](#learn-069) · [反例 90](Assumptions.md#ocp-90) |
@@ -9815,6 +9816,162 @@ import ILeanSafeAutonomyCBF
 | 数学结论 | 同一相对特征分数在平移后的域上拟合相同深度的真实标签。 |
 | Lean 声明 | [`SafeAutonomyCBF.Learning.Online.Translation.fitsStates`](../ILeanSafeAutonomyCBF/Learning/Generalization.lean#L168) |
 | 适用限制 | 只覆盖原域的平移像，不覆盖任意新环境。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+## 第 5.2.6 节 · 复合障碍、最优保持窗口与局部陷阱
+
+<a id="learn-106"></a>
+
+### LEARN-106 · 用失败前缀证明复合障碍非规则
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Irregularity from a failed prefix |
+| 来源 | [第 5.2.6 节](Chapter5Coverage.md#composite) · 定义 5.1 的复合障碍扩展 |
+| 数学假设 | 比较域上物理可行，一点可完成全部判定，另一点在正深度内不存在成功回放。 |
+| 数学结论 | 同一组约束在比较域上非规则。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.Online.irregularOn_of_prefix`](../ILeanSafeAutonomyCBF/Learning/Horizon.lean#L54) |
+| 适用限制 | 单次求解器报错不能排除其他最优路径。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-107"></a>
+
+### LEARN-107 · 退化为单障碍判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Reduction to an isolated obstacle |
+| 来源 | [第 5.2.6 节](Chapter5Coverage.md#composite) · 定义 5.1 |
+| 数学假设 | 保留单个障碍，固定参数、时域和比较域。 |
+| 数学结论 | 复合判据等价于全域物理可行且单障碍非规则。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.Online.isolated_irregularOn_iff`](../ILeanSafeAutonomyCBF/Learning/Horizon.lean#L61) |
+| 适用限制 | 未断言各障碍的结果可直接合并。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-108"></a>
+
+### LEARN-108 · 原始完整窗口等价于实际最优前缀
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Baseline windows and optimal prefixes |
+| 来源 | [第 5.2.6 节](Chapter5Coverage.md#sixty) · 图 5.6 的物理执行 |
+| 数学假设 | 没有学习行，指定初态与试验。 |
+| 数学结论 | 完整窗口等价于同长度的实际最优回放。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.Online.window_none_iff`](../ILeanSafeAutonomyCBF/Learning/Horizon.lean#L66) |
+| 适用限制 | 零长度仅核对起点。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-109"></a>
+
+### LEARN-109 · 从 SP1 提取完整保持窗口
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Full window of an SP1 solution |
+| 来源 | [第 5.2.6 节](Chapter5Coverage.md#sixty) · 式 (5.3) 的执行 |
+| 数学假设 | 已有初筛通过且各步最优、逐段满足动力学的 SP1 试验。 |
+| 数学结论 | 得到以指定初态开始的全部保持段。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.Online.Solves.window`](../ILeanSafeAutonomyCBF/Learning/Horizon.lean#L71) |
+| 适用限制 | 安全性仍需沿段证明。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-110"></a>
+
+### LEARN-110 · 学习行保留整条最优轨迹的判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Retention of an optimal window |
+| 来源 | [第 5.2.6 节](Chapter5Coverage.md#learned-robot) · 式 (5.22) 的多步比较 |
+| 数学假设 | 固定原始最优窗口和学习模型，目标不变。 |
+| 数学结论 | 同一试验在增广问题下仍为最优窗口当且仅当每步选定的输入都通过共同学习行。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.Online.Window.retained_iff`](../ILeanSafeAutonomyCBF/Learning/Horizon.lean#L76) |
+| 适用限制 | 其他轨迹是否可行须另证。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-111"></a>
+
+### LEARN-111 · 从完整执行得到正标签
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Positive label of a complete window |
+| 来源 | [第 5.2.6 节](Chapter5Coverage.md#sixty) · 图 5.6 的判定深度 |
+| 数学假设 | 原始或增广问题有正长度的完整最优窗口。 |
+| 数学结论 | 按给定深度调用并得到正标签。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.Online.Window.label`](../ILeanSafeAutonomyCBF/Learning/Horizon.lean#L85) |
+| 适用限制 | 反向缺少末次最优解和最后一个保持段。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-112"></a>
+
+### LEARN-112 · 保留平衡输入时静止最优性延续
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Preserving a stationary optimum under augmentation |
+| 来源 | [第 5.2.6 节](Chapter5Coverage.md#learned-robot) · 图 5.8 的补充条件 |
+| 数学假设 | 原始问题的最优物理输入唯一并保持静止，学习行准许该输入。 |
+| 数学结论 | 增广问题仍强制同一平衡输入。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.Online.Stationary.augment`](../ILeanSafeAutonomyCBF/Learning/Horizon.lean#L92) |
+| 适用限制 | 删除平衡输入后仍须另查可行与进展。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-113"></a>
+
+### LEARN-113 · 平衡决策给出任意长度最优窗口
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Stationary windows of arbitrary length |
+| 来源 | [第 5.2.6 节](Chapter5Coverage.md#trap) · 局部陷阱 |
+| 数学假设 | 平衡决策在各采样时刻最优，全部最优解使用同一物理输入。 |
+| 数学结论 | 常值状态与重复决策满足全部闭区间的最优保持条件。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.Online.Stationary.window`](../ILeanSafeAutonomyCBF/Learning/Horizon.lean#L102) |
+| 适用限制 | 尚未要求目标与平衡状态不同。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-114"></a>
+
+### LEARN-114 · 静止执行可获得任意正深度的正标签
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Positive labels at a stationary optimum |
+| 来源 | [第 5.2.6 节](Chapter5Coverage.md#trap) · 局部陷阱 |
+| 数学假设 | 静止最优性成立且深度为正。 |
+| 数学结论 | 实际调用次数等于深度且标签为正。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.Online.Stationary.label`](../ILeanSafeAutonomyCBF/Learning/Horizon.lean#L111) |
+| 适用限制 | 正标签未度量目标进展。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-115"></a>
+
+### LEARN-115 · 所有最优保持轨迹在平衡点静止
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | All optimal holds remain at equilibrium |
+| 来源 | [第 5.2.6 节](Chapter5Coverage.md#trap) · 局部陷阱 |
+| 数学假设 | 同一问题具有静止最优性，给定从该点出发的完整最优窗口。 |
+| 数学结论 | 从首点到末点的每个实数时刻状态均等于起点。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.Online.Stationary.fixed`](../ILeanSafeAutonomyCBF/Learning/Horizon.lean#L117) |
+| 适用限制 | 使用常输入解唯一性，对非最优控制无此结论。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-116"></a>
+
+### LEARN-116 · 有限时域内命中目标的充分条件
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Target hit with a progress budget |
+| 来源 | [第 5.2.6 节](Chapter5Coverage.md#trap) · 进展条件 |
+| 数学假设 | 完整窗口存在，终值非负，未命中时每步下降至少正量，初值除以该正量严格小于步数。 |
+| 数学结论 | 至迟在最后一个采样时刻命中目标集。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.Online.Window.hits_of_progress`](../ILeanSafeAutonomyCBF/Learning/Horizon.lean#L140) |
+| 适用限制 | 逐步下降须另证，未保证命中后保持。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
 <a id="maintenance"></a>

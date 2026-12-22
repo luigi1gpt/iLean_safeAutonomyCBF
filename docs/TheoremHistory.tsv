@@ -683,3 +683,14 @@ v0.5.0-dev	LEARN-102	add	SafeAutonomyCBF.Learning.Online.Translation.qpLabel_iff
 v0.5.0-dev	LEARN-103	add	SafeAutonomyCBF.Learning.Online.Translation.hasQPPath_iff	13130275496224946654	平移保留可行路径的存在性
 v0.5.0-dev	LEARN-104	add	SafeAutonomyCBF.Learning.Online.Translation.solves	1069325871828695819	完整 SP1 执行的平移迁移
 v0.5.0-dev	LEARN-105	add	SafeAutonomyCBF.Learning.Online.Translation.fitsStates	5861702793237893375	相对位置分类器的跨障碍迁移
+v0.5.0-dev	LEARN-106	add	SafeAutonomyCBF.Learning.Online.irregularOn_of_prefix	3975143332052741100	用失败前缀证明复合障碍非规则
+v0.5.0-dev	LEARN-107	add	SafeAutonomyCBF.Learning.Online.isolated_irregularOn_iff	18354541742431032999	退化为单障碍判据
+v0.5.0-dev	LEARN-108	add	SafeAutonomyCBF.Learning.Online.window_none_iff	15220856605494486861	原始完整窗口等价于实际最优前缀
+v0.5.0-dev	LEARN-109	add	SafeAutonomyCBF.Learning.Online.Solves.window	7423358559762066054	从 SP1 提取完整保持窗口
+v0.5.0-dev	LEARN-110	add	SafeAutonomyCBF.Learning.Online.Window.retained_iff	8834457563050682607	学习行保留整条最优轨迹的判据
+v0.5.0-dev	LEARN-111	add	SafeAutonomyCBF.Learning.Online.Window.label	15733455860242091835	从完整执行得到正标签
+v0.5.0-dev	LEARN-112	add	SafeAutonomyCBF.Learning.Online.Stationary.augment	9309967013021950995	保留平衡输入时静止最优性延续
+v0.5.0-dev	LEARN-113	add	SafeAutonomyCBF.Learning.Online.Stationary.window	11330030821455722803	平衡决策给出任意长度最优窗口
+v0.5.0-dev	LEARN-114	add	SafeAutonomyCBF.Learning.Online.Stationary.label	12229923104217437121	静止执行可获得任意正深度的正标签
+v0.5.0-dev	LEARN-115	add	SafeAutonomyCBF.Learning.Online.Stationary.fixed	6453157212401742890	所有最优保持轨迹在平衡点静止
+v0.5.0-dev	LEARN-116	add	SafeAutonomyCBF.Learning.Online.Window.hits_of_progress	4965629094491003110	有限时域内命中目标的充分条件

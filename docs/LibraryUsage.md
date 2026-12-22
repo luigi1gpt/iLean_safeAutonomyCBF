@@ -1,6 +1,6 @@
 # CBF 理论库的使用方式与最终定位
 
-**开发版**　[第 5.1 节 · 从学习参数到执行验证](#learning) · [公式与适用条件](Chapter5Coverage.md) · [状态标签与定理 5.1](#certified-region) · [反例 82–87](Assumptions.md#fit-82) · [反例 88–91](Assumptions.md#initial-88) · [式 (5.22) 与图 5.5](#augmented) · [反例 92–96](Assumptions.md#augmented-92)。以下学习接口只在开发工作树中提供。已发布版本的统计和依赖配置单独保留。
+**开发版**　[第 5.1 节 · 从学习参数到执行验证](#learning) · [公式与适用条件](Chapter5Coverage.md) · [状态标签与定理 5.1](#certified-region) · [反例 82–87](Assumptions.md#fit-82) · [反例 88–91](Assumptions.md#initial-88) · [式 (5.22) 与图 5.5](#augmented) · [反例 92–96](Assumptions.md#augmented-92) · [第 5.2.6 节 · 多步可行性与目标触达](#composite) · [反例 97–101](Assumptions.md#horizon-97)。以下学习接口只在开发工作树中提供。已发布版本的统计和依赖配置单独保留。
 
 **[v0.4.0](Release.md#v0-4-0) 新增**　[第 4.1 节 · 罚权与输入可行性](#penalty) · [第 4.2 节引言与第 4.2.1 节 · 输入冲突、共同控制与后继可行性](#first-order) · [第 4.2.2 节一般理论 · 高阶约束与实际轨迹安全](#high-order) · [例 4.4 · 保守下界与速度上界](#acc-example44) · [第 4.3 节 · 区间 QP](#acc-case) · [经典候选与实际导数](#classical-candidate) · [共同输入与整段可行性](#realized-input) · [候选函数的域与延拓](#candidate-domain) · [变号与可行下界](#lower-bound) · [核验实际保持段](#certified-hold) · [切换前的条件与终点可行性](#hold-endpoint) · [式 (4.27) 直接残差](#direct-residual) · [受限 CBF 证书与边界反证](#acc-certificate) · [有限前缀误差与目标触达](#optimal-target)
 
@@ -10,12 +10,15 @@
 
 ## 目前可以使用哪些成果
 
+以 `a055996` 为开发基线的本地版本已完成[第 5 章的 4/4 项](Chapter5Coverage.md#composite)。[总入口](../ILeanSafeAutonomyCBF.lean)直接导入 54 个模块，覆盖 [129 个专题模块](Architecture.md#modules)和 [695 条公开定理与引理](TheoremIndex.md)。[编号反例](Assumptions.md)共 101 项。
+
 `v0.4.0` 含 116 个专题模块、579 条公开定理与引理、81 个编号反例。[发布版总入口](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/blob/v0.4.0/ILeanSafeAutonomyCBF.lean)直接导入 51 个模块，其余专题通过公开依赖导出。独立项目可按[版本对照](#public-dependency)固定正式标签，也可在[本地路径下游](#downstream-examples)联调。
 
 先在[定理索引](TheoremIndex.md)按问题选取合适的版本，复制条目中的完整 Lean 声明名，用 `#check` 查看类型。例如，[CBF-001](TheoremIndex.md#cbf-001) 需要对所有安全状态验证实际反馈，[CLF-004](TheoremIndex.md#clf-004) 只要求沿给定解在整个时间半轴验证实际输入。
 
 | 研究问题 | 可用的结果或后续工作 |
 | --- | --- |
+| 60 次 QP 都可行，能否保证到达目标？ | [完整保持段与进展条件](#composite)给出到达的充分条件。[静止反例](Assumptions.md#stationary-100)有安全绕行路线，所有最优执行却都停在原地。 |
 | 速度上界可否替代高阶可行性检查？ | [例 4.4](#acc-example44)区分精确裕度、归一化下界与候选约束。[独立下游](#acc-example44-demo)演示五条定理的用法。 |
 | 有非零松弛时怎样判断最优解唯一？ | 使用[区间 QP 判据](#acc-case)。[独立下游](../integration/Downstream/IntegralDemo/RelaxedInterval.lean)给出具体调用。 |
 | 高阶末行始终可行，实际输出就安全吗？ | [定理 4.4–4.5 的调用](#high-order)区分逐点存在、实际控制与整段安全。[独立二阶示例](#high-order-demo)给出三种证明。 |
@@ -2019,6 +2022,35 @@ lake build ILeanSafeAutonomyCBF
 
 若两个仓库位于同一父目录，联调时可将 `git` 和 `rev` 两行一起换成 `path = "../iLean_safeAutonomyCBF"`。切换依赖来源后重新运行 `lake update iLean_safeAutonomyCBF`。本地路径使用当前工作区的源码，验证公开标签时请恢复 `git` 和 `rev` 并重新核对锁文件。论文归档时请记录实际使用的提交号，保存 `lean-toolchain` 和 `lake-manifest.json`。
 
+<a id="composite"></a>
+
+### 检查第 5.2.6 节的多步可行性与目标触达
+
+在主库根目录运行 `lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.Horizon`。[下游积分器](../integration/Downstream/IntegralDemo/Horizon.lean)复用已有模型和分类器，检验原问题及增广问题的 60 个完整保持段。
+
+1. **比较初态。** 保留复合障碍的全部硬行，先证明比较域中的初态均有物理可行轨迹。若一个起点通过全部决策，另一个起点在较短前缀内失败，即可调用 `Online.irregularOn_of_prefix`。[双圆盘测试](../Tests/RobotComposite.lean)中，两个起点首步均可行。将检查深度设为 2 至 60 中的任一值，两个起点的标签都相反。
+2. **检查末段。** `O.HasQPPath θ 60 x` 只要求前 59 个最优保持段和第 60 次 QP 可行。`O.Window θ none x r 60` 还要求末次最优决策和最后一段解。若有完整 SP1 执行，直接使用 `Online.Solves.window`。初值筛选和整段安全另查。即使完整六秒都安全，[下一次 QP 也可能无解](../Tests/Counterexamples/RobotDeadline.lean#L138)。
+3. **保留原执行。** 对同一轨迹和决策逐次检查所有学习行。以下代码从原执行得到增广执行及其正标签，最后的 `1` 和 `60` 分别表示正类和实际 QP 调用次数。
+
+```lean
+import ILeanSafeAutonomyCBF
+
+open SafeAutonomyCBF.Learning
+
+example {P E U J : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup U] [NormedSpace ℝ U]
+    {O : Online P E U J} {θ : P} {x : E} {r : Trial E U} {C : StateClassifier E J}
+    (w : O.Window θ none x r 60)
+    (hu : ∀ i < 60, (r.z i).1 ∈ C.jointInputs O.S (r.x (O.τ.tick i))) :
+    O.Window θ (some C) x r 60 ∧ O.feedbackLabel θ 60 (some C) x 1 60 := by
+  have h := w.retained_iff.mpr hu
+  exact ⟨h, h.label (by decide)⟩
+```
+
+4. **检查目标。** 给定目标集 $D$ 和函数 $V$，若 $\delta>0$、$V(x)/\delta<n$、末端 $V$ 非负，且每次采样状态在 $D$ 外时下一步 $V$ 至少下降 $\delta$，则 `Online.Window.hits_of_progress` 给出某个 $i\le n$ 的采样状态属于 $D$。若某状态在固定输入下平衡，每次求解均存在最优解，且所有最优解都采用该输入，可用 `Online.Stationary.fixed` 证明整段静止，包括采样间和末端。[下游验证](../integration/Downstream/IntegralDemo/Horizon.lean#L57)覆盖原问题和增广问题。
+
+[双圆盘案例](Chapter5Coverage.md#composite)采用项目选取的单位增益和构造的分类分数 $H_k=1.5-v-k(x-1)$。[学习约束测试](../Tests/Counterexamples/RobotLearning.lean)中，两个起点的 60 步标签都拟合正确。参数 $k$ 取 $1/4$ 时，成功起点的首步最优代价增加 $9/64$。取 $k=1/2$ 时，该起点通过分数筛选，增广 QP 却无解。[图表测试](../Tests/RobotDiskTable.lean)单独核查图 5.6 和表 5.3 的报告值，没有重训原书的 SVM。
+
 <a id="augmented"></a>
 
 ### 复用式 (5.22)、图 5.5 与域外验证
@@ -2075,7 +2107,7 @@ name = "IntegralDemo"
 globs = ["IntegralDemo.+"]
 ```
 
-在**下游项目根目录**构建两个目标。按上述 `v0.4.0` 示例可重放 16 个模块。当前开发版另有 [`IntegralDemo.ParameterSearch`](../integration/Downstream/IntegralDemo/ParameterSearch.lean)、[`IntegralDemo.CertifiedRegion`](../integration/Downstream/IntegralDemo/CertifiedRegion.lean) 和 [`IntegralDemo.AugmentedQP`](../integration/Downstream/IntegralDemo/AugmentedQP.lean)，合计 19 个下游模块，使用时需依赖本地开发版。
+在**下游项目根目录**构建两个目标。按上述 `v0.4.0` 示例可重放 16 个模块。当前开发版另有 [`IntegralDemo.ParameterSearch`](../integration/Downstream/IntegralDemo/ParameterSearch.lean)、[`IntegralDemo.CertifiedRegion`](../integration/Downstream/IntegralDemo/CertifiedRegion.lean)、[`IntegralDemo.AugmentedQP`](../integration/Downstream/IntegralDemo/AugmentedQP.lean) 和 [`IntegralDemo.Horizon`](../integration/Downstream/IntegralDemo/Horizon.lean)，合计 20 个下游模块，使用时需依赖本地开发版。
 
 ```powershell
 lake build Tank IntegralDemo
