@@ -12,13 +12,13 @@
 
 <a id="chapter5-learning"></a>
 
-## 当前进度 · 第 5.1 节的参数搜索与实际可行性
+## 当前进度 · 第 5.2.1–5.2.3 节的状态分类与可行性保持
 
-开发版共 **121 个专题模块、620 条公开定理与引理、87 个编号反例**。以 [v0.4.0](docs/Release.md#v0-4-0) 为稳定基线，在 [586fab9](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/586fab9ea41e51f323ee8dc07a007c1cdf4f1cf2) 上新增 5 个专题模块、[41 条公开结果](docs/TheoremIndex.md#learn-001)和[反例 82–87](docs/Assumptions.md#fit-82)。第 5 章路线 1/2。学习模块目前通过本地开发版使用。
+开发版共 **124 个专题模块、648 条公开定理与引理、91 个编号反例**。稳定基线为 [v0.4.0](docs/Release.md#v0-4-0)。本次在 [a5aa4f5](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/a5aa4f5f1909edd69419d77811f80a1479faad60) 上新增 3 个专题模块、[28 条公开结果](docs/TheoremIndex.md#learn-042)和[反例 88–91](docs/Assumptions.md#initial-88)。第 5 章按[四项清单](docs/BookMap.md#step-9a)完成 2/4。学习模块通过本地开发版使用。
 
-- **参数如何验收**　[在线 SP1](docs/Chapter5Coverage.md#online)固定初值、同一组障碍和实际采样执行。[离线 SP2](docs/Chapter5Coverage.md#classifier)分开检查评分、预测和整段执行。三步算例中，参数从 1/2 改为 1 后首次激活评分由 2 降至 1，第三次 QP 却无解。
-- **能证明什么**　[FGO 与 GD 共同复核](docs/Chapter5Coverage.md#search)从已验证的初值出发，有限轮后仍有真实可执行的记录，评分不增。进一步证明[采样间安全](docs/Chapter5Coverage.md#replay)时需核验沿解正则性与保持裕度。
-- **如何复用**　[逐式覆盖 (5.1)–(5.19)](docs/Chapter5Coverage.md) · [机器人参数边界](docs/Assumptions.md#robot-86) · [下游调用示例](docs/LibraryUsage.md#learning)。
+- **定义与判据**　[定义 5.1](docs/Chapter5Coverage.md#state-labels)固定比较域与决策数，核查初态是否影响成功路径的存在。[定义 5.2](docs/Chapter5Coverage.md#def52)对每个可行初态的所有给定全局解要求逐时可行。原 OCP 每次按相同长度的时域重启。
+- **定理 5.1**　[反例 90](docs/Assumptions.md#ocp-90)的分类器完全准确，实际输入始终满足式 (5.21)，但从可行初态执行一秒后再求一秒的原 OCP 已无解。[修正证明](docs/Chapter5Coverage.md#theorem51)补足高阶初值，明确逐时共同控制和可行初态的覆盖条件。
+- **如何复用**　[分类区域与重启见证](docs/LibraryUsage.md#certified-region) · [下游调用](integration/Downstream/IntegralDemo/CertifiedRegion.lean) · [第 5.1 节参数学习](docs/Chapter5Coverage.md#online) · [搜索结果复核](docs/LibraryUsage.md#learning)。
 
 <a id="chapter4-review"></a>
 
@@ -202,13 +202,13 @@ rev = "v0.4.0"
 全书路线已完成前 **9 / 15** 项。[第 2 章](docs/Chapter2Coverage.md#decisions)已验收 **19 / 19**，[第 3 章](docs/Chapter3Coverage.md#decisions)已验收 **7 / 7**，[第 4 章](docs/Chapter4Coverage.md)已验收 **3 / 3**。全书路线和审查整改分别计数，[第 4 章整改](docs/Chapter4Remediation.md)为 **15 / 15**。
 
 <details>
-<summary>展开全书路线。表内“下一步”指首个未完成的理论主题。第 5.1 节已在开发版中完成。</summary>
+<summary>展开全书路线。表内“下一步”指首个未完成的理论主题。开发版已覆盖第 5.1 节至定理 5.1 的条件版本。</summary>
 
 <!-- roadmap:start -->
 
 **已完成 9 / 15 项**　每项对应表中一行，按验收清单计数。
 
-**下一步**　[第 9a 项 · 学习与可行域认证](docs/BookMap.md#step-9a)　定义 5.1–5.2、定理 5.1。显式要求分类器接受区域包含于真实可行域，在共享控制器下证明保持性，并区分有限样本精度和全域保证。
+**下一步**　[第 9a 项 · 学习与可行域认证](docs/BookMap.md#step-9a)　式 (5.22) 与 §5.2.4–5.2.5。研究增广 QP 的可行性、反馈训练与泛化的适用条件。
 
 | 阶段 | 理论内容 | 对应原书 | 当前进度 |
 | --- | --- | --- | --- |
@@ -221,7 +221,7 @@ rev = "v0.4.0"
 | 7 | [CBF–CLF–QP](docs/BookMap.md#step-7) | 第 2.5 节 | ✅ 已完成 |
 | 8 | [高阶控制障碍函数 HOCBF](docs/BookMap.md#step-8) | 第 3 章 | ✅ 已完成 |
 | 9 | [可行性保证](docs/BookMap.md#step-9) | 第 4 章 | ✅ 已完成 |
-| 9a | [学习与可行域认证](docs/BookMap.md#step-9a) | 第 5 章 | 🟡 进行中 1/2 |
+| 9a | [学习与可行域认证](docs/BookMap.md#step-9a) | 第 5 章 | 🟡 进行中 2/4 |
 | 10 | [自适应控制障碍函数 AdaCBF](docs/BookMap.md#step-10) | 第 6 章 | 待开展 0/3 |
 | 11 | [未知动力学与事件触发](docs/BookMap.md#step-11) | 第 7 章 | 待开展 0/3 |
 | 12 | [分层最优控制与安全恢复](docs/BookMap.md#step-12) | 第 8 章 | 待开展 0/3 |
@@ -260,12 +260,12 @@ rev = "v0.4.0"
 
 [完整架构设计方案](docs/Architecture.md)说明模块依赖和七阶段路线。`v0.4.0` 主库收录 116 个专题模块、579 条公开定理与引理，测试累计覆盖 81 个编号反例。式 (2.20) 的有限时域安全性与[采样执行](docs/Architecture.md#sampled)共用[任意起点的区间安全判据](docs/TheoremIndex.md#cbf-006)。式 (2.21) 的逐点最优性、[连续反馈下的跟踪](docs/Architecture.md#relaxed)和保持期间的安全性各有独立条件。
 
-使用 `import ILeanSafeAutonomyCBF` 即可访问主库的全部公开声明，命名空间为 `SafeAutonomyCBF`。开发版[总入口](ILeanSafeAutonomyCBF.lean)直接公开导入以下 52 个模块，传递覆盖[全部 121 个专题模块](docs/Architecture.md#modules)。其中新增的 `Learning.Replay` 导出第 5.1 节的五个模块。
+使用 `import ILeanSafeAutonomyCBF` 即可访问主库的全部公开声明，命名空间为 `SafeAutonomyCBF`。开发版[总入口](ILeanSafeAutonomyCBF.lean)直接公开导入以下 53 个模块，传递覆盖[全部 124 个专题模块](docs/Architecture.md#modules)。`Learning.Replay` 导出第 5.1 节的五个模块。`Learning.CertifiedRegion` 同时导出 `Learning.StateLabels` 和 `Feasibility.Forward`。
 
 `v0.4.0` 比 `v0.3.0` 多 19 个直接导入，分别是 `CBF.Restricted`、`Constraints.SymmetricBox`、`Feasibility.CandidateDomain`、`Feasibility.Comparison`、`Feasibility.FiniteHorizon`、`Feasibility.LowerBound`、`Feasibility.Positive`、`Feasibility.SecondOrder`、`OptimalControl.CostShift`、`OptimalControl.SquaredEffort`、`Optimization.RelaxedInterval`、`SampledData.StoppingMargin`、`SampledData.TrackingError`、`Synthesis.DirectResidual`、`Synthesis.FeasibilityQP`、`Synthesis.HeldEndpoint`、`Synthesis.HeldFeasibility`、`Synthesis.HighOrderFeasibility` 和 `Synthesis.HOCBFMargin`。
 
 <details>
-<summary>展开开发版 52 个模块的导入语句</summary>
+<summary>展开开发版 53 个模块的导入语句</summary>
 
 ```lean
 import ILeanSafeAutonomyCBF.CBF.ForwardInvariance
@@ -297,6 +297,7 @@ import ILeanSafeAutonomyCBF.HOCBF.Strict
 import ILeanSafeAutonomyCBF.Invariance.Intersection
 import ILeanSafeAutonomyCBF.Invariance.Nagumo
 import ILeanSafeAutonomyCBF.Invariance.SafeExistence
+import ILeanSafeAutonomyCBF.Learning.CertifiedRegion
 import ILeanSafeAutonomyCBF.Learning.Replay
 import ILeanSafeAutonomyCBF.OptimalControl.CostShift
 import ILeanSafeAutonomyCBF.OptimalControl.Feasibility
@@ -392,7 +393,7 @@ python -B scripts/test_evidence.py -v
 - [`IntegralDemo.FiniteHorizon`](integration/Downstream/IntegralDemo/FiniteHorizon.lean) 检验末段只剩半秒时的后继求解、多个允许输入和无后继的情况。
 - [`IntegralDemo.ParameterSearch`](integration/Downstream/IntegralDemo/ParameterSearch.lean) 验证有限搜索返回的可执行性和逐段安全。
 
-这里验证本地路径依赖，共 17 个下游模块。使用 Git 依赖时，请按[下游示例配置](docs/LibraryUsage.md#downstream-examples)同时固定主库和示例的版本。`v0.4.0` 包含其中 16 个模块，`v0.3.0` 包含其中 5 个。
+这里验证本地路径依赖，共 18 个下游模块。使用 Git 依赖时，请按[下游示例配置](docs/LibraryUsage.md#downstream-examples)同时固定主库和示例的版本。`v0.4.0` 包含其中 16 个模块，`v0.3.0` 包含其中 5 个。
 
 ### 示例和回归测试
 

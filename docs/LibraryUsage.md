@@ -1,6 +1,6 @@
 # CBF 理论库的使用方式与最终定位
 
-**开发版**　[第 5.1 节 · 从学习参数到执行验证](#learning) · [公式与适用条件](Chapter5Coverage.md) · [反例 82–87](Assumptions.md#fit-82)。以下学习接口只在开发工作树中提供。已发布版本的统计和依赖配置单独保留。
+**开发版**　[第 5.1 节 · 从学习参数到执行验证](#learning) · [公式与适用条件](Chapter5Coverage.md) · [状态标签与定理 5.1](#certified-region) · [反例 82–87](Assumptions.md#fit-82) · [反例 88–91](Assumptions.md#initial-88)。以下学习接口只在开发工作树中提供。已发布版本的统计和依赖配置单独保留。
 
 **[v0.4.0](Release.md#v0-4-0) 新增**　[第 4.1 节 · 罚权与输入可行性](#penalty) · [第 4.2 节引言与第 4.2.1 节 · 输入冲突、共同控制与后继可行性](#first-order) · [第 4.2.2 节一般理论 · 高阶约束与实际轨迹安全](#high-order) · [例 4.4 · 保守下界与速度上界](#acc-example44) · [第 4.3 节 · 区间 QP](#acc-case) · [经典候选与实际导数](#classical-candidate) · [共同输入与整段可行性](#realized-input) · [候选函数的域与延拓](#candidate-domain) · [变号与可行下界](#lower-bound) · [核验实际保持段](#certified-hold) · [切换前的条件与终点可行性](#hold-endpoint) · [式 (4.27) 直接残差](#direct-residual) · [受限 CBF 证书与边界反证](#acc-certificate) · [有限前缀误差与目标触达](#optimal-target)
 
@@ -2019,6 +2019,20 @@ lake build ILeanSafeAutonomyCBF
 
 若两个仓库位于同一父目录，联调时可将 `git` 和 `rev` 两行一起换成 `path = "../iLean_safeAutonomyCBF"`。切换依赖来源后重新运行 `lake update iLean_safeAutonomyCBF`。本地路径使用当前工作区的源码，验证公开标签时请恢复 `git` 和 `rev` 并重新核对锁文件。论文归档时请记录实际使用的提交号，保存 `lean-toolchain` 和 `lake-manifest.json`。
 
+<a id="certified-region"></a>
+
+### 验证学习约束能否保持可行性
+
+在主库根目录执行 `lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.CertifiedRegion`。导入 `ILeanSafeAutonomyCBF` 后，打开 `SafeAutonomyCBF` 与 `SafeAutonomyCBF.Learning`。
+
+1. 选择目标。单步用 `Online.hasQPPath_one_iff`。多步用 `Online.QPLabel` 检验一条执行，或用 `Online.HasQPPath` 量化成功执行存在。若目标为原 OCP，在 `P.feasibleStarts` 上工作，每次保留时长 `P.T`。
+2. 把分数与相对坐标复合后填写 `StateClassifier.H`，为各实例提供阶数和增益。借助 `sound_iff_of_labels` 检查孤立标签能否推出联合可行。用 `Regular.inputs_eq_hocbfInputs` 把式 (5.21) 转成递推末行。
+3. [一阶下游验证](../integration/Downstream/IntegralDemo/CertifiedRegion.lean#L50)在任意正时长上以零控制证明积分器的真实可行域恰为非负半轴。施加控制 1 时，用 `Regular.forwardInvariant_one` 证明所有可行初态保持可行。再由 [`exists_feasible` 的调用](../integration/Downstream/IntegralDemo/CertifiedRegion.lean#L80)给出全局解。
+4. [二阶正例](../integration/Downstream/IntegralDemo/CertifiedRegion.lean#L94)先证 `C.core S` 的两个初始不等式，用 `Regular.core_on` 取出整段轨迹上的两层非负。对整个半轴，若能证明无假阳性、初态属于高阶域且实际控制逐时合格，就可用 `Regular.feasible_along` 或 `Regular.ocp_restarts`。
+5. 若要对所有可行初态使用 [`Regular.forwardInvariant_of_exact`](TheoremIndex.md#learn-067)，还须证明所有可行初态的正阶初始层非负。检查[反例 90](Assumptions.md#ocp-90)可以看到，分数在全域准确也不自动提供此条件。
+
+[逐式核查与证明边界](Chapter5Coverage.md#theorem51) · [标签测试](../Tests/StateLabels.lean) · [多障碍冲突](../Tests/Counterexamples/JointLabels.lean#L99)
+
 <a id="learning"></a>
 
 ### 在开发版核验第 5.1 节的返回值
@@ -2049,7 +2063,7 @@ name = "IntegralDemo"
 globs = ["IntegralDemo.+"]
 ```
 
-在**下游项目根目录**构建两个目标。按上述 `v0.4.0` 示例可重放 16 个模块。当前开发版另有 [`IntegralDemo.ParameterSearch`](../integration/Downstream/IntegralDemo/ParameterSearch.lean)，合计 17 个下游模块，使用时需依赖本地开发版。
+在**下游项目根目录**构建两个目标。按上述 `v0.4.0` 示例可重放 16 个模块。当前开发版另有 [`IntegralDemo.ParameterSearch`](../integration/Downstream/IntegralDemo/ParameterSearch.lean) 和 [`IntegralDemo.CertifiedRegion`](../integration/Downstream/IntegralDemo/CertifiedRegion.lean)，合计 18 个下游模块，使用时需依赖本地开发版。
 
 ```powershell
 lake build Tank IntegralDemo
