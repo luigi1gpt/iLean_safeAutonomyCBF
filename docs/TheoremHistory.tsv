@@ -619,3 +619,31 @@ v0.5.0-dev	LEARN-038	add	SafeAutonomyCBF.Learning.Online.sampled_score_iff	79180
 v0.5.0-dev	LEARN-039	add	SafeAutonomyCBF.Learning.Online.physical_first_at_tick	3986246082699809981	连续首次激活恰在采样点
 v0.5.0-dev	LEARN-040	add	SafeAutonomyCBF.Learning.Online.run_solves	17062419929187034684	返回参数通过原在线问题
 v0.5.0-dev	LEARN-041	add	SafeAutonomyCBF.Learning.Online.run_safe	9415957270193841640	从搜索结果到实际连续安全
+v0.5.0-dev	LEARN-042	add	SafeAutonomyCBF.Learning.relativeState_translate	9835995650444223015	同时平移不改变相对特征
+v0.5.0-dev	LEARN-043	add	SafeAutonomyCBF.Learning.exists_fitsStates_iff	10293880683937723196	特征允许精确分类的充要条件
+v0.5.0-dev	LEARN-044	add	SafeAutonomyCBF.Learning.Online.isolated_feasible_iff	10195555815205900963	逐障碍检验的输入判据
+v0.5.0-dev	LEARN-045	add	SafeAutonomyCBF.Learning.Online.positive_label_iff	9265511981285049469	正标签所需的真实执行
+v0.5.0-dev	LEARN-046	add	SafeAutonomyCBF.Learning.Online.negative_label_iff	2473456737782504136	负标签的失败见证
+v0.5.0-dev	LEARN-047	add	SafeAutonomyCBF.Learning.Online.QPLabel.not_positive	12935807138446191394	同一记录的正负标签互斥
+v0.5.0-dev	LEARN-048	add	SafeAutonomyCBF.Learning.Online.hasQPPath_one_iff	6586196675849319461	单步标签等价于初始 QP 可行
+v0.5.0-dev	LEARN-049	add	SafeAutonomyCBF.Learning.Online.QPLabel.prefix	14898297721080412089	固定正标签回放的截短
+v0.5.0-dev	LEARN-050	add	SafeAutonomyCBF.Learning.Online.HasQPPath.prefix	9843930574911201951	多步可行域随窗口延长而缩小或不变
+v0.5.0-dev	LEARN-051	add	SafeAutonomyCBF.Learning.Online.Solves.positive_label	16839243879834363589	完整 SP1 提供正标签
+v0.5.0-dev	LEARN-052	add	SafeAutonomyCBF.Learning.Online.irregular_iff_not_regular	15513651281559488255	规则性与非规则性的互补条件
+v0.5.0-dev	LEARN-053	add	SafeAutonomyCBF.Learning.Online.IsRegularObstacle.all_of_witness	12349686855170055847	规则障碍下推广一个正见证
+v0.5.0-dev	LEARN-054	add	SafeAutonomyCBF.IsFeasibilityForwardInvariant.of_cover	11411058376500894527	可行域由不变子集覆盖
+v0.5.0-dev	LEARN-055	add	SafeAutonomyCBF.IsFeasibilityForwardInvariant.exists_feasible	12632030285601382819	每个可行初态都有全程可行解
+v0.5.0-dev	LEARN-056	add	SafeAutonomyCBF.OCP.feasibilityForwardInvariant_iff	2669556185085332520	固定时长 OCP 重新求解的量词
+v0.5.0-dev	LEARN-057	add	SafeAutonomyCBF.Learning.StateClassifier.exact_iff	10326274089362279760	联合分类完全准确的双包含
+v0.5.0-dev	LEARN-058	add	SafeAutonomyCBF.Learning.StateClassifier.sound_iff_of_individual	9451720550743196865	逐项精确与联合可靠性的关系
+v0.5.0-dev	LEARN-059	add	SafeAutonomyCBF.Learning.StateClassifier.sound_iff_of_labels	12940485899844342246	从单障碍回放标签转移到指定目标
+v0.5.0-dev	LEARN-060	add	SafeAutonomyCBF.Learning.StateClassifier.core_subset	12020884239730247570	完整高阶初值蕴含联合接受
+v0.5.0-dev	LEARN-061	add	SafeAutonomyCBF.Learning.StateClassifier.core_eq_of_order_one	14182152820773884030	一阶分类器的精确初值域
+v0.5.0-dev	LEARN-062	add	SafeAutonomyCBF.Learning.StateClassifier.inputs_eq_bookInputs	8166561568228032213	式 (5.21) 与自治书式一致
+v0.5.0-dev	LEARN-063	add	SafeAutonomyCBF.Learning.StateClassifier.Regular.inputs_eq_hocbfInputs	5657528901688597443	式 (5.21) 等价于递推输入条件
+v0.5.0-dev	LEARN-064	add	SafeAutonomyCBF.Learning.StateClassifier.Regular.core_on	18441582728654244196	共同控制保持所有高阶层
+v0.5.0-dev	LEARN-065	add	SafeAutonomyCBF.Learning.StateClassifier.Regular.feasible_along	16334251358602801597	无假阳性下给定解保持可行
+v0.5.0-dev	LEARN-066	add	SafeAutonomyCBF.Learning.StateClassifier.Regular.forwardInvariant	2864291610013124678	高阶域覆盖下的可行性前向不变性
+v0.5.0-dev	LEARN-067	add	SafeAutonomyCBF.Learning.StateClassifier.Regular.forwardInvariant_of_exact	14854507229310261097	补全高阶初值的定理 5.1
+v0.5.0-dev	LEARN-068	add	SafeAutonomyCBF.Learning.StateClassifier.Regular.forwardInvariant_one	9151866014406936105	一阶精确分类的可行性保持
+v0.5.0-dev	LEARN-069	add	SafeAutonomyCBF.Learning.StateClassifier.Regular.ocp_restarts	7952266324886283615	同一物理系统上每次 OCP 均可重启

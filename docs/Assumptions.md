@@ -1,5 +1,7 @@
 # 数学假设与反例清单
 
+[定理 5.1 复核](Chapter5Coverage.md#theorem51) · [88 高阶初值](#initial-88) · [89 有限标签](#labels-89) · [90 原 OCP](#ocp-90) · [91 共同输入](#joint-91)
+
 [第 5.1 节](Chapter5Coverage.md) · [82 分类器假阳性](#fit-82) · [83 回退分支](#retry-83) · [84 有限步](#overshoot-84) · [85 方向 LP](#empty-85) · [86 机器人](#robot-86) · [87 保持段](#hold-87)
 
 [第 4.1 节 · 罚权与高阶初值](#penalty) · [反例 58 · 推论](#penalty-58) · [反例 59 · 定理](#penalty-59)
@@ -3050,6 +3052,69 @@ $$
 取 [一段两秒的系统](../Tests/Online.lean#L23) $\dot x=-1+u$，$u\in[-1,1]$，$p=q=1$，$b=x$。从 $a\in[1,4]$ 出发，唯一需解的采样点有零输入、零松弛的[最优解](../Tests/Online.lean#L99)，且 $x(t)=a-t$。不要求额外终端目标。
 
 对 $1\le a\le3$，连续首次激活在 $a-1$，故[物理评分均为 1](../Tests/Online.lean#L200)。$a>1$ 时[只查看采样点没有评分](../Tests/Online.lean#L210)。闭段安全[当且仅当 $a\ge2$](../Tests/Online.lean#L132)，而本例的行值[保持裕度当且仅当 $a\ge3$](../Tests/Online.lean#L145)。取 $a=1$ 即得到[完整 SP1 成功但越界](../Tests/Online.lean#L160)。取 $a=2$ 验证裕度条件只充分，取 $a=3$ 验证安全定理。
+
+<a id="initial-88"></a>
+
+## 反例 88 · 分类完全正确，末行恒成立，点态 QP 仍失去可行性
+
+[候选系统与结论](../Tests/Counterexamples/LearnedInitial.lean#L341)检验定理 5.1 从零阶初值直接调用定理 3.2 的步骤。保留原候选的系统、初值和反馈，另选输入盒与原安全输出，使分类器的真值可独立验证。
+
+$$
+\dot x=v,\quad \dot v=-x-2v+u,\quad u\in[0,1],\quad
+(x_0,v_0)=(1,-2),\quad k=0.
+$$
+
+- **原 QP**　取 $b=x-v$ 和增益 $3s$，得到[硬约束](../Tests/Counterexamples/LearnedInitial.lean#L205) $4x-u\ge0$。存在允许输入当且仅当 $x\ge0$。因此 $H=x$ 是[全域准确的单步分类器](../Tests/Counterexamples/LearnedInitial.lean#L256)。补取 $V=x^2+(x+v)^2/2$，衰减率 $1/2$，在可行点[零控制与零松弛最优](../Tests/Counterexamples/LearnedInitial.lean#L241)。
+- **学习约束**　$H$ 具有相对阶 2，两级增益均为恒等函数。$\psi_1=x+v$，式 (5.21) 的[书式](../Tests/Counterexamples/LearnedInitial.lean#L141)与[递推式](../Tests/Counterexamples/LearnedInitial.lean#L134)均化为 $u\ge0$。零反馈全局 Lipschitz，在每个状态满足这条约束。但 $H(0)=1$，$\psi_1(0)=-1$。
+- **失效位置**　[实际解](../Tests/Counterexamples/LearnedInitial.lean#L76)为 $x(t)=(1-t)e^{-t}$、$v(t)=(t-2)e^{-t}$。点态问题在 $t=1$ 仍可行，之后无解。取步长 $1/4$，在 $t=5/4$ 已无解，尽管此时原始安全裕度 $b=(3-2t)e^{-t}>0$。
+
+对任意初态，零反馈给出 $x(t)=(x_0+t(x_0+v_0))e^{-t}$。若斜率 $x_0+v_0<0$，括号内终将变负。反向由完整高阶初值和逐时选控证明。Lean 验证了[所有给定全局解都保持点态可行的充要条件](../Tests/Counterexamples/LearnedInitial.lean#L300)为 $x_0\ge0$ 且 $x_0+v_0\ge0$。原 OCP 的重启可行性由反例 90 独立检验。
+
+<a id="labels-89"></a>
+
+## 反例 89 · 有限样本全对仍会误收两步不可行状态
+
+[一维系统](../Tests/Counterexamples/StateLabels.lean#L25)取 $\dot x=-2+u$，$0\le u\le1$，$b=x$，单位增益，步长 $1/4$。在 $D=[1/2,2]$ 上，每个初态都能以 $u=1$ 安全执行 $1/2$ 秒，[原 OCP 可行](../Tests/Counterexamples/StateLabels.lean#L70)。单步 QP 要求 $u\ge2-x$，故阈值为 1。在可行点，所有最优首控都取 $2-x$，[下一状态](../Tests/Counterexamples/StateLabels.lean#L157)为 $3x/4$，故[两步阈值](../Tests/Counterexamples/StateLabels.lean#L178)是 $4/3$。
+
+取 $H(x)=x-7/6$。在 $1$ 和 $3/2$ 两个训练点分别判负、判正，均正确。未采样的 $5/4$ 被严格接受，首步可行，下一状态却是 $15/16<1$，有[失败记录](../Tests/Counterexamples/StateLabels.lean#L205)且[不存在其他成功选解](../Tests/Counterexamples/StateLabels.lean#L215)。
+
+对[任意有限样本](../Tests/Counterexamples/StateLabels.lean#L233) $s\subseteq D$，都能找到一个在 $s$ 上完全正确、在 $D$ 内另有严格假阳性的仿射分类器。将阈值放在最大负样本与 $4/3$ 之间即可，构造中还加入 1 以处理没有负样本的情形。这否定了从拟合结果直接推出全域准确的推断，没有假设定理 5.1 的全域精度前提成立。
+
+固定两次决策时，该障碍在 $D$ 上[非规则](../Tests/Counterexamples/StateLabels.lean#L197)。改用 $[1/2,3/4]$ 则[全部失败且规则](../Tests/Counterexamples/StateLabels.lean#L256)。因此规则性必须注明比较域，推出全部成功还需要一次成功见证。
+
+<a id="ocp-90"></a>
+
+## 反例 90 · 真实 OCP 全域准确分类与固定时长重启失败
+
+[完整命题](../Tests/Counterexamples/FeasibilityOCP.lean#L473)按定义 5.2 的固定时长解释检验定理 5.1。对每个到达状态替换原 OCP 的初态，重新要求一秒可行。取
+
+$$
+\dot q=-q-e^v,\quad \dot v=u,\quad -2\le u\le0,\quad
+c=1-e^{-1},\quad b(q,v)=q+c e^v,\quad H(q,v)=q .
+$$
+
+**第一步，求出真实可行域。** 对任意允许的状态和输入，令 $W(t)=e^t q(t)+(e^t-1)e^{v(t)}$。有
+
+$$
+W'(t)=(e^t-1)e^{v(t)}u(t)\le0,\qquad
+e\, b(q(1),v(1))=W(1)\le W(0)=q_0 .
+$$
+
+[终点界](../Tests/Counterexamples/FeasibilityOCP.lean#L78)证明 $q_0\ge0$ 必要。若 $q_0\ge0$，用[零输入轨迹](../Tests/Counterexamples/FeasibilityOCP.lean#L116)可保持整个首段安全。这给出[固定时长 OCP 的精确可行域](../Tests/Counterexamples/FeasibilityOCP.lean#L138)。原安全输出取一阶增益 $s/c$ 时，式 (5.3) 硬行化为 $(1/c-1)q+c e^v u\ge0$，故[点态 QP 的可行域](../Tests/Counterexamples/FeasibilityOCP.lean#L202)也恰为 $\{q\ge0\}$。原安全输出的行在整个安全集上不保证有允许输入。
+
+**第二步，核验控制器。** 学习输出 $H$ 的[相对阶为二](../Tests/Counterexamples/FeasibilityOCP.lean#L258)，取 $\alpha_1(s)=2s,\ \alpha_2(s)=s$。第一层 $\psi_1=q-e^v$。末行 $-e^v(u+2)\ge0$ 和输入盒只允许[恒定输入 $u=-2$](../Tests/Counterexamples/FeasibilityOCP.lean#L314)。该反馈全局 Lipschitz，闭环[前向完备](../Tests/Counterexamples/FeasibilityOCP.lean#L398)，逐时满足式 (5.21)。
+
+**第三步，对照两个时域。** 从 $(1/2,0)$ 出发，$H(0)>0$ 但 $\psi_1(0)=-1/2$。有 $v(t)=-2t$、$q(t)=e^{-2t}-e^{-t}/2$。施加 $-2$ 后，[首个时域内原 OCP 的全部硬约束成立](../Tests/Counterexamples/FeasibilityOCP.lean#L442)，然而 $q(1)=e^{-2}-e^{-1}/2<0$，不能从此处再求得一秒可行轨迹。由此[否定所有可行初态都能保持可行](../Tests/Counterexamples/FeasibilityOCP.lean#L463)。没有要求 $-2$ 同时是原 QP 或原 OCP 的最优输入，也未假设它满足原 QP 的每一行。此处检验原文对满足学习约束的任意 Lipschitz 控制器的量词。
+
+**修正与必要性。** 任意初态的显式解满足 $e^t q(t)=q_0-e^{v_0}+e^{v_0-t}$。故沿该解一切时刻均能重启[当且仅当](../Tests/Counterexamples/FeasibilityOCP.lean#L408) $q_0\ge e^{v_0}$。正例 $(1,0)$ 位于这个非空高阶域的边界。[独立调用测试](../Tests/CertifiedRegion.lean#L18)另证所有从此域出发的给定全局解都保持在此域内。遗漏层在该模型中确有必要。
+
+<a id="joint-91"></a>
+
+## 反例 91 · 每个障碍的状态标签都精确，共同决策仍可能不存在
+
+取 $\dot x=-1+u,\ \dot y=-1-u$，$u\in[-1,1]$，两个安全输出和分类器分别取 $x,y$，均为单位增益一阶条件。[两条硬行](../Tests/Counterexamples/JointLabels.lean#L50)分别要求 $u\ge1-x$ 和 $u\le y-1$。[各自单步标签](../Tests/Counterexamples/JointLabels.lean#L61)在全平面上分别等价于 $x\ge0$ 和 $y\ge0$。在第一象限内，[联合可行当且仅当](../Tests/Counterexamples/JointLabels.lean#L78) $x+y\ge2$。
+
+在[原点](../Tests/Counterexamples/JointLabels.lean#L99)两个分类器都接受，但必须分别取 $1$ 和 $-1$，没有共同输入。在[点 $(1,1)$](../Tests/Counterexamples/JointLabels.lean#L111)则可以取零。该例检验从逐项判定到联合判定的缺口，不满足定理要求的共同控制器前提，不能据此否定补充该前提的版本。
 
 ## 更新规则
 
