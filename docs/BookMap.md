@@ -264,6 +264,8 @@
 - [x] 式 (5.22) 与 §5.2.4–5.2.5。[共同输入与最优代价](Chapter5Coverage.md#augmented)、[图 5.5 与停止条件](Chapter5Coverage.md#training)、[实际 QP 回放](Chapter5Coverage.md#feedback-replay)、[有限覆盖](Chapter5Coverage.md#generalization)及[同类障碍迁移](Chapter5Coverage.md#translation)。LEARN-070–105、[反例 92–96](Assumptions.md#augmented-92)及[下游调用](../integration/Downstream/IntegralDemo/AugmentedQP.lean#L30)。学习器与抽样要求单列，无条件单调改进和全域泛化均未成立。
 - [x] §5.2.6。[双圆盘与非规则性](Chapter5Coverage.md#composite)、[60 步边界](Chapter5Coverage.md#sixty)、[局部陷阱与安全绕行](Chapter5Coverage.md#trap)、[学习约束的保守性](Chapter5Coverage.md#learned-robot)和[图 5.6–5.8、表 5.3](Chapter5Coverage.md#table53)。[LEARN-106–116](TheoremIndex.md#learn-106)、[反例 97–101](Assumptions.md#horizon-97)及[下游调用](../integration/Downstream/IntegralDemo/Horizon.lean)。已验证具体最优保持轨迹和补充条件，未复现原书训练。
 
+[第 5 章只读审查与整改](Chapter5Remediation.md)独立于上列四项计数。P1-01 核验[同一初态与多个最优选解](Chapter5Coverage.md#replay-choice)，对应 LEARN-117–130、[反例 102](Assumptions.md#choice-102)及[下游调用](../integration/Downstream/IntegralDemo/ReplayChoice.lean#L46)。 P1-02 核验[规则障碍的单步判定](Chapter5Coverage.md#regular-depth)，对应 LEARN-131–138、[反例 103](Assumptions.md#depth-103)及[下游两种可靠情形](LibraryUsage.md#regular-depth)。P1-03 核验[按调用与按样本的失败率](Chapter5Coverage.md#stopping-rate)，对应 LEARN-139–154、[反例 104](Assumptions.md#rate-104)及[独立下游](LibraryUsage.md#stopping-rate)。P1-04 核验[式 (5.22) 的增广最优保持](Chapter5Coverage.md#augmented-hold)，对应 LEARN-155–163、[反例 105](Assumptions.md#hold-105)及[独立下游](LibraryUsage.md#augmented-hold)。[P1 联合验收](Chapter5Remediation.md#joint-p1)已完成，整改进度 **4/17**。
+
 <a id="step-10"></a>
 
 ### 10 · 自适应控制障碍函数 AdaCBF · 第 6 章

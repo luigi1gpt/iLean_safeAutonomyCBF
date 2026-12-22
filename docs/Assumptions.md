@@ -1,6 +1,6 @@
 # 数学假设与反例清单
 
-[双圆盘机器人](Chapter5Coverage.md#composite) · [97 有限窗口](#horizon-97) · [98 相对阶](#tangent-98) · [99 投影](#projection-99) · [100 局部陷阱](#stationary-100) · [101 学习行](#conservative-101)
+[双圆盘机器人](Chapter5Coverage.md#composite) · [97 有限窗口](#horizon-97) · [98 相对阶](#tangent-98) · [99 投影](#projection-99) · [100 局部陷阱](#stationary-100) · [101 学习行](#conservative-101) · [102 选解与记录](#choice-102) · [103 规则障碍与单步误收](#depth-103) · [104 首停与全批失败](#rate-104) · [105 增广最优保持](#hold-105)
 
 [式 (5.22) 与反馈训练](Chapter5Coverage.md#augmented) · [92 共同输入冲突](#augmented-92) · [93 精度下降](#accuracy-93) · [94 筛选与停止](#stopping-94) · [95 域外误判](#distant-95) · [96 平移失效](#transfer-96)
 
@@ -3286,6 +3286,94 @@ $$
 - $k=1/10$ 时，加入反例 100 的静止点后[三个标签都正确，最优回放仍静止](../Tests/Counterexamples/RobotLearning.lean#L88)。
 
 **适用范围。** 这些分数用于检验推论。代价比较固定同一时刻、状态和目标函数，只涉及当次 QP。保留整条原轨迹的[充要条件](TheoremIndex.md#learn-110)是沿原轨迹逐步检查同一输入满足学习行。轨迹变长、能耗上升或某次 SVM 训练的表现还需各自的证据。
+
+<a id="choice-102"></a>
+
+## 反例 102 · 同一初态、同一代价和时钟，不同最优回放产生相反标签
+
+**问题。** 第 5 章初审 P1-01 检验一个额外推断。若某条最优回放遇到无解点，能否排除同一初态的所有正路径？[原有互斥定理](TheoremIndex.md#learn-047)只比较同一条试验。
+
+**模型。** 沿用反例 89 的标量动力学，令 $x'=-2+a$，增加不影响状态的输入 $w$。取 $1≤w≤2$，$0≤a≤1$，初态 $5/4$，步长 $1/4$，$b=x$，单位增益，$V=x^2$，衰减率 $1/2$。在 [Online 实例](../Tests/Counterexamples/ReplayAmbiguity.lean#L25) 中使用 Lean 的实数对最大范数，代价为 $\max(w^2,a^2)+δ^2$。由于 $w≥1≥a≥0$，在输入盒内代价恒为 $w^2+δ^2$。该例利用通用径向代价在最优集合上的平坦方向，不能推广到严格凸目标下的凸 QP。
+
+硬行为 $-2+x+a≥0$，[存在允许输入恰需](../Tests/Counterexamples/ReplayAmbiguity.lean#L57) $x≥1$。起点允许 $3/4≤a≤1$，此时零松弛已满足软行。达到代价下界 1 当且仅当 $w=1$ 且 $δ=0$，得到[完整最优集合](../Tests/Counterexamples/ReplayAmbiguity.lean#L103)。保持后 $x_1=5/4+(-2+a)/4$，在这个最优集合中[第二次可行恰需 a=1](../Tests/Counterexamples/ReplayAmbiguity.lean#L150)。
+
+| 首控 $(w,a)$ | 第一段末态 | 第二次最大硬行余量 | 深度 2 的符号与调用数 | 显式查询深度 3 |
+| --- | ---: | ---: | --- | --- |
+| $(1,3/4)$ | $15/16$ | $-1/16$ | 负，2 次 | 负，2 次 |
+| $(1,1)$ | $1$ | $0$ | 正，2 次 | 再用同一最优输入到 $3/4$，负，3 次 |
+
+[两种记录与正路径](../Tests/Counterexamples/ReplayAmbiguity.lean#L174)同时存在。[同批两个标识](../Tests/Counterexamples/ReplayAmbiguity.lean#L205)甚至可以记录同一状态的相反符号。[深度 3 的两条负记录](../Tests/Counterexamples/ReplayAmbiguity.lean#L233)显示相同符号也不能确定调用数。这里显式改变查询深度，实例的在线步数仍为 2。
+
+**修正与边界。** 可保留存在正路径的语义，或预先指定所有样本共用的最优选解规则。[不同固定规则](../Tests/ReplayChoice.lean#L48)各自产生唯一但相反的判定。在可达前缀上证明最优物理输入唯一，即可从一条负记录排除所有正路径。反过来，若要从不存在正路径推出一定有负记录，还应保证[判定存在](Chapter5Coverage.md#replay-choice)。控制分量唯一已足够，即使[零罚权下松弛量不唯一](../Tests/ReplayChoice.lean#L95)。
+
+**没有记录的两种情形。** 首例复用反例 49，点问题总有最优决策，但常输入解无法覆盖首段至 $π/2$ 的闭端点。次例有全部常输入解，取严格递增但不连续的 $C(d)=d+\mathbf{1}_{d≥1}$，首个点问题可行却取不到极小值。二者都在深度 1 判正，在任何大于 1 的深度[不产生任一符号](../Tests/ReplayMissing.lean#L61)的[有效记录](../Tests/ReplayMissing.lean#L178)。它们是本项边界测试，不另设编号。
+
+<a id="depth-103"></a>
+
+## 反例 103 · 规则障碍允许一次采样，整个子域却都被误收
+
+**来源与命题。** 第 5 章初审 P1-02（报告第 10 页），涉及定义 5.1 与 §5.2.3。反驳的推断是“在物理可行的非空域上，若完整判定不随初态改变，则查一次就与查完整窗口等价”。[反例 89](../Tests/Counterexamples/StateLabels.lean#L215)研究有限样本拟合，本项仅收窄其比较域，不需要分类器。[反例 102](#choice-102)涉及选解差异，本项对所有首步最优解都成立。
+
+**参数。** 取[同一系统](../Tests/Counterexamples/StateLabels.lean#L25) $\dot x=-2+u$，$0\le u\le1$，障碍输出 $b=x$，单位线性增益。取 $V=x^2$，衰减率 $1/2$，代价 $u^2+\delta^2$。采样周期 $1/4$ 秒，$N=2$，[比较域](../Tests/Counterexamples/RegularDepth.lean#L23) $D=[1,5/4]$。
+
+1. **物理可行。** 取常输入 $u=1$，轨迹 $x(t)=x-t$ 在半秒内始终非负。[逐点 OCP 见证](../Tests/Counterexamples/RegularDepth.lean#L31)覆盖两个端点。
+2. **首步通过。** 硬约束为 $-2+x+u\ge0$。域内每点都满足 $x\ge1$，故 $u=2-x$ 在输入盒内，$\delta=0$ 已满足软行。这对决策[达到最优](../Tests/Counterexamples/StateLabels.lean#L114)。任意最优输入也必须取到该下界，否则平方代价严格更大。
+3. **第二次必败。** [任一最优保持](../Tests/Counterexamples/StateLabels.lean#L157)到达 $x_1=3x/4$。此时即使取最大输入 $1$，硬行的[最大余量](../Tests/Counterexamples/RegularDepth.lean#L43)也只有
+   $$\max_{0\le u\le1}(-2+x_1+u)=3x/4-1\le -1/16<0.$$
+   因而[所有最优保持首段](../Tests/Counterexamples/RegularDepth.lean#L55)都到达不可行点。[同一条试验](../Tests/Counterexamples/RegularDepth.lean#L62)给出[两种记录](../Tests/Counterexamples/RegularDepth.lean#L70)，分别为 $(+1,1)$ 与 $(-1,2)$，二元组按符号、调用次数排列。
+4. **规则性与误判。** 两次判定在域内恒假，因此[规则性](../Tests/Counterexamples/RegularDepth.lean#L77)成立，[允许一次采样](../Tests/Counterexamples/RegularDepth.lean#L81)。然而一次判定恒真。[全域假阳性](../Tests/Counterexamples/RegularDepth.lean#L85)给出[单步不可靠](../Tests/Counterexamples/RegularDepth.lean#L92)的独立证明。该现象无需假设求解器出错、取优失败或回放无法延拓。
+
+**修正。** 对同一孤立障碍与规则域，另证至少一个完整正见证，或全域首步均失败。两者的析取就是[充要条件](TheoremIndex.md#learn-135)。原比较域 $[1/2,2]$ 内[精确误收区间](../Tests/RegularDepth.lean#L73)为 $[1,4/3)$，首先满足一步阈值的 $1$ 被误收，两步阈值 $4/3$ 已通过。见[三组区间对照](Chapter5Coverage.md#regular-depth)。
+
+<a id="rate-104"></a>
+
+## 反例 104 · 反馈训练首轮达到停止阈值，保留样本仍全部失败
+
+**所检验的推断。** 图 5.5 按原书不可行率 $r$ 严格达标，能否保证同一阈值下的保留样本失败率 $f$ 也达标，并能取得一个已训练模型？两条推断均可失败。本项沿用[反例 97 的加强版](../Tests/Counterexamples/RobotDeadline.lean#L143)的实际双圆盘 QP，独立检验统计分母与首停语义。原书以每次求解计数的定义保持不变。
+
+**真实回放。** 固定双圆盘、两条障碍行、输入盒、目标函数、增益和 $0.1$ 秒采样周期。初始航向沿横轴、速度为 $1.5$。两个起点均通过[物理安全](../Tests/Counterexamples/RobotStopping.lean#L32)和[高阶初筛](../Tests/Counterexamples/RobotStopping.lean#L40)。调用序号从 1 开始，首个 QP 在 $t=0$ 求解。
+
+1. 取 $x_0=3.9$。60 个最优保持段到达安全终点。第 61 次调用在 $t=6$ 失败，给出[真实负记录](../Tests/Counterexamples/RobotStopping.lean#L58)。
+2. 原轨迹的首个最优保持段使用零输入，终点为 $3.9+1.5\times0.1=4.05$，速度不变。[首段终点](../Tests/Counterexamples/RobotStopping.lean#L45)作为新初态。由[可行集不变](../Tests/Counterexamples/RobotStopping.lean#L63)与[代价不变](../Tests/Counterexamples/RobotStopping.lean#L74)得到[最优性随时间平移保持](../Tests/Counterexamples/RobotStopping.lean#L84)，[删去首段](../Tests/Counterexamples/RobotStopping.lean#L119)可得到 59 个最优保持段。反过来，任一这样的回放均可拼回首段，故[末状态唯一](../Tests/Counterexamples/RobotStopping.lean#L166)。
+3. 新轨迹在 $[0,5.9]$ 上[连续安全](../Tests/Counterexamples/RobotStopping.lean#L175)。在共同终点，原问题中 `j = false` 对应的障碍行在输入盒上的[最大余量](../Tests/Counterexamples/RobotDeadline.lean#L121)为 $-0.02519894246828125$。因此新轨迹[第 60 次首次失败](../Tests/Counterexamples/RobotStopping.lean#L186)，[任意正深度判定通过当且仅当深度不超过 59](../Tests/Counterexamples/RobotStopping.lean#L189)。无解发生在决策点，没有据此推断已经碰撞。
+
+**首轮停止。** 在[通用协议](../Tests/Counterexamples/StoppingRate.lean#L28)中同时检查两个圆盘。每次联合 QP 求解计一次。取项目检验阈值 $\varepsilon=\delta=1/50$，首轮模型为空。两个算例各抽一个样本，无退样，均有[完整计数](../Tests/Counterexamples/StoppingRate.lean#L104)。
+
+| 起点 | 深度 $H$ | 保留 $N$ | 失败 $F$ | 调用 $Q$ | 原书比例 $r$ | 样本率 $f$ | 原规则 | 按 $\delta/H$ |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [3.9](../Tests/Counterexamples/StoppingRate.lean#L110) | 61 | 1 | 1 | 61 | $1/61$ | 100% | 首停 | 不停 |
+| [4.05](../Tests/Counterexamples/StoppingRate.lean#L113) | 60 | 1 | 1 | 60 | $1/60$ | 100% | 首停 | 不停 |
+
+两批均有 $f=Hr=1$，达到未截断上界。[首停证据](../Tests/Counterexamples/StoppingRate.lean#L47)同时包含合法回放、严格停止、样本目标失败以及 `Run ... 0`。首轮已停止，无需分割数据或重新训练，当前模型仍为 `none`。这与[反例 94](#stopping-94)中由筛选排除失败样本的机制不同。
+
+**批次大小。** [重复组证明](../Tests/Counterexamples/StoppingRate.lean#L64)允许任意非空有限编号集。每个编号重复同一个合法起点，$F=N$、$Q=HN$。只要有深度 $H>50$ 的末次失败记录，便可得到 $r=1/H<1/50$ 且 $f=1$。没有假设重复状态的抽样概率，也没有断言不同初态全部失败。
+
+**修正。** 预先固定深度时，可要求 $r<\delta/H$。已有当批计数时，可精确检查 $r<\delta N/Q$。要求训练模型的调用还须验证首停前至少更新一次。见[证明与条件](Chapter5Coverage.md#stopping-rate)、[模型存在性](TheoremIndex.md#learn-153)及[独立下游](LibraryUsage.md#stopping-rate)。
+
+<a id="hold-105"></a>
+
+## 反例 105 · 当前增广 QP 有唯一最优解，保持后越界且后继不可行
+
+**对应问题。** 第 5 章审查报告第 12 页，P1-04。式 (5.22) 在采样点上优化。即使初态通过物理与学习两类筛选，且学习核心的每个状态都有共同输入，当前最优输入也未必能安全保持一个采样周期。本例检验从静态点值到实际执行的推论。[LEARN-081](TheoremIndex.md#learn-081) 要求学习行在沿解的整个保持段上成立，此处该假设失效。
+
+**构造。** [一阶积分器](../Tests/Counterexamples/AugmentedHold.lean#L26)满足 $\dot x=u$，$-1\le u\le 1$，物理和学习障碍均为 $x$，增益均为 $25x$。学习核心为 $x\ge 0$，其中 $u=0$ 是[静态共同见证](../Tests/Counterexamples/AugmentedHold.lean#L134)。取 $V(x)=12.5x^2$，衰减率 100，松弛罚权 1。两行残差在本例相同。代入[增广约束](../Tests/Counterexamples/AugmentedHold.lean#L174)和[代价](../Tests/Counterexamples/AugmentedHold.lean#L186)得
+
+$$
+\min_{u,\delta} u^2+\delta^2,\qquad
+-1\le u\le 1,\quad u+25x\ge 0,\quad \delta\ge 25xu+1250x^2.
+$$
+
+**最优与执行。** $x_0=0.04$ 时 $\delta\ge u+2\ge 1$。故目标至少为 $u^2+(u+2)^2=2+2(u+1)^2$，仅在 $(-1,1)$ 取到 2。Lean 先证明[一般目标差界](../Tests/Counterexamples/AugmentedHold.lean#L195)，再验证[起点唯一最优与双重筛选](../Tests/Counterexamples/AugmentedHold.lean#L242)。[每条最优单段执行](../Tests/Counterexamples/AugmentedHold.lean#L260)均有 $x(t)=0.04-t$。保持 $u=-1$ 后，[两行残差](../Tests/Counterexamples/AugmentedHold.lean#L272)均为 $-25t$，在任意正时刻严格为负。
+
+| 检验对象 | 对任意 $\Delta>0$ 的精确结果 |
+| --- | --- |
+| [物理安全](../Tests/Counterexamples/AugmentedHold.lean#L284)与[核心隶属](../Tests/Counterexamples/AugmentedHold.lean#L292) | 整段成立当且仅当 $\Delta\le 0.04$。 |
+| [重新选取输入](../Tests/Counterexamples/AugmentedHold.lean#L303) | 在终点两行的最大值均为 $2-25\Delta$，由 $u=1$ 同时达到。 |
+| [后继增广 QP](../Tests/Counterexamples/AugmentedHold.lean#L296) | 可行当且仅当 $\Delta\le 0.08$，松弛变量只放松 CLF 行。 |
+| [边界 0.04](../Tests/Counterexamples/AugmentedHold.lean#L317) 与 [0.08](../Tests/Counterexamples/AugmentedHold.lean#L324) | 前者刚好触及安全边界，后者状态为 $-0.04$，仍能重新选取输入使硬行取等。 |
+| [周期 0.1](../Tests/Counterexamples/AugmentedHold.lean#L340) | 终点 $x=-0.06$，即使重新选取输入两行也至多为 $-0.5$。[所有最优执行](../Tests/Counterexamples/AugmentedHold.lean#L353)均在第二次求解失败。[深度 1 和 2 的记录](../Tests/Counterexamples/AugmentedHold.lean#L360)分别为 $(+1,1)$ 和 $(-1,2)$。 |
+
+**适用边界。** 在 $0.04<\Delta\le 0.08$ 时，后继可行与已经越界同时发生。在 $0<\Delta\le 0.04$ 时，[短段安全且后继可行](../Tests/Counterexamples/AugmentedHold.lean#L371)，然而[保持裕量不存在](../Tests/Counterexamples/AugmentedHold.lean#L383)，[任何包含起点的域](../Tests/Counterexamples/AugmentedHold.lean#L392)均无法满足本项目的局部延拓条件。因此[双重裕量方案](Chapter5Coverage.md#augmented-hold)是充分条件，可能排除实际安全的保持段。本例没有否定原书式 (5.22) 的静态定义。
 
 ## 更新规则
 
