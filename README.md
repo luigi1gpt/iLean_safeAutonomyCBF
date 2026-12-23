@@ -12,9 +12,16 @@
 
 <a id="chapter5-learning"></a>
 
-## 当前进度 · 第 5 章 P2-01 至 P2-03 联合验收
+## 当前进度 · 第 5 章 P2-06 多行物理可行域与固定时域重启
 
-以 [v0.4.0](docs/Release.md#v0-4-0) 为稳定基线。[第 5 章只读审查报告](docs/第5章_机器学习与可行性理论库只读审查报告_7fd4b10.pdf)已随 [PR #44](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/pull/44) 合并，[6fa3d86 的主分支验证](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/51101047843)通过。原书清单 **4/4** 与[审查整改 **7/17**](docs/Chapter5Remediation.md) 分别计数。[P1 已完成 **4/4**](docs/Chapter5Remediation.md#joint-p1)，涵盖回放选解、判定深度、停止指标和采样执行。P2 以 [e739762](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/e7397622b4c5c5c3e8741757ced20edd630e1629) 为基线，已完成 [3/10](docs/Chapter5Remediation.md#joint-p2-01-03)。开发版共 **140 个专题模块、795 条公开定理与引理、108 个编号反例**。
+以 [v0.4.0](docs/Release.md#v0-4-0) 为稳定基线。[第 5 章只读审查报告](docs/第5章_机器学习与可行性理论库只读审查报告_7fd4b10.pdf)已随 [PR #44](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/pull/44) 合并，[6fa3d86 的主分支验证](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/51101047843)通过。原书清单 **4/4** 与[审查整改 **10/17**](docs/Chapter5Remediation.md) 分别计数。[P1 已完成 **4/4**](docs/Chapter5Remediation.md#joint-p1)，涵盖回放选解、判定深度、停止指标和采样执行。[前三项 P2](docs/Chapter5Remediation.md#joint-p2-01-03)已合并至 [0a3598e](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/0a3598e701766fe1b2ad2b396fd16a64ec6c91a8)。在此基线上完成 [P2-04](docs/Chapter5Remediation.md#p2-04)、[P2-05](docs/Chapter5Remediation.md#p2-05) 和 [P2-06](docs/Chapter5Remediation.md#p2-06)，见[三项联合验收](docs/Chapter5Remediation.md#joint-p2-04-06)。P2 进度 **6/10**。开发版共 **147 个专题模块、827 条公开定理与引理、111 个编号反例**。
+
+- **多条约束能否同时满足？**　[多行物理计划](docs/Chapter5Coverage.md#joint-restarts)要求同一条轨迹和同一个输入满足全部约束。[反例 111](docs/Assumptions.md#joint-111) 给出精确阈值。从 $(1/2,1/2)$ 出发，半秒安全计划存在，但对每条这样的计划，任意正时刻都无法重新规划完整半秒。
+- **哪些轨迹可以持续重启？**　[双圆盘制动轨迹](Tests/RobotRows.lean#L119)在任一非负时刻都能从当前状态重新规划六秒，同时满足两盘及速度上下界。[独立下游](docs/LibraryUsage.md#joint-restarts)则对二阶系统的整个非负象限证明逐时重启。
+- **连续分数能精确识别可行域吗？**　在伪度量空间上取恒等特征，以 $H\ge0$ 为接受条件，[充要条件](docs/Chapter5Coverage.md#continuous-labels)是可行域在比较域内相对闭。[反例 110](docs/Assumptions.md#half-open-110) 的一秒可行域为 $[0,1)$。全域连续分数若接受全部可行点，就会误收 $1$。
+- **缩小接受域能保证执行吗？**　光滑分数 $x(a-x)$ 接受 $[0,a]$，其中 $0<a<1$。所有接受点都有计划，但上界处没有输入能满足一阶保持条件。[下游示例](docs/LibraryUsage.md#continuous-labels)还说明了更换特征对连续分类的影响。
+- **每个可行起点都有解吗？**　[反例 109](docs/Assumptions.md#escape-109)中，输入 1 能保持任意非负初态。换成零反馈后没有全局解，沿所有全局解的条件却自动成立。[域内存在判据](docs/TheoremIndex.md#feas-120)明确了这项额外要求。
+- **二阶情形如何得到可重启的轨迹？**　[独立下游](docs/LibraryUsage.md#global-restarts)从任意 $q_0\ge0$ 和 $v_0\in\mathbb R$ 出发，直接调用定理 5.1，得到每个未来时刻的新计划。也可[拼接局部解段](docs/Chapter5Coverage.md#global-restarts)，拼接步长不必等于计划时长。
 
 - **参数合法仍可能缺少高阶导数**　[反例 108](docs/Assumptions.md#power-108)中，三阶系统通过初值检查且有安全的最优回放。首层指数 $3/2$ 使第二层在起点无有限右导数。改用线性增益后，[同一系统通过正则性检查](Tests/PowerChain.lean#L167)。
 - **怎样把末行解释为真实导数**　按剩余求导次数检查每层增益，并单独核对低阶输入项。[补充条件与机器人算例](docs/Chapter5Coverage.md#power-regularity) · [下游复用](docs/LibraryUsage.md#power-regularity) · [定理索引](docs/TheoremIndex.md#learn-200)
@@ -217,7 +224,7 @@ rev = "v0.4.0"
 
 ## 形式化路线
 
-全书路线已完成前 **10 / 15** 项。[第 2 章](docs/Chapter2Coverage.md#decisions)已验收 **19 / 19**，[第 3 章](docs/Chapter3Coverage.md#decisions)已验收 **7 / 7**，[第 4 章](docs/Chapter4Coverage.md)已验收 **3 / 3**，[第 5 章](docs/Chapter5Coverage.md)已完成 **4 / 4**。全书路线和审查整改分别计数，[第 4 章整改](docs/Chapter4Remediation.md)为 **15 / 15**，[第 5 章整改](docs/Chapter5Remediation.md)为 **7 / 17**。
+全书路线已完成前 **10 / 15** 项。[第 2 章](docs/Chapter2Coverage.md#decisions)已验收 **19 / 19**，[第 3 章](docs/Chapter3Coverage.md#decisions)已验收 **7 / 7**，[第 4 章](docs/Chapter4Coverage.md)已验收 **3 / 3**，[第 5 章](docs/Chapter5Coverage.md)已完成 **4 / 4**。全书路线和审查整改分别计数，[第 4 章整改](docs/Chapter4Remediation.md)为 **15 / 15**，[第 5 章整改](docs/Chapter5Remediation.md)为 **10 / 17**。
 
 <details>
 <summary>展开全书路线。表内“下一步”指首个未完成的理论主题。开发版已覆盖至第 5.2.6 节，下一项尚未启动。</summary>
@@ -278,12 +285,12 @@ rev = "v0.4.0"
 
 [完整架构设计方案](docs/Architecture.md)说明模块依赖和七阶段路线。`v0.4.0` 主库收录 116 个专题模块、579 条公开定理与引理，测试累计覆盖 81 个编号反例。式 (2.20) 的有限时域安全性与[采样执行](docs/Architecture.md#sampled)共用[任意起点的区间安全判据](docs/TheoremIndex.md#cbf-006)。式 (2.21) 的逐点最优性、[连续反馈下的跟踪](docs/Architecture.md#relaxed)和保持期间的安全性各有独立条件。
 
-使用 `import ILeanSafeAutonomyCBF` 即可访问主库的全部公开声明，命名空间为 `SafeAutonomyCBF`。开发版[总入口](ILeanSafeAutonomyCBF.lean)直接公开导入以下 63 个模块，传递覆盖[全部 140 个专题模块](docs/Architecture.md#modules)。`Learning.Replay` 导出第 5.1 节的五个模块。`Learning.Generalization` 提供有限覆盖与平移复用。`Learning.RegularDepth` 提供单步可靠性判据，经 `Learning.ReplayChoice` 导出选解和标签判据，经 `Learning.Horizon` 导出完整窗口和进展判据，经 `Learning.FeedbackReplay` 导出增广 QP、反馈训练和分类区域。`Learning.StoppingRate` 导出失败率换算、统计报告与停止判据。`Learning.AugmentedHold` 导出增广最优保持的安全证书与存在性定理。`Learning.ScoreDerivative` 和 `Learning.TransverseEvent` 给出网格与连续首触评分的可微条件。`Learning.ReplayDiagnosis` 和 `Learning.SearchPriority` 给出回放诊断和严格运行规则。`Learning.PowerSmooth`、`Learning.PowerChain` 和 `Learning.RowDerivative` 给出幂次判据、逐层正则性和沿解的真实变化率。
+使用 `import ILeanSafeAutonomyCBF` 即可访问主库的全部公开声明，命名空间为 `SafeAutonomyCBF`。开发版[总入口](ILeanSafeAutonomyCBF.lean)直接公开导入以下 67 个模块，传递覆盖[全部 147 个专题模块](docs/Architecture.md#modules)。`Learning.Replay` 导出第 5.1 节的五个模块。`Learning.Generalization` 提供有限覆盖与平移复用。`Learning.RegularDepth` 提供单步可靠性判据，经 `Learning.ReplayChoice` 导出选解和标签判据，经 `Learning.Horizon` 导出完整窗口和进展判据，经 `Learning.FeedbackReplay` 导出增广 QP、反馈训练和分类区域。`Learning.StoppingRate` 导出失败率换算、统计报告与停止判据。`Learning.AugmentedHold` 导出增广最优保持的安全证书与存在性定理。`Learning.ScoreDerivative` 和 `Learning.TransverseEvent` 给出网格与连续首触评分的可微条件。`Learning.ReplayDiagnosis` 和 `Learning.SearchPriority` 给出回放诊断和严格运行规则。`Learning.PowerSmooth`、`Learning.PowerChain` 和 `Learning.RowDerivative` 给出幂次判据、逐层正则性和沿解的真实变化率。`Learning.GlobalRestarts` 提供可行初态上的解存在判据和两条全局重启定理。`Learning.ContinuousLabels` 给出连续精确分类的充要条件，`Learning.ClosedRegion` 从正则性证书推出接受域的闭性。`Feasibility.RowBridge` 导出多行物理计划、标量编码和固定时域重启接口。
 
 `v0.4.0` 比 `v0.3.0` 多 19 个直接导入，分别是 `CBF.Restricted`、`Constraints.SymmetricBox`、`Feasibility.CandidateDomain`、`Feasibility.Comparison`、`Feasibility.FiniteHorizon`、`Feasibility.LowerBound`、`Feasibility.Positive`、`Feasibility.SecondOrder`、`OptimalControl.CostShift`、`OptimalControl.SquaredEffort`、`Optimization.RelaxedInterval`、`SampledData.StoppingMargin`、`SampledData.TrackingError`、`Synthesis.DirectResidual`、`Synthesis.FeasibilityQP`、`Synthesis.HeldEndpoint`、`Synthesis.HeldFeasibility`、`Synthesis.HighOrderFeasibility` 和 `Synthesis.HOCBFMargin`。
 
 <details>
-<summary>展开开发版 63 个模块的导入语句</summary>
+<summary>展开开发版 67 个模块的导入语句</summary>
 
 ```lean
 import ILeanSafeAutonomyCBF.CBF.ForwardInvariance
@@ -300,6 +307,7 @@ import ILeanSafeAutonomyCBF.Feasibility.Comparison
 import ILeanSafeAutonomyCBF.Feasibility.FiniteHorizon
 import ILeanSafeAutonomyCBF.Feasibility.LowerBound
 import ILeanSafeAutonomyCBF.Feasibility.Positive
+import ILeanSafeAutonomyCBF.Feasibility.RowBridge
 import ILeanSafeAutonomyCBF.Feasibility.SecondOrder
 import ILeanSafeAutonomyCBF.HOCBF.AlongSolution
 import ILeanSafeAutonomyCBF.HOCBF.AuxiliaryBoundedness
@@ -316,7 +324,10 @@ import ILeanSafeAutonomyCBF.Invariance.Intersection
 import ILeanSafeAutonomyCBF.Invariance.Nagumo
 import ILeanSafeAutonomyCBF.Invariance.SafeExistence
 import ILeanSafeAutonomyCBF.Learning.AugmentedHold
+import ILeanSafeAutonomyCBF.Learning.ClosedRegion
+import ILeanSafeAutonomyCBF.Learning.ContinuousLabels
 import ILeanSafeAutonomyCBF.Learning.Generalization
+import ILeanSafeAutonomyCBF.Learning.GlobalRestarts
 import ILeanSafeAutonomyCBF.Learning.PowerChain
 import ILeanSafeAutonomyCBF.Learning.PowerSmooth
 import ILeanSafeAutonomyCBF.Learning.Replay

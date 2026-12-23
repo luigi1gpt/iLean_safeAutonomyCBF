@@ -794,3 +794,35 @@ v0.5.0-dev	LEARN-213	add	SafeAutonomyCBF.Learning.Online.Solves.hasDerivWithinAt
 v0.5.0-dev	LEARN-214	add	SafeAutonomyCBF.Learning.StateClassifier.Regular.order_pos	9463553067431536265	分类器正则性要求正阶
 v0.5.0-dev	LEARN-215	add	SafeAutonomyCBF.Learning.StateClassifier.not_mem_core_of_zero	1437907971646014445	零阶排除初始核心
 v0.5.0-dev	LEARN-216	add	SafeAutonomyCBF.Learning.StateClassifier.Regular.mem_inputs_iff_rate	7141629469488174802	式 (5.21) 的真实变化率判据
+v0.5.0-dev	DYN-025	add	SafeAutonomyCBF.exists_solutionFrom_of_uniform_step	4085121153653369998	保留状态和逐时条件的统一步长拼接
+v0.5.0-dev	DYN-026	add	SafeAutonomyCBF.IsForwardComplete.onSet	4204817350883682431	从全空间前向完备限制到起点集合
+v0.5.0-dev	FEAS-120	add	SafeAutonomyCBF.IsFeasibilityForwardInvariant.exists_feasible_iff	8385005638044663475	可行域内实际运行的存在判据
+v0.5.0-dev	FEAS-121	add	SafeAutonomyCBF.OCP.exists_restarts_iff	14177864314761787276	全局闭环解与逐时新计划的存在判据
+v0.5.0-dev	LEARN-217	add	SafeAutonomyCBF.Learning.StateClassifier.Regular.core_eq_of_exact	15666044517175191043	精确分类与高阶初值确定核心集
+v0.5.0-dev	LEARN-218	add	SafeAutonomyCBF.Learning.StateClassifier.Regular.exists_restarts_of_exact	11410904623924014148	定理 5.1 的全局执行与重启见证
+v0.5.0-dev	LEARN-219	add	SafeAutonomyCBF.Learning.StateClassifier.Regular.exists_restarts_of_uniform_step	1545476491601584638	由局部学习行构造全局可重启轨迹
+v0.5.0-dev	LEARN-220	add	SafeAutonomyCBF.Learning.FitsStates.isClosed_on	6975531076876264670	分数复合连续蕴含正类相对闭
+v0.5.0-dev	LEARN-221	add	SafeAutonomyCBF.Learning.FitsStates.isClosed	16470529143382068394	全域连续复合要求目标闭
+v0.5.0-dev	LEARN-222	add	SafeAutonomyCBF.Learning.FitsStates.of_mem_featureClosure	14452710681757436700	正类特征的极限约束
+v0.5.0-dev	LEARN-223	add	SafeAutonomyCBF.Learning.lipschitz_distanceScore	6640660697196255397	负距离分数的 Lipschitz 界
+v0.5.0-dev	LEARN-224	add	SafeAutonomyCBF.Learning.distanceScore_nonneg_iff	4964705964055756809	负距离分数精确接受闭包
+v0.5.0-dev	LEARN-225	add	SafeAutonomyCBF.Learning.exists_lipschitz_fitsStates_iff	7162579880439562492	特征分数可由单位 Lipschitz 函数实现的充要条件
+v0.5.0-dev	LEARN-226	add	SafeAutonomyCBF.Learning.exists_continuous_fitsStates_iff	7273680236894880341	任意特征下连续精确分类的充要条件
+v0.5.0-dev	LEARN-227	add	SafeAutonomyCBF.Learning.exists_continuous_fitsStates_id_iff	1887923834604650451	恒等特征下连续精确分类与闭性等价
+v0.5.0-dev	LEARN-228	add	SafeAutonomyCBF.Learning.exists_continuous_fitsStates_id_on_iff	13146130633879416435	受限比较域上连续精确分类与相对闭性等价
+v0.5.0-dev	LEARN-229	add	SafeAutonomyCBF.Learning.StateClassifier.isClosed_accepted	5608789609676456737	连续分数的联合接受集闭
+v0.5.0-dev	LEARN-230	add	SafeAutonomyCBF.Learning.StateClassifier.Regular.differentiable_score	12418112588684448702	正则分类器的状态分数可微
+v0.5.0-dev	LEARN-231	add	SafeAutonomyCBF.Learning.StateClassifier.Regular.isClosed_of_exact	9816204970375536983	定理 5.1 中正则且精确的分类器要求目标闭
+v0.5.0-dev	OCP-035	add	SafeAutonomyCBF.OCP.conjunction_nonneg_iff	16727068199132055471	有限族物理约束的等价标量编码
+v0.5.0-dev	OCP-036	add	SafeAutonomyCBF.OCP.conjunction_contDiff	4679121622762159363	违反量平方和编码连续可微
+v0.5.0-dev	OCP-037	add	SafeAutonomyCBF.OCP.fderiv_conjunction_eq_zero	10376900192072821715	可行点处标量编码的导数为零
+v0.5.0-dev	FEAS-122	add	SafeAutonomyCBF.ControlAffineSystem.RowsPlan.reindex	35855856331314940	共同计划按指标重排后仍有效
+v0.5.0-dev	FEAS-123	add	SafeAutonomyCBF.ControlAffineSystem.RowsFeasible.single	13045077964181340337	联合物理可行蕴含每行可行
+v0.5.0-dev	FEAS-124	add	SafeAutonomyCBF.ControlAffineSystem.RowsPlan.suffix	16991972427498693776	共同计划平移后保留剩余时长
+v0.5.0-dev	FEAS-125	add	SafeAutonomyCBF.ControlAffineSystem.rows_invariant_iff	2093131971246499694	多行物理可行域的逐时重启等价式
+v0.5.0-dev	FEAS-126	add	SafeAutonomyCBF.ControlAffineSystem.exists_rows_restarts_iff	12419992228278961169	多行可行域内实际运行的存在判据
+v0.5.0-dev	FEAS-127	add	SafeAutonomyCBF.OCP.feasible_iff_rowsPlan	3501181797601874727	同一轨迹和输入下经典约束与多行计划等价
+v0.5.0-dev	FEAS-128	add	SafeAutonomyCBF.OCP.PiecewiseAdmissible.rowsPlan_iff	11325574307110066375	分段计划转为多行经典计划的速度匹配判据
+v0.5.0-dev	FEAS-129	add	SafeAutonomyCBF.OCP.withRows_feasible_iff	10157688097739551362	替换物理约束后从指定初态双向转换计划
+v0.5.0-dev	FEAS-130	add	SafeAutonomyCBF.OCP.mem_withRows_iff	16422824253147757792	标量编码保持多行物理可行起点集
+v0.5.0-dev	FEAS-131	add	SafeAutonomyCBF.OCP.withRows_invariant_iff	14727485519917145799	标量编码的前向不变性与多行重启等价

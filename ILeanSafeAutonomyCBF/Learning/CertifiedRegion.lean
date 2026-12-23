@@ -177,6 +177,21 @@ theorem Regular.forwardInvariant (h : C.Regular S)
   exact hs (h.core_on le_rfl (IsSolutionOn.mono (T := Ici 0) hy Icc_subset_Ici_self)
     (hcover h0) (fun v hv ↦ hu y hy h0 v hv.1) s (right_mem_Icc.mpr ht))
 
+/-- Exact zero-level classification identifies the entire core when every
+feasible start also passes the higher initial tests. -/
+theorem Regular.core_eq_of_exact (h : C.Regular S) (he : C.Exact D)
+    (hinit : ∀ z ∈ D, ∀ j i, 0 < i → i < C.order j →
+      0 ≤ S.autonomousPsi (C.H j) (C.gain j) i z) :
+    C.core S = D := by
+  obtain ⟨hs, hc⟩ := (C.exact_iff D).mp he
+  refine Subset.antisymm ((C.core_subset S).trans hs) ?_
+  intro z hz j
+  refine ⟨(h.chain j).degree.pos, ?_⟩
+  intro i hi
+  cases i with
+  | zero => exact (hc hz) j
+  | succ i => exact hinit z hz j _ (Nat.succ_pos i) hi
+
 /-- Corrected Theorem 5.1 under exact joint classification. The extra
 initial tests apply to *every* feasible start, not just one observed state. -/
 theorem Regular.forwardInvariant_of_exact (h : C.Regular S) (he : C.Exact D)
@@ -185,14 +200,8 @@ theorem Regular.forwardInvariant_of_exact (h : C.Regular S) (he : C.Exact D)
     (hu : ∀ y, IsSolution (S.closedLoop k) y → y 0 ∈ D →
       ∀ s ≥ 0, k (s, y s) ∈ C.jointInputs S (y s)) :
     IsFeasibilityForwardInvariant (S.closedLoop k) D := by
-  obtain ⟨hs, hc⟩ := (C.exact_iff D).mp he
-  refine h.forwardInvariant ((C.core_subset S).trans hs) ?_ hu
-  intro z hz j
-  refine ⟨(h.chain j).degree.pos, ?_⟩
-  intro i hi
-  cases i with
-  | zero => exact (hc hz) j
-  | succ i => exact hinit z hz j _ (Nat.succ_pos i) hi
+  have eq := h.core_eq_of_exact he hinit
+  exact h.forwardInvariant eq.subset eq.ge hu
 
 /-- The original zero-level initialization suffices at relative degree one. -/
 theorem Regular.forwardInvariant_one (h : C.Regular S) (he : C.Exact D)

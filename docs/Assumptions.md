@@ -4,7 +4,7 @@
 
 [式 (5.22) 与反馈训练](Chapter5Coverage.md#augmented) · [92 共同输入冲突](#augmented-92) · [93 精度下降](#accuracy-93) · [94 筛选与停止](#stopping-94) · [95 域外误判](#distant-95) · [96 平移失效](#transfer-96)
 
-[定理 5.1 复核](Chapter5Coverage.md#theorem51) · [88 高阶初值](#initial-88) · [89 有限标签](#labels-89) · [90 原 OCP](#ocp-90) · [91 共同输入](#joint-91)
+[定理 5.1 复核](Chapter5Coverage.md#theorem51) · [88 高阶初值](#initial-88) · [89 有限标签](#labels-89) · [90 原 OCP](#ocp-90) · [91 共同输入](#joint-91) · [109 全局解检验的空真](#escape-109) · [110 半开可行域与连续分类](#half-open-110) · [111 联合阈值与固定时域重启](#joint-111)
 
 [第 5.1 节](Chapter5Coverage.md) · [82 分类器假阳性](#fit-82) · [106 区间加强版](#score-106) · [83 回退分支](#retry-83) · [107 零割线](#priority-107) · [108 三阶非光滑](#power-108) · [84 有限步](#overshoot-84) · [85 方向 LP](#empty-85) · [86 机器人](#robot-86) · [87 保持段](#hold-87)
 
@@ -3499,6 +3499,118 @@ $$
 **最优与安全。** 在 SP1 中取 $V=(x-y)^2+y^2+w^2$、衰减系数 1、代价 $u^2+\delta^2$。初态的[松弛行左端为 0](../Tests/Counterexamples/PowerRegularity.lean#L277)，故 $(u,\delta)=(0,0)$ 可行并取得代价下界 0。已验证[采样最优](../Tests/Counterexamples/PowerRegularity.lean#L286)、[完整回放](../Tests/Counterexamples/PowerRegularity.lean#L298)及[整段安全](../Tests/Counterexamples/PowerRegularity.lean#L311)。这里直接用 $x(t)=t$ 证明安全，未调用缺少前提的正则性定理，也未声称 $V$ 是全局 CLF。
 
 **结论与修正。** [反例汇总](../Tests/Counterexamples/PowerRegularity.lean#L318)排除了从参数、相对阶、初值与求解事实直接推出正则性的推论。它不推翻显式要求 `Regular` 的安全定理。把首层增益改为线性后，同一轨迹的末行变为 $t+3+u$，[可通过原定理证明安全](../Tests/PowerChain.lean#L167)。另见[逐层可微性与正阶检查](Chapter5Coverage.md#power-regularity)。
+
+<a id="escape-109"></a>
+
+## 反例 109 · 可行起点非空，定理 5.1 的全称前提仍可能空真
+
+**待检验的推论。** 原书定义 5.2、定理 5.1 与式 (5.21)，[第 5 章初审第 16 页](第5章_机器学习与可行性理论库只读审查报告_7fd4b10.pdf#page=16)。当可行性前向不变只对全局解量化时，能否单凭这条性质就从每个可行初态取得一条闭环执行？[Lean 汇总](../Tests/Counterexamples/FeasibilityEscape.lean#L202)给出否定答案。
+
+**固定物理问题。** 取一秒时长，$U=[0,1]$，$b=H=\mathrm{id}$，一阶增益为恒等函数，系统为
+
+$$
+\dot x=(1+x^2)(u-1).
+$$
+
+在每个 $z\ge0$ 上，常值输入 $1$ 与常轨迹 $x(t)=z$ 构成[可行计划](../Tests/Counterexamples/FeasibilityEscape.lean#L68)。反向用物理初值约束，得到[可行域](../Tests/Counterexamples/FeasibilityEscape.lean#L73) $D=[0,\infty)$。分类器精确，输入系数 $1+x^2>0$，已证[相对阶 1](../Tests/Counterexamples/FeasibilityEscape.lean#L80)与[正则性](../Tests/Counterexamples/FeasibilityEscape.lean#L92)。
+
+**把实际反馈固定为 $k=0$。** 零输入满足物理输入界。但式 (5.21) 左侧为 $x-1-x^2=-(x-1/2)^2-3/4<0$，[在所有状态都不合格](../Tests/Counterexamples/FeasibilityEscape.lean#L117)。对任一从 $z$ 出发、定义在 $[0,d]$ 上的解，链式法则和中值定理给出
+
+$$
+\arctan x(d)=\arctan z-d.
+$$
+
+由于反正切的值严格大于 $-\pi/2$，必有 $d<\arctan z+\pi/2$。反之，该界内可以直接验证 $x(t)=-\tan(t-\arctan z)$。因此对 $d\ge0$，这个严格不等式是[闭段解存在的充要条件](../Tests/Counterexamples/FeasibilityEscape.lean#L161)。等号时也无解。论证针对**任意解**，由此排除了[所有全局解](../Tests/Counterexamples/FeasibilityEscape.lean#L170)，也排除了[逐时可重启的实际运行](../Tests/Counterexamples/FeasibilityEscape.lean#L219)。
+
+**为何不构成定理自身的反例。** [沿所有全局解检验](../Tests/Counterexamples/FeasibilityEscape.lean#L188)的前提在这里没有实例，故能[直接调用 LEARN-067](../Tests/Counterexamples/FeasibilityEscape.lean#L193)得到全称不变性。可行域仍包含零。从零出发的局部解 $-\tan t$ 在 $0<t<\pi/2$ 时[立即越域](../Tests/Counterexamples/FeasibilityEscape.lean#L178)，在 $\pi/2$ 左侧[趋向负无穷](../Tests/Counterexamples/FeasibilityEscape.lean#L184)。这条局部解不满足学习行，也没有定义在整个非负时间轴上。观察到的失效是把全称性质直接用于断言有解。
+
+**只换反馈的对照。** 取 $k=1$ 后末行等于 $x$。从任意非负起点构造保持一秒的常值解段，逐段检查学习行，再由 [LEARN-219](TheoremIndex.md#learn-219) 拼接。[修正正例](../Tests/Counterexamples/FeasibilityEscape.lean#L229)给出同一全局解上的各层、实际输入和每个时刻的新计划。另一条路线是沿所有解检验，并独立给出[可行域内的存在性](Chapter5Coverage.md#global-restarts)。
+
+<a id="half-open-110"></a>
+
+## 反例 110 · 物理可行域恰为半开区间，恒等特征仍无法连续精确分类
+
+**要检验的推断。** 特征保留了判定标签所需的全部信息，能否据此得到式 (5.20) 所需的连续精确分数，进而使用式 (5.21) 的导数？[Lean 汇总](../Tests/Counterexamples/ContinuousClassifier.lean#L80)给出否定答案。这里的正类取物理 OCP 的可行起点，接受条件是 $H\ge0$。本例与[反例 109](#escape-109)分别登记，后者检验全局解的存在量词。
+
+**第一步，直接求物理可行域。** [系统与 OCP](../Tests/Counterexamples/HalfOpenOCP.lean#L28)取
+
+$$
+\dot x=x^2+u,\qquad 0\le u\le1,\qquad b(x)=x,\qquad x(0)=z,\qquad T=1.
+$$
+
+要求在整个闭时间段上有解、输入合格且 $x(t)\ge0$。负起点已违反初值安全。对 $z,d\ge0$，Lean 证明了[精确时限](../Tests/Counterexamples/HalfOpenOCP.lean#L133)
+
+$$
+[0,d]\ \text{上存在安全计划}\quad\Longleftrightarrow\quad zd<1.
+$$
+
+- 若 $zd<1$，取 $u=0$，[显式轨迹](../Tests/Counterexamples/HalfOpenOCP.lean#L62)为 $x(t)=z/(1-zt)$，分母在整个闭段内为正。$z=0$ 时轨迹恒为零。
+- 若 $z>0$，对[任一合格输入和解](../Tests/Counterexamples/HalfOpenOCP.lean#L102)，由 $\dot x\ge0$ 得 $x(t)\ge z>0$。于是 $(1/x(t)+t)'=-u(t)/x(t)^2\le0$，从而 $d<1/x(d)+d\le1/z$。严格不等号来自闭段终点的有限正值。此论证也排除了通过改用其他输入延长至临界时刻的可能。
+
+令 $d=1$ 得 [可行起点集](../Tests/Counterexamples/HalfOpenOCP.lean#L149) $D=[0,1)$。从 $z=1$ 出发，零输入解在 $[0,1)$ 上成立并在 $t\uparrow1$ 时[趋于正无穷](../Tests/Counterexamples/ContinuousClassifier.lean#L69)。这个解无法作为一秒闭段计划。
+
+**第二步，核对精确分类。** 恒等特征没有异类同特征冲突，[任意函数类中存在精确分数](../Tests/Counterexamples/ContinuousClassifier.lean#L28)。此处以 $\phi$ 表示特征映射。若 $H\circ\phi$ 在 $[0,1]$ 上连续并接受所有可行点，则必[同时接受不可行点 1](../Tests/Counterexamples/ContinuousClassifier.lean#L49)。因此全域上不存在连续或可微的恒等特征精确分数，也[不存在精确的正则分数族](../Tests/Counterexamples/ContinuousClassifier.lean#L43)。换用其他特征而保留复合连续性，结论仍成立。[只比较 $x<1$](../integration/Downstream/IntegralDemo/ContinuousLabels.lean#L127) 时可用 $H(x)=x$。
+
+**第三步，检验保守替代。** 取 $0<a<1$，光滑分数 $H_a(x)=x(a-x)$ 的接受集为 $[0,a]\subsetneq D$。[所有接受点均有物理计划](../Tests/ConservativeScore.lean#L47)，但区间 $(a,1)$ 内的所有可行点均被拒绝。在本系统中 $L_gH_a(x)=a-2x$，在 $a/2$ 消失而在 $0$ 非零，故接受区间内[没有统一相对阶](../Tests/ConservativeScore.lean#L77)。在上界 $a$，取恒等增益的一阶行化为 $-a(a^2+u)<0$，因此[共同输入为空](../Tests/ConservativeScore.lean#L111)。
+
+从 $a$ 出发，零输入是合格的一秒计划，却在每个 $0<t\le1$ 离开内域。[闭段不变性失效](../Tests/ConservativeScore.lean#L119)与能否再规划是两个问题。对这条轨迹，$x(1)=a/(1-a)$，故[全段每一时刻均能重启一秒计划](../Tests/ConservativeScore.lean#L139)当且仅当 $a<1/2$。等号时终点恰为不可行起点 $1$。
+
+**适用边界。** 本例检验[连续分类器的存在条件](Chapter5Coverage.md#continuous-labels)。它没有推翻定理 5.1 的条件性结论，也没有将物理可行性与采样 QP 的判定等同。若采用保守内域，还需为实际轨迹另证保持条件。
+
+<a id="joint-111"></a>
+
+## 反例 111 · 原计划仍然安全，任意正时刻都无法重启完整时域
+
+**检验对象。** 沿用[反例 91 的模型](../Tests/Counterexamples/JointLabels.lean#L25)及其单位增益和输入盒。反例 91 比较单行标签与联合 QP。本例直接解出任意正时长的共同物理可行域，并检验定义 5.2 的重启量词。[Lean 汇总](../Tests/Counterexamples/JointHorizon.lean#L234)独立登记为反例 111。原测试的采样步长仍为 1。本例改变物理规划时长 $T$，保留原 QP 的行和参数。
+
+$$
+\dot x=-1+u,\qquad \dot y=-1-u,\qquad -1\le u\le1,
+\qquad x\ge0,\quad y\ge0.
+$$
+
+### 三类可行性的充要条件
+
+记 $s_0=x_0+y_0$，设 $T>0$。下表包括初始状态的限制。
+
+| 检验 | 当且仅当 | 证明要点 |
+|---|---|---|
+| [每行分别可行](../Tests/Counterexamples/JointHorizon.lean#L83) | 第一行要求 $x_0\ge0$，第二行要求 $y_0\ge0$ | 单行 QP 与单行物理计划的判据相同。分别取 $u=1$ 和 $u=-1$ 可固定对应分量，两个输入不能同时施加。 |
+| [起点联合 QP 可行](../Tests/Counterexamples/JointHorizon.lean#L43) | $x_0,y_0\ge0$ 且 $s_0\ge2$ | 同一输入满足 $1-x_0\le u\le y_0-1$，并落在输入盒内。CLF 可松弛。 |
+| [共同物理计划可行](../Tests/Counterexamples/JointHorizon.lean#L135) | $x_0,y_0\ge0$ 且 $s_0\ge2T$ | 同一轨迹和输入在整个 $[0,T]$ 上满足两行。必要性覆盖任意合格输入，充分性只用常输入。 |
+
+**物理判据的证明。** 对任意经典解，两个分量的输入项抵消。[沿整段求导](../Tests/Counterexamples/JointHorizon.lean#L89)得
+
+$$
+x(t)+y(t)=s_0-2t.
+$$
+
+终点两分量非负迫使 $s_0\ge2T$。反过来，在上述条件下
+
+$$
+\max(-1,1-x_0/T)\le \min(1,y_0/T-1).
+$$
+
+取区间内的一个常输入，两分量均单调不增且终点非负，故全段安全。Lean 在归一化状态 $(x_0/T,y_0/T)$ 上[提取一个共同常输入](../Tests/Counterexamples/JointHorizon.lean#L110)，然后逐时核对原动力学及物理约束。
+
+### 物理计划与当前 QP 可以双向分离
+
+- $x_0=y_0=1/2$、$T=1/2$ 时，取 $u=0$ 得 $x(t)=y(t)=1/2-t$，[计划](../Tests/Counterexamples/JointHorizon.lean#L176)在[终点恰好到达原点](../Tests/Counterexamples/JointHorizon.lean#L182)。起点联合 QP 却同时要求 $u\ge1/2$ 和 $u\le-1/2$。
+- $x_0=y_0=1$、$T=2$ 时，$u=0$ 满足起点联合 QP，但 $2<4$，[无任何共同两秒安全计划](../Tests/Counterexamples/JointHorizon.lean#L226)。
+- $T=1$ 时，本系统两个判据[恰好一致](../Tests/Counterexamples/JointHorizon.lean#L150)。这是该动力学和单位增益下的结论。
+
+### 固定时域重启的精确阈值
+
+沿**任一**原时长 $T$ 的共同安全计划，在 $t\in[0,T]$ 时允许重新选取一对轨迹与输入，两行共用这一对见证。[新时长 $R>0$ 可行](../Tests/Counterexamples/JointHorizon.lean#L155)当且仅当
+
+$$
+s_0\ge 2(t+R).
+$$
+
+因为当前两分量非负且总和为 $s_0-2t$，可直接将物理判据用于当前状态。取 $R=T$，最严格的时刻为 $t=T$，故[原计划全段逐时可重启完整 $T$](../Tests/Counterexamples/JointHorizon.lean#L163)当且仅当 $s_0\ge4T$。这个判据只量化原闭段，不给出无限次重启保证。
+
+在半秒例中，$s_0=1$。任意 $0<t\le1/2$ 时仍有[时长 $1/2-t$ 的原计划后缀](../Tests/Counterexamples/JointHorizon.lean#L194)，却不可能再规划完整半秒。终点后缀只含一个时刻。即使重新选控也无法补回消耗的总和。[零输入全局解](../Tests/Counterexamples/JointHorizon.lean#L212)还给出定义 5.2 失效的实际见证，排除了无解时的空真。
+
+**结论边界。** 反例说明单行精确分类、一次共同计划和起点联合 QP 各自能保证什么。定理 5.1 的修正版另需对联合可行域、初始各层、沿实际解的共同输入及解存在性给出证据。[双圆盘与二阶正例](LibraryUsage.md#joint-restarts)展示如何取得真实的全时长重启计划。
 
 ## 更新规则
 
