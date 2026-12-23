@@ -12,10 +12,16 @@
 
 <a id="chapter5-learning"></a>
 
-## 当前进度 · 第 5 章四项 P1 联合验收
+## 当前进度 · 第 5 章 P2-01 至 P2-03 联合验收
 
-以 [v0.4.0](docs/Release.md#v0-4-0) 为稳定基线。[第 5 章只读审查报告](docs/第5章_机器学习与可行性理论库只读审查报告_7fd4b10.pdf)已随 [PR #44](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/pull/44) 合并，[6fa3d86 的主分支验证](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/51101047843)通过。原书清单 **4/4** 与[审查整改 **4/17**](docs/Chapter5Remediation.md) 分别计数。[P1 已完成 **4/4**](docs/Chapter5Remediation.md#joint-p1)，涵盖回放选解、判定深度、停止指标和采样执行。开发版共 **133 个专题模块、742 条公开定理与引理、105 个编号反例**。
+以 [v0.4.0](docs/Release.md#v0-4-0) 为稳定基线。[第 5 章只读审查报告](docs/第5章_机器学习与可行性理论库只读审查报告_7fd4b10.pdf)已随 [PR #44](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/pull/44) 合并，[6fa3d86 的主分支验证](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/51101047843)通过。原书清单 **4/4** 与[审查整改 **7/17**](docs/Chapter5Remediation.md) 分别计数。[P1 已完成 **4/4**](docs/Chapter5Remediation.md#joint-p1)，涵盖回放选解、判定深度、停止指标和采样执行。P2 以 [e739762](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/e7397622b4c5c5c3e8741757ced20edd630e1629) 为基线，已完成 [3/10](docs/Chapter5Remediation.md#joint-p2-01-03)。开发版共 **140 个专题模块、795 条公开定理与引理、108 个编号反例**。
 
+- **参数合法仍可能缺少高阶导数**　[反例 108](docs/Assumptions.md#power-108)中，三阶系统通过初值检查且有安全的最优回放。首层指数 $3/2$ 使第二层在起点无有限右导数。改用线性增益后，[同一系统通过正则性检查](Tests/PowerChain.lean#L167)。
+- **怎样把末行解释为真实导数**　按剩余求导次数检查每层增益，并单独核对低阶输入项。[补充条件与机器人算例](docs/Chapter5Coverage.md#power-regularity) · [下游复用](docs/LibraryUsage.md#power-regularity) · [定理索引](docs/TheoremIndex.md#learn-200)
+- **实测为零时是否必须停止**　[反例 107](docs/Assumptions.md#priority-107)给出同一条零割线，旧关系既允许保留 $(3,1)$，也允许更新至 $(2,0)$。[严格运行](docs/Chapter5Coverage.md#search-priority)规定全缺跳过、实测零优先停止，只有非零估计才进入方向优化。
+- **回退后仍需复验**　引导候选越域或回放失败时，去掉分类器约束重解原方向问题。两条路径均核对新参数、实际回放及评分。[九种诊断](docs/TheoremIndex.md#learn-179) · [回退正反例](Tests/SearchRetry.lean) · [下游调用](docs/LibraryUsage.md#search-priority)
+- **首次激活评分可以跳跃**　[反例 106](docs/Assumptions.md#score-106)将反例 82 推广至整个参数区间。每步最优决策唯一，网格评分在左端点从 2 跳到 1，连续观测的评分却为 $1/p$。在时刻 2，区间内[任意更大的增益](Tests/ActivationScore.lean#L177)都会使连续评分降低，同时使实际可行输入集严格缩小。
+- **何时能对评分求导**　先固定试验和观测规则。网格上核验首触索引局部固定及余量可微，连续观测下检查时间横截和更早零点的排除。[条件与推导](docs/Chapter5Coverage.md#score-derivative) · [真实评分与代理目标](docs/LibraryUsage.md#score-derivative) · [定理索引](docs/TheoremIndex.md#learn-164)
 - **唯一最优输入也可能在下一拍失效**　[反例 105](docs/Assumptions.md#hold-105)中，物理与学习约束在起点均成立。保持该输入 0.1 秒，状态在 0.04 秒后越界，超过 0.08 秒再求解时已无可行输入。
 - **怎样保证有限多步安全**　对每段分别估计两类约束的损失。在[共同输入、最优值可达与局部延拓等条件](docs/Chapter5Coverage.md#augmented-hold)下，已证明存在 $N$ 段安全执行，含终点的 $N+1$ 个采样点均有最优解。[任意窗口保证](docs/TheoremIndex.md#learn-161) · [存在性](docs/TheoremIndex.md#learn-163) · [下游 60 段调用](docs/LibraryUsage.md#augmented-hold)
 - **达到停止阈值仍可全批失败**　[反例 104](docs/Assumptions.md#rate-104)中，双盘机器人第 60 次或第 61 次调用首次无解。按调用次数计算的不可行率低于 2%，保留样本却全部失败，首轮停止时还没有训练模型。
@@ -211,7 +217,7 @@ rev = "v0.4.0"
 
 ## 形式化路线
 
-全书路线已完成前 **10 / 15** 项。[第 2 章](docs/Chapter2Coverage.md#decisions)已验收 **19 / 19**，[第 3 章](docs/Chapter3Coverage.md#decisions)已验收 **7 / 7**，[第 4 章](docs/Chapter4Coverage.md)已验收 **3 / 3**，[第 5 章](docs/Chapter5Coverage.md)已完成 **4 / 4**。全书路线和审查整改分别计数，[第 4 章整改](docs/Chapter4Remediation.md)为 **15 / 15**，[第 5 章整改](docs/Chapter5Remediation.md)为 **4 / 17**。
+全书路线已完成前 **10 / 15** 项。[第 2 章](docs/Chapter2Coverage.md#decisions)已验收 **19 / 19**，[第 3 章](docs/Chapter3Coverage.md#decisions)已验收 **7 / 7**，[第 4 章](docs/Chapter4Coverage.md)已验收 **3 / 3**，[第 5 章](docs/Chapter5Coverage.md)已完成 **4 / 4**。全书路线和审查整改分别计数，[第 4 章整改](docs/Chapter4Remediation.md)为 **15 / 15**，[第 5 章整改](docs/Chapter5Remediation.md)为 **7 / 17**。
 
 <details>
 <summary>展开全书路线。表内“下一步”指首个未完成的理论主题。开发版已覆盖至第 5.2.6 节，下一项尚未启动。</summary>
@@ -272,12 +278,12 @@ rev = "v0.4.0"
 
 [完整架构设计方案](docs/Architecture.md)说明模块依赖和七阶段路线。`v0.4.0` 主库收录 116 个专题模块、579 条公开定理与引理，测试累计覆盖 81 个编号反例。式 (2.20) 的有限时域安全性与[采样执行](docs/Architecture.md#sampled)共用[任意起点的区间安全判据](docs/TheoremIndex.md#cbf-006)。式 (2.21) 的逐点最优性、[连续反馈下的跟踪](docs/Architecture.md#relaxed)和保持期间的安全性各有独立条件。
 
-使用 `import ILeanSafeAutonomyCBF` 即可访问主库的全部公开声明，命名空间为 `SafeAutonomyCBF`。开发版[总入口](ILeanSafeAutonomyCBF.lean)直接公开导入以下 56 个模块，传递覆盖[全部 133 个专题模块](docs/Architecture.md#modules)。`Learning.Replay` 导出第 5.1 节的五个模块。`Learning.Generalization` 提供有限覆盖与平移复用。`Learning.RegularDepth` 提供单步可靠性判据，经 `Learning.ReplayChoice` 导出选解和标签判据，经 `Learning.Horizon` 导出完整窗口和进展判据，经 `Learning.FeedbackReplay` 导出增广 QP、反馈训练和分类区域。`Learning.StoppingRate` 导出失败率换算、统计报告与停止判据。`Learning.AugmentedHold` 导出增广最优保持的安全证书与存在性定理。
+使用 `import ILeanSafeAutonomyCBF` 即可访问主库的全部公开声明，命名空间为 `SafeAutonomyCBF`。开发版[总入口](ILeanSafeAutonomyCBF.lean)直接公开导入以下 63 个模块，传递覆盖[全部 140 个专题模块](docs/Architecture.md#modules)。`Learning.Replay` 导出第 5.1 节的五个模块。`Learning.Generalization` 提供有限覆盖与平移复用。`Learning.RegularDepth` 提供单步可靠性判据，经 `Learning.ReplayChoice` 导出选解和标签判据，经 `Learning.Horizon` 导出完整窗口和进展判据，经 `Learning.FeedbackReplay` 导出增广 QP、反馈训练和分类区域。`Learning.StoppingRate` 导出失败率换算、统计报告与停止判据。`Learning.AugmentedHold` 导出增广最优保持的安全证书与存在性定理。`Learning.ScoreDerivative` 和 `Learning.TransverseEvent` 给出网格与连续首触评分的可微条件。`Learning.ReplayDiagnosis` 和 `Learning.SearchPriority` 给出回放诊断和严格运行规则。`Learning.PowerSmooth`、`Learning.PowerChain` 和 `Learning.RowDerivative` 给出幂次判据、逐层正则性和沿解的真实变化率。
 
 `v0.4.0` 比 `v0.3.0` 多 19 个直接导入，分别是 `CBF.Restricted`、`Constraints.SymmetricBox`、`Feasibility.CandidateDomain`、`Feasibility.Comparison`、`Feasibility.FiniteHorizon`、`Feasibility.LowerBound`、`Feasibility.Positive`、`Feasibility.SecondOrder`、`OptimalControl.CostShift`、`OptimalControl.SquaredEffort`、`Optimization.RelaxedInterval`、`SampledData.StoppingMargin`、`SampledData.TrackingError`、`Synthesis.DirectResidual`、`Synthesis.FeasibilityQP`、`Synthesis.HeldEndpoint`、`Synthesis.HeldFeasibility`、`Synthesis.HighOrderFeasibility` 和 `Synthesis.HOCBFMargin`。
 
 <details>
-<summary>展开开发版 56 个模块的导入语句</summary>
+<summary>展开开发版 63 个模块的导入语句</summary>
 
 ```lean
 import ILeanSafeAutonomyCBF.CBF.ForwardInvariance
@@ -311,9 +317,16 @@ import ILeanSafeAutonomyCBF.Invariance.Nagumo
 import ILeanSafeAutonomyCBF.Invariance.SafeExistence
 import ILeanSafeAutonomyCBF.Learning.AugmentedHold
 import ILeanSafeAutonomyCBF.Learning.Generalization
+import ILeanSafeAutonomyCBF.Learning.PowerChain
+import ILeanSafeAutonomyCBF.Learning.PowerSmooth
 import ILeanSafeAutonomyCBF.Learning.Replay
+import ILeanSafeAutonomyCBF.Learning.ReplayDiagnosis
 import ILeanSafeAutonomyCBF.Learning.RegularDepth
+import ILeanSafeAutonomyCBF.Learning.RowDerivative
+import ILeanSafeAutonomyCBF.Learning.ScoreDerivative
+import ILeanSafeAutonomyCBF.Learning.SearchPriority
 import ILeanSafeAutonomyCBF.Learning.StoppingRate
+import ILeanSafeAutonomyCBF.Learning.TransverseEvent
 import ILeanSafeAutonomyCBF.OptimalControl.CostShift
 import ILeanSafeAutonomyCBF.OptimalControl.Feasibility
 import ILeanSafeAutonomyCBF.OptimalControl.PiecewiseClassical

@@ -1,12 +1,12 @@
 # 数学假设与反例清单
 
-[双圆盘机器人](Chapter5Coverage.md#composite) · [97 有限窗口](#horizon-97) · [98 相对阶](#tangent-98) · [99 投影](#projection-99) · [100 局部陷阱](#stationary-100) · [101 学习行](#conservative-101) · [102 选解与记录](#choice-102) · [103 规则障碍与单步误收](#depth-103) · [104 首停与全批失败](#rate-104) · [105 增广最优保持](#hold-105)
+[双圆盘机器人](Chapter5Coverage.md#composite) · [97 有限窗口](#horizon-97) · [98 相对阶](#tangent-98) · [99 投影](#projection-99) · [100 局部陷阱](#stationary-100) · [101 学习行](#conservative-101) · [102 选解与记录](#choice-102) · [103 规则障碍与单步误收](#depth-103) · [104 首停与全批失败](#rate-104) · [105 增广最优保持](#hold-105) · [106 首触评分跳跃](#score-106) · [107 零估计与停止优先级](#priority-107) · [108 合法幂次与非光滑层](#power-108)
 
 [式 (5.22) 与反馈训练](Chapter5Coverage.md#augmented) · [92 共同输入冲突](#augmented-92) · [93 精度下降](#accuracy-93) · [94 筛选与停止](#stopping-94) · [95 域外误判](#distant-95) · [96 平移失效](#transfer-96)
 
 [定理 5.1 复核](Chapter5Coverage.md#theorem51) · [88 高阶初值](#initial-88) · [89 有限标签](#labels-89) · [90 原 OCP](#ocp-90) · [91 共同输入](#joint-91)
 
-[第 5.1 节](Chapter5Coverage.md) · [82 分类器假阳性](#fit-82) · [83 回退分支](#retry-83) · [84 有限步](#overshoot-84) · [85 方向 LP](#empty-85) · [86 机器人](#robot-86) · [87 保持段](#hold-87)
+[第 5.1 节](Chapter5Coverage.md) · [82 分类器假阳性](#fit-82) · [106 区间加强版](#score-106) · [83 回退分支](#retry-83) · [107 零割线](#priority-107) · [108 三阶非光滑](#power-108) · [84 有限步](#overshoot-84) · [85 方向 LP](#empty-85) · [86 机器人](#robot-86) · [87 保持段](#hold-87)
 
 [第 4.1 节 · 罚权与高阶初值](#penalty) · [反例 58 · 推论](#penalty-58) · [反例 59 · 定理](#penalty-59)
 
@@ -3374,6 +3374,131 @@ $$
 | [周期 0.1](../Tests/Counterexamples/AugmentedHold.lean#L340) | 终点 $x=-0.06$，即使重新选取输入两行也至多为 $-0.5$。[所有最优执行](../Tests/Counterexamples/AugmentedHold.lean#L353)均在第二次求解失败。[深度 1 和 2 的记录](../Tests/Counterexamples/AugmentedHold.lean#L360)分别为 $(+1,1)$ 和 $(-1,2)$。 |
 
 **适用边界。** 在 $0.04<\Delta\le 0.08$ 时，后继可行与已经越界同时发生。在 $0<\Delta\le 0.04$ 时，[短段安全且后继可行](../Tests/Counterexamples/AugmentedHold.lean#L371)，然而[保持裕量不存在](../Tests/Counterexamples/AugmentedHold.lean#L383)，[任何包含起点的域](../Tests/Counterexamples/AugmentedHold.lean#L392)均无法满足本项目的局部延拓条件。因此[双重裕量方案](Chapter5Coverage.md#augmented-hold)是充分条件，可能排除实际安全的保持段。本例没有否定原书式 (5.22) 的静态定义。
+
+<a id="score-106"></a>
+
+## 反例 106 · 三步最优解唯一，首次激活的网格评分仍然跳跃
+
+**检验的推论。** 式 (5.5) 按指定试验给出唯一的首次激活评分，是否就能在式 (5.11)–(5.12) 中使用它的梯度？评分降低是否保证以后的每个时刻都有更大的可行输入集？[反例 82](#fit-82)保留原编号和分类器误收结论。本条对同一模型的整个参数区间作独立验证，针对的是评分及其导数。
+
+**同一个实际试验。** 复用[三段轨迹](../Tests/Counterexamples/ParameterSearch.lean#L153)。取 $\dot x=-1+u$，$x(0)=2$，保持周期为 1，$p\in[1/2,3/4]$，$b(x)=x$。在时刻 $0,1,2$ 求解
+
+$$
+\min_{u,\delta}u^2+\delta^2,\qquad
+0\le u\le 13/16,\quad R=-1+px+u\ge0,\quad
+2x(-1+u)+x^2/2\le\delta.
+$$
+
+在三次决策中，取 $u=\max(0,1-px)$ 均允许 $\delta=0$。第三次的输入上界由 $p(1-p)\ge3/16$ 保证。更大的非负输入或非零松弛都会严格增加代价。[唯一取优](../Tests/Counterexamples/ActivationScore.lean#L63)和[常输入解唯一性](../Tests/Counterexamples/ActivationScore.lean#L84)共同给出
+
+$$
+(u_0,u_1,u_2)=(0,1-p,1-p(1-p)),\qquad
+(x_0,x_1,x_2,x_3)=(2,1,1-p,(1-p)^2).
+$$
+
+**观测差异。** 首次激活取 $R=0$ 的最早时刻，评分读取该时刻的 $b(x)$。同一组控制和状态产生下表中的两种结果。
+
+| 增益 | 网格首触 | 网格评分 | 连续首触 | 连续评分 |
+| --- | ---: | ---: | ---: | ---: |
+| $p=1/2$ | 0 | 2 | 0 | 2 |
+| $1/2<p\le 3/4$ | 1 | 1 | $2-1/p$ | $1/p$ |
+
+- [网格](../Tests/Counterexamples/ActivationScore.lean#L121)只看三次决策。第一行残差为 $2p-1$，第二次换用新输入后残差为 0。
+- [连续观测](../Tests/Counterexamples/ActivationScore.lean#L203)在第一段读到 $R(t)=-1+p(2-t)$。其零点在 $[0,1)$ 内，更早时刻残差严格为正。[网格试验](../Tests/Counterexamples/ActivationScore.lean#L153)与[连续试验](../Tests/Counterexamples/ActivationScore.lean#L223)均已验证参数域、完整执行与实际评分。
+- [切换处](../Tests/Counterexamples/ActivationScore.lean#L242)在 $t=1,2$ 的左极限分别为 $p-1$、$-p^2$，实取值与右极限均为 0。[末端](../Tests/Counterexamples/ActivationScore.lean#L259) $t=3$ 不属于决策网格，连续观测沿用最后输入，残差为 $-p^2(1-p)<0$。连续观测允许信号跳变。
+
+**右差商。** 对每个 $0<h\le1/4$，两端的参数都通过原在线试验，且
+
+$$
+\frac{D_{\rm grid}(1/2+h)-D_{\rm grid}(1/2)}{h}=-\frac1h
+\longrightarrow-\infty\qquad(h\downarrow0).
+$$
+
+[差商](../Tests/ActivationScore.lean#L32)与[极限](../Tests/ActivationScore.lean#L43)排除有限右导数。[不连续性](../Tests/ActivationScore.lean#L53)适用于在该区间上与真实网格评分一致的任何延拓。原例取 $h=1/4$ 的有限差商为 $-4$，数值碰巧等于[连续评分的右导数](../Tests/ActivationScore.lean#L100)，不能把它当作网格评分的导数。内点上[网格导数](../Tests/ActivationScore.lean#L134)为 0，[连续评分导数](../Tests/TransverseEvent.lean#L122)为 $-1/p^2$。
+
+**输入集的比较。** 在相同物理时刻 $t=2$，沿各自的最优轨迹有
+
+$$
+U_p(2)=[1-p(1-p),13/16],\qquad
+U_{3/4}(2)=\{13/16\}\subsetneq[3/4,13/16]=U_{1/2}(2).
+$$
+
+[严格包含](../Tests/Counterexamples/ActivationScore.lean#L299)与网格评分从 2 降至 1 同时成立，连续评分也由 2 降至 $4/3$。这只比较两条轨迹在同一时刻的硬约束输入集，状态分别为 $1/2$ 和 $1/4$。不能据此断言固定同一状态时输入集也会缩小，或原书的经验指标没有用途。
+
+**全区间加强。** [消去自由松弛变量](../Tests/ActivationScore.lean#L163)可知，$U_p(2)$ 恰为原 QP 可行集在输入坐标上的投影。任取 $1/2\le p<q\le3/4$，两者的下界之差为
+
+$$
+[1-q(1-q)]-[1-p(1-p)]=(q-p)(p+q-1)>0.
+$$
+
+上界同为 $13/16$，且两个区间均非空。故[每一对这样的参数](../Tests/ActivationScore.lean#L177)都满足 $D_{\rm cont}(q)<D_{\rm cont}(p)$ 和 $U_q(2)\subsetneq U_p(2)$。此处严格下降指连续评分，网格评分在左端点以右恒为 1。
+
+**补充条件。** 见[首次激活评分的可微性](Chapter5Coverage.md#score-derivative)。可微性需要局部证据。无首次等号时保留无评分分支，代理目标则须明确标注。
+
+<a id="priority-107"></a>
+
+## 反例 107 · 同一条实测零割线允许停止，也允许严格改进
+
+**检验的推论。** 原书第 59–60 页（PDF 75–76），算法 1。能否由旧 `Search.Run` 的返回值已验且评分不增，推出本轮计算出零估计时必定优先停止？[第 5 章只读审查第 14 页](第5章_机器学习与可行性理论库只读审查报告_7fd4b10.pdf#page=14)指出了分支重叠。这里在同一组数据、同一个起点和同一预算下分别构造两条运行。
+
+**数据与测量。** 在[原离线算例](../Tests/Offline.lean#L16)中取 $p\in[0,3]$，成功条件 $p\ge1$。观测窗为 $[0,1]$，残差为 $t$，首次等号在 $t=0$，评分 $D(p)=(p-2)^2$。分类器 $H(p)=p-3/2$，$\beta$ 为恒等，方向盒 $[-1,1]$，步长 1，预算 1。以 3、0 分别作训练正负样本，2、$1/2$ 作测试正负样本，[两组均平衡且四点全部分类正确](../Tests/Counterexamples/SearchPriority.lean#L24)。
+
+起点及扰动点的参数评分对分别为 $(3,1)$、$(1,1)$。虽然 $H(1)<0$，扰动点确实通过离线试验。沿唯一坐标取 $h=-2$，得到
+
+$$
+\widehat g=\frac{D(1)-D(3)}{-2}=0,\qquad D'(3)=2.
+$$
+
+[割线值唯一且有真实测量](../Tests/Counterexamples/SearchPriority.lean#L53)，排除了全缺和缺坐标补零。[域内导数](../Tests/Counterexamples/SearchPriority.lean#L65)也为 2。这个例子同时说明单次有限差商为零不能证明驻点。
+
+**同一轮的两个见证。** 引导方向 $v=-1$ 满足 $H'(3)v+H(3)=1/2\ge0$。零目标在整个可行方向集恒为零，故该方向[确实最优](../Tests/Counterexamples/SearchPriority.lean#L79)。
+
+| 旧运行构造 | 具体结果 | 返回值检查 |
+| --- | --- | --- |
+| `Run.stationary` | 估计为零，保留 $(3,1)$ | 评分 $1\le1$，起点未达全局最优 |
+| `Run.update` 后接 `Run.done` | $3+1\cdot(-1)=2$，更新为 $(2,0)$ | 评分 $0<1$，新点达到全局最优 |
+
+[同时成立的两条运行](../Tests/Counterexamples/SearchPriority.lean#L101)均满足[原返回值定理](../Tests/Counterexamples/SearchPriority.lean#L109)。因此反例否定的是从这些条件推出唯一停止行为的推论。它不否定返回值不变量，也不说明原书的每一种实现都会更新。
+
+**修正与验证。** [严格规则](Chapter5Coverage.md#search-priority)要求全缺先跳过，估计存在且为零时立即停止，只有非零时才能产生更新。给定此例的平衡样本和已验起点，[严格运行存在](../Tests/SearchPriority.lean#L24)且[不可能更新到 $(2,0)$](../Tests/SearchPriority.lean#L30)。[投影](TheoremIndex.md#learn-193)保留原保证，逆向转换一般不成立。另见[反例 83](#retry-83)，其研究的是回退候选的重新验证。
+
+<a id="power-108"></a>
+
+## 反例 108 · 三阶系统参数合法、初值合格且最优回放安全，第二层仍无有限右导数
+
+**检验的推论。** 原书式 (5.4)、(5.21)，印刷第 56、68 页（PDF 72、84）。若参数满足 $p_i>0,\ q_i\ge1$，相对阶正确且高阶初值满足要求，能否把计算所得末行直接解释成真实变化率？[第 5 章初审第 15 页](第5章_机器学习与可行性理论库只读审查报告_7fd4b10.pdf#page=15)给出的候选在 Lean 中成立。以下另验证一次完整的最优保持，并比较两种末行的判定。
+
+**三阶模型。** 在[三阶积分器](../Tests/Counterexamples/PowerRegularity.lean#L34)上取状态 $z=(x,y,w)$，$\dot x=y,\ \dot y=w,\ \dot w=u$，$u\in[-2,2]$，$b(z)=x$。原输出的前两个输入系数为零，第三个为 1，[相对阶确为 3](../Tests/Counterexamples/PowerRegularity.lean#L103)。取所有尺度为 1，指数依次为 $3/2,1,1$。首层增益按库中约定作带符号延拓，记 $a(x)=\operatorname{sgn}(x)|x|^{3/2}$，后两层用恒等函数。
+
+$$
+\psi_0=x,\qquad \psi_1=y+a(x),\qquad
+\psi_2=w+\tfrac32\sqrt{|x|}\,y+\psi_1.
+$$
+
+[首层增益在整个实轴可微](../Tests/FractionalPower.lean#L28)，在零点的导数为 0。[第二层公式](../Tests/Counterexamples/PowerRegularity.lean#L159)因此在初态 $z_0=(0,1,0)$ 也成立。[参数](../Tests/Counterexamples/PowerRegularity.lean#L73)和[初值](../Tests/Counterexamples/PowerRegularity.lean#L187)都通过，三层值为 $(0,1,1)$，初态也在[分类器核心](../Tests/Counterexamples/PowerRegularity.lean#L176)内。
+
+**沿真实轨迹失效。** 取单段 $[0,1]$，保持 $u=0$，得到 $z(t)=(t,1,0)$。在 $t>0$ 时，
+
+$$
+\frac{\psi_2(z(t))-\psi_2(z(0))}{t}
+=\frac{3}{2\sqrt t}+\sqrt t \longrightarrow +\infty
+\quad(t\downarrow0).
+$$
+
+[右差商发散](../Tests/FractionalPower.lean#L63)排除了[沿实际解的有限右导数](../Tests/Counterexamples/PowerRegularity.lean#L204)。这条路径始终满足 $x\ge0$，即使只在原书的非负一侧观察，问题依然存在。由链式法则的逆否命题，$\psi_2$ 在 $z_0$ 也不可微。故[在线正则证书](../Tests/Counterexamples/PowerRegularity.lean#L219)与[分类器正则证书](../Tests/Counterexamples/PowerRegularity.lean#L222)均不成立。
+
+**代数行为何分歧。** Lean 中不可微函数的 `fderiv` 在该点按定义取零映射。若对整个 $\psi_2$ 求导，漂移项和输入项都成为零；若先展开各项，奇异的增益导数项取零，原输出的最高阶输入项 $u$ 仍保留。缺少可微性时，不能直接交换展开与求导的顺序。
+
+| 在 $z_0$ 处计算的表达式 | 任意 $u$ | $u=0$ | $u=-2$ |
+| --- | --- | --- | --- |
+| [递推末行](../Tests/Counterexamples/PowerRegularity.lean#L227) | $1$ | 通过 | 通过 |
+| [式 (5.21) 的分项展开](../Tests/Counterexamples/PowerRegularity.lean#L248) | $u+1$ | 通过 | 拒绝 |
+
+[两种输入判定](../Tests/Counterexamples/PowerRegularity.lean#L270)使用同一系统、同一输出和增益。$-2$ 是用来区分两种代数判定的允许输入，实际保持采用的是 0。即使两行在零输入处同值，也无法据此恢复缺失的真实导数。
+
+**最优与安全。** 在 SP1 中取 $V=(x-y)^2+y^2+w^2$、衰减系数 1、代价 $u^2+\delta^2$。初态的[松弛行左端为 0](../Tests/Counterexamples/PowerRegularity.lean#L277)，故 $(u,\delta)=(0,0)$ 可行并取得代价下界 0。已验证[采样最优](../Tests/Counterexamples/PowerRegularity.lean#L286)、[完整回放](../Tests/Counterexamples/PowerRegularity.lean#L298)及[整段安全](../Tests/Counterexamples/PowerRegularity.lean#L311)。这里直接用 $x(t)=t$ 证明安全，未调用缺少前提的正则性定理，也未声称 $V$ 是全局 CLF。
+
+**结论与修正。** [反例汇总](../Tests/Counterexamples/PowerRegularity.lean#L318)排除了从参数、相对阶、初值与求解事实直接推出正则性的推论。它不推翻显式要求 `Regular` 的安全定理。把首层增益改为线性后，同一轨迹的末行变为 $t+3+u$，[可通过原定理证明安全](../Tests/PowerChain.lean#L167)。另见[逐层可微性与正阶检查](Chapter5Coverage.md#power-regularity)。
 
 ## 更新规则
 

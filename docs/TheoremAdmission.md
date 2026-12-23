@@ -181,6 +181,9 @@ python -B scripts/test_evidence.py -v
 | 允许缩短采样深度就能保留原判定吗？ | 固定参数、时钟、孤立障碍、物理可行域与选解语义。先说明判定深度和保持段数，再分别证明两向蕴含。规则性允许恒假，单步替代完整窗口须核对[充要条件](TheoremIndex.md#learn-135)。参见[反例 103](Assumptions.md#depth-103)。 |
 | 停止达标能否交付模型并满足样本目标？ | 记录抽样、退样、保留、失败、调用和深度。区分两种分母，验证阈值处的严格性，检查首停前是否确有模型更新。对照[反例 104](Assumptions.md#rate-104)与[修正条件](TheoremIndex.md#learn-154)。 |
 | 采样最优性能否支持整段执行与递归可行性？ | 明确查询次数和实际段数。分别核对两组保持裕量、核心共同输入、取优、逐段解存在及终点决策。区分[已有窗口](TheoremIndex.md#learn-159)与[构造执行](TheoremIndex.md#learn-163)，复验[反例 105](Assumptions.md#hold-105)和[裕量取等](../Tests/AugmentedHold.lean#L120)。 |
+| 首次激活评分能否作为精确梯度目标？ | 固定回放和观测模式，检查窗口、切换值和更早零点。网格需验证索引稳定或另证跨分支可微，连续事件可用[横截条件](TheoremIndex.md#learn-175)。区分[邻域真实评分](TheoremIndex.md#learn-168)、点值一致的代理与无评分，复验[反例 106](Assumptions.md#score-106)及[独立下游](LibraryUsage.md#score-derivative)。 |
+| 返回值保证能否确定算法 1 的分支？ | 分别核对平衡样本、起点、各轮扰动与回放，区分全缺、部分补零与实测零。保留[反例 107](Assumptions.md#priority-107)及[严格停机](TheoremIndex.md#learn-194)。回退须从原点去掉分类器行重解、复验并检查同分情形。用[合法前缀](TheoremIndex.md#learn-181)核对 QP 无解，另查未达目标、成功无分、评分恶化及[下游复用](LibraryUsage.md#search-priority)。 |
+| 高阶代数行能否解释为沿解的真实变化率？ | 分别核对正阶、相对阶、初始层、各层剩余导数阶数与低阶输入项。若使用展开式，检查分项求导和输入系数一致性。保留[反例 108](Assumptions.md#power-108)、[线性对照](../Tests/PowerChain.lean#L167)与[零阶检查](../Tests/RowDerivative.lean#L29)。对亚线性幂说明实际层值是否避开零点，并分开登记单次求解与统一筛选。用[独立下游](LibraryUsage.md#power-regularity)核对端点求导。 |
 | 如何从状态分类推到可行性前向不变？ | [第 5.2.1–5.2.3 节](Chapter5Coverage.md#theorem51)固定标签时域和选解规则，区分逐项与联合、样本与全域。核验各层初值、实际共同输入、全局解存在性和所有起点的覆盖。对原 OCP 明确重启时长，单独给出可行见证。 |
 | 学习参数的“可行”具体指什么？ | 区分预测接受、方向 LP 可行、固定执行成功、最优执行存在及采样间安全。检查首激活是否取得、终端容差、回退分支、选解与参数域，见[第 5.1 节](Chapter5Coverage.md#search)和[反例 82–87](Assumptions.md#fit-82)。 |
 | 目标平移是否保持最小点？ | 对照[积分差判据](TheoremIndex.md#ocp-029)验证平移总量相同或逐条控制差值。仅有移项不同不足以证明排序逆转，须提供[严格不等式](../integration/Downstream/IntegralDemo/CostComparison.lean#L146)。

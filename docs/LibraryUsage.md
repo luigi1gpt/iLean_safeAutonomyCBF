@@ -1,6 +1,6 @@
 # CBF 理论库的使用方式与最终定位
 
-**开发版**　[第 5.1 节 · 从学习参数到执行验证](#learning) · [公式与适用条件](Chapter5Coverage.md) · [状态标签与定理 5.1](#certified-region) · [反例 82–87](Assumptions.md#fit-82) · [反例 88–91](Assumptions.md#initial-88) · [式 (5.22) 与图 5.5](#augmented) · [反例 92–96](Assumptions.md#augmented-92) · [第 5.2.6 节 · 多步可行性与目标触达](#composite) · [反例 97–101](Assumptions.md#horizon-97) · [回放选择与反例 102](#replay-choice) · [单步判定与反例 103](#regular-depth) · [停止指标与反例 104](#stopping-rate) · [增广保持与反例 105](#augmented-hold)。以下学习接口只在开发工作树中提供。已发布版本的统计和依赖配置单独保留。
+**开发版**　[第 5.1 节 · 从学习参数到执行验证](#learning) · [公式与适用条件](Chapter5Coverage.md) · [状态标签与定理 5.1](#certified-region) · [反例 82–87](Assumptions.md#fit-82) · [反例 88–91](Assumptions.md#initial-88) · [式 (5.22) 与图 5.5](#augmented) · [反例 92–96](Assumptions.md#augmented-92) · [第 5.2.6 节 · 多步可行性与目标触达](#composite) · [反例 97–101](Assumptions.md#horizon-97) · [回放选择与反例 102](#replay-choice) · [单步判定与反例 103](#regular-depth) · [停止指标与反例 104](#stopping-rate) · [增广保持与反例 105](#augmented-hold) · [首次激活评分与反例 106](#score-derivative) · [算法 1 与反例 107](#search-priority) · [幂增益与反例 108](#power-regularity)。以下学习接口只在开发工作树中提供。已发布版本的统计和依赖配置单独保留。
 
 **[v0.4.0](Release.md#v0-4-0) 新增**　[第 4.1 节 · 罚权与输入可行性](#penalty) · [第 4.2 节引言与第 4.2.1 节 · 输入冲突、共同控制与后继可行性](#first-order) · [第 4.2.2 节一般理论 · 高阶约束与实际轨迹安全](#high-order) · [例 4.4 · 保守下界与速度上界](#acc-example44) · [第 4.3 节 · 区间 QP](#acc-case) · [经典候选与实际导数](#classical-candidate) · [共同输入与整段可行性](#realized-input) · [候选函数的域与延拓](#candidate-domain) · [变号与可行下界](#lower-bound) · [核验实际保持段](#certified-hold) · [切换前的条件与终点可行性](#hold-endpoint) · [式 (4.27) 直接残差](#direct-residual) · [受限 CBF 证书与边界反证](#acc-certificate) · [有限前缀误差与目标触达](#optimal-target)
 
@@ -10,7 +10,7 @@
 
 ## 目前可以使用哪些成果
 
-以 `6fa3d86` 为整改基线的开发版已完成[第 5 章的 4/4 项](Chapter5Coverage.md#composite)及审查整改 [P1-01](Chapter5Remediation.md#p1-01)、[P1-02](Chapter5Remediation.md#p1-02)、[P1-03](Chapter5Remediation.md#p1-03)、[P1-04](Chapter5Remediation.md#p1-04)。[总入口](../ILeanSafeAutonomyCBF.lean)直接导入 56 个模块，覆盖 [133 个专题模块](Architecture.md#modules)和 [742 条公开定理与引理](TheoremIndex.md)。[编号反例](Assumptions.md)共 105 项。
+以 `e739762` 为整改基线的开发版已完成[第 5 章的 4/4 项](Chapter5Coverage.md#composite)及审查整改 [P1-01](Chapter5Remediation.md#p1-01)、[P1-02](Chapter5Remediation.md#p1-02)、[P1-03](Chapter5Remediation.md#p1-03)、[P1-04](Chapter5Remediation.md#p1-04)、[P2-01](Chapter5Remediation.md#p2-01)、[P2-02](Chapter5Remediation.md#p2-02)、[P2-03](Chapter5Remediation.md#p2-03)。[总入口](../ILeanSafeAutonomyCBF.lean)直接导入 63 个模块，覆盖 [140 个专题模块](Architecture.md#modules)和 [795 条公开定理与引理](TheoremIndex.md)。[编号反例](Assumptions.md)共 108 项。
 
 `v0.4.0` 含 116 个专题模块、579 条公开定理与引理、81 个编号反例。[发布版总入口](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/blob/v0.4.0/ILeanSafeAutonomyCBF.lean)直接导入 51 个模块，其余专题通过公开依赖导出。独立项目可按[版本对照](#public-dependency)固定正式标签，也可在[本地路径下游](#downstream-examples)联调。
 
@@ -2094,6 +2094,63 @@ exact ⟨out, ho.feedbackLabel, fun z hz ↦ hu z (Online.replayLabel_any_iff.mp
 **读取证书。** `obtain ⟨r, h, hs⟩ := ...` 后，`h.optimal i hi` 和 `h.ode i hi` 需要 `i < O.steps`。`hs.safe t ht` 和 `hs.core t ht` 对闭区间上任意时刻成立。`hs.feasible i hi` 和 `hs.optimum i hi` 只需 `i ≤ O.steps`，所以 `hs.optimum O.steps le_rfl` 就给出终点最优解存在。终点的 `r.z O.steps` 本身未被要求取到最优。要执行下一段还须证明相应的保持条件。
 
 **复现。** 运行 `lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.AugmentedHold`。[独立积分器](../integration/Downstream/IntegralDemo/AugmentedHold.lean#L43)用 $D_i=\{0\}$ 检查边界静止解，零损失允许零裕量。[下游结论](../integration/Downstream/IntegralDemo/AugmentedHold.lean#L95)同时提取 60 段连续安全与 61 个采样点的可行性及最优值可达性。对运动情形可参考[两段算例](../Tests/AugmentedHold.lean#L165)及[反例 105](Assumptions.md#hold-105)。
+
+<a id="score-derivative"></a>
+
+### 怎样确认式 (5.12) 使用的是真实评分的导数
+
+用 `import ILeanSafeAutonomyCBF` 并打开 `SafeAutonomyCBF.Learning`。若按需导入，网格与导数传递使用 `ILeanSafeAutonomyCBF.Learning.ScoreDerivative`，实参数连续事件使用 `ILeanSafeAutonomyCBF.Learning.TransverseEvent`。
+
+**先确定观测。** 对 `A : Offline P`，`A.RealizesNear D p` 表示在参数 $p$ 的某个邻域内，函数 `D` 始终返回 `A.observe` 的真实首触评分。它只检查观测。若要返回可行的搜索结果，还需核对参数域和在线试验成功，参见 `A.Verified`。
+
+| 情形 | 调用方式与示例 |
+| --- | --- |
+| 网格首触索引在邻域内固定 | [`Offline.realizesNear_grid`](TheoremIndex.md#learn-172) 需要网格稳定、指定行持续取等及更早各行连续且非零。见[索引 1](../Tests/ActivationScore.lean#L109)和[索引 0](../integration/Downstream/IntegralDemo/ActivationScore.lean#L23)。 |
+| 连续时刻的内部横截事件 | 用[紧前缀条件](TheoremIndex.md#learn-173)或直接证明 `EarlierFree`，再构造 `Observation.Transverse`。调用 `h.score_branch hm` 得到评分分支、参考点导数及邻域内的实际评分证据。见[真实积分轨迹](../Tests/TransverseEvent.lean#L122)。 |
+| 已有两个真实局部实现 `h` 和 `g` | 若 `hg` 证明第二个实现的导数，则 `h.hasFDerivAt g hg` 将其传给第一个实现。`h.along_flow g hg hf ht` 对[参数流](../Tests/ActivationScore.lean#L148)求导，`h.exactGuided_iff g` 可在[精确方向最优化](../integration/Downstream/IntegralDemo/ActivationScore.lean#L41)中换用另一实现。 |
+| 窗口端点或输入切换 | 先核对[左右极限与实际输入](../Tests/Counterexamples/ActivationScore.lean#L242)。只有单侧证据时使用 `HasDerivWithinAt`。见[区间端点](../Tests/ActivationScore.lean#L100)。 |
+| 没有首触或仅有代理目标 | 无评分时用 `Offline.not_realizesNear`。代理斜率只能用于估计，若要解释为真实导数，需要另外证明它与真实评分的局部关系。 |
+
+**独立下游复现。** 在项目根目录运行 `lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.ActivationScore`。边界上的静止最优试验评分恒为 0。取代理目标 $G(q)=q-1$，在 $q=1$ 处两者同值，但[代理导数为 1，真实导数为 0](../integration/Downstream/IntegralDemo/ActivationScore.lean#L50)。把初态和目标改为 1 后，零输入依然能完成试验，正增益下残差严格为正，[两种观测均无评分](../integration/Downstream/IntegralDemo/ActivationScore.lean#L94)。
+
+<a id="search-priority"></a>
+
+### 在算法 1 中区分停止、跳过和回退
+
+如果只关心已验起点经过有限搜索后仍然有效且评分不增，可继续使用 `Search.Run.verified`。若还要核实零割线优先停机，请导入 `ILeanSafeAutonomyCBF.Learning.SearchPriority`，逐轮给出 `UsesSecants` 和 `StrictRun`。要核对真实 SP1 的失败原因，再导入 `ILeanSafeAutonomyCBF.Learning.ReplayDiagnosis`。两者均由总入口导出。
+
+| 已有证据 | 可直接调用 |
+| --- | --- |
+| 记录轴、扰动和估计的契约 `m` | `m.none_iff` 解释全缺，`m.components live` 提取真实割线。已知轴能区分线性泛函时，用 `m.flat_iff live total` 检验全零。 |
+| 严格运行 `hr`，正预算且估计为 `some 0` | `hr.zero_result flat` 给出参数与评分对不变。估计缺失时改用 `Search.missing_iff` 转到余下轮次。 |
+| 带分起点证据 `hx`，或起点全局最优证据 `hb` | `hr.verified hx` 给出已验结果和评分界。`hr.preserve_best hb` 保留最优值。`hr.toRun` 可直接传给已有在线回放定理。 |
+| 正负平衡的训练和测试样本、已验起点与严格运行 | 构成 [`Search.AlgorithmOne`](../ILeanSafeAutonomyCBF/Learning/SearchPriority.lean#L216)，如[两组样本的实测案例](../Tests/SearchRetry.lean#L136)，直接用 `h.verified`。是否拟合给定样本需要另证。 |
+| 回放不成功或没有评分 | `Online.diagnosis_exists` 给出分类。用 `Online.retry_iff` 判定回退门槛，只有 `Online.diagnosis_qp_iff` 的无解分支提供必要 QP 不可行证据。 |
+
+**独立下游复现。** 在根目录运行 `lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.SearchPriority`。令初始增益 $p>0$，初始评分为 0。预算为 2 时，扰动 $-p$ 使增益降至 0，未通过筛选，[消耗一轮](../integration/Downstream/IntegralDemo/SearchPriority.lean#L36)。预算为 1 时，扰动 $p$ 到达 $2p$，取得真实评分 0，故[零割线触发停止](../integration/Downstream/IntegralDemo/SearchPriority.lean#L56)。[同时得到原在线可行性与物理安全](../integration/Downstream/IntegralDemo/SearchPriority.lean#L67)。在这个模型中所有正预算的结果都[存在且唯一](../integration/Downstream/IntegralDemo/SearchPriority.lean#L90)。一般非零估计可能对应多个最优方向。
+
+[严格更新与拒绝](../Tests/SearchRetry.lean) · [九种诊断](../Tests/ReplayDiagnosis.lean) · [旧接口反例 107](Assumptions.md#priority-107) · [分支顺序和证明范围](Chapter5Coverage.md#search-priority)
+
+<a id="power-regularity"></a>
+
+### 从参数筛选到沿解求导
+
+总入口 `import ILeanSafeAutonomyCBF` 可直接使用下列声明。按需导入时，`ILeanSafeAutonomyCBF.Learning.PowerChain` 包含 `PowerSmooth`；保持段和式 (5.21) 的变化率判据由 `ILeanSafeAutonomyCBF.Learning.RowDerivative` 提供。
+
+| 已有证据 | 调用及所得结论 |
+| --- | --- |
+| 已知尺度非零、指数为正，需要在零点求导 | [`differentiableAt_powerGain_zero_iff`](TheoremIndex.md#learn-205)把可微性转成 $q\ge1$。更高阶时根据实参、指数及目标阶数调用 [`contDiffAt_powerGain`](TheoremIndex.md#learn-203)。 |
+| 输出、漂移和增益的局部光滑性 | 一般增益用 [`hocbfPsi_contDiffAt`](TheoremIndex.md#learn-206)。幂增益可先证明 `hg : O.PowerCondition θ j y`，再用 `hg.differentiableAt hb hf hi`。 |
+| 已验参数 `hv : O.Valid θ` 且阶数至多为二 | `hv.regular_of_le_two hm hb hf hl`。仍需给出输出、漂移光滑性和低阶输入项消失。 |
+| 更高阶，或要单独研究筛选域外的实验参数 | 以非负尺度、输出、漂移、逐层幂次和低阶输入证据调用 [`Online.regular_of_power`](TheoremIndex.md#learn-209)。取得的 `Regular` 不含 `Valid`。 |
+| `hs : O.Solves θ r` 与 `hr : O.Regular θ r` | `hs.hasDerivWithinAt_value hr j hn ht` 给出本保持段最后被求导层的变化率。若需连续安全，仍需逐段核对非负行并使用 `hs.safe_of_rows hr`。 |
+| `h : C.Regular S`，且有真实控制解 | `h.mem_inputs_iff_rate j hx ht ht0 hu` 在当前时刻把式 (5.21) 化成允许输入及导数不等式。在非退化闭区间可取 `hu := uniqueDiffOn_Icc hT _ ht`。 |
+
+**独立下游复现。** 运行 `lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.PowerRegularity`。对一阶积分器的静止试验，[从合法参数构造正则证书](../integration/Downstream/IntegralDemo/PowerRegularity.lean#L24)，直接证明[边界导数为零](../integration/Downstream/IntegralDemo/PowerRegularity.lean#L32)。二阶模型中，沿路径的第一层为 $t$，[展开行对应的成员判据](../integration/Downstream/IntegralDemo/PowerRegularity.lean#L64)化为 $0\le1+t$。两个调用都允许从闭区间内部取端点导数。
+
+在[三项联合调用](../integration/Downstream/IntegralDemo/PowerRegularity.lean#L42)中，正增益 $p$ 的首次扰动落到 0，下一轮扰动到 $2p$，严格搜索最终返回 $(p,0)$。评分关于参数的导数由真实局部实现推出。物理输出关于时间的导数由返回增益的正则性和实际最优保持推出。两者均为零，证明所用的自变量与假设各不相同。
+
+碰到奇异点时，先查[反例 108](Assumptions.md#power-108)。[机器人算例](../Tests/RobotPower.lean#L220)提供另一种边界，试验本身通过保持段求解与安全检查，但不满足 `Online.offline` 所要求的统一参数筛选。
 
 <a id="composite"></a>
 
