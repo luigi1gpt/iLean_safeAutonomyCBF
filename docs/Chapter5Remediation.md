@@ -1,14 +1,14 @@
 # 第 5 章只读审查整改台账
 
-[初审报告](第5章_机器学习与可行性理论库只读审查报告_7fd4b10.pdf) · [第 5 章逐式核查](Chapter5Coverage.md) · [原书清单](BookMap.md#step-9a) · [P1-01 验收](#p1-01) · [P1-02 验收](#p1-02) · [P1-03 验收](#p1-03) · [P1-04 验收](#p1-04) · [P1 联合验收](#joint-p1) · [P2-01 验收](#p2-01) · [P2-02 验收](#p2-02) · [P2-03 验收](#p2-03) · [前三项 P2 联合验收](#joint-p2-01-03) · [P2-04 验收](#p2-04) · [P2-05 验收](#p2-05) · [P2-06 验收](#p2-06) · [P2-04 至 P2-06 联合验收](#joint-p2-04-06)
+[初审报告](第5章_机器学习与可行性理论库只读审查报告_7fd4b10.pdf) · [第 5 章逐式核查](Chapter5Coverage.md) · [原书清单](BookMap.md#step-9a) · [P1-01 验收](#p1-01) · [P1-02 验收](#p1-02) · [P1-03 验收](#p1-03) · [P1-04 验收](#p1-04) · [P1 联合验收](#joint-p1) · [P2-01 验收](#p2-01) · [P2-02 验收](#p2-02) · [P2-03 验收](#p2-03) · [前三项 P2 联合验收](#joint-p2-01-03) · [P2-04 验收](#p2-04) · [P2-05 验收](#p2-05) · [P2-06 验收](#p2-06) · [P2-04 至 P2-06 联合验收](#joint-p2-04-06) · [P2-07 验收](#p2-07) · [P2-08 验收](#p2-08) · [P2-09 验收](#p2-09) · [P2-10 验收](#p2-10) · [P2-07 至 P2-10 联合验收](#joint-p2-07-10)
 
-**进度 10/17。** 初审基线为 `7fd4b10`，报告随 [PR #44](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/pull/44) 合并至 [6fa3d86](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/6fa3d86f4652a66379472cb326b371ef4b4c758f)。该提交只新增 PDF。[分支推送](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/51097314943)、[合并请求](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/51097428414)和[主分支](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/51101047843)的 `build`、`release-check-tests` 均通过。下列 P1 各节保留各自完成时的验收记录。四项合并后的统计见[P1 联合验收](#joint-p1)。P2-01 至 P2-03 以 [e739762](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/e7397622b4c5c5c3e8741757ced20edd630e1629) 为整改基线。P2-04 至 P2-06 从 [0a3598e](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/0a3598e701766fe1b2ad2b396fd16a64ec6c91a8) 开始。
+**进度 14/17。** 初审基线为 `7fd4b10`，报告随 [PR #44](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/pull/44) 合并至 [6fa3d86](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/6fa3d86f4652a66379472cb326b371ef4b4c758f)。该提交只新增 PDF。[分支推送](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/51097314943)、[合并请求](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/51097428414)和[主分支](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/51101047843)的 `build`、`release-check-tests` 均通过。下列 P1 各节保留各自完成时的验收记录。四项合并后的统计见[P1 联合验收](#joint-p1)。P2-01 至 P2-03 以 [e739762](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/e7397622b4c5c5c3e8741757ced20edd630e1629) 为整改基线。P2-04 至 P2-06 从 [0a3598e](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/0a3598e701766fe1b2ad2b396fd16a64ec6c91a8) 开始。最后四项 P2 从 [6d7a04e](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/6d7a04ea8ac737682d138d74b54bf06b0bd9ab07) 开始，P2-07 至 P2-10 的结果见[联合验收](#joint-p2-07-10)。
 
 | 等级 | 完成 / 总数 | 范围 |
 | --- | --- | --- |
 | P0 | 0 / 0 | 初审未发现阻断性问题。 |
 | P1 | 4 / 4 | [P1-01 选解与记录](#p1-01)、[P1-02 规则性与窗口](#p1-02)、[P1-03 停止指标](#p1-03)、[P1-04 采样执行](#p1-04)均已完成。 |
-| P2 | 6 / 10 | [P2-01 首次激活评分](#p2-01)、[P2-02 算法 1](#p2-02)、[P2-03 逐层正则性](#p2-03)、[P2-04 全局解与二阶重启](#p2-04)、[P2-05 连续精确分类](#p2-05)、[P2-06 多行共同重启](#p2-06)已完成。P2-07 至 P2-10 待处理，详见报告第 4–5、19–22 页。 |
+| P2 | 10 / 10 | [P2-01 首次激活评分](#p2-01)、[P2-02 算法 1](#p2-02)、[P2-03 逐层正则性](#p2-03)、[P2-04 全局解与二阶重启](#p2-04)、[P2-05 连续精确分类](#p2-05)、[P2-06 多行共同重启](#p2-06)、[P2-07 两轮反馈训练](#p2-07)、[P2-08 增广回放平移](#p2-08)、[P2-09 双盘冲突](#p2-09)、[P2-10 完整 60 步比较](#p2-10)已完成。详见[最后四项联合验收](#joint-p2-07-10)。 |
 | P3 | 0 / 3 | P3-01 至 P3-03 待处理，详见报告第 27–28 页。 |
 
 <a id="p1-01"></a>
@@ -283,3 +283,120 @@
 **内核与公理。** `leanchecker --verbose` 重放共 482 个模块，按源码文件逐名核对无遗漏、无重复。主库含总入口 148 个、示例 73 个、测试 230 个、独立下游 31 个。另核查本批 32 条公开结果、反例 109–111、5 个关键测试和 4 个独立下游证明的公理依赖，均只用到 `propext`、`Classical.choice`、`Quot.sound`。
 
 **工程检查。** 17 份文档的链接、定理覆盖、模块拓扑及路线一致性检查通过。6 项证据检查回归、13 项发布脚本测试及 `git diff --check` 均通过。主库现有 147 个专题模块、225 条项目内直接依赖和 67 个直接公开导入。当前版本保持 `0.4.0`。
+
+**GitHub 检查点。** [PR #48](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/pull/48) 合并到 [6d7a04e](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/6d7a04ea8ac737682d138d74b54bf06b0bd9ab07)。[工作分支](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/51400020815)、[合并请求](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/51400068051)和[主分支](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/51402624047)的 `build` 与 `release-check-tests` 均通过。这些记录对应 P2-04 至 P2-06。
+
+<a id="p2-07"></a>
+
+## P2-07 · 图 5.5 两轮实际反馈训练和首次停止
+
+**审查范围。** 初审报告第 19 页。稳定版 `v0.4.0`，本地整改基线 `6d7a04e`。完整结果见[逐式核查](Chapter5Coverage.md#feedback-rounds)和[反例 112](Assumptions.md#feedback-112)。
+
+| 步骤 | 核验及证据 |
+| --- | --- |
+| 1. 基线与语义 | 核对图 5.5、式 (5.22) 和印刷第 70 页的分母。保留 [P1-03](#p1-03) 的多步计数规则，本例固定为单步真实标签。 |
+| 2. 两个点问题 | [同一标量系统](../Tests/FeedbackPlant.lean#L28)中，原 QP 的阈值为 1，加入学习行 $H_a=x-a$ 后阈值为 $\max(1,a+1)$。给出共同输入并证明最优解存在的对应判据。 |
+| 3. 首轮记录 | [从空模型起步](../Tests/FeedbackRounds.lean#L88)，0、2、3 分别得到负、正、正标签。首轮失败率恰等于阈值 $1/3$，不得停止。 |
+| 4. 划分、拟合与替换 | [训练与留出](../Tests/FeedbackRounds.lean#L61)按编号互斥。只用前两条观测取中点，得到 $H=x-1$，留出点 3 判对。外部划分条件不提供概率保证。 |
+| 5. 第二轮 | [同状态、新编号](../Tests/FeedbackRounds.lean#L41)，当前模型拒绝 0，保留 2、3。使用增广硬行，实际调用 2 次，失败 0 次。 |
+| 6. 首次停止 | [两轮记录](../Tests/FeedbackRounds.lean#L150)与[唯一首停下标](../Tests/Counterexamples/FeedbackGeneralization.lean#L25)均经核验。新增 [LEARN-232–238](TheoremIndex.md#learn-232) 提取实际更新，刻画小阈值下的单步停止保证。 |
+| 7. 反例与补充条件 | [反例 112](../Tests/Counterexamples/FeedbackGeneralization.lean#L76)证明失效区间为 $[1,2)$，补抽 $3/2$ 后不再达标。核验[最小部署余量](../Tests/FeedbackPlant.lean#L164)、[有限覆盖和稠密延拓](../Tests/AugmentedMargin.lean#L47)，新增 [LEARN-239–242](TheoremIndex.md#learn-239)。 |
+| 8. 下游和工程 | [独立下游](../integration/Downstream/IntegralDemo/FeedbackRounds.lean#L185)通过主库总入口重建训练与首停，提取唯一替换，复核未见点。同步[调用方法](LibraryUsage.md#feedback-rounds)、索引、历史与依赖图。 |
+
+**本地验证。** 新增 2 个主库模块、4 个测试模块和 1 个独立下游模块。`lake build`、`lake build Checks`、`lake test`、独立下游构建及使用文档示例通过。主库含总入口、案例与测试合计 457 个模块，公理审计覆盖 10,585 个声明（含自动生成）。公开定理与引理、总入口可见性及历史活动编号均为 838 项。
+
+**内核与公理。** `leanchecker --verbose` 逐名核对 489 个模块，主库含总入口 150 个、案例 73 个、测试 234 个、独立下游 32 个。无遗漏或重复。另以 `#print axioms` 检查 11 条公开结果、47 条测试定理及 17 条下游定理，依赖均限于 `propext`、`Classical.choice` 和 `Quot.sound`。
+
+**工程与保留。** 核查 17 份文档的链接、定理覆盖、模块依赖和路线一致性，通过 6 项证据检查回归、13 项发布脚本测试及 `git diff --check`。主库当前有 149 个专题模块、228 条项目内直接依赖和 69 个直接公开导入。相较基线，总入口仅增加两个公开导入，原有其余 484 个 Lean 文件逐字节不变。
+
+**同步安排。** 本项保留在本地工作树。按计划待 P2-07 至 P2-10 全部完成后统一同步 GitHub。项目版本保持 `0.4.0`。
+
+<a id="p2-08"></a>
+
+## P2-08 · 平移后的学习行、增广最优解与真实回放
+
+**审查范围。** 初审报告第 20 页。稳定版 `v0.4.0`，整改基线 `6d7a04e`。完整保留 [P2-07](#p2-07) 的本地成果。见[证明与原书对应](Chapter5Coverage.md#translated-replay)、[反例 113](Assumptions.md#translated-113)和[复用方法](LibraryUsage.md#translated-replay)。
+
+| 步骤 | 核验及证据 |
+| --- | --- |
+| 1. 复核原书与基线 | 对照第 5.2.5 节、式 (5.21)–(5.22) 及已有[物理平移](../ILeanSafeAutonomyCBF/Learning/Generalization.lean#L104)。核对上次验收的 18 个文件，保留原有空模型和两轮训练接口。 |
+| 2. 区分等价层次 | [LEARN-243–246](TheoremIndex.md#learn-243) 对应分类、初始层、逐决策可行与非空判据。在原可行决策上比较学习行合取即可，[冗余行](../Tests/TranslationChecks.lean#L77)可在域外不同。 |
+| 3. 零平移复验 | [复用反例 92 的同阶版本](../Tests/TranslationChecks.lean#L41)，验证分类和一阶初值等价，但已有模型的实际标签反转。 |
+| 4. 非零平移反例 | [113](../Tests/Counterexamples/TranslatedScore.lean#L142) 取 $d=2$。精确失效区间为 $[2,r+1)$，$r$ 是 $z^3-3z^2+z-1$ 的唯一实根。另证 $4\mapsto6$ 处双方均可行，最优代价由 0 变为 $169/196$。 |
+| 5. 点问题迁移 | [LEARN-247–252](TheoremIndex.md#learn-247) 覆盖空模型和已有模型，双向保留可行性、固定决策的目标、所有最优解以及最小值取到性。[边界回归](../Tests/TranslationBoundary.lean#L36)区分非空和逐决策等价。 |
+| 6. 轨迹与标签 | [LEARN-253–260](TheoremIndex.md#learn-253) 在整条试验上正向平移与逆向恢复，保留闭段最优窗口、首次失败下标、实际调用数及筛选相容的批次。 |
+| 7. 正例与选解 | [非零平移](../Tests/TranslatedReplay.lean#L192)下，三次预算的空模型结果为 $(+1,3)$，带学习模型的结果为 $(-1,2)$。给出[沿实际前缀选解相容的充要条件](TheoremIndex.md#learn-255)，并[复验反例 102](../Tests/TranslationChecks.lean#L104)。 |
+| 8. 独立下游与工程 | [下游标量模型](../integration/Downstream/IntegralDemo/TranslatedReplay.lean#L180)验证 60 次预算和 $d=5$ 的实际结果。另证任意平移下[中点重新拟合与两轮首停](../integration/Downstream/IntegralDemo/TranslatedReplay.lean#L220)。更新入口、架构、索引及历史。 |
+
+**本地验证。** 新增主库模块 2 个、测试模块 5 个、独立下游模块 1 个、公开定理与引理 18 条。`lake build`、`lake build Checks`、`lake test`、独立下游构建及文档中的 Lean 示例通过。主库含总入口、案例和测试共 464 个模块，公理审计覆盖 10,733 个声明（含自动生成）。定理索引、总入口可见性和历史活动编号均为 856 项。
+
+**内核与公理。** `leanchecker --verbose` 逐名重放并核对 497 个模块，主库含总入口 152 个、案例 73 个、测试 239 个、独立下游 33 个。清单无遗漏或重复。另用 `#print axioms` 检查 18 条新增公开结果、63 条具名测试定理和 18 条具名下游定理，依赖限于 `propext`、`Classical.choice`、`Quot.sound`。
+
+**工程与保留。** 17 份文档的链接、定理覆盖、模块拓扑和路线一致性验证通过。6 项证据检查回归、13 项发布脚本测试和 `git diff --check` 通过。主库现有 151 个专题模块、232 条项目内直接依赖和 70 个直接公开导入。相较 P2-07 验收快照，总入口仅增加 `Learning.TranslatedReplay` 一行公开导入，原有其余 491 个 Lean 文件逐字节不变。P2-07 的定理历史、反例及验收记录均保留。
+
+**同步安排。** 本项与 P2-07 均保留在本地，待 P2-07 至 P2-10 全部完成后统一同步 GitHub。项目版本保持 `0.4.0`。
+
+<a id="p2-09"></a>
+
+## P2-09 · 两个单盘 QP 各有最优解，联合 QP 无解
+
+**审查范围。** 初审报告第 21 页，第 5.2.6 节。稳定版 `v0.4.0`，整改基线 `6d7a04e`。保留 [P2-07](#p2-07) 和 [P2-08](#p2-08) 的本地成果。[完整推导](Chapter5Coverage.md#opposed-rows) · [反例 114](Assumptions.md#pair-114) · [复用示例](LibraryUsage.md#opposed-rows)
+
+| 步骤 | 核验及证据 |
+| --- | --- |
+| 1. 固定模型 | 复核[原盘分离与膨胀后重叠](../Examples/RobotDiskGeometry.lean#L26)，沿用既有输入盒与单位增益。对比[反例 97](Assumptions.md#horizon-97)的单盘后继失效。 |
+| 2. 核验初态 | 在 $(23.5,20.5,\pi/4,1)$ 计算[距离、法向速度、转向系数和曲率](../Examples/RobotDiskPair.lean#L48)。两盘相对阶在此点均为 2，初始两层都严格为正。 |
+| 3. 分别可行 | 对两盘分别取 $(-0.2,-0.5)$、$(0.2,-0.5)$，最大残差均大于 0.0734041。另证[单盘 QP 取到最优值](../Examples/RobotDiskPairQP.lean#L57)和首轮正标签。 |
+| 4. 联合不可行 | 转向项符号相反，较小残差[只在零转向、最大制动时达到最大值](../Examples/RobotDiskPairQP.lean#L81)，仍小于 $-0.0930058$。对应通用结果 [CON-034–041](TheoremIndex.md#con-034)。 |
+| 5. 物理轨迹 | [六秒经典解](../Examples/RobotDiskPairBrake.lean#L75)在 2.5 秒停车，累计路程 $49/48$ 米。两盘最小净空均大于 0.133 米。[四行计划与经典 OCP](../Tests/Counterexamples/RobotDiskPair.lean#L71)共用这一轨迹。 |
+| 6. 独立登记 | [`counterexample114`](../Tests/Counterexamples/RobotDiskPair.lean#L79) 证明物理可行但 60 次预算首调失败。初筛前任意模型、任意正预算都只给出 $(-1,1)$。 |
+| 7. 补充条件 | [CON-042–043](TheoremIndex.md#con-042) 区分同步修改硬行和改变输入盒。只增大转向界无效。[制动界](../Examples/RobotDiskPairQP.lean#L131)或[第二层增益](../Tests/RobotDiskPairGain.lean#L59)各有精确临界值。只保证当前点可行。 |
+| 8. 独立调用 | [下游一阶系统](../integration/Downstream/IntegralDemo/OpposedRows.lean#L96)验证冲突区间、两端点、非零转向正例和最优松弛。更新总入口、定理索引、历史、架构和使用说明。 |
+
+**本地验证。** 新增主库模块 1 个、案例 3 个、测试 2 个、独立下游模块 1 个。`lake build`、`lake build Checks`、`lake test`、独立下游构建和文档示例编译通过。公理审计覆盖 470 个模块、10,874 个声明（含自动生成）。866 条公开定理与引理全部通过索引、总入口可见性和历史检查。另用 `#print axioms` 检查 10 条新增公开结果、54 条案例定理、16 条测试定理、17 条下游定理，所用公理限于 `propext`、`Classical.choice`、`Quot.sound`。
+
+**内核回放。** `leanchecker --verbose` 重放主库含总入口 153 个模块、案例 76 个、测试 241 个和独立下游 34 个。将日志与源码清单逐名比较，504 个模块均通过，无重复或遗漏。
+
+**工程与保留。** 17 份文档的证据检查、路线一致性、6 项证据回归、13 项发布脚本测试和 `git diff --check` 通过。当前公开入口直接导入 71 个模块，覆盖 152 个专题模块和 233 条项目内直接依赖。与 P2-08 验收后的工作树逐文件比较，总入口只增加 `Constraints.OpposedRows` 的一行公开导入，其余 499 个原有 Lean 文件逐字节一致。P2-07、P2-08 的验收记录、反例和定理历史均保留。
+
+**同步安排。** 本批待 P2-07 至 P2-10 全部完成后统一同步 GitHub。本次保持项目版本 `0.4.0`。
+
+<a id="p2-10"></a>
+
+## P2-10 · 学习约束下完整 60 步的最优回放及其行程损失
+
+**审查范围。** 初审报告第 22 页，第 5.2.6 节图 5.8。稳定版 `v0.4.0`，整改基线 `6d7a04e`。[完整推导](Chapter5Coverage.md#braking-loss) · [反例 115](Assumptions.md#cap-115) · [公共接口与下游示例](LibraryUsage.md#braking-loss)
+
+| 步骤 | 核验及证据 |
+| --- | --- |
+| 1. 固定比较对象 | 沿用[反例 101](Assumptions.md#conservative-101)的起点、两盘、输入盒与代价。学习分数由项目构造，复用既有的两点拟合证明。 |
+| 2. 建立递推 | [精确位置与速度更新](../Examples/RobotCapSteps.lean#L39)给出 $H,B$ 的递推和加速度平方加权和。斜率 $1/4$ 时首个制动量为 $3/8$。 |
+| 3. 核验不变性 | [归纳证明](../Examples/RobotCapInvariant.lean#L23)覆盖所有 $0\le k\le1/3$。保持 $H,B\ge0$、$0<v\le1.5$ 和 $B\le1.5k$，并单独给出 $k=1/4$ 的速度变化界。 |
+| 4. 核验逐点 QP | 检验两条物理硬行、学习行与软 CLF。[代价差](../Examples/RobotCapQP.lean#L52)控制转向、加速度和松弛偏差，三者同时为零才达到最优。 |
+| 5. 拼接与采样间安全 | [常输入解](../Examples/RobotCapStitch.lean#L23)在切换点相接。[完整回放](../Examples/RobotCapWindow.lean#L33)存在且在给定窗口内唯一。验证[每个闭段的安全性](../Examples/RobotCapWindow.lean#L67)和终点覆盖。 |
+| 6. 严格终点界 | [整数证书](../Examples/RobotCapBounds.lean#L44)经内核验证，再与实数轨迹对应。末位置、末速度和加速度平方加权和均给出宽度 $10^{-6}$ 的开区间。 |
+| 7. 反例与补充条件 | [反例 115](../Tests/Counterexamples/RobotCap.lean#L58)中两次判定均为 $(+1,60)$，但增广行程损失率严格在 48.28% 与 48.29% 之间。对任意正预算，给出[保留两点拟合的正斜率](../Tests/Counterexamples/RobotCap.lean#L84)。 |
+| 8. 下游与入库 | [SD-045–052](TheoremIndex.md#sd-045) 进入公共库。[下游两段制动](../integration/Downstream/IntegralDemo/BrakingLoss.lean#L147)产生相同末速和加速度能量，却分别行驶 $13/8$ 和 $15/8$ 米。 |
+
+**结论范围。** 以上结果比较逐次最优控制在固定窗口中的进展。未假定六秒累计代价最优，未给原书训练数据或其他初态作性能保证。
+
+<a id="joint-p2-07-10"></a>
+
+## P2-07 至 P2-10 联合验收
+
+以 [6d7a04e](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/6d7a04ea8ac737682d138d74b54bf06b0bd9ab07) 为共同基线。四项合计新增 6 个主库模块、9 个案例模块、12 个测试模块、4 个独立下游模块、47 条公开定理与引理、4 个编号反例。各项的本地验收数据与同步安排保留当时记录。
+
+| 整改项 | 新增公开结果 | 编号反例 | 交叉检查 |
+| --- | --- | --- | --- |
+| [P2-07](#p2-07) | LEARN-232–242 | [112](Assumptions.md#feedback-112) | 两轮训练、首次停止、未见输入区间与泛化所需裕度。 |
+| [P2-08](#p2-08) | LEARN-243–260 | [113](Assumptions.md#translated-113) | 分类一致、学习行可行性、增广最优解与整段回放的平移条件。 |
+| [P2-09](#p2-09) | CON-034–043 | [114](Assumptions.md#pair-114) | 物理制动可行，两盘各自有解，联合问题首次即失败。 |
+| [P2-10](#p2-10) | SD-045–052 | [115](Assumptions.md#cap-115) | 首筛、可行判定、闭段安全、决策唯一性与行程损失分别核验。 |
+
+**构建与索引。** `lake build`、`lake build Checks`、`lake test` 和独立下游构建通过。公理审计覆盖主库、案例和测试的 478 个模块、11,021 个声明（含自动生成）。874 条公开定理与引理均通过索引、总入口可见性和历史检查。主库现有 153 个专题模块、233 条项目内直接依赖、72 个直接公开导入。项目版本保持 `0.4.0`。
+
+**交叉验证。** 本批 47 条公开定理与引理、93 条案例定理、132 条测试定理及 60 条独立下游定理合并进行 `#print axioms` 核查，共 332 条，所用公理限于 `propext`、`Classical.choice`、`Quot.sound`。四项使用示例在独立下游同时编译，均只导入公共总入口。17 份文档的链接、定理覆盖、模块拓扑与路线一致性核验通过。6 项证据检查回归和 13 项发布脚本测试均通过。
+
+**保留范围。** 开始 P2-10 时逐文件核对 P2-09 验收快照，共 551 个文件。除总入口增加 `SampledData.BrakingLoss` 的公开导入外，原有 506 个 Lean 文件内容逐字节一致。P2-07 至 P2-09 的编号、定理类型历史和反例均保留。
+
+**内核回放。** 按文件清单逐名核对 `leanchecker --verbose` 日志，主库含总入口 154 个模块、案例 82 个、测试 242 个、独立下游 35 个，共 513 个模块全部通过，无重复或遗漏。四个反例主命题 `counterexample112` 至 `counterexample115` 均在本次检查范围内。

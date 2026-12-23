@@ -5,6 +5,7 @@ public import ILeanSafeAutonomyCBF.CBF.Restricted
 public import ILeanSafeAutonomyCBF.CBF.Violation
 public import ILeanSafeAutonomyCBF.CLF.ExponentialStability
 public import ILeanSafeAutonomyCBF.Constraints.JointFeasibility
+public import ILeanSafeAutonomyCBF.Constraints.OpposedRows
 public import ILeanSafeAutonomyCBF.Constraints.ScalarBounds
 public import ILeanSafeAutonomyCBF.Constraints.SymmetricBox
 public import ILeanSafeAutonomyCBF.Dynamics.GlobalExistence
@@ -31,8 +32,10 @@ public import ILeanSafeAutonomyCBF.Invariance.Intersection
 public import ILeanSafeAutonomyCBF.Invariance.Nagumo
 public import ILeanSafeAutonomyCBF.Invariance.SafeExistence
 public import ILeanSafeAutonomyCBF.Learning.AugmentedHold
+public import ILeanSafeAutonomyCBF.Learning.AugmentedMargin
 public import ILeanSafeAutonomyCBF.Learning.ClosedRegion
 public import ILeanSafeAutonomyCBF.Learning.ContinuousLabels
+public import ILeanSafeAutonomyCBF.Learning.FeedbackGuarantee
 public import ILeanSafeAutonomyCBF.Learning.Generalization
 public import ILeanSafeAutonomyCBF.Learning.GlobalRestarts
 public import ILeanSafeAutonomyCBF.Learning.PowerChain
@@ -45,6 +48,7 @@ public import ILeanSafeAutonomyCBF.Learning.ScoreDerivative
 public import ILeanSafeAutonomyCBF.Learning.SearchPriority
 public import ILeanSafeAutonomyCBF.Learning.StoppingRate
 public import ILeanSafeAutonomyCBF.Learning.TransverseEvent
+public import ILeanSafeAutonomyCBF.Learning.TranslatedReplay
 public import ILeanSafeAutonomyCBF.OptimalControl.CostShift
 public import ILeanSafeAutonomyCBF.OptimalControl.Feasibility
 public import ILeanSafeAutonomyCBF.OptimalControl.PiecewiseClassical
@@ -52,6 +56,7 @@ public import ILeanSafeAutonomyCBF.OptimalControl.PiecewiseCost
 public import ILeanSafeAutonomyCBF.OptimalControl.SquaredEffort
 public import ILeanSafeAutonomyCBF.Optimization.RelaxedInterval
 public import ILeanSafeAutonomyCBF.Optimization.ScalarInterval
+public import ILeanSafeAutonomyCBF.SampledData.BrakingLoss
 public import ILeanSafeAutonomyCBF.SampledData.StoppingMargin
 public import ILeanSafeAutonomyCBF.SampledData.TrackingError
 public import ILeanSafeAutonomyCBF.Synthesis.CBFQP

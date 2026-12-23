@@ -1,6 +1,6 @@
 # 第 5 章逐式核查 · 参数学习与状态可行性
 
-[第 5 章审查整改](Chapter5Remediation.md) · [P1-01 回放与选解](#replay-choice) · [反例 102](Assumptions.md#choice-102) · [P1-02 单步可靠性](#regular-depth) · [反例 103](Assumptions.md#depth-103) · [P1-03 停止与失败率](#stopping-rate) · [反例 104](Assumptions.md#rate-104) · [P1-04 增广最优保持](#augmented-hold) · [反例 105](Assumptions.md#hold-105) · [P2-01 首触评分](#score-derivative) · [反例 106](Assumptions.md#score-106) · [P2-02 算法 1](#search-priority) · [反例 107](Assumptions.md#priority-107) · [P2-03 逐层正则性](#power-regularity) · [反例 108](Assumptions.md#power-108) · [P2-04 全局重启](#global-restarts) · [反例 109](Assumptions.md#escape-109) · [P2-05 连续分类](#continuous-labels) · [反例 110](Assumptions.md#half-open-110) · [P2-06 多行计划](#joint-restarts) · [反例 111](Assumptions.md#joint-111)
+[第 5 章审查整改](Chapter5Remediation.md) · [P1-01 回放与选解](#replay-choice) · [反例 102](Assumptions.md#choice-102) · [P1-02 单步可靠性](#regular-depth) · [反例 103](Assumptions.md#depth-103) · [P1-03 停止与失败率](#stopping-rate) · [反例 104](Assumptions.md#rate-104) · [P1-04 增广最优保持](#augmented-hold) · [反例 105](Assumptions.md#hold-105) · [P2-01 首触评分](#score-derivative) · [反例 106](Assumptions.md#score-106) · [P2-02 算法 1](#search-priority) · [反例 107](Assumptions.md#priority-107) · [P2-03 逐层正则性](#power-regularity) · [反例 108](Assumptions.md#power-108) · [P2-04 全局重启](#global-restarts) · [反例 109](Assumptions.md#escape-109) · [P2-05 连续分类](#continuous-labels) · [反例 110](Assumptions.md#half-open-110) · [P2-06 多行计划](#joint-restarts) · [反例 111](Assumptions.md#joint-111) · [P2-07 两轮反馈](#feedback-rounds) · [反例 112](Assumptions.md#feedback-112) · [P2-08 增广回放平移](#translated-replay) · [反例 113](Assumptions.md#translated-113) · [P2-09 双盘共同输入](#opposed-rows) · [反例 114](Assumptions.md#pair-114) · [P2-10 六秒进展](#braking-loss) · [反例 115](Assumptions.md#cap-115)
 
 [路线 9a](BookMap.md#step-9a) · [反例 82–87](Assumptions.md#fit-82) · [调用方法](LibraryUsage.md#learning) · [定理索引](TheoremIndex.md#learn-001)
 
@@ -264,7 +264,7 @@ r=\frac{\#\{i\in I:\ell_i=-1\}}{\sum_{i\in I}q_i},
 A_T=\frac{\#\{i\in T:\widehat\ell_i=\ell_i\}}{\#T}.
 $$
 
-分母为零时不定义比率。图 5.5 的停止条件是 $r<\varepsilon$，相等时继续。[计数测试](../Tests/FeedbackTraining.lean#L47)中两条保留样本共三次求解，一条失败，故 $1/3<2/5<1/2$，误用样本数作分母会改变决策。若 $0<\varepsilon\sum q_i\le1$，达标等价于本批零失败。多步回放的两种分母、精确换算和模型存在条件见[整改 P1-03](#stopping-rate)。
+分母为零时不定义比率。图 5.5 的停止条件是 $r<\varepsilon$，相等时继续。[计数测试](../Tests/FeedbackTraining.lean#L47)中两条保留样本共三次求解，一条失败，故 $1/3<2/5<1/2$，误用样本数作分母会改变决策。若 $0<\varepsilon\sum q_i\le1$，达标等价于本批零失败。多步回放的两种分母、精确换算和模型存在条件见[整改 P1-03](#stopping-rate)。从空模型到首停的完整构造见[整改 P2-07](#feedback-rounds)。
 
 [反例 93](Assumptions.md#accuracy-93)否定仅凭训练拟合推出固定测试准确率逐轮改善和预测不可行域逐轮缩小。[反例 94](Assumptions.md#stopping-94)分别展示初筛造成零失败和永不停止。它们使用抽象标签，检验流程的逻辑后果。若每一未停轮的正失败数严格下降，则首停所需替换次数不超过首轮失败数。这个充分条件不随模型更新自动成立。
 
@@ -298,7 +298,7 @@ $$
 
 相对坐标不变可以保持分数。要迁移物理标签，另查[物理对称性](../ILeanSafeAutonomyCBF/Learning/Generalization.lean#L104)。给定平移 $d$，要求时钟一致、平移后向量场一致且每个对应点的整个式 (5.3) 问题相同，包含 CLF 和代价。在状态轨迹上加 $d$、保留控制和松弛，逐段导数与最优前缀对应。逆平移给出双向标签和成功路径存在性的等价。完整 SP1 重放还要核对步数、起点和目标初值层。
 
-[反例 96](Assumptions.md#transfer-96)同步平移障碍和初始绝对位置，保持相对特征及动力学参考点不变，得到相反的真实标签。[正例](../Tests/Generalization.lean#L52)同步平移动力学中的参考位置，连同[完整执行](../Tests/Generalization.lean#L120)一起迁移。这是充分条件。仅迁移单步标签时未必需要完整点问题相等。新增其他障碍或学习行时，必须再次核对共同输入与相应模型。
+[反例 96](Assumptions.md#transfer-96)同步平移障碍和初始绝对位置，保持相对特征及动力学参考点不变，得到相反的真实标签。[正例](../Tests/Generalization.lean#L52)同步平移动力学中的参考位置，连同[完整执行](../Tests/Generalization.lean#L120)一起迁移。这是充分条件。仅迁移单步标签时未必需要完整点问题相等。新增其他障碍或学习行时，必须再次核对共同输入与相应模型。增广判据和具体回放见 [P2-08](#translated-replay)。
 
 **注 5.3 的界限。** 参数搜索固定增益后仍要检查具体初值和执行。采样学习可以改变判定深度，代价是新硬行可能排除原有最优解，甚至排除全部控制。这里用[反例 92 的严格代价上升](../Tests/Counterexamples/AugmentedQP.lean#L208)量化这种保守性。未把注中的经验判断提升为普遍性能排序，也未实现神经网络训练或可微求解器。
 
@@ -316,7 +316,7 @@ $$
 
 ## 第 5.2.6 节 · 双圆盘机器人控制
 
-以 [v0.4.0](Release.md#v0-4-0) 为稳定基线，以 [a055996](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/a05599693117dc3c9390362e512c87a08ff35d30) 为开发基线。原书印刷第 71–72 页（PDF 第 87–88 页），参数回查第 5.1.5 节印刷第 61–63 页（PDF 第 77–79 页）。本节没有新增编号定理。下文的充要条件、反例与补充假设由项目提出。
+以 [v0.4.0](Release.md#v0-4-0) 为稳定基线，以 [a055996](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/a05599693117dc3c9390362e512c87a08ff35d30) 为开发基线。原书印刷第 71–72 页（PDF 第 87–88 页），参数回查第 5.1.5 节印刷第 61–63 页（PDF 第 77–79 页）。本节没有新增编号定理。下文的充要条件、反例与补充假设由项目提出。另见[对称起点的首次联合冲突](#opposed-rows)。
 
 **先看区别。** 在相同的四维动力学、双圆盘、增益和代价下，仅改变初始横坐标和速度，可得到四种不同的执行结果。下表固定 $y=28$、$\theta=0$。一次判定从 $t=0$ 开始计数。
 
@@ -365,7 +365,7 @@ $$
 
 ### 学习约束的保守性
 
-10. **在同一状态比较两个问题。** 选取[构造分数](../Examples/RobotDiskLearning.lean#L23) $H_k=1.5-v-k(x-1)$，两盘索引共享同一约束，重复要求等价于[单条学习行](../Examples/RobotDiskLearning.lean#L52) $-a-kv\cos\theta+H_k\ge0$。该输出[处处相对阶为 1](../Examples/RobotDiskLearning.lean#L38)。在 $(1,28,0,1.5)$ 处，$H_k=0$。固定 $k\ge0$ 后，首步增广 QP 可行当且仅当 $k\le1/3$，可行时[最优决策](../Examples/RobotDiskLearning.lean#L99)可以取 $(0,-1.5k,0)$，代价为 $(1.5k)^2$。[反例 101](Assumptions.md#conservative-101)展示拟合正确而代价严格增加、甚至无解的两种情形。
+10. **在同一状态比较两个问题。** 选取[构造分数](../Examples/RobotDiskLearning.lean#L23) $H_k=1.5-v-k(x-1)$，两盘索引共享同一约束，重复要求等价于[单条学习行](../Examples/RobotDiskLearning.lean#L52) $-a-kv\cos\theta+H_k\ge0$。该输出[处处相对阶为 1](../Examples/RobotDiskLearning.lean#L38)。在 $(1,28,0,1.5)$ 处，$H_k=0$。固定 $k\ge0$ 后，首步增广 QP 可行当且仅当 $k\le1/3$，可行时[最优决策](../Examples/RobotDiskLearning.lean#L99)可以取 $(0,-1.5k,0)$，代价为 $(1.5k)^2$。[反例 101](Assumptions.md#conservative-101)展示拟合正确而代价严格增加、甚至无解的两种情形。[P2-10](#braking-loss)补齐 $k=1/4$ 的完整六秒比较。
 11. **再比较整条执行。** 对固定的原最优窗口，保持这一条轨迹及其决策为增广最优解，等价于每个实际选择的输入都通过学习行。[原巡航完整保留当且仅当 $k=0$](../Tests/Counterexamples/RobotLearning.lean#L64)（限 $k\ge0$）。对停车点，若学习行保留原平衡输入，所有新增广最优解仍强制使用该输入。取 $k=1/10$ 可[同时分对三个起点并保留陷阱](../Tests/Counterexamples/RobotLearning.lean#L88)。要保证脱困，至少应消除强制静止的机制，还要给出可行延拓和进展证据。
 
 **主库结果**　[LEARN-110](TheoremIndex.md#learn-110) · [LEARN-112](TheoremIndex.md#learn-112)
@@ -870,6 +870,243 @@ $$
 | [双圆盘物理约束](../Tests/RobotRows.lean#L39) | 在物理层用平方距离减 49 表示两盘，另加 $v$ 与 $2-v$。证明原 `FeasibleStart` 与四行共同域等价。沿指定的全局制动轨迹，[每个时刻都有六秒新计划](../Tests/RobotRows.lean#L119)。未由此推出任意起点的闭环不变性或 60 拍 QP 的最优性。 |
 | [独立下游](LibraryUsage.md#joint-restarts) | 对二阶系统所有非负象限起点和任意正规划时长，零反馈均有实际全局解，逐时取出一对见证同时满足两行和编码后的经典 OCP。 |
 
+<a id="feedback-rounds"></a>
+
+## P2-07 · 图 5.5 的两轮反馈训练与停止保证
+
+原书 §5.2.4 的图 5.5 及不可行率定义见印刷第 69–70 页（PDF 第 85–86 页）。结合[式 (5.22)](#augmented)、[原有训练协议](#training)及[两种失败率](#stopping-rate)复审。以下中点学习器、测试数据、阈值与推广定理均为项目补充。
+
+### 从抽样到首次停止
+
+沿用[反例 89 的动力学](../Tests/Counterexamples/StateLabels.lean#L25)，$\dot x=-2+u$，$0\le u\le1$，$b=x$，物理与学习行均用单位增益。两轮都调用 `feedbackLabel`，深度为 1，每个保留编号求解一次。原模型的两步窗口不参与本次标签。CLF 可自由松弛，故检验全部硬行是否有共同输入即可。对 $H_a(x)=x-a$，
+
+$$
+q_b=x+u-2,\qquad q_a=x+u-a-2.
+$$
+
+两行都随 $u$ 增大，先用 $u\le1$ 得到必要条件，再用 $u=1$ 同时满足下界。因此[原问题](../Tests/FeedbackPlant.lean#L28)可行当且仅当 $x\ge1$，[增广问题](../Tests/FeedbackPlant.lean#L40)可行当且仅当 $x\ge\max(1,a+1)$。紧输入与连续目标还给出[最优解存在的同一阈值](../Tests/FeedbackPlant.lean#L64)。标签来自精确数学判据，无需假定数值求解器返回成功。
+
+| 批次 | 编号对应状态 | 判据与保留标签 | 失败 / 调用 | 对照 $\varepsilon=1/3$ |
+| --- | --- | --- | --- | --- |
+| [下标 0](../Tests/FeedbackRounds.lean#L22) | 0、1、2 对应 0、2、3 | 从空模型起步。均满足初筛，原 QP 给出负、正、正 | $1/3$ | 相等，继续训练 |
+| [下标 1](../Tests/FeedbackRounds.lean#L30) | 3、4、5 对应 0、2、3 | 编号 3 未通过 $H_1\ge0$，无调用。编号 4、5 的增广 QP 均为正 | $0/2$ | 严格小于，首次停止 |
+| [替代第二轮](../Tests/Counterexamples/FeedbackGeneralization.lean#L92) | 在第二批外增加编号 6 对应 $3/2$ | 保持同一模型，新增状态通过筛选，增广 QP 给出负标签 | $1/3$ | 再次相等，不能停止 |
+
+第一轮[训练编号为 0、1，留出编号为 2](../Tests/FeedbackRounds.lean#L61)。[中点规则](../Tests/FeedbackRounds.lean#L54)仅读取训练观测，要求恰有两个异号样本，负点在左。由 $(0+2)/2=1$ 唯一得到 $H=x-1$。留出的 3 分类正确，准确率为 $1/1$。本例的外部划分谓词核对基数及覆盖，`Split` 核对互斥。跨批编号不同但状态重复，不能据此主张独立同分布、统计无偏或域外准确率。
+
+[两轮运行](../Tests/FeedbackRounds.lean#L150)在同一 `Protocol` 下检查 `Recorded`、`Round` 和 `Run`。首轮未停才触发拟合替换，停止轮无需产生新模型。[首停下标唯一为 1](../Tests/Counterexamples/FeedbackGeneralization.lean#L25)，两轮只有一次模型替换。补抽是对照实验，不属于这条已停止的运行。
+
+[LEARN-232](TheoremIndex.md#learn-232) · [LEARN-233](TheoremIndex.md#learn-233) · [LEARN-234](TheoremIndex.md#learn-234)
+
+### 精确失效区间及保证范围
+
+[反例 112](Assumptions.md#feedback-112)中的分数 $H=x-1$ 对原问题全域精确。通过筛选却无法满足增广硬行的全体原可行点为 $[1,2)$。区间内每一点都未被抽到，其[原标签为正、增广标签为负](../Tests/Counterexamples/FeedbackGeneralization.lean#L62)。两种失败率在这两轮完全相同，问题仍然存在。查准原问题与加入学习行后仍有共同输入是两个命题。
+
+对真实单步记录，调用总数等于保留数 $N$。失败恰好发生在池内、获准且当轮问题不可行的编号上。当 $N>0$ 且 $0<\varepsilon N\le1$ 时，严格停止等价于所有获准抽样均可行。若目标域中每一点都被获准样本命中，结论可逐点转移。[本例直接覆盖](../Tests/Counterexamples/FeedbackGeneralization.lean#L37)的是 $\{2,3\}$。
+
+[LEARN-235](TheoremIndex.md#learn-235) · [LEARN-236](TheoremIndex.md#learn-236) · [LEARN-237](TheoremIndex.md#learn-237) · [LEARN-238](TheoremIndex.md#learn-238)
+
+| 推广路线 | 需补充的证据 | 能够推出的结论 |
+| --- | --- | --- |
+| 保持模型，收紧部署筛选 | 对该标量族证明 [最小阈值](../Tests/FeedbackPlant.lean#L164) $m\ge\max(1-a,1)$，并要求 $x\ge0$ 且 $H_a\ge m$ | 对 $a=1$，$H\ge1$ 等价于增广可行。只要求 $H>0$ 仍会误收 $3/2$ |
+| 有限闭球覆盖 | 中心 $s_i$ 需给出同一个合法输入 $u_i$，使每条物理和学习硬行在球心的值至少为该行 Lipschitz 常数乘半径。目标中的每一点须落在某个球内 | 逐行减去最大变化后仍非负，再逐点选松弛。[状态 3、半径 1、输入 1](../Tests/AugmentedMargin.lean#L29)给出余量 2 和 1，覆盖 $[2,4]$，包括未见点 $5/2$ |
+| 闭性与稠密性 | 输入集紧，固定模型、参数和时刻，各硬行关于状态和输入联合连续。目标包含于已证成功集的闭包 | 消去无界松弛后投影闭集，成功集的极限点仍可行。[正例](../Tests/AugmentedMargin.lean#L67)另证整个 $(2,\infty)$ 成功，再补上 2。有限的 $\{2,3\}$ 本身是闭集 |
+
+[LEARN-239](TheoremIndex.md#learn-239) · [LEARN-240](TheoremIndex.md#learn-240) · [LEARN-241](TheoremIndex.md#learn-241) · [LEARN-242](TheoremIndex.md#learn-242)
+
+以上推广只保证当前时刻的点问题可行，不能单凭一次首停推出后继可行、整段安全或统计置信度。参见[下游复用](LibraryUsage.md#feedback-rounds)及[验收记录](Chapter5Remediation.md#p2-07)。
+
+<a id="translated-replay"></a>
+
+## P2-08 · 第 5.2.5 节的增广 QP 与最优回放迁移
+
+原书印刷第 70 页（PDF 第 86 页）讨论同类障碍换位置后如何使用预训练曲面，并指出训练所得曲面可能不唯一。这里研究固定平移 $x\mapsto x+d$ 下的确定性等价。以下充要条件、反例与回放定理均为项目补充。它们不评价未知环境的统计泛化能力。
+
+### 分类器、原始问题与学习行
+
+[原始平移](#translation)给出相同时钟、对应状态处相同的受控向量场，以及整个式 (5.3) 点问题相同，包含目标和松弛。它允许保留控制与松弛、只平移状态。增加式 (5.21) 的学习行后，需要按待迁移的对象分别检查条件。
+
+| 对象 | 条件与适用范围 |
+| --- | --- |
+| 初筛 | `SameAcceptance` 比较两个接受域。逐行非负性等价足够，零分仍接纳。双方全为一阶时可推出学习初始层对应。高阶需补证其余层。物理初筛也需单独匹配。 |
+| 点问题有解 | 固定 $t,x$，在同一原可行域内，分别存在一个满足源学习行、一个满足目标学习行的决策。比较这两个存在命题的真值即可，允许两边都无解。 |
+| 逐决策可行性 | 对每一个原可行的 $(u,\delta)$，两侧全部学习行对这个 $u$ 的接纳结果等价。用 [`RowsAgreeAt`](../ILeanSafeAutonomyCBF/Learning/FeedbackTranslation.lean#L49) 表达。只需比较合取，无需逐行数值相等。 |
+
+令 $D$ 表示该点原始 QP 的可行决策集，$L,L'$ 分别是两个对应状态下满足全部学习行的共同输入集。原始平移使 $D$ 可共用。利用[增广可行决策的分解](../ILeanSafeAutonomyCBF/Learning/AugmentedQP.lean#L71)，得到
+
+$$
+\{z\in D:z_1\in L\}=\{z\in D:z_1\in L'\}
+\quad\Longleftrightarrow\quad
+\forall z\in D,\quad z_1\in L\ \Longleftrightarrow\ z_1\in L'.
+$$
+
+这里 $z=(u,\delta)$，$z_1=u$。左推右时固定一个原可行决策，消去两边同时满足的原约束。右推左时分开考虑原可行与原不可行决策。若原可行域为空，判据自动成立。即使该域非空，也允许学习行在原本不准执行的输入上不同。[冗余学习行正例](../Tests/TranslationChecks.lean#L77)用 $H=x$ 和 $\widetilde H=x+1$ 检查了这一点。[反例 113 的第二组状态](../Tests/TranslationBoundary.lean#L36)反过来说明，仅保留非空性并不能保留逐决策可行性。
+
+[LEARN-243](TheoremIndex.md#learn-243) · [LEARN-244](TheoremIndex.md#learn-244) · [LEARN-245](TheoremIndex.md#learn-245) · [LEARN-246](TheoremIndex.md#learn-246)
+
+### 最优决策与实际轨迹
+
+[`FeedbackTranslation`](../ILeanSafeAutonomyCBF/Learning/FeedbackTranslation.lean#L78)在原始平移上加入反馈点问题的逐决策等价。首轮两个模型都为空，直接用 `feedback_none`。已有模型时用 `feedback_some`，在所有时刻及对应状态提供上面的判据。全局条件便于复用，单条轨迹不必检验从未访问的点才能比较其每一步。
+
+增广只加入硬行，固定决策的目标保留。对任一给定决策，先转移其可行性，再转移与每个可行竞争决策的代价比较。由此得到全部最优决策的双向对应，并可在存在量词下转移最小值取到性。这一路线沿用整个式 (5.3) 相同这一充分条件。仅保留最优解时，保持可行域与代价次序也足够，不能由本结果反推出数值相等是必要条件。
+
+[LEARN-247](TheoremIndex.md#learn-247) · [LEARN-248](TheoremIndex.md#learn-248) · [LEARN-249](TheoremIndex.md#learn-249) · [LEARN-250](TheoremIndex.md#learn-250) · [LEARN-251](TheoremIndex.md#learn-251) · [LEARN-252](TheoremIndex.md#learn-252)
+
+设试验包含状态轨迹和决策序列。对轨迹逐点加 $d$，决策序列不变。常向量平移不改变导数，时钟和向量场相容，于是每个闭保持段的微分方程及两端点条件都保留。逐拍应用最优性等价，得到[完整窗口双向迁移](../ILeanSafeAutonomyCBF/Learning/TranslatedReplay.lean#L39)。有并列最优输入时，对具体确定性选择器，只要且必须在这条已执行前缀的采样点上选择相同输入，才能保留该前缀。对全体可能前缀，处处相容是一个方便的充分条件。[反例 102 的复验](../Tests/TranslationChecks.lean#L104)保持物理问题和最优解集合不变，改用另一条选择规则就能改变标签。
+
+[LEARN-253](TheoremIndex.md#learn-253) · [LEARN-254](TheoremIndex.md#learn-254) · [LEARN-255](TheoremIndex.md#learn-255)
+
+### 标签、调用次数和训练批次
+
+深度 $n$ 的回放记录由 $k<n$ 个已执行的最优保持段及其后的终端判定组成。平移保持每一段，也保持终端问题的可行与不可行。逆向给目标试验减去 $d$，恢复源试验。因而保留符号 $\ell$ 与实际调用次数 $q=k+1$。负标签的首次失败下标为 $q-1$。正标签要求 $q=n$，最后一次仅检验可行，不能由标签多推一个已执行的保持段。无选择规则时，迁移的是所有可能的 $(\ell,q)$，不预设结果唯一。深度为零时两边都不产生标签。
+
+筛选等价使 `Checked` 和 `Recorded` 双向转移，退样仍不计入调用。`Batch.translate` 只改状态，编号、保留集、标签、调用数均不变，同一阈值下该批的停止判定不变。若要重新训练，还须证明划分与学习器在新坐标下产生对应的模型。
+
+[LEARN-256](TheoremIndex.md#learn-256) · [LEARN-257](TheoremIndex.md#learn-257) · [LEARN-258](TheoremIndex.md#learn-258) · [LEARN-259](TheoremIndex.md#learn-259) · [LEARN-260](TheoremIndex.md#learn-260)
+
+| 回归 | 已核验的结果 |
+| --- | --- |
+| [零平移负例](../Tests/TranslationChecks.lean#L41) | 反例 92 的同阶版本在 $(1,0)$ 使用 $q$ 和 $q\exp(v)$，接受域与一阶初始层完全一致，原始标签与两种增广标签依次为正、正、负。 |
+| [非零平移负例 113](Assumptions.md#translated-113) | 物理平移与初筛成立。对应点 $2\mapsto4$ 的学习行从 $u-1$ 变为 $4u-6$，可行性反转。$4\mapsto6$ 两边可行，最优代价发生变化。 |
+| [非零平移正例](../Tests/TranslatedReplay.lean#L192) | 参考位置与障碍同时移动，初态 $(4,0)\mapsto(6,0)$。源位置沿零输入为 $2+2e^{-t}$，学习行是 $p-4+u$。首个保持段后 $p<3$，即使 $u=1$ 也不可行。以 3 次调用为预算，两侧空模型均只出现 $(+1,3)$，已有模型均只出现 $(-1,2)$。该回放预算单独指定。 |
+| [独立下游](LibraryUsage.md#translated-replay) | 取 $d=5$，核验两类失败和 60 次正标签。对任意 $d$，另证 P2-07 的中点拟合把分隔点从 1 平移到 $1+d$，保持两轮首停。 |
+
+参考[代码结构](Architecture.md#translated-replay)与[验收台账](Chapter5Remediation.md#p2-08)。
+
+<a id="opposed-rows"></a>
+
+## P2-09 · 第 5.2.6 节中两个圆盘能否共用一次控制？
+
+[反例 114](Assumptions.md#pair-114)给出了同时冲突的情形。在同一个初态，两个单盘问题都有最优解，双盘问题却在第一次调用失败。另有一条持续六秒的物理轨迹始终满足两盘的净空约束。这三个结论使用同一套动力学和输入界。
+
+### 为什么选择这个初态
+
+沿用[第 5.2.6 节](#composite)的几何（印刷第 71–72 页，PDF 第 87–88 页）。[原盘](../Examples/RobotDiskGeometry.lean#L26)圆心为 $(22,28)$ 和 $(31,19)$，间距 $9\sqrt 2$ 介于 12 和 14 之间。半径 6 的原盘分离，加入 1 米安全距离后两个半径 7 的禁入盘相交。项目选取[对称初态](../Examples/RobotDiskPair.lean#L22) $(23.5,20.5,\pi/4,1)$，航向沿两圆心的垂直平分线，输入为 $(\omega,a)$，满足 $|\omega|\le 0.2$、$|a|\le 0.5$。两级增益均取恒等函数。这个初态和增益用于检验推论，未假设它们是原书仿真使用的参数。
+
+记 $R=3\sqrt{2}\sqrt{13}/2$，$n=-2/\sqrt{13}$，$k=3/\sqrt{13}$。两盘初始距离均为 $R$，两个法向速度均为 $n$，转向系数分别为 $-k,+k$。[初始层与相对阶](../Examples/RobotDiskPair.lean#L113)满足
+
+$$
+\psi_0=R-7>0,\qquad 0.0938290<\psi_1=R-7+n<0.0938291.
+$$
+
+Lean 在单点集上验证了两个障碍的相对阶都是 2。以下计算从[距离函数的二阶导数](../Examples/RobotDiskRows.lean#L85)得到，保留曲率项，并[核对实际 QP 的硬约束](../Examples/RobotDiskPairQP.lean#L34)。令
+
+$$
+M=\frac{9}{13R}-k+R-7,\qquad
+r_{\pm}(\omega,a)=M+n(a+1/2)\pm k\omega.
+$$
+
+### 两个最大值回答不同的问题
+
+| 检验 | 最优值与达到它的输入 | 结论 |
+| --- | --- | --- |
+| 每次只保留一盘 | [各行最大值](../Examples/RobotDiskPairQP.lean#L49) $M+0.2k\in(0.0734041,0.0734042)$，第一盘用 $(-0.2,-0.5)$，第二盘用 $(0.2,-0.5)$ | 各有严格可行输入。另由[单盘最优解存在性](../Examples/RobotDiskPairQP.lean#L57)得到一次回放的正标签。 |
+| 同一输入同时处理两盘 | [较小残差的最大值](../Examples/RobotDiskPairQP.lean#L72) $M\in(-0.0930059,-0.0930058)$，唯一取到它的输入为 $(0,-0.5)$ | 两个残差无法同时非负，故[原联合 QP 不可行](../Examples/RobotDiskPairQP.lean#L95)。 |
+
+这些开区间来自 [Lean 中的有理数界](../Examples/RobotDiskPair.lean#L88)。表中输入最大化相应的残差，单盘 QP 的代价最小化另有证明。关键一步是
+
+$$
+\min(r_-,r_+)=M+n(a+1/2)-|k\omega|\le M<0.
+$$
+
+把冲突写成转向区间更直观。因为 $n(a+1/2)\le0$，第一盘要求 $\omega\le M/k<0$，第二盘要求 $\omega\ge -M/k>0$。即便在最大制动时，两盘要求的转向方向也相反，角速度绝对值至少为 $-M/k\approx0.11178$ rad/s。制动减弱只会让两个区间离得更远。
+
+CLF 松弛量不出现在这两个硬约束中，叠加学习约束无法扩大可行域。[初筛之前的反馈回放](../Tests/Counterexamples/RobotDiskPair.lean#L41)对任意旧模型和任意正预算都只调用一次，标签为 $-1$。零预算没有判定。取 60 次预算时仍在第一次调用失败。
+
+### 同一起点的六秒物理计划
+
+机器人保持 $\omega=0$，在 $[0,1.5]$ 以 $a=-1/2$ 制动，在 $[1.5,2.5]$ 取 $a=(t-2.5)/2$，此后静止至第 6 秒。[控制连续](../Examples/RobotDiskPairBrake.lean#L41)，[经典解](../Examples/RobotDiskPairBrake.lean#L75)覆盖两个切换点。速度始终在 $[0,1]$，路程 $s(t)$ 单调增加至 $49/48$。对每一盘都有
+
+$$
+d_j(t)^2=\frac{81}{2}+(3\sqrt{2}-s(t))^2,\qquad
+\min_{0\le t\le6} b_j(t)=\sqrt{\frac{81}{2}+(3\sqrt{2}-49/48)^2}-7>0.133.
+$$
+
+[最小值](../Tests/Counterexamples/RobotDiskPair.lean#L64)在停车时取得。两个距离约束及速度上下界由[同一个四行计划](../Tests/Counterexamples/RobotDiskPair.lean#L71)满足，初态也属于经典 OCP 的可行初态集。此处物理任务允许停车，没有终点到达要求。这条连续控制不承担最优回放或零阶保持的证明。
+
+### 何时能恢复共同输入
+
+对一般对称输入盒 $|\omega|\le W,\ |a|\le A$，令 $W,A,k\ge0$、$n\le0$，两行写为 $M+n(a+A)\pm k\omega$。下表中的参数 $M$ 是零转向、最大制动时的残差。
+
+| 可复用结果 | 适用条件和结论 |
+| --- | --- |
+| [CON-034](TheoremIndex.md#con-034)、[CON-035](TheoremIndex.md#con-035) | 较小残差等于公共部分减去转向项的绝对值。在盒内，公共部分至少等于该绝对值当且仅当该输入同时可行。 |
+| [CON-036](TheoremIndex.md#con-036)、[CON-037](TheoremIndex.md#con-037)、[CON-038](TheoremIndex.md#con-038) | 单行最大值为 $M+kW$，联合最大最小值为 $M$。若 $n<0$ 且 $k\ne0$，后者仅在 $(0,-A)$ 取到。 |
+| [CON-039](TheoremIndex.md#con-039)、[CON-040](TheoremIndex.md#con-040)、[CON-041](TheoremIndex.md#con-041) | 分别可行等价于 $M+kW\ge0$，共同可行等价于 $M\ge0$，冲突区间恰为 $[-kW,0)$。 |
+| [CON-042](TheoremIndex.md#con-042)、[CON-043](TheoremIndex.md#con-043) | 两行同加 $s$ 要求且只要求 $s\ge-M$。保留原残差函数并把加速度界改为 $B\ge0$ 时，精确条件为 $M+(-n)(B-A)\ge0$。 |
+
+代回本例可直接比较两种修改，每次只改变一项。
+
+1. **保留原输入界及第一层单位增益。** 第二层取正线性增益 $g$，每行增加 $(g-1)\psi_1$。[联合可行当且仅当](../Tests/RobotDiskPairGain.lean#L59) $g\ge1-M/\psi_1$，临界值在 $(1.991,1.992)$ 内。等号可行，[$g=2$](../Tests/RobotDiskPairGain.lean#L90) 时 $(0,-0.5)$ 使两行严格为正。此时两行残差均为 $M+\psi_1$，由上面的有理数界可知其值介于 $0.0008231$ 和 $0.0008233$ 之间。
+2. **保留两级单位增益。** 对任意非负转向界，[联合可行当且仅当](../Examples/RobotDiskPairQP.lean#L131) $B\ge 1/2-M\sqrt{13}/2$，临界值在 $(0.66766,0.66767)$ 内。只增大转向界始终无效，[临界值和 $B=0.7$](../Tests/Counterexamples/RobotDiskPair.lean#L94) 均可行。这个比较改变了硬件输入盒。
+
+两种判据都只解决当前点的可行性。若直接给硬行加常数，还须重新证明安全含义。证明后续 60 步持续可行需要沿实际选解逐段验证后继条件与采样间安全。参见[下游独立算例](LibraryUsage.md#opposed-rows)与[验收记录](Chapter5Remediation.md#p2-09)。
+
+<a id="braking-loss"></a>
+
+## P2-10 · 两种方案都完成 60 步，学习约束让机器人少走了多远？
+
+第 5.2.6 节图 5.8（印刷第 72 页，PDF 第 88 页）从轨迹对比讨论保守性。这里沿用[反例 101](Assumptions.md#conservative-101)的人工分数和双圆盘模型，固定起点 $(1,28,0,1.5)$、动力学、输入界、物理硬约束、CLF 和代价，比较有无学习约束时的完整闭环回放。没有重训原书的分类器。初审报告第 22 页的数值预测在[反例 115](Assumptions.md#cap-115)中得到严格验证。
+
+| 六秒窗口 | 原始巡航 | 增广 QP，$k=1/4$ |
+| --- | ---: | ---: |
+| 反馈标签与调用次数 | $(+1,60)$ | $(+1,60)$ |
+| 完整保持段 | 60 | 60 |
+| 末端横坐标（米） | 10 | $(5.654796,5.654797)$ |
+| 实际行驶距离（米） | 9 | $(4.654796,4.654797)$ |
+| 末速（米/秒） | 1.5 | $(0.334945,0.334946)$ |
+| 加速度平方加权和 $\sum_{i=0}^{59}0.1a_i^2$ | 0 | $(0.268002,0.268003)$ |
+
+每个采样点的速度都严格为正，段内速度在两端点之间线性变化。两条轨迹都沿 $y=28$ 直行，所以本例的横坐标增量就是实际行程。括号内为开区间。增广轨迹少走约 4.3452 米，按原行程 9 米计算的[损失率](../Examples/RobotCapBounds.lean#L107)严格介于 48.28% 和 48.29% 之间。Lean 直接验证最后一行的 60 项加权和。由于每段加速度恒定，该和等于加速度平方的时间积分。它不含 CLF 松弛罚项，也不代表机器人实际电耗。
+
+### 从首步筛选到每一步的唯一最优解
+
+取 $H_k(x,v)=1.5-v-k(x-1)$，沿轴线定义 $H_i=H_k(x_i,v_i)$、$B_i=kv_i-H_i$。两盘保留各自物理行，共用同一学习行。由[实际分类器的导数](../Examples/RobotDiskLearning.lean#L52)，学习约束在零航向时化为 $a_i\le-B_i$。初始 $H_0=0$、$B_0=1.5k$。当 $k=1/4$ 时，首次制动量为 $3/8$。每段长 0.1 秒，取零转向和 $a_i=-B_i$。由[精确样本递推](../Examples/RobotCapSteps.lean#L39)得
+
+$$
+\begin{aligned}
+x_{i+1}&=x_i+v_i/10-B_i/200,& v_{i+1}&=v_i-B_i/10,\\
+H_{i+1}&=0.9H_i+0.005kB_i,& B_{i+1}&=(1-0.105k)B_i+0.1H_i.
+\end{aligned}
+$$
+
+1. **归纳界。** 对 $0\le k\le1/3$，[非负性与速度界](../Examples/RobotCapInvariant.lean#L23)给出 $H_i,B_i\ge0$、$0<v_i\le1.5$ 以及 $B_i\le kv_i\le1.5k\le0.5$。取 $k=1/4$ 还得到 $0.975v_i\le v_{i+1}\le v_i$。前 60 步内 $x_i\le1+0.15i\le10$。
+2. **共同输入。** 在上述区域，[近盘硬行](../Examples/RobotCapQP.lean#L24)的残差为 $15-x_i-2v_i+B_i\ge2$，[远盘硬行](../Examples/RobotDiskRows.lean#L141)由同一制动输入满足。CLF 取最小可用松弛 $\delta_i^*=2(v_i-1.5)(-B_i)+10(v_i-1.5)^2\ge0$。
+3. **最优性。** 任何可行竞争决策都要求 $a\le-B_i$。因为 $v_i\le1.5$，更强制动不会降低所需松弛。[代价差下界](../Examples/RobotCapQP.lean#L52)为 $\omega^2+(a+B_i)^2+(\delta-\delta_i^*)^2$。因此 $(0,-B_i,\delta_i^*)$ 是每次增广 QP 的[唯一最优决策](../Examples/RobotCapQP.lean#L85)。这项逐次最优性不包含六秒总成本的全局最优性。
+
+### 闭区间拼接与安全性
+
+[拼接证明](../Examples/RobotCapStitch.lean#L23)把每段常输入解接在同一状态上，再用常输入解的唯一性，证明[任意完整最优回放](../Examples/RobotCapWindow.lean#L33)在每个时刻都遵循上述运动。对于 $s=t-t_i\in[0,0.1]$，
+
+$$
+x(t)=x_i+v_i s-B_i s^2/2,\quad v(t)=v_i-B_i s,\quad
+H_k(t)=(1-s)H_i+kB_i s^2/2\ge0 .
+$$
+
+[段内验证](../Examples/RobotCapWindow.lean#L67)同时覆盖速度界、两盘物理安全、两盘高阶初始层和学习分数。相邻闭区间共用端点，最后一次 QP 之后的保持段一直验证到 $t=6$。[60 次成功标签](../Examples/RobotCapWindow.lean#L51)由完整窗口推出。只知道标签不能代替最后一段的动力学验证。
+
+### 数值界如何进入内核
+
+[整数证书](../Examples/RobotCapBounds.lean#L31)以 $d_i=8\cdot800^i$ 为分母记录位置、分数和制动量，能量分母为 $d_i^2$。先证明[整数递推和实数轨迹一致](../Examples/RobotCapBounds.lean#L52)，再由 Lean 内核精确比较第 60 步的整数乘积。[终点界](../Examples/RobotCapBounds.lean#L100)通过[终点与实际输入记录](../Examples/RobotCapWindow.lean#L114)传回每条最优轨迹。数值界无须假设浮点误差大小。
+
+### 怎样减少保守性
+
+对于本例给定的初态和非负斜率，完整 60 步最优回放存在[当且仅当](../Examples/RobotCapWindow.lean#L44) $k\le1/3$。必要性来自首步加速度界，充分性来自逐段构造。该等价依赖上述模型和时域。对于可行斜率，终点到达 $x=10$ 或加速度能量为零，两者都[等价于 $k=0$](../Tests/Counterexamples/RobotCap.lean#L34)。$k=0$ 可保留巡航，却失去对两个起点的精确分类。
+
+通用的制动递推令 $h>0$、$b_i\ge0$，每段加速度为 $-b_i$。与相同起点和初速的匀速参考比较，得到有向位移损失。通用公式允许速度为负。
+
+$$
+x_0+nhv_0-x_n=h^2\sum_{i=0}^{n-1}(n-i-1/2)b_i .
+$$
+
+- [SD-045](TheoremIndex.md#sd-045)、[SD-046](TheoremIndex.md#sd-046) 分别给出末速与位移损失。越早制动，后续受影响的保持段越多。
+- [SD-047](TheoremIndex.md#sd-047)、[SD-048](TheoremIndex.md#sd-048) 给出速度和位置上界。[SD-049](TheoremIndex.md#sd-049)、[SD-050](TheoremIndex.md#sd-050)、[SD-051](TheoremIndex.md#sd-051) 刻画等位、严格落后与零加速度能量。
+- [SD-052](TheoremIndex.md#sd-052) 在 $b_i\le c$ 时给出损失上界 $(nh)^2c/2$。本例 $c=1.5k$，从而 $10-x_{60}\le27k$。给定任意正的行程损失预算 $\varepsilon$（米），[取 $k=\min(1/3,\varepsilon/27)$](../Tests/Counterexamples/RobotCap.lean#L84) 可保持两点分类正确、六秒内安全并保证 $0<10-x_{60}\le\varepsilon$。这是充分选择，没有宣称它是满足预算的最大斜率。
+
+例如允许少走 0.1 米，取 $k=1/270$ 就能保证末端横坐标至少为 9.9 米。代入同一递推作有理数复算得到 $x_{60}\approx9.900732$ 米。这个小数用于说明上界的大小，Lean 中的保证来自上面的通用损失预算定理。
+
+[独立下游的制动时机比较](LibraryUsage.md#braking-loss) · [P2-10 验收](Chapter5Remediation.md#p2-10)
+
 <a id="update"></a>
 
 ## 更新方法
@@ -893,3 +1130,7 @@ $$
 调整式 (5.20) 的阈值、比较域或特征映射时，复查[反例 110](Assumptions.md#half-open-110)、[空类和单点](../Tests/ContinuousLabels.lean)、[保守内域](../Tests/ConservativeScore.lean)与[下游特征比较](LibraryUsage.md#continuous-labels)。
 
 修改多行约束、局部时钟或重启量词时，复核[反例 111](Assumptions.md#joint-111)、[分段切换](../Tests/RowBridge.lean)、[双圆盘物理接口](../Tests/RobotRows.lean)及[二阶共同重启](LibraryUsage.md#joint-restarts)。
+
+修改划分、拟合、旧模型筛选或反馈标签时，复验[两轮首停](#feedback-rounds)、[补抽对照](../Tests/Counterexamples/FeedbackGeneralization.lean#L114)与[独立下游](LibraryUsage.md#feedback-rounds)。
+
+修改平移、学习行或选解语义时，复验[逐决策充要条件](#translated-replay)、[反例 113](Assumptions.md#translated-113)、[实际最优窗口](../Tests/TranslatedReplay.lean#L177)及[下游中点拟合](LibraryUsage.md#translated-replay)。
