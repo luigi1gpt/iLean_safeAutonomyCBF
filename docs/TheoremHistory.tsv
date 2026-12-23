@@ -873,3 +873,12 @@ v0.5.0-dev	SD-049	add	SafeAutonomyCBF.BrakingLoss.Run.distance_iff	8170612977207
 v0.5.0-dev	SD-050	add	SafeAutonomyCBF.BrakingLoss.Run.distance_lt_iff	10308166452539978551	严格落后于匀速参考的充要条件
 v0.5.0-dev	SD-051	add	SafeAutonomyCBF.BrakingLoss.Run.energy_iff	17710961746952578854	加速度能量为零的充要条件
 v0.5.0-dev	SD-052	add	SafeAutonomyCBF.BrakingLoss.Run.distance_lower	638545729432073850	统一制动上界给出的位置下界
+v0.5.0-dev	LEARN-261	add	SafeAutonomyCBF.Learning.Online.sampled_score_iff_first_index	2943614321339334833	给定分数与首次取等下标的充要条件
+v0.5.0-dev	LEARN-262	add	SafeAutonomyCBF.Learning.Online.sampled_score_iff_optimal	14278964298389935236	逐点最优记录的评分存在判据
+v0.5.0-dev	LEARN-263	add	SafeAutonomyCBF.Learning.Online.LegalPrefix.sampled_score_iff	17221931173816459440	合法前缀中评分与首次取等的最优保持段的对应
+v0.5.0-dev	LEARN-264	add	SafeAutonomyCBF.Learning.Online.Solves.sampled_score_iff	12730411182634579061	完整最优回放中有界前缀的评分判据
+v0.5.0-dev	LEARN-265	add	SafeAutonomyCBF.Learning.Online.sampled_verified_iff	16252147851517348047	离线采样评分通过验证的充要条件
+v0.5.0-dev	LEARN-266	add	SafeAutonomyCBF.Learning.Online.reweight_feasibleSet	16922602701648593121	更换固定罚权保持点问题可行集
+v0.5.0-dev	LEARN-267	add	SafeAutonomyCBF.Learning.Online.reweight_sampled	11917829501437204679	更换固定罚权保持给定记录的采样观测
+v0.5.0-dev	LEARN-268	add	SafeAutonomyCBF.Learning.Online.reweight_cost_sub	8047471994798063442	同一决策的罚权代价差
+v0.5.0-dev	LEARN-269	add	SafeAutonomyCBF.Learning.Online.reweight_optimal_slack_sq_le	9447750037041463557	增大罚权不增加最优松弛平方

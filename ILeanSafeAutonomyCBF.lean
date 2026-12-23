@@ -45,6 +45,7 @@ public import ILeanSafeAutonomyCBF.Learning.ReplayDiagnosis
 public import ILeanSafeAutonomyCBF.Learning.RegularDepth
 public import ILeanSafeAutonomyCBF.Learning.RowDerivative
 public import ILeanSafeAutonomyCBF.Learning.ScoreDerivative
+public import ILeanSafeAutonomyCBF.Learning.ScoreEvidence
 public import ILeanSafeAutonomyCBF.Learning.SearchPriority
 public import ILeanSafeAutonomyCBF.Learning.StoppingRate
 public import ILeanSafeAutonomyCBF.Learning.TransverseEvent

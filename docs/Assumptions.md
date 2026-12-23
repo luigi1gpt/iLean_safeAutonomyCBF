@@ -1,6 +1,6 @@
 # 数学假设与反例清单
 
-[双圆盘机器人](Chapter5Coverage.md#composite) · [97 有限窗口](#horizon-97) · [98 相对阶](#tangent-98) · [99 投影](#projection-99) · [100 局部陷阱](#stationary-100) · [101 学习行](#conservative-101) · [102 选解与记录](#choice-102) · [103 规则障碍与单步误收](#depth-103) · [104 首停与全批失败](#rate-104) · [105 增广最优保持](#hold-105) · [106 首触评分跳跃](#score-106) · [107 零估计与停止优先级](#priority-107) · [108 合法幂次与非光滑层](#power-108) · [114 双盘冲突](#pair-114) · [115 六秒行程损失](#cap-115)
+[双圆盘机器人](Chapter5Coverage.md#composite) · [97 有限窗口](#horizon-97) · [98 相对阶](#tangent-98) · [99 投影](#projection-99) · [100 局部陷阱](#stationary-100) · [101 学习行](#conservative-101) · [102 选解与记录](#choice-102) · [103 规则障碍与单步误收](#depth-103) · [104 首停与全批失败](#rate-104) · [105 增广最优保持](#hold-105) · [106 首触评分跳跃](#score-106) · [107 零估计与停止优先级](#priority-107) · [108 合法幂次与非光滑层](#power-108) · [114 双盘冲突](#pair-114) · [115 六秒行程损失](#cap-115) · [116 评分与最优回放](#score-116) · [117 准确率与优化表现](#table-117)
 
 [式 (5.22) 与反馈训练](Chapter5Coverage.md#augmented) · [92 共同输入冲突](#augmented-92) · [93 精度下降](#accuracy-93) · [94 筛选与停止](#stopping-94) · [95 域外误判](#distant-95) · [96 平移失效](#transfer-96) · [112 两轮首停与未见区间](#feedback-112) · [113 平移与学习行](#translated-113)
 
@@ -3735,6 +3735,56 @@ $$
 **可修正的保证。** 本例允许的非负斜率恰为 $[0,1/3]$。[零斜率保留巡航、临界斜率可行和超界失效](../Tests/Counterexamples/RobotCap.lean#L77)均经验证。若还要保留两点分类，可用[正斜率预算条件](../Tests/Counterexamples/RobotCap.lean#L84)把损失控制到任意给定的正容差内。不据此推断一般学习模型的泛化性能或全时域最优性。
 
 [完整推导](Chapter5Coverage.md#braking-loss) · [下游复用](LibraryUsage.md#braking-loss) · [P2-10 验收](Chapter5Remediation.md#p2-10)
+
+<a id="score-116"></a>
+
+## 反例 116 · 安全执行取得采样评分，所有最优回放却都没有评分
+
+**待检验的推断。** 一条通过初筛、初态正确、输入可行且符合动力学的安全轨迹有采样评分，能否推出同一问题存在有采样评分的最优回放？[主命题 `counterexample116`](../Tests/Counterexamples/SampledScore.lean#L180)给出否定答案。原有 [LEARN-038](TheoremIndex.md#learn-038) 对给定记录的等价命题仍成立。
+
+**同一问题。** [标量积分器](../Tests/Counterexamples/SampledScore.lean#L23)满足 $\dot x=u$，$x(0)=1$，$-1\le u\le 1$，步长 1、一步。取 $b(x)=x$、恒等增益、$V=x^2$、下降率和罚权均为 1。唯一网格决策在 $t=0$，式 (5.3) 的[约束](../Tests/Counterexamples/SampledScore.lean#L66)与[代价](../Tests/Counterexamples/SampledScore.lean#L83)化为
+
+$$
+\min_{u,\delta}\ u^2+\delta^2,\qquad -1\le u\le 1,\quad 1+u\ge 0,\quad 2u+1\le\delta.
+$$
+
+| 记录 | 决策 $(u,\delta)$ | 状态 $x(t)$ | 代价 | 首行残差 $1+u$ | 采样评分 |
+| --- | --- | --- | ---: | ---: | --- |
+| 安全制动 | $(-1,0)$ | $1-t$ | $1$ | $0$ | $1$ |
+| [最优回放](../Tests/Counterexamples/SampledScore.lean#L119) | $(-2/5,1/5)$ | $1-2t/5$ | $1/5$ | $3/5$ | 不存在 |
+| [错误轨迹](../Tests/Counterexamples/SampledScore.lean#L167) | $(-1,0)$ | $1$ | $1$ | $0$ | $1$，但违反 ODE |
+
+**为什么排除了所有最优回放。** 对任一可行对，有
+
+$$
+u^2+\delta^2-\tfrac15=(u+\tfrac25)^2+(\delta-\tfrac15)^2+\tfrac25(\delta-2u-1).
+$$
+
+右侧各项非负，等号要求两个平方项同时为零。由[最优性及唯一性](../Tests/Counterexamples/SampledScore.lean#L88)，所有最优回放在同一起点都只能采用表中第二个决策。[行值严格为正](../Tests/Counterexamples/SampledScore.lean#L135)，唯一网格点没有激活。最优回放确实存在，排除结论不依赖空集。第一条轨迹在整个闭区间上安全，评分 1 是首次取等时的障碍函数值。第三条记录与第一条的网格数据相同，单看评分无法验证中间运动。
+
+**即使补上逐点最优，仍需执行证据。** [独立下游对照](../integration/Downstream/IntegralDemo/ScoreEvidence.lean#L56)另取初态为 0 的积分器。在首尾状态均为 0、决策仍为最优的 $(0,0)$ 时，将中间轨迹由 $x(t)=0$ 改为 $x(t)=t(1-t)$。评分仍为 0。若它是合法前缀，由同初态同输入解的唯一性，$t=1/2$ 的状态须为 0，实际却为 $1/4$。这说明同时检查两个端点也不能省略保持段的动力学条件。
+
+**改变罚权的对照。** 保持同一初态、约束和代价的控制项。罚权取 0 时，$(0,1)$ 全局最优，松弛无需唯一。改为 1 后，原决策失去最优性，最优控制变为 $-2/5$。[双向检验](../Tests/ScoreEvidence.lean#L107)证明这两个指定决策各自只在对应问题中最优。该对照归入反例 116，不额外计数。
+
+**如何使用。** 若声称记录来自求解，需核实同一记录的最优性。若声称已执行，另查起点和保持段动力学。若声称离线接受，还要验参数、全长及目标。见[评分与执行证据](Chapter5Coverage.md#score-evidence)、[下游调用](LibraryUsage.md#score-evidence)及[P3-02 验收](Chapter5Remediation.md#p3-02)。
+
+<a id="table-117"></a>
+
+## 反例 117 · 准确率上升，优于 GD 的比例下降
+
+**检验对象。** [表 5.1](Chapter5Coverage.md#table51)列出了 8 组训练量下的 FGO 结果。记第 $i$ 列的分类准确率为 $a_i$，相对 GD 获得更好目标值的比例为 $s_i$，最小距离为 $D_i$。下面两条命题的量词都只遍历表内 8 列。
+
+$$
+\forall i,j,\quad a_i<a_j\Longrightarrow s_i\le s_j ,
+\qquad
+\forall i,j,\quad a_i<a_j\Longrightarrow D_j\le D_i .
+$$
+
+**[Lean 反例](../Tests/Counterexamples/TrainingTable.lean#L62)。** 第一条取 $M=3500,4000$。准确率从 0.966 升至 0.970，增加 0.4 个百分点，而优于 GD 的比例从 0.288 降至 0.266，减少 2.2 个百分点。同期劣于 GD 的比例仍为 0.240，最小距离均为 4.6 米。第二条取 $M=1500,2000$。准确率从 0.939 升至 0.953，最小距离却从 4.6 米升至 4.8 米。后一列也高于 GD 的 4.6 米。两对列否定的是不同的单调性推断，合记为一个编号。
+
+**误差与解释。** [半个末位单位的误差检验](../Tests/Counterexamples/TrainingTable.lean#L80)允许第一对的四个读数各自偏离报告值至多 0.0005。准确率仍至少上升 0.003，优于 GD 的比例仍至少下降 0.021。该误差假设只检验数字显示精度，不是置信区间。第二对比较的是书中的优化指标，不能把数值更大直接解释成控制更危险。
+
+**复核边界。** 这组反例只依赖报告值，不判定准确率变化是否导致性能变化，也不能证明 FGO 或 GD 普遍更优。若要检验因果或统计结论，需取得同一测试环境下逐点配对的优化结果、选解与失败处理规则及重复试验记录。见[实验口径](LibraryUsage.md#experiment-evidence)和[P3-03 验收](Chapter5Remediation.md#p3-03)。
 
 ## 更新规则
 

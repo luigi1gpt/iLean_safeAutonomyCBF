@@ -4,7 +4,7 @@
 
 每条主库公开具名定理或引理都有独立编号。按下表选择要证明的结论，也可用 Ctrl+F 搜索中文、英文、编号或 Lean 名称。条目中的完整声明名链接到源码对应行，复制名称即可在 Lean 中查询。
 
-**开发版 · [第 5 章](Chapter5Coverage.md)**　全库共 874 条公开定理与引理。P2-10 新增[制动时机与位移损失](#sd-046)、[严格落后的判据](#sd-050)和[损失上界](#sd-052)。P2-09 新增[单行最大值](#con-036)、[联合最大最小值](#con-037)、[冲突区间](#con-041)与[制动界判据](#con-043)。P2-08 新增[学习行判据](#learn-245)、[最优窗口](#learn-253)、[选解相容](#learn-255)与[反馈批次](#learn-260)。P2-07 新增[两轮首停](#learn-232)、[样本保证](#learn-237)、[有限覆盖](#learn-240)及[稠密推广](#learn-242)。P2-06 新增[物理行编码](#ocp-035)、[剩余时长](#feas-124)、[分段速度匹配](#feas-128)及[共同重启](#feas-131)。P2-05 新增[特征闭包判据](#learn-226)、[全域闭性](#learn-227)、[相对闭性](#learn-228)及[正则分类的必要条件](#learn-231)。P2-04 新增[域内解存在性](#feas-120)、[实际重启](#learn-218)与[闭段拼接](#learn-219)。P2-03 新增[幂增益光滑性](#learn-205)、[递推阶数](#learn-206)和[实际导数解释](#learn-216)。P2-02 新增[回放诊断](#learn-179)、[回退门槛](#learn-186)和[算法 1 严格运行](#learn-193)。P2-01 新增[网格评分](#learn-172)、[横截事件导数](#learn-175)和[精确方向最优化的条件](#learn-169)。P1-04 新增[已执行窗口的安全证书](#learn-159)与[多步执行的存在性](#learn-163)。P1-03 新增[两种失败率的精确界](#learn-145)、[停止保证](#learn-149)和[模型存在条件](#learn-153)。P1-02 新增[单步判定充要条件](#learn-135)、[失效条件](#learn-136)和[负记录判据](#learn-138)。第 5 章 P1-01 新增[选解规则与回放证据](#learn-117)、[记录唯一性](#learn-121)、[存在性](#learn-126)及[正负判据](#learn-128)。另有[复合障碍](#learn-106)、[完整保持窗口](#learn-108)、[学习行保留](#learn-110)、[静止陷阱与进展条件](#learn-113)。另见[增广可行性](#learn-074)、[反馈训练](#learn-082)、[实际求解标签](#learn-092)、[泛化与迁移](#learn-097)。前序工作包括[状态标签](#learn-042)、[定义 5.2](#learn-054)、[式 (5.21)](#learn-062)及[定理 5.1 条件版](#learn-067)。第 5.1 节对应 LEARN-001–041。可从[首次激活](#learn-012)、[分类结果转移](#learn-019)、[有限搜索](#learn-034)和[返回轨迹安全](#learn-041)查起。
+**开发版 · [第 5 章](Chapter5Coverage.md)**　全库共 883 条公开定理与引理。P3-02 澄清[给定试验的评分](#learn-038)，新增[首次下标](#learn-261)、[合法前缀](#learn-263)、[离线验收](#learn-265)及[固定罚权比较](#learn-269)。P2-10 新增[制动时机与位移损失](#sd-046)、[严格落后的判据](#sd-050)和[损失上界](#sd-052)。P2-09 新增[单行最大值](#con-036)、[联合最大最小值](#con-037)、[冲突区间](#con-041)与[制动界判据](#con-043)。P2-08 新增[学习行判据](#learn-245)、[最优窗口](#learn-253)、[选解相容](#learn-255)与[反馈批次](#learn-260)。P2-07 新增[两轮首停](#learn-232)、[样本保证](#learn-237)、[有限覆盖](#learn-240)及[稠密推广](#learn-242)。P2-06 新增[物理行编码](#ocp-035)、[剩余时长](#feas-124)、[分段速度匹配](#feas-128)及[共同重启](#feas-131)。P2-05 新增[特征闭包判据](#learn-226)、[全域闭性](#learn-227)、[相对闭性](#learn-228)及[正则分类的必要条件](#learn-231)。P2-04 新增[域内解存在性](#feas-120)、[实际重启](#learn-218)与[闭段拼接](#learn-219)。P2-03 新增[幂增益光滑性](#learn-205)、[递推阶数](#learn-206)和[实际导数解释](#learn-216)。P2-02 新增[回放诊断](#learn-179)、[回退门槛](#learn-186)和[算法 1 严格运行](#learn-193)。P2-01 新增[网格评分](#learn-172)、[横截事件导数](#learn-175)和[精确方向最优化的条件](#learn-169)。P1-04 新增[已执行窗口的安全证书](#learn-159)与[多步执行的存在性](#learn-163)。P1-03 新增[两种失败率的精确界](#learn-145)、[停止保证](#learn-149)和[模型存在条件](#learn-153)。P1-02 新增[单步判定充要条件](#learn-135)、[失效条件](#learn-136)和[负记录判据](#learn-138)。第 5 章 P1-01 新增[选解规则与回放证据](#learn-117)、[记录唯一性](#learn-121)、[存在性](#learn-126)及[正负判据](#learn-128)。另有[复合障碍](#learn-106)、[完整保持窗口](#learn-108)、[学习行保留](#learn-110)、[静止陷阱与进展条件](#learn-113)。另见[增广可行性](#learn-074)、[反馈训练](#learn-082)、[实际求解标签](#learn-092)、[泛化与迁移](#learn-097)。前序工作包括[状态标签](#learn-042)、[定义 5.2](#learn-054)、[式 (5.21)](#learn-062)及[定理 5.1 条件版](#learn-067)。第 5.1 节对应 LEARN-001–041。可从[首次激活](#learn-012)、[分类结果转移](#learn-019)、[有限搜索](#learn-034)和[返回轨迹安全](#learn-041)查起。
 
 **版本范围**　[`v0.4.0`](Release.md#v0-4-0) 包含 579 条公开定理与引理，保留 [`v0.3.0` 的 382 个编号](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/blob/v0.3.0/docs/TheoremIndex.md)，新增 197 条。按正式标签使用时可查阅[发布快照](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/blob/v0.4.0/docs/TheoremIndex.md)及[下游引用方法](LibraryUsage.md#public-dependency)。
 
@@ -14,6 +14,8 @@
 
 | 想证明什么 | 选用哪条结果 |
 | --- | --- |
+| 采样评分能否证明最优求解或真实执行？ | [原始判据](#learn-038) · [反例 116](Assumptions.md#score-116) · [执行见证](#learn-263) · [改变罚权](#learn-266) |
+| 表 5.1 的准确率能否预测优化优势？表 5.3 如何换算失败数？ | [反例 117](Assumptions.md#table-117) · [统一深度的调用界](#learn-140) · [统计口径与条件界](Chapter5Coverage.md#failure-counts)。表值推论在测试层。 |
 | 两种控制都通过 60 步判定，进展差多少？ | [反例 115](Assumptions.md#cap-115) · [位移损失](#sd-046) · [保持巡航](#sd-049) · [加速度能量](#sd-051) |
 | 两个障碍分别有解，为什么同一个机器人却无解？ | [反例 114](Assumptions.md#pair-114) · [共同输入](#con-035) · [分别可行](#con-039) · [联合可行](#con-040) · [冲突判据](#con-041) |
 | 障碍换位置后，式 (5.22) 仍给出相同的最优解与回放吗？ | [反例 113](Assumptions.md#translated-113) · [决策判据](#learn-245) · [最优性](#learn-251) · [反馈标签](#learn-257) |
@@ -8878,16 +8880,16 @@ import ILeanSafeAutonomyCBF
 
 <a id="learn-038"></a>
 
-### LEARN-038 · 采样评分与实测行等号等价
+### LEARN-038 · 给定试验的采样评分存在，当且仅当某个网格指令使指定行取等
 
 | 属性 | 内容 |
 | --- | --- |
-| 英文名称 | Sampled score and row equality |
+| 英文名称 | Sampled score existence for a supplied trial |
 | 来源 | [第 5.1 节](Chapter5Coverage.md#replay) · 式 (5.3)、(5.5) |
-| 数学假设 | 指定有限个采样时刻、障碍及试验。 |
-| 数学结论 | 评分存在当且仅当某次求解的输入使该行取等号。 |
+| 数学假设 | 给定试验 r、参数、障碍及有限网格长度 n，读取下标 k < n 的记录。 |
+| 数学结论 | 存在采样评分当且仅当至少一个网格指令使对应状态处的指定 HOCBF 行值为零。 |
 | Lean 声明 | [`SafeAutonomyCBF.Learning.Online.sampled_score_iff`](../ILeanSafeAutonomyCBF/Learning/Replay.lean#L53) |
-| 适用限制 | 不把终点算作额外求解。 |
+| 适用限制 | 未假设初态一致、可行、最优或已执行。终点不增加指令。实际求解与执行见 [LEARN-262](#learn-262) 至 [LEARN-265](#learn-265)。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
 <a id="learn-039"></a>
@@ -12246,6 +12248,132 @@ import ILeanSafeAutonomyCBF
 | 适用限制 | 重新拟合的协变性和随机抽样机制需独立证明。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
+<a id="learn-261"></a>
+
+### LEARN-261 · 给定分数与首次取等下标的充要条件
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Specified score at the first tight grid index |
+| 来源 | [第 5 章 P3-02](Chapter5Coverage.md#score-evidence) · 式 (5.3)、(5.5) |
+| 数学假设 | 给定试验、障碍、有限长度 n 及分数 d。 |
+| 数学结论 | 评分为 d 当且仅当存在 k < n，该行在 k 取等、所有更早下标的行值非零，且该时刻障碍函数值为 d。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.Online.sampled_score_iff_first_index`](../ILeanSafeAutonomyCBF/Learning/ScoreEvidence.lean#L44) |
+| 适用限制 | 更早行值可负。给定记录本身不能证明可行性或执行。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-262"></a>
+
+### LEARN-262 · 逐点最优记录的评分存在判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Existence of a sampled score under pointwise optimality |
+| 来源 | [第 5 章 P3-02](Chapter5Coverage.md#score-evidence) · 式 (5.3)、(5.5) |
+| 数学假设 | 对每个 k < n，记录中的控制与松弛是该网格状态下的全局最优决策。 |
+| 数学结论 | 存在采样评分当且仅当记录中有一步的最优决策使指定行取等。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.Online.sampled_score_iff_optimal`](../ILeanSafeAutonomyCBF/Learning/ScoreEvidence.lean#L64) |
+| 适用限制 | 量化同一记录的决策。初态、动力学和实际保持尚需单独核验。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-263"></a>
+
+### LEARN-263 · 合法前缀中评分与首次取等的最优保持段的对应
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Scored optimal hold on a legal prefix |
+| 来源 | [第 5 章 P3-02](Chapter5Coverage.md#score-evidence) · 式 (5.3)、(5.5) |
+| 数学假设 | 给定同一试验的合法前缀，含长度界、初筛、初态一致、逐点最优及逐段动力学。 |
+| 数学结论 | 分数为 d 当且仅当存在 k < n 的 ScoredHold 见证，含首次取等、先前严格正、障碍值、最优性、保持输入及该段解。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.Online.LegalPrefix.sampled_score_iff`](../ILeanSafeAutonomyCBF/Learning/ScoreEvidence.lean#L75) |
+| 适用限制 | 前缀可以很短。结论不保证采样间安全或余下步骤成功。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-264"></a>
+
+### LEARN-264 · 完整最优回放中有界前缀的评分判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Sampled score on a bounded prefix of a full replay |
+| 来源 | [第 5 章 P3-02](Chapter5Coverage.md#score-evidence) · 式 (5.3)、(5.5) |
+| 数学假设 | 该试验满足 Solves，且 n 不超过计划步数。 |
+| 数学结论 | 前 n 个决策的采样分数为 d 当且仅当其中存在对应的首次取等的最优保持段见证。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.Online.Solves.sampled_score_iff`](../ILeanSafeAutonomyCBF/Learning/ScoreEvidence.lean#L90) |
+| 适用限制 | 长度为零时两侧均假。不得从终点或域外指令取分。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-265"></a>
+
+### LEARN-265 · 离线采样评分通过验证的充要条件
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Verified sampled score from the accepted trial |
+| 来源 | [第 5 章 P3-02](Chapter5Coverage.md#score-evidence) · 式 (5.3)、(5.5) |
+| 数学假设 | 固定参数到试验、记录长度、目标集和障碍的映射，采用采样模式。 |
+| 数学结论 | 验证通过等价于参数有效、记录等长、同一试验完整最优回放、达到目标且存在相应首次取等的最优保持段见证。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.Online.sampled_verified_iff`](../ILeanSafeAutonomyCBF/Learning/ScoreEvidence.lean#L98) |
+| 适用限制 | 单独的评分或其他试验的最优解均不能替代这些条件。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-266"></a>
+
+### LEARN-266 · 更换固定罚权保持点问题可行集
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Fixed penalty replacement preserves the pointwise feasible set |
+| 来源 | [第 5 章 P3-02](Chapter5Coverage.md#score-evidence) · 式 (5.3) 的固定罚权 |
+| 数学假设 | 保持参数、时刻、状态及其他问题数据不变，新旧罚权非负。 |
+| 数学结论 | 全部可行控制与松弛对组成的集合相等。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.Online.reweight_feasibleSet`](../ILeanSafeAutonomyCBF/Learning/ScoreEvidence.lean#L121) |
+| 适用限制 | 不能据此转移最优性或后继状态。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-267"></a>
+
+### LEARN-267 · 更换固定罚权保持给定记录的采样观测
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Sampled observation of a fixed record under reweighting |
+| 来源 | [第 5 章 P3-02](Chapter5Coverage.md#score-evidence) · 式 (5.3) 的固定罚权 |
+| 数学假设 | 改变非负罚权，保持同一试验、参数、障碍及网格长度。 |
+| 数学结论 | 观测窗口、残差及障碍值组成的采样观测相同。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.Online.reweight_sampled`](../ILeanSafeAutonomyCBF/Learning/ScoreEvidence.lean#L125) |
+| 适用限制 | 重新求解后选择的记录可能改变。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-268"></a>
+
+### LEARN-268 · 同一决策的罚权代价差
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Cost difference at a fixed decision |
+| 来源 | [第 5 章 P3-02](Chapter5Coverage.md#score-evidence) · 式 (5.3) 的固定罚权 |
+| 数学假设 | 同一点问题仅将非负罚权从 w 改为 w′，决策的松弛为 δ。 |
+| 数学结论 | 新代价减旧代价等于 (w′ − w)δ²。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.Online.reweight_cost_sub`](../ILeanSafeAutonomyCBF/Learning/ScoreEvidence.lean#L129) |
+| 适用限制 | 固定决策的等式，并非两个最优值的差。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-269"></a>
+
+### LEARN-269 · 增大罚权不增加最优松弛平方
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Monotonicity of optimal squared slack under a larger penalty |
+| 来源 | [第 5 章 P3-02](Chapter5Coverage.md#score-evidence) · 式 (5.3) 的固定罚权 |
+| 数学假设 | 在相同时刻和状态严格增大非负罚权，两边各给出一个全局最优决策。 |
+| 数学结论 | 新最优决策的松弛平方不超过旧值，允许多解。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.Online.reweight_optimal_slack_sq_le`](../ILeanSafeAutonomyCBF/Learning/ScoreEvidence.lean#L137) |
+| 适用限制 | 不保证控制相同、严格下降或沿不同状态轨迹逐时单调。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
 <a id="con-034"></a>
 
 ### CON-034 · 相反转向系数下的较小残差
@@ -12504,7 +12632,7 @@ import ILeanSafeAutonomyCBF
 
 1. **确定范围。** 收录 `ILeanSafeAutonomyCBF` 主库中公开具名的定理和引理。定义与结构见[现有声明的归属](Architecture.md#migration)，示例和反例见[使用指南](LibraryUsage.md)和[假设清单](Assumptions.md)。私有证明、结构投影和 Lean 自动生成的辅助声明不单列。
 2. **分配编号。** 在对应主题内顺延编号，采用大写字母、短横线和至少三位数字。一个声明一个编号，原书同一命题的不同版本各有编号。新增主题可用新前缀。编号用于稳定引用，不替代原书编号。
-3. **登记与修订。** 复制同类条目的锚点、三级标题和表格，更新页首导航。锚点为编号的小写形式。改名或移动时保留编号，同步更新完整声明名和源码行链接。删除或合并时移除旧条目和失效链接，在[变更记录](#history)中注明去向，已使用编号不再分配。
+3. **登记与修订。** 复制同类条目的锚点、三级标题和表格，更新页首导航。锚点为编号的小写形式。改名或移动时保留编号，同步更新完整声明名和源码行链接。按[入库规则](TheoremAdmission.md#chapter-membership)独立维护[章节清单](TheoremChapters.tsv)，跨章归属逐章记录。删除或合并时移除旧条目和失效链接，在[变更记录](#history)中注明去向，已使用编号不再分配。
 4. **验收。** 按[定理入库流程](TheoremAdmission.md#verify)运行 `lake test`、内核重放和下游验证。自动检查核对声明覆盖、编号与声明唯一性、锚点、条目字段、源码位置、总入口可见性和编号历史。遇到漏登或行号变化时，检查输出会给出应填写的 Lean 声明行。由研究者复核名称、来源、假设、结论、适用限制与验证状态。涉及原书进度时同步[验收清单](BookMap.md#update)。对[第 3 章](Chapter3Coverage.md#update)、[第 4 章](Chapter4Coverage.md#penalty)和[第 5 章](Chapter5Coverage.md#online)，在“来源”栏分别链接每个适用小节，确保各节都有该编号的回链。运行[文档与架构检查](TheoremAdmission.md#evidence-checks)，逐项复核结果。
 
 <a id="history"></a>
