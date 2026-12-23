@@ -1,6 +1,6 @@
 # CBF 理论库的使用方式与最终定位
 
-**开发版**　[第 5.1 节 · 从学习参数到执行验证](#learning) · [公式与适用条件](Chapter5Coverage.md) · [状态标签与定理 5.1](#certified-region) · [反例 82–87](Assumptions.md#fit-82) · [反例 88–91](Assumptions.md#initial-88) · [式 (5.22) 与图 5.5](#augmented) · [反例 92–96](Assumptions.md#augmented-92) · [第 5.2.6 节 · 多步可行性与目标触达](#composite) · [反例 97–101](Assumptions.md#horizon-97) · [回放选择与反例 102](#replay-choice) · [单步判定与反例 103](#regular-depth) · [停止指标与反例 104](#stopping-rate) · [增广保持与反例 105](#augmented-hold) · [首次激活评分与反例 106](#score-derivative) · [算法 1 与反例 107](#search-priority) · [幂增益与反例 108](#power-regularity) · [全局解、二阶重启与反例 109](#global-restarts) · [连续分类与反例 110](#continuous-labels) · [多行物理计划与反例 111](#joint-restarts) · [两轮反馈与反例 112](#feedback-rounds) · [平移复用与反例 113](#translated-replay) · [共同输入与反例 114](#opposed-rows) · [制动损失与反例 115](#braking-loss)。以下学习接口只在开发工作树中提供。已发布版本的统计和依赖配置单独保留。
+**开发版**　[第 5.1 节 · 从学习参数到执行验证](#learning) · [采样评分与罚权](#score-evidence) · [实验记录与计数](#experiment-evidence) · [公式与适用条件](Chapter5Coverage.md) · [状态标签与定理 5.1](#certified-region) · [反例 82–87](Assumptions.md#fit-82) · [反例 88–91](Assumptions.md#initial-88) · [式 (5.22) 与图 5.5](#augmented) · [反例 92–96](Assumptions.md#augmented-92) · [第 5.2.6 节 · 多步可行性与目标触达](#composite) · [反例 97–101](Assumptions.md#horizon-97) · [回放选择与反例 102](#replay-choice) · [单步判定与反例 103](#regular-depth) · [停止指标与反例 104](#stopping-rate) · [增广保持与反例 105](#augmented-hold) · [首次激活评分与反例 106](#score-derivative) · [算法 1 与反例 107](#search-priority) · [幂增益与反例 108](#power-regularity) · [全局解、二阶重启与反例 109](#global-restarts) · [连续分类与反例 110](#continuous-labels) · [多行物理计划与反例 111](#joint-restarts) · [两轮反馈与反例 112](#feedback-rounds) · [平移复用与反例 113](#translated-replay) · [共同输入与反例 114](#opposed-rows) · [制动损失与反例 115](#braking-loss)。以下学习接口只在开发工作树中提供。已发布版本的统计和依赖配置单独保留。
 
 **[v0.4.0](Release.md#v0-4-0) 新增**　[第 4.1 节 · 罚权与输入可行性](#penalty) · [第 4.2 节引言与第 4.2.1 节 · 输入冲突、共同控制与后继可行性](#first-order) · [第 4.2.2 节一般理论 · 高阶约束与实际轨迹安全](#high-order) · [例 4.4 · 保守下界与速度上界](#acc-example44) · [第 4.3 节 · 区间 QP](#acc-case) · [经典候选与实际导数](#classical-candidate) · [共同输入与整段可行性](#realized-input) · [候选函数的域与延拓](#candidate-domain) · [变号与可行下界](#lower-bound) · [核验实际保持段](#certified-hold) · [切换前的条件与终点可行性](#hold-endpoint) · [式 (4.27) 直接残差](#direct-residual) · [受限 CBF 证书与边界反证](#acc-certificate) · [有限前缀误差与目标触达](#optimal-target)
 
@@ -10,7 +10,7 @@
 
 ## 目前可以使用哪些成果
 
-以 `6d7a04e` 为整改基线的开发版已完成[第 5 章的 4/4 项](Chapter5Coverage.md#composite)及审查整改 [P1-01](Chapter5Remediation.md#p1-01)、[P1-02](Chapter5Remediation.md#p1-02)、[P1-03](Chapter5Remediation.md#p1-03)、[P1-04](Chapter5Remediation.md#p1-04)、[P2-01](Chapter5Remediation.md#p2-01)、[P2-02](Chapter5Remediation.md#p2-02)、[P2-03](Chapter5Remediation.md#p2-03)、[P2-04](Chapter5Remediation.md#p2-04)、[P2-05](Chapter5Remediation.md#p2-05)、[P2-06](Chapter5Remediation.md#p2-06)、[P2-07](Chapter5Remediation.md#p2-07)、[P2-08](Chapter5Remediation.md#p2-08)、[P2-09](Chapter5Remediation.md#p2-09)、[P2-10](Chapter5Remediation.md#p2-10)。[总入口](../ILeanSafeAutonomyCBF.lean)直接导入 72 个模块，覆盖 [153 个专题模块](Architecture.md#modules)和 [874 条公开定理与引理](TheoremIndex.md)。[编号反例](Assumptions.md)共 115 项。
+以 `32ce31d` 为整改基线的开发版已完成[第 5 章的 4/4 项](Chapter5Coverage.md#composite)及审查整改 [P1-01](Chapter5Remediation.md#p1-01)、[P1-02](Chapter5Remediation.md#p1-02)、[P1-03](Chapter5Remediation.md#p1-03)、[P1-04](Chapter5Remediation.md#p1-04)、[P2-01](Chapter5Remediation.md#p2-01)、[P2-02](Chapter5Remediation.md#p2-02)、[P2-03](Chapter5Remediation.md#p2-03)、[P2-04](Chapter5Remediation.md#p2-04)、[P2-05](Chapter5Remediation.md#p2-05)、[P2-06](Chapter5Remediation.md#p2-06)、[P2-07](Chapter5Remediation.md#p2-07)、[P2-08](Chapter5Remediation.md#p2-08)、[P2-09](Chapter5Remediation.md#p2-09)、[P2-10](Chapter5Remediation.md#p2-10)、[P3-01](Chapter5Remediation.md#p3-01)、[P3-02](Chapter5Remediation.md#p3-02) 和 [P3-03](Chapter5Remediation.md#p3-03)。[总入口](../ILeanSafeAutonomyCBF.lean)直接导入 73 个模块，覆盖 [154 个专题模块](Architecture.md#modules)和 [883 条公开定理与引理](TheoremIndex.md)。[编号反例](Assumptions.md)共 117 项。
 
 `v0.4.0` 含 116 个专题模块、579 条公开定理与引理、81 个编号反例。[发布版总入口](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/blob/v0.4.0/ILeanSafeAutonomyCBF.lean)直接导入 51 个模块，其余专题通过公开依赖导出。独立项目可按[版本对照](#public-dependency)固定正式标签，也可在[本地路径下游](#downstream-examples)联调。
 
@@ -2485,6 +2485,72 @@ example {P E U J : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 [逐式核查与证明边界](Chapter5Coverage.md#theorem51) · [标签测试](../Tests/StateLabels.lean) · [多障碍冲突](../Tests/Counterexamples/JointLabels.lean#L99)
 
+<a id="experiment-evidence"></a>
+
+### 如何复核第 5 章的实验数字
+
+在仓库根目录构建三个测试模块。测试中对表值的推论与主库中的一般结论分开维护。
+
+```powershell
+lake build Tests.Counterexamples.TrainingTable Tests.ExperimentTiming Tests.ExperimentCounts
+```
+
+| 需求 | 复核入口 | 需要确认的假设 |
+| --- | --- | --- |
+| 比较不同训练量 | [反例 117](Assumptions.md#table-117)与[八列读数](Chapter5Coverage.md#table51) | 优于 GD 的比例、分类准确率和最小距离是三个不同量。 |
+| 比较规划器计时 | [图 5.3、表 5.2](Chapter5Coverage.md#table52) | 在线时间的严格上界、预训练成本和环境知识条件各自记录。 |
+| 从不可行率推算失败数 | [表 5.3 的三种条件](Chapter5Coverage.md#failure-counts) | 先区分保留行数 $N$、调用总数 $Q$ 与失败数 $F$，再确认比率是精确值还是舍入值。 |
+
+在下游使用 `import ILeanSafeAutonomyCBF`。对自己的 `Feedback.Batch`，先证明 [`AtDepth`](../ILeanSafeAutonomyCBF/Learning/StoppingRate.lean#L31)。若已持有逐行回放证据，可调用 [`atDepth_of_feedbackLabel`](../ILeanSafeAutonomyCBF/Learning/StoppingRate.lean#L40)。再用 [`AtDepth.call_bounds`](TheoremIndex.md#learn-140) 得到调用界，由 [`HasRate`](../ILeanSafeAutonomyCBF/Learning/FeedbackTraining.lean#L62) 取得正分母及比率等式。下例返回原始整数不等式，适用于任意深度。
+
+```lean
+import ILeanSafeAutonomyCBF
+
+open SafeAutonomyCBF.Learning.Feedback
+
+example {I X : Type*} {b : Batch I X} {H : ℕ} (h : b.AtDepth H) :
+    H * b.rows.card ≤ b.calls + (H - 1) * b.failures.card ∧
+    b.calls ≤ H * b.rows.card :=
+  h.call_bounds
+```
+
+[具体代入](../Tests/ExperimentCounts.lean#L55)使用 $N=100000$、$H=60$、$F/Q=0.0004$ 三项额外前提。[合成批次](../Tests/ExperimentCounts.lean#L104)只验证这些计数条件的相容性。若只有表格或投影图，请保留结论中的条件，不用合成批次代替实际运行日志。具体数据及其计算未通过主库总入口导出。
+
+<a id="score-evidence"></a>
+
+### 如何从一个采样分数查到对应的最优决策
+
+使用开发版的 `import ILeanSafeAutonomyCBF`，也可按需导入 `ILeanSafeAutonomyCBF.Learning.ScoreEvidence`。以下操作固定同一个试验、同一障碍和同一个观测窗口。分数 $d$ 是障碍值，行残差才是取等时为零的量。
+
+| 手中已有的证明 | 可调用的结论 |
+| --- | --- |
+| 只有给定记录 | [`Online.sampled_score_iff`](TheoremIndex.md#learn-038) 检查是否有某个网格指令使行取等。若要验证给定的 $d$，用 [`sampled_score_iff_first_index`](TheoremIndex.md#learn-261)，还要排除更早取等。 |
+| 每个记录决策都是所在点的最优解 | [`Online.sampled_score_iff_optimal hopt`](TheoremIndex.md#learn-262) 在同一记录中提取取等的最优决策。不要求状态已按动力学相连。 |
+| `h : O.LegalPrefix p r n` 或 `hs : O.Solves p r` | `h.sampled_score_iff` 或 `hs.sampled_score_iff hn`。后者要提供 `hn : n ≤ O.steps`。由分数得到首次取等的保持段，见[两步示范](../Tests/ScoreEvidence.lean#L66)。 |
+| 采样模式的 `Verified (p,d)` | 用 [`Online.sampled_verified_iff.mp`](TheoremIndex.md#learn-265) 解出参数有效、记录长度等于计划步数、完整最优执行、到达目标及首次保持段见证。用 `.mpr` 时这些条件必须一起传回。 |
+
+下面用实数状态、实数输入和一个障碍表示一次调用。给定合法前缀及指定分数，可以取出同一个下标的最优决策和保持段 ODE 证据。
+
+```lean
+import ILeanSafeAutonomyCBF
+
+open Set SafeAutonomyCBF SafeAutonomyCBF.Learning
+
+example {O : Online ℝ ℝ ℝ Unit} {p d : ℝ} {r : Trial ℝ ℝ} {n : ℕ}
+    (h : O.LegalPrefix p r n) (hd : (O.sampled () p r n).Score d) :
+    ∃ k < n, (O.problem p (O.τ.tick k, r.x (O.τ.tick k))).IsOptimal (r.z k) ∧
+      IsSolutionOn (O.S.closedLoop (fun _ ↦ (r.z k).1)) r.x
+        (Icc (O.τ.tick k) (O.τ.tick (k + 1))) := by
+  obtain ⟨k, hk, e⟩ := h.sampled_score_iff.mp hd
+  exact ⟨k, hk, e.optimal, e.ode⟩
+```
+
+`e.tight`、`e.earlier` 和 `e.margin` 分别给出当前取等、此前严格为正及障碍值等于 $d$。`e.held` 在 $[t_k,t_{k+1})$ 上读当前指令。取得一次评分不保证整个时段安全，也不表明所有选解都有相同分数。见[反例 116](Assumptions.md#score-116)和[多解时的选解问题](Assumptions.md#choice-102)。
+
+**权重的选择。** `O.weight` 是式 (5.3) 中松弛平方项的固定非负系数。`O.reweight w hw` 要求 `hw : 0 ≤ w`，返回另一固定实例。用 `Online.reweight_feasibleSet hw` 比较同一点的可行集，用 `Online.reweight_sampled hw` 重写同一记录的观测。若已经分别证明两边最优，`Online.reweight_optimal_slack_sq_le` 在罚权严格增大时比较松弛平方。单次调用可以取 $w=p_{t_k}$，同一实例的 `Solves` 仍使用固定值。不得把逐时变权的序列直接作为一个固定实例的最优回放。见[代价和最优性比较](Chapter5Coverage.md#score-evidence)。
+
+**独立下游。** 在仓库根目录执行 `lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.ScoreEvidence`。示例通过主库总入口复用下游自有的积分器，依次[取得首段](../integration/Downstream/IntegralDemo/ScoreEvidence.lean#L21)、[提取最优性和执行证据](../integration/Downstream/IntegralDemo/ScoreEvidence.lean#L29)、[反向构造验收](../integration/Downstream/IntegralDemo/ScoreEvidence.lean#L38)及[更换固定罚权后读取原记录](../integration/Downstream/IntegralDemo/ScoreEvidence.lean#L45)。[另一个调用](../integration/Downstream/IntegralDemo/ScoreEvidence.lean#L56)只改变两端之间的轨迹，展示逐点最优且有评分仍会在执行核验时失败。
+
 <a id="learning"></a>
 
 ### 在开发版核验第 5.1 节的返回值
@@ -2515,7 +2581,7 @@ name = "IntegralDemo"
 globs = ["IntegralDemo.+"]
 ```
 
-在**下游项目根目录**构建两个目标。按上述 `v0.4.0` 示例可重放 16 个模块。当前开发版另有 [`IntegralDemo.ParameterSearch`](../integration/Downstream/IntegralDemo/ParameterSearch.lean)、[`IntegralDemo.CertifiedRegion`](../integration/Downstream/IntegralDemo/CertifiedRegion.lean)、[`IntegralDemo.AugmentedQP`](../integration/Downstream/IntegralDemo/AugmentedQP.lean) 和 [`IntegralDemo.Horizon`](../integration/Downstream/IntegralDemo/Horizon.lean)，合计 20 个下游模块，使用时需依赖本地开发版。
+在**下游项目根目录**构建两个目标。按上述 `v0.4.0` 示例可重放 16 个模块。当前开发版包含 [`IntegralDemo.ParameterSearch`](../integration/Downstream/IntegralDemo/ParameterSearch.lean)、[`IntegralDemo.CertifiedRegion`](../integration/Downstream/IntegralDemo/CertifiedRegion.lean)、[`IntegralDemo.AugmentedQP`](../integration/Downstream/IntegralDemo/AugmentedQP.lean)、[`IntegralDemo.Horizon`](../integration/Downstream/IntegralDemo/Horizon.lean) 和 [`IntegralDemo.ScoreEvidence`](../integration/Downstream/IntegralDemo/ScoreEvidence.lean) 等示例，合计 36 个下游模块，使用时需依赖本地开发版。
 
 ```powershell
 lake build Tank IntegralDemo

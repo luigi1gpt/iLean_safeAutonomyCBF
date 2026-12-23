@@ -1,6 +1,6 @@
 # 第 5 章逐式核查 · 参数学习与状态可行性
 
-[第 5 章审查整改](Chapter5Remediation.md) · [P1-01 回放与选解](#replay-choice) · [反例 102](Assumptions.md#choice-102) · [P1-02 单步可靠性](#regular-depth) · [反例 103](Assumptions.md#depth-103) · [P1-03 停止与失败率](#stopping-rate) · [反例 104](Assumptions.md#rate-104) · [P1-04 增广最优保持](#augmented-hold) · [反例 105](Assumptions.md#hold-105) · [P2-01 首触评分](#score-derivative) · [反例 106](Assumptions.md#score-106) · [P2-02 算法 1](#search-priority) · [反例 107](Assumptions.md#priority-107) · [P2-03 逐层正则性](#power-regularity) · [反例 108](Assumptions.md#power-108) · [P2-04 全局重启](#global-restarts) · [反例 109](Assumptions.md#escape-109) · [P2-05 连续分类](#continuous-labels) · [反例 110](Assumptions.md#half-open-110) · [P2-06 多行计划](#joint-restarts) · [反例 111](Assumptions.md#joint-111) · [P2-07 两轮反馈](#feedback-rounds) · [反例 112](Assumptions.md#feedback-112) · [P2-08 增广回放平移](#translated-replay) · [反例 113](Assumptions.md#translated-113) · [P2-09 双盘共同输入](#opposed-rows) · [反例 114](Assumptions.md#pair-114) · [P2-10 六秒进展](#braking-loss) · [反例 115](Assumptions.md#cap-115)
+[第 5 章审查整改](Chapter5Remediation.md) · [P1-01 回放与选解](#replay-choice) · [反例 102](Assumptions.md#choice-102) · [P1-02 单步可靠性](#regular-depth) · [反例 103](Assumptions.md#depth-103) · [P1-03 停止与失败率](#stopping-rate) · [反例 104](Assumptions.md#rate-104) · [P1-04 增广最优保持](#augmented-hold) · [反例 105](Assumptions.md#hold-105) · [P2-01 首触评分](#score-derivative) · [反例 106](Assumptions.md#score-106) · [P2-02 算法 1](#search-priority) · [反例 107](Assumptions.md#priority-107) · [P2-03 逐层正则性](#power-regularity) · [反例 108](Assumptions.md#power-108) · [P2-04 全局重启](#global-restarts) · [反例 109](Assumptions.md#escape-109) · [P2-05 连续分类](#continuous-labels) · [反例 110](Assumptions.md#half-open-110) · [P2-06 多行计划](#joint-restarts) · [反例 111](Assumptions.md#joint-111) · [P2-07 两轮反馈](#feedback-rounds) · [反例 112](Assumptions.md#feedback-112) · [P2-08 增广回放平移](#translated-replay) · [反例 113](Assumptions.md#translated-113) · [P2-09 双盘共同输入](#opposed-rows) · [反例 114](Assumptions.md#pair-114) · [P2-10 六秒进展](#braking-loss) · [反例 115](Assumptions.md#cap-115) · [P3-02 评分与罚权](#score-evidence) · [反例 116](Assumptions.md#score-116) · [P3-03 实验与复杂度](#experiment-evidence) · [反例 117](Assumptions.md#table-117) · [失败数条件界](#failure-counts)
 
 [路线 9a](BookMap.md#step-9a) · [反例 82–87](Assumptions.md#fit-82) · [调用方法](LibraryUsage.md#learning) · [定理索引](TheoremIndex.md#learn-001)
 
@@ -23,7 +23,7 @@
 | 原书位置 | Lean 证据与验证范围 |
 | --- | --- |
 | (5.1)，印刷 53 / PDF 69 | [闭时域安全](../ILeanSafeAutonomyCBF/Learning/Online.lean#L135)对每个时刻及每个障碍要求非负。同类型复用参数，每个障碍保留自己的输出和行。另见[多行物理可行域及重启](#joint-restarts)。 |
-| (5.3)，55–56 / 71–72 | [在线问题](../ILeanSafeAutonomyCBF/Learning/Online.lean#L108)共用一个输入和一个 CLF 松弛量，代价为径向控制代价加松弛平方罚。有限障碍、有限输入盒及二次目标时有 QP 表示。紧输入集、连续代价时，存在共同输入即可取得最小值。 |
+| (5.3)，55–56 / 71–72 | [在线问题](../ILeanSafeAutonomyCBF/Learning/Online.lean#L108)共用一个输入和一个 CLF 松弛量，代价为径向控制代价加松弛平方罚。原书写 $p_t$。本库同一 `Online` 实例采用[固定非负罚权](#score-evidence) $w$。有限障碍、有限输入盒及二次目标时有 QP 表示。紧输入集、连续代价时，存在共同输入即可取得最小值。 |
 | (5.4)，56 / 72 | [幂增益](../ILeanSafeAutonomyCBF/Learning/Online.lean#L27)取正系数和至少为 1 的实指数。非负层按原式，负层采用奇延拓。已证有界正半区间 K 类性质及右导数。[沿解逐层检查](#power-regularity)给出剩余求导次数与幂次之间的条件。 |
 | 算法 1 第 2–3 步，60 / 76 | [高阶初值筛选](../ILeanSafeAutonomyCBF/Learning/Online.lean#L114)检查每个障碍第 0 至 m−1 层。[完整执行](../ILeanSafeAutonomyCBF/Learning/Online.lean#L124)固定初态，每个采样点求最优解，各段按同一状态函数和实际保持命令解 ODE。末端不额外求解。 |
 
@@ -103,11 +103,45 @@ $$
 
 ## 回到同一条实际轨迹
 
-[在线到离线接口](../ILeanSafeAutonomyCBF/Learning/Replay.lean#L42)固定每个参数的执行记录、已完成段数、目标集、评分方式。在每个实际切换时刻采用新输入，在最后一个保持段的右端点读取最后一条旧命令。采样模式只看已执行段的起点。失败前缀可保留观测值，不能借此构造完整执行。对失败前缀的物理真实性需另行核验，如[两段有效前缀](../Tests/Counterexamples/ParameterSearch.lean#L209)。
+[在线到离线接口](../ILeanSafeAutonomyCBF/Learning/Replay.lean#L42)为每个参数指定候选试验、记录段数、目标集和评分方式。观测长度取记录段数与计划步数的较小值。采样模式只读这些段的起点，切换点读新指令。物理模式在非空窗口的最终右端点读取最后一条旧命令。失败前缀可保留观测值，不能借此构造完整执行。对失败前缀的物理真实性需另行核验，如[两段有效前缀](../Tests/Counterexamples/ParameterSearch.lean#L209)。
 
 [返回点定理](../ILeanSafeAutonomyCBF/Learning/Replay.lean#L81)要求同一实验的初始验证记录。目标为全空间时不附加到达要求。再提供正则性和各保持段的逐行损失界即可得到 [闭时域安全](../ILeanSafeAutonomyCBF/Learning/Replay.lean#L91)。[独立下游](../integration/Downstream/IntegralDemo/ParameterSearch.lean#L75)在积分器边界调用上述接口。[反例 87](Assumptions.md#hold-87)给出执行成功但采样间不安全的算例。
 
 **索引**　[LEARN-038](TheoremIndex.md#learn-038) · [LEARN-039](TheoremIndex.md#learn-039) · [LEARN-040](TheoremIndex.md#learn-040) · [LEARN-041](TheoremIndex.md#learn-041)
+
+<a id="score-evidence"></a>
+
+## P3-02 · 一条评分能说明什么
+
+原书 §5.1.2–5.1.3（印刷 55–56 页，PDF 71–72 页）先按式 (5.3) 求解，再在式 (5.5) 对首次激活时的障碍函数取值。项目允许先检查任意记录，便于诊断不完整或错误的回放。下表沿用同一试验 $r$，始终取该试验记录的决策，不从另一个最优解借用取等条件。
+
+设 $t_k$ 为网格时刻，$R_k$ 为[该时刻状态与记录输入的指定行值](../ILeanSafeAutonomyCBF/Learning/ScoreEvidence.lean#L26)。对给定 $d$，采样评分的精确判据为
+
+$$
+\exists k<n,\quad R_k=0,\quad (\forall i<k,\ R_i\ne 0),\quad b_j(t_k,x(t_k))=d.
+$$
+
+行取等只确定激活时刻。分数读取障碍函数，数值不必为零。$n=0$ 时无评分，终点 $t_n$ 不额外增加决策。连续窗口可能在两次采样之间先取等。
+
+| 要使用的结论 | 所需证据及能取出的信息 |
+| --- | --- |
+| [LEARN-261](TheoremIndex.md#learn-261) · 指定分数 | 给定试验即可得到上述充要条件。原有存在性判据只需某个行值为零。 |
+| [LEARN-262](TheoremIndex.md#learn-262) · 点上求解 | 对每个 $k<n$ 证明记录的控制与松弛为该点全局最优决策。此时有评分等价于其中某个最优决策使指定行取等。尚未检查相邻状态。 |
+| [LEARN-263](TheoremIndex.md#learn-263) · 真实执行前缀 | `LegalPrefix` 另含初筛、正确起点、长度界和各保持段的解。由可行性推得此前所有行值严格为正。[见证](../ILeanSafeAutonomyCBF/Learning/ScoreEvidence.lean#L31)同时给出该步的最优性、半开区间保持及闭区间 ODE。 |
+| [LEARN-264](TheoremIndex.md#learn-264) · 完整试验的前缀 | `Solves` 和 $n\leq\mathrm{steps}$ 足以应用前述结论。无须另证终点到达。 |
+| [LEARN-265](TheoremIndex.md#learn-265) · 离线接受 | 在采样模式下，`Verified` 等价于参数有效、长度等于计划步数、完整最优回放、通过终端检查且有对应的首次取等的最优保持段见证。 |
+
+这里的执行指符合模型的数学轨迹。独立的 `ScoredHold` 只含该段证据，不证明整个前缀。以上各级均未自动给出采样间安全。[两步正例](../Tests/ScoreEvidence.lean#L66)的指定行值先为 2 后为 0，第二步得到分数 1。[反例 116](Assumptions.md#score-116)表明即使能安全执行并取得评分，最优回放也可能全部没有评分。[下游对照](../integration/Downstream/IntegralDemo/ScoreEvidence.lean#L56)则保留最优决策与首尾状态，单独改变中间轨迹，仍有评分却不满足合法前缀。
+
+### 式 (5.3) 的固定罚权
+
+原式 $C(\lVert u\rVert)+p_t\delta_r^2$ 中的下标允许依时取值，未要求必须变化。[`Online.weight`](../ILeanSafeAutonomyCBF/Learning/Online.lean#L87) 在一个实例内固定为 $w\ge 0$，对应 $p_t\equiv w$。这与式 (5.4) 中作用于各递推层的 $p_i$ 不同。给定另一非负常数 $w'$，用 [`reweight`](../ILeanSafeAutonomyCBF/Learning/ScoreEvidence.lean#L115) 构造另一个固定实例。
+
+- [LEARN-266](TheoremIndex.md#learn-266) 与 [LEARN-267](TheoremIndex.md#learn-267) 分别保持同一时刻、同一状态下的可行集和同一记录上的采样观测。
+- [LEARN-268](TheoremIndex.md#learn-268) 给出同一决策 $z=(u,\delta)$ 的代价差 $J_{w'}(z)-J_w(z)=(w'-w)\delta^2$。
+- [LEARN-269](TheoremIndex.md#learn-269) 比较同一点的两个最优决策。把 $J_w(z)\le J_w(z')$ 和 $J_{w'}(z')\le J_{w'}(z)$ 相加得 $(w'-w)(\delta'^2-\delta^2)\le 0$。若 $w'>w$，则 $\delta'^2\le\delta^2$，无须唯一性。
+
+[零权与单位权的对照](../Tests/ScoreEvidence.lean#L107)说明，可行集相同仍可能选出不同控制。把某一时刻的 $p_t$ 代入点问题可以逐点比较，不能据此把整个 `Solves` 回放改成时变罚权，也不能直接比较分叉后的不同状态。见[调用方法](LibraryUsage.md#score-evidence)和[本地验收](Chapter5Remediation.md#p3-02)。
 
 <a id="robot"></a>
 
@@ -122,7 +156,56 @@ $$
 
 在机器人算例中，速度界作为轨迹的状态约束核对。输入类型为实数对，Lean 的乘积范数为最大范数。一步结果适用于在零处取最小值的径向代价。(5.14) 的欧氏能量积分单独计算，一步最优不推出积分最优。
 
-注记 5.1 的复杂度、表 5.1 的训练统计、图 5.2 的搜索路径、图 5.3 与表 5.2 的规划比较和文中引用的环境实验属于算法或数值材料。这里没有复现 MATLAB 训练、探测器、地图或规划器性能，没有用统计精度代替执行证明。
+<a id="experiment-evidence"></a>
+
+## P3-03 · 实验读数与可证明的结论
+
+下列复核把原书报告的数字、在明确假设下可推导的关系和运行结果分开记录。Lean 检查录入数字之间的关系，原始训练、MATLAB 仿真、求解器计时和现场测量均未重跑。表 5.3 另见[失败次数的条件界](#failure-counts)。
+
+### 注 5.1 与图 5.2　一次求解和整次搜索
+
+| 原书位置（印刷页 / PDF 页） | 原书记载 | 本次复核的范围 |
+| --- | --- | --- |
+| 注 5.1，61 / 77 | SP1 在 $d=q+1$ 个决策变量下，给出单次 QP 的 $O(d^3)$ 估计。 | 这里 $q$ 是控制维数，多出的一个变量为松弛量。原书估计没有在本库中证明为一般 QP 求解器的运行上界。 |
+| 注 5.1，61 / 77 | SP2 给出的 LP 估计为 $O((d+c)^{1.5}dL)$，其中 $d,c$ 分别为变量数和约束数，$L$ 为给定参数。 | 这里的 $d$ 属于方向 LP。固定其余参数时多一条约束的阶数比较，不给出同一运行时间或常数。 |
+| 图 5.2，64 / 80 | 展示 FGO 和 GD 在两种参数平面及带目标值的三维图中的一组搜索路径。 | 一组路径不能证明从任意起点收敛到全局最优解。 |
+
+完整搜索还需记录每个候选的回放长度、QP 和 LP 的调用次数、失败位置、回退次数及训练开销。若要从算术复杂度推断实际耗时，还需固定算法、约束规模、精度、硬件和终止条件。当前库可检查给定的决策、回放和停止证据，没有求解器运行时间模型。
+
+<a id="table51"></a>
+
+### 表 5.1　准确率更高时，FGO 优于 GD 的比例是否更高
+
+原书 §5.1.5（印刷 62–63 页，PDF 78–79 页）报告不同训练量 $M$ 下的测试结果，测试集规模为 1000。下表按原列转录，比例沿用小数表示。优于或劣于 GD 指测试点上目标值的比较。GD 的最小距离为 4.6 米，表头另列的样本最小值为 5.0 米。
+
+| $M$ | 分类准确率 | 优于 GD | 劣于 GD | FGO 最小距离（米） |
+| ---: | ---: | ---: | ---: | ---: |
+| 500 | 0.879 | 0.210 | 0.270 | 4.6 |
+| 1000 | 0.927 | 0.248 | 0.190 | 4.6 |
+| 1500 | 0.939 | 0.254 | 0.232 | 4.6 |
+| 2000 | 0.953 | 0.252 | 0.204 | 4.8 |
+| 2500 | 0.960 | 0.244 | 0.218 | 4.6 |
+| 3000 | 0.963 | 0.282 | 0.218 | 4.6 |
+| 3500 | 0.966 | 0.288 | 0.240 | 4.6 |
+| 4000 | 0.970 | 0.266 | 0.240 | 4.6 |
+
+[录入方式](../Tests/Counterexamples/TrainingTable.lean#L25)使用千分位整数和十分之一米。[逐列检查](../Tests/Counterexamples/TrainingTable.lean#L39)核对数值范围与距离例外。[准确率严格上升](../Tests/Counterexamples/TrainingTable.lean#L44)，但[两种指标的最高值](../Tests/Counterexamples/TrainingTable.lean#L50)出现在不同列。[反例 117](Assumptions.md#table-117)给出两个明确的反向比较，并核查半个末位单位误差下的稳定性。未假设各列共用相同测试点或随机种子，不能据此判断因果关系、泛化误差或过拟合。原书对两种算法的耗时及组合改进另有数值描述，未据其建立复杂度或统一改进保证。
+
+<a id="table52"></a>
+
+### 图 5.3 与表 5.2　在线计时和总成本
+
+原书印刷 63–65 页（PDF 79–81 页）。图 5.3(a) 展示训练场景中的左右绕行与平衡点，(b) 展示三种方法在同一图中的路径。下表保留原表各栏的口径。
+
+| 方法 | 在线计算时间（秒） | 表列安全保证 | 表列环境知识要求 | 预训练 |
+| --- | ---: | --- | --- | --- |
+| CBF | < 0.01 | 有 | 不要求 | 需要 |
+| A* | 1.3 | 无 | 需要 | 不需要 |
+| RRT | 0.3 | 无 | 需要 | 不需要 |
+
+[在线时间排序](../Tests/ExperimentTiming.lean#L20)保留严格上界，不能把 CBF 时间等同于 0.01 秒。原书提到预训练可能耗时数小时，并区分在线感知和全局地图。表列安全性也只按原实验描述，不能据此断定任意实现是否安全。
+
+若额外假定三者可比较、每次成本固定、CBF 的一次性开销为 $P$、对照方法无一次性开销，则 $n$ 次运行中 CBF 总成本严格较低的[充要条件](../Tests/ExperimentTiming.lean#L26)为 $P<n(t_{\rm alt}-t_{\rm CBF})$。[对任意正整数 $n$](../Tests/ExperimentTiming.lean#L32)，固定同一组在线时间，在不同非负开销下，CBF 总成本可以低于 RRT，也可以高于 A*。该模型没有估计原实验的实际训练时间，不能直接推广到动态重规划场景。
 
 ## 第 5.2.1–5.2.3 节 · 学习可行性约束
 
@@ -387,6 +470,40 @@ $$
 Lean 核对了[三轮报告值的严格升降](../Tests/RobotDiskTable.lean#L48)和[测试与泛化两行](../Tests/RobotDiskTable.lean#L62)。不可行率按实际 QP 调用总数计。若另有证据说明调用总数恰为 100000 且 0.0004 为精确值，才可[推出 40 次失败](../Tests/RobotDiskTable.lean#L70)。同一分母若采用四舍五入保留四位小数，[相容范围为 35–44 次](../Tests/RobotDiskTable.lean#L83)。没有把括号内数字直接当作分母。样本零失败不足以证明全域可行。
 
 图 5.7 记录两组成功到达的轨迹，图 5.8 比较采样法实线与参数法虚线，展示可能的过度约束与停车。原书未在本节给出逐步决策序列、训练样本和完整 SVM 曲面参数。此处通过构造模型分析这些现象的逻辑条件，没有从图片恢复控制器，也未证明两类学习法在所有场景中存在固定优劣顺序。
+
+<a id="failure-counts"></a>
+
+#### 表 5.3 的测试行能确定多少次失败
+
+原书 §5.2.4–5.2.6（印刷 69–72 页，PDF 85–88 页）定义的不可行率为 $r=F/Q$。$F$ 是失败样本数，$Q$ 是实际 QP 调用总数。另记 $N$ 为通过筛选后保留的样本数。表中出现的 100000 没有单独说明实际调用次数。
+
+| 额外假设 | 能推出的失败次数 | Lean 复核 |
+| --- | ---: | --- |
+| $Q=100000$，且比率恰为 0.0004 | 40 | [精确值](../Tests/RobotDiskTable.lean#L70) |
+| $Q=100000$，四舍五入至小数点后四位，半数向上 | 35 至 44 | [半开舍入区间](../Tests/RobotDiskTable.lean#L83) |
+| $N=100000$，统一深度 60，满足逐行调用规则，且比率恰为 0.0004 | 2345 至 2400 | [批次条件界](../Tests/ExperimentCounts.lean#L55) |
+
+**第三行的推导。** [`Batch.AtDepth`](../ILeanSafeAutonomyCBF/Learning/StoppingRate.lean#L31) 要求每个保留样本至少调用一次且至多 60 次，成功样本调用满 60 次。按实际反馈标签计数时，失败的那次调用也计入总数。可由[逐行回放](../ILeanSafeAutonomyCBF/Learning/StoppingRate.lean#L40)取得这些条件。[LEARN-140](TheoremIndex.md#learn-140) 给出
+
+$$
+60(N-F)+F\le Q\le60N.
+$$
+
+正分母下，[精确比率等价于](../Tests/ExperimentCounts.lean#L22) $Q=2500F$。代入并整理得
+
+$$
+6000000\le2559F,\qquad 2500F\le6000000.
+$$
+
+因为 $2559\times2344=5998296<6000000$，而 $2559\times2345=6000855$，对整数 $F$ 有
+
+$$
+\boxed{2345\le F\le2400}.
+$$
+
+**界为何不能再缩小。** [合成计数构造](../Tests/ExperimentCounts.lean#L63)先按每行 60 次计算，再将 $S=6000000-2500F$ 次节省量分给 $F$ 个失败样本。每行至多节省 59 次。恰好在上式区间中，$0\le S\le59F$。[充要条件](../Tests/ExperimentCounts.lean#L104)覆盖区间内全部 56 个整数，[两个端点](../Tests/ExperimentCounts.lean#L122)对应 $Q=5862500$ 和 $Q=6000000$。这些构造只证明计数相容性，未声称有具体机器人或 QP 序列生成这些数据。若原表只给舍入值或 100000 含退样，第三行的前提就需要重新核查。
+
+**图示的证据范围。** 图 5.6 只给四维样本的二维投影。依据图 5.5 的训练顺序及图 5.6 各子图标注，首轮和后两轮求解的问题不同。三组率和准确率的变化仅描述报告值。测试准确率栏为空，不能填为 0 或 1。泛化行的零失败只能说明该行的报告结果。图 5.7–5.8 的轨迹展示了到达、绕行与停滞现象。原书未给出可独立回放的全部控制序列和学习曲面。[双盘冲突](#opposed-rows)与[六秒进展](#braking-loss)的证明均针对文中列出的模型与假设。
 
 ### 本节验收
 
@@ -1111,7 +1228,7 @@ $$
 
 ## 更新方法
 
-每条新增公开结果在[索引](TheoremIndex.md#learn-001)登记来源和本节回链。修改评分窗口、终点检查、估计器或接受规则后，复核[反例记录](Assumptions.md#fit-82)、[使用示例](LibraryUsage.md#learning)及[验收流程](TheoremAdmission.md#verify)。修改分类目标、回放深度、学习输出或重启时域时，另核对[反例 88–91](Assumptions.md#initial-88)和[定理 5.1 的适用条件](#theorem51)。变更反馈标签、筛选或迁移条件时，复核[反例 92–96](Assumptions.md#augmented-92)、[真实 QP 标签](#feedback-replay)与[下游例子](LibraryUsage.md#augmented)。更改复合障碍、保持时域、学习行或目标判据时，核对[反例 97–101](Assumptions.md#horizon-97)和[独立调用](LibraryUsage.md#composite)。
+每条新增公开结果先按[入库规则](TheoremAdmission.md#chapter-membership)在[章节清单](TheoremChapters.tsv)登记第 5 章归属，再在[索引](TheoremIndex.md#learn-001)登记来源，并在对应小节补齐回链。跨章结果分别核查。详见[P3-01 双删与恢复试验](Chapter5Remediation.md#p3-01)。修改评分窗口、终点检查、估计器或接受规则后，复核[反例记录](Assumptions.md#fit-82)、[使用示例](LibraryUsage.md#learning)及[验收流程](TheoremAdmission.md#verify)。修改分类目标、回放深度、学习输出或重启时域时，另核对[反例 88–91](Assumptions.md#initial-88)和[定理 5.1 的适用条件](#theorem51)。变更反馈标签、筛选或迁移条件时，复核[反例 92–96](Assumptions.md#augmented-92)、[真实 QP 标签](#feedback-replay)与[下游例子](LibraryUsage.md#augmented)。更改复合障碍、保持时域、学习行或目标判据时，核对[反例 97–101](Assumptions.md#horizon-97)和[独立调用](LibraryUsage.md#composite)。
 
 变更选解或采样深度时，应同时复核[同一初态下的选解差异](#replay-choice)和[规则域的单步判定](#regular-depth)。前者固定深度、改变最优回放，后者固定回放语义、改变判定深度。分别用[反例 102](Assumptions.md#choice-102)和[反例 103](Assumptions.md#depth-103)检验。
 

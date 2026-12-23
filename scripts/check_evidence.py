@@ -19,6 +19,11 @@ from check_lean_source import check_line
 ROOT = Path(__file__).resolve().parents[1]
 INDEX = "TheoremIndex.md"
 HISTORY = Path("docs") / "TheoremHistory.tsv"
+CHAPTERS = Path("docs") / "TheoremChapters.tsv"
+# These reviewed batches predate explicit chapter registration. A later
+# version tells us that registration is needed, never which chapter to use.
+CHAPTER4_BATCH = {"v0.4.0-dev", "v0.4.0"}
+LEGACY_BATCHES = {f"v0.{n}.0{suffix}" for n in range(1, 5) for suffix in ("", "-dev")}
 ID = r"[A-Z]+-[0-9]{3,}"
 ENTRY = re.compile(rf"^### ({ID}) · ")
 ANCHOR = re.compile(r'<a id="([^"]+)">')
@@ -105,19 +110,51 @@ def check_links(root: Path, pages: dict, targets: dict, errors: list[str]) -> st
     return f"{len(pages)} documents, {total} local links, {lines} Lean line references"
 
 
-def chapter4_ids(history: Path) -> set[str]:
-    """The reviewed v0.4.0 additions belong to Chapter 4. Later batches may mix chapters."""
-    ids = set()
+def expected_chapters(history: Path, registry: Path, errors: list[str]) -> dict[str, set[str]]:
+    """Build chapter obligations independently of both Markdown directions."""
+    added = {}
+    retired = set()
     with history.open(encoding="utf-8-sig", newline="") as stream:
         for row in csv.DictReader(stream, delimiter="\t", quoting=csv.QUOTE_NONE):
-            if row["action"] == "add" and row["version"] in {"v0.4.0-dev", "v0.4.0"}:
-                ids.add(row["id"])
+            if row["action"] == "add":
+                added[row["id"]] = row["version"]
             elif row["action"] == "retire":
-                ids.discard(row["id"])
-    return ids
+                retired.add(row["id"])
+
+    # One row per membership. Rename and revise keep the ID. An association
+    # may remain in the register after retirement without requiring a link.
+    members = defaultdict(set)
+    with registry.open(encoding="utf-8-sig", newline="") as stream:
+        rows = csv.reader(stream, delimiter="\t", quoting=csv.QUOTE_NONE)
+        if next(rows, None) != ["id", "chapter"]:
+            errors.append(f"{CHAPTERS}: expected TSV header id, chapter")
+        for line, fields in enumerate(rows, 2):
+            if (len(fields) != 2 or not re.fullmatch(ID, fields[0])
+                    or not re.fullmatch(r"[1-9][0-9]*", fields[1])):
+                errors.append(f"{CHAPTERS}:{line}: expected a theorem ID and a chapter number")
+                continue
+            uid, chapter = fields
+            if uid not in added:
+                errors.append(f"{CHAPTERS}:{line}: {uid} has no add event in {HISTORY}")
+            elif chapter in members[uid]:
+                errors.append(f"{CHAPTERS}:{line}: duplicate assignment {uid} to chapter {chapter}")
+            else:
+                members[uid].add(chapter)
+
+    expected = defaultdict(set)
+    for uid, version in added.items():
+        if uid in retired:
+            continue
+        if version in CHAPTER4_BATCH:
+            expected["4"].add(uid)
+        if version not in LEGACY_BATCHES and uid not in members:
+            errors.append(f"{HISTORY}: {uid} missing chapter assignment in {CHAPTERS}")
+        for chapter in members.get(uid, ()):
+            expected[chapter].add(uid)
+    return dict(expected)
 
 
-def check_coverage(pages: dict, errors: list[str]) -> str:
+def check_coverage(pages: dict, errors: list[str], *, root: Path = ROOT) -> str:
     """Every source section must link back. Secondary references are allowed."""
     index = Path("docs") / INDEX
     entries = {}
@@ -140,7 +177,8 @@ def check_coverage(pages: dict, errors: list[str]) -> str:
                     sources[Path(file).name].add((current, section))
 
     chapters = {p.name: p for p in pages if COVERAGE.fullmatch(p.name)}
-    required = {f"Chapter{n}Coverage.md" for n in (2, 3, 4)}
+    obligations = expected_chapters(root / HISTORY, root / CHAPTERS, errors)
+    required = {f"Chapter{n}Coverage.md" for n in {"2", "3", "4", "5", *obligations}}
     for missing in sorted((set(sources) | required) - chapters.keys()):
         errors.append(f"docs/{missing}: missing chapter coverage table")
     sizes = []
@@ -173,14 +211,16 @@ def check_coverage(pages: dict, errors: list[str]) -> str:
         if chapter != "2":
             for uid in sorted(cited - sourced):
                 errors.append(f"{path}: {uid} has no source in {index} for this chapter")
-        if chapter == "4":
-            # The checks above diagnose a missing link in either direction.
-            # History still identifies the theorem if both links disappear.
-            required_ids = chapter4_ids(ROOT / HISTORY)
-            if not required_ids:
-                errors.append(f"{HISTORY}: no active v0.4.0 additions for {path}")
-            for uid in sorted(required_ids - sourced - cited):
-                errors.append(f"{HISTORY}: {uid} missing both source in {index} and backlink in {path}")
+        # A matched pair of Markdown sets can still be missing the same ID.
+        # Check membership per chapter, so a second chapter cannot mask it.
+        required_ids = obligations.get(chapter, set())
+        for uid in sorted(required_ids - sourced - cited):
+            errors.append(f"{HISTORY}, {CHAPTERS}: {uid} missing both source in {index} "
+                          f"and backlink in {path}")
+        if chapter not in {"2", "3"}:
+            for uid in sorted((sourced | cited) - required_ids):
+                errors.append(f"{path}: {uid} has no active assignment for chapter {chapter} "
+                              f"in {HISTORY} or {CHAPTERS}")
         if not cited:
             errors.append(f"{path}: no theorem links found")
         details = "BookMap" if chapter == "2" else f"{len(expected)} source links"
