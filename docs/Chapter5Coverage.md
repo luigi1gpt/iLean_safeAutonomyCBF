@@ -1,6 +1,6 @@
 # 第 5 章逐式核查 · 参数学习与状态可行性
 
-[第 5 章审查整改](Chapter5Remediation.md) · [P1-01 回放与选解](#replay-choice) · [反例 102](Assumptions.md#choice-102) · [P1-02 单步可靠性](#regular-depth) · [反例 103](Assumptions.md#depth-103) · [P1-03 停止与失败率](#stopping-rate) · [反例 104](Assumptions.md#rate-104) · [P1-04 增广最优保持](#augmented-hold) · [反例 105](Assumptions.md#hold-105)
+[第 5 章审查整改](Chapter5Remediation.md) · [P1-01 回放与选解](#replay-choice) · [反例 102](Assumptions.md#choice-102) · [P1-02 单步可靠性](#regular-depth) · [反例 103](Assumptions.md#depth-103) · [P1-03 停止与失败率](#stopping-rate) · [反例 104](Assumptions.md#rate-104) · [P1-04 增广最优保持](#augmented-hold) · [反例 105](Assumptions.md#hold-105) · [P2-01 首触评分](#score-derivative) · [反例 106](Assumptions.md#score-106) · [P2-02 算法 1](#search-priority) · [反例 107](Assumptions.md#priority-107) · [P2-03 逐层正则性](#power-regularity) · [反例 108](Assumptions.md#power-108)
 
 [路线 9a](BookMap.md#step-9a) · [反例 82–87](Assumptions.md#fit-82) · [调用方法](LibraryUsage.md#learning) · [定理索引](TheoremIndex.md#learn-001)
 
@@ -24,7 +24,7 @@
 | --- | --- |
 | (5.1)，印刷 53 / PDF 69 | [闭时域安全](../ILeanSafeAutonomyCBF/Learning/Online.lean#L135)对每个时刻及每个障碍要求非负。同类型复用参数，每个障碍保留自己的输出和行。 |
 | (5.3)，55–56 / 71–72 | [在线问题](../ILeanSafeAutonomyCBF/Learning/Online.lean#L108)共用一个输入和一个 CLF 松弛量，代价为径向控制代价加松弛平方罚。有限障碍、有限输入盒及二次目标时有 QP 表示。紧输入集、连续代价时，存在共同输入即可取得最小值。 |
-| (5.4)，56 / 72 | [幂增益](../ILeanSafeAutonomyCBF/Learning/Online.lean#L27)取正系数和至少为 1 的实指数。非负层按原式，负层采用奇延拓。已证有界正半区间 K 类性质及右导数。高阶递推涉及的沿解正则性仍单列。 |
+| (5.4)，56 / 72 | [幂增益](../ILeanSafeAutonomyCBF/Learning/Online.lean#L27)取正系数和至少为 1 的实指数。非负层按原式，负层采用奇延拓。已证有界正半区间 K 类性质及右导数。[沿解逐层检查](#power-regularity)给出剩余求导次数与幂次之间的条件。 |
 | 算法 1 第 2–3 步，60 / 76 | [高阶初值筛选](../ILeanSafeAutonomyCBF/Learning/Online.lean#L114)检查每个障碍第 0 至 m−1 层。[完整执行](../ILeanSafeAutonomyCBF/Learning/Online.lean#L124)固定初态，每个采样点求最优解，各段按同一状态函数和实际保持命令解 ODE。末端不额外求解。 |
 
 原书等周期情形取 `Schedule.periodic 0 Δ hΔ`。库也允许严格递增的有限非均匀网格。固定回放是否满足上述要求、是否存在某条完整最优回放、是否到达终端容差集分别由 `Solves`、`Feasible`、`Reaches` 表达。
@@ -76,7 +76,7 @@ $$
 | 原书位置 | Lean 证据与范围 |
 | --- | --- |
 | (5.9)–(5.10)，印刷 58 / PDF 74 | [辅助参数流](../ILeanSafeAutonomyCBF/Learning/GuidedStep.lean#L101)使用搜索时间。沿程施加 [方向约束](../ILeanSafeAutonomyCBF/Learning/GuidedStep.lean#L30)，初始被接受且满足扩展 K 类和下界条件时，保持 H 非负。 |
-| (5.11)，58 / 74 | [链式法则](../ILeanSafeAutonomyCBF/Learning/GuidedStep.lean#L107)要求目标在所用参数处可微。实值函数 D 必须在使用范围代表实际评分。首次等号、唯一评分或有限差分均不自动提供可微性。 |
+| (5.11)，58 / 74 | [链式法则](../ILeanSafeAutonomyCBF/Learning/GuidedStep.lean#L107)要求目标在所用参数处可微。实值函数 D 必须在使用范围代表实际评分。首次等号、唯一评分或有限差分均不自动提供可微性。详见 [P2-01](#score-derivative)。 |
 | (5.12)，59 / 75 | [最优方向](../ILeanSafeAutonomyCBF/Learning/GuidedStep.lean#L35)最小化给定线性代价。已接受、方向盒含零且增益范围合格时，零方向可行，紧盒确保取优。任意点可用最大可达分类器斜率判定可行。斜率非正允许停滞。 |
 | 连续与离散 | 逐时满足精确 LP 的给定参数流可以保持接受且目标不增。起点一次 LP 不足以控制有限步，见[反例 84](Assumptions.md#overshoot-84) 与[反例 85](Assumptions.md#empty-85)。[短步定理](../ILeanSafeAutonomyCBF/Learning/GuidedStep.lean#L145)要求真实斜率严格负，且在内部或边界严格向内。[估计误差版本](../Tests/GuidedStep.lean#L122)还核对单侧误差。 |
 
@@ -93,7 +93,7 @@ $$
 1. 初值必须有筛选域内的完整成功记录且取得评分。没有合格初值时，返回值保证不可调用。
 2. [FGO 提案](../ILeanSafeAutonomyCBF/Learning/ParameterSearch.lean#L61)来自带分类器行的 LP。候选未过筛选或实际求解失败时，允许从当前点重新解去掉分类器行的盒 LP，即书中 GD 分支。
 3. 原伪代码在 GD 分支写了重解 SP1，赋值前只列评分比较。若失败时根本不产生可比较的 D，需明确这一约定。若保留失败前缀的数值，[反例 83](Assumptions.md#retry-83)说明直接比较会出错。
-4. [受检版本](../ILeanSafeAutonomyCBF/Learning/ParameterSearch.lean#L76)将两分支的验收统一为域内、实际成功、有真实评分且评分不增。无可用提案时跳过一轮，零估计允许停机，候选未通过验收时保留原记录并停止。预算耗尽返回当前记录。并列最优方向可有不同运行。
+4. [原受检版本](../ILeanSafeAutonomyCBF/Learning/ParameterSearch.lean#L76)将两分支的验收统一为域内、实际成功、有真实评分且评分不增。无可用提案时跳过一轮，零估计允许停机，候选未通过验收时保留原记录并停止。预算耗尽返回当前记录。并列最优方向可有不同运行。[P2-02 严格规则](#search-priority)另行要求每轮提供测量，并在估计存在且为零时优先停机。
 
 [跳过与停机](../Tests/Offline.lean#L91)和[缩步正例](../Tests/Counterexamples/ParameterSearch.lean#L338)均已验证。证明范围是有限轮返回记录的有效性和评分不增，未推断全局收敛、唯一最优参数或训练成功率。
 
@@ -541,6 +541,198 @@ $$
 
 **非静止正例与保守性。** 沿用反例 105 的模型，改用 $x_0=0.08$、$\Delta=0.02$。[三次最优决策](../Tests/AugmentedHold.lean#L42)依次为 $(-1,6),(-1,3),(-1,1)$。速度界为 1，灵敏度为 25，每段需储备 $0.5$。前两段的起点残差分别为 1 和 $0.5$，第二段恰好取等。[直接验算](../Tests/AugmentedHold.lean#L158)与[时变域延拓](../Tests/AugmentedHold.lean#L172)均通过。若再保持一段，起点残差为 0，[两行随即为负](../Tests/AugmentedHold.lean#L199)，但状态仍为正且可逐点重新求解。由此可见，缺少裕量不能直接判定已经失去安全性。另有[独立下游 60 段算例](LibraryUsage.md#augmented-hold)。
 
+<a id="score-derivative"></a>
+
+## P2-01 · 首次激活评分何时可微
+
+**核对范围。** 原书第 5.1 节，式 (5.2)（印刷 54 / PDF 70）、式 (5.5)–(5.6)（56 / 72）、式 (5.11)–(5.12)（58–59 / 74–75）。前两组公式用首次激活时刻的障碍余量评价指定试验，后两式把关于参数的导数用于搜索方向。以下是项目对这一步推导的补充条件。实际试验需要固定求解器选解、保持输入、窗口和观测方式。
+
+### 从偏函数到可微目标
+
+令 $R(p,t)$ 为实际保持输入下的硬约束残差，$M(p,t)$ 为障碍余量，$W_p$ 为观测窗口。[首触与评分](#score)给出
+
+$$
+\tau(p)=\min\{t\in W_p:R(p,t)=0\},\qquad D(p)=M(p,\tau(p)).
+$$
+
+只有最小元存在时才有评分。`Offline.RealizesNear D p` 要求参数 $p$ 的某个邻域内，每个 $q$ 都有真实评分 $D(q)$。由评分唯一性，任意两个这样的函数在邻域内相同，因而可微性和导数一致。若缺少局部关联，给定函数的导数只对应该函数。即使候选代理量在参考点取值正确，也可能给出不同的搜索方向。
+
+### 网格观测
+
+固定严格递增的有限采样网格，设第 $k$ 次决策在整个参数邻域中持续取等。只要每个更早的残差在参考点非零且关于参数连续，有限多个邻域的交集就能同时排除所有更早的等号。因此在此邻域内首触索引为 $k$，只须再验证 $q\mapsto M(q,t_k)$ 在参考点可微。仅有残差连续不保证第 $k$ 行会持续取等。
+
+[反例 106](Assumptions.md#score-106)中，$1/2<p<3/4$ 时首触索引稳定为 1，评分局部恒为 1。$p=1/2$ 时第 0 行取等，增加参数立刻改变首触索引。右差商为 $-1/h$。即使每步最优解唯一且状态关于参数连续，评分也可能跳跃。首触索引局部固定是充分条件之一，索引变化时还可以单独比较各分支的值和导数。
+
+### 连续观测与横截条件
+
+连续观测能在保持段内部检测事件，不能据此预设残差跨切换点连续。以下通用定理取单个实参数 $p$ 和参考时刻 $t_*$。
+
+1. $R(p,t_*)=0$，且在 $(p,t_*)$ 的某个开邻域内，所有 $(q,s)$ 均满足 $s\in W_q$。
+2. 残差关于参数和时间在该点联合严格可微，时间偏导 $R_t\ne0$。积空间隐函数定理给出局部唯一零点分支。
+3. 对每个固定的 $b<t_*$，参数充分接近 $p$ 时，在各自窗口中截至 $b$ 的时刻均无零点。允许邻域依赖 $b$。若已知基准首触、窗口有共同下界 $a$、基准窗口包含 $[a,t_*)$，且残差沿这段前缀联合连续，则在 $[a,b]$ 上用紧性即可验证此项。
+4. 隐函数只保证事件点附近根的唯一性。从其唯一性邻域内选一个较早截点，结合第 3 项覆盖整个更早窗口，才得到真实首触。若 $M$ 在事件点也可微，链式法则给出
+
+$$
+\tau'(p)=-\frac{R_p}{R_t},\qquad D'(p)=M_p-M_t\frac{R_p}{R_t}.
+$$
+
+所有偏导都在 $(p,t_*)$ 求值。结论给出基准参数处的导数，不承诺在整个邻域处处可微。对端点、相切或切换事件须另证。
+
+在反例 106 的[实际第一段](../Tests/TransverseEvent.lean#L73)，$R=-1+p(2-t)$，$M=2-t$。区间内点的首触严格早于第一次切换，$R_t=-p$。[首触时刻导数](../Tests/TransverseEvent.lean#L112)为 $1/p^2$，[评分导数](../Tests/TransverseEvent.lean#L122)为 $-1/p^2$。左端点首触落在时间窗口起点，直接利用闭区间上的显式公式证明[右导数](../Tests/ActivationScore.lean#L100)为 $-4$。
+
+### 与参数搜索的连接
+
+对一般实赋范参数空间，已证明两个真实局部实现之间可以传递 Fréchet 导数。沿参数流应用式 (5.11)，给定速度 $\nu$，所得斜率为 $D'(p)[\nu]$。式 (5.12) 的精确最优性与选择哪个真实局部实现无关。单独读取 Lean 的 `fderiv` 值不构成导数存在证明。网格跳跃点没有适用的真实可微目标。[下游案例](LibraryUsage.md#score-derivative)同时检验代理量和无评分两种情况。
+
+| 入库结果 | 作用 |
+| --- | --- |
+| [LEARN-164](TheoremIndex.md#learn-164) · [LEARN-165](TheoremIndex.md#learn-165) | 无评分排除局部实现，真实局部实现彼此一致。 |
+| [LEARN-166](TheoremIndex.md#learn-166) · [LEARN-167](TheoremIndex.md#learn-167) · [LEARN-168](TheoremIndex.md#learn-168) | 可微性等价、导数算子相等与导数证据传递。 |
+| [LEARN-169](TheoremIndex.md#learn-169) · [LEARN-170](TheoremIndex.md#learn-170) | 精确方向最优化及沿搜索流求导。 |
+| [LEARN-171](TheoremIndex.md#learn-171) · [LEARN-172](TheoremIndex.md#learn-172) | 网格首次索引与实际评分分支。 |
+| [LEARN-173](TheoremIndex.md#learn-173) · [LEARN-174](TheoremIndex.md#learn-174) · [LEARN-175](TheoremIndex.md#learn-175) | 排除更早事件、横截首触分支与评分导数。 |
+
+**解释边界。** 对任意 $1/2\le p<q\le 3/4$，沿各自的最优轨迹，时刻 2 的可行输入集都随连续评分降低而[严格缩小](../Tests/ActivationScore.lean#L177)。[两端点](../Tests/Counterexamples/ActivationScore.lean#L299)的网格评分也严格下降。不能从评分优劣直接推断每个未来时刻的输入集合包含关系。导数给出局部信息，有限步更新仍需核验实际试验。
+
+<a id="search-priority"></a>
+
+## P2-02 · 算法 1 怎样停止，何时允许回退
+
+**原文与本库的取舍。** 印刷第 59 页（PDF 75）把各计算分量全零列为一种终止情形，并提及终止后可尝试一步 GD。第 60 页（PDF 76）的算法框明确给出全缺跳过、部分缺失补零以及引导求解失败后的 GD，却未单列零向量优先级。本库选择在有估计时先判零，回退限于引导候选未通过筛选或完整回放。缺评分、方向问题无可用解等边界按下表补全。该约定是可验证的实现方案，原文未唯一指定这些优先级。
+
+### 本轮实际测到了什么
+
+记当前已验点为 $x=(p,D)$，剩余预算 $k>0$。记录轴 $e_i$ 和本轮扰动 $h_i=\mathrm{perturb}(k,p,i)$。一个有效分量必须有 $h_i\ne0$，扰动点 $p+h_i e_i$ 有已验评分 $d_i$，差商为 $(d_i-D)/h_i$。当离线模型取自 `Online.offline` 时，[扰动与完整带分回放等价](TheoremIndex.md#learn-187)。保持同一试验、长度函数、目标与观测约定。
+
+- [全缺判据](TheoremIndex.md#learn-188)将 `none` 与所有轴都无可用割线对应。估计存在时，[至少一轴实测](TheoremIndex.md#learn-189)，其余缺失分量才可置零。[二维算例](../Tests/SearchPriority.lean#L71)中水平差商为 1，竖直扰动越域。
+- `some 0` 指返回零线性泛函。若坐标轴上的值足以唯一确定泛函，则这是[所有可用差商均为零](TheoremIndex.md#learn-190)的充要条件。轴族不具备这种性质时，不得仅凭坐标值宣布零泛函。差商与精确导数的关系另见 [P2-01](#score-derivative)。
+- [反例 107](Assumptions.md#priority-107)固定所有数据，得到两条不同的旧运行。严格规则只保留停在 $(3,1)$ 的运行，即使 $(2,0)$ 可取且严格改善。该规则决定此处的行为，未保证最优性。
+
+### 严格有限运行
+
+[`Search.StrictRun`](../ILeanSafeAutonomyCBF/Learning/SearchPriority.lean#L120)按剩余预算索引。本轮数据只需对实际访问的点成立。任意非零估计下若有多个最优方向，允许按见证选择。
+
+| 顺序 | 本轮条件 | 后续动作 |
+| --- | --- | --- |
+| 1 | 预算耗尽 | 返回当前参数与评分 |
+| 2 | 估计缺失 | 保持当前点并扣一轮，下轮可重取扰动 |
+| 3 | 估计存在且为零 | 立即返回，不能通过跳过绕开停机 |
+| 4 | 非零估计，执行引导 LP | 按式 (5.12) 选最优方向，检查引导候选的域和实际回放 |
+| 5 | 引导候选未通过这两项检查 | 从同一当前点去掉式 (5.10)，至多再解一次盒 LP，复验新点 |
+| 6 | 非零估计，所有合法选择均无法给出提案 | `blocked` 扣一轮。某个方向失败不足以证明所有提案都不存在 |
+| 7 | 最终候选在域内、回放成功、评分存在且不增 | 更新，用余下预算继续。[同分也可换参数](../Tests/SearchPriority.lean#L108) |
+| 8 | 最终候选越域、回放失败、成功无分或新评分更大 | 停止并保留当前点。成功后的[无分与变差](../Tests/SearchPriority.lean#L128)均不触发 GD |
+
+给定估计泛函 $g$、步长 $\eta$ 和盒 $B$，引导解在 $B$ 与分类器行的交集上最小化 $g(v)$。回退重新取 $w\in\arg\min_{w\in B}g(w)$，候选为 $p+\eta w$。GD 在这里沿用原书用语，不要求 $w$ 等于负梯度。两分支只生成待复验的提案，回退后的失败不再递归回退。
+
+### 怎样区分失败原因
+
+[`Online.Diagnosis`](../ILeanSafeAutonomyCBF/Learning/ReplayDiagnosis.lean#L59)按固定记录判定。先看参数域和初态，再看长度和已执行段。只有合法短前缀才检查下一次必要 QP，完整长度时改查终点和评分。以下九种标签均有[具体实例](../Tests/ReplayDiagnosis.lean)。
+
+| 分支 | 判据 | 对引导候选的处理 |
+| --- | --- | --- |
+| `outside` | 参数无效或高阶初值未通过 | 允许回退 |
+| `wrongStart`、`overrun`、`invalidTrace` | 初态错、记录超长或前缀不合法 | 回放失败，允许回退 |
+| `qpInfeasible`、`truncated` | 合法短前缀之后，下一必要 QP 分别为无解、可行 | 均允许回退，只有前者证实数学不可行 |
+| `missedTarget` | 已完整求解，未达到指定终端目标 | 按项目的成功条件允许回退 |
+| `noScore` | 筛选与完整回放均通过，按当前观测无评分 | 停止，不触发回退 |
+| `scored d` | 通过完整检查且评分为 $d$ | 只需与当前分数比较 |
+
+例如 [`O 4` 的错误起点](../Tests/ReplayDiagnosis.lean#L40)能产生数值 1，真实问题却有完整解。改用正确记录后可[成功而没有网格激活](../Tests/ReplayDiagnosis.lean#L64)，若改目标为 $\{0\}$ 又会[终点不达](../Tests/ReplayDiagnosis.lean#L77)。[另一条两段试验](../Tests/ReplayDiagnosis.lean#L115)才有合法首段后下一次 QP 无解的证据。这排除该记录的完整求解，其他最优前缀仍需单独检查。诊断按数学可行性分类，未把数值求解器的超时解释为不可行。
+
+### 回退与保证的边界
+
+[成功回退](../Tests/SearchRetry.lean#L75)从 $(1,1)$ 出发，实测斜率 $-1$。带分类器行的唯一最优方向 $1/2$ 到达不成功的 $3/2$。去掉该行后唯一盒最优方向为 1，得到 $(2,0)$，尽管分类器值为负，完整验证仍通过。[失败回退](../Tests/SearchRetry.lean#L124)复用[反例 83](Assumptions.md#retry-83)，两次均落到 1。前缀评分从 2 降到 1，却不能完成原 SP1，故保留 $(1/2,2)$。
+
+`Search.AlgorithmOne` 还要求训练组与测试组各自有正负平衡标签，并提供已验起点。其记录不包含训练、抽样分布、组间独立性或泛化的证明。严格运行可投影到旧 `Run`，继承复验、评分不增和全局最优值保持。若每个正预算的估计在所有已验点都符合扰动记录，则任意有限预算都有结果。该存在性证明允许方向问题无解，也不声称一般结果唯一。[独立下游积分器](LibraryUsage.md#search-priority)另行证明其特定模型的唯一性。
+
+| 定理索引 | 结论 |
+| --- | --- |
+| [LEARN-176](TheoremIndex.md#learn-176) · [LEARN-177](TheoremIndex.md#learn-177) · [LEARN-178](TheoremIndex.md#learn-178) | 合法前缀、排除本次完整求解、无共同输入 |
+| [LEARN-179](TheoremIndex.md#learn-179) · [LEARN-180](TheoremIndex.md#learn-180) · [LEARN-181](TheoremIndex.md#learn-181) | 诊断存在、唯一与 QP 无解的充要条件 |
+| [LEARN-182](TheoremIndex.md#learn-182) · [LEARN-183](TheoremIndex.md#learn-183) · [LEARN-184](TheoremIndex.md#learn-184) · [LEARN-185](TheoremIndex.md#learn-185) | 带分、无分以及筛选内的成败分类 |
+| [LEARN-186](TheoremIndex.md#learn-186) · [LEARN-187](TheoremIndex.md#learn-187) | 回退条件及割线绑定带分回放 |
+| [LEARN-188](TheoremIndex.md#learn-188) · [LEARN-189](TheoremIndex.md#learn-189) · [LEARN-190](TheoremIndex.md#learn-190) | 全缺、有效分量与零估计的判据 |
+| [LEARN-191](TheoremIndex.md#learn-191) · [LEARN-192](TheoremIndex.md#learn-192) · [LEARN-193](TheoremIndex.md#learn-193) | 拒绝等价、提案等价与严格运行投影 |
+| [LEARN-194](TheoremIndex.md#learn-194) · [LEARN-195](TheoremIndex.md#learn-195) | 零估计强制停机和估计缺失时扣一轮 |
+| [LEARN-196](TheoremIndex.md#learn-196) · [LEARN-197](TheoremIndex.md#learn-197) · [LEARN-198](TheoremIndex.md#learn-198) · [LEARN-199](TheoremIndex.md#learn-199) | 复验、最优值保持、运行存在及带样本的返回值保证 |
+
+<a id="power-regularity"></a>
+
+## P2-03 · 式 (5.4) 与式 (5.21) 何时能作真实求导
+
+原书印刷第 56、62、68 页（PDF 72、78、84）。式 (5.4) 给出幂次和尺度范围。机器人实验允许较小的指数。式 (5.21) 使用学习输出的相对阶及展开 Lie 导数。三处分别涉及参数范围、实际递推层和导数展开。使用时要明确当前论证需要哪一项。
+
+### 1. 参数合法性能够推出什么
+
+令 $a_{p,q}(s)=p\,\operatorname{sgn}(s)|s|^q$，取 $q>0$。这与库中的带符号延拓相同。在非零点该函数局部光滑。若 $p\ne0$，则
+
+$$
+a_{p,q}\text{ 在 }0\text{ 可微}\quad\Longleftrightarrow\quad q\ge1.
+$$
+
+必要性可看正侧差商 $p\,s^{q-1}$，当 $0<q<1$ 时没有有限极限。充分性包括 $q=1$ 的线性情况。由此 `Online.Valid` 确保每个记录的增益至少全局 $C^1$。从二阶递推到三阶时，早期增益可能需要再次求导。[反例 108](Assumptions.md#power-108)给出了实际相对阶为 3、初值合格且有最优安全回放的失效点。
+
+### 2. 沿递推层分配求导次数
+
+考虑 $m>0$，记 $y=(t,z)$，在 Lean 中增益从 $i=0$ 开始编号，数学符号 $\alpha_{i+1}$ 对应 `gain θ j i`。递推为
+
+$$
+\psi_{i+1}(y)=D\psi_i(y)(1,f(z))+\alpha_{i+1}(\psi_i(y)).
+$$
+
+对给定时空点，以下是一组可组合的充分条件。
+
+1. 输出 $b$ 在该点为 $C^m$，时空漂移映射为 $C^{m-1}$。
+2. 每个 $0\le i<m-1$，令 $k=m-i-1$，要求 $\alpha_{i+1}$ 在实际层值 $\psi_i(y)$ 处为 $C^k$。
+3. 从基例 $\psi_0=b$ 开始。若 $\psi_i$ 为 $C^{m-i}$，则其 Fréchet 导数为 $C^k$。代入漂移方向后仍为 $C^k$，增益复合项也为 $C^k$，故 $\psi_{i+1}$ 为 $C^k$。由[归纳定理](../ILeanSafeAutonomyCBF/Learning/PowerChain.lean#L32)可得所有 $i<m$ 的层至少可微。
+
+对带符号幂，[`Online.PowerCondition`](../ILeanSafeAutonomyCBF/Learning/PowerChain.lean#L59)逐层接受下列任一证据，$\psi_i(y)\ne0$、$q_{i+1}>k$ 或 $q_{i+1}$ 为奇自然数。非零点允许一般实指数，奇自然幂的延拓与普通多项式相等。$q>k$ 的证明将增益写成两个截断幂之差，逐次降幂并在零点拼接。一般复合函数可能有抵消，不能把这组充分条件倒过来当作必要条件。
+
+| 阶数 | 需要求导的增益 | 额外核查 |
+| --- | --- | --- |
+| 1 | 无 | 首层输出能求导。最后增益只取值 |
+| 2 | $\alpha_1$ 需一阶 | 合法指数对该项足够 |
+| 3 | $\alpha_1$ 需二阶，$\alpha_2$ 需一阶 | 零层上的 $q_1=3/2$ 可能失效。在线性或奇自然幂时可穿过零点 |
+
+对每段轨迹还要检查非负尺度及各低阶输入系数消失。由[沿图像的构造](../ILeanSafeAutonomyCBF/Learning/PowerChain.lean#L88)得到原 `Online.Regular`。若另外有 `Valid` 且所有阶数至多为二，只需提供输出、漂移和低阶输入条件。这里不从 `Valid` 推断相对阶、解的存在性、初值或整段安全。
+
+### 3. 从代数末行到真实导数
+
+若 $m>0$，沿真实闭环解在指定点有 $\psi_{m-1}$ 可微，则递推末行减去最后增益给出了 $\psi_{m-1}$ 沿解的时间导数。在时间集内导数唯一时可写成
+
+$$
+R_m(t,x(t),u(t))=\frac{d}{dt}\psi_{m-1}(t,x(t))+
+\alpha_m\bigl(\psi_{m-1}(t,x(t))\bigr).
+$$
+
+[保持段定理](../ILeanSafeAutonomyCBF/Learning/RowDerivative.lean#L64)使用该段闭区间上的 `HasDerivWithinAt`，切换处各自取本段输入。式 (5.21) 还需核对展开式与递推式相等。`StateClassifier.Regular` 提供相对阶、分项求导、递推层与末行输入系数等条件。[实际变化率判据](../ILeanSafeAutonomyCBF/Learning/RowDerivative.lean#L89)在非负时刻把成员关系改写成控制允许且变化率加增益非负。该判据只解释当前行。要应用定理 5.1，还需原有初始核心、共同控制、目标包含和执行条件。
+
+### 4. 三阶奇点、正阶与零阶对照
+
+- 在[三阶反例](../Tests/Counterexamples/PowerRegularity.lean#L318)中，$q_1=3/2$。当且仅当 $x\ne0$ 时，[逐层幂次测试](../Tests/PowerChain.lean#L49)通过。在起点 $x=0$，时间右差商发散。代数递推与分项展开各自返回 $1$ 和 $1+u$，故 $u=-2$ 是两种测试的区分见证。实际最优保持采用 $u=0$。
+- [同一三阶系统](../Tests/PowerChain.lean#L109)改用 $q_1=1$，实际保持末行为 $t+3+u$，从 `Regular` 和整段行条件[推出安全](../Tests/PowerChain.lean#L167)。这说明关键差别来自奇异的求导层。
+- [零阶边界](../Tests/RowDerivative.lean#L29)取 $\dot x=-1+u,\ b=x$，在 $x=u=0$ 时，空的幂次检查为真，样本 QP 可行，裸 `jointInputs` 也接受该控制。但 `InitialOK`、`core` 及分类器 `Regular` 分别阻止零阶用法。恢复一阶后[仅 $u=1$ 通过](../Tests/RowDerivative.lean#L50)，从 $x=1$ 保持 $u=0$ 至 $t=1$，[真实导数为 $-1$](../Tests/RowDerivative.lean#L72)。这是辅助边界检查，不另占反例编号。
+
+### 5. 机器人实验中的亚线性幂
+
+保留[原实验参数](../Examples/RobotLearning.lean#L136) $(0.7426,1.9745,1.9148,0.7024)$。最后增益只参与二阶末行的求值。若还要对该增益或末行求导，必须核对其自变量。即使物理净空为 1，在原接近场景的 $v=0.7426$ 处也有 $\psi_1=0$，[整个末行对速度不可微](../Tests/RobotPower.lean#L43)。在净空严格为正且 $\psi_1\ne0$ 的点，固定时间和控制后，[末行关于状态局部光滑](../Tests/RobotPower.lean#L108)。
+
+在实际零输入最优保持 $0\le t\le0.1$ 上，已证明[净空在 19 与 20 之间、$\psi_1\ge145$ 且末行严格为正](../Tests/RobotPower.lean#L125)。因此该段具有实际所需的正则性。在努力代价于非负半轴上以 0 取最小值的条件下，得到[完整一段求解和安全](../Tests/RobotPower.lean#L220)。由于 $q_2<1$，无论选择何种目标或观测模式，该参数都未通过式 (5.4) 的统一筛选，不能作为当前算法 1 的已验参数。上述界只覆盖给定的一段。
+
+### 公开结果与复用
+
+[独立下游](LibraryUsage.md#power-regularity)分别验证一阶静止解与二阶运动解，覆盖闭段端点。
+
+| 索引 | 内容 |
+| --- | --- |
+| [LEARN-200](TheoremIndex.md#learn-200) · [LEARN-201](TheoremIndex.md#learn-201) · [LEARN-202](TheoremIndex.md#learn-202) · [LEARN-203](TheoremIndex.md#learn-203) | 非零点、奇自然幂、严格高于阶数的幂及局部条件 |
+| [LEARN-204](TheoremIndex.md#learn-204) · [LEARN-205](TheoremIndex.md#learn-205) | 合法参数的一阶光滑性与零点可微的充要条件 |
+| [LEARN-206](TheoremIndex.md#learn-206) · [LEARN-207](TheoremIndex.md#learn-207) · [LEARN-208](TheoremIndex.md#learn-208) | 一般层递推、实例化、二阶以内的幂次条件 |
+| [LEARN-209](TheoremIndex.md#learn-209) · [LEARN-210](TheoremIndex.md#learn-210) | 沿回放的正则证书与低阶推论 |
+| [LEARN-211](TheoremIndex.md#learn-211) · [LEARN-212](TheoremIndex.md#learn-212) · [LEARN-213](TheoremIndex.md#learn-213) | 沿实际解求导、导数唯一时的等式与保持段应用 |
+| [LEARN-214](TheoremIndex.md#learn-214) · [LEARN-215](TheoremIndex.md#learn-215) · [LEARN-216](TheoremIndex.md#learn-216) | 分类器正阶、零阶排除与式 (5.21) 的实际判据 |
+
 <a id="update"></a>
 
 ## 更新方法
@@ -552,3 +744,9 @@ $$
 改变保留集、失败调用的计数或停止阈值时，同时复验[退样统计](../Tests/StoppingRate.lean#L23)、[反例 104](Assumptions.md#rate-104)和[下游的两种判定](LibraryUsage.md#stopping-rate)。
 
 改动采样执行语义时，请分别核对[反例 105](Assumptions.md#hold-105)、[两段运动](../Tests/AugmentedHold.lean#L165)与[终点决策](../integration/Downstream/IntegralDemo/AugmentedHold.lean#L95)。
+
+改动首触、网格或切换时刻的输入约定时，复验[反例 106](Assumptions.md#score-106)、[隐函数调用](../Tests/TransverseEvent.lean#L112)和[无评分分支](../integration/Downstream/IntegralDemo/ActivationScore.lean#L94)。
+
+改动算法 1 的测量、候选选择、回放诊断或停止条件时，核对[反例 107](Assumptions.md#priority-107)、[严格回退正反例](../Tests/SearchRetry.lean)和[先跳过再停止的独立下游](../integration/Downstream/IntegralDemo/SearchPriority.lean#L56)。
+
+变更幂函数延拓、逐层求导或末行展开时，复核[反例 108](Assumptions.md#power-108)、[三阶正例](../Tests/PowerChain.lean#L167)、[零阶对照](../Tests/RowDerivative.lean#L42)和[机器人保持段](../Tests/RobotPower.lean#L220)。

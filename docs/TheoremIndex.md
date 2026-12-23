@@ -4,7 +4,7 @@
 
 每条主库公开具名定理或引理都有独立编号。按下表选择要证明的结论，也可用 Ctrl+F 搜索中文、英文、编号或 Lean 名称。条目中的完整声明名链接到源码对应行，复制名称即可在 Lean 中查询。
 
-**开发版 · [第 5 章](Chapter5Coverage.md)**　全库共 742 条公开定理与引理。P1-04 新增[已执行窗口的安全证书](#learn-159)与[多步执行的存在性](#learn-163)。P1-03 新增[两种失败率的精确界](#learn-145)、[停止保证](#learn-149)和[模型存在条件](#learn-153)。P1-02 新增[单步判定充要条件](#learn-135)、[失效条件](#learn-136)和[负记录判据](#learn-138)。第 5 章 P1-01 新增[选解规则与回放证据](#learn-117)、[记录唯一性](#learn-121)、[存在性](#learn-126)及[正负判据](#learn-128)。另有[复合障碍](#learn-106)、[完整保持窗口](#learn-108)、[学习行保留](#learn-110)、[静止陷阱与进展条件](#learn-113)。另见[增广可行性](#learn-074)、[反馈训练](#learn-082)、[实际求解标签](#learn-092)、[泛化与迁移](#learn-097)。前序工作包括[状态标签](#learn-042)、[定义 5.2](#learn-054)、[式 (5.21)](#learn-062)及[定理 5.1 条件版](#learn-067)。第 5.1 节对应 LEARN-001–041。可从[首次激活](#learn-012)、[分类结果转移](#learn-019)、[有限搜索](#learn-034)和[返回轨迹安全](#learn-041)查起。
+**开发版 · [第 5 章](Chapter5Coverage.md)**　全库共 795 条公开定理与引理。P2-03 新增[幂增益光滑性](#learn-205)、[递推阶数](#learn-206)和[实际导数解释](#learn-216)。P2-02 新增[回放诊断](#learn-179)、[回退门槛](#learn-186)和[算法 1 严格运行](#learn-193)。P2-01 新增[网格评分](#learn-172)、[横截事件导数](#learn-175)和[精确方向最优化的条件](#learn-169)。P1-04 新增[已执行窗口的安全证书](#learn-159)与[多步执行的存在性](#learn-163)。P1-03 新增[两种失败率的精确界](#learn-145)、[停止保证](#learn-149)和[模型存在条件](#learn-153)。P1-02 新增[单步判定充要条件](#learn-135)、[失效条件](#learn-136)和[负记录判据](#learn-138)。第 5 章 P1-01 新增[选解规则与回放证据](#learn-117)、[记录唯一性](#learn-121)、[存在性](#learn-126)及[正负判据](#learn-128)。另有[复合障碍](#learn-106)、[完整保持窗口](#learn-108)、[学习行保留](#learn-110)、[静止陷阱与进展条件](#learn-113)。另见[增广可行性](#learn-074)、[反馈训练](#learn-082)、[实际求解标签](#learn-092)、[泛化与迁移](#learn-097)。前序工作包括[状态标签](#learn-042)、[定义 5.2](#learn-054)、[式 (5.21)](#learn-062)及[定理 5.1 条件版](#learn-067)。第 5.1 节对应 LEARN-001–041。可从[首次激活](#learn-012)、[分类结果转移](#learn-019)、[有限搜索](#learn-034)和[返回轨迹安全](#learn-041)查起。
 
 **版本范围**　[`v0.4.0`](Release.md#v0-4-0) 包含 579 条公开定理与引理，保留 [`v0.3.0` 的 382 个编号](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/blob/v0.3.0/docs/TheoremIndex.md)，新增 197 条。按正式标签使用时可查阅[发布快照](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/blob/v0.4.0/docs/TheoremIndex.md)及[下游引用方法](LibraryUsage.md#public-dependency)。
 
@@ -14,6 +14,9 @@
 
 | 想证明什么 | 选用哪条结果 |
 | --- | --- |
+| 合法幂次能否保证高阶导数存在？ | [反例 108](Assumptions.md#power-108) · [光滑性 LEARN-203](#learn-203) · [沿轨迹 LEARN-209](#learn-209) · [实际末行 LEARN-213](#learn-213) |
+| 何时跳过、停止或回退？ | [反例 107](Assumptions.md#priority-107) · [跳过 LEARN-195](#learn-195) · [停止 LEARN-194](#learn-194) · [回退 LEARN-186](#learn-186) · [返回值 LEARN-199](#learn-199) |
+| 首次激活评分能直接求导吗？ | [反例 106](Assumptions.md#score-106) · [局部实现 LEARN-168](#learn-168) · [网格 LEARN-172](#learn-172) · [连续首触 LEARN-175](#learn-175) |
 | 增广 QP 当前有最优解，下一步会怎样？ | [反例 105](Assumptions.md#hold-105) · [后继判据 LEARN-158](#learn-158) · [任意窗口 LEARN-161](#learn-161) · [存在性 LEARN-163](#learn-163) |
 | 不可行率达标能保证样本失败率达标吗？ | [比率换算 LEARN-145](#learn-145) · [固定阈值 LEARN-149](#learn-149) · [精确阈值 LEARN-150](#learn-150) · [反例 104](Assumptions.md#rate-104) |
 | 规则障碍只查一次就够吗？ | [采样规则 LEARN-131](#learn-131) · [可靠性 LEARN-135](#learn-135) · [首步通过点检验 LEARN-137](#learn-137) · [反例 103](Assumptions.md#depth-103) |
@@ -10634,6 +10637,748 @@ import ILeanSafeAutonomyCBF
 | 数学结论 | 存在 N 段实际最优执行，闭时域物理安全并保持学习核心，N+1 个采样点均可行且最优值可达。 |
 | Lean 声明 | [`SafeAutonomyCBF.Learning.Online.exists_augmented_safe`](../ILeanSafeAutonomyCBF/Learning/AugmentedHold.lean#L225) |
 | 适用限制 | 包括零步情形，不推出无限时域可解或训练模型泛化。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-164"></a>
+
+### LEARN-164 · 首触评分缺失排除局部实现
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Missing score rules out a local realization |
+| 来源 | [第 5 章 P2-01](Chapter5Coverage.md#score-derivative) · 式 (5.2)、(5.5)–(5.6)、(5.11)–(5.12) 的项目补充 |
+| 数学假设 | 指定观测在参考参数处没有评分。 |
+| 数学结论 | 任何实值函数均不能在此处局部实现该评分。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.Offline.not_realizesNear`](../ILeanSafeAutonomyCBF/Learning/ScoreDerivative.lean#L36) |
+| 适用限制 | 试验成功与首触存在是两项独立条件。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-165"></a>
+
+### LEARN-165 · 局部真实评分的一致性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Local equality of true score realizations |
+| 来源 | [第 5 章 P2-01](Chapter5Coverage.md#score-derivative) · 式 (5.2)、(5.5)–(5.6)、(5.11)–(5.12) 的项目补充 |
+| 数学假设 | 两个函数在同一参数的邻域内均给出同一指定观测的首触评分。 |
+| 数学结论 | 两个函数在该参数附近相等。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.Offline.RealizesNear.eventuallyEq`](../ILeanSafeAutonomyCBF/Learning/ScoreDerivative.lean#L42) |
+| 适用限制 | 单点同值或不同观测下的同值均不足以推出此结论。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-166"></a>
+
+### LEARN-166 · 局部实现的可微性等价
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Differentiability of equivalent score realizations |
+| 来源 | [第 5 章 P2-01](Chapter5Coverage.md#score-derivative) · 式 (5.2)、(5.5)–(5.6)、(5.11)–(5.12) 的项目补充 |
+| 数学假设 | 同一观测的两个局部实现，参数空间是实赋范空间。 |
+| 数学结论 | 一方在该点可微当且仅当另一方可微。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.Offline.RealizesNear.differentiableAt_iff`](../ILeanSafeAutonomyCBF/Learning/ScoreDerivative.lean#L47) |
+| 适用限制 | 这里指完整邻域上的可微性，不含只在约束域内可微的情形。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-167"></a>
+
+### LEARN-167 · 局部实现的导数算子相等
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Equality of derivative operators for local realizations |
+| 来源 | [第 5 章 P2-01](Chapter5Coverage.md#score-derivative) · 式 (5.2)、(5.5)–(5.6)、(5.11)–(5.12) 的项目补充 |
+| 数学假设 | 同一观测的两个局部实现。 |
+| 数学结论 | 两者的 fderiv 算子在参考参数处相同。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.Offline.RealizesNear.fderiv_eq`](../ILeanSafeAutonomyCBF/Learning/ScoreDerivative.lean#L53) |
+| 适用限制 | 仅有算子取值不能证明可微，使用斜率时还须提供可微性。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-168"></a>
+
+### LEARN-168 · 真实评分的导数传递
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Transfer of a certified score derivative |
+| 来源 | [第 5 章 P2-01](Chapter5Coverage.md#score-derivative) · 式 (5.2)、(5.5)–(5.6)、(5.11)–(5.12) 的项目补充 |
+| 数学假设 | 两个函数局部实现同一评分，第二个函数在参考点具有给定的 Fréchet 导数。 |
+| 数学结论 | 第一个函数在该点具有相同的导数。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.Offline.RealizesNear.hasFDerivAt`](../ILeanSafeAutonomyCBF/Learning/ScoreDerivative.lean#L58) |
+| 适用限制 | 需要实际导数证据，不能只比较函数值。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-169"></a>
+
+### LEARN-169 · 精确方向最优化与局部实现无关
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Exact guided minimization for the same score |
+| 来源 | [第 5 章 P2-01](Chapter5Coverage.md#score-derivative) · 式 (5.2)、(5.5)–(5.6)、(5.11)–(5.12) 的项目补充 |
+| 数学假设 | 分类器、扩展增益、方向域与候选方向相同，两个目标均局部实现该评分。 |
+| 数学结论 | 式 (5.12) 的精确最优性对两个目标等价。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.Offline.RealizesNear.exactGuided_iff`](../ILeanSafeAutonomyCBF/Learning/ScoreDerivative.lean#L64) |
+| 适用限制 | 没有保证最优方向存在或有限步必下降。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-170"></a>
+
+### LEARN-170 · 沿参数流的真实评分导数
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Measured score derivative along a parameter flow |
+| 来源 | [第 5 章 P2-01](Chapter5Coverage.md#score-derivative) · 式 (5.2)、(5.5)–(5.6)、(5.11)–(5.12) 的项目补充 |
+| 数学假设 | 同一评分的两个局部实现，已知其一的导数 L 和满足式 (5.9) 的搜索轨迹。 |
+| 数学结论 | 另一实现沿搜索时间的区间内导数为 L 作用于该时刻的速度。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.Offline.RealizesNear.along_flow`](../ILeanSafeAutonomyCBF/Learning/ScoreDerivative.lean#L71) |
+| 适用限制 | 搜索时间可取单侧端点，评分的参数导数仍要求局部证据。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-171"></a>
+
+### LEARN-171 · 网格首次激活索引局部固定
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Local stability of the first grid index |
+| 来源 | [第 5 章 P2-01](Chapter5Coverage.md#score-derivative) · 式 (5.2)、(5.5)–(5.6)、(5.11)–(5.12) 的项目补充 |
+| 数学假设 | 邻域内窗口为同一有限严格递增网格，指定索引持续取等，更早各行在参考参数非零且关于参数连续。 |
+| 数学结论 | 该索引在邻域内始终是最早的取等索引。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.Offline.first_grid`](../ILeanSafeAutonomyCBF/Learning/ScoreDerivative.lean#L82) |
+| 适用限制 | 前序行连续并不保证指定行持续取等。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-172"></a>
+
+### LEARN-172 · 固定网格首触给出真实评分
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Score realization on a stable grid branch |
+| 来源 | [第 5 章 P2-01](Chapter5Coverage.md#score-derivative) · 式 (5.2)、(5.5)–(5.6)、(5.11)–(5.12) 的项目补充 |
+| 数学假设 | 网格局部固定且严格递增，指定行持续取等，所有更早行在参考参数连续且非零。 |
+| 数学结论 | 指定采样时刻的障碍余量函数局部实现真实评分。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.Offline.realizesNear_grid`](../ILeanSafeAutonomyCBF/Learning/ScoreDerivative.lean#L100) |
+| 适用限制 | 还须证明该余量关于参数可微才能用于梯度计算。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-173"></a>
+
+### LEARN-173 · 通过紧前缀排除更早激活
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Excluding earlier zeros on compact prefixes |
+| 来源 | [第 5 章 P2-01](Chapter5Coverage.md#score-derivative) · 式 (5.2)、(5.5)–(5.6)、(5.11)–(5.12) 的项目补充 |
+| 数学假设 | 基准首触已知，邻近窗口有统一下界，基准窗口覆盖先前时段，残差在此前缀上沿基准参数联合连续。 |
+| 数学结论 | 对每个早于首触的固定截点，参数充分接近时，窗口中截至该点都没有零点。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.Observation.EarlierFree.of_compact_prefix`](../ILeanSafeAutonomyCBF/Learning/TransverseEvent.lean#L42) |
+| 适用限制 | 邻域可随截点变化。跨越不连续切换点时可直接验证 EarlierFree。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-174"></a>
+
+### LEARN-174 · 横截首触的可微时间分支
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Differentiable first-hit time at a transverse zero |
+| 来源 | [第 5 章 P2-01](Chapter5Coverage.md#score-derivative) · 式 (5.2)、(5.5)–(5.6)、(5.11)–(5.12) 的项目补充 |
+| 数学假设 | 单个实参数，窗口内部取等，残差关于参数和时间联合严格可微，时间偏导非零，满足更早零点排除条件。 |
+| 数学结论 | 存在局部真实首触时刻分支，在参考点的导数为 −Rₚ/Rₜ。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.Observation.Transverse.first_branch`](../ILeanSafeAutonomyCBF/Learning/TransverseEvent.lean#L72) |
+| 适用限制 | 结论限于基准参数处，不覆盖边界或非横截触点。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-175"></a>
+
+### LEARN-175 · 横截首触的真实评分导数
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Actual score derivative at a transverse first hit |
+| 来源 | [第 5 章 P2-01](Chapter5Coverage.md#score-derivative) · 式 (5.2)、(5.5)–(5.6)、(5.11)–(5.12) 的项目补充 |
+| 数学假设 | 横截首触条件成立，障碍余量关于实参数和时间在事件点有 Fréchet 导数 M′。 |
+| 数学结论 | 存在局部真实评分分支，其基准点导数为 M′(1,−Rₚ/Rₜ)。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.Observation.Transverse.score_branch`](../ILeanSafeAutonomyCBF/Learning/TransverseEvent.lean#L101) |
+| 适用限制 | 评分只描述选定观测，不代表未来可行输入集大小。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-176"></a>
+
+### LEARN-176 · 完整前缀等价于原在线求解
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Full prefix and SP1 solution |
+| 来源 | [第 5 章 P2-02](Chapter5Coverage.md#search-priority) · 算法 1 的项目补充 |
+| 数学假设 | 取已执行段数等于原决策步数。 |
+| 数学结论 | 合法前缀与原 Solves 等价。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.Online.legalPrefix_full_iff`](../ILeanSafeAutonomyCBF/Learning/ReplayDiagnosis.lean#L94) |
+| 适用限制 | 均未强制终点目标或评分。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-177"></a>
+
+### LEARN-177 · 必要决策处无解排除本记录
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | QP failure excludes the recorded solution |
+| 来源 | [第 5 章 P2-02](Chapter5Coverage.md#search-priority) · 算法 1 的项目补充 |
+| 数学假设 | 合法前缀后仍需决策且原 QP 不可行。 |
+| 数学结论 | 同一记录不能满足完整求解。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.Online.QPFailure.not_solves`](../ILeanSafeAutonomyCBF/Learning/ReplayDiagnosis.lean#L99) |
+| 适用限制 | 不同最优选择可能产生另一条轨迹。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-178"></a>
+
+### LEARN-178 · 无解处无共同输入
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | No common input at the failed decision |
+| 来源 | [第 5 章 P2-02](Chapter5Coverage.md#search-priority) · 算法 1 的项目补充 |
+| 数学假设 | 已取得合法前缀上的 QPFailure。 |
+| 数学结论 | 该状态不存在同时满足全部硬约束的允许输入。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.Online.QPFailure.no_common_input`](../ILeanSafeAutonomyCBF/Learning/ReplayDiagnosis.lean#L103) |
+| 适用限制 | 只涉及该采样时刻及状态。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-179"></a>
+
+### LEARN-179 · 回放诊断存在
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Existence of a replay diagnosis |
+| 来源 | [第 5 章 P2-02](Chapter5Coverage.md#search-priority) · 算法 1 的项目补充 |
+| 数学假设 | 固定试验、长度、目标、观测方式和参数。 |
+| 数学结论 | 存在一个诊断结果。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.Online.diagnosis_exists`](../ILeanSafeAutonomyCBF/Learning/ReplayDiagnosis.lean#L108) |
+| 适用限制 | 按数学命题分类，不提供数值判定程序。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-180"></a>
+
+### LEARN-180 · 回放诊断唯一
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Uniqueness of a replay diagnosis |
+| 来源 | [第 5 章 P2-02](Chapter5Coverage.md#search-priority) · 算法 1 的项目补充 |
+| 数学假设 | 同一记录及同一检查设置有两个诊断。 |
+| 数学结论 | 两个结果相等，含评分数值。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.Online.Diagnosis.unique`](../ILeanSafeAutonomyCBF/Learning/ReplayDiagnosis.lean#L177) |
+| 适用限制 | 允许不同记录得到不同结果。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-181"></a>
+
+### LEARN-181 · QP 无解标签的充要条件
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Exact infeasibility diagnosis |
+| 来源 | [第 5 章 P2-02](Chapter5Coverage.md#search-priority) · 算法 1 的项目补充 |
+| 数学假设 | 按指定参数、试验和完成段数诊断。 |
+| 数学结论 | QP 无解标签等价于完整的 QPFailure 证据。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.Online.diagnosis_qp_iff`](../ILeanSafeAutonomyCBF/Learning/ReplayDiagnosis.lean#L182) |
+| 适用限制 | 下一决策必须仍在时域内。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-182"></a>
+
+### LEARN-182 · 带分回放与已验点等价
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Scored diagnosis and verified point |
+| 来源 | [第 5 章 P2-02](Chapter5Coverage.md#search-priority) · 算法 1 的项目补充 |
+| 数学假设 | 固定回放及评分值 d。 |
+| 数学结论 | 带分诊断等价于原离线问题对参数与评分对的验证。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.Online.diagnosis_scored_iff`](../ILeanSafeAutonomyCBF/Learning/ReplayDiagnosis.lean#L191) |
+| 适用限制 | 前缀分数单独不足。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-183"></a>
+
+### LEARN-183 · 成功但无评分的充要条件
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Unscored success characterization |
+| 来源 | [第 5 章 P2-02](Chapter5Coverage.md#search-priority) · 算法 1 的项目补充 |
+| 数学假设 | 使用相同的目标与评分窗口。 |
+| 数学结论 | 无分诊断等价于通过筛选和回放且不存在评分。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.Online.diagnosis_noScore_iff`](../ILeanSafeAutonomyCBF/Learning/ReplayDiagnosis.lean#L200) |
+| 适用限制 | 不推导下一 QP 不可行。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-184"></a>
+
+### LEARN-184 · 筛选内回放失败的分类
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Classification of screened replay failures |
+| 来源 | [第 5 章 P2-02](Chapter5Coverage.md#search-priority) · 算法 1 的项目补充 |
+| 数学假设 | 按原离线定义判定参数。 |
+| 数学结论 | 域内且回放失败当且仅当出现六类失败之一。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.Online.diagnosis_failed_iff`](../ILeanSafeAutonomyCBF/Learning/ReplayDiagnosis.lean#L235) |
+| 适用限制 | 只有其中一种给出 QP 无解证据。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-185"></a>
+
+### LEARN-185 · 筛选内回放成功的分类
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Classification of screened replay successes |
+| 来源 | [第 5 章 P2-02](Chapter5Coverage.md#search-priority) · 算法 1 的项目补充 |
+| 数学假设 | 按原离线定义判定参数。 |
+| 数学结论 | 域内且成功等价于无评分成功或存在带分诊断。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.Online.diagnosis_success_iff`](../ILeanSafeAutonomyCBF/Learning/ReplayDiagnosis.lean#L248) |
+| 适用限制 | 有分时仍须比较历史评分。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-186"></a>
+
+### LEARN-186 · 导向失败与回退门槛
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Replay gate for a box retry |
+| 来源 | [第 5 章 P2-02](Chapter5Coverage.md#search-priority) · 算法 1 的项目补充 |
+| 数学假设 | 在给定引导候选上检查原筛选与回放。 |
+| 数学结论 | 未通过当且仅当越域或出现六种回放失败之一。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.Online.retry_iff`](../ILeanSafeAutonomyCBF/Learning/ReplayDiagnosis.lean#L267) |
+| 适用限制 | 只说明允许回退的条件，不保证盒最小元存在。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-187"></a>
+
+### LEARN-187 · 有效扰动的真实回放
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Secant from a scored replay |
+| 来源 | [第 5 章 P2-02](Chapter5Coverage.md#search-priority) · 算法 1 的项目补充 |
+| 数学假设 | 取原在线问题的离线观测，指定轴与扰动。 |
+| 数学结论 | 割线等价于非零扰动、扰动点的带分回放和准确差商。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.Online.secant_iff_scored`](../ILeanSafeAutonomyCBF/Learning/ReplayDiagnosis.lean#L284) |
+| 适用限制 | 当前点的验证须另给。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-188"></a>
+
+### LEARN-188 · 缺失估计的判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Absent estimate characterization |
+| 来源 | [第 5 章 P2-02](Chapter5Coverage.md#search-priority) · 算法 1 的项目补充 |
+| 数学假设 | 本轮估计满足 UsesSecants。 |
+| 数学结论 | 估计缺失当且仅当所有记录的坐标割线都不可用。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.Search.UsesSecants.none_iff`](../ILeanSafeAutonomyCBF/Learning/SearchPriority.lean#L24) |
+| 适用限制 | 缺失与实测零向量分开。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-189"></a>
+
+### LEARN-189 · 部分有效的坐标证据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Measured and zero-filled components |
+| 来源 | [第 5 章 P2-02](Chapter5Coverage.md#search-priority) · 算法 1 的项目补充 |
+| 数学假设 | 本轮满足割线契约并返回线性泛函。 |
+| 数学结论 | 至少一轴实测，每轴实测或不可测且补零。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.Search.UsesSecants.components`](../ILeanSafeAutonomyCBF/Learning/SearchPriority.lean#L32) |
+| 适用限制 | 不表示补零坐标的真实导数为零。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-190"></a>
+
+### LEARN-190 · 有效割线全零与停止
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Flat estimate on separating axes |
+| 来源 | [第 5 章 P2-02](Chapter5Coverage.md#search-priority) · 算法 1 的项目补充 |
+| 数学假设 | 有估计，遵守割线契约，给定轴族能区分线性泛函。 |
+| 数学结论 | 估计为零当且仅当每条可用割线都为零。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.Search.UsesSecants.flat_iff`](../ILeanSafeAutonomyCBF/Learning/SearchPriority.lean#L44) |
+| 适用限制 | 不保证目标驻点或最优性。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-191"></a>
+
+### LEARN-191 · 最终候选的拒绝判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Exact rejection test |
+| 来源 | [第 5 章 P2-02](Chapter5Coverage.md#search-priority) · 算法 1 的项目补充 |
+| 数学假设 | 指定当前参数评分对及最终候选。 |
+| 数学结论 | 四种拒绝证据等价于没有可通过复验且分数不增的更新。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.Search.rejection_iff`](../ILeanSafeAutonomyCBF/Learning/SearchPriority.lean#L69) |
+| 适用限制 | 同分且已验的候选可接受。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-192"></a>
+
+### LEARN-192 · 两种提案与旧接口等价
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Branchwise characterization of proposals |
+| 来源 | [第 5 章 P2-02](Chapter5Coverage.md#search-priority) · 算法 1 的项目补充 |
+| 数学假设 | 固定估计、预算和参数对。 |
+| 数学结论 | 导向或去分类器回退的分支证据等价于旧提案关系。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.Search.checkedProposal_iff`](../ILeanSafeAutonomyCBF/Learning/SearchPriority.lean#L105) |
+| 适用限制 | 提出参数本身不保证更新。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-193"></a>
+
+### LEARN-193 · 严格运行投影
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Projection to the original run |
+| 来源 | [第 5 章 P2-02](Chapter5Coverage.md#search-priority) · 算法 1 的项目补充 |
+| 数学假设 | 给定严格有限运行。 |
+| 数学结论 | 相同预算、起点和结果满足原运行关系。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.Search.StrictRun.toRun`](../ILeanSafeAutonomyCBF/Learning/SearchPriority.lean#L148) |
+| 适用限制 | 反向蕴含被反例 107 排除。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-194"></a>
+
+### LEARN-194 · 零估计优先停止
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Priority of measured zero |
+| 来源 | [第 5 章 P2-02](Chapter5Coverage.md#search-priority) · 算法 1 的项目补充 |
+| 数学假设 | 预算为正，严格运行本轮有零估计。 |
+| 数学结论 | 返回原参数与原评分，即使存在改进方向。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.Search.StrictRun.zero_result`](../ILeanSafeAutonomyCBF/Learning/SearchPriority.lean#L161) |
+| 适用限制 | 仅在此分支确定结果。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-195"></a>
+
+### LEARN-195 · 全缺轮消耗一步
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | One round for absent measurements |
+| 来源 | [第 5 章 P2-02](Chapter5Coverage.md#search-priority) · 算法 1 的项目补充 |
+| 数学假设 | 本轮满足割线契约且估计缺失。 |
+| 数学结论 | 正预算严格运行等价于同一对端点下少一轮的严格运行。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.Search.missing_iff`](../ILeanSafeAutonomyCBF/Learning/SearchPriority.lean#L169) |
+| 适用限制 | 后续轮的扰动与估计可变化。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-196"></a>
+
+### LEARN-196 · 严格运行的复验与评分界
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Verified return of a strict search |
+| 来源 | [第 5 章 P2-02](Chapter5Coverage.md#search-priority) · 算法 1 的项目补充 |
+| 数学假设 | 严格运行从已验参数评分对开始。 |
+| 数学结论 | 结果通过复验且评分不增。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.Search.StrictRun.verified`](../ILeanSafeAutonomyCBF/Learning/SearchPriority.lean#L178) |
+| 适用限制 | 不能推出全部中间候选都通过。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-197"></a>
+
+### LEARN-197 · 严格运行保持最优值
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Preservation of an attained minimum |
+| 来源 | [第 5 章 P2-02](Chapter5Coverage.md#search-priority) · 算法 1 的项目补充 |
+| 数学假设 | 起点是已验集合上的全局最优点。 |
+| 数学结论 | 终点仍全局最优且分数相同。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.Search.StrictRun.preserve_best`](../ILeanSafeAutonomyCBF/Learning/SearchPriority.lean#L183) |
+| 适用限制 | 同分时参数可变化。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-198"></a>
+
+### LEARN-198 · 有限严格运行存在
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Existence of a finite strict run |
+| 来源 | [第 5 章 P2-02](Chapter5Coverage.md#search-priority) · 算法 1 的项目补充 |
+| 数学假设 | 所有正预算和已验点的估计满足记录契约，起点已验。 |
+| 数学结论 | 每个有限预算均存在严格运行结果。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.Search.exists_strictRun`](../ILeanSafeAutonomyCBF/Learning/SearchPriority.lean#L189) |
+| 适用限制 | 允许多重最优方向，不主张结果唯一。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-199"></a>
+
+### LEARN-199 · 带样本记录的算法返回值
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Return with labelled samples and a verified seed |
+| 来源 | [第 5 章 P2-02](Chapter5Coverage.md#search-priority) · 算法 1 的项目补充 |
+| 数学假设 | 训练与测试正负样本各自平衡，起点已验，并给出严格运行。 |
+| 数学结论 | 结果通过原离线复验且评分不增。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.Search.AlgorithmOne.verified`](../ILeanSafeAutonomyCBF/Learning/SearchPriority.lean#L226) |
+| 适用限制 | 不保证学习器拟合、独立抽样或泛化。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-200"></a>
+
+### LEARN-200 · 带符号幂在非零点的光滑性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Signed powers away from zero |
+| 来源 | [第 5 章 P2-03](Chapter5Coverage.md#power-regularity) · 式 (5.4)、(5.21) 的项目补充 |
+| 数学假设 | 幂函数的自变量非零，尺度和指数任意。 |
+| 数学结论 | 在该点满足指定阶的 ContDiffAt。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.contDiffAt_powerGain_of_ne`](../ILeanSafeAutonomyCBF/Learning/PowerSmooth.lean#L24) |
+| 适用限制 | 对趋近零点的区域不提供统一导数界。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-201"></a>
+
+### LEARN-201 · 奇整数增益的全局光滑性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Odd polynomial powers |
+| 来源 | [第 5 章 P2-03](Chapter5Coverage.md#power-regularity) · 式 (5.4)、(5.21) 的项目补充 |
+| 数学假设 | 指数为奇自然数，采用带符号延拓。 |
+| 数学结论 | 增益等于多项式并满足指定阶的全局光滑性。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.contDiff_powerGain_of_odd`](../ILeanSafeAutonomyCBF/Learning/PowerSmooth.lean#L38) |
+| 适用限制 | 偶数次幂的带符号延拓一般不同于普通多项式。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-202"></a>
+
+### LEARN-202 · 高于所需阶数的实幂
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Smoothness below the real exponent |
+| 来源 | [第 5 章 P2-03](Chapter5Coverage.md#power-regularity) · 式 (5.4)、(5.21) 的项目补充 |
+| 数学假设 | 自然数 k 严格小于实指数 q。 |
+| 数学结论 | 带符号幂增益在整个实轴上属于 Cᵏ。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.contDiff_powerGain_of_lt`](../ILeanSafeAutonomyCBF/Learning/PowerSmooth.lean#L90) |
+| 适用限制 | 等号情形需另证。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-203"></a>
+
+### LEARN-203 · 带符号幂的局部充分条件
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Local smoothness alternatives for signed powers |
+| 来源 | [第 5 章 P2-03](Chapter5Coverage.md#power-regularity) · 式 (5.4)、(5.21) 的项目补充 |
+| 数学假设 | 自变量非零、指数大于 k 或指数是奇自然数，三者至少一项成立。 |
+| 数学结论 | 在当前自变量处满足 k 阶光滑性。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.contDiffAt_powerGain`](../ILeanSafeAutonomyCBF/Learning/PowerSmooth.lean#L104) |
+| 适用限制 | 未断言这是一般复合函数可微的必要条件。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-204"></a>
+
+### LEARN-204 · 合法指数保证一阶光滑
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | One continuous derivative for admissible exponents |
+| 来源 | [第 5 章 P2-03](Chapter5Coverage.md#power-regularity) · 式 (5.4)、(5.21) 的项目补充 |
+| 数学假设 | 指数 q ≥ 1。 |
+| 数学结论 | 带符号幂增益全局 C¹。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.contDiff_one_powerGain`](../ILeanSafeAutonomyCBF/Learning/PowerSmooth.lean#L112) |
+| 适用限制 | 单独使用不能得到二阶光滑。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-205"></a>
+
+### LEARN-205 · 零点可微的精确指数条件
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Exact differentiability threshold at zero |
+| 来源 | [第 5 章 P2-03](Chapter5Coverage.md#power-regularity) · 式 (5.4)、(5.21) 的项目补充 |
+| 数学假设 | 尺度非零，指数严格为正。 |
+| 数学结论 | 带符号幂在零点可微当且仅当指数至少为 1。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.differentiableAt_powerGain_zero_iff`](../ILeanSafeAutonomyCBF/Learning/PowerSmooth.lean#L119) |
+| 适用限制 | 仅指增益函数自身，复合后可能发生抵消。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-206"></a>
+
+### LEARN-206 · 高阶递推的逐层光滑性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Local smoothness of recursive HOCBF levels |
+| 来源 | [第 5 章 P2-03](Chapter5Coverage.md#power-regularity) · 式 (5.4)、(5.21) 的项目补充 |
+| 数学假设 | 输出在给定时空点为 Cᵐ，漂移为 Cᵐ⁻¹，各待求导增益在实际层值处满足剩余阶数要求。 |
+| 数学结论 | 对 i＜m，第 i 层在该点有 m−i 阶连续导数。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.hocbfPsi_contDiffAt`](../ILeanSafeAutonomyCBF/Learning/PowerChain.lean#L32) |
+| 适用限制 | 未推出相对阶或低阶输入项消失。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-207"></a>
+
+### LEARN-207 · 逐层幂次条件推出可微
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Differentiability from local power conditions |
+| 来源 | [第 5 章 P2-03](Chapter5Coverage.md#power-regularity) · 式 (5.4)、(5.21) 的项目补充 |
+| 数学假设 | 实际点满足 PowerCondition，输出和漂移具备规定光滑性。 |
+| 数学结论 | 所有低于末行的层在该点可微。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.Online.PowerCondition.differentiableAt`](../ILeanSafeAutonomyCBF/Learning/PowerChain.lean#L67) |
+| 适用限制 | 可逐点使用，不自动覆盖整条解。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-208"></a>
+
+### LEARN-208 · 一二阶问题的幂次条件
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Power condition up to order two |
+| 来源 | [第 5 章 P2-03](Chapter5Coverage.md#power-regularity) · 式 (5.4)、(5.21) 的项目补充 |
+| 数学假设 | Valid 成立，指定阶数至多为二。 |
+| 数学结论 | 在任意时空点满足逐层幂次条件。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.Online.Valid.powerCondition_of_le_two`](../ILeanSafeAutonomyCBF/Learning/PowerChain.lean#L78) |
+| 适用限制 | 阶数为零时条件空真，仍需另查正阶。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-209"></a>
+
+### LEARN-209 · 实际回放上的幂次证书
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Regularity from powers along a replay |
+| 来源 | [第 5 章 P2-03](Chapter5Coverage.md#power-regularity) · 式 (5.4)、(5.21) 的项目补充 |
+| 数学假设 | 尺度非负，沿闭时域核验输出、漂移、增益和低阶输入项。 |
+| 数学结论 | 得到原 Online.Regular 证书。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.Online.regular_of_power`](../ILeanSafeAutonomyCBF/Learning/PowerChain.lean#L88) |
+| 适用限制 | 独立于求解存在性和安全余量。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-210"></a>
+
+### LEARN-210 · 二阶以内从合法参数构造正则证书
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Regularity up to order two |
+| 来源 | [第 5 章 P2-03](Chapter5Coverage.md#power-regularity) · 式 (5.4)、(5.21) 的项目补充 |
+| 数学假设 | Valid 成立，各阶数至多为二，实际轨迹上输出、漂移光滑且低阶输入项消失。 |
+| 数学结论 | 不再另查各层幂次即可得到 Online.Regular。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.Online.Valid.regular_of_le_two`](../ILeanSafeAutonomyCBF/Learning/PowerChain.lean#L102) |
+| 适用限制 | 不省略初值和实际保持段的行约束。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-211"></a>
+
+### LEARN-211 · 递推末行给出真实轨迹导数
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Last recursive row along a solution |
+| 来源 | [第 5 章 P2-03](Chapter5Coverage.md#power-regularity) · 式 (5.4)、(5.21) 的项目补充 |
+| 数学假设 | 正阶，给定时间集上的真实解，末次被求导层在指定时空点可微。 |
+| 数学结论 | 沿解的集内导数为末行数值减最后增益。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.hasDerivWithinAt_hocbfValue`](../ILeanSafeAutonomyCBF/Learning/RowDerivative.lean#L28) |
+| 适用限制 | 只解释最后一次求导，不替代所有层的安全证书。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-212"></a>
+
+### LEARN-212 · 末行与集内导数的等式
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Residual as a within derivative plus gain |
+| 来源 | [第 5 章 P2-03](Chapter5Coverage.md#power-regularity) · 式 (5.4)、(5.21) 的项目补充 |
+| 数学假设 | 前述求导条件及时间集在该点的导数唯一性。 |
+| 数学结论 | 末行等于 derivWithin 加上最后增益。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.hocbfValue_eq_derivWithin`](../ILeanSafeAutonomyCBF/Learning/RowDerivative.lean#L44) |
+| 适用限制 | 不能在单点时间集无条件识别导数值。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-213"></a>
+
+### LEARN-213 · 最优保持段上的真实导数
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Derivative along an optimal hold |
+| 来源 | [第 5 章 P2-03](Chapter5Coverage.md#power-regularity) · 式 (5.4)、(5.21) 的项目补充 |
+| 数学假设 | 实际求解与 Regular 成立，指定必要保持段及其闭区间内时刻。 |
+| 数学结论 | 沿该段最后被求导层的导数等于 value 减增益。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.Online.Solves.hasDerivWithinAt_value`](../ILeanSafeAutonomyCBF/Learning/RowDerivative.lean#L64) |
+| 适用限制 | 切换处沿各自保持段取导数，不要求两侧相等。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-214"></a>
+
+### LEARN-214 · 分类器正则性要求正阶
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Positive orders of regular classifiers |
+| 来源 | [第 5 章 P2-03](Chapter5Coverage.md#power-regularity) · 式 (5.4)、(5.21) 的项目补充 |
+| 数学假设 | 给定分类器满足 Regular。 |
+| 数学结论 | 每一项的阶数均严格为正。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.StateClassifier.Regular.order_pos`](../ILeanSafeAutonomyCBF/Learning/RowDerivative.lean#L78) |
+| 适用限制 | 单独计算 inputs 不包含此项检查。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-215"></a>
+
+### LEARN-215 · 零阶排除初始核心
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Zero order excludes core membership |
+| 来源 | [第 5 章 P2-03](Chapter5Coverage.md#power-regularity) · 式 (5.4)、(5.21) 的项目补充 |
+| 数学假设 | 至少一条分类器约束的阶数为零。 |
+| 数学结论 | 任何状态都不属于对应 core。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.StateClassifier.not_mem_core_of_zero`](../ILeanSafeAutonomyCBF/Learning/RowDerivative.lean#L83) |
+| 适用限制 | 不排除代数输入集合非空。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-216"></a>
+
+### LEARN-216 · 式 (5.21) 的真实变化率判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Classifier inputs via the actual time derivative |
+| 来源 | [第 5 章 P2-03](Chapter5Coverage.md#power-regularity) · 式 (5.4)、(5.21) 的项目补充 |
+| 数学假设 | 分类器满足 Regular，给定真实解和非负时刻，时间集在该点导数唯一。 |
+| 数学结论 | 控制属于 inputs 当且仅当输入可用且实际末层变化率加增益非负。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.StateClassifier.Regular.mem_inputs_iff_rate`](../ILeanSafeAutonomyCBF/Learning/RowDerivative.lean#L89) |
+| 适用限制 | 单点判据不推导整段安全或未来递归可行性。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
 <a id="maintenance"></a>
