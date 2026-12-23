@@ -4,7 +4,7 @@
 
 每条主库公开具名定理或引理都有独立编号。按下表选择要证明的结论，也可用 Ctrl+F 搜索中文、英文、编号或 Lean 名称。条目中的完整声明名链接到源码对应行，复制名称即可在 Lean 中查询。
 
-**开发版 · [第 5 章](Chapter5Coverage.md)**　全库共 827 条公开定理与引理。P2-06 新增[物理行编码](#ocp-035)、[剩余时长](#feas-124)、[分段速度匹配](#feas-128)及[共同重启](#feas-131)。P2-05 新增[特征闭包判据](#learn-226)、[全域闭性](#learn-227)、[相对闭性](#learn-228)及[正则分类的必要条件](#learn-231)。P2-04 新增[域内解存在性](#feas-120)、[实际重启](#learn-218)与[闭段拼接](#learn-219)。P2-03 新增[幂增益光滑性](#learn-205)、[递推阶数](#learn-206)和[实际导数解释](#learn-216)。P2-02 新增[回放诊断](#learn-179)、[回退门槛](#learn-186)和[算法 1 严格运行](#learn-193)。P2-01 新增[网格评分](#learn-172)、[横截事件导数](#learn-175)和[精确方向最优化的条件](#learn-169)。P1-04 新增[已执行窗口的安全证书](#learn-159)与[多步执行的存在性](#learn-163)。P1-03 新增[两种失败率的精确界](#learn-145)、[停止保证](#learn-149)和[模型存在条件](#learn-153)。P1-02 新增[单步判定充要条件](#learn-135)、[失效条件](#learn-136)和[负记录判据](#learn-138)。第 5 章 P1-01 新增[选解规则与回放证据](#learn-117)、[记录唯一性](#learn-121)、[存在性](#learn-126)及[正负判据](#learn-128)。另有[复合障碍](#learn-106)、[完整保持窗口](#learn-108)、[学习行保留](#learn-110)、[静止陷阱与进展条件](#learn-113)。另见[增广可行性](#learn-074)、[反馈训练](#learn-082)、[实际求解标签](#learn-092)、[泛化与迁移](#learn-097)。前序工作包括[状态标签](#learn-042)、[定义 5.2](#learn-054)、[式 (5.21)](#learn-062)及[定理 5.1 条件版](#learn-067)。第 5.1 节对应 LEARN-001–041。可从[首次激活](#learn-012)、[分类结果转移](#learn-019)、[有限搜索](#learn-034)和[返回轨迹安全](#learn-041)查起。
+**开发版 · [第 5 章](Chapter5Coverage.md)**　全库共 874 条公开定理与引理。P2-10 新增[制动时机与位移损失](#sd-046)、[严格落后的判据](#sd-050)和[损失上界](#sd-052)。P2-09 新增[单行最大值](#con-036)、[联合最大最小值](#con-037)、[冲突区间](#con-041)与[制动界判据](#con-043)。P2-08 新增[学习行判据](#learn-245)、[最优窗口](#learn-253)、[选解相容](#learn-255)与[反馈批次](#learn-260)。P2-07 新增[两轮首停](#learn-232)、[样本保证](#learn-237)、[有限覆盖](#learn-240)及[稠密推广](#learn-242)。P2-06 新增[物理行编码](#ocp-035)、[剩余时长](#feas-124)、[分段速度匹配](#feas-128)及[共同重启](#feas-131)。P2-05 新增[特征闭包判据](#learn-226)、[全域闭性](#learn-227)、[相对闭性](#learn-228)及[正则分类的必要条件](#learn-231)。P2-04 新增[域内解存在性](#feas-120)、[实际重启](#learn-218)与[闭段拼接](#learn-219)。P2-03 新增[幂增益光滑性](#learn-205)、[递推阶数](#learn-206)和[实际导数解释](#learn-216)。P2-02 新增[回放诊断](#learn-179)、[回退门槛](#learn-186)和[算法 1 严格运行](#learn-193)。P2-01 新增[网格评分](#learn-172)、[横截事件导数](#learn-175)和[精确方向最优化的条件](#learn-169)。P1-04 新增[已执行窗口的安全证书](#learn-159)与[多步执行的存在性](#learn-163)。P1-03 新增[两种失败率的精确界](#learn-145)、[停止保证](#learn-149)和[模型存在条件](#learn-153)。P1-02 新增[单步判定充要条件](#learn-135)、[失效条件](#learn-136)和[负记录判据](#learn-138)。第 5 章 P1-01 新增[选解规则与回放证据](#learn-117)、[记录唯一性](#learn-121)、[存在性](#learn-126)及[正负判据](#learn-128)。另有[复合障碍](#learn-106)、[完整保持窗口](#learn-108)、[学习行保留](#learn-110)、[静止陷阱与进展条件](#learn-113)。另见[增广可行性](#learn-074)、[反馈训练](#learn-082)、[实际求解标签](#learn-092)、[泛化与迁移](#learn-097)。前序工作包括[状态标签](#learn-042)、[定义 5.2](#learn-054)、[式 (5.21)](#learn-062)及[定理 5.1 条件版](#learn-067)。第 5.1 节对应 LEARN-001–041。可从[首次激活](#learn-012)、[分类结果转移](#learn-019)、[有限搜索](#learn-034)和[返回轨迹安全](#learn-041)查起。
 
 **版本范围**　[`v0.4.0`](Release.md#v0-4-0) 包含 579 条公开定理与引理，保留 [`v0.3.0` 的 382 个编号](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/blob/v0.3.0/docs/TheoremIndex.md)，新增 197 条。按正式标签使用时可查阅[发布快照](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/blob/v0.4.0/docs/TheoremIndex.md)及[下游引用方法](LibraryUsage.md#public-dependency)。
 
@@ -14,6 +14,10 @@
 
 | 想证明什么 | 选用哪条结果 |
 | --- | --- |
+| 两种控制都通过 60 步判定，进展差多少？ | [反例 115](Assumptions.md#cap-115) · [位移损失](#sd-046) · [保持巡航](#sd-049) · [加速度能量](#sd-051) |
+| 两个障碍分别有解，为什么同一个机器人却无解？ | [反例 114](Assumptions.md#pair-114) · [共同输入](#con-035) · [分别可行](#con-039) · [联合可行](#con-040) · [冲突判据](#con-041) |
+| 障碍换位置后，式 (5.22) 仍给出相同的最优解与回放吗？ | [反例 113](Assumptions.md#translated-113) · [决策判据](#learn-245) · [最优性](#learn-251) · [反馈标签](#learn-257) |
+| 反馈训练已经停止，未抽到的状态也能通过增广 QP 吗？ | [反例 112](Assumptions.md#feedback-112) · [停止范围](#learn-238) · [共同输入余量](#learn-239) · [闭性](#learn-241) |
 | 多个障碍能否共用一条计划并随时重启？ | [反例 111](Assumptions.md#joint-111) · [联合起点](#feas-130) · [重启量词](#feas-125) · [实际运行](#feas-126) |
 | 精确标签是否能用连续函数实现 | [反例 110](Assumptions.md#half-open-110) · [可分性 LEARN-043](#learn-043) · [特征闭包 LEARN-226](#learn-226) · [恒等特征 LEARN-227](#learn-227) · [受限比较域 LEARN-228](#learn-228) |
 | 定理 5.1 何时给出实际可执行轨迹 | [反例 109](Assumptions.md#escape-109) · [域内解 FEAS-120](#feas-120) · [重启 FEAS-121](#feas-121) · [直接调用 LEARN-218](#learn-218) · [从局部构造 LEARN-219](#learn-219) |
@@ -11834,6 +11838,664 @@ import ILeanSafeAutonomyCBF
 | 数学结论 | 编码域前向不变当且仅当在每条合格全局解的每一时刻，都能从当前状态重新规划原时长的共同计划。 |
 | Lean 声明 | [`SafeAutonomyCBF.OCP.withRows_invariant_iff`](../ILeanSafeAutonomyCBF/Feasibility/RowBridge.lean#L70) |
 | 适用限制 | 新计划可另选输入。实际全局解存在性另查。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-232"></a>
+
+### LEARN-232 · 两轮首次停止的充要条件
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Two-round first stopping criterion |
+| 来源 | [第 5 章 P2-07](Chapter5Coverage.md#feedback-rounds) · 图 5.5 与式 (5.22) 的项目补充 |
+| 数学假设 | 给定同一协议、模型序列与批次序列，从零编号。 |
+| 数学结论 | 在下标 1 首停等价于从空模型开始、两轮合法、首轮未停且次轮停止。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.Feedback.Protocol.run_one_iff`](../ILeanSafeAutonomyCBF/Learning/FeedbackGuarantee.lean#L24) |
+| 适用限制 | 只要求首轮拟合替换，停止后不要求继续训练。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-233"></a>
+
+### LEARN-233 · 同一运行的首次停止下标唯一
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Uniqueness of the first stopping index |
+| 来源 | [第 5 章 P2-07](Chapter5Coverage.md#feedback-rounds) · 图 5.5 与式 (5.22) 的项目补充 |
+| 数学假设 | 同一模型和数据序列在两个下标满足 Run。 |
+| 数学结论 | 两个下标相等。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.Feedback.Protocol.Run.unique_index`](../ILeanSafeAutonomyCBF/Learning/FeedbackGuarantee.lean#L42) |
+| 适用限制 | 不保证运行必停或不同随机抽样有相同下标。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-234"></a>
+
+### LEARN-234 · 提取停止前的实际训练与替换
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Extracting the fitted replacement before stopping |
+| 来源 | [第 5 章 P2-07](Chapter5Coverage.md#feedback-rounds) · 图 5.5 与式 (5.22) 的项目补充 |
+| 数学假设 | 已取得 Run，所选下标严格早于首次停止。 |
+| 数学结论 | 存在分割和通过划分条件的训练、测试集，下一模型由训练观测拟合得到。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.Feedback.Protocol.Run.fit_at`](../ILeanSafeAutonomyCBF/Learning/FeedbackGuarantee.lean#L50) |
+| 适用限制 | 协议指定划分条件，未自动证明统计独立。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-235"></a>
+
+### LEARN-235 · 单步反馈调用数等于保留数
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | One query per retained draw |
+| 来源 | [第 5 章 P2-07](Chapter5Coverage.md#feedback-rounds) · 图 5.5 与式 (5.22) 的项目补充 |
+| 数学假设 | 批次满足 Recorded，标签等于同一在线问题的深度一反馈判据。 |
+| 数学结论 | 调用总数等于保留编号数。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.Online.recorded_one_calls`](../ILeanSafeAutonomyCBF/Learning/FeedbackGuarantee.lean#L70) |
+| 适用限制 | 不将被筛掉的抽样计入分母。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-236"></a>
+
+### LEARN-236 · 单步反馈失败编号的充要条件
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Exact failure criterion for a retained draw |
+| 来源 | [第 5 章 P2-07](Chapter5Coverage.md#feedback-rounds) · 图 5.5 与式 (5.22) 的项目补充 |
+| 数学假设 | 真实深度一标签，按当前模型完整记录。 |
+| 数学结论 | 失败当且仅当编号来自本池、状态获准且当前模型对应的点问题不可行。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.Online.recorded_one_failure_iff`](../ILeanSafeAutonomyCBF/Learning/FeedbackGuarantee.lean#L78) |
+| 适用限制 | 空模型使用原 QP，已有模型使用增广 QP。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-237"></a>
+
+### LEARN-237 · 小阈值下停止等价于保留点全部可行
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Strict stop versus feasibility of admitted draws |
+| 来源 | [第 5 章 P2-07](Chapter5Coverage.md#feedback-rounds) · 图 5.5 与式 (5.22) 的项目补充 |
+| 数学假设 | 真实单步记录，保留数 N 为正，协议正阈值满足 εN ≤ 1。 |
+| 数学结论 | 严格停止当且仅当每个被接纳的抽样点都能通过当轮 QP。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.Online.stops_one_iff`](../ILeanSafeAutonomyCBF/Learning/FeedbackGuarantee.lean#L93) |
+| 适用限制 | 未覆盖状态不在量词内。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-238"></a>
+
+### LEARN-238 · 穷尽抽样下的停止保证
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Feasibility on an exhaustively sampled target |
+| 来源 | [第 5 章 P2-07](Chapter5Coverage.md#feedback-rounds) · 图 5.5 与式 (5.22) 的项目补充 |
+| 数学假设 | 满足单步小阈值条件且已停，目标中每一点均由获准抽样命中。 |
+| 数学结论 | 目标上当轮问题处处可行。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.Online.feasible_of_stopped_pool`](../ILeanSafeAutonomyCBF/Learning/FeedbackGuarantee.lean#L111) |
+| 适用限制 | 目标覆盖必须另证，有限样本通常无法穷尽连续域。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-239"></a>
+
+### LEARN-239 · 共同输入余量保证闭球内增广可行
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | A common control margin on a closed ball |
+| 来源 | [第 5 章 P2-07](Chapter5Coverage.md#feedback-rounds) · 图 5.5 与式 (5.22) 的项目补充 |
+| 数学假设 | 同一合法输入在球心满足每条硬行的余量下界，各行在闭球上有对应 Lipschitz 界。 |
+| 数学结论 | 闭球内每点的增广 QP 可行，可逐点重选 CLF 松弛。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.Online.AugmentedMargin.feasible`](../ILeanSafeAutonomyCBF/Learning/AugmentedMargin.lean#L51) |
+| 适用限制 | 不要求该输入最优，不涵盖有上界的松弛。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-240"></a>
+
+### LEARN-240 · 有限覆盖下的增广可行性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Augmented feasibility by a finite cover |
+| 来源 | [第 5 章 P2-07](Chapter5Coverage.md#feedback-rounds) · 图 5.5 与式 (5.22) 的项目补充 |
+| 数学假设 | 目标域被有限个闭球覆盖，各中心均有共同输入余量证书。 |
+| 数学结论 | 固定模型和时刻的增广 QP 在目标上处处可行。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.Online.augmented_of_cover`](../ILeanSafeAutonomyCBF/Learning/AugmentedMargin.lean#L60) |
+| 适用限制 | 各球可用不同输入，不保证反馈连续或后继可行。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-241"></a>
+
+### LEARN-241 · 增广可行域的闭性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Closedness of the augmented feasible set |
+| 来源 | [第 5 章 P2-07](Chapter5Coverage.md#feedback-rounds) · 图 5.5 与式 (5.22) 的项目补充 |
+| 数学假设 | 输入集紧，固定模型和时刻下每条物理与学习硬行关于状态、输入联合连续。 |
+| 数学结论 | 消去自由松弛后投影，增广可行状态集闭。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.Online.isClosed_augmented_feasible`](../ILeanSafeAutonomyCBF/Learning/AugmentedMargin.lean#L71) |
+| 适用限制 | 单凭分类得分连续不能推出硬行联合连续。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-242"></a>
+
+### LEARN-242 · 从稠密成功集推广增广可行性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Extending augmented feasibility to limits |
+| 来源 | [第 5 章 P2-07](Chapter5Coverage.md#feedback-rounds) · 图 5.5 与式 (5.22) 的项目补充 |
+| 数学假设 | 紧输入及硬行联合连续，同一模型和时刻的成功集闭包包含目标。 |
+| 数学结论 | 目标上处处存在满足全部增广约束的输入和松弛。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.Online.augmented_of_dense`](../ILeanSafeAutonomyCBF/Learning/AugmentedMargin.lean#L100) |
+| 适用限制 | 不能直接合并来自不同模型的成功记录。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-243"></a>
+
+### LEARN-243 · 逐行符号与平移筛选
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Joint acceptance from translated sign tests |
+| 来源 | [第 5 章 P2-08](Chapter5Coverage.md#translated-replay) · 第 5.2.5 节与式 (5.22) 的项目补充 |
+| 数学假设 | 每个状态及每条学习行在对应坐标下的非负性等价。 |
+| 数学结论 | 两侧接受域在平移下逐点对应，均接纳零分。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.StateClassifier.sameAcceptance_of_sign`](../ILeanSafeAutonomyCBF/Learning/FeedbackTranslation.lean#L31) |
+| 适用限制 | 不保证导数、输入约束或高阶初值等价。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-244"></a>
+
+### LEARN-244 · 一阶学习初始层的平移
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Translation of first-order initial layers |
+| 来源 | [第 5 章 P2-08](Chapter5Coverage.md#translated-replay) · 第 5.2.5 节与式 (5.22) 的项目补充 |
+| 数学假设 | 平移接受域对应，两模型的每条学习行均为一阶。 |
+| 数学结论 | 两系统的学习核心初值条件等价。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.StateClassifier.SameAcceptance.core_one_iff`](../ILeanSafeAutonomyCBF/Learning/FeedbackTranslation.lean#L37) |
+| 适用限制 | 高阶还需比较后续初始层。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-245"></a>
+
+### LEARN-245 · 全部增广决策平移的充要条件
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Exact row criterion for decision transfer |
+| 来源 | [第 5 章 P2-08](Chapter5Coverage.md#translated-replay) · 第 5.2.5 节与式 (5.22) 的项目补充 |
+| 数学假设 | 原问题满足物理平移条件。固定时刻、状态与两侧模型。 |
+| 数学结论 | 全部输入和松弛对可行性等价，当且仅当每个原可行决策的输入满足两侧学习行合取的条件等价。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.Online.Translation.augmented_feasible_iff_rows`](../ILeanSafeAutonomyCBF/Learning/FeedbackTranslation.lean#L56) |
+| 适用限制 | 无需比较已被原问题排除的决策，单独的非空性等价更弱。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-246"></a>
+
+### LEARN-246 · 增广非空性的共同原域判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Nonemptiness tests on a common baseline domain |
+| 来源 | [第 5 章 P2-08](Chapter5Coverage.md#translated-replay) · 第 5.2.5 节与式 (5.22) 的项目补充 |
+| 数学假设 | 物理平移成立，给定对应状态和时刻。 |
+| 数学结论 | 增广可行性等价，当且仅当在同一原可行域中分别满足两组学习行的存在命题等价。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.Online.Translation.augmented_nonempty_iff`](../ILeanSafeAutonomyCBF/Learning/FeedbackTranslation.lean#L69) |
+| 适用限制 | 见证可不同，无法据此迁移指定的最优解。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-247"></a>
+
+### LEARN-247 · 空模型下的反馈平移
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Translation without a previous model |
+| 来源 | [第 5 章 P2-08](Chapter5Coverage.md#translated-replay) · 第 5.2.5 节与式 (5.22) 的项目补充 |
+| 数学假设 | 原始点问题、时钟和动力学按平移对应。 |
+| 数学结论 | 两个空模型满足反馈平移条件。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.Online.Translation.feedback_none`](../ILeanSafeAutonomyCBF/Learning/FeedbackTranslation.lean#L84) |
+| 适用限制 | 尚未检查初筛或训练。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-248"></a>
+
+### LEARN-248 · 已有模型下的反馈平移
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Translation with fitted models |
+| 来源 | [第 5 章 P2-08](Chapter5Coverage.md#translated-replay) · 第 5.2.5 节与式 (5.22) 的项目补充 |
+| 数学假设 | 原系统平移，且所有时刻和状态在原可行域上满足学习输入等价。 |
+| 数学结论 | 两侧使用指定模型时得到反馈平移证书。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.Online.Translation.feedback_some`](../ILeanSafeAutonomyCBF/Learning/FeedbackTranslation.lean#L91) |
+| 适用限制 | 无需模型参数相同。新一轮替换后还需核查新模型。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-249"></a>
+
+### LEARN-249 · 反馈点问题的双向可行性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Two-way feasibility of a feedback QP |
+| 来源 | [第 5 章 P2-08](Chapter5Coverage.md#translated-replay) · 第 5.2.5 节与式 (5.22) 的项目补充 |
+| 数学假设 | 给定反馈平移证书。 |
+| 数学结论 | 对应点可行性等价，不可行性也随之保留。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.Online.FeedbackTranslation.isFeasible_iff`](../ILeanSafeAutonomyCBF/Learning/FeedbackTranslation.lean#L102) |
+| 适用限制 | 逐点结论，单独使用不推出后继状态可行。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-250"></a>
+
+### LEARN-250 · 固定决策的反馈目标保持
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Cost of a fixed feedback decision |
+| 来源 | [第 5 章 P2-08](Chapter5Coverage.md#translated-replay) · 第 5.2.5 节与式 (5.22) 的项目补充 |
+| 数学假设 | 反馈平移沿用原点问题及其目标。 |
+| 数学结论 | 相同输入和松弛在对应状态处代价相等。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.Online.FeedbackTranslation.cost_eq`](../ILeanSafeAutonomyCBF/Learning/FeedbackTranslation.lean#L108) |
+| 适用限制 | 代价相等单独不保证该决策可行。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-251"></a>
+
+### LEARN-251 · 全部反馈最优决策的双向迁移
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Transfer of every feedback minimizer |
+| 来源 | [第 5 章 P2-08](Chapter5Coverage.md#translated-replay) · 第 5.2.5 节与式 (5.22) 的项目补充 |
+| 数学假设 | 反馈平移证书同时给出逐决策可行性及原目标对应。 |
+| 数学结论 | 任意指定决策在两边的最优性等价。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.Online.FeedbackTranslation.isOptimal_iff`](../ILeanSafeAutonomyCBF/Learning/FeedbackTranslation.lean#L115) |
+| 适用限制 | 不要求唯一，但未保证两侧选择同一个并列最优解。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-252"></a>
+
+### LEARN-252 · 反馈最小值取到性的双向迁移
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Attainment under feedback translation |
+| 来源 | [第 5 章 P2-08](Chapter5Coverage.md#translated-replay) · 第 5.2.5 节与式 (5.22) 的项目补充 |
+| 数学假设 | 给定反馈平移证书。 |
+| 数学结论 | 一侧存在最优决策当且仅当另一侧存在。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.Online.FeedbackTranslation.hasOptimum_iff`](../ILeanSafeAutonomyCBF/Learning/FeedbackTranslation.lean#L121) |
+| 适用限制 | 不以非空代替最小值取到。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-253"></a>
+
+### LEARN-253 · 完整最优保持窗口的平移
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Translation of a full optimal window |
+| 来源 | [第 5 章 P2-08](Chapter5Coverage.md#translated-replay) · 第 5.2.5 节与式 (5.22) 的项目补充 |
+| 数学假设 | 反馈平移，初态与整条试验平移同一向量，控制和松弛不变。 |
+| 数学结论 | 相同长度的完整最优窗口双向对应，含每段闭区间解。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.Online.FeedbackTranslation.window_iff`](../ILeanSafeAutonomyCBF/Learning/TranslatedReplay.lean#L39) |
+| 适用限制 | 不额外保证保持段上的状态安全。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-254"></a>
+
+### LEARN-254 · 相容选解规则下的回放迁移
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Transfer of rule-constrained replays |
+| 来源 | [第 5 章 P2-08](Chapter5Coverage.md#translated-replay) · 第 5.2.5 节与式 (5.22) 的项目补充 |
+| 数学假设 | 反馈平移，两侧规则在对应下标、状态与输入上等价。 |
+| 数学结论 | 同一平移试验遵守选解规则的最优前缀双向对应。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.Online.FeedbackTranslation.follows_iff`](../ILeanSafeAutonomyCBF/Learning/TranslatedReplay.lean#L61) |
+| 适用限制 | 规则筛选最优输入，不能把不可执行选择记为不可行。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-255"></a>
+
+### LEARN-255 · 沿已执行前缀的选解相容充要条件
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Exact selector agreement on an executed prefix |
+| 来源 | [第 5 章 P2-08](Chapter5Coverage.md#translated-replay) · 第 5.2.5 节与式 (5.22) 的项目补充 |
+| 数学假设 | 源试验按给定确定性规则执行完整前缀，问题满足反馈平移。 |
+| 数学结论 | 平移前缀遵守目标规则当且仅当每个已访问采样点选择同一输入。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.Online.FeedbackTranslation.follows_useInput_iff`](../ILeanSafeAutonomyCBF/Learning/TranslatedReplay.lean#L74) |
+| 适用限制 | 只约束该前缀，不要求未到达状态的选解一致。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-256"></a>
+
+### LEARN-256 · 带选解规则的真实标签与调用数迁移
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Rule-aware transfer of labels and call counts |
+| 来源 | [第 5 章 P2-08](Chapter5Coverage.md#translated-replay) · 第 5.2.5 节与式 (5.22) 的项目补充 |
+| 数学假设 | 反馈平移、选解规则相容、两侧使用相同深度。 |
+| 数学结论 | 对每个符号及实际调用数，存在对应回放的命题双向等价。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.Online.FeedbackTranslation.replayLabel_iff`](../ILeanSafeAutonomyCBF/Learning/TranslatedReplay.lean#L90) |
+| 适用限制 | 终端调用只检验可行性，失败前的每个保持段都需要实际最优解和轨迹。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-257"></a>
+
+### LEARN-257 · 反馈标签与首次失败位置的双向迁移
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | All feedback verdicts under translation |
+| 来源 | [第 5 章 P2-08](Chapter5Coverage.md#translated-replay) · 第 5.2.5 节与式 (5.22) 的项目补充 |
+| 数学假设 | 反馈平移，相同回放深度，不固定选解规则。 |
+| 数学结论 | 所有可能的标签和调用数成对保留，负标签的首次失败下标也保留。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.Online.FeedbackTranslation.feedbackLabel_iff`](../ILeanSafeAutonomyCBF/Learning/TranslatedReplay.lean#L111) |
+| 适用限制 | 可能有多个不同的回放结果。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-258"></a>
+
+### LEARN-258 · 确定性选择下的反馈标签迁移
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Verdict transfer with deterministic selectors |
+| 来源 | [第 5 章 P2-08](Chapter5Coverage.md#translated-replay) · 第 5.2.5 节与式 (5.22) 的项目补充 |
+| 数学假设 | 反馈平移且确定性选择函数在对应状态逐时相等。 |
+| 数学结论 | 同一深度下的选定回放标签及调用数双向对应。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.Online.FeedbackTranslation.useInput_iff`](../ILeanSafeAutonomyCBF/Learning/TranslatedReplay.lean#L117) |
+| 适用限制 | 不自动提供选中输入的最优性或轨迹存在性。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-259"></a>
+
+### LEARN-259 · 通过初筛的反馈样本迁移
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Transport of checked feedback observations |
+| 来源 | [第 5 章 P2-08](Chapter5Coverage.md#translated-replay) · 第 5.2.5 节与式 (5.22) 的项目补充 |
+| 数学假设 | 反馈平移，初筛接纳条件在对应状态等价。 |
+| 数学结论 | 给定状态、标签和实际调用数的合法样本证据双向对应。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.Online.FeedbackTranslation.checked_iff`](../ILeanSafeAutonomyCBF/Learning/TranslatedReplay.lean#L127) |
+| 适用限制 | 若初筛包含高阶初值，需另证这些条件也相容。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-260"></a>
+
+### LEARN-260 · 含退样的反馈批次双向迁移
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Translation of a recorded feedback batch |
+| 来源 | [第 5 章 P2-08](Chapter5Coverage.md#translated-replay) · 第 5.2.5 节与式 (5.22) 的项目补充 |
+| 数学假设 | 协议使用同深度的实际反馈标签，反馈平移及接纳条件等价。 |
+| 数学结论 | 对固定批次平移所有状态，保留编号、退样及标签调用信息，记录合法性等价。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.Online.FeedbackTranslation.recorded_iff`](../ILeanSafeAutonomyCBF/Learning/TranslatedReplay.lean#L136) |
+| 适用限制 | 重新拟合的协变性和随机抽样机制需独立证明。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="con-034"></a>
+
+### CON-034 · 相反转向系数下的较小残差
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Minimum of two opposed residuals |
+| 来源 | [第 5 章 P2-09](Chapter5Coverage.md#opposed-rows) · 第 5.2.6 节双圆盘约束的项目补充 |
+| 数学假设 | 两行共享基准项和加速度项，转向系数相反。 |
+| 数学结论 | 给定指令下，较小残差等于公共项减去转向项的绝对值。 |
+| Lean 声明 | [`SafeAutonomyCBF.OpposedRows.min_eq`](../ILeanSafeAutonomyCBF/Constraints/OpposedRows.lean#L40) |
+| 适用限制 | 逐点恒等式，无需假定指令在输入盒内。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="con-035"></a>
+
+### CON-035 · 给定转向与加速度的共同输入判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Exact test for a common command |
+| 来源 | [第 5 章 P2-09](Chapter5Coverage.md#opposed-rows) · 第 5.2.6 节双圆盘约束的项目补充 |
+| 数学假设 | 两条对称转向行和指定的输入盒。 |
+| 数学结论 | 共同输入当且仅当指令在盒内，且公共项不小于转向项绝对值。 |
+| Lean 声明 | [`SafeAutonomyCBF.OpposedRows.mem_joint_iff`](../ILeanSafeAutonomyCBF/Constraints/OpposedRows.lean#L51) |
+| 适用限制 | 输入顺序为转向、加速度。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="con-036"></a>
+
+### CON-036 · 单条约束的精确最大余量
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Attained maximum for each separate row |
+| 来源 | [第 5 章 P2-09](Chapter5Coverage.md#opposed-rows) · 第 5.2.6 节双圆盘约束的项目补充 |
+| 数学假设 | 转向、加速度半宽非负，公共加速度系数非正，转向幅值系数非负。 |
+| 数学结论 | 每条残差的最大值为 M + kW，最低加速度与该行有利的转向端点达到最大值。 |
+| Lean 声明 | [`SafeAutonomyCBF.OpposedRows.single_max`](../ILeanSafeAutonomyCBF/Constraints/OpposedRows.lean#L62) |
+| 适用限制 | 两个最大值可能需要不同输入。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="con-037"></a>
+
+### CON-037 · 两条约束的精确最大最小余量
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Attained maximum of the smaller residual |
+| 来源 | [第 5 章 P2-09](Chapter5Coverage.md#opposed-rows) · 第 5.2.6 节双圆盘约束的项目补充 |
+| 数学假设 | 两个输入半宽非负，公共加速度系数非正。 |
+| 数学结论 | 较小残差在输入盒上的最大值为 M，由零转向和最低加速度取到。 |
+| Lean 声明 | [`SafeAutonomyCBF.OpposedRows.joint_max`](../ILeanSafeAutonomyCBF/Constraints/OpposedRows.lean#L81) |
+| 适用限制 | 不要求转向系数非零或严格有利的制动方向。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="con-038"></a>
+
+### CON-038 · 最大最小余量的唯一取到点
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Unique maximizer for the common margin |
+| 来源 | [第 5 章 P2-09](Chapter5Coverage.md#opposed-rows) · 第 5.2.6 节双圆盘约束的项目补充 |
+| 数学假设 | 加速度系数严格为负，转向系数非零，给定指令属于输入盒。 |
+| 数学结论 | 较小残差等于 M 当且仅当零转向且加速度达到下界。 |
+| Lean 声明 | [`SafeAutonomyCBF.OpposedRows.joint_attains_iff`](../ILeanSafeAutonomyCBF/Constraints/OpposedRows.lean#L93) |
+| 适用限制 | 最优共同余量可能为负，不能据此宣称 QP 可行。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="con-039"></a>
+
+### CON-039 · 两条相反转向约束分别可行的充要条件
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Separate feasibility of opposed rows |
+| 来源 | [第 5 章 P2-09](Chapter5Coverage.md#opposed-rows) · 第 5.2.6 节双圆盘约束的项目补充 |
+| 数学假设 | 输入半宽和转向幅值系数非负，公共加速度系数非正。 |
+| 数学结论 | 每行分别有解当且仅当 M + kW ≥ 0。 |
+| Lean 声明 | [`SafeAutonomyCBF.OpposedRows.individual_iff`](../ILeanSafeAutonomyCBF/Constraints/OpposedRows.lean#L108) |
+| 适用限制 | 此处允许按行选择不同指令。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="con-040"></a>
+
+### CON-040 · 相反转向约束联合可行的充要条件
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Joint feasibility of opposed rows |
+| 来源 | [第 5 章 P2-09](Chapter5Coverage.md#opposed-rows) · 第 5.2.6 节双圆盘约束的项目补充 |
+| 数学假设 | 两个输入半宽非负，公共加速度系数非正。 |
+| 数学结论 | 存在同时满足两行的输入当且仅当 M ≥ 0。 |
+| Lean 声明 | [`SafeAutonomyCBF.OpposedRows.joint_iff`](../ILeanSafeAutonomyCBF/Constraints/OpposedRows.lean#L120) |
+| 适用限制 | 结论依赖共同基准项及相反转向系数。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="con-041"></a>
+
+### CON-041 · 各自可行但联合不可行的精确区间
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Exact interval of conflicting separate witnesses |
+| 来源 | [第 5 章 P2-09](Chapter5Coverage.md#opposed-rows) · 第 5.2.6 节双圆盘约束的项目补充 |
+| 数学假设 | 输入半宽和转向幅值系数非负，公共加速度系数非正。 |
+| 数学结论 | 分别可行且联合不可行当且仅当 −kW ≤ M < 0。 |
+| Lean 声明 | [`SafeAutonomyCBF.OpposedRows.conflict_iff`](../ILeanSafeAutonomyCBF/Constraints/OpposedRows.lean#L133) |
+| 适用限制 | 转向系数或转向半宽为零时区间为空。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="con-042"></a>
+
+### CON-042 · 共同残差增量的可行阈值
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Threshold for an equal residual shift |
+| 来源 | [第 5 章 P2-09](Chapter5Coverage.md#opposed-rows) · 第 5.2.6 节双圆盘约束的项目补充 |
+| 数学假设 | 两个输入半宽非负，公共加速度系数非正，给两条硬行同时加 s。 |
+| 数学结论 | 改变后的共同输入集合非空当且仅当 s ≥ −M。 |
+| Lean 声明 | [`SafeAutonomyCBF.OpposedRows.joint_shift_iff`](../ILeanSafeAutonomyCBF/Constraints/OpposedRows.lean#L141) |
+| 适用限制 | 改变硬行后须重新验证安全含义，调节 CLF 松弛不会产生此增量。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="con-043"></a>
+
+### CON-043 · 保持硬行时改变加速度界的精确条件
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Braking authority with both residuals fixed |
+| 来源 | [第 5 章 P2-09](Chapter5Coverage.md#opposed-rows) · 第 5.2.6 节双圆盘约束的项目补充 |
+| 数学假设 | 保留以 −A 为参照的残差，转向半宽与新加速度半宽 B 非负，加速度系数 n 非正。 |
+| 数学结论 | 新盒上联合可行当且仅当 M + (−n)(B−A) ≥ 0。 |
+| Lean 声明 | [`SafeAutonomyCBF.OpposedRows.brake_bound_iff`](../ILeanSafeAutonomyCBF/Constraints/OpposedRows.lean#L147) |
+| 适用限制 | 改变输入界的逐点比较不保证未来的决策或实际硬件可用性。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="sd-045"></a>
+
+### SD-045 · 分段恒定制动后的速度
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Speed after held braking |
+| 来源 | [第 5 章 P2-10](Chapter5Coverage.md#braking-loss) · 第 5.2.6 节保守性比较的项目补充 |
+| 数学假设 | 步长 h > 0，制动量 bᵢ 非负，各段满足恒加速度运动的精确递推。 |
+| 数学结论 | vₙ 等于初速减去 h 乘以前 n 段制动量之和。 |
+| Lean 声明 | [`SafeAutonomyCBF.BrakingLoss.Run.speed_sum`](../ILeanSafeAutonomyCBF/SampledData/BrakingLoss.lean#L40) |
+| 适用限制 | 速度有符号，未强制停车或禁止倒退。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="sd-046"></a>
+
+### SD-046 · 制动造成的位移损失恒等式
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Weighted displacement loss under held braking |
+| 来源 | [第 5 章 P2-10](Chapter5Coverage.md#braking-loss) · 第 5.2.6 节保守性比较的项目补充 |
+| 数学假设 | 从相同初态出发，比较匀速参考与等步长 h 的制动递推。 |
+| 数学结论 | 少走的有向位移为 h² ∑ᵢ₌₀ⁿ⁻¹ (n − i − 1/2)bᵢ。 |
+| Lean 声明 | [`SafeAutonomyCBF.BrakingLoss.Run.distance_sum`](../ILeanSafeAutonomyCBF/SampledData/BrakingLoss.lean#L49) |
+| 适用限制 | 半个步长来自本段的速度变化。若出现倒退，位移不等于路程。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="sd-047"></a>
+
+### SD-047 · 非负制动下的速度上界
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Speed bounded by initial speed |
+| 来源 | [第 5 章 P2-10](Chapter5Coverage.md#braking-loss) · 第 5.2.6 节保守性比较的项目补充 |
+| 数学假设 | 正步长的制动递推，各段制动量非负。 |
+| 数学结论 | 任意采样点的有向速度不超过初速。 |
+| Lean 声明 | [`SafeAutonomyCBF.BrakingLoss.Run.speed_le`](../ILeanSafeAutonomyCBF/SampledData/BrakingLoss.lean#L62) |
+| 适用限制 | 速度下界需要另证。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="sd-048"></a>
+
+### SD-048 · 匀速参考给出的位移上界
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Coasting position as an upper bound |
+| 来源 | [第 5 章 P2-10](Chapter5Coverage.md#braking-loss) · 第 5.2.6 节保守性比较的项目补充 |
+| 数学假设 | 两条运动从同一初始位置和速度开始，比较标准为匀速保持。 |
+| 数学结论 | 任意采样点的位置不超过 x₀ + nhv₀。 |
+| Lean 声明 | [`SafeAutonomyCBF.BrakingLoss.Run.distance_le`](../ILeanSafeAutonomyCBF/SampledData/BrakingLoss.lean#L69) |
+| 适用限制 | 只涉及纵向递推，不能直接推出避障安全。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="sd-049"></a>
+
+### SD-049 · 达到匀速位置的充要条件
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Equality with coasting at a sample |
+| 来源 | [第 5 章 P2-10](Chapter5Coverage.md#braking-loss) · 第 5.2.6 节保守性比较的项目补充 |
+| 数学假设 | 正步长、逐段非负制动与精确运动递推。 |
+| 数学结论 | 第 n 个采样点与匀速参考等位，当且仅当前 n 段制动量全为零。 |
+| Lean 声明 | [`SafeAutonomyCBF.BrakingLoss.Run.distance_iff`](../ILeanSafeAutonomyCBF/SampledData/BrakingLoss.lean#L77) |
+| 适用限制 | 包含 n = 0 的空前缀。允许正向加速时须重审。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="sd-050"></a>
+
+### SD-050 · 严格落后于匀速参考的充要条件
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Strict displacement loss criterion |
+| 来源 | [第 5 章 P2-10](Chapter5Coverage.md#braking-loss) · 第 5.2.6 节保守性比较的项目补充 |
+| 数学假设 | 正步长、逐段非负制动与精确运动递推。 |
+| 数学结论 | 严格落后当且仅当前 n 段至少一次制动量为正。 |
+| Lean 声明 | [`SafeAutonomyCBF.BrakingLoss.Run.distance_lt_iff`](../ILeanSafeAutonomyCBF/SampledData/BrakingLoss.lean#L99) |
+| 适用限制 | 不要求比较两种控制策略的目标函数。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="sd-051"></a>
+
+### SD-051 · 加速度能量为零的充要条件
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Zero acceleration effort criterion |
+| 来源 | [第 5 章 P2-10](Chapter5Coverage.md#braking-loss) · 第 5.2.6 节保守性比较的项目补充 |
+| 数学假设 | 每段长 h > 0，记录实际制动递推的输入。 |
+| 数学结论 | 前 n 段 h 乘加速度平方之和为零，当且仅当前 n 段制动量全为零。 |
+| Lean 声明 | [`SafeAutonomyCBF.BrakingLoss.Run.energy_iff`](../ILeanSafeAutonomyCBF/SampledData/BrakingLoss.lean#L106) |
+| 适用限制 | 不计转向和 CLF 松弛代价，不代表实际燃料消耗。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="sd-052"></a>
+
+### SD-052 · 统一制动上界给出的位置下界
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Lower position bound under a uniform braking cap |
+| 来源 | [第 5 章 P2-10](Chapter5Coverage.md#braking-loss) · 第 5.2.6 节保守性比较的项目补充 |
+| 数学假设 | 等步长制动递推的每段制动量均不超过 c。 |
+| 数学结论 | 第 n 个采样点相对匀速参考的位移损失不超过 (nh)²c/2。 |
+| Lean 声明 | [`SafeAutonomyCBF.BrakingLoss.Run.distance_lower`](../ILeanSafeAutonomyCBF/SampledData/BrakingLoss.lean#L124) |
+| 适用限制 | 这是最坏情况上界。更精确的比较可用加权恒等式。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
 <a id="maintenance"></a>

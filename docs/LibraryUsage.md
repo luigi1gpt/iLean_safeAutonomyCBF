@@ -1,6 +1,6 @@
 # CBF 理论库的使用方式与最终定位
 
-**开发版**　[第 5.1 节 · 从学习参数到执行验证](#learning) · [公式与适用条件](Chapter5Coverage.md) · [状态标签与定理 5.1](#certified-region) · [反例 82–87](Assumptions.md#fit-82) · [反例 88–91](Assumptions.md#initial-88) · [式 (5.22) 与图 5.5](#augmented) · [反例 92–96](Assumptions.md#augmented-92) · [第 5.2.6 节 · 多步可行性与目标触达](#composite) · [反例 97–101](Assumptions.md#horizon-97) · [回放选择与反例 102](#replay-choice) · [单步判定与反例 103](#regular-depth) · [停止指标与反例 104](#stopping-rate) · [增广保持与反例 105](#augmented-hold) · [首次激活评分与反例 106](#score-derivative) · [算法 1 与反例 107](#search-priority) · [幂增益与反例 108](#power-regularity) · [全局解、二阶重启与反例 109](#global-restarts) · [连续分类与反例 110](#continuous-labels) · [多行物理计划与反例 111](#joint-restarts)。以下学习接口只在开发工作树中提供。已发布版本的统计和依赖配置单独保留。
+**开发版**　[第 5.1 节 · 从学习参数到执行验证](#learning) · [公式与适用条件](Chapter5Coverage.md) · [状态标签与定理 5.1](#certified-region) · [反例 82–87](Assumptions.md#fit-82) · [反例 88–91](Assumptions.md#initial-88) · [式 (5.22) 与图 5.5](#augmented) · [反例 92–96](Assumptions.md#augmented-92) · [第 5.2.6 节 · 多步可行性与目标触达](#composite) · [反例 97–101](Assumptions.md#horizon-97) · [回放选择与反例 102](#replay-choice) · [单步判定与反例 103](#regular-depth) · [停止指标与反例 104](#stopping-rate) · [增广保持与反例 105](#augmented-hold) · [首次激活评分与反例 106](#score-derivative) · [算法 1 与反例 107](#search-priority) · [幂增益与反例 108](#power-regularity) · [全局解、二阶重启与反例 109](#global-restarts) · [连续分类与反例 110](#continuous-labels) · [多行物理计划与反例 111](#joint-restarts) · [两轮反馈与反例 112](#feedback-rounds) · [平移复用与反例 113](#translated-replay) · [共同输入与反例 114](#opposed-rows) · [制动损失与反例 115](#braking-loss)。以下学习接口只在开发工作树中提供。已发布版本的统计和依赖配置单独保留。
 
 **[v0.4.0](Release.md#v0-4-0) 新增**　[第 4.1 节 · 罚权与输入可行性](#penalty) · [第 4.2 节引言与第 4.2.1 节 · 输入冲突、共同控制与后继可行性](#first-order) · [第 4.2.2 节一般理论 · 高阶约束与实际轨迹安全](#high-order) · [例 4.4 · 保守下界与速度上界](#acc-example44) · [第 4.3 节 · 区间 QP](#acc-case) · [经典候选与实际导数](#classical-candidate) · [共同输入与整段可行性](#realized-input) · [候选函数的域与延拓](#candidate-domain) · [变号与可行下界](#lower-bound) · [核验实际保持段](#certified-hold) · [切换前的条件与终点可行性](#hold-endpoint) · [式 (4.27) 直接残差](#direct-residual) · [受限 CBF 证书与边界反证](#acc-certificate) · [有限前缀误差与目标触达](#optimal-target)
 
@@ -10,7 +10,7 @@
 
 ## 目前可以使用哪些成果
 
-以 `0a3598e` 为整改基线的开发版已完成[第 5 章的 4/4 项](Chapter5Coverage.md#composite)及审查整改 [P1-01](Chapter5Remediation.md#p1-01)、[P1-02](Chapter5Remediation.md#p1-02)、[P1-03](Chapter5Remediation.md#p1-03)、[P1-04](Chapter5Remediation.md#p1-04)、[P2-01](Chapter5Remediation.md#p2-01)、[P2-02](Chapter5Remediation.md#p2-02)、[P2-03](Chapter5Remediation.md#p2-03)、[P2-04](Chapter5Remediation.md#p2-04)、[P2-05](Chapter5Remediation.md#p2-05)、[P2-06](Chapter5Remediation.md#p2-06)。[总入口](../ILeanSafeAutonomyCBF.lean)直接导入 67 个模块，覆盖 [147 个专题模块](Architecture.md#modules)和 [827 条公开定理与引理](TheoremIndex.md)。[编号反例](Assumptions.md)共 111 项。
+以 `6d7a04e` 为整改基线的开发版已完成[第 5 章的 4/4 项](Chapter5Coverage.md#composite)及审查整改 [P1-01](Chapter5Remediation.md#p1-01)、[P1-02](Chapter5Remediation.md#p1-02)、[P1-03](Chapter5Remediation.md#p1-03)、[P1-04](Chapter5Remediation.md#p1-04)、[P2-01](Chapter5Remediation.md#p2-01)、[P2-02](Chapter5Remediation.md#p2-02)、[P2-03](Chapter5Remediation.md#p2-03)、[P2-04](Chapter5Remediation.md#p2-04)、[P2-05](Chapter5Remediation.md#p2-05)、[P2-06](Chapter5Remediation.md#p2-06)、[P2-07](Chapter5Remediation.md#p2-07)、[P2-08](Chapter5Remediation.md#p2-08)、[P2-09](Chapter5Remediation.md#p2-09)、[P2-10](Chapter5Remediation.md#p2-10)。[总入口](../ILeanSafeAutonomyCBF.lean)直接导入 72 个模块，覆盖 [153 个专题模块](Architecture.md#modules)和 [874 条公开定理与引理](TheoremIndex.md)。[编号反例](Assumptions.md)共 115 项。
 
 `v0.4.0` 含 116 个专题模块、579 条公开定理与引理、81 个编号反例。[发布版总入口](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/blob/v0.4.0/ILeanSafeAutonomyCBF.lean)直接导入 51 个模块，其余专题通过公开依赖导出。独立项目可按[版本对照](#public-dependency)固定正式标签，也可在[本地路径下游](#downstream-examples)联调。
 
@@ -2288,6 +2288,147 @@ lake build Tests.RobotRows Tests.RowBridge Tests.Counterexamples.JointHorizon
 2. [双圆盘机器人](../Tests/RobotRows.lean#L26)用两条平方距离约束与 $0\le v\le2$ 的上下界共四行。原有 `good` 和 `bad` 均物理可行。对 `bad` 的[制动轨迹](../Tests/RobotRows.lean#L77)，在任意 $a\ge0$ 同时平移状态和输入，验证新的完整六秒闭段。此处只比较物理约束。没有把到达目标、60 拍最优控制或 HOCBF 求导作为重启条件。
 
 若程序把“继续执行剩余部分”当作“完成一次新规划”，可用[反例 111](Assumptions.md#joint-111)检验这一差别。
+
+<a id="feedback-rounds"></a>
+
+### 图 5.5 · 从实际运行提取训练证据，再核查目标域
+
+从 [`Learning.FeedbackGuarantee`](../ILeanSafeAutonomyCBF/Learning/FeedbackGuarantee.lean) 开始检查训练。`Run models data 1` 表示两轮、下标 1 首次停止。`fit_at` 只接受严格早于停止下标的轮次，返回模型所用的训练观测。需要推广到新状态时，可另用 [`Learning.AugmentedMargin`](../ILeanSafeAutonomyCBF/Learning/AugmentedMargin.lean) 核验中心证书。两个接口均由总入口公开。
+
+```lean
+import ILeanSafeAutonomyCBF
+
+open SafeAutonomyCBF.Learning SafeAutonomyCBF.Learning.Feedback
+
+example {I X M : Type*} {P : Protocol I X M} {models : ℕ → Option M}
+    {data : ℕ → Batch I X} (h : P.Run models data 1) :
+    ∃ train test C, (data 0).Split train test ∧ P.unbiased (data 0) train test ∧
+      P.fit ((data 0).observations train) C ∧ models 1 = some C :=
+  h.fit_at Nat.zero_lt_one
+
+example {P E U J : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup U] [NormedSpace ℝ U]
+    {O : Online P E U J} {θ : P} {C : StateClassifier E J}
+    {t ρ : ℝ} {s x : E} {u : U} (hm : O.AugmentedMargin θ C t s ρ u)
+    (hx : x ∈ Metric.closedBall s ρ) :
+    (O.augmented θ C (t, x)).IsFeasible :=
+  hm.feasible hx
+```
+
+| 手中的证据 | 可调用的结果 | 还需要确认的条件 |
+| --- | --- | --- |
+| 两轮记录或一条运行 | [`run_one_iff`](TheoremIndex.md#learn-232)、[`Run.unique_index`](TheoremIndex.md#learn-233)、[`Run.fit_at`](TheoremIndex.md#learn-234) | 同一协议、同一模型和批次序列。拟合只读取训练子集。 |
+| 单步反馈记录 | [`stops_one_iff`](TheoremIndex.md#learn-237)、[`feasible_of_stopped_pool`](TheoremIndex.md#learn-238) | 标签与本轮 QP 对应，保留数 $N>0$ 且 $\varepsilon N\le1$。要应用到目标域，另证每一点均被接纳且命中。 |
+| 有限个代表点 | [`augmented_of_cover`](TheoremIndex.md#learn-240) | 各球内所有硬行使用同一个中心输入。逐行给出 Lipschitz 常数与足够余量，再证球覆盖目标。不同中心可换输入。 |
+| 一族趋近目标的已证成功点 | [`augmented_of_dense`](TheoremIndex.md#learn-242) | 同一模型、参数、时刻，输入集紧，硬行联合连续，成功集闭包包含目标。 |
+
+**独立项目复验。** 从仓库根目录执行 `lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.FeedbackRounds`。此模块只从总入口获取主库接口，使用下游自己的漂移系统。按编号模 3 确定留出项，核对[训练与留出准确率](../integration/Downstream/IntegralDemo/FeedbackRounds.lean#L147)、[首停](../integration/Downstream/IntegralDemo/FeedbackRounds.lean#L185)、[保留点保证](../integration/Downstream/IntegralDemo/FeedbackRounds.lean#L197)、[未见点](../integration/Downstream/IntegralDemo/FeedbackRounds.lean#L208)及[由运行强制确定的替换模型](../integration/Downstream/IntegralDemo/FeedbackRounds.lean#L224)。
+
+**部署时检查哪个量。** [反例 112](Assumptions.md#feedback-112)中 $H(3/2)>0$，却不存在共同输入。要判断未见点 $5/2$，可复用[有限覆盖正例](../Tests/AugmentedMargin.lean#L47)中的中心 3、半径 1 与输入 1。该证据支持 $[2,4]$ 内的点问题，不能延伸到 $3/2$。需要沿执行保持时，另查[闭段执行条件](Chapter5Coverage.md#augmented-hold)。
+
+<a id="translated-replay"></a>
+
+### 同类障碍换位置后，怎样复用增广控制器
+
+先构造 [`Online.Translation`](../ILeanSafeAutonomyCBF/Learning/Generalization.lean#L104) 的证据 `h`。若本轮模型为空，可直接使用 `h.feedback_none`。若带有学习模型，再比较原始 QP 可行输入上的学习行合取，取得 `ha`。以下两段调用都可以从总入口编译。
+
+```lean
+import ILeanSafeAutonomyCBF
+
+open SafeAutonomyCBF.Learning
+
+variable {P E U J : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [NormedAddCommGroup U] [NormedSpace ℝ U]
+  {O O' : Online P E U J} {θ : P} {d : E}
+  {C C' : StateClassifier E J}
+
+example (h : O.Translation O' θ d)
+    (ha : ∀ t x, O.RowsAgreeAt O' θ d C C' t x)
+    (t : ℝ) (x : E) (z : U × ℝ) :
+    (O'.augmented θ C' (t, x + d)).IsOptimal z ↔
+      (O.augmented θ C (t, x)).IsOptimal z :=
+  (h.feedback_some ha).isOptimal_iff t x z
+
+example (h : O.Translation O' θ d)
+    (ha : ∀ t x, O.RowsAgreeAt O' θ d C C' t x)
+    (n : ℕ) (x : E) (ℓ : ℤ) (q : ℕ) :
+    O'.feedbackLabel θ n (some C') (x + d) ℓ q ↔
+      O.feedbackLabel θ n (some C) x ℓ q :=
+  (h.feedback_some ha).feedbackLabel_iff n x ℓ q
+```
+
+令 `g := h.feedback_some ha`。定理方向统一为目标侧与源侧等价，`.mpr` 把源证据送到目标，`.mp` 从目标恢复源证据。
+
+| 目标 | 推荐调用 | 需要注意 |
+| --- | --- | --- |
+| 只迁移可行性或最小值取到性 | `g.isFeasible_iff t x`、`g.hasOptimum_iff t x` | 若只掌握两侧都有解，不能推出逐决策的 `ha`。见[反例 113](Assumptions.md#translated-113)。 |
+| 迁移一条完整轨迹 | `g.window_iff x r n` | 给出源端 `Window`，目标试验为 `r.translate d`，输入和松弛均保留。 |
+| 迁移带选解规则的标签 | `g.replayLabel_iff`、`g.useInput_iff` | 若已知某条实际前缀，可用 `g.follows_useInput_iff` 只核查访问过的采样点。 |
+| 迁移筛选记录与批次 | `g.checked_iff`、`g.recorded_iff` | 两侧初筛也须等价。保留原始抽样和退样，不能只平移正样本。 |
+
+**正反测试。** [平移正例](../Tests/TranslatedReplay.lean#L71)从学习行算出输入对应，再迁移实际最优保持段。[条件边界](../Tests/TranslationChecks.lean#L62)表明原始约束已排除的输入无需再逐项比较。[选解测试](../Tests/TranslationChecks.lean#L104)展示同一个最优集合如何产生不同结果。
+
+**独立下游。** 在仓库根目录执行 `lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.TranslatedReplay`。下游从总入口获取主库声明，对自己的标量漂移系统构造[两类平移证书](../integration/Downstream/IntegralDemo/TranslatedReplay.lean#L78)。当 $d=5$、深度为 60 时，目标位置 6 的原 QP 与位置 7 的增广 QP 都在第二次调用首次失败，位置 8 的原问题有[连续 60 次成功的标签](../integration/Downstream/IntegralDemo/TranslatedReplay.lean#L180)。[确定性选择器](../integration/Downstream/IntegralDemo/TranslatedReplay.lean#L146)也在对应状态选择相同输入。
+
+从 [P2-07](#feedback-rounds) 的两批记录重做训练时，还要核查拟合。按编号划分不依赖位置，训练点从 0、2 变为 $d,2+d$，故分隔点为 $1+d$。[下游证明](../integration/Downstream/IntegralDemo/TranslatedReplay.lean#L214)先平移含退样的记录，再证明该学习器能拟合新模型，最后验证仍于下标 1 首次停止。其他训练器要单独给出替换模型的证据。详见[推导与范围](Chapter5Coverage.md#translated-replay)。
+
+<a id="opposed-rows"></a>
+
+## 两条硬约束的转向系数相反时，如何判断共同可行性？
+
+先把两行归一为 $M+n(a+A)\pm k\omega\ge0$，输入顺序为转向、加速度。对称盒为 $|\omega|\le W$、$|a|\le A$，$n\le0$，$k\ge0$。取 $M$ 时要代入 $(0,-A)$。在[反例 114](Assumptions.md#pair-114)中，这一步包含曲率项。对一般两行若加速度系数或常数项不同，应使用 `jointInputs` 逐行求交。
+
+```lean
+import ILeanSafeAutonomyCBF
+
+open SafeAutonomyCBF
+
+example {M n k W A : ℝ} (hW : 0 ≤ W) (hA : 0 ≤ A) (hn : n ≤ 0) (hk : 0 ≤ k) :
+    (IsIndividuallyFeasible (OpposedRows.box W A) (OpposedRows.rows M n k A) ∧
+      ¬ IsJointlyFeasible (OpposedRows.box W A) (OpposedRows.rows M n k A)) ↔
+      M ∈ Set.Ico (-(k * W)) 0 :=
+  OpposedRows.conflict_iff hW hA hn hk
+```
+
+[CON-041](TheoremIndex.md#con-041) 左闭右开。$M=-kW<0$ 时分别可行，$M=0$ 时联合可行。$kW=0$ 时区间为空。需要检查指定控制时，用 [`mem_joint_iff`](TheoremIndex.md#con-035)。需判断改变加速度界的影响时，用 [`brake_bound_iff`](TheoremIndex.md#con-043) 并保留原残差中的 $A$，单独传入新界 $B$。
+
+**独立下游。** [IntegralDemo.OpposedRows](../integration/Downstream/IntegralDemo/OpposedRows.lean#L27) 仅从公共库引入项目接口。取 $\dot x=(\omega,4+a)$、$|\omega|\le1$、$|a|\le3$，两条一阶障碍为 $2+s-2x_2\pm1.5x_1$。在 $(0,h)$ 处用单位增益，[直接计算 CBF 残差](../integration/Downstream/IntegralDemo/OpposedRows.lean#L43)得到 $M=s-2h,\ n=-2,\ k=1.5$。
+
+- $s=0$ 时，[冲突区间](../integration/Downstream/IntegralDemo/OpposedRows.lean#L96)恰为 $0<h\le3/4$。整个区间两个障碍值都严格为正。$h=3/4$ 检验单行临界输入，$h=-1/2$ 检验共同可行的非零转向。
+- [含松弛的 QP](../integration/Downstream/IntegralDemo/OpposedRows.lean#L122) 可行当且仅当 $s\ge2h$。固定 $s=0,\ h=1/2$，改变加速度界需要 $B\ge7/2$。
+- $s=h=0$ 时，[唯一共同输入](../integration/Downstream/IntegralDemo/OpposedRows.lean#L171)为 $(0,-3)$。可行决策要求松弛量至少为 3，[代价最小](../integration/Downstream/IntegralDemo/OpposedRows.lean#L192)时恰取 3。硬约束冲突时无法靠增加这个松弛量解决。
+
+<a id="braking-loss"></a>
+
+## 两个回放都成功时，怎样量化行驶距离损失？
+
+[`SampledData.BrakingLoss`](../ILeanSafeAutonomyCBF/SampledData/BrakingLoss.lean) 适用于纵向匀速参考和分段恒定制动的比较。先用正步长 $h$、非负制动量 $b_i=-a_i$ 和样本 $x_i,v_i$ 构造 `Run h x v b`。其位置递推包含 $-h^2 b_i/2$，不能只用前向欧拉位置更新。允许任意有限前缀的比较，定义要求递推序列在自然数上给出。若只关心有限窗口，可在此后把制动量延拓为零，按同一递推延拓样本。
+
+```lean
+import ILeanSafeAutonomyCBF
+
+open SafeAutonomyCBF.BrakingLoss
+
+example {h : ℝ} {x v b : ℕ → ℝ} (r : Run h x v b) (n : ℕ) :
+    x n = x 0 + (n : ℝ) * h * v 0 ↔ energy h b n = 0 :=
+  (r.distance_iff n).trans (r.energy_iff n).symm
+
+example {h c : ℝ} {x v b : ℕ → ℝ} (r : Run h x v b)
+    (hb : ∀ i, b i ≤ c) (n : ℕ) :
+    x 0 + (n : ℝ) * h * v 0 - ((n : ℝ) * h) ^ 2 * c / 2 ≤ x n :=
+  r.distance_lower hb n
+```
+
+[位移损失公式](TheoremIndex.md#sd-046)把每次制动的影响分为当段损失与后续速度下降造成的损失。等位条件与零能量条件可直接组合。若目标是约束损失预算，使用 [`distance_lower`](TheoremIndex.md#sd-052)。只有非负速度下，沿固定方向的位移才等于行程。上述接口不自动提供实际控制系统的最优性、ODE 或避障证明。
+
+**独立下游验证。** [两段制动算例](../integration/Downstream/IntegralDemo/BrakingLoss.lean#L43)从位置 0、速度 2 开始，步长 0.5 秒，依次施加制动量 $p,q\ge0$。样本来自每段精确的常加速度解，$p+q\le4$ 时无倒退。[末速与能量](../integration/Downstream/IntegralDemo/BrakingLoss.lean#L102)只依赖两次制动的和、平方和，位移损失则是 $(3p+q)/8$。[交换时机](../integration/Downstream/IntegralDemo/BrakingLoss.lean#L138)后，较大的制动量若在前，损失严格较大。
+
+| 制动量序列 | 末速 | 加速度平方加权和 | 一秒行程 |
+| --- | ---: | ---: | ---: |
+| $(1,0)$ | $3/2$ | $1/2$ | $13/8$ |
+| $(0,1)$ | $3/2$ | $1/2$ | $15/8$ |
+
+[脉冲对照](../integration/Downstream/IntegralDemo/BrakingLoss.lean#L147)说明只比较末速与能量会漏掉行程差。机器人模型由[实际控制记录](../Examples/RobotCapWindow.lean#L123)连接同一接口。另见[反例 115](Assumptions.md#cap-115)与[斜率预算](Chapter5Coverage.md#braking-loss)。
 
 <a id="composite"></a>
 
