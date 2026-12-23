@@ -11,6 +11,20 @@
 
 正式项目标签采用 `vX.Y.Z`。工具链使用自己的版本号。例如，`v0.1.0`、`v0.2.0`、`v0.3.0` 均使用 Lean 与 Mathlib `v4.37.0-rc2`。定理历史的 `v0.2.0-dev` 与 `v0.3.0-dev` 标记保留了开发阶段的新增记录。使用已发布的代码时，请引用正式版本标签。
 
+<a id="candidate-v0-5-0"></a>
+
+## v0.5.0 发布准备
+
+**候选版本，尚未正式发布。** [第 5 章最终复审报告](第5章_最终复审与版本发布条件核查_9a9d00c.pdf)以 [`9a9d00c`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/9a9d00c78ce0a5682b7bbe96e141c13878a6cefd) 为基线。初审的 17 项均已关闭。复审的 [7 项 P3 与两项版本准备](Chapter5Remediation.md#final-review)已落实。项目版本升至 `0.5.0`，[版本记录](../CHANGELOG.md)采用候选整理日期。Lean 与 Mathlib 仍为 `v4.37.0-rc2`。
+
+| 检查对象 | 候选范围 |
+| --- | --- |
+| 公开接口 | 相对 `v0.4.0` 的 579 条公开结果新增 304 条，共 883 条。保留 `v0.5.0-dev` 的追加历史与原类型指纹。 |
+| 独立复用 | 第 5 章可[按复审提交引用](LibraryUsage.md#chapter5-snapshot)。仓库内的独立工程按路径依赖构建并重放 36 个模块。已有正式标签 [`v0.4.0`](#v0-4-0) 对应 16 个模块。 |
+| 发布判定 | 合并后以默认分支的完整提交号核实最新 `push` 的两个 CI 任务，并用同一提交运行 [Project release check](../.github/workflows/release-check.yml)。成功结果仅对核验的提交有效。 |
+
+候选提交以合并后预检记录中的完整 SHA 为准。复审快照、PR 验证、离线脚本测试各有独立用途。创建标签、验证标签 CI、按正式标签拉取依赖与发布 GitHub Release 仍需单独执行。
+
 <a id="candidate-v0-4-0"></a>
 <a id="v0-4-0"></a>
 

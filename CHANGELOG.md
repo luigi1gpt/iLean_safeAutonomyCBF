@@ -1,5 +1,20 @@
 # 版本记录
 
+## 未发布
+
+下方日期为候选版本整理日期。正式标签和发布状态以 [GitHub Releases](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/releases) 为准。
+
+## v0.5.0 · 2026-12-24
+
+第 5 章研究机器学习如何影响控制问题的可行性。相对 `v0.4.0`，主库专题模块从 116 个增至 154 个，公开定理与引理从 579 条增至 883 条，编号反例从 81 个增至 117 个。保留原有编号及其历史，新增 304 条记录沿用 `v0.5.0-dev` 标记。Lean 与 Mathlib 继续固定为 `v4.37.0-rc2`。
+
+- [第 5.1 节](docs/Chapter5Coverage.md#online)形式化在线求解、首次激活评分和离线参数搜索。证明从已验起点出发、逐轮复验候选的[算法 1 严格版本](docs/Chapter5Coverage.md#search-priority)保持可行且评分不增。另验证网格评分跳跃和零割线下仍可改进的反例。
+- [第 5.2.1–5.2.3 节](docs/Chapter5Coverage.md#state-labels)形式化定义 5.1–5.2。在分类精确的前提下，补齐高阶初值、正则性与逐时共同输入条件，证明[定理 5.1 的条件版](docs/Chapter5Coverage.md#theorem51)。分别核验给定解上的可行性保持、全局解存在和固定时域重启。
+- [式 (5.22) 与第 5.2.4–5.2.5 节](docs/Chapter5Coverage.md#augmented)给出增广 QP 的共同输入判据、有限步递归可行性与采样间安全的充分条件。证明[按调用和按样本计算的失败率之间的界](docs/Chapter5Coverage.md#stopping-rate)，用两轮反馈训练检验首次停止与泛化，并给出最优回放随平移迁移的条件。
+- [第 5.2.6 节](docs/Chapter5Coverage.md#composite)给出[双圆盘反例](docs/Assumptions.md#pair-114)。两盘各自的 QP 有最优解，联合 QP 无解，同一起点仍可安全制动并停车至第六秒。[反例 115](docs/Assumptions.md#cap-115)比较两个完整的 60 步最优回放。在指定初态和构造的学习约束下，两者全程安全，增广控制的行程减少超过 48%。
+- [最终复审报告](docs/第5章_最终复审与版本发布条件核查_9a9d00c.pdf)核对 17 项初审整改、反例 82–117 和工程验收。[复审修订](docs/Chapter5Remediation.md#final-review)澄清定理假设、反馈训练和算例边界，区分 PDF 与文本文件的差异检查。[章节清单](docs/TheoremChapters.tsv)为来源与回链同时缺失的检测提供独立编号依据。
+- [独立下游](integration/Downstream/lakefile.toml)通过本地路径引用主库，新增 20 个模块，共 36 个模块。示例涵盖[二阶重启](integration/Downstream/IntegralDemo/SecondOrderRestarts.lean)、[增广控制保持](integration/Downstream/IntegralDemo/AugmentedHold.lean)和[最优回放迁移](integration/Downstream/IntegralDemo/TranslatedReplay.lean)。
+
 ## v0.4.0 · 2026-12-19
 
 [GitHub Release](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/releases/tag/v0.4.0) · [发布提交 `2027c3f`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/2027c3f10c8523db4437c9fc71184c00d9484672) · [发布验证记录](docs/Release.md#v0-4-0)

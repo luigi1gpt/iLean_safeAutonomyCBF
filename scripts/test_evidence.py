@@ -43,7 +43,7 @@ class EvidenceTests(unittest.TestCase):
             shutil.copytree(ROOT / directory, cls.root / directory,
                             ignore=shutil.ignore_patterns(".lake", "__pycache__", "*.olean"))
         for file in ("README.md", "CHANGELOG.md", "ILeanSafeAutonomyCBF.lean",
-                     "lean-toolchain", "lakefile.toml", "lake-manifest.json"):
+                     "lean-toolchain", "lakefile.toml", "lake-manifest.json", ".gitattributes"):
             shutil.copyfile(ROOT / file, cls.root / file)
 
     def check(self, expected: int) -> str:
