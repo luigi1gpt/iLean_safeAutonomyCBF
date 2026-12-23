@@ -14,6 +14,7 @@ public import ILeanSafeAutonomyCBF.Feasibility.Comparison
 public import ILeanSafeAutonomyCBF.Feasibility.FiniteHorizon
 public import ILeanSafeAutonomyCBF.Feasibility.LowerBound
 public import ILeanSafeAutonomyCBF.Feasibility.Positive
+public import ILeanSafeAutonomyCBF.Feasibility.RowBridge
 public import ILeanSafeAutonomyCBF.Feasibility.SecondOrder
 public import ILeanSafeAutonomyCBF.HOCBF.AlongSolution
 public import ILeanSafeAutonomyCBF.HOCBF.AuxiliaryBoundedness
@@ -30,7 +31,10 @@ public import ILeanSafeAutonomyCBF.Invariance.Intersection
 public import ILeanSafeAutonomyCBF.Invariance.Nagumo
 public import ILeanSafeAutonomyCBF.Invariance.SafeExistence
 public import ILeanSafeAutonomyCBF.Learning.AugmentedHold
+public import ILeanSafeAutonomyCBF.Learning.ClosedRegion
+public import ILeanSafeAutonomyCBF.Learning.ContinuousLabels
 public import ILeanSafeAutonomyCBF.Learning.Generalization
+public import ILeanSafeAutonomyCBF.Learning.GlobalRestarts
 public import ILeanSafeAutonomyCBF.Learning.PowerChain
 public import ILeanSafeAutonomyCBF.Learning.PowerSmooth
 public import ILeanSafeAutonomyCBF.Learning.Replay

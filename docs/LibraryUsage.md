@@ -1,6 +1,6 @@
 # CBF 理论库的使用方式与最终定位
 
-**开发版**　[第 5.1 节 · 从学习参数到执行验证](#learning) · [公式与适用条件](Chapter5Coverage.md) · [状态标签与定理 5.1](#certified-region) · [反例 82–87](Assumptions.md#fit-82) · [反例 88–91](Assumptions.md#initial-88) · [式 (5.22) 与图 5.5](#augmented) · [反例 92–96](Assumptions.md#augmented-92) · [第 5.2.6 节 · 多步可行性与目标触达](#composite) · [反例 97–101](Assumptions.md#horizon-97) · [回放选择与反例 102](#replay-choice) · [单步判定与反例 103](#regular-depth) · [停止指标与反例 104](#stopping-rate) · [增广保持与反例 105](#augmented-hold) · [首次激活评分与反例 106](#score-derivative) · [算法 1 与反例 107](#search-priority) · [幂增益与反例 108](#power-regularity)。以下学习接口只在开发工作树中提供。已发布版本的统计和依赖配置单独保留。
+**开发版**　[第 5.1 节 · 从学习参数到执行验证](#learning) · [公式与适用条件](Chapter5Coverage.md) · [状态标签与定理 5.1](#certified-region) · [反例 82–87](Assumptions.md#fit-82) · [反例 88–91](Assumptions.md#initial-88) · [式 (5.22) 与图 5.5](#augmented) · [反例 92–96](Assumptions.md#augmented-92) · [第 5.2.6 节 · 多步可行性与目标触达](#composite) · [反例 97–101](Assumptions.md#horizon-97) · [回放选择与反例 102](#replay-choice) · [单步判定与反例 103](#regular-depth) · [停止指标与反例 104](#stopping-rate) · [增广保持与反例 105](#augmented-hold) · [首次激活评分与反例 106](#score-derivative) · [算法 1 与反例 107](#search-priority) · [幂增益与反例 108](#power-regularity) · [全局解、二阶重启与反例 109](#global-restarts) · [连续分类与反例 110](#continuous-labels) · [多行物理计划与反例 111](#joint-restarts)。以下学习接口只在开发工作树中提供。已发布版本的统计和依赖配置单独保留。
 
 **[v0.4.0](Release.md#v0-4-0) 新增**　[第 4.1 节 · 罚权与输入可行性](#penalty) · [第 4.2 节引言与第 4.2.1 节 · 输入冲突、共同控制与后继可行性](#first-order) · [第 4.2.2 节一般理论 · 高阶约束与实际轨迹安全](#high-order) · [例 4.4 · 保守下界与速度上界](#acc-example44) · [第 4.3 节 · 区间 QP](#acc-case) · [经典候选与实际导数](#classical-candidate) · [共同输入与整段可行性](#realized-input) · [候选函数的域与延拓](#candidate-domain) · [变号与可行下界](#lower-bound) · [核验实际保持段](#certified-hold) · [切换前的条件与终点可行性](#hold-endpoint) · [式 (4.27) 直接残差](#direct-residual) · [受限 CBF 证书与边界反证](#acc-certificate) · [有限前缀误差与目标触达](#optimal-target)
 
@@ -10,7 +10,7 @@
 
 ## 目前可以使用哪些成果
 
-以 `e739762` 为整改基线的开发版已完成[第 5 章的 4/4 项](Chapter5Coverage.md#composite)及审查整改 [P1-01](Chapter5Remediation.md#p1-01)、[P1-02](Chapter5Remediation.md#p1-02)、[P1-03](Chapter5Remediation.md#p1-03)、[P1-04](Chapter5Remediation.md#p1-04)、[P2-01](Chapter5Remediation.md#p2-01)、[P2-02](Chapter5Remediation.md#p2-02)、[P2-03](Chapter5Remediation.md#p2-03)。[总入口](../ILeanSafeAutonomyCBF.lean)直接导入 63 个模块，覆盖 [140 个专题模块](Architecture.md#modules)和 [795 条公开定理与引理](TheoremIndex.md)。[编号反例](Assumptions.md)共 108 项。
+以 `0a3598e` 为整改基线的开发版已完成[第 5 章的 4/4 项](Chapter5Coverage.md#composite)及审查整改 [P1-01](Chapter5Remediation.md#p1-01)、[P1-02](Chapter5Remediation.md#p1-02)、[P1-03](Chapter5Remediation.md#p1-03)、[P1-04](Chapter5Remediation.md#p1-04)、[P2-01](Chapter5Remediation.md#p2-01)、[P2-02](Chapter5Remediation.md#p2-02)、[P2-03](Chapter5Remediation.md#p2-03)、[P2-04](Chapter5Remediation.md#p2-04)、[P2-05](Chapter5Remediation.md#p2-05)、[P2-06](Chapter5Remediation.md#p2-06)。[总入口](../ILeanSafeAutonomyCBF.lean)直接导入 67 个模块，覆盖 [147 个专题模块](Architecture.md#modules)和 [827 条公开定理与引理](TheoremIndex.md)。[编号反例](Assumptions.md)共 111 项。
 
 `v0.4.0` 含 116 个专题模块、579 条公开定理与引理、81 个编号反例。[发布版总入口](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/blob/v0.4.0/ILeanSafeAutonomyCBF.lean)直接导入 51 个模块，其余专题通过公开依赖导出。独立项目可按[版本对照](#public-dependency)固定正式标签，也可在[本地路径下游](#downstream-examples)联调。
 
@@ -2151,6 +2151,143 @@ exact ⟨out, ho.feedbackLabel, fun z hz ↦ hu z (Online.replayLabel_any_iff.mp
 在[三项联合调用](../integration/Downstream/IntegralDemo/PowerRegularity.lean#L42)中，正增益 $p$ 的首次扰动落到 0，下一轮扰动到 $2p$，严格搜索最终返回 $(p,0)$。评分关于参数的导数由真实局部实现推出。物理输出关于时间的导数由返回增益的正则性和实际最优保持推出。两者均为零，证明所用的自变量与假设各不相同。
 
 碰到奇异点时，先查[反例 108](Assumptions.md#power-108)。[机器人算例](../Tests/RobotPower.lean#L220)提供另一种边界，试验本身通过保持段求解与安全检查，但不满足 `Online.offline` 所要求的统一参数筛选。
+
+<a id="global-restarts"></a>
+
+### 从定理 5.1 取得可重启的二阶全局轨迹
+
+独立下游的[模型](../integration/Downstream/IntegralDemo/PositivePlant.lean)仅从 `ILeanSafeAutonomyCBF` 总入口取得主库声明。[调用文件](../integration/Downstream/IntegralDemo/SecondOrderRestarts.lean)另行定义物理 OCP。要核对该实例，可在仓库根目录执行
+
+```sh
+lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.SecondOrderRestarts
+```
+
+先固定 $T>0$。对任意初态 $(q,v)$，用初值约束和一条显式零输入轨迹证明 `feasible_iff`。以 $H=q$ 分类，得到 `exact_region`。由 $\psi_1=e^v$ 证明 `higher`，由 $e^v(1+u)>0$ 证明 `joint`。二者都没有使用下一次计划的可行性。下游由此直接调用 LEARN-067，核心代码如下。
+
+```lean
+theorem invariant :
+    IsFeasibilityForwardInvariant (S.closedLoop k) (problem T hT).feasibleStarts :=
+  regular.forwardInvariant_of_exact (exact_region T hT) (fun z _ ↦ higher z)
+    (fun x _ _ t _ ↦ joint t (x t))
+```
+
+接着依据所需的返回值选用接口。
+
+| 已有条件 | 调用 | 可取出的事实 |
+| --- | --- | --- |
+| 给定全局解以及 $q(0)\ge0$ | [`restarts`](../integration/Downstream/IntegralDemo/SecondOrderRestarts.lean#L65) 使用 `OCP.feasibilityForwardInvariant_iff` | 对任意 $t\ge0$ 取得新的状态轨迹和输入。计划时长固定为原 $T$。 |
+| 要按已知闭式解检查 | [`along_path`](../integration/Downstream/IntegralDemo/SecondOrderRestarts.lean#L73) | 在同一条显式解上取出两层初值和每次重启计划。 |
+| 从任意可行起点开始，已知全局解存在 | [`run`](../integration/Downstream/IntegralDemo/SecondOrderRestarts.lean#L83) 使用 [LEARN-218](TheoremIndex.md#learn-218) | 解、初态等式、各时刻的两层不等式和重启见证。这里用 `complete.onSet`，实际只需域内有解。 |
+| 只有从各核心状态出发的统一正时长解段，段上满足学习行 | [`run_from_segments`](../integration/Downstream/IntegralDemo/SecondOrderRestarts.lean#L114) 使用 [LEARN-219](TheoremIndex.md#learn-219) | 从闭段构造一条全局解。每个时刻保留整个高阶核心、共同输入和同长度的物理计划。 |
+
+两条存在性证明共用[显式公式在指定时间集上的求导结果](../integration/Downstream/IntegralDemo/PositivePlant.lean#L163)。直接路线取时间集为整个非负半轴。拼接路线分别在 $[0,T]$ 上验证物理计划、在 $[0,\delta]$ 上验证局部动力学，再[平移到任意起始时刻](../integration/Downstream/IntegralDemo/SecondOrderRestarts.lean#L104)。后一条路线不调用模型的全局解存在定理。
+
+例如在下游作用域内，已知 `hz : 0 ≤ z.1` 和 `ht : 0 ≤ t`，可以分两步拆出见证。
+
+```lean
+obtain ⟨x, hx, h0, hall⟩ := run T hT z hz
+obtain ⟨hq, hψ, y, u, hplan⟩ := hall t ht
+```
+
+`x` 在取时刻之前选定。`y`、`u` 和 `hplan` 则属于从 `x t` 重新开始的计划。若只需给定起点集上的存在判据，可直接使用 [FEAS-120](TheoremIndex.md#feas-120) 或 [FEAS-121](TheoremIndex.md#feas-121)。[反例 109](Assumptions.md#escape-109)说明只给出 `invariant` 时为何还不能提取 `x`。
+
+<a id="continuous-labels"></a>
+
+### 如何判断精确标签能否由连续分数实现
+
+先固定要比较的状态集合 $\Omega$。`FitsStates z H F Ω` 表示对每个 $x\in\Omega$，$H(z(x))\ge0$ 当且仅当 $F(x)$ 成立。零分也接受。若使用恒等特征，可以从闭性构造连续分数，也能从给定的精确分数推出相对闭性。
+
+```lean
+import ILeanSafeAutonomyCBF
+
+open Set SafeAutonomyCBF.Learning
+
+example {D : Set ℝ} (hD : IsClosed D) :
+    ∃ H : ℝ → ℝ, Continuous H ∧ FitsStates id H (· ∈ D) univ :=
+  exists_continuous_fitsStates_id_iff.mpr hD
+
+example {D Ω : Set ℝ} {H : ℝ → ℝ} (hc : Continuous H)
+    (h : FitsStates id H (· ∈ D) Ω) :
+    IsClosed ((Subtype.val : Ω → ℝ) ⁻¹' D) :=
+  exists_continuous_fitsStates_id_on_iff.mp ⟨H, hc, h⟩
+```
+
+[全域判据](TheoremIndex.md#learn-227)和[受限域判据](TheoremIndex.md#learn-228)都给出定义在整个状态空间上的分数。区别在于需要匹配哪些点。[反例 110](Assumptions.md#half-open-110) 的目标 $[0,1)$ 在 $\Omega=(-\infty,1)$ 上可以直接用 $H(x)=x$。若比较 $x=1$，这个分数会误收该点。只要比较域包含 $[0,1]$，就无法用连续复合分数精确分类。
+
+**独立下游。** 在仓库根目录执行以下命令，可用本地开发版验证[完整示例](../integration/Downstream/IntegralDemo/ContinuousLabels.lean)。
+
+```powershell
+lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.ContinuousLabels
+```
+
+沿用 [P2-04 的二阶物理问题](#global-restarts)。对任意规划时长 $T>0$，可行标签都是 $q\ge0$。固定这一标签，只改变观察方式。
+
+| 特征 | 已验证的结论 |
+|---|---|
+| [完整状态](../integration/Downstream/IntegralDemo/ContinuousLabels.lean#L26) | 从 `Regular` 和 `Exact` 得到物理域闭，再由恒等特征判据构造连续分数。 |
+| [位置 $q$](../integration/Downstream/IntegralDemo/ContinuousLabels.lean#L35) | $H(q)=q$ 即可。任一连续精确分数均有 $H(0)=0$，且[可取 1-Lipschitz 分数](../integration/Downstream/IntegralDemo/ContinuousLabels.lean#L53)。 |
+| [速度 $v$](../integration/Downstream/IntegralDemo/ContinuousLabels.lean#L65) | $(0,0)$ 与 $(-1,0)$ 的特征相同而标签相反。即使允许分数不连续，也无法精确分类。 |
+| [光滑的二维特征](../integration/Downstream/IntegralDemo/ContinuousLabels.lean#L74) | $z(q,v)=((q+1)e^v,q(q+1))$。按 $w_1>0$ 且 $w_2\ge0$ 可精确判定，但不存在特征空间上的连续精确分数。 |
+
+最后一行可用[一般判据](TheoremIndex.md#learn-226)定位问题。对每个 $r>0$，可行点 $(0,\log r)$ 的特征是 $(r,0)$。其极限 $(0,0)$ 恰好是不可行点 $(-1,0)$ 的特征。[下游证明](../integration/Downstream/IntegralDemo/ContinuousLabels.lean#L119)展示了如何用这一极限排除所有连续分数。若下一步需要求 Lie 导数，仍须独立检查可微性、相对阶与可行输入，参见[保守内域检验](Chapter5Coverage.md#continuous-labels)。
+
+<a id="joint-restarts"></a>
+
+### 如何从同一状态重启多行物理计划
+
+将全部物理行写成 `b : J → E → ℝ`。一次重启可以选择一个新的控制函数。该函数和它产生的轨迹必须在整个闭段上同时满足全部物理行。
+
+| 需要解决的问题 | 可用接口 |
+|---|---|
+| 已有轨迹和输入 | [`S.RowsPlan b T z x u`](../ILeanSafeAutonomyCBF/Feasibility/Family.lean#L28) 同时检查 `x 0 = z`、经典解、输入域和全部行。 |
+| 仅要求存在共同计划 | [`S.RowsFeasible b T z`](../ILeanSafeAutonomyCBF/Feasibility/Family.lean#L33) 对同一对 `x,u` 取存在量词。直接调用时传入正时长。 |
+| 要沿用经典 OCP 定理 | 对有限族和 `hb : ∀ j, ContDiff ℝ 1 (b j)`，使用 [`P.withRows b hb`](../ILeanSafeAutonomyCBF/Feasibility/RowBridge.lean#L55)。需保留的旧行也要放入 `b`。 |
+| 只需执行原计划剩余部分 | 对 `hp : S.RowsPlan b T z x u` 和 `ha : a ∈ Set.Icc 0 T`，调用 [`hp.suffix ha`](TheoremIndex.md#feas-124)。其时长为 $T-a$。要从 `x a` 重启完整 $T$，需再证明 `S.RowsFeasible b T (x a)`。 |
+| 轨迹由多段拼接 | [`PiecewiseAdmissible.rowsPlan_iff`](TheoremIndex.md#feas-128) 还要检查各物理行和切换速度。输入可不同，状态左右速度必须一致。 |
+
+**联合调用示例。** 下面的代码只导入总入口。物理行的指标 `J` 和学习分数的指标 `K` 可以不同。假设学习分数精确分类的是联合物理域，并分别给出各层初值、沿解的共同输入以及域内全局解存在性。由 P2-05 得到闭性，由 P2-04 取得实际运行，最后用 P2-06 保留每次重启的同一对见证。
+
+```lean
+import ILeanSafeAutonomyCBF
+
+open SafeAutonomyCBF SafeAutonomyCBF.Learning
+
+variable {E U J K ι : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [NormedAddCommGroup U] [NormedSpace ℝ U] [Fintype J]
+  (P : OCP E U ι) (b : J → E → ℝ) (hb : ∀ j, ContDiff ℝ 1 (b j))
+  {C : StateClassifier E K} {k : ℝ × E → U}
+
+example (hr : C.Regular P.sys) (he : C.Exact (P.withRows b hb).feasibleStarts)
+    (hi : ∀ z ∈ (P.withRows b hb).feasibleStarts, ∀ j i, 0 < i → i < C.order j →
+      0 ≤ P.sys.autonomousPsi (C.H j) (C.gain j) i z)
+    (hu : ∀ y, IsSolution (P.sys.closedLoop k) y →
+      y 0 ∈ (P.withRows b hb).feasibleStarts →
+      ∀ s ≥ 0, k (s, y s) ∈ C.jointInputs P.sys (y s))
+    (hc : IsForwardCompleteOn (P.sys.closedLoop k) (P.withRows b hb).feasibleStarts)
+    {z : E} (hz : P.sys.RowsFeasible b P.T z) :
+    IsClosed (P.withRows b hb).feasibleStarts ∧
+    ∃ x, IsSolution (P.sys.closedLoop k) x ∧ x 0 = z ∧
+      ∀ t ≥ 0, ∃ y u, P.sys.RowsPlan b P.T (x t) y u := by
+  refine ⟨hr.isClosed_of_exact he, ?_⟩
+  obtain ⟨x, hx, h0, hruns⟩ := hr.exists_restarts_of_exact
+    (P := P.withRows b hb) (k := k) he hi hu hc ((P.mem_withRows_iff b hb z).mpr hz)
+  refine ⟨x, hx, h0, ?_⟩
+  intro t ht
+  obtain ⟨_, _, y, u, hp⟩ := hruns t ht
+  exact ⟨y, u, (P.withRows_feasible_iff b hb (x t) y u).mp hp⟩
+```
+
+**可直接构建的正例。** 在仓库根目录执行
+
+```powershell
+lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.RowRestarts
+lake build Tests.RobotRows Tests.RowBridge Tests.Counterexamples.JointHorizon
+```
+
+1. [独立下游二阶系统](../integration/Downstream/IntegralDemo/RowRestarts.lean#L61)沿用 $\dot q=e^v-q,\ \dot v=u$。对任意 $T>0$，增加 $v\ge0$ 后，联合域恰为非负象限。[连续精确分数存在](../integration/Downstream/IntegralDemo/RowRestarts.lean#L66)，但编码输出的梯度在象限内为零。对零反馈先用原有重启结论保持位置非负，再用速度恒定保持第二行。[最终调用](../integration/Downstream/IntegralDemo/RowRestarts.lean#L109)从每个象限内初态提取一条全局轨迹，并在每一时刻取得共同计划和对应的经典 OCP 证据。
+2. [双圆盘机器人](../Tests/RobotRows.lean#L26)用两条平方距离约束与 $0\le v\le2$ 的上下界共四行。原有 `good` 和 `bad` 均物理可行。对 `bad` 的[制动轨迹](../Tests/RobotRows.lean#L77)，在任意 $a\ge0$ 同时平移状态和输入，验证新的完整六秒闭段。此处只比较物理约束。没有把到达目标、60 拍最优控制或 HOCBF 求导作为重启条件。
+
+若程序把“继续执行剩余部分”当作“完成一次新规划”，可用[反例 111](Assumptions.md#joint-111)检验这一差别。
 
 <a id="composite"></a>
 

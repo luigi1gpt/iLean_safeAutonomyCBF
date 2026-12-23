@@ -1,6 +1,6 @@
 # 第 5 章逐式核查 · 参数学习与状态可行性
 
-[第 5 章审查整改](Chapter5Remediation.md) · [P1-01 回放与选解](#replay-choice) · [反例 102](Assumptions.md#choice-102) · [P1-02 单步可靠性](#regular-depth) · [反例 103](Assumptions.md#depth-103) · [P1-03 停止与失败率](#stopping-rate) · [反例 104](Assumptions.md#rate-104) · [P1-04 增广最优保持](#augmented-hold) · [反例 105](Assumptions.md#hold-105) · [P2-01 首触评分](#score-derivative) · [反例 106](Assumptions.md#score-106) · [P2-02 算法 1](#search-priority) · [反例 107](Assumptions.md#priority-107) · [P2-03 逐层正则性](#power-regularity) · [反例 108](Assumptions.md#power-108)
+[第 5 章审查整改](Chapter5Remediation.md) · [P1-01 回放与选解](#replay-choice) · [反例 102](Assumptions.md#choice-102) · [P1-02 单步可靠性](#regular-depth) · [反例 103](Assumptions.md#depth-103) · [P1-03 停止与失败率](#stopping-rate) · [反例 104](Assumptions.md#rate-104) · [P1-04 增广最优保持](#augmented-hold) · [反例 105](Assumptions.md#hold-105) · [P2-01 首触评分](#score-derivative) · [反例 106](Assumptions.md#score-106) · [P2-02 算法 1](#search-priority) · [反例 107](Assumptions.md#priority-107) · [P2-03 逐层正则性](#power-regularity) · [反例 108](Assumptions.md#power-108) · [P2-04 全局重启](#global-restarts) · [反例 109](Assumptions.md#escape-109) · [P2-05 连续分类](#continuous-labels) · [反例 110](Assumptions.md#half-open-110) · [P2-06 多行计划](#joint-restarts) · [反例 111](Assumptions.md#joint-111)
 
 [路线 9a](BookMap.md#step-9a) · [反例 82–87](Assumptions.md#fit-82) · [调用方法](LibraryUsage.md#learning) · [定理索引](TheoremIndex.md#learn-001)
 
@@ -22,7 +22,7 @@
 
 | 原书位置 | Lean 证据与验证范围 |
 | --- | --- |
-| (5.1)，印刷 53 / PDF 69 | [闭时域安全](../ILeanSafeAutonomyCBF/Learning/Online.lean#L135)对每个时刻及每个障碍要求非负。同类型复用参数，每个障碍保留自己的输出和行。 |
+| (5.1)，印刷 53 / PDF 69 | [闭时域安全](../ILeanSafeAutonomyCBF/Learning/Online.lean#L135)对每个时刻及每个障碍要求非负。同类型复用参数，每个障碍保留自己的输出和行。另见[多行物理可行域及重启](#joint-restarts)。 |
 | (5.3)，55–56 / 71–72 | [在线问题](../ILeanSafeAutonomyCBF/Learning/Online.lean#L108)共用一个输入和一个 CLF 松弛量，代价为径向控制代价加松弛平方罚。有限障碍、有限输入盒及二次目标时有 QP 表示。紧输入集、连续代价时，存在共同输入即可取得最小值。 |
 | (5.4)，56 / 72 | [幂增益](../ILeanSafeAutonomyCBF/Learning/Online.lean#L27)取正系数和至少为 1 的实指数。非负层按原式，负层采用奇延拓。已证有界正半区间 K 类性质及右导数。[沿解逐层检查](#power-regularity)给出剩余求导次数与幂次之间的条件。 |
 | 算法 1 第 2–3 步，60 / 76 | [高阶初值筛选](../ILeanSafeAutonomyCBF/Learning/Online.lean#L114)检查每个障碍第 0 至 m−1 层。[完整执行](../ILeanSafeAutonomyCBF/Learning/Online.lean#L124)固定初态，每个采样点求最优解，各段按同一状态函数和实际保持命令解 ODE。末端不额外求解。 |
@@ -193,9 +193,12 @@ $$
 | 可以推出的结论 | 需要的证据 |
 | --- | --- |
 | [闭区间上保持全部层](../ILeanSafeAutonomyCBF/Learning/CertifiedRegion.lean#L136) | 指定区间解从 $B$ 出发，同一控制在区间内逐时满足式 (5.21)。逐项使用递推输入集等式与第 3 章区间定理。仅在采样点检查不能调用。 |
-| [给定解全程可行](../ILeanSafeAutonomyCBF/Learning/CertifiedRegion.lean#L159) | 从 $B$ 出发，逐时共同控制及 $B\subseteq A\subseteq D$。不要求零假阴性。此时也可直接[取得 OCP 重启见证](../ILeanSafeAutonomyCBF/Learning/CertifiedRegion.lean#L210)。 |
-| [所有可行初态都保持可行](../ILeanSafeAutonomyCBF/Learning/CertifiedRegion.lean#L182) | $A=D$，每个可行起点满足其余各层初值，每条相应解上共同控制始终合格。也可直接验证 $D=B$，或对同一闭环用多个不变子集覆盖 $D$。 |
-| [一阶情形](../ILeanSafeAutonomyCBF/Learning/CertifiedRegion.lean#L198) | 各阶为 1 时 $A=B$，全域精确及逐时选控即可恢复初始分数判据。仍需正则性证书。 |
+| [给定解全程可行](../ILeanSafeAutonomyCBF/Learning/CertifiedRegion.lean#L159) | 从 $B$ 出发，逐时共同控制及 $B\subseteq A\subseteq D$。不要求零假阴性。此时也可直接[取得 OCP 重启见证](../ILeanSafeAutonomyCBF/Learning/CertifiedRegion.lean#L219)。 |
+| [所有可行初态都保持可行](../ILeanSafeAutonomyCBF/Learning/CertifiedRegion.lean#L197) | $A=D$，每个可行起点满足其余各层初值，每条相应解上共同控制始终合格。也可直接验证 $D=B$，或对同一闭环用多个不变子集覆盖 $D$。 |
+| [一阶情形](../ILeanSafeAutonomyCBF/Learning/CertifiedRegion.lean#L207) | 各阶为 1 时 $A=B$，全域精确及逐时选控即可恢复初始分数判据。仍需正则性证书。 |
+| [从指定起点得到一条实际可重启的轨迹](#global-restarts) | 在全称不变性外补上可行域内有解。也可从核心内、逐段满足学习行的等长解段构造一条全局解。 |
+| [精确分数的存在性](#continuous-labels) | 在恒等特征下，全域连续精确分数存在当且仅当目标闭。若只在给定域上比较，使用相对闭性。 |
+| [从一个可行状态取得多行物理计划](#joint-restarts) | 每次从当前状态重新规划原时长。一次计划中所有行共用同一轨迹和输入。 |
 
 证明对已有解使用链式法则，无须对控制器求导。Lipschitz 控制器如满足其余条件也在适用范围内。控制器的存在、每个起点的全局延拓和最优性都不能从集合包含关系推出。完整初值是此证法的充分条件，两项二阶反例还分别证明了模型内的必要性，未主张任意系统都必需这些条件。
 
@@ -733,6 +736,140 @@ $$
 | [LEARN-211](TheoremIndex.md#learn-211) · [LEARN-212](TheoremIndex.md#learn-212) · [LEARN-213](TheoremIndex.md#learn-213) | 沿实际解求导、导数唯一时的等式与保持段应用 |
 | [LEARN-214](TheoremIndex.md#learn-214) · [LEARN-215](TheoremIndex.md#learn-215) · [LEARN-216](TheoremIndex.md#learn-216) | 分类器正阶、零阶排除与式 (5.21) 的实际判据 |
 
+<a id="global-restarts"></a>
+
+## P2-04 · 定义 5.2 的有解条件与定理 5.1 的二阶重启
+
+原书 §5.2.3、印刷第 68 页（PDF 第 84 页）。沿用[定理 5.1 的集合及量词](#theorem51)。固定物理 OCP $P$、时长 $T>0$、反馈 $k$。记 $F$ 为闭环，$D=P.\mathrm{feasibleStarts}$，$B$ 为高阶核心。令 $\mathcal S_F(x)$ 表示 $x$ 是整个 $[0,\infty)$ 上的解。
+
+**从全称保持到实际执行。** [LEARN-067](TheoremIndex.md#learn-067)在正则、联合精确、每个起点高阶初值合格及沿所有对应全局解共同学习行成立时，给出
+
+$$
+\forall x,\quad \mathcal S_F(x)\land x(0)\in D\ \Longrightarrow\
+\forall t\ge0,\ x(t)\in D.
+$$
+
+在这项全称性质下，下列两项等价。
+
+1. 每个 $z\in D$ 都有一条从 $z$ 出发的全局解。这是 [`IsForwardCompleteOn`](../ILeanSafeAutonomyCBF/Dynamics/Continuation.lean#L178) 的完整要求，对后续状态未作限制。
+2. 每个 $z\in D$ 都有一条从 $z$ 出发的全局解 $x$，使 $\forall t\ge0,\ \exists y,u,\ P[x(t)].\mathrm{Feasible}(y,u)$。这里 $P[x(t)]$ 只换初态，计划的局部时钟重新从零计起。外层的 $x$ 必须固定，内层 $y,u$ 允许随 $t$ 变化。
+
+正向把不变性应用于选出的全局解，反向只保留轨迹与初值。见 [FEAS-120](TheoremIndex.md#feas-120) 与 [FEAS-121](TheoremIndex.md#feas-121)。即使 $D$ 非空也不能省略有解条件，见[反例 109](Assumptions.md#escape-109)。[DYN-026](TheoremIndex.md#dyn-026)允许由全空间前向完备提供该条件。其逆不成立。对 $\dot x=-x^2$、$D=[0,\infty)$，用 $x(t)=z/(1+zt)$ 证明[域内有解](../Tests/DomainExistence.lean#L24)，用负值段的倒数导数排除负初态的全局解。[直接提取](../Tests/DomainExistence.lean#L65)只需域内证据。
+
+**两种证明路线。**
+
+| 路线 | 独立给出的证据 | Lean 结论 |
+| --- | --- | --- |
+| 所有解上的学习行 | 证明精确分类与高阶初值，由 [LEARN-217](TheoremIndex.md#learn-217) 得 $B=D$。再分别证明域内有解和全称学习行。 | [LEARN-218](TheoremIndex.md#learn-218) 将定理 5.1 和重启等价式用于同一条解，保留每时刻的高阶核心、共同输入和物理计划。 |
+| 从闭段构造一条解 | 只要求接受集包含于 $D$，从 $B$ 中起步。所有 $a\ge0$、$z\in B$ 上都能选出一条 $[a,a+\delta]$ 的闭环解段，逐时满足学习行，$\delta>0$ 统一。 | [LEARN-219](TheoremIndex.md#learn-219) 先用 `core_on` 推出整段含终点仍在 $B$，再由 [DYN-025](TheoremIndex.md#dyn-025) 拼接并保留逐时学习行。无需先假设终点可重启，也不推出非唯一系统的每条解均合格。 |
+
+拼接在同一向量场上进行。前后段在接点状态相同，因此单侧导数相同。归纳保留旧前缀，利用 $\delta>0$ 覆盖任一有限时域。拼接步长与计划时长相互独立。两条路线均只推出可行计划存在，不涉及最优性。
+
+**二阶下游验证。** 取 $\dot q=e^v-q,\ \dot v=u$，$u\in[0,1]$，$b=H=q$，两级恒等增益。$L_g H=0$，$L_g L_f H=e^v>0$，故[相对阶为 2](../integration/Downstream/IntegralDemo/PositivePlant.lean#L73)。$\psi_1=e^v>0$，[末行](../integration/Downstream/IntegralDemo/PositivePlant.lean#L142)为 $e^v(1+u)>0$。对 $k=0$，直接验证
+
+$$
+v(t)=v_0,\qquad q(t)=q_0e^{-t}+e^{v_0}(1-e^{-t}).
+$$
+
+[显式解](../integration/Downstream/IntegralDemo/PositivePlant.lean#L173)对所有初态全局存在。$q_0\ge0$ 时，截取前 $T$ 秒即可得到物理计划。反向用初始安全条件，独立证明[任意正时长的可行域](../integration/Downstream/IntegralDemo/SecondOrderRestarts.lean#L45)恰为 $\{q\ge0\}$。共同输入在整个平面成立，因此检验学习行时没有提前使用未来可行性。下游分别[调用一般二阶定理](../integration/Downstream/IntegralDemo/SecondOrderRestarts.lean#L59)、[提取新计划](../integration/Downstream/IntegralDemo/SecondOrderRestarts.lean#L65)及[从局部段构造运行](../integration/Downstream/IntegralDemo/SecondOrderRestarts.lean#L114)。两条路线共用同一显式公式的求导证明。拼接时仅取[局部时间段](../integration/Downstream/IntegralDemo/SecondOrderRestarts.lean#L104)，不使用全局解存在结论。参见[使用说明](LibraryUsage.md#global-restarts)。
+
+<a id="continuous-labels"></a>
+
+## P2-05 · 式 (5.20) 的精确标签何时允许连续分数
+
+对应印刷 66–68 页 / PDF 82–84 页。定义 5.1 比较采样 QP 对障碍的判定深度，定义 5.2 讨论实际解上的可行性保持。这里单独检验从可行性标签到式 (5.20) 分数的数学条件。下列等价式属于项目补充。选定标签 $F$ 后再讨论分类，不能仅凭分类结论替换标签来源。
+
+### 恒等特征的全域与受限域判据
+
+在伪度量状态空间 $E$ 上固定目标 $D$ 与比较域 $\Omega$。判定时接受零分。Lean 证明
+
+$$
+\bigl[\exists H\in C(E,\mathbb R),\ \forall x\in\Omega,\ (H(x)\ge0 \iff x\in D)\bigr]
+\quad\Longleftrightarrow\quad
+D\cap\Omega\ \text{在 }\Omega\text{ 中相对闭}.
+$$
+
+必要性只需复合分数在比较域上连续。接受集是闭射线 $[0,\infty)$ 的原像。反向取环境闭集 $B$，使得 $B\cap\Omega=D\cap\Omega$，对 $B$ 作下述距离构造即可。即使 $\Omega$ 本身不闭，分数仍定义在整个 $E$ 上。取 $\Omega=E$ 就得到全域充要条件，目标为空时同样成立。
+
+**索引**　[LEARN-220](TheoremIndex.md#learn-220) · [LEARN-221](TheoremIndex.md#learn-221) · [LEARN-227](TheoremIndex.md#learn-227) · [LEARN-228](TheoremIndex.md#learn-228)
+
+### 一般特征的充要条件
+
+设 $z:E\to Z$，其中 $Z$ 是伪度量空间。记比较域内正类和负类的特征集为 $A_+$ 和 $A_-$。[LEARN-043](TheoremIndex.md#learn-043) 的任意函数判据只要求相同特征具有相同标签。若要求 $H$ 在整个 $Z$ 上连续，精确条件加强为
+
+$$
+A_-\cap\overline{A_+}=\varnothing.
+$$
+
+连续分数在 $A_+$ 上非负，就在其闭包上非负，所以该条件必要。反过来，若 $A_+$ 非空，令 $H(w)=-\operatorname{dist}(w,A_+)$，接受集恰为 $\overline{A_+}$。若 $A_+$ 为空，令 $H\equiv-1$。两种分数均为 1-Lipschitz。由此也证明了存在连续分数与存在 1-Lipschitz 分数等价。这里对 $z$ 不要求连续，不需要正负两类之间有统一的正间隔。
+
+**索引**　[LEARN-222](TheoremIndex.md#learn-222) · [LEARN-223](TheoremIndex.md#learn-223) · [LEARN-224](TheoremIndex.md#learn-224) · [LEARN-225](TheoremIndex.md#learn-225) · [LEARN-226](TheoremIndex.md#learn-226)
+
+[边界用例](../Tests/ContinuousLabels.lean#L19)分别验证正类为空、全体为正和比较域为空。距离构造只保证精确分类。在单点目标 $\{0\}$ 上，$-|x|$ [在零点不可微](../Tests/ContinuousLabels.lean#L39)，但另一个同样精确的分数 $-x^2$ [处处光滑](../Tests/ContinuousLabels.lean#L54)。
+
+### 接入式 (5.21) 与定理 5.1 的限制
+
+正相对阶证书已要求零阶输出可微。因此 `StateClassifier.Regular` 蕴含每个状态分数连续，任意指标族的接受集都是闭集的交，空族时为全空间。若再要求全域精确，目标必须闭。此必要条件不能代替式 (5.21) 的正则性、初始各层条件与共同输入要求。
+
+**索引**　[LEARN-229](TheoremIndex.md#learn-229) · [LEARN-230](TheoremIndex.md#learn-230) · [LEARN-231](TheoremIndex.md#learn-231)
+
+| 检验 | 结果 |
+|---|---|
+| [反例 110](Assumptions.md#half-open-110) | 物理问题的一秒可行域为 $[0,1)$，若连续复合分数接受全部可行起点，便会误收右端点。故精确正则分数族的存在需要另证。 |
+| [保守内域](../Tests/ConservativeScore.lean#L148) | $0<a<1$ 时，$x(a-x)$ 光滑且无误收，但接受域上无统一相对阶，右端点共同输入为空。零输入轨迹从 $a$ 出发立即越域，沿该闭段[可逐时重启的精确阈值](../Tests/ConservativeScore.lean#L139)是 $a<1/2$。 |
+| [独立下游](LibraryUsage.md#continuous-labels) | 同一个二阶物理域对位置特征可连续精确分类，对速度特征无法分类。另一个光滑特征能区分标签，但负类特征落入正类特征闭包，故只允许不连续的精确分数。 |
+
+<a id="joint-restarts"></a>
+
+## P2-06 · 式 (5.1) 的共同物理计划与定义 5.2 的固定时域重启
+
+式 (5.1)（印刷 53 / PDF 69）要求在每一时刻满足每条物理约束。定义 5.2 与定理 5.1（印刷 68 / PDF 84）进一步涉及未来的可行性。这里选用固定时长的经典 OCP 解释物理可行性。联合 QP、采样路径和物理可行域各自保留原定义。
+
+### 每次重启共享哪些量
+
+令 $T>0$，$b=(b_j)_{j\in J}$。记 $\mathcal P_T(z,y,v)$ 为[共同物理计划](../ILeanSafeAutonomyCBF/Feasibility/Family.lean#L28)。要求 $y(0)=z$，$y$ 是 $[0,T]$ 上输入为 $v$ 的经典解，并且
+
+$$
+\forall s\in[0,T],\quad v(s)\in U\quad\land\quad \forall j\in J,\ b_j(y(s))\ge0.
+$$
+
+[物理可行域](../ILeanSafeAutonomyCBF/Feasibility/Family.lean#L33)为 $D_T=\{z\mid \exists y,v,\ \mathcal P_T(z,y,v)\}$。一次计划的状态和输入先于行指标选定。共同计划可以限制到任意子族，每行分别存在的计划却未必能合并。这里不要求行数有限，也不要求常输入。只在讨论剩余时长时允许时长为零。底层谓词使用 `Icc 0 T`，直接调用时应排除负时长，以免区间为空。经典 OCP 的 `T_pos` 已保证正时长。
+
+给定同一个闭环 $k$，定义 5.2 的全称结论等价于对每条从 $D_T$ 出发的全局解 $x$ 有
+
+$$
+\forall t\ge0,\ \exists y,v,\ \mathcal P_T(x(t),y,v).
+$$
+
+新计划使用局部时间零，起点是实际状态 $x(t)$，时长仍是 $T$。输入可随重启时刻改变，无须等于产生 $x$ 的反馈。若只把原计划在 $t$ 之后的轨迹和输入平移到零，能直接证明的时长为 $T-t$。若要得到实际全局运行，还需[域内有解](#global-restarts)。
+
+**索引**　[FEAS-122](TheoremIndex.md#feas-122) · [FEAS-123](TheoremIndex.md#feas-123) · [FEAS-124](TheoremIndex.md#feas-124) · [FEAS-125](TheoremIndex.md#feas-125) · [FEAS-126](TheoremIndex.md#feas-126)
+
+### 如何复用经典 OCP
+
+若旧输出非负与所有行非负逐点等价，则同一对状态轨迹和输入可双向转换。有限族 $C^1$ 输出可以直接取
+
+$$
+B(z)=-\sum_{j\in J}\bigl(\min(0,b_j(z))\bigr)^2.
+$$
+
+各项平方非负，故 $B\ge0$ 等价于所有行非负。截断平方在零处的左右导数都为零，导数 $2\min(0,s)$ 连续。由复合与有限求和得到 $B\in C^1$。每个可行点都使 $B$ 取到最大值零，故其 Fréchet 导数为零。式 (5.21) 的学习行和原控制约束仍应分别计算。该编码没有给出相对阶、控制系数或最优控制器的等价性。
+
+`P.withRows b hb` 替换 `P.b`，其余问题数据原样保留。对任意实际起点和任意一对轨迹、输入验证等价，再对见证取存在量词得到相同的可行起点集，最后转移全时域重启结论。
+
+**索引**　[OCP-035](TheoremIndex.md#ocp-035) · [OCP-036](TheoremIndex.md#ocp-036) · [OCP-037](TheoremIndex.md#ocp-037) · [FEAS-127](TheoremIndex.md#feas-127) · [FEAS-128](TheoremIndex.md#feas-128) · [FEAS-129](TheoremIndex.md#feas-129) · [FEAS-130](TheoremIndex.md#feas-130) · [FEAS-131](TheoremIndex.md#feas-131)
+
+### 从定理 5.1 到多行计划
+
+保留[定理 5.1 的修正条件](#theorem51)。若使用精确分类路线，核对的是联合域 $D_T$。在正则性、各层初值及沿解的共同学习输入条件下，可用 [LEARN-067](TheoremIndex.md#learn-067) 取得不变性，再展开每次重启的见证。也可直接调用 [LEARN-218](TheoremIndex.md#learn-218) 后对每个新计划做双向转换。单行标签全部准确无法替代对 $D_T$ 的判定。
+
+| 核查对象 | 验证结果 |
+|---|---|
+| [反例 111](Assumptions.md#joint-111) | 单行物理标签和单行 QP 标签完全一致。非负初态下联合 QP 的阈值为 $x_0+y_0\ge2$，共同物理计划为 $x_0+y_0\ge2T$，原计划全段逐时重启完整 $T$ 为 $x_0+y_0\ge4T$。 |
+| [空族、单行与分段轨迹](../Tests/RowBridge.lean) | 空族仍需动力学和输入合格，单行恢复原问题。对分段合格且满足全部物理行的拼接对，转为经典计划恰好需要内部切换点速度匹配。验证了指令跳变而速度匹配的正例，以及速度不匹配的反例 24。 |
+| [双圆盘物理约束](../Tests/RobotRows.lean#L39) | 在物理层用平方距离减 49 表示两盘，另加 $v$ 与 $2-v$。证明原 `FeasibleStart` 与四行共同域等价。沿指定的全局制动轨迹，[每个时刻都有六秒新计划](../Tests/RobotRows.lean#L119)。未由此推出任意起点的闭环不变性或 60 拍 QP 的最优性。 |
+| [独立下游](LibraryUsage.md#joint-restarts) | 对二阶系统所有非负象限起点和任意正规划时长，零反馈均有实际全局解，逐时取出一对见证同时满足两行和编码后的经典 OCP。 |
+
 <a id="update"></a>
 
 ## 更新方法
@@ -750,3 +887,9 @@ $$
 改动算法 1 的测量、候选选择、回放诊断或停止条件时，核对[反例 107](Assumptions.md#priority-107)、[严格回退正反例](../Tests/SearchRetry.lean)和[先跳过再停止的独立下游](../integration/Downstream/IntegralDemo/SearchPriority.lean#L56)。
 
 变更幂函数延拓、逐层求导或末行展开时，复核[反例 108](Assumptions.md#power-108)、[三阶正例](../Tests/PowerChain.lean#L167)、[零阶对照](../Tests/RowDerivative.lean#L42)和[机器人保持段](../Tests/RobotPower.lean#L220)。
+
+涉及全局解量词时，复核[空真和修正反馈](Assumptions.md#escape-109)、[域内有解的严格弱化](../Tests/DomainExistence.lean)及[二阶物理重启](#global-restarts)。
+
+调整式 (5.20) 的阈值、比较域或特征映射时，复查[反例 110](Assumptions.md#half-open-110)、[空类和单点](../Tests/ContinuousLabels.lean)、[保守内域](../Tests/ConservativeScore.lean)与[下游特征比较](LibraryUsage.md#continuous-labels)。
+
+修改多行约束、局部时钟或重启量词时，复核[反例 111](Assumptions.md#joint-111)、[分段切换](../Tests/RowBridge.lean)、[双圆盘物理接口](../Tests/RobotRows.lean)及[二阶共同重启](LibraryUsage.md#joint-restarts)。

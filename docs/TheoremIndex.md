@@ -4,7 +4,7 @@
 
 每条主库公开具名定理或引理都有独立编号。按下表选择要证明的结论，也可用 Ctrl+F 搜索中文、英文、编号或 Lean 名称。条目中的完整声明名链接到源码对应行，复制名称即可在 Lean 中查询。
 
-**开发版 · [第 5 章](Chapter5Coverage.md)**　全库共 795 条公开定理与引理。P2-03 新增[幂增益光滑性](#learn-205)、[递推阶数](#learn-206)和[实际导数解释](#learn-216)。P2-02 新增[回放诊断](#learn-179)、[回退门槛](#learn-186)和[算法 1 严格运行](#learn-193)。P2-01 新增[网格评分](#learn-172)、[横截事件导数](#learn-175)和[精确方向最优化的条件](#learn-169)。P1-04 新增[已执行窗口的安全证书](#learn-159)与[多步执行的存在性](#learn-163)。P1-03 新增[两种失败率的精确界](#learn-145)、[停止保证](#learn-149)和[模型存在条件](#learn-153)。P1-02 新增[单步判定充要条件](#learn-135)、[失效条件](#learn-136)和[负记录判据](#learn-138)。第 5 章 P1-01 新增[选解规则与回放证据](#learn-117)、[记录唯一性](#learn-121)、[存在性](#learn-126)及[正负判据](#learn-128)。另有[复合障碍](#learn-106)、[完整保持窗口](#learn-108)、[学习行保留](#learn-110)、[静止陷阱与进展条件](#learn-113)。另见[增广可行性](#learn-074)、[反馈训练](#learn-082)、[实际求解标签](#learn-092)、[泛化与迁移](#learn-097)。前序工作包括[状态标签](#learn-042)、[定义 5.2](#learn-054)、[式 (5.21)](#learn-062)及[定理 5.1 条件版](#learn-067)。第 5.1 节对应 LEARN-001–041。可从[首次激活](#learn-012)、[分类结果转移](#learn-019)、[有限搜索](#learn-034)和[返回轨迹安全](#learn-041)查起。
+**开发版 · [第 5 章](Chapter5Coverage.md)**　全库共 827 条公开定理与引理。P2-06 新增[物理行编码](#ocp-035)、[剩余时长](#feas-124)、[分段速度匹配](#feas-128)及[共同重启](#feas-131)。P2-05 新增[特征闭包判据](#learn-226)、[全域闭性](#learn-227)、[相对闭性](#learn-228)及[正则分类的必要条件](#learn-231)。P2-04 新增[域内解存在性](#feas-120)、[实际重启](#learn-218)与[闭段拼接](#learn-219)。P2-03 新增[幂增益光滑性](#learn-205)、[递推阶数](#learn-206)和[实际导数解释](#learn-216)。P2-02 新增[回放诊断](#learn-179)、[回退门槛](#learn-186)和[算法 1 严格运行](#learn-193)。P2-01 新增[网格评分](#learn-172)、[横截事件导数](#learn-175)和[精确方向最优化的条件](#learn-169)。P1-04 新增[已执行窗口的安全证书](#learn-159)与[多步执行的存在性](#learn-163)。P1-03 新增[两种失败率的精确界](#learn-145)、[停止保证](#learn-149)和[模型存在条件](#learn-153)。P1-02 新增[单步判定充要条件](#learn-135)、[失效条件](#learn-136)和[负记录判据](#learn-138)。第 5 章 P1-01 新增[选解规则与回放证据](#learn-117)、[记录唯一性](#learn-121)、[存在性](#learn-126)及[正负判据](#learn-128)。另有[复合障碍](#learn-106)、[完整保持窗口](#learn-108)、[学习行保留](#learn-110)、[静止陷阱与进展条件](#learn-113)。另见[增广可行性](#learn-074)、[反馈训练](#learn-082)、[实际求解标签](#learn-092)、[泛化与迁移](#learn-097)。前序工作包括[状态标签](#learn-042)、[定义 5.2](#learn-054)、[式 (5.21)](#learn-062)及[定理 5.1 条件版](#learn-067)。第 5.1 节对应 LEARN-001–041。可从[首次激活](#learn-012)、[分类结果转移](#learn-019)、[有限搜索](#learn-034)和[返回轨迹安全](#learn-041)查起。
 
 **版本范围**　[`v0.4.0`](Release.md#v0-4-0) 包含 579 条公开定理与引理，保留 [`v0.3.0` 的 382 个编号](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/blob/v0.3.0/docs/TheoremIndex.md)，新增 197 条。按正式标签使用时可查阅[发布快照](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/blob/v0.4.0/docs/TheoremIndex.md)及[下游引用方法](LibraryUsage.md#public-dependency)。
 
@@ -14,6 +14,9 @@
 
 | 想证明什么 | 选用哪条结果 |
 | --- | --- |
+| 多个障碍能否共用一条计划并随时重启？ | [反例 111](Assumptions.md#joint-111) · [联合起点](#feas-130) · [重启量词](#feas-125) · [实际运行](#feas-126) |
+| 精确标签是否能用连续函数实现 | [反例 110](Assumptions.md#half-open-110) · [可分性 LEARN-043](#learn-043) · [特征闭包 LEARN-226](#learn-226) · [恒等特征 LEARN-227](#learn-227) · [受限比较域 LEARN-228](#learn-228) |
+| 定理 5.1 何时给出实际可执行轨迹 | [反例 109](Assumptions.md#escape-109) · [域内解 FEAS-120](#feas-120) · [重启 FEAS-121](#feas-121) · [直接调用 LEARN-218](#learn-218) · [从局部构造 LEARN-219](#learn-219) |
 | 合法幂次能否保证高阶导数存在？ | [反例 108](Assumptions.md#power-108) · [光滑性 LEARN-203](#learn-203) · [沿轨迹 LEARN-209](#learn-209) · [实际末行 LEARN-213](#learn-213) |
 | 何时跳过、停止或回退？ | [反例 107](Assumptions.md#priority-107) · [跳过 LEARN-195](#learn-195) · [停止 LEARN-194](#learn-194) · [回退 LEARN-186](#learn-186) · [返回值 LEARN-199](#learn-199) |
 | 首次激活评分能直接求导吗？ | [反例 106](Assumptions.md#score-106) · [局部实现 LEARN-168](#learn-168) · [网格 LEARN-172](#learn-172) · [连续首触 LEARN-175](#learn-175) |
@@ -2733,7 +2736,7 @@ import ILeanSafeAutonomyCBF
 | 来源 | [第 3 章](BookMap.md#step-8)定理 3.1–3.3 的公共前提与项目补充 · 覆盖 [解的存在与延拓](Chapter3Coverage.md#continuation) |
 | 数学假设 | 存在固定 δ > 0。对每个 t ≥ a 和每个初态，均有从 t 到 t+δ 的闭区间解。 |
 | 数学结论 | 从 a 出发的任意初始状态都有半轴解。每次沿已取路径的末状态继续，得到相容前缀。 |
-| Lean 声明 | [`SafeAutonomyCBF.isForwardCompleteFrom_of_uniform_step`](../ILeanSafeAutonomyCBF/Dynamics/Continuation.lean#L98) |
+| Lean 声明 | [`SafeAutonomyCBF.isForwardCompleteFrom_of_uniform_step`](../ILeanSafeAutonomyCBF/Dynamics/Continuation.lean#L163) |
 | 适用限制 | 充分条件。逐点局部存在没有提供统一正步长。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
@@ -9287,7 +9290,7 @@ import ILeanSafeAutonomyCBF
 | 来源 | [第 5.2.1–5.2.3 节](Chapter5Coverage.md#theorem51) · 定理 5.1 条件版 |
 | 数学假设 | 全域联合分类准确，具备正则证书，每个可行初态的所有正阶初值层合格，所有相应解上共同控制逐时合格。 |
 | 数学结论 | 所有可行初态的给定全局解均保持可行。 |
-| Lean 声明 | [`SafeAutonomyCBF.Learning.StateClassifier.Regular.forwardInvariant_of_exact`](../ILeanSafeAutonomyCBF/Learning/CertifiedRegion.lean#L182) |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.StateClassifier.Regular.forwardInvariant_of_exact`](../ILeanSafeAutonomyCBF/Learning/CertifiedRegion.lean#L197) |
 | 适用限制 | 解的存在性单列，见 LEARN-055。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
@@ -9301,7 +9304,7 @@ import ILeanSafeAutonomyCBF
 | 来源 | [第 5.2.1–5.2.3 节](Chapter5Coverage.md#theorem51) · 定理 5.1 的一阶推论 |
 | 数学假设 | 正则证书、联合分类全域精确、各阶数为一，每条可行起点解全程选用共同输入。 |
 | 数学结论 | 目标可行域满足定义 5.2。 |
-| Lean 声明 | [`SafeAutonomyCBF.Learning.StateClassifier.Regular.forwardInvariant_one`](../ILeanSafeAutonomyCBF/Learning/CertifiedRegion.lean#L198) |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.StateClassifier.Regular.forwardInvariant_one`](../ILeanSafeAutonomyCBF/Learning/CertifiedRegion.lean#L207) |
 | 适用限制 | 不将一阶初值推广为高阶条件。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
@@ -9315,7 +9318,7 @@ import ILeanSafeAutonomyCBF
 | 来源 | [第 5.2.1–5.2.3 节](Chapter5Coverage.md#theorem51) · 定理 5.1 的 OCP 版本 |
 | 数学假设 | 同一系统、正则证书、给定全局解、高阶初值、联合接受域无假阳性且全程满足共同输入条件。 |
 | 数学结论 | 每个非负时刻都存在原固定时长 OCP 的可行状态轨迹与输入。 |
-| Lean 声明 | [`SafeAutonomyCBF.Learning.StateClassifier.Regular.ocp_restarts`](../ILeanSafeAutonomyCBF/Learning/CertifiedRegion.lean#L210) |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.StateClassifier.Regular.ocp_restarts`](../ILeanSafeAutonomyCBF/Learning/CertifiedRegion.lean#L219) |
 | 适用限制 | 不要求见证是当前反馈，未声称最优。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
@@ -11379,6 +11382,458 @@ import ILeanSafeAutonomyCBF
 | 数学结论 | 控制属于 inputs 当且仅当输入可用且实际末层变化率加增益非负。 |
 | Lean 声明 | [`SafeAutonomyCBF.Learning.StateClassifier.Regular.mem_inputs_iff_rate`](../ILeanSafeAutonomyCBF/Learning/RowDerivative.lean#L89) |
 | 适用限制 | 单点判据不推导整段安全或未来递归可行性。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+## 第 5 章 P2-04 · 全局解存在性与二阶重启
+
+<a id="dyn-025"></a>
+
+### DYN-025 · 保留状态和逐时条件的统一步长拼接
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Uniform continuation with state and time predicates |
+| 来源 | [第 5 章 P2-04](Chapter5Coverage.md#global-restarts) · 定义 5.2 与定理 5.1 的项目补充 |
+| 数学假设 | 固定同一向量场。每个后续时刻、每个域内起点都有统一正时长的闭段解，整段留在域内且满足指定的逐时条件。 |
+| 数学结论 | 从域内每个指定起点构造一条半轴解，同时保持域与逐时条件。 |
+| Lean 声明 | [`SafeAutonomyCBF.exists_solutionFrom_of_uniform_step`](../ILeanSafeAutonomyCBF/Dynamics/Continuation.lean#L99) |
+| 适用限制 | 只构造一条解。未要求唯一性，也未断言每条解均满足这些条件。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="dyn-026"></a>
+
+### DYN-026 · 从全空间前向完备限制到起点集合
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Restrict forward completeness to a set of starts |
+| 来源 | [第 5 章 P2-04](Chapter5Coverage.md#global-restarts) · 定义 5.2 与定理 5.1 的项目补充 |
+| 数学假设 | 闭环从每个状态在时间零都有全局解。 |
+| 数学结论 | 对任意给定集合，均满足 IsForwardCompleteOn。 |
+| Lean 声明 | [`SafeAutonomyCBF.IsForwardComplete.onSet`](../ILeanSafeAutonomyCBF/Dynamics/Continuation.lean#L182) |
+| 适用限制 | 只限制起点，未要求轨迹始终留在集合内。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-120"></a>
+
+### FEAS-120 · 可行域内实际运行的存在判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Existence of feasible runs under invariance |
+| 来源 | [第 5 章 P2-04](Chapter5Coverage.md#global-restarts) · 定义 5.2 与定理 5.1 的项目补充 |
+| 数学假设 | 同一闭环对指定可行域满足定义 5.2。 |
+| 数学结论 | 从每个可行起点存在始终可行的全局解，当且仅当可行域内每个起点有全局解。 |
+| Lean 声明 | [`SafeAutonomyCBF.IsFeasibilityForwardInvariant.exists_feasible_iff`](../ILeanSafeAutonomyCBF/Feasibility/Existence.lean#L25) |
+| 适用限制 | 不要求域外完备。空域时两侧均为空真，具体调用还需给出一个可行起点。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-121"></a>
+
+### FEAS-121 · 全局闭环解与逐时新计划的存在判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Global runs with feasible fixed-horizon restarts |
+| 来源 | [第 5 章 P2-04](Chapter5Coverage.md#global-restarts) · 定义 5.2 与定理 5.1 的项目补充 |
+| 数学假设 | 固定经典 OCP、反馈和可行初态集，满足可行性前向不变。 |
+| 数学结论 | 每个可行起点均有一条全局解，沿它每时刻都有同长可行计划，当且仅当该闭环在可行起点集上有解。 |
+| Lean 声明 | [`SafeAutonomyCBF.OCP.exists_restarts_iff`](../ILeanSafeAutonomyCBF/Feasibility/Existence.lean#L40) |
+| 适用限制 | 单个计划的输入可以随重启时刻变化，无最优性或无限时域计划要求。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-217"></a>
+
+### LEARN-217 · 精确分类与高阶初值确定核心集
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Identification of the high-order core |
+| 来源 | [第 5 章 P2-04](Chapter5Coverage.md#global-restarts) · 定义 5.2 与定理 5.1 的项目补充 |
+| 数学假设 | 分类器正则、联合分类精确，且每个可行初态的所有正阶初值层均非负。 |
+| 数学结论 | 高阶核心集等于目标可行域。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.StateClassifier.Regular.core_eq_of_exact`](../ILeanSafeAutonomyCBF/Learning/CertifiedRegion.lean#L182) |
+| 适用限制 | 集合等式本身不产生解，也不验证沿解共同输入。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-218"></a>
+
+### LEARN-218 · 定理 5.1 的全局执行与重启见证
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Global execution with exact classification |
+| 来源 | [第 5 章 P2-04](Chapter5Coverage.md#global-restarts) · 定义 5.2 与定理 5.1 的项目补充 |
+| 数学假设 | 满足 LEARN-067 的假设，目标取物理 OCP 的可行初态集。另有域内各初态的全局解，以及一个指定可行起点。 |
+| 数学结论 | 得到从该点出发的一条全局解，沿它同时保有高阶核心、共同学习输入及每时刻的新计划。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.StateClassifier.Regular.exists_restarts_of_exact`](../ILeanSafeAutonomyCBF/Learning/GlobalRestarts.lean#L31) |
+| 适用限制 | 仅对全局解作全称检验不能提供解存在性。无需在可行域外求解。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-219"></a>
+
+### LEARN-219 · 由局部学习行构造全局可重启轨迹
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Global restarts from certified local segments |
+| 来源 | [第 5 章 P2-04](Chapter5Coverage.md#global-restarts) · 定义 5.2 与定理 5.1 的项目补充 |
+| 数学假设 | 分类器正则且接受集包含于物理可行域。起点在核心内。从任一核心状态、任一非负时刻有统一正时长的闭环解段满足共同学习行。 |
+| 数学结论 | 用区间保持得到末端核心，连续拼接出一条全局解，沿它保有各层、共同输入及逐时物理重启见证。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.StateClassifier.Regular.exists_restarts_of_uniform_step`](../ILeanSafeAutonomyCBF/Learning/GlobalRestarts.lean#L51) |
+| 适用限制 | 无须预设下一次可行或全空间完备。未推出非唯一闭环的所有解都保持可行。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+## 第 5 章 P2-05 · 连续精确分类的存在判据
+
+<a id="learn-220"></a>
+
+### LEARN-220 · 分数复合连续蕴含正类相对闭
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Relative closedness on the comparison domain |
+| 来源 | [第 5 章 P2-05](Chapter5Coverage.md#continuous-labels) · 式 (5.20)–(5.21) 与定理 5.1 的项目补充 |
+| 数学假设 | 在比较域 Ω 上标签精确，分数与特征的复合在 Ω 上连续。 |
+| 数学结论 | 正类在 Ω 的子空间拓扑中闭。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.FitsStates.isClosed_on`](../ILeanSafeAutonomyCBF/Learning/ContinuousLabels.lean#L30) |
+| 适用限制 | 不要求特征或分数单独连续。Ω 外的标签不受限制。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-221"></a>
+
+### LEARN-221 · 全域连续复合要求目标闭
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Closedness forced by continuous composite scores |
+| 来源 | [第 5 章 P2-05](Chapter5Coverage.md#continuous-labels) · 式 (5.20)–(5.21) 与定理 5.1 的项目补充 |
+| 数学假设 | 所有状态均参与比较，分数与特征的复合连续，判定精确。 |
+| 数学结论 | 目标状态集是闭集。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.FitsStates.isClosed`](../ILeanSafeAutonomyCBF/Learning/ContinuousLabels.lean#L39) |
+| 适用限制 | 只给出必要条件，不要求状态空间可度量。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-222"></a>
+
+### LEARN-222 · 正类特征的极限约束
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Closure obstruction in feature space |
+| 来源 | [第 5 章 P2-05](Chapter5Coverage.md#continuous-labels) · 式 (5.20)–(5.21) 与定理 5.1 的项目补充 |
+| 数学假设 | 特征分数连续且在 Ω 上精确，某个域内状态的特征落入正类特征的闭包。 |
+| 数学结论 | 该状态必为正类。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.FitsStates.of_mem_featureClosure`](../ILeanSafeAutonomyCBF/Learning/ContinuousLabels.lean#L47) |
+| 适用限制 | 只约束比较域内的状态。不要求特征映射连续。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-223"></a>
+
+### LEARN-223 · 负距离分数的 Lipschitz 界
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Lipschitz bound for the negative distance score |
+| 来源 | [第 5 章 P2-05](Chapter5Coverage.md#continuous-labels) · 式 (5.20)–(5.21) 与定理 5.1 的项目补充 |
+| 数学假设 | 特征空间是伪度量空间，给定任意子集。 |
+| 数学结论 | distanceScore 是常数不超过 1 的 Lipschitz 分数。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.lipschitz_distanceScore`](../ILeanSafeAutonomyCBF/Learning/ContinuousLabels.lean#L66) |
+| 适用限制 | 空集分支恒为 −1。构造不提供可微性。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-224"></a>
+
+### LEARN-224 · 负距离分数精确接受闭包
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Acceptance of the closure by the distance score |
+| 来源 | [第 5 章 P2-05](Chapter5Coverage.md#continuous-labels) · 式 (5.20)–(5.21) 与定理 5.1 的项目补充 |
+| 数学假设 | 特征空间是伪度量空间，接受规则为分数非负。 |
+| 数学结论 | 分数非负当且仅当特征属于给定集合的闭包。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.distanceScore_nonneg_iff`](../ILeanSafeAutonomyCBF/Learning/ContinuousLabels.lean#L72) |
+| 适用限制 | 非空类使用负距离，正类分数可以恰为零，不提供正间隔。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-225"></a>
+
+### LEARN-225 · 特征分数可由单位 Lipschitz 函数实现的充要条件
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Criterion for a one-Lipschitz feature score |
+| 来源 | [第 5 章 P2-05](Chapter5Coverage.md#continuous-labels) · 式 (5.20)–(5.21) 与定理 5.1 的项目补充 |
+| 数学假设 | 特征空间是伪度量空间，比较域与标签固定。 |
+| 数学结论 | 存在 Lipschitz 常数不超过 1 的精确分数，当且仅当域内没有负类特征落入正类特征闭包。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.exists_lipschitz_fitsStates_iff`](../ILeanSafeAutonomyCBF/Learning/ContinuousLabels.lean#L81) |
+| 适用限制 | 只保证存在一个分数，不限制模型族，也不保证训练产生该分数。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-226"></a>
+
+### LEARN-226 · 任意特征下连续精确分类的充要条件
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Exact continuous classification on feature space |
+| 来源 | [第 5 章 P2-05](Chapter5Coverage.md#continuous-labels) · 式 (5.20)–(5.21) 与定理 5.1 的项目补充 |
+| 数学假设 | 特征空间是伪度量空间，精确性只在比较域上要求。 |
+| 数学结论 | 存在定义在整个特征空间上的连续精确分数，当且仅当比较域内的负类特征与正类特征的闭包不相交。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.exists_continuous_fitsStates_iff`](../ILeanSafeAutonomyCBF/Learning/ContinuousLabels.lean#L95) |
+| 适用限制 | 若特征映射不连续，分数函数连续也未必使状态上的复合连续。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-227"></a>
+
+### LEARN-227 · 恒等特征下连续精确分类与闭性等价
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Continuous full-state scores exactly characterize closed targets |
+| 来源 | [第 5 章 P2-05](Chapter5Coverage.md#continuous-labels) · 式 (5.20)–(5.21) 与定理 5.1 的项目补充 |
+| 数学假设 | 状态空间是伪度量空间，比较全空间，特征取恒等映射。 |
+| 数学结论 | 存在连续的精确非负判定分数，当且仅当目标集闭。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.exists_continuous_fitsStates_id_iff`](../ILeanSafeAutonomyCBF/Learning/ContinuousLabels.lean#L110) |
+| 适用限制 | 包括空集与全集。不能直接推出式 (5.21) 所需的正则性。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-228"></a>
+
+### LEARN-228 · 受限比较域上连续精确分类与相对闭性等价
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Continuous full-state realization on a restricted domain |
+| 来源 | [第 5 章 P2-05](Chapter5Coverage.md#continuous-labels) · 式 (5.20)–(5.21) 与定理 5.1 的项目补充 |
+| 数学假设 | 状态空间是伪度量空间，特征取恒等映射，比较域 Ω 任意。 |
+| 数学结论 | 存在整个空间上的连续分数在 Ω 上精确分类，当且仅当目标集与 Ω 的交在 Ω 中相对闭。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.exists_continuous_fitsStates_id_on_iff`](../ILeanSafeAutonomyCBF/Learning/ContinuousLabels.lean#L123) |
+| 适用限制 | Ω 无须闭。分数的域外判定可与目标不同。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-229"></a>
+
+### LEARN-229 · 连续分数的联合接受集闭
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Closedness of the joint acceptance set |
+| 来源 | [第 5 章 P2-05](Chapter5Coverage.md#continuous-labels) · 式 (5.20)–(5.21) 与定理 5.1 的项目补充 |
+| 数学假设 | 每条状态分数在整个状态空间上连续。 |
+| 数学结论 | 共同非负的接受集是闭集。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.StateClassifier.isClosed_accepted`](../ILeanSafeAutonomyCBF/Learning/ClosedRegion.lean#L27) |
+| 适用限制 | 指标族可以为空或无限。不涉及共同控制的存在。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-230"></a>
+
+### LEARN-230 · 正则分类器的状态分数可微
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Differentiability of regular classifier scores |
+| 来源 | [第 5 章 P2-05](Chapter5Coverage.md#continuous-labels) · 式 (5.20)–(5.21) 与定理 5.1 的项目补充 |
+| 数学假设 | StateClassifier 满足既有 Regular 条件。 |
+| 数学结论 | 用正相对阶的零阶 Lie 导数条件推出每个状态分数可微。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.StateClassifier.Regular.differentiable_score`](../ILeanSafeAutonomyCBF/Learning/ClosedRegion.lean#L39) |
+| 适用限制 | 可微性本身不能反推正则性。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="learn-231"></a>
+
+### LEARN-231 · 定理 5.1 中正则且精确的分类器要求目标闭
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Closed targets required by exact regular classifiers |
+| 来源 | [第 5 章 P2-05](Chapter5Coverage.md#continuous-labels) · 式 (5.20)–(5.21) 与定理 5.1 的项目补充 |
+| 数学假设 | 给定系统的状态分类器满足 Regular 且其接受集精确等于目标集。 |
+| 数学结论 | 目标集在整个状态空间中闭。 |
+| Lean 声明 | [`SafeAutonomyCBF.Learning.StateClassifier.Regular.isClosed_of_exact`](../ILeanSafeAutonomyCBF/Learning/ClosedRegion.lean#L46) |
+| 适用限制 | 闭性不能替代分类器正则性、初值检查、逐时输入或解存在性。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="ocp-035"></a>
+
+### OCP-035 · 有限族物理约束的等价标量编码
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Nonnegative encoding of a finite conjunction |
+| 来源 | [第 5 章 P2-06](Chapter5Coverage.md#joint-restarts) · 式 (5.1)、定义 5.2 与定理 5.1 的项目补充 |
+| 数学假设 | 约束族由有限类型索引，每行是实值函数。 |
+| 数学结论 | 负的违反量平方和非负，当且仅当所有约束同时非负。 |
+| Lean 声明 | [`SafeAutonomyCBF.OCP.conjunction_nonneg_iff`](../ILeanSafeAutonomyCBF/OptimalControl/Conjunction.lean#L31) |
+| 适用限制 | 允许空族。只比较同一状态上的取值。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="ocp-036"></a>
+
+### OCP-036 · 违反量平方和编码连续可微
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Continuous differentiability of the scalar encoding |
+| 来源 | [第 5 章 P2-06](Chapter5Coverage.md#joint-restarts) · 式 (5.1)、定义 5.2 与定理 5.1 的项目补充 |
+| 数学假设 | 有限族每个物理输出均为 C¹。 |
+| 数学结论 | 截断后平方、求和再取负所得标量输出仍为 C¹。 |
+| Lean 声明 | [`SafeAutonomyCBF.OCP.conjunction_contDiff`](../ILeanSafeAutonomyCBF/OptimalControl/Conjunction.lean#L72) |
+| 适用限制 | 不保证二阶可微，也不自动满足相对阶条件。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="ocp-037"></a>
+
+### OCP-037 · 可行点处标量编码的导数为零
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Zero derivative of the encoding on the physical region |
+| 来源 | [第 5 章 P2-06](Chapter5Coverage.md#joint-restarts) · 式 (5.1)、定义 5.2 与定理 5.1 的项目补充 |
+| 数学假设 | 每个物理输出均为 C¹，所有行在该点非负。 |
+| 数学结论 | 该点处标量编码的 Fréchet 导数为零，包括约束取等号的边界。 |
+| Lean 声明 | [`SafeAutonomyCBF.OCP.fderiv_conjunction_eq_zero`](../ILeanSafeAutonomyCBF/OptimalControl/Conjunction.lean#L79) |
+| 适用限制 | 原各行控制系数可能非零，不能以编码导数替换原约束导数。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-122"></a>
+
+### FEAS-122 · 共同计划按指标重排后仍有效
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Reindexing a shared physical plan |
+| 来源 | [第 5 章 P2-06](Chapter5Coverage.md#joint-restarts) · 式 (5.1)、定义 5.2 与定理 5.1 的项目补充 |
+| 数学假设 | 给定满足所有物理行的经典计划，以及新指标到原指标的映射。 |
+| 数学结论 | 相同起点、时域、轨迹和输入满足重排后的所有行。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.RowsPlan.reindex`](../ILeanSafeAutonomyCBF/Feasibility/Family.lean#L39) |
+| 适用限制 | 删去某些行后，反向推断需要另证。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-123"></a>
+
+### FEAS-123 · 联合物理可行蕴含每行可行
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Each physical row inherits a common plan |
+| 来源 | [第 5 章 P2-06](Chapter5Coverage.md#joint-restarts) · 式 (5.1)、定义 5.2 与定理 5.1 的项目补充 |
+| 数学假设 | 存在一条共同轨迹与一个共同输入满足全部物理行。 |
+| 数学结论 | 给定任意一行，单独检查该行的物理问题可行。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.RowsFeasible.single`](../ILeanSafeAutonomyCBF/Feasibility/Family.lean#L44) |
+| 适用限制 | 各行分别可行时，控制见证可能互不相容。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-124"></a>
+
+### FEAS-124 · 共同计划平移后保留剩余时长
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Remaining horizon of a translated common plan |
+| 来源 | [第 5 章 P2-06](Chapter5Coverage.md#joint-restarts) · 式 (5.1)、定义 5.2 与定理 5.1 的项目补充 |
+| 数学假设 | 给定闭段 [0,T] 上的共同计划及段内时刻 a。 |
+| 数学结论 | 平移轨迹及其时变输入，在真实状态 x(a) 取得时长 T−a 的计划。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.RowsPlan.suffix`](../ILeanSafeAutonomyCBF/Feasibility/Family.lean#L50) |
+| 适用限制 | a=T 时只剩单点。完整 T 重启需另证。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-125"></a>
+
+### FEAS-125 · 多行物理可行域的逐时重启等价式
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Fixed-horizon restarts of a common physical plan |
+| 来源 | [第 5 章 P2-06](Chapter5Coverage.md#joint-restarts) · 式 (5.1)、定义 5.2 与定理 5.1 的项目补充 |
+| 数学假设 | 给定系统、行族、固定时长与闭环控制器。 |
+| 数学结论 | 可行域前向不变等价于每条可行起点的全局解在每一时刻都有完整时长的新共同计划。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.rows_invariant_iff`](../ILeanSafeAutonomyCBF/Feasibility/Family.lean#L62) |
+| 适用限制 | 每次可另选一对轨迹和输入。全称量词不保证有全局解。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-126"></a>
+
+### FEAS-126 · 多行可行域内实际运行的存在判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Actual executions with shared restarts |
+| 来源 | [第 5 章 P2-06](Chapter5Coverage.md#joint-restarts) · 式 (5.1)、定义 5.2 与定理 5.1 的项目补充 |
+| 数学假设 | 多行可行起点集在指定闭环下前向不变。 |
+| 数学结论 | 每个可行起点都有全局解且该解可逐时共同重启，当且仅当闭环在可行域内有全局解。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.exists_rows_restarts_iff`](../ILeanSafeAutonomyCBF/Feasibility/Family.lean#L70) |
+| 适用限制 | 只要求域内有解。每个时刻都要共用一个计划满足全部行。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-127"></a>
+
+### FEAS-127 · 同一轨迹和输入下经典约束与多行计划等价
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Witness-preserving equivalence of physical constraints |
+| 来源 | [第 5 章 P2-06](Chapter5Coverage.md#joint-restarts) · 式 (5.1)、定义 5.2 与定理 5.1 的项目补充 |
+| 数学假设 | 原输出非负与全体物理行非负在每个状态上等价。 |
+| 数学结论 | 给定同一轨迹、输入，经典可行性与多行共同计划等价。 |
+| Lean 声明 | [`SafeAutonomyCBF.OCP.feasible_iff_rowsPlan`](../ILeanSafeAutonomyCBF/Feasibility/RowBridge.lean#L28) |
+| 适用限制 | 不要求行数有限。没有比较 CBF 导数。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-128"></a>
+
+### FEAS-128 · 分段计划转为多行经典计划的速度匹配判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Velocity matching for a stitched physical plan |
+| 来源 | [第 5 章 P2-06](Chapter5Coverage.md#joint-restarts) · 式 (5.1)、定义 5.2 与定理 5.1 的项目补充 |
+| 数学假设 | 分段执行合格且拼接状态逐时满足所有物理行。 |
+| 数学结论 | 拼接轨迹及输入构成经典共同计划，当且仅当内部切换点的左右状态速度匹配。 |
+| Lean 声明 | [`SafeAutonomyCBF.OCP.PiecewiseAdmissible.rowsPlan_iff`](../ILeanSafeAutonomyCBF/Feasibility/RowBridge.lean#L39) |
+| 适用限制 | 针对指定的拼接对，不排除其他计划。允许输入跳变。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-129"></a>
+
+### FEAS-129 · 替换物理约束后从指定初态双向转换计划
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Classical and shared plans from a specified state |
+| 来源 | [第 5 章 P2-06](Chapter5Coverage.md#joint-restarts) · 式 (5.1)、定义 5.2 与定理 5.1 的项目补充 |
+| 数学假设 | 有限族每行 C¹，给定重启状态及一对轨迹和输入。 |
+| 数学结论 | 以该状态更新编码后的 OCP，经典可行当且仅当同一对见证是所有物理行的共同计划。 |
+| Lean 声明 | [`SafeAutonomyCBF.OCP.withRows_feasible_iff`](../ILeanSafeAutonomyCBF/Feasibility/RowBridge.lean#L59) |
+| 适用限制 | 替换原输出。需保留的旧约束也应包含在行族中。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-130"></a>
+
+### FEAS-130 · 标量编码保持多行物理可行起点集
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Feasible starts of the scalar encoding |
+| 来源 | [第 5 章 P2-06](Chapter5Coverage.md#joint-restarts) · 式 (5.1)、定义 5.2 与定理 5.1 的项目补充 |
+| 数学假设 | 有限族每行 C¹，保留原系统、输入盒和规划时长。 |
+| 数学结论 | 属于替换后 OCP 的可行起点集，等价于存在满足所有行的一对共同轨迹和输入。 |
+| Lean 声明 | [`SafeAutonomyCBF.OCP.mem_withRows_iff`](../ILeanSafeAutonomyCBF/Feasibility/RowBridge.lean#L65) |
+| 适用限制 | 只比较可行性，不要求存在最优解。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="feas-131"></a>
+
+### FEAS-131 · 标量编码的前向不变性与多行重启等价
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Invariance and shared restarts after encoding |
+| 来源 | [第 5 章 P2-06](Chapter5Coverage.md#joint-restarts) · 式 (5.1)、定义 5.2 与定理 5.1 的项目补充 |
+| 数学假设 | 有限族每行 C¹，给定经典 OCP 和固定反馈。 |
+| 数学结论 | 编码域前向不变当且仅当在每条合格全局解的每一时刻，都能从当前状态重新规划原时长的共同计划。 |
+| Lean 声明 | [`SafeAutonomyCBF.OCP.withRows_invariant_iff`](../ILeanSafeAutonomyCBF/Feasibility/RowBridge.lean#L70) |
+| 适用限制 | 新计划可另选输入。实际全局解存在性另查。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
 <a id="maintenance"></a>
