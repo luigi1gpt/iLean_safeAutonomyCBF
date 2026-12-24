@@ -1,6 +1,6 @@
 # 数学假设与反例清单
 
-[PACBF](Chapter6Coverage.md) · [118 辅助罚权高阶初值](#pacbf-118) · [零权与切换](Chapter6Coverage.md#weights) · [上确界与实际控制](Chapter6Coverage.md#selection) · [119 有限触零](#pacbf-119) · [120 全时比值无界](#pacbf-120) · [121 主链初值](#pacbf-121) · [122 激活与后继](#pacbf-122) · [123 目标敏感性](#pacbf-123)
+[PACBF](Chapter6Coverage.md) · [118 辅助罚权高阶初值](#pacbf-118) · [零权与切换](Chapter6Coverage.md#weights) · [上确界与实际控制](Chapter6Coverage.md#selection) · [119 有限触零](#pacbf-119) · [120 全时比值无界](#pacbf-120) · [121 主链初值与恢复](#pacbf-121) · [122 激活与后继](#pacbf-122) · [123 目标敏感性](#pacbf-123) · [124 保持制动力越界](#pacbf-124)
 
 [双圆盘机器人](Chapter5Coverage.md#composite) · [97 有限窗口](#horizon-97) · [98 相对阶](#tangent-98) · [99 投影](#projection-99) · [100 局部陷阱](#stationary-100) · [101 学习行](#conservative-101) · [102 选解与记录](#choice-102) · [103 规则障碍与单步误收](#depth-103) · [104 首停与全批失败](#rate-104) · [105 增广最优保持](#hold-105) · [106 首触评分跳跃](#score-106) · [107 零估计与停止优先级](#priority-107) · [108 合法幂次与非光滑层](#power-108) · [114 双盘冲突](#pair-114) · [115 六秒行程损失](#cap-115) · [116 评分与最优回放](#score-116) · [117 准确率与优化表现](#table-117)
 
@@ -3864,6 +3864,10 @@ $$
 
 **精确修正**　对该反馈的整族[显式解](../Tests/Counterexamples/PACBFMainInitial.lean#L74)，全程物理严格正当且仅当 $x_0>0$ 且 $x_0+v_0\ge0$，允许第一递推量初值为零。该判据针对指定反馈。参见[一般增广轨迹的充分条件](Chapter6Coverage.md#joint-strict)。
 
+**第 6.2.3 节的恢复检验**　原书第 87 页（PDF 第 103 页）讨论噪声使 $\psi_1$ 暂时为负之后的恢复。以进入负值后的某一时刻为局部起点，上述实际解给出 $\dot\psi_1=e^{-t}>0$，但[任意有限时刻都有 $\psi_1(t)<0$](../Tests/PACBFRecovery.lean#L36)。进一步只把末权重改成 $p_2=1/2$，同一条轨迹上[实际主行严格为正](../Tests/PACBFRecovery.lean#L54)。尽管 $\dot\psi_1+p_2\psi_1=e^{-t}/2>0$，其[累计加权余量](../Tests/PACBFRecovery.lean#L73)在任何有限时刻仍小于初始亏损 1。
+
+因此，从负值开始严格递增不足以保证有限时间恢复。若 $p_2\ge0$ 且实际主行在整个考察区间上有统一下界 $\varepsilon>0$，在[恢复定理](../ILeanSafeAutonomyCBF/Adaptive/Recovery.lean#L134)的正则性和解时域条件下，从 $a$ 时刻的负值出发，至迟在 $a-\psi_1(a)/\varepsilon$ 触零，随后在该区间内严格为正。参见[恢复的精确积分判据](Chapter6Coverage.md#acc-recovery)。此处检验从负值恢复的推理，未模拟噪声导致首次越界的过程。
+
 <a id="pacbf-122"></a>
 
 ## 反例 122 · 提前激活的唯一最优采样输入仍可使后继无解
@@ -3920,6 +3924,38 @@ $$
 | $1/2$ | $(1/4,3/4)$ | $(0,1/4)$ | 最大余量 $-1/2$，无解 |
 
 [两组同初态比较](../Tests/PACBFRemark.lean#L280)表明首个节点的目标改变了后继状态。在同一冻结状态上，硬域不变时仍有[重设目标的可行性等价式](TheoremIndex.md#pacbf-051)。本例只检查两个节点，未证明较大目标从激活开始在无限时域持续满足原备注的饱和要求。
+
+<a id="pacbf-124"></a>
+
+## 反例 124 · 采样点允许的制动力在零阶保持中立即越界
+
+**检验对象**　[第 6.2.3 节式 (6.23)](Chapter6Coverage.md#acc-force)（原书第 83 页，PDF 第 99 页）。记 $U(t)=[-c_d(t)Mg,c_a(t)Mg]$。每个时刻都可以重新选择一个允许的力 $u_t$，并不能保证采样点选中的同一个力 $u_0$ 在整段保持期间都合格。[Lean 汇总命题](../Tests/Counterexamples/PACBFForce.lean#L43)给出一个满足 $u_0\in U(0)$ 却对所有 $t>0$ 都有 $u_0\notin U(t)$ 的例子。
+
+**参数与时间范围**　取 $M=1650\,\mathrm{kg}$、$g=9.81\,\mathrm{m/s^2}$、$c_a=0.4$、采样周期 $h=0.1\,\mathrm{s}$。以制动能力开始下降的时刻为局部时间零点。图 6.1 给出 $c_d$ 从 $0.37$ 降至 $0.2$。本例为压力测试，自行选定在一个采样周期内线性下降，斜率为 $-1.7\,\mathrm{s^{-1}}$，原图未给出这一斜率。采用[严格正、全局 Lipschitz 的制动系数](../Examples/PACBFForce.lean#L27)
+
+$$
+c_d(t)=\max\{0.2,\ 0.37-1.7\max(t,0)\}.
+$$
+
+**越界证据**　令 $\ell(t)=-c_d(t)Mg$，取 $u_0=\ell(0)=-5989.005\,\mathrm N$。它同时满足车辆静态力界和起点时变力界。保持该力时，[下界与命令的差](../Tests/Counterexamples/PACBFForce.lean#L22)为
+
+$$
+\ell(t)-u_0=\frac{550341}{20}\,t\ \mathrm N,\qquad 0\le t\le h
+$$
+
+其中 $t$ 按秒计。该差在任意正的段内时刻都严格为正，故即使只检查半开段 $[0,h)$，保持命令仍会越界。到达 $h$ 时差为 $2751.705\,\mathrm N$，此后下界维持在 $\ell(h)$，[原命令始终不再允许](../Tests/Counterexamples/PACBFForce.lean#L29)。
+
+**精确修正**　对这个单调收紧的输入盒，[整段允许的常力](../Examples/PACBFForce.lean#L101)恰为
+
+$$
+\bigcap_{t\in[0,h]} U(t)=U(h)=[-3237.3,\ 6474.6]\,\mathrm N.
+$$
+
+最强的整段允许制动命令是 $u_*=-3237.3\,\mathrm N$。在起点将下界抬高 $2751.705\,\mathrm N$ 可精确得到 $u_*$，[Lipschitz 余量检验](../Tests/Counterexamples/PACBFForce.lean#L59)在此例取到锐界。对非单调力界，可分别求[下界最大时刻和上界最小时刻](../ILeanSafeAutonomyCBF/Adaptive/TimedForce.lean#L84)，或用[整段变化率上界](../ILeanSafeAutonomyCBF/Adaptive/TimedForce.lean#L113)保守收紧。
+
+**完整决策**　[起点可行性检验](../Tests/PACBFSample.lean#L51)采用本节初态、第一罚权 $0.1$、辅助输入零、末权 1 和一倍噪声预算。配合各自的松弛量，$u_0$ 与 $u_*$ 均通过同一个冻结程序。对任一 $t>0$，[任何保留原力的决策](../Tests/PACBFSample.lean#L39)均无法通过物理力界。
+
+**适用范围**　失效的是指定保持命令。始终存在满足力界的共同输入，例如[零力](../ILeanSafeAutonomyCBF/Adaptive/TimedForce.lean#L75)。本例没有假设 QP 必定选择 $u_0$，也没有由单一力界的越界推断联合 QP 无解或车辆发生碰撞。
 
 ## 更新规则
 

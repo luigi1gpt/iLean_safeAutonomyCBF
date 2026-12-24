@@ -4,7 +4,7 @@
 
 每条主库公开具名定理或引理都有独立编号。按下表选择要证明的结论，也可用 Ctrl+F 搜索中文、英文、编号或 Lean 名称。条目中的完整声明名链接到源码对应行，复制名称即可在 Lean 中查询。
 
-**第 6 章开发版 · [定义 6.1 和定理 6.1–6.3 的条件版](Chapter6Coverage.md)**　全库 944 条公开定理与引理。查阅 [PACBF 证书](#pacbf-001)、[严格保持与选权](#pacbf-017)、[目标归一化](#pacbf-033)、[辅助行与跟踪](#pacbf-042)、[逐点可行判据](#pacbf-050)、[递归可行性](#pacbf-059)与[保持段安全](#pacbf-061)。
+**第 6 章开发版 · [定义 6.1 和定理 6.1–6.3 的条件版](Chapter6Coverage.md)**　全库 964 条公开定理与引理。查阅 [PACBF 证书](#pacbf-001)、[严格保持与选权](#pacbf-017)、[目标归一化](#pacbf-033)、[辅助行与跟踪](#pacbf-042)、[逐点可行判据](#pacbf-050)、[递归可行性](#pacbf-059)、[保持段安全](#pacbf-061)与[时变力界](#pacbf-062)。
 
 **[v0.5.0 正式版](Release.md#v0-5-0) · [第 5 章](Chapter5Coverage.md)**　该版共 883 条公开定理与引理。相对 `v0.4.0` 新增 304 条。[最终复审修订](Chapter5Remediation.md#final-review)补充了适用条件，保留 `9a9d00c` 的 Lean 声明及编号历史。P3-02 澄清[给定试验的评分](#learn-038)，新增[首次下标](#learn-261)、[合法前缀](#learn-263)、[离线验收](#learn-265)及[固定罚权比较](#learn-269)。P2-10 新增[制动时机与位移损失](#sd-046)、[严格落后的判据](#sd-050)和[损失上界](#sd-052)。P2-09 新增[单行最大值](#con-036)、[联合最大最小值](#con-037)、[冲突区间](#con-041)与[制动界判据](#con-043)。P2-08 新增[学习行判据](#learn-245)、[最优窗口](#learn-253)、[选解相容](#learn-255)与[反馈批次](#learn-260)。P2-07 新增[两轮首停](#learn-232)、[样本保证](#learn-237)、[有限覆盖](#learn-240)及[稠密推广](#learn-242)。P2-06 新增[物理行编码](#ocp-035)、[剩余时长](#feas-124)、[分段速度匹配](#feas-128)及[共同重启](#feas-131)。P2-05 新增[特征闭包判据](#learn-226)、[全域闭性](#learn-227)、[相对闭性](#learn-228)及[正则分类的必要条件](#learn-231)。P2-04 新增[域内解存在性](#feas-120)、[实际重启](#learn-218)与[闭段拼接](#learn-219)。P2-03 新增[幂增益光滑性](#learn-205)、[递推阶数](#learn-206)和[实际导数解释](#learn-216)。P2-02 新增[回放诊断](#learn-179)、[回退门槛](#learn-186)和[算法 1 严格运行](#learn-193)。P2-01 新增[网格评分](#learn-172)、[横截事件导数](#learn-175)和[精确方向最优化的条件](#learn-169)。P1-04 新增[已执行窗口的安全证书](#learn-159)与[多步执行的存在性](#learn-163)。P1-03 新增[两种失败率的精确界](#learn-145)、[停止保证](#learn-149)和[模型存在条件](#learn-153)。P1-02 新增[单步判定充要条件](#learn-135)、[失效条件](#learn-136)和[负记录判据](#learn-138)。第 5 章 P1-01 新增[选解规则与回放证据](#learn-117)、[记录唯一性](#learn-121)、[存在性](#learn-126)及[正负判据](#learn-128)。另有[复合障碍](#learn-106)、[完整保持窗口](#learn-108)、[学习行保留](#learn-110)、[静止陷阱与进展条件](#learn-113)。另见[增广可行性](#learn-074)、[反馈训练](#learn-082)、[实际求解标签](#learn-092)、[泛化与迁移](#learn-097)。前序工作包括[状态标签](#learn-042)、[定义 5.2](#learn-054)、[式 (5.21)](#learn-062)及[定理 5.1 条件版](#learn-067)。第 5.1 节对应 LEARN-001–041。可从[首次激活](#learn-012)、[分类结果转移](#learn-019)、[有限搜索](#learn-034)和[返回轨迹安全](#learn-041)查起。
 
@@ -22,6 +22,7 @@
 | 什么时候需要严格安全和连续选权？ | [严格保持](#pacbf-031) · [定理 6.2 的轨迹等价式](#pacbf-032) · [选权上界](#pacbf-022) |
 | 如何建立 (6.22) 并保留 (6.21) 的最优解？ | [辅助行](#pacbf-043) · [误差导数](#pacbf-046) · [权重补偿](#pacbf-038) · [积分最优性](#pacbf-041) |
 | 当前 PACBF-QP 能否求解，下一步能否继续？ | [可行判据](#pacbf-050) · [取到最优解](#pacbf-052) · [递归可行](#pacbf-059) · [保持段端点](#pacbf-061) · [反例 122](Assumptions.md#pacbf-122) |
+| ACC 在制动力下降或出现扰动后还能保持安全吗？ | [整段力界](#pacbf-066) · [有限时间恢复](#pacbf-070) · [鲁棒安全](#pacbf-077) · [多步策略](#pacbf-080) · [反例 124](Assumptions.md#pacbf-124) |
 | 目标更小或存在扰动时需要核验什么？ | [固定状态换目标](#pacbf-051) · [激活比较](#pacbf-058) · [最坏余量](#pacbf-053) · [反例 123](Assumptions.md#pacbf-123) |
 | 采样评分能否证明最优求解或真实执行？ | [原始判据](#learn-038) · [反例 116](Assumptions.md#score-116) · [执行见证](#learn-263) · [改变罚权](#learn-266) |
 | 表 5.1 的准确率能否预测优化优势？表 5.3 如何换算失败数？ | [反例 117](Assumptions.md#table-117) · [统一深度的调用界](#learn-140) · [统计口径与条件界](Chapter5Coverage.md#failure-counts)。表值推论在测试层。 |
@@ -13489,6 +13490,286 @@ import ILeanSafeAutonomyCBF
 | 数学结论 | 闭段上保持增广安全和输入界，末端即使更换软行和目标也可行。 |
 | Lean 声明 | [`SafeAutonomyCBF.PACBF.IsPACBFWith.held_successor`](../ILeanSafeAutonomyCBF/Synthesis/AdaptiveFeasibility.lean#L84) |
 | 适用限制 | 末端只给出可行决策，下一段仍须验证实际执行。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="pacbf-062"></a>
+
+### PACBF-062 · 制动力下界的 Lipschitz 性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Lipschitz lower force bound |
+| 来源 | [第 6 章 · 第 6.2.3 节与式 (6.23)](Chapter6Coverage.md#acc-force) |
+| 数学假设 | 正质量和重力常数，制动系数有全局 Lipschitz 常数。 |
+| 数学结论 | 时变物理力下界有全局 Lipschitz 常数。 |
+| Lean 声明 | [`SafeAutonomyCBF.PACBF.ForceBounds.lower_lip`](../ILeanSafeAutonomyCBF/Adaptive/TimedForce.lean#L44) |
+| 适用限制 | 不推出下界单调。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="pacbf-063"></a>
+
+### PACBF-063 · 驱动力上界的 Lipschitz 性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Lipschitz upper force bound |
+| 来源 | [第 6 章 · 第 6.2.3 节与式 (6.23)](Chapter6Coverage.md#acc-force) |
+| 数学假设 | 正质量和重力常数，驱动系数有全局 Lipschitz 常数。 |
+| 数学结论 | 时变物理力上界有全局 Lipschitz 常数。 |
+| Lean 声明 | [`SafeAutonomyCBF.PACBF.ForceBounds.upper_lip`](../ILeanSafeAutonomyCBF/Adaptive/TimedForce.lean#L53) |
+| 适用限制 | 上下界的常数可不同。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="pacbf-064"></a>
+
+### PACBF-064 · 物理力盒成员判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Timed force membership |
+| 来源 | [第 6 章 · 第 6.2.3 节与式 (6.23)](Chapter6Coverage.md#acc-force) |
+| 数学假设 | 给定 ForceBounds、时刻与标量力。 |
+| 数学结论 | 属于该时刻输入盒当且仅当同时满足式 (6.23) 两侧不等式。 |
+| Lean 声明 | [`SafeAutonomyCBF.PACBF.ForceBounds.mem_iff`](../ILeanSafeAutonomyCBF/Adaptive/TimedForce.lean#L70) |
+| 适用限制 | 变量单位是牛顿。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="pacbf-065"></a>
+
+### PACBF-065 · 时变力盒包含零
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Zero force in every box |
+| 来源 | [第 6 章 · 第 6.2.3 节与式 (6.23)](Chapter6Coverage.md#acc-force) |
+| 数学假设 | 制动和驱动系数、质量、重力均正。 |
+| 数学结论 | 任何时刻零力均允许。 |
+| Lean 声明 | [`SafeAutonomyCBF.PACBF.ForceBounds.zero_mem`](../ILeanSafeAutonomyCBF/Adaptive/TimedForce.lean#L75) |
+| 适用限制 | 未检查控制障碍约束。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="pacbf-066"></a>
+
+### PACBF-066 · 整段恒力可行的两处极值判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Critical times of a held force |
+| 来源 | [第 6 章 · 第 6.2.3 节与式 (6.23)](Chapter6Coverage.md#acc-force) |
+| 数学假设 | 非空闭时间段，使用 ForceBounds。 |
+| 数学结论 | 存在两个时刻，对一切恒力，整段合法等价于通过这两个时刻分别给出的下界和上界。 |
+| Lean 声明 | [`SafeAutonomyCBF.PACBF.ForceBounds.exists_critical_times`](../ILeanSafeAutonomyCBF/Adaptive/TimedForce.lean#L84) |
+| 适用限制 | 两个时刻可能不同，也可能处于区间内部。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="pacbf-067"></a>
+
+### PACBF-067 · 收缩力盒的末端判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Endpoint test for shrinking force boxes |
+| 来源 | [第 6 章 · 第 6.2.3 节与式 (6.23)](Chapter6Coverage.md#acc-force) |
+| 数学假设 | 非空闭段内制动和驱动系数都单调不增。 |
+| 数学结论 | 恒力整段合法当且仅当末时刻合法。 |
+| Lean 声明 | [`SafeAutonomyCBF.PACBF.ForceBounds.holds_iff_end`](../ILeanSafeAutonomyCBF/Adaptive/TimedForce.lean#L98) |
+| 适用限制 | 单调性只假设在该段上。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="pacbf-068"></a>
+
+### PACBF-068 · 按力界变化率预留裕量
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Lipschitz reserve on the force box |
+| 来源 | [第 6 章 · 第 6.2.3 节与式 (6.23)](Chapter6Coverage.md#acc-force) |
+| 数学假设 | 力上下界在段内有 Lipschitz 常数，起点分别留出对应常数乘时长的裕量。 |
+| 数学结论 | 同一力在全闭段合法。 |
+| Lean 声明 | [`SafeAutonomyCBF.PACBF.ForceBounds.holds_of_margin`](../ILeanSafeAutonomyCBF/Adaptive/TimedForce.lean#L113) |
+| 适用限制 | 一般只充分，单段线性收缩时可取等。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="pacbf-069"></a>
+
+### PACBF-069 · 恢复过程的积分恒等式
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Integrating factor balance |
+| 来源 | [第 6 章 · 第 6.2.3 节的有限时间恢复](Chapter6Coverage.md#acc-recovery) |
+| 数学假设 | 闭段上给出真实导数，导数和权重连续，终点在该段内。 |
+| 数学结论 | 积分因子乘当前值等于初值加累计加权残差。 |
+| Lean 声明 | [`SafeAutonomyCBF.PACBF.RecoveryOn.balance`](../ILeanSafeAutonomyCBF/Adaptive/Recovery.lean#L59) |
+| 适用限制 | 适用于线性标量行。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="pacbf-070"></a>
+
+### PACBF-070 · 有限时间恢复到非负的判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Criterion for nonnegative recovery |
+| 来源 | [第 6 章 · 第 6.2.3 节的有限时间恢复](Chapter6Coverage.md#acc-recovery) |
+| 数学假设 | 满足恢复正则性，实际残差在闭段非负。 |
+| 数学结论 | 截至给定时刻曾达到非负，当且仅当累计加权残差不小于初始缺口。 |
+| Lean 声明 | [`SafeAutonomyCBF.PACBF.RecoveryOn.recovered_iff`](../ILeanSafeAutonomyCBF/Adaptive/Recovery.lean#L83) |
+| 适用限制 | 等号可以只达到零。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="pacbf-071"></a>
+
+### PACBF-071 · 有限时间恢复到严格正的判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Criterion for positive recovery |
+| 来源 | [第 6 章 · 第 6.2.3 节的有限时间恢复](Chapter6Coverage.md#acc-recovery) |
+| 数学假设 | 满足恢复正则性，实际残差在闭段非负。 |
+| 数学结论 | 截至给定时刻曾严格为正，当且仅当累计加权残差严格超过初始缺口。 |
+| Lean 声明 | [`SafeAutonomyCBF.PACBF.RecoveryOn.positive_iff`](../ILeanSafeAutonomyCBF/Adaptive/Recovery.lean#L98) |
+| 适用限制 | 每个时刻残差严格正仍可能不足。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="pacbf-072"></a>
+
+### PACBF-072 · 累计恢复量的线性下界
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Lower bound on cumulative recovery |
+| 来源 | [第 6 章 · 第 6.2.3 节的有限时间恢复](Chapter6Coverage.md#acc-recovery) |
+| 数学假设 | 权重非负且实际残差有统一严格正下界，满足恢复正则性。 |
+| 数学结论 | 累计加权残差至少为已过时长乘该下界。 |
+| Lean 声明 | [`SafeAutonomyCBF.PACBF.RecoveryOn.residual_lower`](../ILeanSafeAutonomyCBF/Adaptive/Recovery.lean#L114) |
+| 适用限制 | 只在给定区间内使用。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="pacbf-073"></a>
+
+### PACBF-073 · 首次过零的时限与符号
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Finite crossing and signs |
+| 来源 | [第 6 章 · 第 6.2.3 节的有限时间恢复](Chapter6Coverage.md#acc-recovery) |
+| 数学假设 | 负初值，非负权重，残差至少为正数 ε，正则区间覆盖初始缺口除以 ε 的时长。 |
+| 数学结论 | 此前或届时存在唯一零点，之前严格负、之后至段末严格正。 |
+| Lean 声明 | [`SafeAutonomyCBF.PACBF.RecoveryOn.crossing`](../ILeanSafeAutonomyCBF/Adaptive/Recovery.lean#L134) |
+| 适用限制 | 过零时本身不严格正，也不保证恢复前的物理安全。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="pacbf-074"></a>
+
+### PACBF-074 · 扰动下一阶安全余量的等价式
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Worst relative speed in the first level |
+| 来源 | [第 6 章 · 第 6.2.3 节的双通道扰动](Chapter6Coverage.md#acc-robust) |
+| 数学假设 | 相对速度扰动半径非负。 |
+| 数学结论 | 收紧后的一级非负当且仅当对每个允许扰动真实一级均非负。 |
+| Lean 声明 | [`SafeAutonomyCBF.PACBF.RobustGap.level_iff`](../ILeanSafeAutonomyCBF/Adaptive/RobustGap.lean#L32) |
+| 适用限制 | 采用加性速度扰动。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="pacbf-075"></a>
+
+### PACBF-075 · 双扰动下共同决策的等价式
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Common decision for two disturbances |
+| 来源 | [第 6 章 · 第 6.2.3 节的双通道扰动](Chapter6Coverage.md#acc-robust) |
+| 数学假设 | 两扰动半径及第一罚权非负，固定同一组决策。 |
+| 数学结论 | 收紧行非负当且仅当所有允许扰动下收紧一级的导数行非负。 |
+| Lean 声明 | [`SafeAutonomyCBF.PACBF.RobustGap.row_iff`](../ILeanSafeAutonomyCBF/Adaptive/RobustGap.lean#L41) |
+| 适用限制 | 扰动集是两个闭区间的直积。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="pacbf-076"></a>
+
+### PACBF-076 · 鲁棒行的精确裕量
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Exact reserve of the robust row |
+| 来源 | [第 6 章 · 第 6.2.3 节的双通道扰动](Chapter6Coverage.md#acc-robust) |
+| 数学假设 | 给定间距、相对速度、两通道半径和决策。 |
+| 数学结论 | 收紧行等于名义行减去加速度半径与两权重之和乘速度半径的总和。 |
+| Lean 声明 | [`SafeAutonomyCBF.PACBF.RobustGap.row_eq`](../ILeanSafeAutonomyCBF/Adaptive/RobustGap.lean#L56) |
+| 适用限制 | 代数恒等式本身不提供安全保证。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="pacbf-077"></a>
+
+### PACBF-077 · 双扰动下闭段安全性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Safety under two bounded disturbances |
+| 来源 | [第 6 章 · 第 6.2.3 节的双通道扰动](Chapter6Coverage.md#acc-robust) |
+| 数学假设 | 间距、罚权、收紧一级初值非负，实际导数匹配，噪声有界，辅助行和收紧行逐时成立，末权非负。 |
+| 数学结论 | 闭段内间距、罚权、收紧一级和实际一级均非负。 |
+| Lean 声明 | [`SafeAutonomyCBF.PACBF.RobustGap.safe_on`](../ILeanSafeAutonomyCBF/Adaptive/RobustGap.lean#L64) |
+| 适用限制 | 要求给定解，未对噪声求导。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="pacbf-078"></a>
+
+### PACBF-078 · 冻结鲁棒程序的决策判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Robust frozen decision test |
+| 来源 | [第 6 章 · 第 6.2.3 节的双通道扰动](Chapter6Coverage.md#acc-robust) |
+| 数学假设 | 给定冻结参数、力盒、加速度映射、软行、目标及完整决策。 |
+| 数学结论 | 可行当且仅当输入、辅助行、末权、收紧行及每个松弛条件同时满足。 |
+| Lean 声明 | [`SafeAutonomyCBF.PACBF.RobustGap.feasible_iff`](../ILeanSafeAutonomyCBF/Synthesis/DisturbedHold.lean#L36) |
+| 适用限制 | 不讨论最小值。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="pacbf-079"></a>
+
+### PACBF-079 · 冻结鲁棒程序非空的充要条件
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Feasibility of the robust program |
+| 来源 | [第 6 章 · 第 6.2.3 节的双通道扰动](Chapter6Coverage.md#acc-robust) |
+| 数学假设 | 加速度随力单调不减，辅助输入和末权无额外上界，软松弛自由。 |
+| 数学结论 | 力盒非空，且间距正、收紧一级正、下端制动配最小辅助输入与零末权通过收紧行三者至少一项成立，恰好刻画可行性。 |
+| Lean 声明 | [`SafeAutonomyCBF.PACBF.RobustGap.isFeasible_iff`](../ILeanSafeAutonomyCBF/Synthesis/DisturbedHold.lean#L45) |
+| 适用限制 | 仅为给定状态与时刻的存在判据。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="pacbf-080"></a>
+
+### PACBF-080 · 时变状态集内的鲁棒递归可行性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Policy recursion in a time-dependent tube |
+| 来源 | [第 6 章 · 第 6.2.3 节的采样策略](Chapter6Coverage.md#acc-policy) |
+| 数学假设 | 策略在每个集合内可行，对每种扰动有解，每个解从当前点出发、全段合格并到达下一集合。 |
+| 数学结论 | 任意给定有限步内该策略可继续执行且终端可行。 |
+| Lean 声明 | [`SafeAutonomyCBF.PACBF.Program.robustRun_of_tube`](../ILeanSafeAutonomyCBF/Synthesis/DisturbedHold.lean#L103) |
+| 适用限制 | 不量化所有最优策略。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="pacbf-081"></a>
+
+### PACBF-081 · 给定扰动序列的实际路径提取
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Path extraction for a disturbance sequence |
+| 来源 | [第 6 章 · 第 6.2.3 节的采样策略](Chapter6Coverage.md#acc-policy) |
+| 数学假设 | 给定策略满足 RobustRun，并指定扰动序列。 |
+| 数学结论 | 存在节点和分段解，首尾拼接、逐段执行和验证，末节点程序可行。 |
+| Lean 声明 | [`SafeAutonomyCBF.PACBF.Program.RobustRun.paths`](../ILeanSafeAutonomyCBF/Synthesis/DisturbedHold.lean#L119) |
+| 适用限制 | 只对指定有限前缀作结论。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
 <a id="maintenance"></a>

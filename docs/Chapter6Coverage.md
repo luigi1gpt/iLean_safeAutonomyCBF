@@ -8,7 +8,9 @@
 
 **定理 6.3**　冻结程序有精确的[可行判据](#program63)。对执行行激活的采样读法，[反例 122](Assumptions.md#pacbf-122) 否定仅凭提前激活保证后继可行的推论。给出[定理 6.3 的有限步条件版](#theorem63)并用[反例 123](Assumptions.md#pacbf-123)检查目标调小后的后继。
 
-三批均以 `v0.5.0` 为稳定基线。定义 6.1 与定理 6.1 从 `6ac98b7` 开始，第 6.2.1 节从 `f09dd16` 开始，第 6.2.2 节从 `821b394` 开始，止于备注 6.3。按参考书 PDF 页序计数，封面为第 1 页。传统参数估计仅作背景。
+**第 6.2.3 节**　[式 (6.23) 与反例 124](#acc-force)区分采样点与整段的输入合法性。复用反例 121 给出[有限时间恢复判据](#acc-recovery)，再验证[双通道扰动](#acc-robust)下[300 个保持段的实际执行](#acc-policy)。
+
+四批均以 `v0.5.0` 为稳定基线。定义 6.1 与定理 6.1 从 `6ac98b7` 开始，第 6.2.1 节从 `f09dd16` 开始，第 6.2.2 节从 `821b394` 开始，第 6.2.3 节从 `312be37` 开始，止于第 87 页的 ACC 讨论。按参考书 PDF 页序计数，封面为第 1 页。传统参数估计仅作背景。
 
 | 书页 | PDF 页 | 对象 | 本批证据 |
 | --- | --- | --- | --- |
@@ -24,6 +26,9 @@
 | 81 | 97 | 式 (6.18)–(6.20) | [辅助行、跟踪与松弛](#tracking63) |
 | 82 | 98 | 式 (6.21)–(6.22) | [归一化和最优性](#objective63)、[冻结程序](#program63) |
 | 82–83 | 98–99 | 定理 6.3、备注 6.3 | [递归可行性](#theorem63)、[目标与噪声](#remark63) |
+| 83–84 | 99–100 | ACC、式 (6.23)、图 6.1 | [物理力、增广模型与归一化](#acc-force) |
+| 85–86 | 101–102 | 图 6.2–6.5 | [双通道扰动与逐点可行性](#acc-robust)、[30 秒执行](#acc-policy) |
+| 87 | 103 | 一级负值后的恢复 | [反例 121 的复用与精确条件](#acc-recovery) |
 
 <a id="acc"></a>
 
@@ -383,8 +388,168 @@ $$
 **有界噪声**　[PACBF-053](TheoremIndex.md#pacbf-053) 对固定决策验证
 $\forall e\in[-\rho,\rho],\ A(w)+e+rB\ge0\iff A(w)-\rho+rB\ge0$，其中 $\rho\ge0$。量词顺序为先选决策、后容许扰动。[余量测试](../Tests/AdaptiveFeasibility.lean)给出标称取等及增加单位余量的对照。若误差经负系数进入、作用于状态测量、改变输入域或影响后续轨迹，须先构造统一有效的行下界，并对所有允许扰动的实际后继核查留域。只试一个正端点不能提供这类保证。
 
+<a id="acc-force"></a>
+
+## 第 6.2.3 节与式 (6.23)　物理力、采样与制动能力
+
+**结论的范围**　原书讨论两种变化。制动能力下降会收缩输入区间，噪声会改变实际轨迹。即便起点的完整决策可行，零阶保持也可能立即越过力界。[反例 124](Assumptions.md#pacbf-124)量化这一差距。另有[一条显式策略](#acc-policy)可以在指定的两类道路和扰动下安全执行 30 秒。它给出可行性见证，未比较目标值。
+
+### 模型和量纲
+
+复用[第 4 章车辆参数](../Examples/ACCTable.lean)，在[本节初态](../Examples/PACBFForce.lean#L24)单独指定 $x=(v,z)=(20,100)$，不沿用第 4 章的初速 $6$。前车速度 $v_p=13.89$，跟踪目标 $v_d=24$，速度范围 $[0,30]$，单位均为 m/s。质量 $M=1650$ kg，重力加速度 $g=9.81$ m/s²，最小车距 $l_p=10$ m，采样间隔 $\Delta=0.1$ s，跟踪系数为 10。记
+
+$$
+b=z-l_p,\qquad s=v_p-v,\qquad a(v,u)=\frac{u-F_R(v)}{M},\qquad
+F_R(v)=0.1+5v+0.25v^2\quad(v>0).
+$$
+
+在正速度区，$\dot z=s,\ \dot v=a(v,u)$。[动力学桥接](../Examples/PACBFVehicle.lean#L51)明确使用 $v>0$，从而可以用光滑延拓计算 Lie 导数。实际 300 段证明使用含阻力的物理模型，并证明解不离开正速度区。
+
+$$
+\ell(t)=-c_d(t)Mg\ \le u(t)\le\ h(t)=c_a(t)Mg. \tag{6.23}
+$$
+
+[时变力界](../ILeanSafeAutonomyCBF/Adaptive/TimedForce.lean#L24)允许两个系数独立变化。原式要求系数严格正。为接入式 (6.17) 的时变盒，此接口另假设全局 Lipschitz 性。实验取 $c_a=0.4$。[PACBF-062](TheoremIndex.md#pacbf-062)、[PACBF-063](TheoremIndex.md#pacbf-063)、[PACBF-064](TheoremIndex.md#pacbf-064)、[PACBF-065](TheoremIndex.md#pacbf-065) 给出两侧正则性、成员等价和零力见证。[除以质量](../Examples/PACBFForce.lean#L74)得到 $[-c_dg,c_ag]$，[净加速度](../Examples/PACBFForce.lean#L81)还要两端同时减去 $F_R(v)/M$。图中的 $u/M$ 与 $\dot v$ 数值可以不同。
+
+### 增广与执行行
+
+[二阶模型](../Examples/PACBFVehicle.lean#L44)采用恒等增益，$p=p_1$ 是辅助状态，$\dot p=\nu$，$r=p_2$ 是当次末权。[物理相对阶为二](../Examples/PACBFVehicle.lean#L55)，[辅助相对阶为一](../Examples/PACBFVehicle.lean#L68)。辅助约束为 $\nu+p\ge0$，末权要求 $r\ge0$。按乘积法则，
+
+$$
+\psi_1=s+pb,\qquad
+\dot\psi_1+r\psi_1=-a(v,u)+(p+r)s+(\nu+rp)b.
+$$
+
+[实际行](../Examples/PACBFVehicle.lean#L167)与[核对余项后的展开式](../Examples/PACBFVehicle.lean#L240)一致，项 $\nu b$ 不能遗漏。[增广初值](../Examples/PACBFVehicle.lean#L187)同时检查 $b,\psi_1,p$。[定义 6.1 证书](../Examples/PACBFVehicle.lean#L260)及[展开证书](../Examples/PACBFVehicle.lean#L272)针对尚未施加时变力盒的系统。力盒内的实际共同决策另用[冻结程序等价式](../Examples/PACBFACC.lean#L62)验证。这样可以把“求上确界时有足够的力”和“这条道路能提供所需的力”分开。
+
+### 整段允许的恒力
+
+同一 $u$ 在 $[a,d]$ 合法当且仅当
+
+$$
+\max_{t\in[a,d]}\ell(t)\le u\le\min_{t\in[a,d]}h(t).
+$$
+
+[PACBF-066](TheoremIndex.md#pacbf-066) 给出两个可独立选取的极值时刻。若制动和驱动系数在这段均不增，[PACBF-067](TheoremIndex.md#pacbf-067) 将检查化为末端一次。只知道力界的 Lipschitz 常数 $L_\ell,L_h$ 时，[PACBF-068](TheoremIndex.md#pacbf-068) 给出充分条件 $\ell(a)+L_\ell(d-a)\le u\le h(a)-L_h(d-a)$。所有界均以 N 计。力盒包含零不保证通过障碍行。
+
+**压力测试**　图 6.1 提供了制动能力下降的场景。检验选取一个采样周期作为下降时长，把本地起点设为 $0$，并将系数在两端作常数延拓。该时长与本节起点的组合由本库选定，未从图线反推激活时刻或最优控制。
+
+$$
+c_d(t)=\max\{0.20,\ 0.37-1.7\max(t,0)\}.
+$$
+
+在 $[0,0.1]$，下界从 $-5989.005$ N 上升到 $-3237.3$ N。[反例 124](../Tests/Counterexamples/PACBFForce.lean#L43)证明旧下界 $u_0$ 在所有正时刻都不合法。段内超限量为 [每秒 27517.05 N 乘以已过秒数](../Tests/Counterexamples/PACBFForce.lean#L22)，末端为 $2751.705$ N。[变化率裕量](../Tests/Counterexamples/PACBFForce.lean#L59)恰好给出最小可保持力 $-3237.3$ N。[加强检验](../Tests/PACBFSample.lean#L51)在同一初态用完整鲁棒程序验证两组决策均可行。保持 $u_0$ 后，[任意状态和松弛](../Tests/PACBFSample.lean#L39)均无法修复违法的物理力。修正力在此处只解决整段力界，轨迹安全另证。
+
+### 归一化与图 6.1–6.5
+
+第 84 页的 $u_{\rm lim}=(c_ag)^2=15.397776$ 是 $(u/M)^2$ 在本例力盒上的上确界。一般情形的[充要条件](../Tests/PACBFCalibration.lean#L39)是同一时刻 $c_d\le c_a$。[数值检验](../Tests/PACBFCalibration.lean#L71)使用精确有理数。若改用净加速度平方，即使 $c_d=c_a=0.4$，在 $v=20$ 的最大制动端也会[超过该尺度](../Tests/PACBFCalibration.lean#L79)。
+
+取 $\eta=e^{-12}$。原例 $c_0=\eta,\ W_1=2\eta,\ P_1=Q=1/2$ 的和为 $1+3\eta$，再加 $p_{\rm acc}=\eta$ 则为 $1+4\eta$。[两种计数](../Tests/PACBFCalibration.lean#L23)都不等于 1，不能直接套用[权重和为一的接口](../Tests/PACBFCalibration.lean#L29)。若要标准化，在固定同一目标的全部项后可统一除以总和。正比例缩放不改变同一可行集上的优劣次序。
+
+第 84 页的末项尺度写作 $p_{1,\max}^2$，式 (6.22) 惩罚的是末权偏差。本例将同一数值尺度用于 $p_2$ 的偏差。[本库冻结目标](../Examples/PACBFACC.lean#L34)取
+
+$$
+\frac{\eta(u/M)^2+2\eta\nu+\tfrac12\delta_1^2+\eta\delta_{\rm acc}^2+\tfrac12(r-1)^2}{u_{\rm lim} .
+$$
+
+[二次表示](../Examples/PACBFACC.lean#L47)与权重和条件分别核验。两个跟踪目标为 $p_1^*=0.1,\ v_d=24$，[软行](../Examples/PACBFACC.lean#L38)松弛可自由选取。上述参考尺度不充当 $\nu$、末权或松弛的硬上限。目标自身也不能强制实际反馈保持可行。
+
+| 图与书页 | 可从图文得到的证据 | 本库的验证边界 |
+| --- | --- | --- |
+| 6.1，第 84 页 | 以车距余量为横坐标，随接近前车从右往左读。制动界在激活后收缩，图中标记了 HOCBF 算例的失效。 | 核查归一化和恒力保持。[固定第一权重](../Examples/PACBFVehicle.lean#L180)时执行行与第 4 章 HOCBF 行相同。 |
+| 6.2、6.3，第 85 页 | 比较 $c_d=0.40,0.33,0.30,0.26,0.23$ 及变化界下速度、罚权与输入的变化。 | 曲线反映所选参数与轨迹，不能推出所有较弱制动能力下均无安全策略。 |
+| 6.4、6.5，第 86–87 页 | 固定 $c_d=0.23$，比较一倍和两倍噪声。图中两倍噪声 HOCBF 的失效标记约为 6.9 s。 | 检查两组初值裕量。一倍幅值下给出逐路径证明。图示时刻与随机轨迹未作为 Lean 结论。 |
+
+**固定增益的对照**　对 $0<v\le30$ 且 $s+0.1b\ge0$ 的状态，取 $\nu=0,\ p=0.1,\ r=1$。[名义共同见证](../Tests/PACBFSample.lean#L66)证明 $u=-3237.3$ N 在上述变化界内满足完整名义程序，也属于第 4 章固定输入盒下的 HOCBF 输入集。因而仅凭约束激活，不能推出这些前提下的逐点无解。该结论不假设下一采样点仍满足一级条件，也未证明仿真中选择的控制器采用这一见证。
+
+<a id="acc-recovery"></a>
+
+## 第 87 页　负值何时能恢复
+
+原书以线性扩展增益讨论 $\psi_1<0$ 时的恢复，正文中的式号写作 (8.9)。这里直接核查所展示的不等式。令 $y=\psi_1,\ r=p_2$，实际残差为 $q=\dot y+ry$。若 $q\ge0,\ r>0$，负值处有 $\dot y\ge-ry>0$。这一步只控制增长方向。若一级曾经为负，就已失去该层从初始时刻起始终非负的性质，后续过零也不会改变这段历史。
+
+**复用[反例 121](Assumptions.md#pacbf-121)**　沿同一条已验证闭环轨迹，$y(t)=-e^{-t}$，导数 $e^{-t}>0$。取 $r=1$ 时，[实际末行恒为零](../Tests/PACBFRecovery.lean#L36)，任意有限正时间仍有 $y<0$。保持物理及辅助轨迹不变，将末权换为 $1/2$，[实际输入仍合法且末行严格正](../Tests/PACBFRecovery.lean#L54)，$q=e^{-t}/2$。但从 0 到 $t$ 的[累计加权残差仍小于 1](../Tests/PACBFRecovery.lean#L73)，恰好还差 $e^{-t/2}$。这个例子针对标量恢复推理，并非对图 6.5 的数值复现。
+
+**精确条件**　[恢复接口](../ILeanSafeAutonomyCBF/Adaptive/Recovery.lean#L25)给定闭段 $[a,d]$ 上的真实导数，要求导数和权重连续。设
+
+$$
+E(t)=\exp\!\left(\int_a^t r(u)\,du\right),\qquad
+J(t)=\int_a^t E(u)q(u)\,du .
+$$
+
+[PACBF-069](TheoremIndex.md#pacbf-069) 证明 $E(t)y(t)=y(a)+J(t)$。当 $q\ge0$ 时，$J$ 单调不减。对 $a\le t\le d$，
+
+| 截至 $t$ 的目标 | 充要条件 | 证明 |
+| --- | --- | --- |
+| 存在 $s\in[a,t]$ 使 $y(s)\ge0$ | $J(t)\ge-y(a)$ | [PACBF-070](TheoremIndex.md#pacbf-070) |
+| 存在 $s\in[a,t]$ 使 $y(s)>0$ | $J(t)>-y(a)$ | [PACBF-071](TheoremIndex.md#pacbf-071) |
+
+**可计算的时限**　若 $y(a)<0,\ r\ge0$ 且 $q\ge\varepsilon>0$，[PACBF-072](TheoremIndex.md#pacbf-072) 给出 $J(t)\ge\varepsilon(t-a)$。只要区间覆盖 $a-y(a)/\varepsilon$，[PACBF-073](TheoremIndex.md#pacbf-073) 保证有唯一过零时刻 $s\le a-y(a)/\varepsilon$，此前严格负，之后至段末严格正。到时限可能刚好为零。取 $y(t)=t-1,\ r(t)=(1+t)/2$，在 $[0,3]$ 上可选 $\varepsilon=1/2$，[时限为 2](../Tests/PACBFRecovery.lean#L100)，[时刻 1 刚好补足缺口](../Tests/PACBFRecovery.lean#L108)。
+
+恢复前的物理间距安全要单独核查。此证明要求实际导数成立，不能将扰动跳变处的差分直接代入，也不从仿真中的短暂回升推导必然恢复。若使用其他增益，要重新检查负半轴的符号及比较估计。
+
+<a id="acc-robust"></a>
+
+## 两个噪声通道与逐点可行性
+
+将速度噪声按其对相对速度的贡献记为 $w$，若原始误差加在自车速度上便取其相反数，对称区间不变。加速度噪声记为 $e$。沿每个实际解要求
+
+$$
+\dot b=s+w,\quad \dot s=-a(v,u)-e,\quad \dot p=\nu,\quad
+|w|\le\rho,\quad |e|\le\sigma .
+$$
+
+这里假定实际状态可用，阻力按实际速度计算。测量误差若还进入反馈或阻力函数，须另行估计其影响。本模型不假设独立采样、等概率或某个特定随机种子。
+
+**先选输入，再量化扰动**　令 $H=s-\rho+pb$。[PACBF-074](TheoremIndex.md#pacbf-074) 证明 $H\ge0$ 等价于对每个 $w$ 都有 $s+w+pb\ge0$。以 $H$ 作为可微的一级量，无需对 $w$ 求导。若 $p\ge0$，同一组 $(u,\nu,r)$ 对所有允许的 $w,e$ 均使 $\dot H+rH\ge0$，当且仅当
+
+$$
+R(u,\nu,r)=-a(v,u)-\sigma+\nu b+p(s-\rho)+rH\ge0 .
+$$
+
+[PACBF-075](TheoremIndex.md#pacbf-075)、[PACBF-076](TheoremIndex.md#pacbf-076) 表明该行对名义行的收紧量恰为 $\sigma+(p+r)\rho$。这里的等价性对应收紧后的 $H$，没有将含时变 $w$ 的瞬时一级直接微分。当初始 $b,p,H$ 非负，段内始终满足 $\nu+p\ge0,\ r\ge0,\ R\ge0$ 时，[PACBF-077](TheoremIndex.md#pacbf-077) 依次保持 $p,H,b$ 非负，并给出实际一级非负。只在采样点检查 $R$ 不满足这一定理的前提。
+
+**消去决策**　[PACBF-078](TheoremIndex.md#pacbf-078) 检查力盒、辅助行、末权、收紧行与两类软行。加速度关于力单调不减，$\nu\ge-p,\ r\ge0$ 均无额外上限，松弛自由时，[PACBF-079](TheoremIndex.md#pacbf-079) 和[车辆实例](../Examples/PACBFACC.lean#L73)给出
+
+$$
+\mathrm{Feasible}\ \Longleftrightarrow\
+\ell(t)\le h(t)\ \land\ \big(b>0\ \lor\ H>0\ \lor\ R(\ell(t),-p,0)\ge0\big).
+$$
+
+间距正时可提高 $\nu$，收紧一级正时可提高 $r$。两者均非正时，从下端制动、最小辅助输入和零末权得到最大行值。式 (6.23) 自动给出 $\ell\le h$。若 $b=H=0$，[边界条件](../Examples/PACBFACC.lean#L86)精确化为 $a(v,\ell(t))\le-\sigma$，此时提高任一个权重都不能补回制动力。逐点存在不蕴含后继存在。
+
+| 本节初态 $b=90,\ s=-6.11,\ p=0.1$ | $(\rho,\sigma)$ | [一级初始余量](../Tests/PACBFSample.lean#L25) | 可得结论 |
+| --- | --- | --- | --- |
+| 无噪声 | $(0,0)$ | $2.89$ | 名义一级合格 |
+| 一倍 | $(2,0.45)$ | $0.89$ | 下述构造在所有允许路径上有效 |
+| 两倍 | $(4,0.9)$ | $-1.11$ | 最坏的初始一级已为负，无法应用本证书。虽 $b>0$ 仍有冻结可行解，不能据此推断碰撞或全程安全。 |
+
+<a id="acc-policy"></a>
+
+## 300 个保持段的物理执行
+
+**道路和策略**　以下是为验证存在性构造的反馈。假设道路的[时变输入盒](../Examples/PACBFTube.lean#L28)始终包含 $[-2475,1650]$ N。这项充分条件同时覆盖[反例 124 的时变道路](../Examples/PACBFTube.lean#L31)和[制动系数 0.23 的道路](../Examples/PACBFTube.lean#L44)。保持 $p=0.1,\ \nu=0,\ r=1$。第 $k$ 个节点读取 $v_k$ 后选择[恒力](../Examples/PACBFTube.lean#L48)，不预知下一段扰动。
+
+| 采样条件 | 保持力 | 速度估计的用途 |
+| --- | ---: | --- |
+| 前 80 段 | $-2475$ N | 每段降速至少 0.10 m/s，至多 0.21 m/s |
+| 此后 $v_k\le6$ | $1650$ N | 保证低速时回升，段内不超过 6.2 m/s |
+| 此后 $v_k>6$ | $-1650$ N | 使速度保持在后续允许区间内 |
+
+**闭段证明**　每段的[两个扰动](../Examples/PACBFNoiseFlow.lean#L31)各自连续，在 $[0,0.1]$ 上满足一倍幅值，段与段之间可以切换。[局部物理解](../Examples/PACBFNoiseFlow.lean#L39)以采样点为初值。证明分四步。
+
+1. [解的存在性](../Examples/PACBFNoiseFlow.lean#L120)先将速度限制在 $[1,21]$ 以得到全局 Lipschitz 的辅助动力学，再用[所有解的速度界](../Examples/PACBFNoiseFlow.lean#L110)去掉截断。若初速在 $[3,20]$，则对每个 $0\le\tau\le0.1$，有
+   $v_k+(u/1650-0.6)\tau\le v(\tau)\le v_k+(u/1650+0.5)\tau$。
+2. 在 $k<80$ 取 $20-0.21k\le v_k\le20-0.10k$，从第 80 个节点起取 $3\le v_k\le12$。[段内速度](../Examples/PACBFTube.lean#L88)始终在 $[3,20]$，[末端速度](../Examples/PACBFTube.lean#L101)满足下一节点要求。
+3. 制动时先用[比较增益零的行](../Examples/PACBFTube.lean#L132)控制 $H$，避免预设整个区间 $H\ge0$。驱动时由 $v\le6.2$ 得 $\dot b\ge13.89-6.2-2>0$，先保证 $b\ge0$ 再使用[驱动行](../Examples/PACBFTube.lean#L140)。[闭段比较](../Examples/PACBFPolicy.lean#L26)保持 $b,H$，[实际末权为 1 的行](../Examples/PACBFTube.lean#L147)继而全段成立。实际保持量为 $u,\nu,r$，软行松弛可由当前状态重新见证。
+4. [段内性质](../Examples/PACBFPolicy.lean#L88)用绝对时刻 $k/10+\tau$ 检查输入。[PACBF-080](TheoremIndex.md#pacbf-080) 将策略可行、每种扰动有解、每个解全段安全并进入下一状态集，合成为[任意有限步递归可行性](../Examples/PACBFPolicy.lean#L95)。[PACBF-081](TheoremIndex.md#pacbf-081) 从任意给定的扰动序列中提取相互衔接的实际路径。
+
+**可执行验收**　[变化界](../Tests/PACBFACC.lean#L22)与[固定制动系数](../Tests/PACBFACC.lean#L27)均按 $\eta=e^{-12}$ 实例化。[300 段物理路径](../Tests/PACBFACC.lean#L34)给出每段起点的完整可行指令、实际微分方程、端点拼接、全段 $z\ge10$ m、速度与输入界，以及 $t=30$ s 仍有可行决策。这条策略速度始终不超过 20 m/s，因而不会达到 24 m/s 的跟踪目标。它验证安全与可行性，未断言最优解都会选它、复现原图或具备同样的后继性质。对最优选解的量词请见[定理 6.3 条件版](#theorem63)。
+
+[独立下游调用](LibraryUsage.md#pacbf-acc)只导入总入口，改用另一套无阻力模型，分别检查[过零时限](../integration/Downstream/IntegralDemo/AdaptiveCruise.lean#L38)、[扰动行](../integration/Downstream/IntegralDemo/AdaptiveCruise.lean#L73)、[有限步执行](../integration/Downstream/IntegralDemo/AdaptiveCruise.lean#L106)和[路径提取](../integration/Downstream/IntegralDemo/AdaptiveCruise.lean#L116)，再核对[真实段导数](../integration/Downstream/IntegralDemo/AdaptiveCruise.lean#L128)。
+
 <a id="update"></a>
 
 ## 维护与复验
 
-按[入库流程](TheoremAdmission.md#chapter-membership)登记主库编号与来源。前两批各新增 16 条公开结论，本批新增 29 条，第 6 章累计 61 条。[定理 6.3 的下游调用](LibraryUsage.md#pacbf-qp)同时检查任意有限步和保持段端点。定理 6.2 的[下游项目](../integration/Downstream/IntegralDemo/PACBFStrict.lean#L23)直接验证真实轨迹、等价式的两个方向及指数估计，历史中的 `v0.6.0-dev` 仅标识开发批次。Lake 版本仍为 `0.5.0`，正式标签不含本章。按[本地验证](../README.md#本地验证)和[使用说明](LibraryUsage.md#pacbf)复验。
+按[入库流程](TheoremAdmission.md#chapter-membership)登记主库编号与来源。前两批各新增 16 条公开结论，第 6.2.2 节新增 29 条，第 6.2.3 节新增 20 条，第 6 章累计 81 条。[定理 6.3 的下游调用](LibraryUsage.md#pacbf-qp)同时检查任意有限步和保持段端点。定理 6.2 的[下游项目](../integration/Downstream/IntegralDemo/PACBFStrict.lean#L23)直接验证真实轨迹、等价式的两个方向及指数估计，历史中的 `v0.6.0-dev` 仅标识开发批次。Lake 版本仍为 `0.5.0`，正式标签不含本章。按[本地验证](../README.md#本地验证)和[使用说明](LibraryUsage.md#pacbf)复验。
