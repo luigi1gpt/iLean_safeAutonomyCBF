@@ -882,3 +882,19 @@ v0.5.0-dev	LEARN-266	add	SafeAutonomyCBF.Learning.Online.reweight_feasibleSet	16
 v0.5.0-dev	LEARN-267	add	SafeAutonomyCBF.Learning.Online.reweight_sampled	11917829501437204679	更换固定罚权保持给定记录的采样观测
 v0.5.0-dev	LEARN-268	add	SafeAutonomyCBF.Learning.Online.reweight_cost_sub	8047471994798063442	同一决策的罚权代价差
 v0.5.0-dev	LEARN-269	add	SafeAutonomyCBF.Learning.Online.reweight_optimal_slack_sq_le	9447750037041463557	增大罚权不增加最优松弛平方
+v0.6.0-dev	PACBF-001	add	SafeAutonomyCBF.PACBF.weighted_nonneg	8798508697423449035	时变非负罚权下的单层保持
+v0.6.0-dev	PACBF-002	add	SafeAutonomyCBF.PACBF.weightedChain_nonneg	12192069451166115696	带权递推的倒序非负性
+v0.6.0-dev	PACBF-003	add	SafeAutonomyCBF.PACBF.printed_eq_value_iff	14933929758507671325	展开行与真实末行一致的充要条件
+v0.6.0-dev	PACBF-004	add	SafeAutonomyCBF.PACBF.unweighted_eq_printed_iff	7069281774580740352	同一增益下省略末层权重的判据
+v0.6.0-dev	PACBF-005	add	SafeAutonomyCBF.PACBF.sup_nonneg_of_mem	15047783599108828604	实际共同决策给出上确界下界
+v0.6.0-dev	PACBF-006	add	SafeAutonomyCBF.PACBF.IsPACBFWith.exists_isMaxOn	9562084641430867683	紧决策域上的共同最大化输入
+v0.6.0-dev	PACBF-007	add	SafeAutonomyCBF.PACBF.safe_outputs	14960564302846199434	增广安全集的原输出与罚权
+v0.6.0-dev	PACBF-008	add	SafeAutonomyCBF.PACBF.IsPACBFWith.aux_on	7622299016181509991	辅助高阶安全集沿解保持
+v0.6.0-dev	PACBF-009	add	SafeAutonomyCBF.PACBF.Regular.region_on	2963087294221266903	沿实际增广解保持主链交集
+v0.6.0-dev	PACBF-010	add	SafeAutonomyCBF.PACBF.IsPACBFWith.mem_on_of_le	5603167875854344695	受真实末行支配的闭段安全性
+v0.6.0-dev	PACBF-011	add	SafeAutonomyCBF.PACBF.IsPACBFWith.mem_on	15529128359342858489	定理 6.1 的有限区间版
+v0.6.0-dev	PACBF-012	add	SafeAutonomyCBF.PACBF.IsPACBFWith.forwardInvariant	15118848730957418767	定理 6.1 的递归行前向不变性
+v0.6.0-dev	PACBF-013	add	SafeAutonomyCBF.PACBF.sup_all_iff_zero	11623919817059969268	末层权重全称量词的零值判据
+v0.6.0-dev	PACBF-014	add	SafeAutonomyCBF.PACBF.IsPACBFWith.project_on	8367050732600794031	物理轨迹投影与罚权安全
+v0.6.0-dev	PACBF-015	add	SafeAutonomyCBF.PACBF.IsPACBFWith.forwardInvariant_of_le	5109541830699470730	执行行下界给出的全时保持
+v0.6.0-dev	PACBF-016	add	SafeAutonomyCBF.PACBF.IsBookPACBFWith.forwardInvariant	7650521786210844871	定理 6.1 的原书展开行条件版

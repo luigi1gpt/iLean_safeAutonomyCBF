@@ -10,6 +10,8 @@
 
 ## 目前可以使用哪些成果
 
+**开发版**　[第 6 章 PACBF](#pacbf) 已完成定义 6.1 与定理 6.1 的条件版，新增 16 条公开结论。开发版共 156 个专题模块、899 条公开定理与引理、118 个编号反例及 37 个独立下游模块。
+
 `v0.5.0` 收录了[第 5 章的 4/4 项](Chapter5Coverage.md#composite)及审查整改 [P1-01](Chapter5Remediation.md#p1-01)、[P1-02](Chapter5Remediation.md#p1-02)、[P1-03](Chapter5Remediation.md#p1-03)、[P1-04](Chapter5Remediation.md#p1-04)、[P2-01](Chapter5Remediation.md#p2-01)、[P2-02](Chapter5Remediation.md#p2-02)、[P2-03](Chapter5Remediation.md#p2-03)、[P2-04](Chapter5Remediation.md#p2-04)、[P2-05](Chapter5Remediation.md#p2-05)、[P2-06](Chapter5Remediation.md#p2-06)、[P2-07](Chapter5Remediation.md#p2-07)、[P2-08](Chapter5Remediation.md#p2-08)、[P2-09](Chapter5Remediation.md#p2-09)、[P2-10](Chapter5Remediation.md#p2-10)、[P3-01](Chapter5Remediation.md#p3-01)、[P3-02](Chapter5Remediation.md#p3-02) 和 [P3-03](Chapter5Remediation.md#p3-03)。[发布版总入口](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/blob/v0.5.0/ILeanSafeAutonomyCBF.lean)直接导入 73 个模块，覆盖 [154 个专题模块](Architecture.md#modules)和 [883 条公开定理与引理](TheoremIndex.md)。[编号反例](Assumptions.md)共 117 项。
 
 上一正式版 `v0.4.0` 含 116 个专题模块、579 条公开定理与引理、81 个编号反例。[该版总入口](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/blob/v0.4.0/ILeanSafeAutonomyCBF.lean)直接导入 51 个模块，其余专题通过公开依赖导出。独立项目可按[版本对照](#public-dependency)固定正式标签，也可在[本地路径下游](#downstream-examples)联调。
@@ -2571,6 +2573,53 @@ example {O : Online ℝ ℝ ℝ Unit} {p d : ℝ} {r : Trial ℝ ℝ} {n : ℕ}
 4. 对每个保持段和障碍另证行值损失上界及沿解正则性，调用 [`Online.run_safe`](../ILeanSafeAutonomyCBF/Learning/Replay.lean#L91)。[下游完整证明](../integration/Downstream/IntegralDemo/ParameterSearch.lean#L75)给出可行、安全和评分上界三项结论。
 
 应区分估计梯度和真实导数。检验实际更新分支可参考[差商与 LP 两分支](../Tests/Counterexamples/ParameterSearch.lean#L338)，检验参数流能否转移到 SP1 可参考[覆盖正例](../Tests/Offline.lean#L64)。
+
+<a id="pacbf"></a>
+
+## 使用定义 6.1 和定理 6.1
+
+本节使用第 6 章开发版。正式标签 `v0.5.0` 对应第 5 章，不含以下声明。直接运行仓库内[独立下游](../integration/Downstream/IntegralDemo/PACBF.lean)时使用路径依赖，示例与主库来自同一工作区。
+
+```powershell
+lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.PACBF
+lake -d integration/Downstream --no-cache env leanchecker --verbose IntegralDemo.PACBF
+```
+
+### 1. 确定增广状态和辅助证书
+
+从总入口查找以下接口。采用 `SafeAutonomyCBF.PACBF` 命名空间，避免与第 3 章的固定增益接口混用。
+
+```lean
+import ILeanSafeAutonomyCBF
+
+open SafeAutonomyCBF.PACBF
+
+#check IsPACBF
+#check IsPACBFWith.mem_on
+#check IsPACBFWith.forwardInvariant
+#check IsBookPACBFWith.forwardInvariant
+#check IsPACBFWith.project_on
+```
+
+[`Data E Z`](../ILeanSafeAutonomyCBF/Adaptive/PACBF.lean#L27) 依次装入阶数、原障碍、辅助输出、主链增益及每个辅助输出的增益族。`D.p j` 对应书中 $p_{j+1}$。只使用 `j + 1 < D.m` 的动态罚权，末权重作为单独参数传给控制行。
+
+给定物理系统 `S` 和辅助系统 `A`，先建立 `IsPACBFWith S A D (value S A D) a`。行证书记录相对阶、辅助 HOCBF、增益和上确界。若按式 (6.12) 列余项，使用 `IsBookPACBFWith S A D O a`。`Regular S A D` 核对全部受约束层在整个状态空间的可微性与最后一层之前的输入消失，`Signs D` 负责负侧符号。[二阶例子](../Tests/PACBFDouble.lean#L73)分别验证这些条件，并给出[同一决策的构造](../Tests/PACBFDouble.lean#L148)。
+
+### 2. 选择与任务匹配的结论
+
+| 已有数据 | 调用 | 得到的结果 |
+| --- | --- | --- |
+| 闭段联合解、完整初值、末权重非负、实际控制合规 | [`mem_on`](TheoremIndex.md#pacbf-011) | 主链与辅助链逐时安全 |
+| 同一闭段上的物理执行需求 | [`project_on`](TheoremIndex.md#pacbf-014) | 物理解、原障碍与动态罚权非负 |
+| 每条合格起点的全时解均执行真实行 | [`forwardInvariant`](TheoremIndex.md#pacbf-012) | 从给定初始时刻起的增广前向不变性 |
+| 执行展开行，已核对漂移余项及输入系数 | [书式条件版](TheoremIndex.md#pacbf-016) | 同一前向不变性 |
+| 只掌握沿实际决策的单侧误差 | [闭段下界版](TheoremIndex.md#pacbf-010)或[全时下界版](TheoremIndex.md#pacbf-015) | 执行行不超过真实末行时可转移安全性 |
+
+[独立例子](../integration/Downstream/IntegralDemo/PACBF.lean#L23)取 $\dot x=u\in[0,1]$、$b=x$、$m=1$、空辅助块、$r=0$。选 $u=1$，直接构造[全时解](../integration/Downstream/IntegralDemo/PACBF.lean#L101) $x(t)=1+t$，分别调用[全时接口](../integration/Downstream/IntegralDemo/PACBF.lean#L120)和[闭段接口](../integration/Downstream/IntegralDemo/PACBF.lean#L132)。二阶时可参考[动态正权的投影](../Tests/PACBFDouble.lean#L271)。
+
+### 3. 定位未满足的假设
+
+若只知道 $p_i(0)>0$，先查[反例 118](Assumptions.md#pacbf-118)。若上确界为零却找不到输入，查[非紧决策域](../Tests/PACBFSelection.lean#L149)。若不同公式的结果不一致，按[逐式核查](Chapter6Coverage.md#rows)先核对实际联合导数，再核对末权重。所有调用均须区分给定解上的结论和构造解的任务。
 
 <a id="downstream-examples"></a>
 

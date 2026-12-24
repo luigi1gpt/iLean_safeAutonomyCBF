@@ -1,5 +1,7 @@
 # 数学假设与反例清单
 
+[PACBF](Chapter6Coverage.md) · [118 辅助罚权高阶初值](#pacbf-118) · [零权与切换](Chapter6Coverage.md#weights) · [上确界与实际控制](Chapter6Coverage.md#selection)
+
 [双圆盘机器人](Chapter5Coverage.md#composite) · [97 有限窗口](#horizon-97) · [98 相对阶](#tangent-98) · [99 投影](#projection-99) · [100 局部陷阱](#stationary-100) · [101 学习行](#conservative-101) · [102 选解与记录](#choice-102) · [103 规则障碍与单步误收](#depth-103) · [104 首停与全批失败](#rate-104) · [105 增广最优保持](#hold-105) · [106 首触评分跳跃](#score-106) · [107 零估计与停止优先级](#priority-107) · [108 合法幂次与非光滑层](#power-108) · [114 双盘冲突](#pair-114) · [115 六秒行程损失](#cap-115) · [116 评分与最优回放](#score-116) · [117 准确率与优化表现](#table-117)
 
 [式 (5.22) 与反馈训练](Chapter5Coverage.md#augmented) · [92 共同输入冲突](#augmented-92) · [93 精度下降](#accuracy-93) · [94 筛选与停止](#stopping-94) · [95 域外误判](#distant-95) · [96 平移失效](#transfer-96) · [112 两轮首停与未见区间](#feedback-112) · [113 平移与学习行](#translated-113)
@@ -3785,6 +3787,29 @@ $$
 **误差与解释。** [半个末位单位的误差检验](../Tests/Counterexamples/TrainingTable.lean#L80)允许第一对的四个读数各自偏离报告值至多 0.0005。准确率仍至少上升 0.003，优于 GD 的比例仍至少下降 0.021。该误差假设只检验数字显示精度，不是置信区间。第二对比较的是书中的优化指标，不能把数值更大直接解释成控制更危险。
 
 **复核边界。** 这组反例只依赖报告值，不判定准确率变化是否导致性能变化，也不能证明 FGO 或 GD 普遍更优。若要检验因果或统计结论，需取得同一测试环境下逐点配对的优化结果、选解与失败处理规则及重复试验记录。见[实验口径](LibraryUsage.md#experiment-evidence)和[P3-03 验收](Chapter5Remediation.md#p3-03)。
+
+<a id="pacbf-118"></a>
+
+## 反例 118 · 辅助罚权初值为正不保证全程非负
+
+**原书位置与目标。** 第 6 章 PDF 第 92 页（书页 76），式 (6.9) 后的辅助初值说明，以及第 93–94 页定理 6.1 对辅助 HOCBF 的使用。考察 $m=3$ 时第一罚权的相对阶二辅助块。问题是仅有 $p(0)>0$ 和全程执行式 (6.11)，能否推出 $p(t)\ge0$。
+
+令 $\dot p=q,\ \dot q=\nu$，两个辅助增益均取恒等函数。高阶量为 $\phi_1=q+p$ 和 $\phi_2=\nu+2q+p$。采用[全局 Lipschitz 反馈](../Tests/Counterexamples/PACBFInitial.lean#L37) $\nu=-2q-p$，故[末层](../Tests/Counterexamples/PACBFInitial.lean#L47)恒等于零。闭环有[全局解](../Tests/Counterexamples/PACBFInitial.lean#L43)。对初值 $(1,-3)$，
+
+$$
+p(t)=(1-2t)e^{-t},\qquad \phi_1(t)=-2e^{-t}.
+$$
+
+| 核查项 | 结果 |
+| --- | --- |
+| 相对阶与辅助证书 | [相对阶二、书式与递归式 HOCBF 证书](../Tests/Counterexamples/PACBFInitial.lean#L123)同时成立 |
+| 初始层 | $p(0)=1>0$，但 $\phi_1(0)=-2$，未落入完整辅助交集 |
+| 首次越界 | $p(1/2)=0$，且[严格负值恰好出现在](../Tests/Counterexamples/PACBFInitial.lean#L112) $t>1/2$，例如 $p(1)=-e^{-1}$ |
+| 边界对照 | [初值 $(1,-1)$](../Tests/Counterexamples/PACBFInitial.lean#L98) 满足 $\phi_1(0)=0$，罚权全程非负 |
+
+**参数化加强。** 同一反馈下，$p(t)=(p_0+(p_0+q_0)t)e^{-t}$。若 $p_0\ge0$ 而 $p_0+q_0<0$，可[显式选取有限时刻](../Tests/Counterexamples/PACBFInitial.lean#L68)使括号为 $-1$。反方向用完整辅助初值和末层约束保持非负。Lean 已证明[给定初态的所有全时解上罚权非负的充要条件](../Tests/Counterexamples/PACBFInitial.lean#L77)为 $p_0\ge0$ 且 $p_0+q_0\ge0$。
+
+**独立登记的理由。** 复用[反例 42 的双积分器轨迹](../Tests/Counterexamples/AuxiliaryBounds.lean)，本项去掉上界，专门核查单侧罚权、初始层和指定反馈的充要条件。它否定辅助初值可任意选取的读法。若已将全时非负作为假设，该轨迹不满足前提，不能据此推翻整个定理。一般相对阶下可要求每条辅助链的全部高阶初值，或直接提供沿解非负的独立证明。见[定理 6.1 证明边界](Chapter6Coverage.md#safety)。
 
 ## 更新规则
 

@@ -1,0 +1,143 @@
+# 第 6 章逐式核查 · 参数自适应控制障碍函数
+
+[路线 10](BookMap.md#step-10) · [定义与证明](../ILeanSafeAutonomyCBF/Adaptive/PACBF.lean) · [反例 118](Assumptions.md#pacbf-118) · [使用指南](LibraryUsage.md#pacbf) · [编号登记](TheoremChapters.tsv)
+
+**本批结论**　定理 6.1 的条件版已通过 Lean 4。给定一条增广解，主链与辅助链初值齐全、递推确实表示沿解导数、负侧增益符号正确，并且同一对控制逐时满足真实约束且末权重非负时，原障碍和全部受约束层保持非负。末权重可以取零。对原书展开式另须核对余项和输入系数，或证明执行行沿实际解不超过真实末行。
+
+本批以 `v0.5.0` 为稳定基线、`6ac98b7` 为开发基线。按项目参考书的 PDF 页序计数，封面为第 1 页。范围止于书页 78 上备注 6.2，未处理后续小节。原书给出的参数自适应机制调整的是障碍递推的罚权。第 6.1 节的传统参数估计只作背景。
+
+| 书页 | PDF 页 | 对象 | 本批证据 |
+| --- | --- | --- | --- |
+| 73–75 | 89–91 | 引言、例 6.1、式 (6.1)–(6.5) | [简化 ACC 与常数罚权](#acc) |
+| 75 | 91 | 式 (6.6) | [非负时变权重的比较](#weights) |
+| 75–76 | 91–92 | 式 (6.7)–(6.11) | [增广、辅助高阶初值与共同决策](#initial) |
+| 76–77 | 92–93 | 定义 6.1、式 (6.12) | [证书、上确界与实取](#selection) |
+| 77 | 93 | 式 (6.12)–(6.14) | [漂移余项、输入行与末层权重](#rows) |
+| 77–78 | 93–94 | 定理 6.1、证明及备注 | [有限区间、前向不变性与投影](#safety) |
+
+<a id="acc"></a>
+
+## 例 6.1 · 罚权和初值回答不同问题
+
+[模型](../Examples/PACBFCruise.lean#L27)取 $b=z-l_p$、$v_r=v_p-v$，于是 $\dot b=v_r$、$\dot v_r=-u$。输入盒为 $[u_{\min},u_{\max}]$。[式 (6.4)](../Examples/PACBFCruise.lean#L35) 的残差为 $-u+2v_r+b$。[式 (6.5)](../Examples/PACBFCruise.lean#L42) 把两个增益都乘同一常数 $p$，得到 $-u+2pv_r+p^2b$。
+
+对给定 $b\ge0$、$u_{\min}<0$、$u_{\min}\le u_{\max}$，[小罚权定理](../Examples/PACBFCruise.lean#L51)取 $\varepsilon=-u_{\min}/(2(|v_r|+1))$。任意 $0<p\le\varepsilon$ 均可用 $u=u_{\min}$ 满足该点末行。但在 [$(v,z)=(2,2)$ 的样例](../Tests/PACBFCruise.lean#L16) 中，$v_p=l_p=1$、$p=1/4$ 时 $\psi_1=-3/4$。这一步不保证新交集的初值，更不保证未来每个采样点都有解。
+
+<a id="weights"></a>
+
+## 式 (6.6) · 零权与切换
+
+书中 $p_{j+1},\alpha_{j+1}$ 在 Lean 内用下标 `j` 表示，$\psi_0=b$。沿解有
+
+$$
+y_{j+1}=\dot y_j+p_{j+1}(t)\alpha_{j+1}(y_j).
+$$
+
+若 $y_{j+1}\ge0$ 且 $y_j<0$，非负罚权和增益在负侧的非正延拓给出 $\dot y_j\ge0$。[PACBF-001](TheoremIndex.md#pacbf-001) 应用[闭段标量比较引理](../ILeanSafeAutonomyCBF/Foundations/Nonnegative.lean#L18)，结合初值排除负值。[PACBF-002](TheoremIndex.md#pacbf-002) 从第 $m$ 层倒推至第 0 层。整个论证无须除以罚权，也不把一条轨迹强行分成“始终严格正”和“恒为零”两种。
+
+[脉冲样例](../Tests/PACBFWeights.lean#L54)验证末权重零、正、零之间的切换。标量层只使用逐点符号，更低阶的动态罚权若进入下一次求导，仍需满足[递推正则性](../ILeanSafeAutonomyCBF/Adaptive/PACBF.lean#L125)。普通 Class K 只约束非负侧，[负侧条件](../ILeanSafeAutonomyCBF/Adaptive/PACBF.lean#L130)单列为充分假设。
+
+<a id="initial"></a>
+
+## 式 (6.7)–(6.11) · 增广状态与辅助初值
+
+[数据](../ILeanSafeAutonomyCBF/Adaptive/PACBF.lean#L27)将原系统记为 $S$，全部辅助块组成 $A$，联合状态为 $y=(x,\Pi)$。书中第 $i$ 块有 $m-i$ 个状态和一个输入，$i=1,\ldots,m-1$。标准实现可取这些块的积空间，共 $m(m-1)/2$ 个辅助坐标。Lean 允许一般实赋范空间，用各输出及其相对阶证书表达所需性质，不从坐标数量推断相对阶。[联合系统](../ILeanSafeAutonomyCBF/Adaptive/PACBF.lean#L41)复用已有增广接口，直通映射取恒等、回注映射取零。末权重 $r=p_m$ 是单独传入的非负参数，不求它的导数。
+
+- [主链交集](../ILeanSafeAutonomyCBF/Adaptive/PACBF.lean#L51)将 $C_1$ 拉回增广空间，同时测试 $\psi_0,\ldots,\psi_{m-1}$。上确界沿用这个定义域。
+- [辅助交集](../ILeanSafeAutonomyCBF/Adaptive/PACBF.lean#L54)对每个相对阶 $m-i$ 的辅助输出要求第 $0$ 至 $m-i-1$ 层非负。定理的安全起点 `safe` 是两者交集。[PACBF-007](TheoremIndex.md#pacbf-007) 提取物理安全和动态罚权非负。
+- [式 (6.11)](../ILeanSafeAutonomyCBF/Adaptive/PACBF.lean#L62)对同一个 $\nu$ 检查全部辅助 HOCBF。复现原书无界辅助输入时取 `A.inputs = Set.univ`，额外受限时再收紧。用联合解的第二投影和第 3 章的[闭段保持定理](../ILeanSafeAutonomyCBF/HOCBF/ForwardInvariance.lean#L63)，[PACBF-008](TheoremIndex.md#pacbf-008) 给出辅助交集保持。
+
+**初始化审查。** [反例 118](Assumptions.md#pacbf-118) 否定书页 76 上仅限制初始罚权的任意初始化读法。对相对阶二的辅助输出，$p(0)>0$ 不保证第一递推量非负。若使用者已独立证明全程 $p_i\ge0$，主链定理也可直接接受该事实。不能把辅助初值的充分修正说成所有系统和反馈的必要条件。
+
+<a id="selection"></a>
+
+## 定义 6.1 · 一个上确界与一对实际控制
+
+[固定见证的行证书](../ILeanSafeAutonomyCBF/Adaptive/PACBF.lean#L105)要求原输出具有正相对阶 $m$，每个辅助输出具有指定阶的 HOCBF 证书，主增益在非负射线上满足项目 Class K 条件，前 $m-1$ 个增益另有相应阶的连续可微性。这里选用统一的全空间相对阶与非负射线增益域，是便于复用的具体版本。原书未展开的余项由[原书行接口](../ILeanSafeAutonomyCBF/Adaptive/PACBF.lean#L116)明确传入。[存在式定义](../ILeanSafeAutonomyCBF/Adaptive/PACBF.lean#L120)对主、辅助两族增益取存在量词，采用递归末行。固定见证与存在式证书都不自动包含 `Regular` 和 `Signs`。在验证递推的导数解释前，术语“真实末行”仅标识要核对的联合导数表达式。
+
+对每个 $t\ge a$、主链交集中的每个增广状态和每个 $r\ge0$，定义要求联合决策域上的扩展实数上确界非负。空域的上确界为负无穷。增益见证固定在这些量词之外，决策可以随时刻、状态和 $r$ 改变。[执行输入集](../ILeanSafeAutonomyCBF/Adaptive/PACBF.lean#L99)只检查共同决策和末行，调用定理时须另给 $r(t)\ge0$。上确界条件不会自动约束执行时采用的参数。
+
+| 条件 | 能推出的结论 |
+| --- | --- |
+| 给定实际决策通过末行 | [PACBF-005](TheoremIndex.md#pacbf-005) 给出该点上确界非负 |
+| 决策域紧且行连续，并有上确界证书 | [PACBF-006](TheoremIndex.md#pacbf-006) 给出达到最大值的一对输入，未构造 Lipschitz 反馈 |
+| 主链交集内、末增益非负、决策域不随 $r$ 改变 | [PACBF-013](TheoremIndex.md#pacbf-013) 证明真实行对所有 $r\ge0$ 的上确界条件等价于 $r=0$ 的条件 |
+
+最后一行利用 $r\alpha_m(\psi_{m-1})\ge0$ 逐决策比较，未交换上确界和实际选择。[闭非紧输入样例](../Tests/PACBFSelection.lean#L149)给出 $U=\{(a,c)\mid a,c\ge0,\ ac\ge1\}$、$\dot x=-a$、$b=x$。一阶末行为 $-a+rx$，[上确界](../Tests/PACBFSelection.lean#L95)等于 $rx$，每个输入都严格低于它。[决策存在](../Tests/PACBFSelection.lean#L136)当且仅当 $rx>0$。在 $x=0$ 处定义的上确界检验通过，而式 (6.14) 为空。这检验了已有不取到现象在本章的适用性，不违反要求实际控制器的定理。
+
+<a id="rows"></a>
+
+## 式 (6.12)–(6.14) · 什么被合并进余项
+
+设 $h=\psi_{m-1}$。令 $F,G$ 是整个增广系统的漂移与输入映射，$w=(u,\nu)$。沿实际解的[真实末行](../ILeanSafeAutonomyCBF/Adaptive/PACBF.lean#L67)为
+
+$$
+V(y,r,w)=L_F h(y)+L_G h(y)w+r\alpha_m(h(y)).
+$$
+
+[展开行](../ILeanSafeAutonomyCBF/Adaptive/PACBF.lean#L89)为 $D(y)+B(y,w)+O(y)+r\alpha_m(h(y))$。这里的 $D$ 是原书显式写出的[高阶漂移项](../ILeanSafeAutonomyCBF/Adaptive/PACBF.lean#L72)，$B$ 是[物理控制项及辅助控制项](../ILeanSafeAutonomyCBF/Adaptive/PACBF.lean#L78)之和。$O$ 表示其余漂移项，不是渐近估计。
+
+**式 (6.12) 和式 (6.14)** [PACBF-003](TheoremIndex.md#pacbf-003) 精确刻画全输入域上的相等。将 $w=0$ 代入，得到 $O=L_Fh-D$，再消去相同项，得到 $B(y,w)=L_Gh(y)w$。反方向直接相加。零输入仅用于比较环境空间中的两个表达式，不要求它是允许输入。该判据给出任意阶的核对办法，未假定任意辅助动力学都有原书显示的系数分解。
+
+仅用增广状态写式 (6.13) 时还须核对维数。式 (6.10) 的 $G$ 作用于 $(u,\nu)$，所以 $L_G L_F^{m-1} b$ 是联合输入空间上的线性泛函。如果式 (6.13) 中的 $u$ 仅表示物理控制，需明确取物理列或将其嵌入 $(u,0)$。辅助项若已计入 $O(b,p,\nu)$，不应再计入别处。为消除歧义，Lean 中的 `printed` 始终把辅助控制项显式写在 $B$ 里，余项 $O(y)$ 与决策无关。
+
+具体地，令 $d_i=m-i$，书中的独立块按各自坐标注入 $A$。以第 $i$ 个块的状态和控制记其 Lie 导数，则显式部分为
+
+$$
+\begin{aligned}
+D &= L_f^m b+\sum_{i=1}^{m-1} L_{F_i}^{d_i}p_i\,\alpha_i(\psi_{i-1}),\\
+B &= (L_g L_f^{m-1} b)u+
+\sum_{i=1}^{m-1}(L_{G_i}L_{F_i}^{d_i-1}p_i)\nu_i\,\alpha_i(\psi_{i-1}).
+\end{aligned}
+$$
+
+对一般辅助系统，代码直接使用 $A$ 上相应输出的整行与同一个 $\nu$，不预设它只读取一个分量。式 (6.12) 比较上确界，式 (6.14) 要求具体输入满足同一行。两者的量词差异见[选择条件](#selection)。
+
+**式 (6.13)** 原书允许更换增益，并把辅助决策项合并。若固定下层递推、余项和同一末增益，在其余项已对齐时把 $r$ 换成 1，残差差值为 $(1-r)\alpha_m(h)$。[PACBF-004](TheoremIndex.md#pacbf-004) 证明两值相等当且仅当 $r=1$ 或 $\alpha_m(h)=0$。正的常数权重可吸收到末增益中。零倍函数一般不再严格递增。对时变权重若重新定义增益，还要重新检查参数依赖和求导。这里没有否定原书允许不同增益时所有可能的改写。
+
+**二阶检查。** 在 $\dot x=v,\ \dot v=u,\ \dot z=\nu$、$p_1=z$、恒等增益下，
+
+$$
+\psi_1=v+zx,\qquad V=u+\nu x+zv+r(v+zx).
+$$
+
+[直接导数](../Tests/PACBFDouble.lean#L110)和[独立展开](../Tests/PACBFDouble.lean#L138)得到同一结果，余项为 $zv$。在 ACC 记号下，[乘积求导](../Examples/PACBFCruise.lean#L92)得到 $-u+\nu b+p_1v_r+r\psi_1$。令 $b=p_1=\nu=1$、$v_r=0$。[漏掉乘积项](../Tests/PACBFCruise.lean#L24) $\nu b$ 会在 $(r,u)=(0,1)$ 时将零残差变为 $-1$。[同增益试验](../Tests/PACBFCruise.lean#L33)中，$(r,u)=(0,2)$ 改为单位末权重会误接纳，$(2,3)$ 则会误拒绝。
+
+**三阶检查。** 取 $\dot b=v,\ \dot v=a,\ \dot a=u$，辅助状态满足 $\dot p=q,\ \dot q=\nu,\ \dot s=\mu$，末权重为 $r$。恒等增益下，[沿轨迹两次乘积求导](../Tests/PACBFThird.lean#L29)得到
+
+$$
+\begin{aligned}
+\psi_1 &=v+pb,\\
+\psi_2 &=a+qb+pv+s\psi_1,\\
+\dot\psi_2+r\psi_2 &=u+b\nu+\psi_1\mu+
+  \underbrace{2qv+pa+s(a+qb+pv)}_{O}+r\psi_2.
+\end{aligned}
+$$
+
+在 $b=v=p=s=1,\ a=u=\nu=\mu=r=0$ 时，$q=-1/2$ 与 $q=1/2$ 的主链初值和辅助不等式均合格，末行却分别为 $-1/2$ 与 $5/2$。负斜率情形若漏掉 $2qv$，余量变成 $1/2$。见[斜率检验](../Tests/PACBFThird.lean#L59)。这说明 $\psi_i(x,p)$ 的记号在高阶时须携带相应的辅助状态或等价信息。这里检验的是瞬时导数，原书未列出的 $O$ 完全可能包含该项。
+
+<a id="safety"></a>
+
+## 定理 6.1 · 从联合解到物理安全
+
+1. 取任意闭段上的增广解。用同一实际反馈的两部分投影到原系统和辅助系统。辅助控制须在整段满足式 (6.11)，从完整辅助初值推出所有动态罚权非负。
+2. 对每个低阶状态输出，沿解求导得到 $L_F\psi_j+L_G\psi_j\,w$。当前 `Regular` 要求各 $j<m$ 的 $\psi_j$ 在整个增广状态空间可微，且 $j+1<m$ 时 $L_G\psi_j$ 在全空间为零。末层保留实际控制。[PACBF-009](TheoremIndex.md#pacbf-009) 对主链应用带权倒推。
+3. 用实际行时，[PACBF-011](TheoremIndex.md#pacbf-011) 给出闭段联合保持。用另一执行行时，[PACBF-010](TheoremIndex.md#pacbf-010) 要求该行沿所用决策不超过真实末行。执行行非负即可推出真实末行非负。
+4. 将射线解限制到任意有限终点，分别由 [PACBF-012](TheoremIndex.md#pacbf-012) 和 [PACBF-015](TheoremIndex.md#pacbf-015) 得到递归行与下界版本的前向不变性。[PACBF-016](TheoremIndex.md#pacbf-016) 把展开一致性用于式 (6.14)，给出原书行的条件版。
+5. [PACBF-014](TheoremIndex.md#pacbf-014) 同时返回第一分量的物理闭环解、$b(x(t))\ge0$ 与动态罚权非负。物理反馈沿同一条辅助历史取值。结论只覆盖满足全套联合初值的轨迹，不从任意 $x(0)\in C_1$ 推出存在合格的增广初值。
+
+**证明边界。** 原书控制器的 Lipschitz 性可保留，但本证明沿给定解求导，不需要对控制器求导。全时结论量化已存在的全时解，未证明任意控制器都有全局解。实际执行条件覆盖整个解区间，不能只在仍处于安全集时或只在采样时检查。备注 6.2 的离散实现和步长问题不在本批结论中。
+
+| 可执行证据 | 实际核验内容 |
+| --- | --- |
+| [一阶独立下游](../integration/Downstream/IntegralDemo/PACBF.lean#L57) | 无辅助块，$u=1,\ r=0,\ x=t+1$，从总入口直接调用全时和闭段接口 |
+| [二阶增广系统](../Tests/PACBFDouble.lean#L159) | 真行与书式证书、显式联合决策、[书式前向不变性](../Tests/PACBFDouble.lean#L209) |
+| [零权及触零](../Tests/PACBFDouble.lean#L246) | 两权为零、末权重 $(t-1)^2$ 的实际解 |
+| [指数衰减](../Tests/PACBFDouble.lean#L257) | 动态罚权 $z=e^{-t}$ 的全时解与物理投影 |
+| [ACC 闭段](../Examples/PACBFCruise.lean#L100) | 直接检验输入盒、实际导数、辅助非负及原安全条件，含[两权均取 t](../Tests/PACBFCruise.lean#L43)的例子 |
+
+<a id="update"></a>
+
+## 维护与复验
+
+按[入库流程](TheoremAdmission.md#chapter-membership)登记主库编号与来源。第 6 章本批新增 16 条公开结论，历史中的 `v0.6.0-dev` 仅标识开发批次。Lake 版本仍为 `0.5.0`，正式标签不含本章。按[本地验证](../README.md#本地验证)和[使用说明](LibraryUsage.md#pacbf)复验。
