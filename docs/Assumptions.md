@@ -1,6 +1,6 @@
 # 数学假设与反例清单
 
-[PACBF](Chapter6Coverage.md) · [118 辅助罚权高阶初值](#pacbf-118) · [零权与切换](Chapter6Coverage.md#weights) · [上确界与实际控制](Chapter6Coverage.md#selection) · [119 有限触零](#pacbf-119) · [120 全时比值无界](#pacbf-120) · [121 主链初值](#pacbf-121)
+[PACBF](Chapter6Coverage.md) · [118 辅助罚权高阶初值](#pacbf-118) · [零权与切换](Chapter6Coverage.md#weights) · [上确界与实际控制](Chapter6Coverage.md#selection) · [119 有限触零](#pacbf-119) · [120 全时比值无界](#pacbf-120) · [121 主链初值](#pacbf-121) · [122 激活与后继](#pacbf-122) · [123 目标敏感性](#pacbf-123)
 
 [双圆盘机器人](Chapter5Coverage.md#composite) · [97 有限窗口](#horizon-97) · [98 相对阶](#tangent-98) · [99 投影](#projection-99) · [100 局部陷阱](#stationary-100) · [101 学习行](#conservative-101) · [102 选解与记录](#choice-102) · [103 规则障碍与单步误收](#depth-103) · [104 首停与全批失败](#rate-104) · [105 增广最优保持](#hold-105) · [106 首触评分跳跃](#score-106) · [107 零估计与停止优先级](#priority-107) · [108 合法幂次与非光滑层](#power-108) · [114 双盘冲突](#pair-114) · [115 六秒行程损失](#cap-115) · [116 评分与最优回放](#score-116) · [117 准确率与优化表现](#table-117)
 
@@ -3863,6 +3863,63 @@ $$
 [两种证书、全局 Lipschitz 反馈、实际解、联合输入及辅助初值](../Tests/Counterexamples/PACBFMainInitial.lean#L103)都已核查。虽然实际末行恒等于零，$\psi_1(0)=-1$ 使主链初值不完整。物理输出于 $t=1$ 触零，随后为负。
 
 **精确修正**　对该反馈的整族[显式解](../Tests/Counterexamples/PACBFMainInitial.lean#L74)，全程物理严格正当且仅当 $x_0>0$ 且 $x_0+v_0\ge0$，允许第一递推量初值为零。该判据针对指定反馈。参见[一般增广轨迹的充分条件](Chapter6Coverage.md#joint-strict)。
+
+<a id="pacbf-122"></a>
+
+## 反例 122 · 提前激活的唯一最优采样输入仍可使后继无解
+
+**检验对象**　[定理 6.3](Chapter6Coverage.md#theorem63) 的一种采样读法。每次优化在采样点满足 (6.11) 和真实主行，以执行行同时取等定义激活，之后将控制零阶保持。物理可行时域从同一原始初态出发计算。[Lean 汇总命题](../Tests/Counterexamples/PACBFActivation.lean#L168)连接证书、初态、时域、最优性、转移和失败结论。
+
+**系统与证书**　取 $b=x$，物理输入 $0\le u\le1$，辅助输入 $\nu\in\mathbb R$，末罚权 $r\ge0$。
+
+$$
+\dot x=v,\qquad
+\dot v=-2+\big[1+(1+v/2)^2\big]u,\qquad
+\dot p=\nu,\qquad
+g(x)=\frac{2x^3}{1+x^2}.
+$$
+
+物理输入系数处处为正。定义 $\psi_1=v+p g(x)$，末增益为恒等函数。辅助行和主行分别为
+
+$$
+\nu+p/2\ge0,\qquad
+-2+\big[1+(1+v/2)^2\big]u+\nu g(x)+p g'(x)v+r\psi_1\ge0.
+$$
+
+[真实递推](../Examples/PACBFActivation.lean#L190)与[独立展开](../Examples/PACBFActivation.lean#L220)相等。$x>0$ 时可取充分大的 $\nu$，$x=0$ 且 $\psi_1\ge0$ 时有 $v\ge0$，可取 $u=1,\nu=-p/2$。[定义 6.1 的证书](../Examples/PACBFActivation.lean#L271)覆盖整个主链区域和所有 $r\ge0$。
+
+**时域与首步**　从 $(x,v,p)=(1,0,1)$ 出发，物理控制 $u=1$ 保持 $(x,v)=(1,0)$。[物理可行前缀](../Tests/PACBFPhysical.lean#L79)覆盖任意非负有限长度，故在 $[0,2]$ 内有 $t_{\rm fea}=2$。取 $p^*=1/4,\ r^*=5/2,\ \epsilon=1$，$C(s)=s^2$。四个权重均为 $1/4$，物理、辅助、松弛和末罚权的尺度分别为 $1,1,1,3$。初始约束化为
+
+$$
+\nu\ge-1/2,\quad 2u+\nu+r\ge2,\quad (3/2)\nu+9/16\le\delta.
+$$
+
+损失为 $u^2/4+\nu/4+\delta^2/4+(r-5/2)^2/36$。线性项下界为 $-1/8$，其余三项非负。取 $(u,\nu,r,\delta)=(0,-1/2,5/2,0)$，松弛行左端为 $-3/16$，两条障碍行同时取等，损失恰达下界。取等锁定每一分量，故为[唯一最优解](../Tests/Counterexamples/PACBFActivation.lean#L93)，[首次激活](../Tests/Counterexamples/PACBFActivation.lean#L118)在 $t_a=0<2$。
+
+**保持与失败**　[保持一秒的实际增广解](../Examples/PACBFActivation.lean#L304)为 $x=1-t^2,\ v=-2t,\ p=1-t/2$。闭段上 $x\ge0,\ p\ge1/2$，但辅助行余量为 $-t/4$。到 $t=1$ 时，$x=0,\ v=-2,\ \psi_1=-2,\ g(0)=g'(0)=0$。新决策的主行至多为
+
+$$
+-2+u-2r\le-1 .
+$$
+
+[后继无解](../Tests/Counterexamples/PACBFActivation.lean#L110)与辅助输入或 CLF 松弛量的大小无关。到达边界时仍满足 $b\ge0$，却已离开完整主链区域。
+
+**适用边界**　[上确界核查](../Tests/Counterexamples/PACBFActivation.lean#L123)证明在 $x>0$ 时，按 (6.12) 原联合域逐字求上确界会得到 $+\infty$。本例使用实际输入取等。又因[辅助行一经保持即失效](../Tests/Counterexamples/PACBFActivation.lean#L141)，它不满足全段执行的前提。修正版见[保持端点条件与有限步归纳](Chapter6Coverage.md#theorem63)。
+
+<a id="pacbf-123"></a>
+
+## 反例 123 · 降低目标罚权可能失去第二个采样点的可行性
+
+**检验对象**　[备注 6.3](Chapter6Coverage.md#remark63) 的有限两节点读法。采用 $m=1$，排除辅助链和松弛变量的影响。主障碍 $b=x$，$\dot x=-1-2y+u,\ \dot y=u$。[定义 6.1 的证书](../Tests/PACBFRemark.lean#L72)使用无限制的静态输入，实际决策按 (6.17) 另加 $0\le u\le1$。因此证书本身不保证收紧盒后的实取。
+
+从 $(1,0)$ 出发，设 $0\le a<1/2$，目标 $q=1-2a$，最小化 $(u^2+(r-q)^2)/2$，初始主行为 $u+r\ge1$。[代价差下界](../Tests/PACBFRemark.lean#L176)和[唯一性](../Tests/PACBFRemark.lean#L192)确定 $u=a,\ r=1-a$。所有目标首次激活均为 0。[一秒保持](../Tests/PACBFRemark.lean#L269)得到 $x(t)=(1-t)(1+at)\ge0,\ y(t)=at$，终点为 $(0,a)$。此时主行 $-1-2a+u\le-2a$ 与新末罚权无关。
+
+| 目标 | 唯一首步 $(u,r)$ | 终点 | 第二节点 |
+| --- | --- | --- | --- |
+| $1$ | $(0,1)$ | $(0,0)$ | 必须取 $u=1$，$(1,1)$ 最优 |
+| $1/2$ | $(1/4,3/4)$ | $(0,1/4)$ | 最大余量 $-1/2$，无解 |
+
+[两组同初态比较](../Tests/PACBFRemark.lean#L280)表明首个节点的目标改变了后继状态。在同一冻结状态上，硬域不变时仍有[重设目标的可行性等价式](TheoremIndex.md#pacbf-051)。本例只检查两个节点，未证明较大目标从激活开始在无限时域持续满足原备注的饱和要求。
 
 ## 更新规则
 

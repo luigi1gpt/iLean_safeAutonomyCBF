@@ -2,6 +2,9 @@
 
 ## 未发布
 
+- [第 6.2.2 节](docs/Chapter6Coverage.md#objective63) 新增 4 个专题模块、29 条公开结论。形式化式 (6.16)–(6.22)，给出代价补偿、逐点可行判据、[定理 6.3 的有限步条件版](docs/Chapter6Coverage.md#theorem63)与保持段安全条件。
+- 登记[反例 122](docs/Assumptions.md#pacbf-122)和[反例 123](docs/Assumptions.md#pacbf-123)，分别核验提前激活和目标调小后的采样可行性。新增[下游积分器调用](docs/LibraryUsage.md#pacbf-qp)。开发版累计 163 个专题模块、944 条公开定理与引理、123 个编号反例及 39 个下游模块，项目版本保持 `0.5.0`。
+
 - [第 6.2.1 节](docs/Chapter6Coverage.md#theorem62) 新增 3 个专题模块、16 条公开结论。给出定理 6.2 的严格保持、标量选权、固定增广轨迹选权及[例 6.2](docs/Chapter6Coverage.md#sacc62) 的有限闭段等价式。核查式 (6.15) 在正间距、边界、受限辅助输入和指定加性扰动下的适用条件。
 - 新增[反例 119–121](docs/Assumptions.md#pacbf-119) 和[独立下游验证](docs/LibraryUsage.md#pacbf-strict)。开发版累计 159 个专题模块、915 条公开定理与引理、121 个编号反例、38 个下游模块。路线 10 将定理 6.2 和 6.3 拆开验收，进度 2/4。
 
