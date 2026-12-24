@@ -2,7 +2,7 @@
 
 [第 5 章审查整改](Chapter5Remediation.md) · [P1-01 回放与选解](#replay-choice) · [反例 102](Assumptions.md#choice-102) · [P1-02 单步可靠性](#regular-depth) · [反例 103](Assumptions.md#depth-103) · [P1-03 停止与失败率](#stopping-rate) · [反例 104](Assumptions.md#rate-104) · [P1-04 增广最优保持](#augmented-hold) · [反例 105](Assumptions.md#hold-105) · [P2-01 首触评分](#score-derivative) · [反例 106](Assumptions.md#score-106) · [P2-02 算法 1](#search-priority) · [反例 107](Assumptions.md#priority-107) · [P2-03 逐层正则性](#power-regularity) · [反例 108](Assumptions.md#power-108) · [P2-04 全局重启](#global-restarts) · [反例 109](Assumptions.md#escape-109) · [P2-05 连续分类](#continuous-labels) · [反例 110](Assumptions.md#half-open-110) · [P2-06 多行计划](#joint-restarts) · [反例 111](Assumptions.md#joint-111) · [P2-07 两轮反馈](#feedback-rounds) · [反例 112](Assumptions.md#feedback-112) · [P2-08 增广回放平移](#translated-replay) · [反例 113](Assumptions.md#translated-113) · [P2-09 双盘共同输入](#opposed-rows) · [反例 114](Assumptions.md#pair-114) · [P2-10 六秒进展](#braking-loss) · [反例 115](Assumptions.md#cap-115) · [P3-02 评分与罚权](#score-evidence) · [反例 116](Assumptions.md#score-116) · [P3-03 实验与复杂度](#experiment-evidence) · [反例 117](Assumptions.md#table-117) · [失败数条件界](#failure-counts)
 
-[路线 9a](BookMap.md#step-9a) · [反例 82–87](Assumptions.md#fit-82) · [调用方法](LibraryUsage.md#learning) · [定理索引](TheoremIndex.md#learn-001)
+[最终复审](第5章_最终复审与版本发布条件核查_9a9d00c.pdf) · [复审修订](Chapter5Remediation.md#final-review) · [v0.5.0 发布准备](Release.md#candidate-v0-5-0) · [路线 9a](BookMap.md#step-9a) · [反例 82–87](Assumptions.md#fit-82) · [调用方法](LibraryUsage.md#learning) · [定理索引](TheoremIndex.md#learn-001)
 
 [状态标签与定义 5.1](#state-labels) · [定义 5.2](#def52) · [式 (5.20)](#score52) · [式 (5.21)](#row52) · [定理 5.1 条件版](#theorem51)
 
@@ -127,11 +127,11 @@ $$
 | --- | --- |
 | [LEARN-261](TheoremIndex.md#learn-261) · 指定分数 | 给定试验即可得到上述充要条件。原有存在性判据只需某个行值为零。 |
 | [LEARN-262](TheoremIndex.md#learn-262) · 点上求解 | 对每个 $k<n$ 证明记录的控制与松弛为该点全局最优决策。此时有评分等价于其中某个最优决策使指定行取等。尚未检查相邻状态。 |
-| [LEARN-263](TheoremIndex.md#learn-263) · 真实执行前缀 | `LegalPrefix` 另含初筛、正确起点、长度界和各保持段的解。由可行性推得此前所有行值严格为正。[见证](../ILeanSafeAutonomyCBF/Learning/ScoreEvidence.lean#L31)同时给出该步的最优性、半开区间保持及闭区间 ODE。 |
+| [LEARN-263](TheoremIndex.md#learn-263) · 真实执行前缀 | `LegalPrefix` 另含初筛、正确起点、长度界和各保持段的解。若指定行 $j$ 在第 $k$ 拍首次取等，则对每个 $i<k$，该行在第 $i$ 拍可行且未取等，故残差严格为正。[见证](../ILeanSafeAutonomyCBF/Learning/ScoreEvidence.lean#L31)同时给出该步的最优性、半开区间保持及闭区间 ODE。 |
 | [LEARN-264](TheoremIndex.md#learn-264) · 完整试验的前缀 | `Solves` 和 $n\leq\mathrm{steps}$ 足以应用前述结论。无须另证终点到达。 |
 | [LEARN-265](TheoremIndex.md#learn-265) · 离线接受 | 在采样模式下，`Verified` 等价于参数有效、长度等于计划步数、完整最优回放、通过终端检查且有对应的首次取等的最优保持段见证。 |
 
-这里的执行指符合模型的数学轨迹。独立的 `ScoredHold` 只含该段证据，不证明整个前缀。以上各级均未自动给出采样间安全。[两步正例](../Tests/ScoreEvidence.lean#L66)的指定行值先为 2 后为 0，第二步得到分数 1。[反例 116](Assumptions.md#score-116)表明即使能安全执行并取得评分，最优回放也可能全部没有评分。[下游对照](../integration/Downstream/IntegralDemo/ScoreEvidence.lean#L56)则保留最优决策与首尾状态，单独改变中间轨迹，仍有评分却不满足合法前缀。
+这里的执行指符合模型的数学轨迹。`ScoredHold` 记录指定行在更早各拍的严格正性，以及首次取等时的障碍值、最优决策和该段保持与解。其他行在更早各拍仍可取等，此前各段的合法性需由 `LegalPrefix` 另证。以上各级均未自动给出采样间安全。[两步正例](../Tests/ScoreEvidence.lean#L66)的指定行值先为 2 后为 0，第二步得到分数 1。[反例 116](Assumptions.md#score-116)表明即使能安全执行并取得评分，最优回放也可能全部没有评分。[下游对照](../integration/Downstream/IntegralDemo/ScoreEvidence.lean#L56)则保留最优决策与首尾状态，单独改变中间轨迹，仍有评分却不满足合法前缀。
 
 ### 式 (5.3) 的固定罚权
 
@@ -151,7 +151,7 @@ $$
 | --- | --- | --- |
 | 61 / 77 | (5.13)–(5.14) | [四维动力学](../Examples/RobotLearning.lean#L40)、[能量积分和终端位置罚](../Examples/RobotLearning.lean#L59)，取书中终端权重 1。 |
 | 62 / 78 | (5.15)–(5.18) | [目标左侧的参考匹配](../Examples/RobotLearning.lean#L64)、[圆形障碍距离](../Examples/RobotLearning.lean#L77)、速度及输入界。[直线校准](../Examples/RobotLearning.lean#L88)检验给定解。未从参考匹配断言全局到达。 |
-| 62–63 / 78–79 | 实验参数、(5.19) | [书中学习参数](../Examples/RobotLearning.lean#L136)满足实验采样域，第二指数小于 1。[七次多项式核](../Examples/RobotLearning.lean#L145)光滑。已核实[零点的 Lipschitz 问题](../Examples/RobotLearning.lean#L157)及正下界修正。 |
+| 62–63 / 78–79 | 实验参数、(5.19) | [书中学习参数](../Examples/RobotLearning.lean#L136)满足实验采样域，第二指数小于 1。[七次多项式核](../Examples/RobotLearning.lean#L145)在数学上光滑。`kernel_smooth` 在 Lean 中证明了固定第二个参数 $z$ 后，$y\mapsto K(y,z)$ 属于 $C^1$。已核实[零点的 Lipschitz 问题](../Examples/RobotLearning.lean#L157)及正下界修正。 |
 | 62–63 / 78–79 | 训练场景与换初态 | 沿用原训练初态，另取目标偏移 0 和跟踪函数 $θ^2+(v-2)^2$，证明[一步 0.1 秒的可行最优控制和安全](../Tests/RobotLearning.lean#L44)。同一组参数换初态即可能失效，见[反例 86](Assumptions.md#robot-86)。 |
 
 在机器人算例中，速度界作为轨迹的状态约束核对。输入类型为实数对，Lean 的乘积范数为最大范数。一步结果适用于在零处取最小值的径向代价。(5.14) 的欧氏能量积分单独计算，一步最优不推出积分最优。
@@ -1045,7 +1045,7 @@ $$
 
 | 对象 | 条件与适用范围 |
 | --- | --- |
-| 初筛 | `SameAcceptance` 比较两个接受域。逐行非负性等价足够，零分仍接纳。双方全为一阶时可推出学习初始层对应。高阶需补证其余层。物理初筛也需单独匹配。 |
+| 初筛 | `SameAcceptance` 比较两个接受域。对每个状态 $x$ 和指标 $j$，分类分数满足 $H'_j(x+d)\ge0\iff H_j(x)\ge0$ 即可，零分仍接纳。式 (5.21) 的输入约束另见下文 `RowsAgreeAt`。双方全为一阶时可推出学习初始层对应。高阶需补证其余层。物理初筛也需单独匹配。 |
 | 点问题有解 | 固定 $t,x$，在同一原可行域内，分别存在一个满足源学习行、一个满足目标学习行的决策。比较这两个存在命题的真值即可，允许两边都无解。 |
 | 逐决策可行性 | 对每一个原可行的 $(u,\delta)$，两侧全部学习行对这个 $u$ 的接纳结果等价。用 [`RowsAgreeAt`](../ILeanSafeAutonomyCBF/Learning/FeedbackTranslation.lean#L49) 表达。只需比较合取，无需逐行数值相等。 |
 

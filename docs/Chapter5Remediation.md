@@ -1,6 +1,6 @@
 # 第 5 章只读审查整改台账
 
-[初审报告](第5章_机器学习与可行性理论库只读审查报告_7fd4b10.pdf) · [第 5 章逐式核查](Chapter5Coverage.md) · [原书清单](BookMap.md#step-9a) · [P1-01 验收](#p1-01) · [P1-02 验收](#p1-02) · [P1-03 验收](#p1-03) · [P1-04 验收](#p1-04) · [P1 联合验收](#joint-p1) · [P2-01 验收](#p2-01) · [P2-02 验收](#p2-02) · [P2-03 验收](#p2-03) · [前三项 P2 联合验收](#joint-p2-01-03) · [P2-04 验收](#p2-04) · [P2-05 验收](#p2-05) · [P2-06 验收](#p2-06) · [P2-04 至 P2-06 联合验收](#joint-p2-04-06) · [P2-07 验收](#p2-07) · [P2-08 验收](#p2-08) · [P2-09 验收](#p2-09) · [P2-10 验收](#p2-10) · [P2-07 至 P2-10 联合验收](#joint-p2-07-10) · [P3-01 验收](#p3-01) · [P3-02 验收](#p3-02) · [P3-03 验收](#p3-03) · [三项 P3 联合验收](#joint-p3)
+[初审报告](第5章_机器学习与可行性理论库只读审查报告_7fd4b10.pdf) · [最终复审与发布准备](#final-review) · [第 5 章逐式核查](Chapter5Coverage.md) · [原书清单](BookMap.md#step-9a) · [P1-01 验收](#p1-01) · [P1-02 验收](#p1-02) · [P1-03 验收](#p1-03) · [P1-04 验收](#p1-04) · [P1 联合验收](#joint-p1) · [P2-01 验收](#p2-01) · [P2-02 验收](#p2-02) · [P2-03 验收](#p2-03) · [前三项 P2 联合验收](#joint-p2-01-03) · [P2-04 验收](#p2-04) · [P2-05 验收](#p2-05) · [P2-06 验收](#p2-06) · [P2-04 至 P2-06 联合验收](#joint-p2-04-06) · [P2-07 验收](#p2-07) · [P2-08 验收](#p2-08) · [P2-09 验收](#p2-09) · [P2-10 验收](#p2-10) · [P2-07 至 P2-10 联合验收](#joint-p2-07-10) · [P3-01 验收](#p3-01) · [P3-02 验收](#p3-02) · [P3-03 验收](#p3-03) · [三项 P3 联合验收](#joint-p3)
 
 **进度 17/17。** 初审基线为 `7fd4b10`，报告随 [PR #44](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/pull/44) 合并至 [6fa3d86](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/6fa3d86f4652a66379472cb326b371ef4b4c758f)。该提交只新增 PDF。[分支推送](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/51097314943)、[合并请求](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/51097428414)和[主分支](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/51101047843)的 `build`、`release-check-tests` 均通过。下列 P1 各节保留各自完成时的验收记录。四项合并后的统计见[P1 联合验收](#joint-p1)。P2-01 至 P2-03 以 [e739762](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/e7397622b4c5c5c3e8741757ced20edd630e1629) 为整改基线。P2-04 至 P2-06 从 [0a3598e](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/0a3598e701766fe1b2ad2b396fd16a64ec6c91a8) 开始。最后四项 P2 从 [6d7a04e](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/6d7a04ea8ac737682d138d74b54bf06b0bd9ab07) 开始，P2-07 至 P2-10 的结果见[联合验收](#joint-p2-07-10)。三项 P3 从 [32ce31d](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/32ce31d948d0e1292bed42c30778c4119dc61b6b) 开始。
 
@@ -503,4 +503,24 @@
 
 **保留与复核。** P3-02 验收时的 520 个 Lean 文件在本项均逐字节保留。本项只新增 3 个测试模块并补充文档。重新从参考书提取表 5.1 的八列与 GD 基准、表 5.2 的三个计时值和表 5.3 的五行数字，与 Lean 录入值及文档逐项一致。
 
-**关闭范围。** 本批对应第 5 章初审的最后三项整改。至此 P1 为 4/4、P2 为 10/10、P3 为 3/3，共 17/17。各分项中的同步安排保留当时记录。最终复审和版本发布条件核查另行进行。项目版本保持 `0.4.0`。
+**关闭范围。** 本批对应第 5 章初审的最后三项整改。至此 P1 为 4/4、P2 为 10/10、P3 为 3/3，共 17/17。各分项中的同步安排保留当时记录。该批提交时项目版本仍为 `0.4.0`。
+
+<a id="final-review"></a>
+
+## 第 5 章最终复审与 v0.5.0 发布准备
+
+[最终复审报告](第5章_最终复审与版本发布条件核查_9a9d00c.pdf)核查了 [`9a9d00c`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/9a9d00c78ce0a5682b7bbe96e141c13878a6cefd)，确认初审 17/17 项可关闭。下表单独记录最终复审的 7 项 P3 和两项版本准备。复审报告保留当时的结论和行号，修订后的说明以对应条目为准。
+
+| 编号 | 处理结果与复核依据 |
+| --- | --- |
+| F3-01 | [采样评分](Chapter5Coverage.md#score-evidence)和 [LEARN-263](TheoremIndex.md#learn-263) 限定为指定行更早各拍严格为正，合法前缀另证。七次核的 [Lean 证明](../Examples/RobotLearning.lean#L148)固定第二参数后给出第一参数的连续一阶可微性。 |
+| F3-02 | [LEARN-166](TheoremIndex.md#learn-166) 区分邻域上的实现和参考点的可微性。[LEARN-174](TheoremIndex.md#learn-174) 明确[参数与时间的联合窗口](../ILeanSafeAutonomyCBF/Learning/TransverseEvent.lean#L31)内部条件。 |
+| F3-03 | [LEARN-158](TheoremIndex.md#learn-158) 补齐段下标和终点见证范围。[SD-048](TheoremIndex.md#sd-048) 明确[正步长、非负制动与精确递推](../ILeanSafeAutonomyCBF/SampledData/BrakingLoss.lean#L26)。 |
+| F3-04 | [LEARN-234](TheoremIndex.md#learn-234) 和[下游说明](LibraryUsage.md#feedback-rounds)区分拟合见证与划分覆盖。[LEARN-243](TheoremIndex.md#learn-243) 和[平移说明](Chapter5Coverage.md#translated-replay)区分分类分数符号与输入约束。 |
+| F3-05 | [反例 97](Assumptions.md#horizon-97) 加强版在索引 55 处速度等于 1.5。两种制动力度的最小松弛均为零，最优输入由加速度平方代价区分。见[取优证明](../Examples/RobotDiskPolicy.lean#L26)。 |
+| F3-06 | [架构说明](Architecture.md#modules)移除第 5.1 节过时的模块数量，表内保留含 `ScoreEvidence` 的六个模块。复查实际导入图，历史批次统计保持原样。 |
+| F3-07 | [Git 属性](../.gitattributes)将 PDF 按二进制处理。对比 `v0.4.0` 至复审基线的文本差异，原先来自初审 PDF 的 516 处空白提示消失。两份报告内容均保持不变。[文档回归测试](../scripts/test_evidence.py)同步复制属性文件，在隔离目录中核对链接。 |
+| V-01 | [Lake 项目版本](../lakefile.toml)为 `0.5.0`。不更改 Lean 源码、工具链、依赖锁、[章节登记](TheoremChapters.tsv)或[编号历史](TheoremHistory.tsv)。 |
+| V-02 | [版本记录](../CHANGELOG.md)新增唯一的 `v0.5.0 · 2026-12-24` 条目，汇总第 5 章新增结果、适用条件、反例与复审修订。 |
+
+**验证范围。** 主库含总入口 155 个模块，示例 82 个，测试 247 个，独立下游 36 个。复审快照已有 883 条公开定理与引理和 117 个编号反例。本次调整说明、Git 属性、测试使用的文件清单与版本信息，并归档报告。见[候选版本的核查要求](Release.md#candidate-v0-5-0)。

@@ -2,7 +2,7 @@
 
 [查看当前进度](../README.md#形式化路线) · [按原书逐项验收](BookMap.md) · [数学假设与反例](Assumptions.md)　本文的七个阶段按数学依赖划分。路线表按原书编号列出研究任务，每项注明所属的架构阶段。
 
-**开发版 · [第 5 章三项 P3](Chapter5Remediation.md#joint-p3)**　以 `32ce31d` 为整改基线。[章节归属](TheoremAdmission.md#chapter-membership)独立于索引来源和章节回链。主库共 [154 个专题模块](#migration)、234 条项目内直接依赖、[883 条公开定理与引理](TheoremIndex.md)。[反例清单](Assumptions.md#table-117)共 117 项。[实验数据的条件推论](#experiment-evidence)单列在测试层。[采样评分](#score-evidence)区分试验、逐点求解与保持段执行。[制动损失](#braking-loss)比较等长回放的位移和加速度投入。[双盘约束](#opposed-rows)给出分别可行与联合不可行的精确条件。[平移迁移](#translated-replay)区分初筛、增广决策与最优回放。[两轮反馈](#feedback-rounds)划分批次停止与部署域保证。[附录](#modules)另列 20 个规划模块。[Learning.ReplayChoice](#replay-choice) 复用完整窗口和常输入解唯一性。[Learning.RegularDepth](#regular-depth) 比较单步与完整判定。[Learning.StoppingRate](#stopping-rate) 给出失败率换算与停止保证。[Learning.AugmentedHold](#augmented-hold) 给出增广最优保持的递归可行性与采样间安全证书。[首次激活评分](#score-derivative)区分网格上的索引稳定与连续事件的横截条件。[算法 1](#search-priority)区分回放诊断、停止优先级与回退复验。[逐层正则性](#power-regularity)给出幂增益的光滑条件及沿解的导数判据。[全局解与重启](#global-restarts)区分域内存在、沿解保持和逐时计划。[连续分类](#continuous-labels)给出接受域的闭性要求与精确分数的构造。[多行计划](#joint-restarts)连接物理约束、经典 OCP 与固定时域重启。
+**[v0.5.0 候选版](Release.md#candidate-v0-5-0) · [第 5 章最终复审](Chapter5Remediation.md#final-review)**　保持 `9a9d00c` 的 Lean 模块和导入关系。[章节归属](TheoremAdmission.md#chapter-membership)独立于索引来源和章节回链。主库共 [154 个专题模块](#migration)、234 条项目内直接依赖、[883 条公开定理与引理](TheoremIndex.md)。[反例清单](Assumptions.md#table-117)共 117 项。[实验数据的条件推论](#experiment-evidence)单列在测试层。[采样评分](#score-evidence)区分试验、逐点求解与保持段执行。[制动损失](#braking-loss)比较等长回放的位移和加速度投入。[双盘约束](#opposed-rows)给出分别可行与联合不可行的精确条件。[平移迁移](#translated-replay)区分初筛、增广决策与最优回放。[两轮反馈](#feedback-rounds)划分批次停止与部署域保证。[附录](#modules)另列 20 个规划模块。[Learning.ReplayChoice](#replay-choice) 复用完整窗口和常输入解唯一性。[Learning.RegularDepth](#regular-depth) 比较单步与完整判定。[Learning.StoppingRate](#stopping-rate) 给出失败率换算与停止保证。[Learning.AugmentedHold](#augmented-hold) 给出增广最优保持的递归可行性与采样间安全证书。[首次激活评分](#score-derivative)区分网格上的索引稳定与连续事件的横截条件。[算法 1](#search-priority)区分回放诊断、停止优先级与回退复验。[逐层正则性](#power-regularity)给出幂增益的光滑条件及沿解的导数判据。[全局解与重启](#global-restarts)区分域内存在、沿解保持和逐时计划。[连续分类](#continuous-labels)给出接受域的闭性要求与精确分数的构造。[多行计划](#joint-restarts)连接物理约束、经典 OCP 与固定时域重启。
 
 **[v0.4.0](Release.md#v0-4-0) · 2026-12-19**　第 4 章可行性保证以 `v0.3.0` 为开发基线，初审报告检查点为 `836dd73`。[最终复审及修订](Chapter4Remediation.md#final-review)完成后，以 `2027c3f` 发布。[路线 9](BookMap.md#step-9)完成 3/3 项，[审查整改](Chapter4Remediation.md)完成 15/15 项。[P1-01](Chapter4Coverage.md#classical-candidate) 在原有三个模块内新增经典候选证书及四条公开定理。[P1-02](Chapter4Coverage.md#realized-input) 在 `Synthesis.DirectResidual`、`Synthesis.FeasibilityQP` 中加入增广问题整段可行性和四条公开定理。[P1-03](Chapter4Coverage.md#optimal-holds) 在 `SampledData.IntervalSafety` 中补充由逐段解构造完整执行的公开定理。[P2-01](Chapter4Coverage.md#candidate-domain) 新增一个专题模块和 15 条公开结果。[P2-02](Chapter4Coverage.md#lower-bound) 新增一个专题模块和 9 条公开结果。[P2-03](Chapter4Coverage.md#certified-hold) 新增三个专题模块和 12 条公开结果。[P2-04](Chapter4Coverage.md#hold-endpoint) 新增三个专题模块和 11 条公开结果。[P2-05](Chapter4Coverage.md#direct-residual) 新增一个专题模块和 10 条公开结果。[P2-06](Chapter4Coverage.md#acc-certificate) 新增一个专题模块和 6 条公开结果。[P2-07](Chapter4Coverage.md#optimal-target) 新增一个专题模块和 6 条公开结果。[P2-08](Chapter4Coverage.md#stopping-hold) 新增一个专题模块和 4 条公开结果。[P2-09](Chapter4Coverage.md#acc-cost) 新增两个专题模块和 9 条公开结果。[P3-01](Chapter4Coverage.md#finite-horizon) 新增一个专题模块和 5 条公开结果。[P3-02](Chapter4Coverage.md#acc-units) 在车辆案例层增加一个示例模块和两个测试模块。[P3-03](Chapter4Remediation.md#p3-03) 接入来源回链、声明位置与实际依赖检查。该标签的主库共 [116 个专题模块](#migration)、184 条项目内直接依赖、[579 条公开定理与引理](TheoremIndex.md)。[反例清单](Assumptions.md)共 81 项。[附录](#modules)另列 22 个规划模块。
 
@@ -1456,7 +1456,7 @@ iLean_safeAutonomyCBF/
 |---|---|---|
 | [`Optimization.RelaxedInterval`](../ILeanSafeAutonomyCBF/Optimization/RelaxedInterval.lean) | 可行集凸性、唯一解的必要条件、带松弛的区间 QP | `IsQuadraticProgram.convex`、`HasUniqueOptimum.weight_pos`、`isQuadraticProgram_relaxed_Icc`、`hasOptimum_iff_relaxed_Icc`、`hasUniqueOptimum_iff_relaxed_Icc` |
 
-### 第 5.1 节的五个学习模块
+### 第 5.1 节的参数搜索与评分模块
 
 | 模块 | 数学职责 | 主要声明 |
 | --- | --- | --- |
@@ -1666,7 +1666,7 @@ iLean_safeAutonomyCBF/
 
 ### P3-02　从采样评分到可核验的执行
 
-[`Learning.ScoreEvidence`](../ILeanSafeAutonomyCBF/Learning/ScoreEvidence.lean) 只直接导入 `Learning.ReplayDiagnosis`。因此 `Replay` 中的原始评分仍能用于诊断任意记录，无需预设求解已经成功。新增的 `ScoredHold` 记录单个取等下标的最优决策、严格为正的先前残差、障碍值及实际保持段。按需要从合法前缀、完整回放或通过离线验证的记录提取它。`reweight` 使用结构更新构造另一个固定罚权实例，保留 `Online` 字段及其原有接口。
+[`Learning.ScoreEvidence`](../ILeanSafeAutonomyCBF/Learning/ScoreEvidence.lean) 只直接导入 `Learning.ReplayDiagnosis`。因此 `Replay` 中的原始评分仍能用于诊断任意记录，无需预设求解已经成功。新增的 `ScoredHold` 记录单个取等下标的最优决策、指定行在更早各拍严格为正的残差、障碍值及实际保持段。按需要从合法前缀、完整回放或通过离线验证的记录提取它。`reweight` 使用结构更新构造另一个固定罚权实例，保留 `Online` 字段及其原有接口。
 
 [两步正例与罚权对照](../Tests/ScoreEvidence.lean) · [反例 116](../Tests/Counterexamples/SampledScore.lean#L180) · [下游调用](../integration/Downstream/IntegralDemo/ScoreEvidence.lean#L21) · [九条结论及边界](Chapter5Coverage.md#score-evidence)
 

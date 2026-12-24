@@ -4,7 +4,7 @@
 
 每条主库公开具名定理或引理都有独立编号。按下表选择要证明的结论，也可用 Ctrl+F 搜索中文、英文、编号或 Lean 名称。条目中的完整声明名链接到源码对应行，复制名称即可在 Lean 中查询。
 
-**开发版 · [第 5 章](Chapter5Coverage.md)**　全库共 883 条公开定理与引理。P3-02 澄清[给定试验的评分](#learn-038)，新增[首次下标](#learn-261)、[合法前缀](#learn-263)、[离线验收](#learn-265)及[固定罚权比较](#learn-269)。P2-10 新增[制动时机与位移损失](#sd-046)、[严格落后的判据](#sd-050)和[损失上界](#sd-052)。P2-09 新增[单行最大值](#con-036)、[联合最大最小值](#con-037)、[冲突区间](#con-041)与[制动界判据](#con-043)。P2-08 新增[学习行判据](#learn-245)、[最优窗口](#learn-253)、[选解相容](#learn-255)与[反馈批次](#learn-260)。P2-07 新增[两轮首停](#learn-232)、[样本保证](#learn-237)、[有限覆盖](#learn-240)及[稠密推广](#learn-242)。P2-06 新增[物理行编码](#ocp-035)、[剩余时长](#feas-124)、[分段速度匹配](#feas-128)及[共同重启](#feas-131)。P2-05 新增[特征闭包判据](#learn-226)、[全域闭性](#learn-227)、[相对闭性](#learn-228)及[正则分类的必要条件](#learn-231)。P2-04 新增[域内解存在性](#feas-120)、[实际重启](#learn-218)与[闭段拼接](#learn-219)。P2-03 新增[幂增益光滑性](#learn-205)、[递推阶数](#learn-206)和[实际导数解释](#learn-216)。P2-02 新增[回放诊断](#learn-179)、[回退门槛](#learn-186)和[算法 1 严格运行](#learn-193)。P2-01 新增[网格评分](#learn-172)、[横截事件导数](#learn-175)和[精确方向最优化的条件](#learn-169)。P1-04 新增[已执行窗口的安全证书](#learn-159)与[多步执行的存在性](#learn-163)。P1-03 新增[两种失败率的精确界](#learn-145)、[停止保证](#learn-149)和[模型存在条件](#learn-153)。P1-02 新增[单步判定充要条件](#learn-135)、[失效条件](#learn-136)和[负记录判据](#learn-138)。第 5 章 P1-01 新增[选解规则与回放证据](#learn-117)、[记录唯一性](#learn-121)、[存在性](#learn-126)及[正负判据](#learn-128)。另有[复合障碍](#learn-106)、[完整保持窗口](#learn-108)、[学习行保留](#learn-110)、[静止陷阱与进展条件](#learn-113)。另见[增广可行性](#learn-074)、[反馈训练](#learn-082)、[实际求解标签](#learn-092)、[泛化与迁移](#learn-097)。前序工作包括[状态标签](#learn-042)、[定义 5.2](#learn-054)、[式 (5.21)](#learn-062)及[定理 5.1 条件版](#learn-067)。第 5.1 节对应 LEARN-001–041。可从[首次激活](#learn-012)、[分类结果转移](#learn-019)、[有限搜索](#learn-034)和[返回轨迹安全](#learn-041)查起。
+**[v0.5.0 候选版](Release.md#candidate-v0-5-0) · [第 5 章](Chapter5Coverage.md)**　全库共 883 条公开定理与引理。相对 `v0.4.0` 新增 304 条。[最终复审修订](Chapter5Remediation.md#final-review)补充了适用条件，保留 `9a9d00c` 的 Lean 声明及编号历史。P3-02 澄清[给定试验的评分](#learn-038)，新增[首次下标](#learn-261)、[合法前缀](#learn-263)、[离线验收](#learn-265)及[固定罚权比较](#learn-269)。P2-10 新增[制动时机与位移损失](#sd-046)、[严格落后的判据](#sd-050)和[损失上界](#sd-052)。P2-09 新增[单行最大值](#con-036)、[联合最大最小值](#con-037)、[冲突区间](#con-041)与[制动界判据](#con-043)。P2-08 新增[学习行判据](#learn-245)、[最优窗口](#learn-253)、[选解相容](#learn-255)与[反馈批次](#learn-260)。P2-07 新增[两轮首停](#learn-232)、[样本保证](#learn-237)、[有限覆盖](#learn-240)及[稠密推广](#learn-242)。P2-06 新增[物理行编码](#ocp-035)、[剩余时长](#feas-124)、[分段速度匹配](#feas-128)及[共同重启](#feas-131)。P2-05 新增[特征闭包判据](#learn-226)、[全域闭性](#learn-227)、[相对闭性](#learn-228)及[正则分类的必要条件](#learn-231)。P2-04 新增[域内解存在性](#feas-120)、[实际重启](#learn-218)与[闭段拼接](#learn-219)。P2-03 新增[幂增益光滑性](#learn-205)、[递推阶数](#learn-206)和[实际导数解释](#learn-216)。P2-02 新增[回放诊断](#learn-179)、[回退门槛](#learn-186)和[算法 1 严格运行](#learn-193)。P2-01 新增[网格评分](#learn-172)、[横截事件导数](#learn-175)和[精确方向最优化的条件](#learn-169)。P1-04 新增[已执行窗口的安全证书](#learn-159)与[多步执行的存在性](#learn-163)。P1-03 新增[两种失败率的精确界](#learn-145)、[停止保证](#learn-149)和[模型存在条件](#learn-153)。P1-02 新增[单步判定充要条件](#learn-135)、[失效条件](#learn-136)和[负记录判据](#learn-138)。第 5 章 P1-01 新增[选解规则与回放证据](#learn-117)、[记录唯一性](#learn-121)、[存在性](#learn-126)及[正负判据](#learn-128)。另有[复合障碍](#learn-106)、[完整保持窗口](#learn-108)、[学习行保留](#learn-110)、[静止陷阱与进展条件](#learn-113)。另见[增广可行性](#learn-074)、[反馈训练](#learn-082)、[实际求解标签](#learn-092)、[泛化与迁移](#learn-097)。前序工作包括[状态标签](#learn-042)、[定义 5.2](#learn-054)、[式 (5.21)](#learn-062)及[定理 5.1 条件版](#learn-067)。第 5.1 节对应 LEARN-001–041。可从[首次激活](#learn-012)、[分类结果转移](#learn-019)、[有限搜索](#learn-034)和[返回轨迹安全](#learn-041)查起。
 
 **版本范围**　[`v0.4.0`](Release.md#v0-4-0) 包含 579 条公开定理与引理，保留 [`v0.3.0` 的 382 个编号](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/blob/v0.3.0/docs/TheoremIndex.md)，新增 197 条。按正式标签使用时可查阅[发布快照](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/blob/v0.4.0/docs/TheoremIndex.md)及[下游引用方法](LibraryUsage.md#public-dependency)。
 
@@ -10572,7 +10572,7 @@ import ILeanSafeAutonomyCBF
 | --- | --- |
 | 英文名称 | Successor feasibility from hold margins |
 | 来源 | [第 5 章 P1-04](Chapter5Coverage.md#augmented-hold) · 式 (5.22) 的项目补充 |
-| 数学假设 | 起始时刻非负，当前状态在学习核心内，分类器正则，允许输入有实际解和保持裕量，核心上有共同见证。 |
+| 数学假设 | 初始时刻非负，当前段下标 i < N（N 为计划步数），段首状态在学习核心内，分类器正则，允许输入有实际解和保持裕量，从第 0 至第 N 拍，每个核心状态都有共同输入见证。 |
 | 数学结论 | 段末状态在核心内且下一次增广问题可行。 |
 | Lean 声明 | [`SafeAutonomyCBF.Learning.Online.HoldMargins.next`](../ILeanSafeAutonomyCBF/Learning/AugmentedHold.lean#L114) |
 | 适用限制 | 下一次可重新选取控制。未执行下一段。 |
@@ -10687,7 +10687,7 @@ import ILeanSafeAutonomyCBF
 | 数学假设 | 同一观测的两个局部实现，参数空间是实赋范空间。 |
 | 数学结论 | 一方在该点可微当且仅当另一方可微。 |
 | Lean 声明 | [`SafeAutonomyCBF.Learning.Offline.RealizesNear.differentiableAt_iff`](../ILeanSafeAutonomyCBF/Learning/ScoreDerivative.lean#L47) |
-| 适用限制 | 这里指完整邻域上的可微性，不含只在约束域内可微的情形。 |
+| 适用限制 | 两个实现须在参考点的某个邻域内符合相同观测。可微性只在参考点按整个参数空间判定，不要求邻域内处处可微。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
 <a id="learn-167"></a>
@@ -10796,7 +10796,7 @@ import ILeanSafeAutonomyCBF
 | --- | --- |
 | 英文名称 | Differentiable first-hit time at a transverse zero |
 | 来源 | [第 5 章 P2-01](Chapter5Coverage.md#score-derivative) · 式 (5.2)、(5.5)–(5.6)、(5.11)–(5.12) 的项目补充 |
-| 数学假设 | 单个实参数，窗口内部取等，残差关于参数和时间联合严格可微，时间偏导非零，满足更早零点排除条件。 |
+| 数学假设 | 单个实参数，残差在 (p,t*) 为零，且该点位于联合窗口 {(q,s) ∣ s ∈ W(q)} 的内部。残差在该点关于参数和时间联合严格可微，时间偏导非零，满足更早零点排除条件。 |
 | 数学结论 | 存在局部真实首触时刻分支，在参考点的导数为 −Rₚ/Rₜ。 |
 | Lean 声明 | [`SafeAutonomyCBF.Learning.Observation.Transverse.first_branch`](../ILeanSafeAutonomyCBF/Learning/TransverseEvent.lean#L72) |
 | 适用限制 | 结论限于基准参数处，不覆盖边界或非横截触点。 |
@@ -11879,9 +11879,9 @@ import ILeanSafeAutonomyCBF
 | 英文名称 | Extracting the fitted replacement before stopping |
 | 来源 | [第 5 章 P2-07](Chapter5Coverage.md#feedback-rounds) · 图 5.5 与式 (5.22) 的项目补充 |
 | 数学假设 | 已取得 Run，所选下标严格早于首次停止。 |
-| 数学结论 | 存在分割和通过划分条件的训练、测试集，下一模型由训练观测拟合得到。 |
+| 数学结论 | 存在两组非空、互斥的训练和测试编号，均来自保留集且满足协议的 unbiased 条件，下一模型由其中的训练观测拟合得到。 |
 | Lean 声明 | [`SafeAutonomyCBF.Learning.Feedback.Protocol.Run.fit_at`](../ILeanSafeAutonomyCBF/Learning/FeedbackGuarantee.lean#L50) |
-| 适用限制 | 协议指定划分条件，未自动证明统计独立。 |
+| 适用限制 | Split 不要求两组并集覆盖保留集。完整覆盖和统计独立需另证，拟合见证也不保证训练记录唯一。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
 <a id="learn-235"></a>
@@ -12004,7 +12004,7 @@ import ILeanSafeAutonomyCBF
 | --- | --- |
 | 英文名称 | Joint acceptance from translated sign tests |
 | 来源 | [第 5 章 P2-08](Chapter5Coverage.md#translated-replay) · 第 5.2.5 节与式 (5.22) 的项目补充 |
-| 数学假设 | 每个状态及每条学习行在对应坐标下的非负性等价。 |
+| 数学假设 | 对每个状态 x 和指标 j，分类分数满足 H′ⱼ(x+d) ≥ 0 ↔ Hⱼ(x) ≥ 0。 |
 | 数学结论 | 两侧接受域在平移下逐点对应，均接纳零分。 |
 | Lean 声明 | [`SafeAutonomyCBF.Learning.StateClassifier.sameAcceptance_of_sign`](../ILeanSafeAutonomyCBF/Learning/FeedbackTranslation.lean#L31) |
 | 适用限制 | 不保证导数、输入约束或高阶初值等价。 |
@@ -12285,7 +12285,7 @@ import ILeanSafeAutonomyCBF
 | 英文名称 | Scored optimal hold on a legal prefix |
 | 来源 | [第 5 章 P3-02](Chapter5Coverage.md#score-evidence) · 式 (5.3)、(5.5) |
 | 数学假设 | 给定同一试验的合法前缀，含长度界、初筛、初态一致、逐点最优及逐段动力学。 |
-| 数学结论 | 分数为 d 当且仅当存在 k < n 的 ScoredHold 见证，含首次取等、先前严格正、障碍值、最优性、保持输入及该段解。 |
+| 数学结论 | 分数为 d 当且仅当存在 k < n 的 ScoredHold 见证，含指定行在第 k 拍取等、该行在每个更早采样点严格为正，以及该拍的障碍值、最优性、保持输入及该段解。 |
 | Lean 声明 | [`SafeAutonomyCBF.Learning.Online.LegalPrefix.sampled_score_iff`](../ILeanSafeAutonomyCBF/Learning/ScoreEvidence.lean#L75) |
 | 适用限制 | 前缀可以很短。结论不保证采样间安全或余下步骤成功。 |
 | 验证状态 | ✅ Lean 4 已验证 |
@@ -12564,7 +12564,7 @@ import ILeanSafeAutonomyCBF
 | --- | --- |
 | 英文名称 | Coasting position as an upper bound |
 | 来源 | [第 5 章 P2-10](Chapter5Coverage.md#braking-loss) · 第 5.2.6 节保守性比较的项目补充 |
-| 数学假设 | 两条运动从同一初始位置和速度开始，比较标准为匀速保持。 |
+| 数学假设 | 固定步长 h > 0，每段制动量 bᵢ ≥ 0，位置与速度按恒加速度 −bᵢ 精确递推。匀速参考与制动轨迹的初始位置和速度相同。 |
 | 数学结论 | 任意采样点的位置不超过 x₀ + nhv₀。 |
 | Lean 声明 | [`SafeAutonomyCBF.BrakingLoss.Run.distance_le`](../ILeanSafeAutonomyCBF/SampledData/BrakingLoss.lean#L69) |
 | 适用限制 | 只涉及纵向递推，不能直接推出避障安全。 |
