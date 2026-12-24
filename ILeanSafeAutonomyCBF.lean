@@ -62,6 +62,7 @@ public import ILeanSafeAutonomyCBF.Optimization.ScalarInterval
 public import ILeanSafeAutonomyCBF.SampledData.BrakingLoss
 public import ILeanSafeAutonomyCBF.SampledData.StoppingMargin
 public import ILeanSafeAutonomyCBF.SampledData.TrackingError
+public import ILeanSafeAutonomyCBF.Synthesis.AdaptiveFeasibility
 public import ILeanSafeAutonomyCBF.Synthesis.CBFQP
 public import ILeanSafeAutonomyCBF.Synthesis.DirectResidual
 public import ILeanSafeAutonomyCBF.Synthesis.FeasibilityQP

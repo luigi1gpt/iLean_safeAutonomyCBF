@@ -10,7 +10,7 @@
 
 ## 目前可以使用哪些成果
 
-**开发版**　[第 6 章 PACBF](#pacbf) 已完成定义 6.1 与定理 6.1、[定理 6.2 的条件版](#pacbf-strict)。开发版共 159 个专题模块、915 条公开定理与引理、121 个编号反例及 38 个独立下游模块。
+**开发版**　[第 6 章 PACBF](#pacbf) 已完成定义 6.1 与定理 6.1、[定理 6.2](#pacbf-strict)、[定理 6.3 的条件版](#pacbf-qp)。开发版共 163 个专题模块、944 条公开定理与引理、123 个编号反例及 39 个独立下游模块。
 
 `v0.5.0` 收录了[第 5 章的 4/4 项](Chapter5Coverage.md#composite)及审查整改 [P1-01](Chapter5Remediation.md#p1-01)、[P1-02](Chapter5Remediation.md#p1-02)、[P1-03](Chapter5Remediation.md#p1-03)、[P1-04](Chapter5Remediation.md#p1-04)、[P2-01](Chapter5Remediation.md#p2-01)、[P2-02](Chapter5Remediation.md#p2-02)、[P2-03](Chapter5Remediation.md#p2-03)、[P2-04](Chapter5Remediation.md#p2-04)、[P2-05](Chapter5Remediation.md#p2-05)、[P2-06](Chapter5Remediation.md#p2-06)、[P2-07](Chapter5Remediation.md#p2-07)、[P2-08](Chapter5Remediation.md#p2-08)、[P2-09](Chapter5Remediation.md#p2-09)、[P2-10](Chapter5Remediation.md#p2-10)、[P3-01](Chapter5Remediation.md#p3-01)、[P3-02](Chapter5Remediation.md#p3-02) 和 [P3-03](Chapter5Remediation.md#p3-03)。[发布版总入口](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/blob/v0.5.0/ILeanSafeAutonomyCBF.lean)直接导入 73 个模块，覆盖 [154 个专题模块](Architecture.md#modules)和 [883 条公开定理与引理](TheoremIndex.md)。[编号反例](Assumptions.md)共 117 项。
 
@@ -2657,6 +2657,49 @@ lake build Tests.PACBFStrict Tests.PACBFAdaptivity Tests.PACBFCruiseSelection
 ```
 
 检查失败时先核对[有限时间触零](Assumptions.md#pacbf-119)、[统一上界失效](Assumptions.md#pacbf-120)与[主链初值缺失](Assumptions.md#pacbf-121)。`BoundedWeight a p` 只要求每个有限前缀有上界，非负性单独传入。
+
+<a id="pacbf-qp"></a>
+
+## 第 6.2.2 节的 PACBF-QP 与定理 6.3
+
+使用开发版主库总入口。给定正相对阶 `m`，令辅助输入和松弛向量分别为 `Fin (m - 1) → ℝ`。冻结决策 `z` 中，`z.1.1` 是物理输入，`z.1.2` 是辅助输入，`z.2.1` 是非负末权重，`z.2.2` 是松弛向量。下游项目已逐一检查以下声明。
+
+```lean
+import ILeanSafeAutonomyCBF
+
+open SafeAutonomyCBF.PACBF
+
+#check TimedBox
+#check TimedProblem.OriginalFeasible
+#check Objective.compensate_spec
+#check auxBound_iff
+#check trackingCLF_value
+#check Design.point
+#check Design.point_of_augmented
+#check Program.isFeasible_iff
+#check Program.exists_optimal
+#check Program.retarget_iff
+#check Program.robust_iff
+#check Program.recursive_of_invariant
+#check IsPACBFWith.held_successor
+```
+
+| 任务 | 建议调用 |
+| --- | --- |
+| 用同一设计构造两类问题 | [`Design`](../ILeanSafeAutonomyCBF/Synthesis/AdaptiveQP.lean#L142) 的 `point` 给出冻结程序，`horizon` 使用同一组执行行。对增广过程分别传入 `Objective.raw`、`Objective.normalized`，并另查 `Valid` 和 `CorrectScale`。 |
+| 只知道硬约束 | [`Program.isFeasible_iff`](TheoremIndex.md#pacbf-050) 的 `.mpr` 接受联合输入、准入证明和两个分支之一。若当前盒收紧，请在交集上找见证。 |
+| 需要最优控制 | 给一个可行点、该点的紧可行子水平集和连续性，调用 [`Program.exists_optimal`](TheoremIndex.md#pacbf-052)。也可像[下游正例](../integration/Downstream/IntegralDemo/AdaptiveQP.lean)那样直接比较代价。 |
+| 从一次执行推到下一次 | [`held_successor`](TheoremIndex.md#pacbf-061) 使用实际保持解、半开段联合输入和硬行通过时刻集合的闭性。返回整段安全和终点可行性。 |
+| 要求所有最优分支都可继续 | [`recursive_of_invariant`](TheoremIndex.md#pacbf-059) 需要各节点硬见证、最小值实取、转移存在和后继留域。检查 N 次转移须包含末端第 N+1 个节点。 |
+
+```powershell
+lake build Tests.PACBFObjective Tests.PACBFTracking Tests.AdaptiveFeasibility
+lake build Tests.PACBFPhysical Tests.Counterexamples.PACBFActivation Tests.PACBFRemark
+lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.AdaptiveQP
+lake -d integration/Downstream --no-cache env leanchecker --verbose IntegralDemo.AdaptiveQP
+```
+
+[反例 122](Assumptions.md#pacbf-122) 可用于识别仅查采样点的论证。[反例 123](Assumptions.md#pacbf-123) 检验改变目标导致后继状态不同的情形。两个例子都不能用来否定满足保持段假设的结论。
 
 <a id="downstream-examples"></a>
 

@@ -914,3 +914,32 @@ v0.6.0-dev	PACBF-029	add	SafeAutonomyCBF.PACBF.IsPACBFWith.weight_continuousOn	1
 v0.6.0-dev	PACBF-030	add	SafeAutonomyCBF.PACBF.IsPACBFWith.level_pos_on_of_le	9329546634824224526	增广系统中指定层的严格保持
 v0.6.0-dev	PACBF-031	add	SafeAutonomyCBF.PACBF.IsPACBFWith.physical_pos	9069489011070868995	定理 6.2 的物理严格安全充分条件
 v0.6.0-dev	PACBF-032	add	SafeAutonomyCBF.PACBF.IsPACBFWith.strict_iff	14339862051335111393	定理 6.2 的固定增广轨迹选权等价式
+v0.6.0-dev	PACBF-033	add	SafeAutonomyCBF.PACBF.Objective.Matches.normalized_eq	5819145928550132913	补偿权重保持逐点代价比例
+v0.6.0-dev	PACBF-034	add	SafeAutonomyCBF.PACBF.Objective.Matches.isMinOn_iff	107650610513034718	补偿后逐点极小值点等价
+v0.6.0-dev	PACBF-035	add	SafeAutonomyCBF.PACBF.Objective.strictMono_not_quadratic	1005728203723732817	严格递增不足以保证二次目标
+v0.6.0-dev	PACBF-036	add	SafeAutonomyCBF.PACBF.Objective.quadratic_raw	13028741041558972731	增广原始目标的二次性
+v0.6.0-dev	PACBF-037	add	SafeAutonomyCBF.PACBF.Objective.quadratic_normalized	7627682168898663524	归一化目标的二次性
+v0.6.0-dev	PACBF-038	add	SafeAutonomyCBF.PACBF.Objective.compensate_spec	10633368408628404645	构造保留最优点的归一化权重
+v0.6.0-dev	PACBF-039	add	SafeAutonomyCBF.PACBF.Objective.effort_le_one	1199553849539581375	物理归一化项的上界
+v0.6.0-dev	PACBF-040	add	SafeAutonomyCBF.PACBF.TimedProblem.cost_normalized_eq	5662632859722822760	增广积分目标的正比例关系
+v0.6.0-dev	PACBF-041	add	SafeAutonomyCBF.PACBF.TimedProblem.optimal_normalized_iff	12258801621029543444	补偿后增广最优过程等价
+v0.6.0-dev	PACBF-042	add	SafeAutonomyCBF.PACBF.auxBound_iff	6697009319132042985	辅助输入界的三个符号分支
+v0.6.0-dev	PACBF-043	add	SafeAutonomyCBF.PACBF.mem_auxInputs_iff	14111985588676221478	标量辅助界与高阶行等价
+v0.6.0-dev	PACBF-044	add	SafeAutonomyCBF.PACBF.auxInputs_nonempty	13836467447790680587	无界单通道辅助行可实取
+v0.6.0-dev	PACBF-045	add	SafeAutonomyCBF.PACBF.differentiableAt_trackingError	9806469155714089542	移动跟踪误差的可微性
+v0.6.0-dev	PACBF-046	add	SafeAutonomyCBF.PACBF.trackingCLF_value	16315507246146027960	平方误差的松弛行展开
+v0.6.0-dev	PACBF-047	add	SafeAutonomyCBF.PACBF.trackingCLF_lieG_eq_zero_iff	10008147876650084745	跟踪行输入系数退化判据
+v0.6.0-dev	PACBF-048	add	SafeAutonomyCBF.PACBF.trackingCLF_hasDerivWithinAt	8827252191959097113	沿辅助解的平方误差导数
+v0.6.0-dev	PACBF-049	add	SafeAutonomyCBF.PACBF.exists_trackingSlack_iff	13922078956887892789	自由松弛的最小平方代价
+v0.6.0-dev	PACBF-050	add	SafeAutonomyCBF.PACBF.Program.isFeasible_iff	2072679843608541500	消去末权重及全部自由松弛量
+v0.6.0-dev	PACBF-051	add	SafeAutonomyCBF.PACBF.Program.retarget_iff	4579943535140652145	同一状态下重新设定跟踪目标
+v0.6.0-dev	PACBF-052	add	SafeAutonomyCBF.PACBF.Program.exists_optimal	10908385169656427158	紧子水平集上的最优决策
+v0.6.0-dev	PACBF-053	add	SafeAutonomyCBF.PACBF.Program.robust_iff	190077925096590065	加性有界误差的最坏行
+v0.6.0-dev	PACBF-054	add	SafeAutonomyCBF.PACBF.atPoint_feasible_iff	7323626373246949304	冻结程序与实际执行行等价
+v0.6.0-dev	PACBF-055	add	SafeAutonomyCBF.PACBF.IsPACBFWith.hardWitness	15322338206125529053	紧联合域上的硬约束见证
+v0.6.0-dev	PACBF-056	add	SafeAutonomyCBF.PACBF.Design.point_of_augmented	527603435609455199	从增广可行过程提取逐点决策
+v0.6.0-dev	PACBF-057	add	SafeAutonomyCBF.PACBF.Design.quadratic_cost	7627446132347010155	设计实例的冻结目标二次性
+v0.6.0-dev	PACBF-058	add	SafeAutonomyCBF.PACBF.FirstActive.le_of_active	15983778735775137848	首次激活时刻的比较条件
+v0.6.0-dev	PACBF-059	add	SafeAutonomyCBF.PACBF.Program.recursive_of_invariant	6559514407423152462	定理 6.3 的有限步递归可行性
+v0.6.0-dev	PACBF-060	add	SafeAutonomyCBF.PACBF.Program.not_recursive_one	691605679787030861	一个最优分支足以否定单步递归
+v0.6.0-dev	PACBF-061	add	SafeAutonomyCBF.PACBF.IsPACBFWith.held_successor	5157379255296310321	半开保持区间的安全与端点可行
