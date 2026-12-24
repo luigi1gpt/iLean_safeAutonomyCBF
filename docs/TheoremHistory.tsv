@@ -943,3 +943,23 @@ v0.6.0-dev	PACBF-058	add	SafeAutonomyCBF.PACBF.FirstActive.le_of_active	15983778
 v0.6.0-dev	PACBF-059	add	SafeAutonomyCBF.PACBF.Program.recursive_of_invariant	6559514407423152462	定理 6.3 的有限步递归可行性
 v0.6.0-dev	PACBF-060	add	SafeAutonomyCBF.PACBF.Program.not_recursive_one	691605679787030861	一个最优分支足以否定单步递归
 v0.6.0-dev	PACBF-061	add	SafeAutonomyCBF.PACBF.IsPACBFWith.held_successor	5157379255296310321	半开保持区间的安全与端点可行
+v0.6.0-dev	PACBF-062	add	SafeAutonomyCBF.PACBF.ForceBounds.lower_lip	1495431648536309789	制动力下界的 Lipschitz 性
+v0.6.0-dev	PACBF-063	add	SafeAutonomyCBF.PACBF.ForceBounds.upper_lip	358987141813776240	驱动力上界的 Lipschitz 性
+v0.6.0-dev	PACBF-064	add	SafeAutonomyCBF.PACBF.ForceBounds.mem_iff	7724938022684467921	物理力盒成员判据
+v0.6.0-dev	PACBF-065	add	SafeAutonomyCBF.PACBF.ForceBounds.zero_mem	10721550287015711557	时变力盒包含零
+v0.6.0-dev	PACBF-066	add	SafeAutonomyCBF.PACBF.ForceBounds.exists_critical_times	17319409570200946279	整段恒力可行的两处极值判据
+v0.6.0-dev	PACBF-067	add	SafeAutonomyCBF.PACBF.ForceBounds.holds_iff_end	16517268706775789547	收缩力盒的末端判据
+v0.6.0-dev	PACBF-068	add	SafeAutonomyCBF.PACBF.ForceBounds.holds_of_margin	660622019780558633	按力界变化率预留裕量
+v0.6.0-dev	PACBF-069	add	SafeAutonomyCBF.PACBF.RecoveryOn.balance	15624061747027432343	恢复过程的积分恒等式
+v0.6.0-dev	PACBF-070	add	SafeAutonomyCBF.PACBF.RecoveryOn.recovered_iff	8214326958545784289	有限时间恢复到非负的判据
+v0.6.0-dev	PACBF-071	add	SafeAutonomyCBF.PACBF.RecoveryOn.positive_iff	11631641659922035722	有限时间恢复到严格正的判据
+v0.6.0-dev	PACBF-072	add	SafeAutonomyCBF.PACBF.RecoveryOn.residual_lower	8757012366184535213	累计恢复量的线性下界
+v0.6.0-dev	PACBF-073	add	SafeAutonomyCBF.PACBF.RecoveryOn.crossing	1163872088503973816	首次过零的时限与符号
+v0.6.0-dev	PACBF-074	add	SafeAutonomyCBF.PACBF.RobustGap.level_iff	17506097904187127358	扰动下一阶安全余量的等价式
+v0.6.0-dev	PACBF-075	add	SafeAutonomyCBF.PACBF.RobustGap.row_iff	18080070080140932073	双扰动下共同决策的等价式
+v0.6.0-dev	PACBF-076	add	SafeAutonomyCBF.PACBF.RobustGap.row_eq	14133512203926565727	鲁棒行的精确裕量
+v0.6.0-dev	PACBF-077	add	SafeAutonomyCBF.PACBF.RobustGap.safe_on	1471935288673980247	双扰动下闭段安全性
+v0.6.0-dev	PACBF-078	add	SafeAutonomyCBF.PACBF.RobustGap.feasible_iff	5648053662963447499	冻结鲁棒程序的决策判据
+v0.6.0-dev	PACBF-079	add	SafeAutonomyCBF.PACBF.RobustGap.isFeasible_iff	2853967060895298679	冻结鲁棒程序非空的充要条件
+v0.6.0-dev	PACBF-080	add	SafeAutonomyCBF.PACBF.Program.robustRun_of_tube	12894534259082355718	时变状态集内的鲁棒递归可行性
+v0.6.0-dev	PACBF-081	add	SafeAutonomyCBF.PACBF.Program.RobustRun.paths	509378079376728894	给定扰动序列的实际路径提取

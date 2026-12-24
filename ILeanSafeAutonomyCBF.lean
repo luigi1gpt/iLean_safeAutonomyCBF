@@ -1,7 +1,9 @@
 module
 
 public import ILeanSafeAutonomyCBF.Adaptive.ConstantChain
+public import ILeanSafeAutonomyCBF.Adaptive.Recovery
 public import ILeanSafeAutonomyCBF.Adaptive.Strict
+public import ILeanSafeAutonomyCBF.Adaptive.TimedForce
 public import ILeanSafeAutonomyCBF.CBF.ForwardInvariance
 public import ILeanSafeAutonomyCBF.CBF.Restricted
 public import ILeanSafeAutonomyCBF.CBF.Violation
@@ -65,6 +67,7 @@ public import ILeanSafeAutonomyCBF.SampledData.TrackingError
 public import ILeanSafeAutonomyCBF.Synthesis.AdaptiveFeasibility
 public import ILeanSafeAutonomyCBF.Synthesis.CBFQP
 public import ILeanSafeAutonomyCBF.Synthesis.DirectResidual
+public import ILeanSafeAutonomyCBF.Synthesis.DisturbedHold
 public import ILeanSafeAutonomyCBF.Synthesis.FeasibilityQP
 public import ILeanSafeAutonomyCBF.Synthesis.FeedbackTracking
 public import ILeanSafeAutonomyCBF.Synthesis.HeldCBF

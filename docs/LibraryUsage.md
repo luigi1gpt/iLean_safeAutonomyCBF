@@ -10,7 +10,7 @@
 
 ## 目前可以使用哪些成果
 
-**开发版**　[第 6 章 PACBF](#pacbf) 已完成定义 6.1 与定理 6.1、[定理 6.2](#pacbf-strict)、[定理 6.3 的条件版](#pacbf-qp)。开发版共 163 个专题模块、944 条公开定理与引理、123 个编号反例及 39 个独立下游模块。
+**开发版**　[第 6 章 PACBF](#pacbf) 已完成定义 6.1 与定理 6.1、[定理 6.2](#pacbf-strict)、[定理 6.3 的条件版](#pacbf-qp)及[第 6.2.3 节 ACC 案例](#pacbf-acc)。开发版共 167 个专题模块、964 条公开定理与引理、124 个编号反例及 40 个独立下游模块。
 
 `v0.5.0` 收录了[第 5 章的 4/4 项](Chapter5Coverage.md#composite)及审查整改 [P1-01](Chapter5Remediation.md#p1-01)、[P1-02](Chapter5Remediation.md#p1-02)、[P1-03](Chapter5Remediation.md#p1-03)、[P1-04](Chapter5Remediation.md#p1-04)、[P2-01](Chapter5Remediation.md#p2-01)、[P2-02](Chapter5Remediation.md#p2-02)、[P2-03](Chapter5Remediation.md#p2-03)、[P2-04](Chapter5Remediation.md#p2-04)、[P2-05](Chapter5Remediation.md#p2-05)、[P2-06](Chapter5Remediation.md#p2-06)、[P2-07](Chapter5Remediation.md#p2-07)、[P2-08](Chapter5Remediation.md#p2-08)、[P2-09](Chapter5Remediation.md#p2-09)、[P2-10](Chapter5Remediation.md#p2-10)、[P3-01](Chapter5Remediation.md#p3-01)、[P3-02](Chapter5Remediation.md#p3-02) 和 [P3-03](Chapter5Remediation.md#p3-03)。[发布版总入口](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/blob/v0.5.0/ILeanSafeAutonomyCBF.lean)直接导入 73 个模块，覆盖 [154 个专题模块](Architecture.md#modules)和 [883 条公开定理与引理](TheoremIndex.md)。[编号反例](Assumptions.md)共 117 项。
 
@@ -2700,6 +2700,51 @@ lake -d integration/Downstream --no-cache env leanchecker --verbose IntegralDemo
 ```
 
 [反例 122](Assumptions.md#pacbf-122) 可用于识别仅查采样点的论证。[反例 123](Assumptions.md#pacbf-123) 检验改变目标导致后继状态不同的情形。两个例子都不能用来否定满足保持段假设的结论。
+
+<a id="pacbf-acc"></a>
+
+## 第 6.2.3 节的 ACC 时变力界、恢复与鲁棒安全
+
+从开发版总入口可查询以下声明。若要把采样点的决策保持到下一时刻，先找整段可用的力区间，再用它构造 `RobustGap.program`。单次程序可行后，仍须检查实际轨迹。
+
+```lean
+import ILeanSafeAutonomyCBF
+
+open SafeAutonomyCBF.PACBF
+
+#check ForceBounds.mem_iff
+#check ForceBounds.exists_critical_times
+#check ForceBounds.holds_iff_end
+#check ForceBounds.holds_of_margin
+#check RecoveryOn.recovered_iff
+#check RecoveryOn.positive_iff
+#check RecoveryOn.crossing
+#check RobustGap.row_iff
+#check RobustGap.safe_on
+#check RobustGap.program
+#check RobustGap.feasible_iff
+#check RobustGap.isFeasible_iff
+#check Program.robustRun_of_tube
+#check Program.RobustRun.paths
+```
+
+| 需要回答的问题 | 如何调用 |
+| --- | --- |
+| 恒力能否保持到段末？ | [式 (6.23)](Chapter6Coverage.md#acc-force) 的 `mem_iff` 只查一个时刻。`exists_critical_times` 分别取下界最大值和上界最小值，二者可出现在不同时刻。若制动与驱动系数均不增，可用 `holds_iff_end` 只查终点。若只知道两个力界的 Lipschitz 常数，可用 `holds_of_margin` 在起点按段长收紧。 |
+| 负初值何时恢复？ | 对 [`RecoveryOn`](Chapter6Coverage.md#acc-recovery) 给出实际导数并证明 $y'+py\ge0$。`recovered_iff` 和 `positive_iff` 分别检查加权残差积分是否不小于或严格大于初始缺口 $-y(a)$。当 $y(a)<0$、$p\ge0$、残差有统一正下界 $\varepsilon$ 且解覆盖到 $a-y(a)/\varepsilon$ 时，`crossing` 给出唯一过零时刻及其后在本段内的严格正性。 |
+| 同一决策能否抵抗全部扰动？ | 在[车距模型](Chapter6Coverage.md#acc-robust)中取 $b'=s+w$、$s'=-\mathrm{acc}-e$、$p'=\nu$。给定非负扰动半径 $\rho,\sigma$ 和 $p\ge0$，用 `row_iff` 将最坏行展开到任意允许的 $w,e$。再向 `safe_on` 提交实际动力学、初始车距余量与罚权及收紧层非负、整段扰动界和执行行。 |
+| 只想知道程序是否可行？ | 加速度关于力单调不减、$\nu\ge-p$ 与 $r\ge0$ 均无上限且松弛量自由时，按[判据示例](../integration/Downstream/IntegralDemo/AdaptiveCruise.lean#L62)调用 `isFeasible_iff`。已有具体决策时按[策略示例](../integration/Downstream/IntegralDemo/AdaptiveCruise.lean#L78)调用 `feasible_iff`。 |
+| 能否沿同一策略连续执行多步？ | 对[指定策略](Chapter6Coverage.md#acc-policy)，逐步证明域内决策可行、每个扰动都有解、每条解在整段满足要求且终点进入下一步的域。用 `robustRun_of_tube` 归纳，再用 `RobustRun.paths` 对给定扰动序列提取可拼接的路径及末端可行性。 |
+
+[反例 124](../Tests/Counterexamples/PACBFForce.lean#L43) 在自设的 $0.1$ 秒下降段上展示起点合法的制动力如何立即越界。[收紧正例](../Tests/Counterexamples/PACBFForce.lean#L59)验证修正后的常力。归一化时分别核对[权重和](../Tests/PACBFCalibration.lean#L23)与[单位质量输入力的平方上界](../Tests/PACBFCalibration.lean#L39)，扣除阻力后的净加速度须[另行估计](../Tests/PACBFCalibration.lean#L79)。[反例 121 的恢复检验](../Tests/PACBFRecovery.lean#L36)说明严格递增的负水平也可始终达不到零。
+
+[独立下游](../integration/Downstream/IntegralDemo/AdaptiveCruise.lean)先单独验证[标量恢复](../integration/Downstream/IntegralDemo/AdaptiveCruise.lean#L38)，再取单位质量、单位重力加速度、零阻力，令两种扰动在每个单位保持段内分别取 $[-1,1]$ 中的常数。从 $(b,s)=(0,1)$ 出发，固定 $u=-1$，在 $b\ge0, s\ge1$ 内[验证策略](../integration/Downstream/IntegralDemo/AdaptiveCruise.lean#L106)，并对任意有限步数[提取安全轨迹](../integration/Downstream/IntegralDemo/AdaptiveCruise.lean#L116)。此例只验证所选可行策略，不主张其最优。
+
+```powershell
+lake build Tests.Counterexamples.PACBFForce Tests.PACBFCalibration Tests.PACBFRecovery
+lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.AdaptiveCruise
+lake -d integration/Downstream --no-cache env leanchecker --verbose IntegralDemo.AdaptiveCruise
+```
 
 <a id="downstream-examples"></a>
 
