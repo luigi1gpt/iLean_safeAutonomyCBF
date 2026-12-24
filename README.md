@@ -1,6 +1,6 @@
 # iLean_safeAutonomyCBF
 
-**[正式版 v0.4.0](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/releases/tag/v0.4.0)** · [版本记录](CHANGELOG.md) · [下游项目引用方法](docs/LibraryUsage.md#public-dependency) · [发布验证记录](docs/Release.md#v0-4-0)
+**[正式版 v0.5.0](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/releases/tag/v0.5.0)** · [版本记录](CHANGELOG.md) · [下游项目引用方法](docs/LibraryUsage.md#public-dependency) · [发布验证记录](docs/Release.md#v0-5-0)
 
 ## 项目定位
 
@@ -12,11 +12,28 @@
 
 <a id="chapter5-learning"></a>
 
-## 当前进度 · 第 5 章通过最终复审
+## 稳定版本 · 第 5 章机器学习与可行性理论库正式发布
 
-**[v0.5.0 发布准备](docs/Release.md#candidate-v0-5-0)**　[最终复审报告](docs/第5章_最终复审与版本发布条件核查_9a9d00c.pdf)核查了 [`9a9d00c`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/9a9d00c78ce0a5682b7bbe96e141c13878a6cefd)。初审 17 项全部关闭，复审未发现新的 P0、P1 或 P2 问题。[7 项 P3 与两项版本准备](docs/Chapter5Remediation.md#final-review)已落实，新增 304 条公开定理与引理、36 个编号反例。当前正式版仍为 `v0.4.0`。如需使用第 5 章，可[按完整提交号引用复审快照](docs/LibraryUsage.md#chapter5-snapshot)。
+**[v0.5.0](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/releases/tag/v0.5.0) 已于 2026 年 12 月 24 日发布。** 标签指向 [`1b80410`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/1b80410d2423545b8bee7b10859a8435a62dcf09)。本版新增 38 个专题模块、304 条公开定理与引理和 36 个编号反例，覆盖参数搜索、学习分类、增广 QP、反馈训练与机器人控制案例。详见[第 5 章逐式覆盖表](docs/Chapter5Coverage.md)、[下游引用](docs/LibraryUsage.md#public-dependency)与[发布验证记录](docs/Release.md#v0-5-0)。
 
-以 [v0.4.0](docs/Release.md#v0-4-0) 为稳定基线。[第 5 章只读审查报告](docs/第5章_机器学习与可行性理论库只读审查报告_7fd4b10.pdf)已随 [PR #44](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/pull/44) 合并，[6fa3d86 的主分支验证](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/51101047843)通过。原书清单 **4/4** 与[审查整改 **17/17**](docs/Chapter5Remediation.md) 分别计数。[P1 已完成 **4/4**](docs/Chapter5Remediation.md#joint-p1)，涵盖回放选解、判定深度、停止指标和采样执行。[前三项 P2](docs/Chapter5Remediation.md#joint-p2-01-03)已合并至 [0a3598e](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/0a3598e701766fe1b2ad2b396fd16a64ec6c91a8)。在此基线上完成 [P2-04](docs/Chapter5Remediation.md#p2-04)、[P2-05](docs/Chapter5Remediation.md#p2-05) 和 [P2-06](docs/Chapter5Remediation.md#p2-06)，见[三项联合验收](docs/Chapter5Remediation.md#joint-p2-04-06)。该批次已合并至 [6d7a04e](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/6d7a04ea8ac737682d138d74b54bf06b0bd9ab07)。在此基础上完成 [P2-07](docs/Chapter5Remediation.md#p2-07)、[P2-08](docs/Chapter5Remediation.md#p2-08)、[P2-09](docs/Chapter5Remediation.md#p2-09) 和 [P2-10](docs/Chapter5Remediation.md#p2-10)，[P2 联合验收](docs/Chapter5Remediation.md#joint-p2-07-10)后进度 **10/10**。本次候选所用的开发版共 **154 个专题模块、883 条公开定理与引理、117 个编号反例**。
+[最终复审报告](docs/第5章_最终复审与版本发布条件核查_9a9d00c.pdf)核查了 [`9a9d00c`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/9a9d00c78ce0a5682b7bbe96e141c13878a6cefd)。初审 17 项全部关闭，复审未发现新的 P0、P1 或 P2 问题。[7 项 P3 与两项版本准备](docs/Chapter5Remediation.md#final-review)已落实。
+
+### 在下游使用 v0.5.0
+
+Lean 与 Mathlib 均使用 `v4.37.0-rc2`。在下游项目的 `lakefile.toml` 中加入以下依赖。若已配置本库，只需更新 `rev`。
+
+```toml
+[[require]]
+name = "iLean_safeAutonomyCBF"
+git = "https://github.com/luigi1gpt/iLean_safeAutonomyCBF.git"
+rev = "v0.5.0"
+```
+
+运行 `lake update iLean_safeAutonomyCBF` 和 `lake build ILeanSafeAutonomyCBF`，随后在 Lean 文件中写入 `import ILeanSafeAutonomyCBF`。详见[锁文件核对](docs/LibraryUsage.md#public-dependency)与[下游示例配置](docs/LibraryUsage.md#downstream-examples)。
+
+### 第 5 章审查与验收
+
+第 5 章从 [v0.4.0](docs/Release.md#v0-4-0) 开始开发。[第 5 章只读审查报告](docs/第5章_机器学习与可行性理论库只读审查报告_7fd4b10.pdf)已随 [PR #44](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/pull/44) 合并，[6fa3d86 的主分支验证](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/51101047843)通过。原书清单 **4/4** 与[审查整改 **17/17**](docs/Chapter5Remediation.md) 分别计数。[P1 已完成 **4/4**](docs/Chapter5Remediation.md#joint-p1)，涵盖回放选解、判定深度、停止指标和采样执行。[前三项 P2](docs/Chapter5Remediation.md#joint-p2-01-03)已合并至 [0a3598e](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/0a3598e701766fe1b2ad2b396fd16a64ec6c91a8)。在此基线上完成 [P2-04](docs/Chapter5Remediation.md#p2-04)、[P2-05](docs/Chapter5Remediation.md#p2-05) 和 [P2-06](docs/Chapter5Remediation.md#p2-06)，见[三项联合验收](docs/Chapter5Remediation.md#joint-p2-04-06)。该批次已合并至 [6d7a04e](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/6d7a04ea8ac737682d138d74b54bf06b0bd9ab07)。在此基础上完成 [P2-07](docs/Chapter5Remediation.md#p2-07)、[P2-08](docs/Chapter5Remediation.md#p2-08)、[P2-09](docs/Chapter5Remediation.md#p2-09) 和 [P2-10](docs/Chapter5Remediation.md#p2-10)，[P2 联合验收](docs/Chapter5Remediation.md#joint-p2-07-10)后进度 **10/10**。发布时的开发版共 **154 个专题模块、883 条公开定理与引理、117 个编号反例**。
 
 **[三项 P3 联合验收](docs/Chapter5Remediation.md#joint-p3)**　完成章节双向链接检查、采样评分与固定罚权的适用范围核验，以及[实验数据与复杂度复核](docs/Chapter5Coverage.md#experiment-evidence)。第 5 章初审的 17 项整改已在 `9a9d00c` 全部完成。
 
@@ -64,7 +81,7 @@
 
 <a id="chapter4-review"></a>
 
-## 稳定版本 · 第 4 章可行性保证理论库正式发布
+## 历史版本 · 第 4 章可行性保证理论库正式发布
 
 **[v0.4.0](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/releases/tag/v0.4.0) 已于 2026 年 12 月 19 日发布。** 附注标签指向 [`2027c3f`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/2027c3f10c8523db4437c9fc71184c00d9484672)。本版在第 2、3 章的基础上新增 35 个专题模块、197 条公开定理与引理和 24 个编号反例，覆盖罚权、共同控制、整段轨迹存在性、高阶约束与 ACC 采样执行。可查阅[逐式覆盖表](docs/Chapter4Coverage.md)、[定理索引](docs/TheoremIndex.md)及[下游配置](docs/LibraryUsage.md#public-dependency)。
 
@@ -141,19 +158,6 @@
 - [定理 4.1](docs/TheoremIndex.md#pen-012)和[推论 4.1](docs/TheoremIndex.md#pen-013)允许非负罚权。全零权使单行可行，但不能满足原有高阶证书的 K 类增益条件。
 - [反例 58 和 59](docs/Assumptions.md#penalty-58)排除了只凭原假设选取统一严格正权的加强版。可复用的补充条件包括[紧域上的严格可行性、统一损失界和二阶输出上界](docs/Chapter4Coverage.md#positive)。
 - [逐项覆盖表](docs/Chapter4Coverage.md)区分罚权调整、指定初值保持及 ACC 图示的验证范围。[下游调用](docs/LibraryUsage.md#penalty)展示如何比较单行裕度和实际输入。
-
-### 在下游使用 v0.4.0
-
-Lean 与 Mathlib 均使用 `v4.37.0-rc2`。在下游项目的 `lakefile.toml` 中加入以下依赖。若已配置本库，只需更新 `rev`。
-
-```toml
-[[require]]
-name = "iLean_safeAutonomyCBF"
-git = "https://github.com/luigi1gpt/iLean_safeAutonomyCBF.git"
-rev = "v0.4.0"
-```
-
-运行 `lake update iLean_safeAutonomyCBF` 和 `lake build ILeanSafeAutonomyCBF`，随后在 Lean 文件中写入 `import ILeanSafeAutonomyCBF`。详见[锁文件核对](docs/LibraryUsage.md#public-dependency)与[下游示例配置](docs/LibraryUsage.md#downstream-examples)。
 
 <a id="chapter3-review"></a>
 
@@ -244,7 +248,7 @@ rev = "v0.4.0"
 全书路线已完成前 **10 / 15** 项。[第 2 章](docs/Chapter2Coverage.md#decisions)已验收 **19 / 19**，[第 3 章](docs/Chapter3Coverage.md#decisions)已验收 **7 / 7**，[第 4 章](docs/Chapter4Coverage.md)已验收 **3 / 3**，[第 5 章](docs/Chapter5Coverage.md)已完成 **4 / 4**。全书路线和审查整改分别计数，[第 4 章整改](docs/Chapter4Remediation.md)为 **15 / 15**，[第 5 章整改](docs/Chapter5Remediation.md)为 **17 / 17**。
 
 <details>
-<summary>展开全书路线。表内“下一步”指首个未完成的理论主题。开发版已覆盖至第 5.2.6 节，下一项尚未启动。</summary>
+<summary>展开全书路线。表内“下一步”指首个未完成的理论主题。`v0.5.0` 已覆盖至第 5.2.6 节，下一项尚未启动。</summary>
 
 <!-- roadmap:start -->
 
@@ -274,7 +278,7 @@ rev = "v0.4.0"
 
 </details>
 
-第 2.5 节全部五项验收已完成，覆盖[点态联合可行性](docs/Assumptions.md#joint)、[有限时域 OCP 和 OCP-CBF](docs/Assumptions.md#ocp)、[逐点优化及二次规划](docs/Assumptions.md#pointwise)、[可行反馈的安全性及松弛 CLF 估计](docs/Assumptions.md#feedback)以及[采样控制与零阶保持](docs/Assumptions.md#sampled)。第 2 章共收录三十个编号反例，其中[反例三十](docs/Assumptions.md#jumping-feedback)说明即使逐点最优决策唯一，反馈仍可能跳变。使用首发版 `v0.1.0` 的下游项目可按[公开依赖配置](docs/LibraryUsage.md#public-dependency)升级至 `v0.4.0`，使用自 `v0.2.0` 起提供的第 2.5 节接口。
+第 2.5 节全部五项验收已完成，覆盖[点态联合可行性](docs/Assumptions.md#joint)、[有限时域 OCP 和 OCP-CBF](docs/Assumptions.md#ocp)、[逐点优化及二次规划](docs/Assumptions.md#pointwise)、[可行反馈的安全性及松弛 CLF 估计](docs/Assumptions.md#feedback)以及[采样控制与零阶保持](docs/Assumptions.md#sampled)。第 2 章共收录三十个编号反例，其中[反例三十](docs/Assumptions.md#jumping-feedback)说明即使逐点最优决策唯一，反馈仍可能跳变。使用首发版 `v0.1.0` 的下游项目可按[公开依赖配置](docs/LibraryUsage.md#public-dependency)升级至 `v0.5.0`，使用自 `v0.2.0` 起提供的第 2.5 节接口。
 
 点击表中的理论内容可查看原书页码、Lean 证据和未完成的任务。[更新进度](docs/BookMap.md#update) · [按数学依赖组织的七阶段架构](docs/Architecture.md#migration)
 
@@ -300,14 +304,14 @@ rev = "v0.4.0"
 
 ## 理论库结构
 
-[完整架构设计方案](docs/Architecture.md)说明模块依赖和七阶段路线。`v0.4.0` 主库收录 116 个专题模块、579 条公开定理与引理，测试累计覆盖 81 个编号反例。式 (2.20) 的有限时域安全性与[采样执行](docs/Architecture.md#sampled)共用[任意起点的区间安全判据](docs/TheoremIndex.md#cbf-006)。式 (2.21) 的逐点最优性、[连续反馈下的跟踪](docs/Architecture.md#relaxed)和保持期间的安全性各有独立条件。
+[完整架构设计方案](docs/Architecture.md)说明模块依赖和七阶段路线。`v0.5.0` 主库收录 154 个专题模块、883 条公开定理与引理，测试累计覆盖 117 个编号反例。式 (2.20) 的有限时域安全性与[采样执行](docs/Architecture.md#sampled)共用[任意起点的区间安全判据](docs/TheoremIndex.md#cbf-006)。式 (2.21) 的逐点最优性、[连续反馈下的跟踪](docs/Architecture.md#relaxed)和保持期间的安全性各有独立条件。
 
-使用 `import ILeanSafeAutonomyCBF` 即可访问主库的全部公开声明，命名空间为 `SafeAutonomyCBF`。候选版[总入口](ILeanSafeAutonomyCBF.lean)直接公开导入以下 73 个模块，传递覆盖[全部 154 个专题模块](docs/Architecture.md#modules)。`Learning.Replay` 导出第 5.1 节的五个基础模块。`Learning.ScoreEvidence` 提供指定分数的首次取等、执行见证和固定罚权比较。`Learning.Generalization` 提供有限覆盖与原始问题的平移复用。`Learning.TranslatedReplay` 经 `Learning.FeedbackTranslation` 导出增广决策、最优回放及反馈批次的平移判据。`Learning.RegularDepth` 提供单步可靠性判据，经 `Learning.ReplayChoice` 导出选解和标签判据，经 `Learning.Horizon` 导出完整窗口和进展判据，经 `Learning.FeedbackReplay` 导出增广 QP、反馈训练和分类区域。`Learning.StoppingRate` 导出失败率换算、统计报告与停止判据。`Learning.FeedbackGuarantee` 提取实际替换，限定首停保证的范围。`Learning.AugmentedMargin` 用共同输入余量或闭性验证目标域。`Learning.AugmentedHold` 导出增广最优保持的安全证书与存在性定理。`Learning.ScoreDerivative` 和 `Learning.TransverseEvent` 给出网格与连续首触评分的可微条件。`Learning.ReplayDiagnosis` 和 `Learning.SearchPriority` 给出回放诊断和严格运行规则。`Learning.PowerSmooth`、`Learning.PowerChain` 和 `Learning.RowDerivative` 给出幂次判据、逐层正则性和沿解的真实变化率。`Learning.GlobalRestarts` 提供可行初态上的解存在判据和两条全局重启定理。`Learning.ContinuousLabels` 给出连续精确分类的充要条件，`Learning.ClosedRegion` 从正则性证书推出接受域的闭性。`Feasibility.RowBridge` 导出多行物理计划、标量编码和固定时域重启接口。`Constraints.OpposedRows` 给出两条硬约束转向系数相反时的共同可行条件。`SampledData.BrakingLoss` 提供有限步制动下的位移损失公式和界。
+使用 `import ILeanSafeAutonomyCBF` 即可访问主库的全部公开声明，命名空间为 `SafeAutonomyCBF`。`v0.5.0` 的[总入口](ILeanSafeAutonomyCBF.lean)直接公开导入以下 73 个模块，传递覆盖[全部 154 个专题模块](docs/Architecture.md#modules)。`Learning.Replay` 导出第 5.1 节的五个基础模块。`Learning.ScoreEvidence` 提供指定分数的首次取等、执行见证和固定罚权比较。`Learning.Generalization` 提供有限覆盖与原始问题的平移复用。`Learning.TranslatedReplay` 经 `Learning.FeedbackTranslation` 导出增广决策、最优回放及反馈批次的平移判据。`Learning.RegularDepth` 提供单步可靠性判据，经 `Learning.ReplayChoice` 导出选解和标签判据，经 `Learning.Horizon` 导出完整窗口和进展判据，经 `Learning.FeedbackReplay` 导出增广 QP、反馈训练和分类区域。`Learning.StoppingRate` 导出失败率换算、统计报告与停止判据。`Learning.FeedbackGuarantee` 提取实际替换，限定首停保证的范围。`Learning.AugmentedMargin` 用共同输入余量或闭性验证目标域。`Learning.AugmentedHold` 导出增广最优保持的安全证书与存在性定理。`Learning.ScoreDerivative` 和 `Learning.TransverseEvent` 给出网格与连续首触评分的可微条件。`Learning.ReplayDiagnosis` 和 `Learning.SearchPriority` 给出回放诊断和严格运行规则。`Learning.PowerSmooth`、`Learning.PowerChain` 和 `Learning.RowDerivative` 给出幂次判据、逐层正则性和沿解的真实变化率。`Learning.GlobalRestarts` 提供可行初态上的解存在判据和两条全局重启定理。`Learning.ContinuousLabels` 给出连续精确分类的充要条件，`Learning.ClosedRegion` 从正则性证书推出接受域的闭性。`Feasibility.RowBridge` 导出多行物理计划、标量编码和固定时域重启接口。`Constraints.OpposedRows` 给出两条硬约束转向系数相反时的共同可行条件。`SampledData.BrakingLoss` 提供有限步制动下的位移损失公式和界。
 
 `v0.4.0` 比 `v0.3.0` 多 19 个直接导入，分别是 `CBF.Restricted`、`Constraints.SymmetricBox`、`Feasibility.CandidateDomain`、`Feasibility.Comparison`、`Feasibility.FiniteHorizon`、`Feasibility.LowerBound`、`Feasibility.Positive`、`Feasibility.SecondOrder`、`OptimalControl.CostShift`、`OptimalControl.SquaredEffort`、`Optimization.RelaxedInterval`、`SampledData.StoppingMargin`、`SampledData.TrackingError`、`Synthesis.DirectResidual`、`Synthesis.FeasibilityQP`、`Synthesis.HeldEndpoint`、`Synthesis.HeldFeasibility`、`Synthesis.HighOrderFeasibility` 和 `Synthesis.HOCBFMargin`。
 
 <details>
-<summary>展开候选版 73 个模块的导入语句</summary>
+<summary>展开 v0.5.0 的 73 个模块的导入语句</summary>
 
 ```lean
 import ILeanSafeAutonomyCBF.CBF.ForwardInvariance
@@ -455,7 +459,7 @@ python -B scripts/test_evidence.py -v
 - [`IntegralDemo.FiniteHorizon`](integration/Downstream/IntegralDemo/FiniteHorizon.lean) 检验末段只剩半秒时的后继求解、多个允许输入和无后继的情况。
 - [`IntegralDemo.ParameterSearch`](integration/Downstream/IntegralDemo/ParameterSearch.lean) 验证有限搜索返回的可执行性和逐段安全。
 
-这里验证本地路径依赖，共 36 个下游模块。使用 Git 依赖时，请按[下游示例配置](docs/LibraryUsage.md#downstream-examples)同时固定主库和示例的版本。`v0.4.0` 包含其中 16 个模块，`v0.3.0` 包含其中 5 个。
+这里验证本地路径依赖。`v0.5.0` 的 [36 个下游模块](docs/Release.md#v0-5-0)也已按正式标签独立构建并重放。使用 Git 依赖时，请按[下游示例配置](docs/LibraryUsage.md#downstream-examples)同时固定主库和示例的版本。`v0.4.0` 包含其中 16 个模块，`v0.3.0` 包含其中 5 个。
 
 ### 示例和回归测试
 

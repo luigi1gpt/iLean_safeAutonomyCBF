@@ -2,7 +2,9 @@
 
 [第 5 章审查整改](Chapter5Remediation.md) · [P1-01 回放与选解](#replay-choice) · [反例 102](Assumptions.md#choice-102) · [P1-02 单步可靠性](#regular-depth) · [反例 103](Assumptions.md#depth-103) · [P1-03 停止与失败率](#stopping-rate) · [反例 104](Assumptions.md#rate-104) · [P1-04 增广最优保持](#augmented-hold) · [反例 105](Assumptions.md#hold-105) · [P2-01 首触评分](#score-derivative) · [反例 106](Assumptions.md#score-106) · [P2-02 算法 1](#search-priority) · [反例 107](Assumptions.md#priority-107) · [P2-03 逐层正则性](#power-regularity) · [反例 108](Assumptions.md#power-108) · [P2-04 全局重启](#global-restarts) · [反例 109](Assumptions.md#escape-109) · [P2-05 连续分类](#continuous-labels) · [反例 110](Assumptions.md#half-open-110) · [P2-06 多行计划](#joint-restarts) · [反例 111](Assumptions.md#joint-111) · [P2-07 两轮反馈](#feedback-rounds) · [反例 112](Assumptions.md#feedback-112) · [P2-08 增广回放平移](#translated-replay) · [反例 113](Assumptions.md#translated-113) · [P2-09 双盘共同输入](#opposed-rows) · [反例 114](Assumptions.md#pair-114) · [P2-10 六秒进展](#braking-loss) · [反例 115](Assumptions.md#cap-115) · [P3-02 评分与罚权](#score-evidence) · [反例 116](Assumptions.md#score-116) · [P3-03 实验与复杂度](#experiment-evidence) · [反例 117](Assumptions.md#table-117) · [失败数条件界](#failure-counts)
 
-[最终复审](第5章_最终复审与版本发布条件核查_9a9d00c.pdf) · [复审修订](Chapter5Remediation.md#final-review) · [v0.5.0 发布准备](Release.md#candidate-v0-5-0) · [路线 9a](BookMap.md#step-9a) · [反例 82–87](Assumptions.md#fit-82) · [调用方法](LibraryUsage.md#learning) · [定理索引](TheoremIndex.md#learn-001)
+[最终复审](第5章_最终复审与版本发布条件核查_9a9d00c.pdf) · [复审修订](Chapter5Remediation.md#final-review) · [v0.5.0 发布验证](Release.md#v0-5-0) · [路线 9a](BookMap.md#step-9a) · [反例 82–87](Assumptions.md#fit-82) · [调用方法](LibraryUsage.md#learning) · [定理索引](TheoremIndex.md#learn-001)
+
+第 5 章的四项验收均已收入 [`v0.5.0`](Release.md#v0-5-0)。下文各批次的版本号、模块数与测试结果记录当时的验证范围。
 
 [状态标签与定义 5.1](#state-labels) · [定义 5.2](#def52) · [式 (5.20)](#score52) · [式 (5.21)](#row52) · [定理 5.1 条件版](#theorem51)
 
@@ -393,7 +395,7 @@ $$
 
 `lake build`、`lake build Checks` 和 `lake test` 通过。核对开发提交、稳定标签和只追加的索引历史。[独立下游](../integration/Downstream/IntegralDemo/AugmentedQP.lean)通过本地路径依赖构建。`leanchecker` 重放主工程 385 个模块和下游 19 个模块，逐一核对源码路径，无遗漏或陈旧模块。路线、双向索引与模块图纳入本地文档验收。
 
-本次只做本地验证。项目版本配置保持 `0.4.0`，新接口尚未随正式版本发布。
+该批次完成本地验证时，项目版本配置仍为 `0.4.0`。新增接口已随 [`v0.5.0`](Release.md#v0-5-0) 发布。
 
 <a id="composite"></a>
 

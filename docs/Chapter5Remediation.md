@@ -1,6 +1,6 @@
 # 第 5 章只读审查整改台账
 
-[初审报告](第5章_机器学习与可行性理论库只读审查报告_7fd4b10.pdf) · [最终复审与发布准备](#final-review) · [第 5 章逐式核查](Chapter5Coverage.md) · [原书清单](BookMap.md#step-9a) · [P1-01 验收](#p1-01) · [P1-02 验收](#p1-02) · [P1-03 验收](#p1-03) · [P1-04 验收](#p1-04) · [P1 联合验收](#joint-p1) · [P2-01 验收](#p2-01) · [P2-02 验收](#p2-02) · [P2-03 验收](#p2-03) · [前三项 P2 联合验收](#joint-p2-01-03) · [P2-04 验收](#p2-04) · [P2-05 验收](#p2-05) · [P2-06 验收](#p2-06) · [P2-04 至 P2-06 联合验收](#joint-p2-04-06) · [P2-07 验收](#p2-07) · [P2-08 验收](#p2-08) · [P2-09 验收](#p2-09) · [P2-10 验收](#p2-10) · [P2-07 至 P2-10 联合验收](#joint-p2-07-10) · [P3-01 验收](#p3-01) · [P3-02 验收](#p3-02) · [P3-03 验收](#p3-03) · [三项 P3 联合验收](#joint-p3)
+[初审报告](第5章_机器学习与可行性理论库只读审查报告_7fd4b10.pdf) · [最终复审与修订](#final-review) · [v0.5.0 发布验证](Release.md#v0-5-0) · [第 5 章逐式核查](Chapter5Coverage.md) · [原书清单](BookMap.md#step-9a) · [P1-01 验收](#p1-01) · [P1-02 验收](#p1-02) · [P1-03 验收](#p1-03) · [P1-04 验收](#p1-04) · [P1 联合验收](#joint-p1) · [P2-01 验收](#p2-01) · [P2-02 验收](#p2-02) · [P2-03 验收](#p2-03) · [前三项 P2 联合验收](#joint-p2-01-03) · [P2-04 验收](#p2-04) · [P2-05 验收](#p2-05) · [P2-06 验收](#p2-06) · [P2-04 至 P2-06 联合验收](#joint-p2-04-06) · [P2-07 验收](#p2-07) · [P2-08 验收](#p2-08) · [P2-09 验收](#p2-09) · [P2-10 验收](#p2-10) · [P2-07 至 P2-10 联合验收](#joint-p2-07-10) · [P3-01 验收](#p3-01) · [P3-02 验收](#p3-02) · [P3-03 验收](#p3-03) · [三项 P3 联合验收](#joint-p3)
 
 **进度 17/17。** 初审基线为 `7fd4b10`，报告随 [PR #44](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/pull/44) 合并至 [6fa3d86](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/6fa3d86f4652a66379472cb326b371ef4b4c758f)。该提交只新增 PDF。[分支推送](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/51097314943)、[合并请求](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/51097428414)和[主分支](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/51101047843)的 `build`、`release-check-tests` 均通过。下列 P1 各节保留各自完成时的验收记录。四项合并后的统计见[P1 联合验收](#joint-p1)。P2-01 至 P2-03 以 [e739762](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/e7397622b4c5c5c3e8741757ced20edd630e1629) 为整改基线。P2-04 至 P2-06 从 [0a3598e](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/0a3598e701766fe1b2ad2b396fd16a64ec6c91a8) 开始。最后四项 P2 从 [6d7a04e](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/6d7a04ea8ac737682d138d74b54bf06b0bd9ab07) 开始，P2-07 至 P2-10 的结果见[联合验收](#joint-p2-07-10)。三项 P3 从 [32ce31d](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/32ce31d948d0e1292bed42c30778c4119dc61b6b) 开始。
 
@@ -507,7 +507,7 @@
 
 <a id="final-review"></a>
 
-## 第 5 章最终复审与 v0.5.0 发布准备
+## 第 5 章最终复审与 v0.5.0 正式发布
 
 [最终复审报告](第5章_最终复审与版本发布条件核查_9a9d00c.pdf)核查了 [`9a9d00c`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/9a9d00c78ce0a5682b7bbe96e141c13878a6cefd)，确认初审 17/17 项可关闭。下表单独记录最终复审的 7 项 P3 和两项版本准备。复审报告保留当时的结论和行号，修订后的说明以对应条目为准。
 
@@ -523,4 +523,6 @@
 | V-01 | [Lake 项目版本](../lakefile.toml)为 `0.5.0`。不更改 Lean 源码、工具链、依赖锁、[章节登记](TheoremChapters.tsv)或[编号历史](TheoremHistory.tsv)。 |
 | V-02 | [版本记录](../CHANGELOG.md)新增唯一的 `v0.5.0 · 2026-12-24` 条目，汇总第 5 章新增结果、适用条件、反例与复审修订。 |
 
-**验证范围。** 主库含总入口 155 个模块，示例 82 个，测试 247 个，独立下游 36 个。复审快照已有 883 条公开定理与引理和 117 个编号反例。本次调整说明、Git 属性、测试使用的文件清单与版本信息，并归档报告。见[候选版本的核查要求](Release.md#candidate-v0-5-0)。
+**验证范围。** 主库含总入口 155 个模块，示例 82 个，测试 247 个，独立下游 36 个。复审快照已有 883 条公开定理与引理和 117 个编号反例。本次调整说明、Git 属性、测试使用的文件清单与版本信息，并归档报告。[PR #51](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/pull/51) 合并后，主分支 CI、只读发布预检及标签 CI 均已通过。
+
+**正式发布。** [`v0.5.0`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/releases/tag/v0.5.0) 指向 [`1b80410`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/1b80410d2423545b8bee7b10859a8435a62dcf09)。按正式标签拉取的[独立下游](Release.md#v0-5-0)核对了 883 条公开声明并完成 36 个模块的内核重放。
