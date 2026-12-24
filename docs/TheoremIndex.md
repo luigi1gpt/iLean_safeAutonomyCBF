@@ -4,7 +4,9 @@
 
 每条主库公开具名定理或引理都有独立编号。按下表选择要证明的结论，也可用 Ctrl+F 搜索中文、英文、编号或 Lean 名称。条目中的完整声明名链接到源码对应行，复制名称即可在 Lean 中查询。
 
-**[v0.5.0 正式版](Release.md#v0-5-0) · [第 5 章](Chapter5Coverage.md)**　全库共 883 条公开定理与引理。相对 `v0.4.0` 新增 304 条。[最终复审修订](Chapter5Remediation.md#final-review)补充了适用条件，保留 `9a9d00c` 的 Lean 声明及编号历史。P3-02 澄清[给定试验的评分](#learn-038)，新增[首次下标](#learn-261)、[合法前缀](#learn-263)、[离线验收](#learn-265)及[固定罚权比较](#learn-269)。P2-10 新增[制动时机与位移损失](#sd-046)、[严格落后的判据](#sd-050)和[损失上界](#sd-052)。P2-09 新增[单行最大值](#con-036)、[联合最大最小值](#con-037)、[冲突区间](#con-041)与[制动界判据](#con-043)。P2-08 新增[学习行判据](#learn-245)、[最优窗口](#learn-253)、[选解相容](#learn-255)与[反馈批次](#learn-260)。P2-07 新增[两轮首停](#learn-232)、[样本保证](#learn-237)、[有限覆盖](#learn-240)及[稠密推广](#learn-242)。P2-06 新增[物理行编码](#ocp-035)、[剩余时长](#feas-124)、[分段速度匹配](#feas-128)及[共同重启](#feas-131)。P2-05 新增[特征闭包判据](#learn-226)、[全域闭性](#learn-227)、[相对闭性](#learn-228)及[正则分类的必要条件](#learn-231)。P2-04 新增[域内解存在性](#feas-120)、[实际重启](#learn-218)与[闭段拼接](#learn-219)。P2-03 新增[幂增益光滑性](#learn-205)、[递推阶数](#learn-206)和[实际导数解释](#learn-216)。P2-02 新增[回放诊断](#learn-179)、[回退门槛](#learn-186)和[算法 1 严格运行](#learn-193)。P2-01 新增[网格评分](#learn-172)、[横截事件导数](#learn-175)和[精确方向最优化的条件](#learn-169)。P1-04 新增[已执行窗口的安全证书](#learn-159)与[多步执行的存在性](#learn-163)。P1-03 新增[两种失败率的精确界](#learn-145)、[停止保证](#learn-149)和[模型存在条件](#learn-153)。P1-02 新增[单步判定充要条件](#learn-135)、[失效条件](#learn-136)和[负记录判据](#learn-138)。第 5 章 P1-01 新增[选解规则与回放证据](#learn-117)、[记录唯一性](#learn-121)、[存在性](#learn-126)及[正负判据](#learn-128)。另有[复合障碍](#learn-106)、[完整保持窗口](#learn-108)、[学习行保留](#learn-110)、[静止陷阱与进展条件](#learn-113)。另见[增广可行性](#learn-074)、[反馈训练](#learn-082)、[实际求解标签](#learn-092)、[泛化与迁移](#learn-097)。前序工作包括[状态标签](#learn-042)、[定义 5.2](#learn-054)、[式 (5.21)](#learn-062)及[定理 5.1 条件版](#learn-067)。第 5.1 节对应 LEARN-001–041。可从[首次激活](#learn-012)、[分类结果转移](#learn-019)、[有限搜索](#learn-034)和[返回轨迹安全](#learn-041)查起。
+**第 6 章开发版 · [定义 6.1 与定理 6.1](Chapter6Coverage.md)**　新增 [PACBF-001 至 PACBF-016](#pacbf-001)，全库 899 条公开定理与引理。先核对[辅助初值](Assumptions.md#pacbf-118)，再按[调用说明](LibraryUsage.md#pacbf)选择真实行或展开行版本。
+
+**[v0.5.0 正式版](Release.md#v0-5-0) · [第 5 章](Chapter5Coverage.md)**　该版共 883 条公开定理与引理。相对 `v0.4.0` 新增 304 条。[最终复审修订](Chapter5Remediation.md#final-review)补充了适用条件，保留 `9a9d00c` 的 Lean 声明及编号历史。P3-02 澄清[给定试验的评分](#learn-038)，新增[首次下标](#learn-261)、[合法前缀](#learn-263)、[离线验收](#learn-265)及[固定罚权比较](#learn-269)。P2-10 新增[制动时机与位移损失](#sd-046)、[严格落后的判据](#sd-050)和[损失上界](#sd-052)。P2-09 新增[单行最大值](#con-036)、[联合最大最小值](#con-037)、[冲突区间](#con-041)与[制动界判据](#con-043)。P2-08 新增[学习行判据](#learn-245)、[最优窗口](#learn-253)、[选解相容](#learn-255)与[反馈批次](#learn-260)。P2-07 新增[两轮首停](#learn-232)、[样本保证](#learn-237)、[有限覆盖](#learn-240)及[稠密推广](#learn-242)。P2-06 新增[物理行编码](#ocp-035)、[剩余时长](#feas-124)、[分段速度匹配](#feas-128)及[共同重启](#feas-131)。P2-05 新增[特征闭包判据](#learn-226)、[全域闭性](#learn-227)、[相对闭性](#learn-228)及[正则分类的必要条件](#learn-231)。P2-04 新增[域内解存在性](#feas-120)、[实际重启](#learn-218)与[闭段拼接](#learn-219)。P2-03 新增[幂增益光滑性](#learn-205)、[递推阶数](#learn-206)和[实际导数解释](#learn-216)。P2-02 新增[回放诊断](#learn-179)、[回退门槛](#learn-186)和[算法 1 严格运行](#learn-193)。P2-01 新增[网格评分](#learn-172)、[横截事件导数](#learn-175)和[精确方向最优化的条件](#learn-169)。P1-04 新增[已执行窗口的安全证书](#learn-159)与[多步执行的存在性](#learn-163)。P1-03 新增[两种失败率的精确界](#learn-145)、[停止保证](#learn-149)和[模型存在条件](#learn-153)。P1-02 新增[单步判定充要条件](#learn-135)、[失效条件](#learn-136)和[负记录判据](#learn-138)。第 5 章 P1-01 新增[选解规则与回放证据](#learn-117)、[记录唯一性](#learn-121)、[存在性](#learn-126)及[正负判据](#learn-128)。另有[复合障碍](#learn-106)、[完整保持窗口](#learn-108)、[学习行保留](#learn-110)、[静止陷阱与进展条件](#learn-113)。另见[增广可行性](#learn-074)、[反馈训练](#learn-082)、[实际求解标签](#learn-092)、[泛化与迁移](#learn-097)。前序工作包括[状态标签](#learn-042)、[定义 5.2](#learn-054)、[式 (5.21)](#learn-062)及[定理 5.1 条件版](#learn-067)。第 5.1 节对应 LEARN-001–041。可从[首次激活](#learn-012)、[分类结果转移](#learn-019)、[有限搜索](#learn-034)和[返回轨迹安全](#learn-041)查起。
 
 **版本范围**　[`v0.5.0`](Release.md#v0-5-0) 收录 883 条公开定理与引理，保留 [`v0.4.0` 的 579 个编号](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/blob/v0.4.0/docs/TheoremIndex.md)，新增 304 条。按正式标签使用时可查阅[发布快照](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/blob/v0.5.0/docs/TheoremIndex.md)及[下游引用方法](LibraryUsage.md#public-dependency)。
 
@@ -14,6 +16,9 @@
 
 | 想证明什么 | 选用哪条结果 |
 | --- | --- |
+| 罚权取零或切换时如何保持非负？ | [单层比较](#pacbf-001) · [逐层倒推](#pacbf-002) · [辅助解保持](#pacbf-008) |
+| 如何检查 PACBF 的展开式和控制量词？ | [余项与输入行](#pacbf-003) · [末层权重](#pacbf-004) · [最大值](#pacbf-006) · [全称量词](#pacbf-013) |
+| 定理 6.1 在哪些条件下可用？ | [闭段安全](#pacbf-011) · [全时解](#pacbf-012) · [原状态投影](#pacbf-014) · [展开行](#pacbf-016) |
 | 采样评分能否证明最优求解或真实执行？ | [原始判据](#learn-038) · [反例 116](Assumptions.md#score-116) · [执行见证](#learn-263) · [改变罚权](#learn-266) |
 | 表 5.1 的准确率能否预测优化优势？表 5.3 如何换算失败数？ | [反例 117](Assumptions.md#table-117) · [统一深度的调用界](#learn-140) · [统计口径与条件界](Chapter5Coverage.md#failure-counts)。表值推论在测试层。 |
 | 两种控制都通过 60 步判定，进展差多少？ | [反例 115](Assumptions.md#cap-115) · [位移损失](#sd-046) · [保持巡航](#sd-049) · [加速度能量](#sd-051) |
@@ -12626,6 +12631,232 @@ import ILeanSafeAutonomyCBF
 | 适用限制 | 这是最坏情况上界。更精确的比较可用加权恒等式。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
+## 参数自适应控制障碍函数 PACBF
+
+<a id="pacbf-001"></a>
+
+### PACBF-001 · 时变非负罚权下的单层保持
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Preservation with a nonnegative time-dependent weight |
+| 来源 | [第 6 章 · 式 (6.6) 带权比较](Chapter6Coverage.md#weights) |
+| 数学假设 | 闭段内有相对导数，初值非负，负值处增益非正，罚权逐时非负，导数加带权增益逐时非负。 |
+| 数学结论 | 该标量在全段非负。 |
+| Lean 声明 | [`SafeAutonomyCBF.PACBF.weighted_nonneg`](../ILeanSafeAutonomyCBF/Adaptive/WeightedChain.lean#L22) |
+| 适用限制 | 允许零权与切换，未推出严格正性。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="pacbf-002"></a>
+
+### PACBF-002 · 带权递推的倒序非负性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Backward propagation through a weighted chain |
+| 来源 | [第 6 章 · 式 (6.6) 带权比较](Chapter6Coverage.md#weights) |
+| 数学假设 | 各受约束层有相对导数和非负初值，满足带权递推、增益负侧符号和罚权非负，末层非负。 |
+| 数学结论 | 所有较低层在整个闭段非负。 |
+| Lean 声明 | [`SafeAutonomyCBF.PACBF.weightedChain_nonneg`](../ILeanSafeAutonomyCBF/Adaptive/WeightedChain.lean#L36) |
+| 适用限制 | 零阶时结论为空量词。输出安全还需正阶数。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="pacbf-003"></a>
+
+### PACBF-003 · 展开行与真实末行一致的充要条件
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Exact matching of the expanded PACBF row |
+| 来源 | [第 6 章 · 式 (6.12)–(6.14) 的展开核对](Chapter6Coverage.md#rows) |
+| 数学假设 | 固定增广状态、末层权重及独立于控制的余项，比较全部环境输入。 |
+| 数学结论 | 逐输入相等当且仅当余项等于联合漂移扣除显式项的差，且控制系数作用于每一输入的结果一致。 |
+| Lean 声明 | [`SafeAutonomyCBF.PACBF.printed_eq_value_iff`](../ILeanSafeAutonomyCBF/Adaptive/PACBF.lean#L139) |
+| 适用限制 | 用零决策分离常数项。仅在受限输入集比较时不能照搬必要性。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="pacbf-004"></a>
+
+### PACBF-004 · 同一增益下省略末层权重的判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | When dropping the last weight preserves the row |
+| 来源 | [第 6 章 · 式 (6.12)–(6.14) 的展开核对](Chapter6Coverage.md#rows) |
+| 数学假设 | 相同下层递推、增益、余项及决策，仅将末层权重换成一。 |
+| 数学结论 | 残差相等当且仅当原权重为一或末层增益值为零。 |
+| Lean 声明 | [`SafeAutonomyCBF.PACBF.unweighted_eq_printed_iff`](../ILeanSafeAutonomyCBF/Adaptive/PACBF.lean#L161) |
+| 适用限制 | 判定的是数值相等。未排除重选增益或个别点同号。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="pacbf-005"></a>
+
+### PACBF-005 · 实际共同决策给出上确界下界
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | An executed decision witnesses the supremum bound |
+| 来源 | [第 6 章 · 定义 6.1 的控制量词](Chapter6Coverage.md#selection) |
+| 数学假设 | 同一对控制满足物理输入、全部辅助约束和所选末行。 |
+| 数学结论 | 该点在共同决策域上的扩展实数上确界非负。 |
+| Lean 声明 | [`SafeAutonomyCBF.PACBF.sup_nonneg_of_mem`](../ILeanSafeAutonomyCBF/Adaptive/PACBF.lean#L168) |
+| 适用限制 | 逆命题需要取值条件，且逐点选取不蕴含反馈正则性。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="pacbf-006"></a>
+
+### PACBF-006 · 紧决策域上的共同最大化输入
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | An admissible maximum on a compact joint domain |
+| 来源 | [第 6 章 · 定义 6.1 的控制量词](Chapter6Coverage.md#selection) |
+| 数学假设 | 给定定义 6.1 的行证书、时刻和交集中状态，末权重非负，联合决策域紧，末行在该域连续。 |
+| 数学结论 | 存在满足末行的共同输入，且在原联合决策域上达到最大值。 |
+| Lean 声明 | [`SafeAutonomyCBF.PACBF.IsPACBFWith.exists_isMaxOn`](../ILeanSafeAutonomyCBF/Adaptive/PACBF.lean#L175) |
+| 适用限制 | 紧性不是定义 6.1 的默认前提。未给出连续选取。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="pacbf-007"></a>
+
+### PACBF-007 · 增广安全集的原输出与罚权
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Physical output and penalties of a safe augmented state |
+| 来源 | [第 6 章 · 式 (6.7)–(6.11) 辅助初值](Chapter6Coverage.md#initial) |
+| 数学假设 | 阶数为正，主链与所有辅助链的初始层至末层之前均非负。 |
+| 数学结论 | 原输出和全部动态罚权非负。 |
+| Lean 声明 | [`SafeAutonomyCBF.PACBF.safe_outputs`](../ILeanSafeAutonomyCBF/Adaptive/PACBF.lean#L189) |
+| 适用限制 | 末层参数需另外指定。只假设物理安全集成员不足以调用。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="pacbf-008"></a>
+
+### PACBF-008 · 辅助高阶安全集沿解保持
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Auxiliary HOCBF levels along a joint solution |
+| 来源 | [第 6 章 · 式 (6.7)–(6.11) 辅助初值](Chapter6Coverage.md#initial) |
+| 数学假设 | 给定行证书和闭段增广解，辅助高阶初值齐全，增益满足负侧符号，实际联合决策逐时满足式 (6.11) 与输入域。 |
+| 数学结论 | 各辅助输出的全部受约束层沿该段保持非负。 |
+| Lean 声明 | [`SafeAutonomyCBF.PACBF.IsPACBFWith.aux_on`](../ILeanSafeAutonomyCBF/Adaptive/PACBF.lean#L196) |
+| 适用限制 | 仅有罚权初始为正一般不足，见反例 118。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="pacbf-009"></a>
+
+### PACBF-009 · 沿实际增广解保持主链交集
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Plant chain safety on a joint solution |
+| 来源 | [第 6 章 · 定理 6.1 的条件版](Chapter6Coverage.md#safety) |
+| 数学假设 | 正阶主链逐层可微、低阶输入项消失、初始层齐全，增益满足符号条件，所有实际权重和真实末行非负。 |
+| 数学结论 | 给定闭段解保持式 (6.7) 的所有约束。 |
+| Lean 声明 | [`SafeAutonomyCBF.PACBF.Regular.region_on`](../ILeanSafeAutonomyCBF/Adaptive/PACBF.lean#L210) |
+| 适用限制 | 这一层直接假定罚权非负。辅助证明由上层接口组合。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="pacbf-010"></a>
+
+### PACBF-010 · 受真实末行支配的闭段安全性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Interval safety via an implemented lower bound |
+| 来源 | [第 6 章 · 定理 6.1 的条件版](Chapter6Coverage.md#safety) |
+| 数学假设 | 完整初值、正则性与符号条件成立，沿闭段解逐时执行给定证书的约束，末权重非负，执行行不超过真实末行。 |
+| 数学结论 | 主链与辅助链在整个闭段保持安全。 |
+| Lean 声明 | [`SafeAutonomyCBF.PACBF.IsPACBFWith.mem_on_of_le`](../ILeanSafeAutonomyCBF/Adaptive/PACBF.lean#L247) |
+| 适用限制 | 只需沿实际决策比较，不能用未执行的可行输入代替。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="pacbf-011"></a>
+
+### PACBF-011 · 定理 6.1 的有限区间版
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Finite-interval PACBF safety |
+| 来源 | [第 6 章 · 定理 6.1 的条件版](Chapter6Coverage.md#safety) |
+| 数学假设 | 递归行证书、完整增广初值、正则性和符号条件成立，闭段解逐时执行同一对合规决策，末权重非负。 |
+| 数学结论 | 给定解全段属于增广安全集。 |
+| Lean 声明 | [`SafeAutonomyCBF.PACBF.IsPACBFWith.mem_on`](../ILeanSafeAutonomyCBF/Adaptive/PACBF.lean#L262) |
+| 适用限制 | 不保证解能延拓到区间之外。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="pacbf-012"></a>
+
+### PACBF-012 · 定理 6.1 的递归行前向不变性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Forward invariance for the recursive PACBF row |
+| 来源 | [第 6 章 · 定理 6.1 的条件版](Chapter6Coverage.md#safety) |
+| 数学假设 | 递归行证书、正则性、符号条件及非负末权重成立，所有安全起点的全时解逐时执行真实联合约束。 |
+| 数学结论 | 增广安全集从指定时刻起前向不变。 |
+| Lean 声明 | [`SafeAutonomyCBF.PACBF.IsPACBFWith.forwardInvariant`](../ILeanSafeAutonomyCBF/Adaptive/PACBF.lean#L272) |
+| 适用限制 | 量化已有全时解，不从上确界推出控制器或全局解存在。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="pacbf-013"></a>
+
+### PACBF-013 · 末层权重全称量词的零值判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Reduction of universal terminal weights to zero |
+| 来源 | [第 6 章 · 定义 6.1 的控制量词](Chapter6Coverage.md#selection) |
+| 数学假设 | 阶数为正，状态在主链交集内，末增益在非负射线上为 Class K，决策域固定。 |
+| 数学结论 | 真实末行对所有非负末权重的上确界非负，当且仅当零权时上确界非负。 |
+| Lean 声明 | [`SafeAutonomyCBF.PACBF.sup_all_iff_zero`](../ILeanSafeAutonomyCBF/Adaptive/PACBF.lean#L284) |
+| 适用限制 | 仅比较上确界，不能删除执行条件。依赖状态与下层不随该参数改变。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="pacbf-014"></a>
+
+### PACBF-014 · 物理轨迹投影与罚权安全
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Projection to the physical trajectory and penalty bounds |
+| 来源 | [第 6 章 · 定理 6.1 的条件版](Chapter6Coverage.md#safety) |
+| 数学假设 | 递归行闭段安全性的全部假设成立。 |
+| 数学结论 | 投影是使用同一辅助历史的物理闭环解，且原障碍和各动态罚权全段非负。 |
+| Lean 声明 | [`SafeAutonomyCBF.PACBF.IsPACBFWith.project_on`](../ILeanSafeAutonomyCBF/Adaptive/PACBF.lean#L298) |
+| 适用限制 | 未从任意物理初值构造辅助历史或全局解。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="pacbf-015"></a>
+
+### PACBF-015 · 执行行下界给出的全时保持
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Forward invariance via a lower bound along solutions |
+| 来源 | [第 6 章 · 定理 6.1 的条件版](Chapter6Coverage.md#safety) |
+| 数学假设 | 给定行证书、正则性、符号条件与非负末权重，实际行沿所有安全起点全时解非负且不高于真实末行，执行联合约束。 |
+| 数学结论 | 全部增广安全条件沿这些解保持。 |
+| Lean 声明 | [`SafeAutonomyCBF.PACBF.IsPACBFWith.forwardInvariant_of_le`](../ILeanSafeAutonomyCBF/Adaptive/PACBF.lean#L312) |
+| 适用限制 | 无需在未执行决策上逐点相等。上确界本身不足以代替执行。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="pacbf-016"></a>
+
+### PACBF-016 · 定理 6.1 的原书展开行条件版
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Conditional invariance for the printed PACBF expansion |
+| 来源 | [第 6 章 · 定理 6.1 的条件版](Chapter6Coverage.md#safety) |
+| 数学假设 | 式 (6.12) 证书成立，余项和输入系数匹配，具备主链正则性、符号条件及非负末权重，实际反馈沿所有增广安全起点全时解满足式 (6.14)。 |
+| 数学结论 | 主链和各辅助链的联合安全集前向不变。 |
+| Lean 声明 | [`SafeAutonomyCBF.PACBF.IsBookPACBFWith.forwardInvariant`](../ILeanSafeAutonomyCBF/Adaptive/PACBF.lean#L326) |
+| 适用限制 | 原书省略的余项须独立核验，不能由式 (6.13) 自动代入。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
 <a id="maintenance"></a>
 
 ## 索引维护规则
@@ -12633,7 +12864,7 @@ import ILeanSafeAutonomyCBF
 1. **确定范围。** 收录 `ILeanSafeAutonomyCBF` 主库中公开具名的定理和引理。定义与结构见[现有声明的归属](Architecture.md#migration)，示例和反例见[使用指南](LibraryUsage.md)和[假设清单](Assumptions.md)。私有证明、结构投影和 Lean 自动生成的辅助声明不单列。
 2. **分配编号。** 在对应主题内顺延编号，采用大写字母、短横线和至少三位数字。一个声明一个编号，原书同一命题的不同版本各有编号。新增主题可用新前缀。编号用于稳定引用，不替代原书编号。
 3. **登记与修订。** 复制同类条目的锚点、三级标题和表格，更新页首导航。锚点为编号的小写形式。改名或移动时保留编号，同步更新完整声明名和源码行链接。按[入库规则](TheoremAdmission.md#chapter-membership)独立维护[章节清单](TheoremChapters.tsv)，跨章归属逐章记录。删除或合并时移除旧条目和失效链接，在[变更记录](#history)中注明去向，已使用编号不再分配。
-4. **验收。** 按[定理入库流程](TheoremAdmission.md#verify)运行 `lake test`、内核重放和下游验证。自动检查核对声明覆盖、编号与声明唯一性、锚点、条目字段、源码位置、总入口可见性和编号历史。遇到漏登或行号变化时，检查输出会给出应填写的 Lean 声明行。由研究者复核名称、来源、假设、结论、适用限制与验证状态。涉及原书进度时同步[验收清单](BookMap.md#update)。对[第 3 章](Chapter3Coverage.md#update)、[第 4 章](Chapter4Coverage.md#penalty)和[第 5 章](Chapter5Coverage.md#online)，在“来源”栏分别链接每个适用小节，确保各节都有该编号的回链。运行[文档与架构检查](TheoremAdmission.md#evidence-checks)，逐项复核结果。
+4. **验收。** 按[定理入库流程](TheoremAdmission.md#verify)运行 `lake test`、内核重放和下游验证。自动检查核对声明覆盖、编号与声明唯一性、锚点、条目字段、源码位置、总入口可见性和编号历史。遇到漏登或行号变化时，检查输出会给出应填写的 Lean 声明行。由研究者复核名称、来源、假设、结论、适用限制与验证状态。涉及原书进度时同步[验收清单](BookMap.md#update)。对[第 3 章](Chapter3Coverage.md#update)、[第 4 章](Chapter4Coverage.md#penalty)、[第 5 章](Chapter5Coverage.md#online)和[第 6 章](Chapter6Coverage.md#update)，在“来源”栏分别链接每个适用小节，确保各节都有该编号的回链。运行[文档与架构检查](TheoremAdmission.md#evidence-checks)，逐项复核结果。
 
 <a id="history"></a>
 
