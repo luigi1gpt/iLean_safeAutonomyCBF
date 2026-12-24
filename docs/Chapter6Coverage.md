@@ -1,10 +1,12 @@
 # 第 6 章逐式核查 · 参数自适应控制障碍函数
 
-[路线 10](BookMap.md#step-10) · [定义与证明](../ILeanSafeAutonomyCBF/Adaptive/PACBF.lean) · [反例 118](Assumptions.md#pacbf-118) · [使用指南](LibraryUsage.md#pacbf) · [编号登记](TheoremChapters.tsv)
+[路线 10](BookMap.md#step-10) · [定义与证明](../ILeanSafeAutonomyCBF/Adaptive/PACBF.lean) · [反例 118](Assumptions.md#pacbf-118) · [使用指南](LibraryUsage.md#pacbf) · [编号登记](TheoremChapters.tsv) · [定理 6.2](#theorem62) · [例 6.2 与式 (6.15)](#sacc62)
 
-**本批结论**　定理 6.1 的条件版已通过 Lean 4。给定一条增广解，主链与辅助链初值齐全、递推确实表示沿解导数、负侧增益符号正确，并且同一对控制逐时满足真实约束且末权重非负时，原障碍和全部受约束层保持非负。末权重可以取零。对原书展开式另须核对余项和输入系数，或证明执行行沿实际解不超过真实末行。
+**定理 6.1**　定理 6.1 的条件版已通过 Lean 4。给定一条增广解，主链与辅助链初值齐全、递推确实表示沿解导数、负侧增益符号正确，并且同一对控制逐时满足真实约束且末权重非负时，原障碍和全部受约束层保持非负。末权重可以取零。对原书展开式另须核对余项和输入系数，或证明执行行沿实际解不超过真实末行。
 
-本批以 `v0.5.0` 为稳定基线、`6ac98b7` 为开发基线。按项目参考书的 PDF 页序计数，封面为第 1 页。范围止于书页 78 上备注 6.2，未处理后续小节。原书给出的参数自适应机制调整的是障碍递推的罚权。第 6.1 节的传统参数估计只作背景。
+**定理 6.2**　物理严格安全、所有受约束层的严格正性、存在可行罚权和给定罚权可行是不同命题。本节给出[四种条件版](#theorem62)和[反例 119–121](Assumptions.md#pacbf-119)，并在[例 6.2](#sacc62)中构造一条满足辅助动力学的罚权轨迹。
+
+两批均以 `v0.5.0` 为稳定基线。定义 6.1 和定理 6.1 从 `6ac98b7` 开始，本次第 6.2.1 节从 `f09dd16` 开始，止于例 6.2 与式 (6.15)。按项目参考书的 PDF 页序计数，封面为第 1 页。原书的参数自适应机制调整障碍递推的罚权，第 6.1 节的传统参数估计只作背景。
 
 | 书页 | PDF 页 | 对象 | 本批证据 |
 | --- | --- | --- | --- |
@@ -14,6 +16,8 @@
 | 76–77 | 92–93 | 定义 6.1、式 (6.12) | [证书、上确界与实取](#selection) |
 | 77 | 93 | 式 (6.12)–(6.14) | [漂移余项、输入行与末层权重](#rows) |
 | 77–78 | 93–94 | 定理 6.1、证明及备注 | [有限区间、前向不变性与投影](#safety) |
+| 78–79 | 94–95 | 第 6.2.1 节、定理 6.2 | [严格保持、必要性和选权](#theorem62) |
+| 80 | 96 | 例 6.2、式 (6.15) | [联合输入判据与动态辅助轨迹](#sacc62) |
 
 <a id="acc"></a>
 
@@ -136,8 +140,139 @@ $$
 | [指数衰减](../Tests/PACBFDouble.lean#L257) | 动态罚权 $z=e^{-t}$ 的全时解与物理投影 |
 | [ACC 闭段](../Examples/PACBFCruise.lean#L100) | 直接检验输入盒、实际导数、辅助非负及原安全条件，含[两权均取 t](../Tests/PACBFCruise.lean#L43)的例子 |
 
+<a id="theorem62"></a>
+
+## 定理 6.2 · 严格安全与执行约束的等价范围
+
+定理位于书页 79（PDF 第 95 页）。原书在 $b(x(0))>0$ 下主张 PACBF 条件与原障碍全程严格为正等价。定理框中使用严格不等式，后文又提及非负安全。两者在首次触零时不同。**本库没有将不附加条件的双向命题作为定理入库。** 下表按固定的数据、可选择的量与时间域给出已验证的版本。
+
+| 固定什么 | 允许选择什么 | 已证明的结论 |
+| --- | --- | --- |
+| 一条初值正、导数连续的标量轨迹与项目 Class K 增益 | 一个连续非负乘子 | [整条射线上严格正的充要条件](#weight-choice) |
+| 给定全局 $C^m$ 的标量轨迹、恒等增益与一个闭段 | 每层一个正常数 | [有限闭段高阶等价式](#constant-chain)，没有指定辅助动力学 |
+| 一条增广解、动态罚权、实际控制与增益 | 只选择连续的末层罚权 | [主链各受约束层严格正的充要条件](#joint-strict)，须有完整初值及相应正则性 |
+| 标称 SACC 物理解、实际物理输入、闭段和 $p_2=1$ | $p_1(a)$ 与一条满足 $\dot p_1=\nu$ 的辅助轨迹 | [例 6.2 全段严格车距的充要条件](#sacc62) |
+
+### 原书证明中的量词
+
+1. 式 (6.12) 在定义里对每个非负末罚权检查联合决策的上确界。上确界非负并不约束当前实际输入。这里的安全结论要求沿同一条解执行式 (6.14) 或已核对的真实末行。例子是 $b=x,\ \dot x=u,\ U=[-2,2]$，零输入可见证定义。在 $x=1$、末罚权为零时，实际 $u=-2$ 仍会使该行取负值。参见[反例 120 的逐点判断](../Tests/Counterexamples/PACBFRatio.lean#L88)，其中 $t=1$ 时零权重同样不通过实际行。
+2. 给定增益和已执行罚权时，不能在证明途中重新选取另一组增益或罚权再宣称原控制满足同一个约束。若允许选参，应写明是逐点选择、全段一个常数、全时连续函数还是满足辅助方程的轨迹。换掉动态罚权会同时改变更高阶的递推量和初始交集。
+3. 从定理 6.1 的非负性到严格正性还需排除首次触零。[反例 119](Assumptions.md#pacbf-119)保持非负却发生触零。[反例 121](Assumptions.md#pacbf-121)显示只看物理初值会漏掉主链高阶初值。
+4. 正轨迹可能无限接近零。[反例 120](Assumptions.md#pacbf-120)说明即使状态和输入都落在紧区间内，也不能仅由这些集合的闭性推出比值全时有界。局部选权与统一有界选权的结论应分别表述。
+
+<a id="strict-comparison"></a>
+
+## 带权严格比较
+
+对于 $y(a)>0$ 和实际微分不等式 $\dot y+p(t)\alpha(y)\ge0$，假设一段时间内 $0\le p\le M$，且非负侧 $\alpha(x)\le Lx$，其中 $M,L>0$。项目 Class K 的 Lipschitz 条件和 $\alpha(0)=0$ 给出这样的 $L$。在 $y\ge0$ 的区间上有 $\dot y+MLy\ge0$。对 $-y$ 复用常数强迫项为零的比较估计，得到
+
+$$
+y(t)\ \ge\ y(a)\exp\bigl(-ML(t-a)\bigr).
+$$
+
+若存在非正值，连续性给出第一个零点。在到达该点的闭段上 $y\ge0$，上式右端却严格为正，矛盾。证明只在非负侧使用增益，可允许罚权不连续甚至取零。每个有限前缀可以分别选取 $M$，无需同一全时上界。这里证明的是一组充分条件，不声称局部有界是避免触零的必要条件。
+
+- [PACBF-017](TheoremIndex.md#pacbf-017) 从连续性取得有限前缀上界。
+- [PACBF-018](TheoremIndex.md#pacbf-018) 在非负段给出带指定常数的指数下界。
+- [PACBF-019](TheoremIndex.md#pacbf-019) 排除首次触零，去掉事先假定全段非负的要求。
+
+<a id="weight-choice"></a>
+
+## 单层最小罚权、连续选择与一致上界
+
+给定实际导数 $v$ 和当前水平 $x>0$，严格递增与零归一化给出 $\alpha(x)>0$。解不等式 $v+c\alpha(x)\ge0,\ c\ge0$ 得
+
+$$
+c_{\min}(x,v)=\max\!\left(0,\frac{-v}{\alpha(x)}\right).
+$$
+
+[门槛等价式 PACBF-020](TheoremIndex.md#pacbf-020)保留了等号，未把末行改成严格不等式。$x=0$ 时参数项消失，恰须 $v\ge0$，见 [PACBF-021](TheoremIndex.md#pacbf-021)。在给定正轨迹上，存在值域落在 $[0,M]$ 的可行选择等价于各点门槛均不超过 $M$，此时常数 $M$ 本身也可用，见 [PACBF-022](TheoremIndex.md#pacbf-022)。
+
+若水平和导数连续，门槛在正轨迹上连续，见 [PACBF-023](TheoremIndex.md#pacbf-023)。由紧性取其上界再加严格余量，得到[整段通用的正常数 PACBF-024](TheoremIndex.md#pacbf-024)。闭射线上没有这样的紧性时，仍可直接使用门槛函数。联合上一节的首次接触论证，[PACBF-025](TheoremIndex.md#pacbf-025) 证明对给定 $y(a)>0$、有连续相对导数的标量轨迹，
+
+$$
+\bigl(\forall t\ge a,\ y(t)>0\bigr)
+\iff
+\exists p\in C([a,\infty)),\quad
+\forall t\ge a,\quad p(t)\ge0\ \land\ \dot y(t)+p(t)\alpha(y(t))\ge0.
+$$
+
+同一公式在单积分器中给出[可执行时变权重](../Tests/Counterexamples/PACBFRatio.lean#L104)，但不能据此推出任意高阶系统都能生成此权重及其各阶导数。
+
+<a id="constant-chain"></a>
+
+## 恒等增益与高阶常数选权
+
+给定 $m>0$、$a\le d$ 和全局 $C^m$ 标量轨迹 $y$。取 $Y_0=y$，定义 $Y_{j+1}=\dot Y_j+c_jY_j$，其中各 $c_j$ 是与时间无关的常数。Lean 使用全局光滑性来解释端点处的普通导数，严格正性仅在 $[a,d]$ 上要求。
+
+- 若 $y$ 在闭段严格正，选择 $c_0>0$ 使 $Y_1>0$。$Y_1$ 仍为 $C^{m-1}$，于是可以对 $Y_1$ 归纳。每次追加的常数都不改变先前选好的层。[PACBF-026](TheoremIndex.md#pacbf-026) 构造全段各层直至 $Y_m$ 都严格正的见证。
+- 反方向允许 $c_j=0$。若 $Y_j(a)>0$ 对所有 $j<m$ 成立且 $Y_m\ge0$，则从 $m-1$ 到 0 反复应用严格比较即可，见 [PACBF-027](TheoremIndex.md#pacbf-027)。
+- [PACBF-028](TheoremIndex.md#pacbf-028) 合并两方向。全段 $y>0$ 等价于存在一组正常数，低阶量可微、各低阶初值严格为正且末行非负。[任意正阶的指数轨迹](../Tests/PACBFStrict.lean#L74)检验了该接口。
+
+这个命题没有把时间递推自动识别为某个增广解，常数也可以依赖整段轨迹。在具体模型中还要证明可实现性。
+
+<a id="joint-strict"></a>
+
+## 增广轨迹上的定理 6.2 条件版
+
+固定定义 6.1 的增益见证、真实联合解和同一实际输入。沿用[定理 6.1 的初值和符号条件](#safety)，先得到整段非负保持，再选择一个起点严格正的主链受约束层 $\psi_j$。
+
+| 对象 | 需要的罚权控制 | 证明 |
+| --- | --- | --- |
+| 动态罚权 $p_{j+1}$，$j+1<m$ | 沿辅助解可微，因而在闭段连续、有界 | [PACBF-029](TheoremIndex.md#pacbf-029) |
+| 指定的 $\psi_j$ | 若 $j+1=m$，才需另给末罚权的闭段上界。允许经核验的执行行低估真实行 | [PACBF-030](TheoremIndex.md#pacbf-030) |
+| 物理输出 $\psi_0=b$ | $m=1$ 时需末罚权在各有限前缀有界。$m\ge2$ 时第一罚权为动态状态，无需额外限制末罚权上界 | [PACBF-031](TheoremIndex.md#pacbf-031) |
+| 主链各受约束层同时严格正 | 固定动态罚权及决策，各受约束层初值严格正，辅助初值合格，最后受约束层的实际导数连续 | [PACBF-032](TheoremIndex.md#pacbf-032) |
+
+最后一行的结论是全时等价式。左侧要求所有 $j<m$ 的 $\psi_j(t)>0$，右侧要求存在一条连续非负的末罚权使同一实际决策全时通过真实行。正向只为 $\psi_{m-1}$ 构造末罚权，反向对每个受约束层调用严格比较。高阶时左侧比单独的 $b>0$ 强。[二阶零水平测试](../Tests/PACBFStrict.lean#L28)中 $b=1$ 而 $\psi_1=0$，仍可单独保持物理严格安全。[衰减辅助轨迹](../Tests/PACBFStrict.lean#L55)检验了整条主链的双向接口。
+
+<a id="sacc62"></a>
+
+## 例 6.2 与式 (6.15) · 辅助输入能改变什么
+
+书页 80（PDF 第 96 页）延续例 6.1 的简化巡航模型。令 $b=z-l_p$、$v_r=v_p-v$，标称模型满足 $\dot b=v_r,\ \dot v_r=-u$。按原书取 $p=p_1,\ \dot p=\nu,\ p_2=1$，主、辅助增益取恒等函数。第一层 $\psi_1=v_r+pb$，由[实际乘积求导](../Examples/PACBFCruise.lean#L92)和[式 (6.15) 的代数恒等式](../Examples/PACBFAdaptivity.lean#L28)得到
+
+$$
+\dot\psi_1+\psi_1=-u+b\nu+p v_r+v_r+p b
+=-u+(p+1)v_r+(\nu+p)b.
+$$
+
+同一对 $(u,\nu)$ 还须满足 $u\in[\ell,h]$ 与 $\nu+p\ge0$。不能用末行替代初始 $\psi_1\ge0$。
+
+### 时变输入范围与指定噪声模型
+
+为检验原书关于适应性的讨论，另取 $\dot v_r=-u+e$、$-\rho\le e\le\rho$、$\rho\ge0$。控制先于扰动取值，要求同一对输入对区间内所有 $e$ 可行。[最坏扰动](../Examples/PACBFAdaptivity.lean#L52)为 $-\rho$，令 $\rho=0$ [恢复标称约束](../Examples/PACBFAdaptivity.lean#L40)。以下逐点结论都允许当前输入盒随时刻重新给出。
+
+| 条件 | 精确判据与适用范围 |
+| --- | --- |
+| $b>0$，指定允许的 $u$ | [辅助输入下界](../Examples/PACBFAdaptivity.lean#L67)为 $\nu\ge\max\{-p,(u+\rho-(p+1)v_r)/b-p\}$。无上限时总能取到。取 $u=h$ 的门槛可供[整个物理输入盒](../Examples/PACBFAdaptivity.lean#L80)共用 |
+| $b=0$，指定允许的 $u$ | [有解当且仅当](../Examples/PACBFAdaptivity.lean#L88) $u+\rho\le(p+1)v_r$。改变 $\nu$ 无法恢复主行权限 |
+| $b\ge0$，另有 $\nu\le N$ | [存在一对联合输入当且仅当](../Examples/PACBFAdaptivity.lean#L96) $\ell\le h$、$-p\le N$、$\ell+\rho\le(p+1)v_r+(N+p)b$ 同时成立。可直接取 $(\ell,N)$ |
+| 边界上 $(p+1)v_r<\ell+\rho$，输入盒非空 | [对任意有限 $N$](../Examples/PACBFAdaptivity.lean#L110)，存在任意靠近边界的正间距使受限行无解，而无上限时仍可行 |
+
+[具体核验](../Tests/PACBFAdaptivity.lean#L18)取 $b=1,v_r=-1,p=1,[\ell,h]=[-1,2],\rho=1$。$\nu=4$ 对整个盒有效。取 $u=2$ 时，$\nu=3$ 通过标称行却未通过最坏扰动。若只求存在一对输入，[上限恰须 $N\ge1$](../Tests/PACBFAdaptivity.lean#L33)。这两个数字对应不同的控制量词。
+
+对给定闭段解，若 $p(a)\ge0,\ b(a)>0,\ \psi_1(a)\ge0$，且实际导数、时变输入盒和上述抗扰条件在整段有效，则[罚权与第一层保持非负，间距保持严格正](../Examples/PACBFAdaptivity.lean#L134)。另有[标称实解](../Tests/PACBFAdaptivity.lean#L64)和[时变输入盒实解](../Tests/PACBFAdaptivity.lean#L91)。这里的扰动位于相对加速度，未覆盖一般测量误差，亦未由单点可行推断未来存在一条可执行轨迹。
+
+### 给定标称物理解的闭段等价式
+
+设 $a\le d$，给定标称 SACC 闭段解及整段入盒的同一实际物理控制，初始车距严格高于阈值。[充要条件](../Examples/PACBFCruiseSelection.lean#L79)为
+
+$$
+\begin{aligned}
+&\forall t\in[a,d],\quad b(t)>0\\
+\iff\ &\exists p,\nu,\quad p(a)\ge0,\quad\psi_1(a)\ge0,\quad
+\forall t\in[a,d],\\
+&\hspace{2em}\dot p=\nu,\qquad \nu+p\ge0,\qquad -u+(p+1)v_r+(\nu+p)b\ge0 .
+\end{aligned}
+$$
+
+从严格间距构造[动态罚权见证](../Examples/PACBFCruiseSelection.lean#L37)。由紧性选 $L>0$ 使整段 $Lb+v_r>1$。令 $K=\max(L,h+1)$，取 $p(t)=K e^{L(t-a)}$ 和 $\nu=Lp$。于是 $p\ge K$，$\psi_1>1$，辅助约束严格成立。主行为 $-u+p(Lb+v_r)+\psi_1>0$。这里的常数 1 是构造严格余量的方便选择。反向由[标称严格保持](../Examples/PACBFAdaptivity.lean#L166)证明，允许起点第一层和执行行取等。
+
+例如 $v_p=1,\ v=2,\ z=3-t,\ l_p=1,\ u=0$，则 $b=2-t$。对 $d\ge0$，在 $[0,d]$ 上[存在辅助见证恰好等价于 $d<2$](../Tests/PACBFCruiseSelection.lean#L31)。构造允许重新选取辅助初值，常数依赖整个闭段。未证明给定固定辅助初值、额外输入上限或无限时域时仍有相同等价关系。
+
 <a id="update"></a>
 
 ## 维护与复验
 
-按[入库流程](TheoremAdmission.md#chapter-membership)登记主库编号与来源。第 6 章本批新增 16 条公开结论，历史中的 `v0.6.0-dev` 仅标识开发批次。Lake 版本仍为 `0.5.0`，正式标签不含本章。按[本地验证](../README.md#本地验证)和[使用说明](LibraryUsage.md#pacbf)复验。
+按[入库流程](TheoremAdmission.md#chapter-membership)登记主库编号与来源。两批各新增 16 条公开结论，第 6 章累计 32 条。定理 6.2 的[下游项目](../integration/Downstream/IntegralDemo/PACBFStrict.lean#L23)直接验证真实轨迹、等价式的两个方向及指数估计，历史中的 `v0.6.0-dev` 仅标识开发批次。Lake 版本仍为 `0.5.0`，正式标签不含本章。按[本地验证](../README.md#本地验证)和[使用说明](LibraryUsage.md#pacbf)复验。

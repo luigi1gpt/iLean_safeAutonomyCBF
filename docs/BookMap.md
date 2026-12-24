@@ -275,7 +275,8 @@
 架构阶段 5 · PDF 第 89–110 页 · 复用 7、8，逐步可行性另用 9
 
 - [x] 定义 6.1、定理 6.1。完成 [PACBF 定义](../ILeanSafeAutonomyCBF/Adaptive/PACBF.lean#L105)、[带权递推](../ILeanSafeAutonomyCBF/Adaptive/WeightedChain.lean#L36)、[条件版前向不变性](../ILeanSafeAutonomyCBF/Adaptive/PACBF.lean#L326)和[物理投影](../ILeanSafeAutonomyCBF/Adaptive/PACBF.lean#L298)。已检验[辅助初值反例 118](Assumptions.md#pacbf-118)、[式 (6.12)–(6.14)](Chapter6Coverage.md#rows)与[独立下游](../integration/Downstream/IntegralDemo/PACBF.lean#L120)。
-- [ ] 定理 6.2–6.3。分别审查严格正性、参数选择、等价性与逐步可行性的假设。
+- [x] 第 6.2.1 节、定理 6.2 与例 6.2。完成[严格保持](../ILeanSafeAutonomyCBF/Adaptive/Strict.lean#L77)、[选权条件](Chapter6Coverage.md#theorem62)与[式 (6.15) 的闭段等价式](../Examples/PACBFCruiseSelection.lean#L79)，登记[反例 119–121](Assumptions.md#pacbf-119)并验证[独立下游调用](LibraryUsage.md#pacbf-strict)。
+- [ ] 第 6.2.2 节、定理 6.3。分别审查逐点可行、实际执行与逐步可行性的假设。
 - [ ] 定义 6.2、定理 6.4。形式化 RACBF，同时保持余量和下界非负，检验时变输入界下的自适应 QP。
 
 <a id="step-11"></a>

@@ -2,6 +2,9 @@
 
 ## 未发布
 
+- [第 6.2.1 节](docs/Chapter6Coverage.md#theorem62) 新增 3 个专题模块、16 条公开结论。给出定理 6.2 的严格保持、标量选权、固定增广轨迹选权及[例 6.2](docs/Chapter6Coverage.md#sacc62) 的有限闭段等价式。核查式 (6.15) 在正间距、边界、受限辅助输入和指定加性扰动下的适用条件。
+- 新增[反例 119–121](docs/Assumptions.md#pacbf-119) 和[独立下游验证](docs/LibraryUsage.md#pacbf-strict)。开发版累计 159 个专题模块、915 条公开定理与引理、121 个编号反例、38 个下游模块。路线 10 将定理 6.2 和 6.3 拆开验收，进度 2/4。
+
 - 第 6 章路线 10 完成第 1 项。[PACBF](docs/Chapter6Coverage.md) 形式化定义 6.1 的递归行和书式展开行，证明定理 6.1 的有限区间、全时解与物理投影条件版。新增 2 个专题模块、16 条公开结论，开发版共 156 个专题模块、899 条公开定理与引理和 118 个编号反例。
 - [反例 118](docs/Assumptions.md#pacbf-118) 验证辅助高阶初值缺失导致的越界，并给出指定反馈下全时非负的充要条件。[式 (6.12)–(6.14)](docs/Chapter6Coverage.md#rows) 核对控制系数、二阶乘积项和三阶混合项，区分末权重取零、上确界条件与实际输入。
 - 新增[独立下游调用](integration/Downstream/IntegralDemo/PACBF.lean)，开发版下游共 37 个模块。`v0.6.0-dev` 仅用于[编号历史](docs/TheoremHistory.tsv)中的新增批次。项目版本、正式标签及依赖不变。
