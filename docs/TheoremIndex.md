@@ -4,7 +4,7 @@
 
 每条主库公开具名定理或引理都有独立编号。按下表选择要证明的结论，也可用 Ctrl+F 搜索中文、英文、编号或 Lean 名称。条目中的完整声明名链接到源码对应行，复制名称即可在 Lean 中查询。
 
-**第 6 章开发版 · [定义 6.1 与定理 6.1](Chapter6Coverage.md)**　新增 [PACBF-001 至 PACBF-016](#pacbf-001)，全库 899 条公开定理与引理。先核对[辅助初值](Assumptions.md#pacbf-118)，再按[调用说明](LibraryUsage.md#pacbf)选择真实行或展开行版本。
+**第 6 章开发版 · [定义 6.1 和定理 6.1–6.2 的条件版](Chapter6Coverage.md)**　全库 915 条公开定理与引理。前 16 条 PACBF 结论见[带权递推](#pacbf-001)至[展开行保持](#pacbf-016)。本批新增 16 条，可从[严格比较](#pacbf-018)、[最小罚权](#pacbf-020)、[高阶常数选权](#pacbf-028)、[物理严格安全](#pacbf-031)和[连续末权重](#pacbf-032)查起。
 
 **[v0.5.0 正式版](Release.md#v0-5-0) · [第 5 章](Chapter5Coverage.md)**　该版共 883 条公开定理与引理。相对 `v0.4.0` 新增 304 条。[最终复审修订](Chapter5Remediation.md#final-review)补充了适用条件，保留 `9a9d00c` 的 Lean 声明及编号历史。P3-02 澄清[给定试验的评分](#learn-038)，新增[首次下标](#learn-261)、[合法前缀](#learn-263)、[离线验收](#learn-265)及[固定罚权比较](#learn-269)。P2-10 新增[制动时机与位移损失](#sd-046)、[严格落后的判据](#sd-050)和[损失上界](#sd-052)。P2-09 新增[单行最大值](#con-036)、[联合最大最小值](#con-037)、[冲突区间](#con-041)与[制动界判据](#con-043)。P2-08 新增[学习行判据](#learn-245)、[最优窗口](#learn-253)、[选解相容](#learn-255)与[反馈批次](#learn-260)。P2-07 新增[两轮首停](#learn-232)、[样本保证](#learn-237)、[有限覆盖](#learn-240)及[稠密推广](#learn-242)。P2-06 新增[物理行编码](#ocp-035)、[剩余时长](#feas-124)、[分段速度匹配](#feas-128)及[共同重启](#feas-131)。P2-05 新增[特征闭包判据](#learn-226)、[全域闭性](#learn-227)、[相对闭性](#learn-228)及[正则分类的必要条件](#learn-231)。P2-04 新增[域内解存在性](#feas-120)、[实际重启](#learn-218)与[闭段拼接](#learn-219)。P2-03 新增[幂增益光滑性](#learn-205)、[递推阶数](#learn-206)和[实际导数解释](#learn-216)。P2-02 新增[回放诊断](#learn-179)、[回退门槛](#learn-186)和[算法 1 严格运行](#learn-193)。P2-01 新增[网格评分](#learn-172)、[横截事件导数](#learn-175)和[精确方向最优化的条件](#learn-169)。P1-04 新增[已执行窗口的安全证书](#learn-159)与[多步执行的存在性](#learn-163)。P1-03 新增[两种失败率的精确界](#learn-145)、[停止保证](#learn-149)和[模型存在条件](#learn-153)。P1-02 新增[单步判定充要条件](#learn-135)、[失效条件](#learn-136)和[负记录判据](#learn-138)。第 5 章 P1-01 新增[选解规则与回放证据](#learn-117)、[记录唯一性](#learn-121)、[存在性](#learn-126)及[正负判据](#learn-128)。另有[复合障碍](#learn-106)、[完整保持窗口](#learn-108)、[学习行保留](#learn-110)、[静止陷阱与进展条件](#learn-113)。另见[增广可行性](#learn-074)、[反馈训练](#learn-082)、[实际求解标签](#learn-092)、[泛化与迁移](#learn-097)。前序工作包括[状态标签](#learn-042)、[定义 5.2](#learn-054)、[式 (5.21)](#learn-062)及[定理 5.1 条件版](#learn-067)。第 5.1 节对应 LEARN-001–041。可从[首次激活](#learn-012)、[分类结果转移](#learn-019)、[有限搜索](#learn-034)和[返回轨迹安全](#learn-041)查起。
 
@@ -12855,6 +12855,230 @@ import ILeanSafeAutonomyCBF
 | 数学结论 | 主链和各辅助链的联合安全集前向不变。 |
 | Lean 声明 | [`SafeAutonomyCBF.PACBF.IsBookPACBFWith.forwardInvariant`](../ILeanSafeAutonomyCBF/Adaptive/PACBF.lean#L326) |
 | 适用限制 | 原书省略的余项须独立核验，不能由式 (6.13) 自动代入。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="pacbf-017"></a>
+
+### PACBF-017 · 连续罚权的有限区间上界
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Prefix bounds for a continuous weight |
+| 来源 | [第 6 章 · 定理 6.2 的带权严格比较](Chapter6Coverage.md#strict-comparison) |
+| 数学假设 | 罚权在起点以后的闭射线上连续。 |
+| 数学结论 | 每个有限前缀上都存在实数上界。 |
+| Lean 声明 | [`SafeAutonomyCBF.PACBF.boundedWeight_of_continuousOn`](../ILeanSafeAutonomyCBF/Adaptive/WeightSelection.lean#L30) |
+| 适用限制 | 上界可以依赖终点，亦未要求罚权非负。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="pacbf-018"></a>
+
+### PACBF-018 · 带权标量不等式的指数下界
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Exponential lower bound with a weight ceiling |
+| 来源 | [第 6 章 · 定理 6.2 的带权严格比较](Chapter6Coverage.md#strict-comparison) |
+| 数学假设 | 闭段上标量非负且有相对导数，增益在非负侧满足 $\alpha(x)\le Lx$，$0\le p\le M$，$L,M>0$，实际行非负。 |
+| 数学结论 | $y(t)\ge e^{-ML(t-a)}y(a)$。 |
+| Lean 声明 | [`SafeAutonomyCBF.PACBF.weighted_exp_lower_on`](../ILeanSafeAutonomyCBF/Adaptive/WeightSelection.lean#L39) |
+| 适用限制 | 采用指定的斜率和权重上界。初值为零时只给非负性。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="pacbf-019"></a>
+
+### PACBF-019 · 局部有界罚权排除首次触零
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Excluding first contact with bounded weights |
+| 来源 | [第 6 章 · 定理 6.2 的带权严格比较](Chapter6Coverage.md#strict-comparison) |
+| 数学假设 | 闭段上初值严格正，有相对导数，增益在非负射线上为项目 Class K，罚权非负且有上界，实际行逐时非负。 |
+| 数学结论 | 标量在整段严格正，无需预设整段非负。 |
+| Lean 声明 | [`SafeAutonomyCBF.PACBF.positive_on`](../ILeanSafeAutonomyCBF/Adaptive/WeightSelection.lean#L60) |
+| 适用限制 | 不要求末罚权连续。仅逐点有限不足，见反例 119。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="pacbf-020"></a>
+
+### PACBF-020 · 正水平处的最小罚权判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Least admissible weight at a positive level |
+| 来源 | [第 6 章 · 定理 6.2 的标量选权](Chapter6Coverage.md#weight-choice) |
+| 数学假设 | 当前水平 $x>0$，增益在非负射线上为项目 Class K，实际导数为 $v$。 |
+| 数学结论 | $\max(0,-v/\alpha(x))\le c$ 当且仅当 $c\ge0$ 且 $v+c\alpha(x)\ge0$。 |
+| Lean 声明 | [`SafeAutonomyCBF.PACBF.requiredWeight_le_iff`](../ILeanSafeAutonomyCBF/Adaptive/WeightSelection.lean#L106) |
+| 适用限制 | 零水平必须分开判断。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="pacbf-021"></a>
+
+### PACBF-021 · 非负水平处的选权存在性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Pointwise existence including the zero level |
+| 来源 | [第 6 章 · 定理 6.2 的标量选权](Chapter6Coverage.md#weight-choice) |
+| 数学假设 | 当前水平非负，增益在非负射线上为项目 Class K。 |
+| 数学结论 | 存在满足实际行的非负罚权，当且仅当水平严格正或导数非负。 |
+| Lean 声明 | [`SafeAutonomyCBF.PACBF.exists_weight_iff`](../ILeanSafeAutonomyCBF/Adaptive/WeightSelection.lean#L113) |
+| 适用限制 | 只在当前点选参数，不保证辅助系统能实现。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="pacbf-022"></a>
+
+### PACBF-022 · 一致受限选权的充要条件
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Uniform weight ceiling criterion |
+| 来源 | [第 6 章 · 定理 6.2 的标量选权](Chapter6Coverage.md#weight-choice) |
+| 数学假设 | 给定时间集合、正水平轨迹、指定速度、项目 Class K 增益和实数上限 $M$。 |
+| 数学结论 | 存在逐时落在 $[0,M]$ 的可行罚权，当且仅当每一点的最小罚权均不超过 $M$。此时常数 $M$ 也可用。 |
+| Lean 声明 | [`SafeAutonomyCBF.PACBF.bounded_selection_iff`](../ILeanSafeAutonomyCBF/Adaptive/WeightSelection.lean#L124) |
+| 适用限制 | 未由闭性推断存在这样的 $M$。空时间集的两侧均空真。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="pacbf-023"></a>
+
+### PACBF-023 · 最小罚权沿正轨迹连续
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Continuity of the least admissible weight |
+| 来源 | [第 6 章 · 定理 6.2 的标量选权](Chapter6Coverage.md#weight-choice) |
+| 数学假设 | 给定集合上水平严格正，水平和指定速度连续，增益在非负射线上为项目 Class K。 |
+| 数学结论 | 沿轨迹逐点算出的最小非负罚权连续。 |
+| Lean 声明 | [`SafeAutonomyCBF.PACBF.continuousOn_requiredWeight`](../ILeanSafeAutonomyCBF/Adaptive/WeightSelection.lean#L138) |
+| 适用限制 | 不含零水平，不保证一致有界或可微。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="pacbf-024"></a>
+
+### PACBF-024 · 闭段上的严格常数选权
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Constant weight with strict slack on a compact segment |
+| 来源 | [第 6 章 · 定理 6.2 的标量选权](Chapter6Coverage.md#weight-choice) |
+| 数学假设 | 闭段上给定正水平，水平与速度连续，增益在非负射线上为项目 Class K。 |
+| 数学结论 | 存在正常数使速度加带权增益在整段严格为正。 |
+| Lean 声明 | [`SafeAutonomyCBF.PACBF.exists_constant_weight`](../ILeanSafeAutonomyCBF/Adaptive/WeightSelection.lean#L154) |
+| 适用限制 | 可用于独立给定的速度函数，不自动建立速度与水平的导数关系。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="pacbf-025"></a>
+
+### PACBF-025 · 定理 6.2 的单层连续选权等价式
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Strict positivity and continuous scalar selection |
+| 来源 | [第 6 章 · 定理 6.2 的标量选权](Chapter6Coverage.md#weight-choice) |
+| 数学假设 | 闭射线上初值严格正，标量有连续的相对导数，增益在非负射线上为项目 Class K。 |
+| 数学结论 | 全程严格正当且仅当存在一个全程连续、非负的罚权满足实际微分不等式。 |
+| Lean 声明 | [`SafeAutonomyCBF.PACBF.positive_iff_continuous_weight`](../ILeanSafeAutonomyCBF/Adaptive/WeightSelection.lean#L173) |
+| 适用限制 | 仅适用于可自由选择的标量乘子。没有要求一个全时常数。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="pacbf-026"></a>
+
+### PACBF-026 · 有限区间逐层构造正常数罚权
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Constructing positive constants at each order |
+| 来源 | [第 6 章 · 定理 6.2 的高阶常数选权](Chapter6Coverage.md#constant-chain) |
+| 数学假设 | 标量轨迹全局具有 $m$ 阶连续导数，在指定闭段严格正，各层取恒等增益。 |
+| 数学结论 | 可选一族正常数，使所有用到的递推量可微，第 0 至第 $m$ 层在该段均严格正。 |
+| Lean 声明 | [`SafeAutonomyCBF.PACBF.exists_constantChain`](../ILeanSafeAutonomyCBF/Adaptive/ConstantChain.lean#L37) |
+| 适用限制 | 常数依赖轨迹和时域，尚须单独验证辅助动力学。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="pacbf-027"></a>
+
+### PACBF-027 · 常数罚权下的高阶严格保持
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Strict propagation with constant weights |
+| 来源 | [第 6 章 · 定理 6.2 的高阶常数选权](Chapter6Coverage.md#constant-chain) |
+| 数学假设 | 恒等增益，闭段内末行非负，其下各层初值严格正且全局可微，各权重非负。 |
+| 数学结论 | 所有受约束层在该段严格正。 |
+| Lean 声明 | [`SafeAutonomyCBF.PACBF.positive_of_constantChain`](../ILeanSafeAutonomyCBF/Adaptive/ConstantChain.lean#L78) |
+| 适用限制 | 不要求末行严格。结论针对标量时间递推。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="pacbf-028"></a>
+
+### PACBF-028 · 定理 6.2 的闭段高阶常数选权等价式
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Finite-horizon equivalence for scalar derivative chains |
+| 来源 | [第 6 章 · 定理 6.2 的高阶常数选权](Chapter6Coverage.md#constant-chain) |
+| 数学假设 | 正阶 $m$、有序闭段和全局 $C^m$ 标量轨迹，恒等增益。 |
+| 数学结论 | 输出全段严格正当且仅当可选各层正常数，使低阶量可微、起点各层严格正且末行全段非负。 |
+| Lean 声明 | [`SafeAutonomyCBF.PACBF.positive_iff_exists_constantChain`](../ILeanSafeAutonomyCBF/Adaptive/ConstantChain.lean#L100) |
+| 适用限制 | 没有把所有时域的存在量词交换为一组全时参数。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="pacbf-029"></a>
+
+### PACBF-029 · 动态罚权沿联合解的连续性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Continuity of dynamic weights along joint solutions |
+| 来源 | [第 6 章 · 定理 6.2 的增广轨迹上的条件版](Chapter6Coverage.md#joint-strict) |
+| 数学假设 | 定义 6.1 的固定见证证书、给定闭段联合解、所选罚权属于辅助系统。 |
+| 数学结论 | 该动态罚权沿联合解连续。 |
+| Lean 声明 | [`SafeAutonomyCBF.PACBF.IsPACBFWith.weight_continuousOn`](../ILeanSafeAutonomyCBF/Adaptive/Strict.lean#L32) |
+| 适用限制 | 末层代数罚权没有辅助状态，不能据此推导连续性。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="pacbf-030"></a>
+
+### PACBF-030 · 增广系统中指定层的严格保持
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Strict preservation of one selected PACBF level |
+| 来源 | [第 6 章 · 定理 6.2 的增广轨迹上的条件版](Chapter6Coverage.md#joint-strict) |
+| 数学假设 | 完整联合初值，所选层初值严格正，链正则、符号合格、实际联合输入逐时满足下界行，末罚权非负。选择最后受约束层时还要末罚权有界。 |
+| 数学结论 | 给定闭段解的指定层始终严格正。 |
+| Lean 声明 | [`SafeAutonomyCBF.PACBF.IsPACBFWith.level_pos_on_of_le`](../ILeanSafeAutonomyCBF/Adaptive/Strict.lean#L46) |
+| 适用限制 | 执行行沿实际决策不超过真实行。其他层只要求初值非负。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="pacbf-031"></a>
+
+### PACBF-031 · 定理 6.2 的物理严格安全充分条件
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Strict physical safety along an augmented solution |
+| 来源 | [第 6 章 · 定理 6.2 的增广轨迹上的条件版](Chapter6Coverage.md#joint-strict) |
+| 数学假设 | 给定全时解与完整联合初值，原障碍初值严格正，递推正则、符号合格，末权非负且实际控制满足真实行。一阶时要求末权在有限前缀有界。 |
+| 数学结论 | 原物理障碍沿给定解全时严格正。 |
+| Lean 声明 | [`SafeAutonomyCBF.PACBF.IsPACBFWith.physical_pos`](../ILeanSafeAutonomyCBF/Adaptive/Strict.lean#L77) |
+| 适用限制 | 二阶及更高阶由第一动态罚权的连续性取得所需界。没有证明全局解存在。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="pacbf-032"></a>
+
+### PACBF-032 · 定理 6.2 的固定增广轨迹选权等价式
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Continuous terminal selection on a fixed augmented path |
+| 来源 | [第 6 章 · 定理 6.2 的增广轨迹上的条件版](Chapter6Coverage.md#joint-strict) |
+| 数学假设 | 给定全时联合解和逐时准入的联合决策，辅助初值完整，各主链受约束层起点严格正，链正则、符号合格，末层未加权导数连续。 |
+| 数学结论 | 主链各受约束层全时严格正，当且仅当存在连续非负末罚权使实际行逐时成立。 |
+| Lean 声明 | [`SafeAutonomyCBF.PACBF.IsPACBFWith.strict_iff`](../ILeanSafeAutonomyCBF/Adaptive/Strict.lean#L95) |
+| 适用限制 | 固定动态罚权及实际输入。高阶时左侧要求所有受约束层严格正，强于只要求物理障碍严格正。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
 <a id="maintenance"></a>

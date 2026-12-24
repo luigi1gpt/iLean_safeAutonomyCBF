@@ -10,7 +10,7 @@
 
 ## 目前可以使用哪些成果
 
-**开发版**　[第 6 章 PACBF](#pacbf) 已完成定义 6.1 与定理 6.1 的条件版，新增 16 条公开结论。开发版共 156 个专题模块、899 条公开定理与引理、118 个编号反例及 37 个独立下游模块。
+**开发版**　[第 6 章 PACBF](#pacbf) 已完成定义 6.1 与定理 6.1、[定理 6.2 的条件版](#pacbf-strict)。开发版共 159 个专题模块、915 条公开定理与引理、121 个编号反例及 38 个独立下游模块。
 
 `v0.5.0` 收录了[第 5 章的 4/4 项](Chapter5Coverage.md#composite)及审查整改 [P1-01](Chapter5Remediation.md#p1-01)、[P1-02](Chapter5Remediation.md#p1-02)、[P1-03](Chapter5Remediation.md#p1-03)、[P1-04](Chapter5Remediation.md#p1-04)、[P2-01](Chapter5Remediation.md#p2-01)、[P2-02](Chapter5Remediation.md#p2-02)、[P2-03](Chapter5Remediation.md#p2-03)、[P2-04](Chapter5Remediation.md#p2-04)、[P2-05](Chapter5Remediation.md#p2-05)、[P2-06](Chapter5Remediation.md#p2-06)、[P2-07](Chapter5Remediation.md#p2-07)、[P2-08](Chapter5Remediation.md#p2-08)、[P2-09](Chapter5Remediation.md#p2-09)、[P2-10](Chapter5Remediation.md#p2-10)、[P3-01](Chapter5Remediation.md#p3-01)、[P3-02](Chapter5Remediation.md#p3-02) 和 [P3-03](Chapter5Remediation.md#p3-03)。[发布版总入口](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/blob/v0.5.0/ILeanSafeAutonomyCBF.lean)直接导入 73 个模块，覆盖 [154 个专题模块](Architecture.md#modules)和 [883 条公开定理与引理](TheoremIndex.md)。[编号反例](Assumptions.md)共 117 项。
 
@@ -2620,6 +2620,43 @@ open SafeAutonomyCBF.PACBF
 ### 3. 定位未满足的假设
 
 若只知道 $p_i(0)>0$，先查[反例 118](Assumptions.md#pacbf-118)。若上确界为零却找不到输入，查[非紧决策域](../Tests/PACBFSelection.lean#L149)。若不同公式的结果不一致，按[逐式核查](Chapter6Coverage.md#rows)先核对实际联合导数，再核对末权重。所有调用均须区分给定解上的结论和构造解的任务。
+
+<a id="pacbf-strict"></a>
+
+## 使用定理 6.2 的条件版
+
+本节基于开发版。以下查询只需总入口，实际调用见[独立下游的严格性示例](../integration/Downstream/IntegralDemo/PACBFStrict.lean)。
+
+```lean
+import ILeanSafeAutonomyCBF
+
+open SafeAutonomyCBF.PACBF
+
+#check BoundedWeight
+#check requiredWeight
+#check weighted_exp_lower_on
+#check positive_iff_continuous_weight
+#check positive_iff_exists_constantChain
+#check IsPACBFWith.physical_pos
+#check IsPACBFWith.strict_iff
+```
+
+| 手头已有的数据 | 建议调用和结果 |
+| --- | --- |
+| 一条已执行的增广解，只需 $b>0$ | [`physical_pos`](TheoremIndex.md#pacbf-031) 接受非负的主链及辅助初值，单列 $b(a)>0$。一阶另交有限前缀上界，高阶时用阶数排除一阶分支。见[一阶零末权重](../integration/Downstream/IntegralDemo/PACBFStrict.lean#L23)和[二阶零第一层](../Tests/PACBFStrict.lean#L28) |
+| 手里是展开行或保守下界 | [`level_pos_on_of_le`](TheoremIndex.md#pacbf-030) 逐层传入严格初值，另证执行行沿同一控制不超过真实行。见[二阶书式调用](../Tests/PACBFStrict.lean#L39) |
+| 一条增广解已固定，需要为整条主链选末权重 | [`strict_iff`](TheoremIndex.md#pacbf-032) 的 `.mp` 从整条主链的严格性提取连续选择，`.mpr` 从可执行的连续选择推出严格性。见[两个方向的实参](../integration/Downstream/IntegralDemo/PACBFStrict.lean#L29) |
+| 已知标量轨迹和导数，需检查给定上限 | 正水平用[最小罚权](TheoremIndex.md#pacbf-020)或[统一上界判据](TheoremIndex.md#pacbf-022)。水平为零时改用[零水平分支](TheoremIndex.md#pacbf-021)，勿直接除以增益。见[下游测试](../integration/Downstream/IntegralDemo/PACBFStrict.lean#L59) |
+| 只给定闭段上的光滑输出，尚未确定辅助实现 | [`positive_iff_exists_constantChain`](TheoremIndex.md#pacbf-028) 对恒等增益给出一组时间常数以及每层可微性。再对所选模型核实这些权重能否实现 |
+| 具体车辆的实际输入已经给定 | [例 6.2](Chapter6Coverage.md#sacc62) 的 `strict_gap_iff_selection` 给出有限闭段等价式。该算例在 `Examples.PACBFCruiseSelection`，不由主库总入口导出 |
+
+```powershell
+lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.PACBFStrict
+lake -d integration/Downstream --no-cache env leanchecker --verbose IntegralDemo.PACBFStrict
+lake build Tests.PACBFStrict Tests.PACBFAdaptivity Tests.PACBFCruiseSelection
+```
+
+检查失败时先核对[有限时间触零](Assumptions.md#pacbf-119)、[统一上界失效](Assumptions.md#pacbf-120)与[主链初值缺失](Assumptions.md#pacbf-121)。`BoundedWeight a p` 只要求每个有限前缀有上界，非负性单独传入。
 
 <a id="downstream-examples"></a>
 

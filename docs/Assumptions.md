@@ -1,6 +1,6 @@
 # 数学假设与反例清单
 
-[PACBF](Chapter6Coverage.md) · [118 辅助罚权高阶初值](#pacbf-118) · [零权与切换](Chapter6Coverage.md#weights) · [上确界与实际控制](Chapter6Coverage.md#selection)
+[PACBF](Chapter6Coverage.md) · [118 辅助罚权高阶初值](#pacbf-118) · [零权与切换](Chapter6Coverage.md#weights) · [上确界与实际控制](Chapter6Coverage.md#selection) · [119 有限触零](#pacbf-119) · [120 全时比值无界](#pacbf-120) · [121 主链初值](#pacbf-121)
 
 [双圆盘机器人](Chapter5Coverage.md#composite) · [97 有限窗口](#horizon-97) · [98 相对阶](#tangent-98) · [99 投影](#projection-99) · [100 局部陷阱](#stationary-100) · [101 学习行](#conservative-101) · [102 选解与记录](#choice-102) · [103 规则障碍与单步误收](#depth-103) · [104 首停与全批失败](#rate-104) · [105 增广最优保持](#hold-105) · [106 首触评分跳跃](#score-106) · [107 零估计与停止优先级](#priority-107) · [108 合法幂次与非光滑层](#power-108) · [114 双盘冲突](#pair-114) · [115 六秒行程损失](#cap-115) · [116 评分与最优回放](#score-116) · [117 准确率与优化表现](#table-117)
 
@@ -3810,6 +3810,59 @@ $$
 **参数化加强。** 同一反馈下，$p(t)=(p_0+(p_0+q_0)t)e^{-t}$。若 $p_0\ge0$ 而 $p_0+q_0<0$，可[显式选取有限时刻](../Tests/Counterexamples/PACBFInitial.lean#L68)使括号为 $-1$。反方向用完整辅助初值和末层约束保持非负。Lean 已证明[给定初态的所有全时解上罚权非负的充要条件](../Tests/Counterexamples/PACBFInitial.lean#L77)为 $p_0\ge0$ 且 $p_0+q_0\ge0$。
 
 **独立登记的理由。** 复用[反例 42 的双积分器轨迹](../Tests/Counterexamples/AuxiliaryBounds.lean)，本项去掉上界，专门核查单侧罚权、初始层和指定反馈的充要条件。它否定辅助初值可任意选取的读法。若已将全时非负作为假设，该轨迹不满足前提，不能据此推翻整个定理。一般相对阶下可要求每条辅助链的全部高阶初值，或直接提供沿解非负的独立证明。见[定理 6.1 证明边界](Chapter6Coverage.md#safety)。
+
+<a id="pacbf-119"></a>
+
+## 反例 119 · 非负末罚权允许有限时间触零
+
+**检验对象**　定理 6.2 的充分方向（书页 79，PDF 第 95 页）。即使原障碍初值严格为正，沿解逐时执行非负约束也可能只保证非负。这里没有对末罚权施加有限区间上界。
+
+在单积分器 $\dot x=u$ 上取 $b=x$、$U=[-2,2]$、$\alpha(s)=s$。阶数为一，辅助块为空。零输入见证主链交集上每个非负末罚权的上确界条件。[递归证书](../Tests/Counterexamples/PACBFContact.lean#L62)和[原书行证书](../Tests/Counterexamples/PACBFContact.lean#L104)均成立。记 $s_+=\max(s,0)$，取
+
+$$
+x(t)=(1-t)_+^2,\qquad u(t)=-2(1-t)_+,\qquad
+r(t)=\begin{cases}2/(1-t)&t<1,\\0&t\ge1.\end{cases}
+$$
+
+[反馈为全局 Lipschitz](../Tests/Counterexamples/PACBFContact.lean#L119)，在 $t=1$ 两侧的状态导数均趋于零，[联合解](../Tests/Counterexamples/PACBFContact.lean#L131)覆盖整个非负时间轴。沿解 $u+r x=0$，$x(0)=1$，但从 $t=1$ 起 $x=0$。[完整见证](../Tests/Counterexamples/PACBFContact.lean#L205)与[否定命题](../Tests/Counterexamples/PACBFContact.lean#L225)均已验证。对这条轨迹，任何通过实际行的罚权在 $0\le t<1$ 上都必须满足 $r(t)\ge 2/(1-t)$，因此[换一个可行罚权也无法取得有限上界](../Tests/Counterexamples/PACBFContact.lean#L183)。
+
+**适用范围**　反馈的联合准入沿这条解检查。若要求末罚权也连续、在每个有限前缀有界或属于更小的许可函数类，须重新核对反例的适用性。本例不违反非负安全。见[严格保持条件](Chapter6Coverage.md#strict-comparison)。
+
+<a id="pacbf-120"></a>
+
+## 反例 120 · 严格正轨迹未必允许全时一致有界的罚权
+
+**检验对象**　定理 6.2 必要方向证明中对比值上界的使用。复用反例 119 的紧输入盒和一阶系统。取
+
+$$
+x(t)=e^{-t^2},\qquad u(t)=-2t e^{-t^2},\qquad t\ge0.
+$$
+
+[全时解](../Tests/Counterexamples/PACBFRatio.lean#L50)满足 $0<x(t)\le1$、$u(t)\in[-2,2]$，且[反馈全局 Lipschitz](../Tests/Counterexamples/PACBFRatio.lean#L73)。恒等增益下，[实际行](../Tests/Counterexamples/PACBFRatio.lean#L88)等价于 $r(t)\ge2t$。这给出三个量词不同的答案。
+
+| 问题 | Lean 结论 |
+| --- | --- |
+| 固定 $T\ge0$，在 $[0,T]$ 上能否取常数 $c$？ | [当且仅当 $c\ge2T$](../Tests/Counterexamples/PACBFRatio.lean#L96) |
+| 整条射线上能否选一条连续罚权？ | [取 $r(t)=2t$](../Tests/Counterexamples/PACBFRatio.lean#L104)，实际行处处取等 |
+| 能否换一个固定的项目 Class K 增益，使罚权全时有统一上界？ | [不能](../Tests/Counterexamples/PACBFRatio.lean#L114)。在 $[0,1]$ 上 $\alpha(x)\le Lx$，若 $r(t)\le M$，则 $2t\le ML$ 与时间无上界矛盾 |
+
+[完整见证](../Tests/Counterexamples/PACBFRatio.lean#L136)表明状态与输入落在闭有界区间内，仍可能有 $\alpha(x(t))\to0$，不能仅据闭性宣称比值全时有界。本例保留了每个有限区间上的上界，也保留了全时连续选权。见[最小罚权判据](Chapter6Coverage.md#weight-choice)。
+
+<a id="pacbf-121"></a>
+
+## 反例 121 · 正且有界的罚权无法替代主链高阶初值
+
+**检验对象**　定理 6.2 中仅由 $b(x(0))>0$ 推出严格保持的读法。反例 118 考察辅助链，本例固定一条合格的辅助轨迹，只让主链第一递推量在起点失效。
+
+对 $\dot x=v,\ \dot v=u,\ b=x$ 取恒等增益，$p_1=p_2=1$、$\dot p_1=\nu=0$。令 $u=-x-2v$，则 $\psi_1=v+x$，$\psi_2=u+2v+x=0$。从 $(x_0,v_0)=(1,-2)$ 出发，
+
+$$
+x(t)=(1-t)e^{-t},\qquad v(t)=(t-2)e^{-t},\qquad \psi_1(t)=-e^{-t}.
+$$
+
+[两种证书、全局 Lipschitz 反馈、实际解、联合输入及辅助初值](../Tests/Counterexamples/PACBFMainInitial.lean#L103)都已核查。虽然实际末行恒等于零，$\psi_1(0)=-1$ 使主链初值不完整。物理输出于 $t=1$ 触零，随后为负。
+
+**精确修正**　对该反馈的整族[显式解](../Tests/Counterexamples/PACBFMainInitial.lean#L74)，全程物理严格正当且仅当 $x_0>0$ 且 $x_0+v_0\ge0$，允许第一递推量初值为零。该判据针对指定反馈。参见[一般增广轨迹的充分条件](Chapter6Coverage.md#joint-strict)。
 
 ## 更新规则
 

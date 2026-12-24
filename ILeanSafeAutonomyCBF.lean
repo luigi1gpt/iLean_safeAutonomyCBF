@@ -1,6 +1,7 @@
 module
 
-public import ILeanSafeAutonomyCBF.Adaptive.PACBF
+public import ILeanSafeAutonomyCBF.Adaptive.ConstantChain
+public import ILeanSafeAutonomyCBF.Adaptive.Strict
 public import ILeanSafeAutonomyCBF.CBF.ForwardInvariance
 public import ILeanSafeAutonomyCBF.CBF.Restricted
 public import ILeanSafeAutonomyCBF.CBF.Violation

@@ -898,3 +898,19 @@ v0.6.0-dev	PACBF-013	add	SafeAutonomyCBF.PACBF.sup_all_iff_zero	1162391981705996
 v0.6.0-dev	PACBF-014	add	SafeAutonomyCBF.PACBF.IsPACBFWith.project_on	8367050732600794031	物理轨迹投影与罚权安全
 v0.6.0-dev	PACBF-015	add	SafeAutonomyCBF.PACBF.IsPACBFWith.forwardInvariant_of_le	5109541830699470730	执行行下界给出的全时保持
 v0.6.0-dev	PACBF-016	add	SafeAutonomyCBF.PACBF.IsBookPACBFWith.forwardInvariant	7650521786210844871	定理 6.1 的原书展开行条件版
+v0.6.0-dev	PACBF-017	add	SafeAutonomyCBF.PACBF.boundedWeight_of_continuousOn	14223954069024018113	连续罚权的有限区间上界
+v0.6.0-dev	PACBF-018	add	SafeAutonomyCBF.PACBF.weighted_exp_lower_on	5089832958026406047	带权标量不等式的指数下界
+v0.6.0-dev	PACBF-019	add	SafeAutonomyCBF.PACBF.positive_on	1348167063339347525	局部有界罚权排除首次触零
+v0.6.0-dev	PACBF-020	add	SafeAutonomyCBF.PACBF.requiredWeight_le_iff	6103900652395191431	正水平处的最小罚权判据
+v0.6.0-dev	PACBF-021	add	SafeAutonomyCBF.PACBF.exists_weight_iff	15304930599262050412	非负水平处的选权存在性
+v0.6.0-dev	PACBF-022	add	SafeAutonomyCBF.PACBF.bounded_selection_iff	6982835367412952783	一致受限选权的充要条件
+v0.6.0-dev	PACBF-023	add	SafeAutonomyCBF.PACBF.continuousOn_requiredWeight	10733112822334990892	最小罚权沿正轨迹连续
+v0.6.0-dev	PACBF-024	add	SafeAutonomyCBF.PACBF.exists_constant_weight	15937211157794487390	闭段上的严格常数选权
+v0.6.0-dev	PACBF-025	add	SafeAutonomyCBF.PACBF.positive_iff_continuous_weight	4014284571857668782	定理 6.2 的单层连续选权等价式
+v0.6.0-dev	PACBF-026	add	SafeAutonomyCBF.PACBF.exists_constantChain	12995727445396585219	有限区间逐层构造正常数罚权
+v0.6.0-dev	PACBF-027	add	SafeAutonomyCBF.PACBF.positive_of_constantChain	14771258039082281291	常数罚权下的高阶严格保持
+v0.6.0-dev	PACBF-028	add	SafeAutonomyCBF.PACBF.positive_iff_exists_constantChain	8688738586746376489	定理 6.2 的闭段高阶常数选权等价式
+v0.6.0-dev	PACBF-029	add	SafeAutonomyCBF.PACBF.IsPACBFWith.weight_continuousOn	12846587056746614208	动态罚权沿联合解的连续性
+v0.6.0-dev	PACBF-030	add	SafeAutonomyCBF.PACBF.IsPACBFWith.level_pos_on_of_le	9329546634824224526	增广系统中指定层的严格保持
+v0.6.0-dev	PACBF-031	add	SafeAutonomyCBF.PACBF.IsPACBFWith.physical_pos	9069489011070868995	定理 6.2 的物理严格安全充分条件
+v0.6.0-dev	PACBF-032	add	SafeAutonomyCBF.PACBF.IsPACBFWith.strict_iff	14339862051335111393	定理 6.2 的固定增广轨迹选权等价式
