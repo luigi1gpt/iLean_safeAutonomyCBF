@@ -7,6 +7,7 @@ public import ILeanSafeAutonomyCBF.Adaptive.Recovery
 public import ILeanSafeAutonomyCBF.Adaptive.Relaxation
 public import ILeanSafeAutonomyCBF.Adaptive.RelaxationInput
 public import ILeanSafeAutonomyCBF.Adaptive.RelaxationNoise
+public import ILeanSafeAutonomyCBF.Adaptive.RelaxationProjection
 public import ILeanSafeAutonomyCBF.Adaptive.RelaxationTracking
 public import ILeanSafeAutonomyCBF.Adaptive.Strict
 public import ILeanSafeAutonomyCBF.Adaptive.TimedForce

@@ -1046,3 +1046,13 @@ v0.6.0-dev	ADA-027	add	SafeAutonomyCBF.AdaptiveComparison.Hybrid.capped_iff	5147
 v0.6.0-dev	ADA-028	add	SafeAutonomyCBF.AdaptiveComparison.Hybrid.capped_dominates_iff	10578420222997109459	混合模型覆盖罚权模型的条件
 v0.6.0-dev	ADA-029	add	SafeAutonomyCBF.AdaptiveComparison.Hybrid.safe_on	18440732335338778565	混合双行的闭段安全
 v0.6.0-dev	ADA-030	add	SafeAutonomyCBF.AdaptiveComparison.Hybrid.positive_on	4164818151214133212	混合执行的严格正性
+v0.6.0-dev	RACBF-054	add	SafeAutonomyCBF.RACBF.Gap.level_iff	12362033582352251432	一级鲁棒下界
+v0.6.0-dev	RACBF-055	add	SafeAutonomyCBF.RACBF.Gap.main_iff	7788423017994948921	主链鲁棒末行
+v0.6.0-dev	RACBF-056	add	SafeAutonomyCBF.RACBF.Gap.safe_on	7994843733022975768	双链受扰安全
+v0.6.0-dev	RACBF-057	add	SafeAutonomyCBF.RACBF.Gap.bounded_iff	9626138219272478084	有界辅助输入判据
+v0.6.0-dev	RACBF-058	add	SafeAutonomyCBF.RACBF.Gap.exists_iff	13533126814819265678	消去辅助加速度
+v0.6.0-dev	RACBF-059	add	SafeAutonomyCBF.RACBF.Gap.box_iff	9989539835422940629	最大制动判据
+v0.6.0-dev	RACBF-060	add	SafeAutonomyCBF.RACBF.Gap.matched	667430919722968398	同增益消元
+v0.6.0-dev	RACBF-061	add	SafeAutonomyCBF.RACBF.Gap.loss	4860871733168677270	预留与扰动的余量损失
+v0.6.0-dev	RACBF-062	add	SafeAutonomyCBF.RACBF.Gap.subset	15373672833548257376	同增益输入域包含
+v0.6.0-dev	RACBF-063	add	SafeAutonomyCBF.RACBF.Gap.strict_iff	2573287562012023808	输入域真包含判据

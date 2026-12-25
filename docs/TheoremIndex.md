@@ -4,7 +4,7 @@
 
 每条主库公开具名定理或引理都有独立编号。按下表选择要证明的结论，也可用 Ctrl+F 搜索中文、英文、编号或 Lean 名称。条目中的完整声明名链接到源码对应行，复制名称即可在 Lean 中查询。
 
-**第 6 章开发版 · [定义 6.1–6.2 和定理 6.1–6.4 的条件版](Chapter6Coverage.md)**　全库 1047 条公开定理与引理。查阅 [PACBF 证书](#pacbf-001)、[严格保持与选权](#pacbf-017)、[目标归一化](#pacbf-033)、[辅助行与跟踪](#pacbf-042)、[逐点可行判据](#pacbf-050)、[递归可行性](#pacbf-059)、[保持段安全](#pacbf-061)、[时变力界](#pacbf-062)、[RACBF](#racbf-001)及[第 6.3.1 节的优化问题](#racbf-032)。 第 6.3.2 节见[两类方法比较](#ada-001)及[混合模型](#ada-023)。
+**第 6 章开发版 · [定义 6.1–6.2 和定理 6.1–6.4 的条件版](Chapter6Coverage.md)**　全库 1057 条公开定理与引理。查阅 [PACBF 证书](#pacbf-001)、[严格保持与选权](#pacbf-017)、[目标归一化](#pacbf-033)、[辅助行与跟踪](#pacbf-042)、[逐点可行判据](#pacbf-050)、[递归可行性](#pacbf-059)、[保持段安全](#pacbf-061)、[时变力界](#pacbf-062)、[RACBF](#racbf-001)及[第 6.3.1 节的优化问题](#racbf-032)。 第 6.3.2 节见[两类方法比较](#ada-001)及[混合模型](#ada-023)。第 6.3.3 节见[受扰安全](#racbf-056)与[同增益消元](#racbf-060)。
 
 **[v0.5.0 正式版](Release.md#v0-5-0) · [第 5 章](Chapter5Coverage.md)**　该版共 883 条公开定理与引理。相对 `v0.4.0` 新增 304 条。[最终复审修订](Chapter5Remediation.md#final-review)补充了适用条件，保留 `9a9d00c` 的 Lean 声明及编号历史。P3-02 澄清[给定试验的评分](#learn-038)，新增[首次下标](#learn-261)、[合法前缀](#learn-263)、[离线验收](#learn-265)及[固定罚权比较](#learn-269)。P2-10 新增[制动时机与位移损失](#sd-046)、[严格落后的判据](#sd-050)和[损失上界](#sd-052)。P2-09 新增[单行最大值](#con-036)、[联合最大最小值](#con-037)、[冲突区间](#con-041)与[制动界判据](#con-043)。P2-08 新增[学习行判据](#learn-245)、[最优窗口](#learn-253)、[选解相容](#learn-255)与[反馈批次](#learn-260)。P2-07 新增[两轮首停](#learn-232)、[样本保证](#learn-237)、[有限覆盖](#learn-240)及[稠密推广](#learn-242)。P2-06 新增[物理行编码](#ocp-035)、[剩余时长](#feas-124)、[分段速度匹配](#feas-128)及[共同重启](#feas-131)。P2-05 新增[特征闭包判据](#learn-226)、[全域闭性](#learn-227)、[相对闭性](#learn-228)及[正则分类的必要条件](#learn-231)。P2-04 新增[域内解存在性](#feas-120)、[实际重启](#learn-218)与[闭段拼接](#learn-219)。P2-03 新增[幂增益光滑性](#learn-205)、[递推阶数](#learn-206)和[实际导数解释](#learn-216)。P2-02 新增[回放诊断](#learn-179)、[回退门槛](#learn-186)和[算法 1 严格运行](#learn-193)。P2-01 新增[网格评分](#learn-172)、[横截事件导数](#learn-175)和[精确方向最优化的条件](#learn-169)。P1-04 新增[已执行窗口的安全证书](#learn-159)与[多步执行的存在性](#learn-163)。P1-03 新增[两种失败率的精确界](#learn-145)、[停止保证](#learn-149)和[模型存在条件](#learn-153)。P1-02 新增[单步判定充要条件](#learn-135)、[失效条件](#learn-136)和[负记录判据](#learn-138)。第 5 章 P1-01 新增[选解规则与回放证据](#learn-117)、[记录唯一性](#learn-121)、[存在性](#learn-126)及[正负判据](#learn-128)。另有[复合障碍](#learn-106)、[完整保持窗口](#learn-108)、[学习行保留](#learn-110)、[静止陷阱与进展条件](#learn-113)。另见[增广可行性](#learn-074)、[反馈训练](#learn-082)、[实际求解标签](#learn-092)、[泛化与迁移](#learn-097)。前序工作包括[状态标签](#learn-042)、[定义 5.2](#learn-054)、[式 (5.21)](#learn-062)及[定理 5.1 条件版](#learn-067)。第 5.1 节对应 LEARN-001–041。可从[首次激活](#learn-012)、[分类结果转移](#learn-019)、[有限搜索](#learn-034)和[返回轨迹安全](#learn-041)查起。
 
@@ -32,6 +32,7 @@
 | 哪种方法接受更多输入或轨迹？ | [逐点投影](#ada-004) · [有限时域](#ada-013) · [统一有界罚权](#ada-011) · [反例 127](Assumptions.md#adaptive-127) |
 | 递归保证能否迁移？ | [成功分支](#ada-015) · [所有最优执行](#ada-016) · [PACBF](#ada-017) · [RACBF](#ada-018) |
 | 变量较少是否等于计算较快？ | [维数](#ada-020) · [成本模型](#ada-021) · [额外开销](#ada-022) |
+| 车辆保持安全时，RACBF-QP 是否总有解？ | [反例 128](Assumptions.md#racbf-128) · [制动界](#racbf-059) · [严格包含](#racbf-063) · [300 步反馈](Chapter6Coverage.md#execution633) |
 | 混合约束能否放宽限制？ | [零间隙](#ada-026) · [有界罚权](#ada-028) · [安全](#ada-029) · [严格正性](#ada-030) |
 | 采样评分能否证明最优求解或真实执行？ | [原始判据](#learn-038) · [反例 116](Assumptions.md#score-116) · [执行见证](#learn-263) · [改变罚权](#learn-266) |
 | 表 5.1 的准确率能否预测优化优势？表 5.3 如何换算失败数？ | [反例 117](Assumptions.md#table-117) · [统一深度的调用界](#learn-140) · [统计口径与条件界](Chapter5Coverage.md#failure-counts)。表值推论在测试层。 |
@@ -14523,6 +14524,146 @@ import ILeanSafeAutonomyCBF
 | 数学结论 | 实际物理输出在闭段非负。 |
 | Lean 声明 | [`SafeAutonomyCBF.RACBF.physical_of_reserve`](../ILeanSafeAutonomyCBF/Adaptive/RelaxationNoise.lean#L170) |
 | 适用限制 | 仍须证明实际联合控制存在并执行两条对应约束。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="racbf-054"></a>
+
+### RACBF-054 · 一级鲁棒下界
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Worst-case first level |
+| 来源 | [第 6 章 · 第 6.3.3 节二阶双链与扰动](Chapter6Coverage.md#robust633) |
+| 数学假设 | 速度通道误差位于以零为中心的闭区间，半径非负。 |
+| 数学结论 | 主链一级下包络非负，当且仅当所有允许误差下实际一级均非负。 |
+| Lean 声明 | [`SafeAutonomyCBF.RACBF.Gap.level_iff`](../ILeanSafeAutonomyCBF/Adaptive/RelaxationGap.lean#L35) |
+| 适用限制 | 状态须可用，未将测量反馈误差混入动力学。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="racbf-055"></a>
+
+### RACBF-055 · 主链鲁棒末行
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Robust terminal row |
+| 来源 | [第 6 章 · 第 6.3.3 节二阶双链与扰动](Chapter6Coverage.md#robust633) |
+| 数学假设 | 固定控制对，第一主增益和两个扰动半径非负，允许误差取遍矩形。 |
+| 数学结论 | 收紧行非负等价于对全部误差满足下包络导数不等式。 |
+| Lean 声明 | [`SafeAutonomyCBF.RACBF.Gap.main_iff`](../ILeanSafeAutonomyCBF/Adaptive/RelaxationGap.lean#L46) |
+| 适用限制 | 微分的是状态下包络，不需要噪声可微。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="racbf-056"></a>
+
+### RACBF-056 · 双链受扰安全
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Safety for two disturbed chains |
+| 来源 | [第 6 章 · 第 6.3.3 节二阶双链与扰动](Chapter6Coverage.md#robust633) |
+| 数学假设 | 给定闭段实际解、非负线性增益、四个合格初值、两通道扰动界及整段双末行。 |
+| 数学结论 | 两链各层保持非负，实际一级合格且物理间距余量至少为辅助下界。 |
+| Lean 声明 | [`SafeAutonomyCBF.RACBF.Gap.safe_on`](../ILeanSafeAutonomyCBF/Adaptive/RelaxationGap.lean#L62) |
+| 适用限制 | 要推出物理安全还需辅助下界非负。解存在及采样间执行须独立核验。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="racbf-057"></a>
+
+### RACBF-057 · 有界辅助输入判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Bounded auxiliary actuation |
+| 来源 | [第 6 章 · 第 6.3.3 节物理输入投影](Chapter6Coverage.md#projection633) |
+| 数学假设 | 固定物理加速度，辅助输入另受上下界限制。 |
+| 数学结论 | 存在满足两条末行的辅助输入，当且仅当两个下界的最大值不超过两个上界的最小值。 |
+| Lean 声明 | [`SafeAutonomyCBF.RACBF.Gap.bounded_iff`](../ILeanSafeAutonomyCBF/Adaptive/RelaxationProjection.lean#L30) |
+| 适用限制 | 限于冻结的二阶加性辅助模型。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="racbf-058"></a>
+
+### RACBF-058 · 消去辅助加速度
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Eliminating auxiliary acceleration |
+| 来源 | [第 6 章 · 第 6.3.3 节物理输入投影](Chapter6Coverage.md#projection633) |
+| 数学假设 | 辅助输入可在实数域选择，两链末行中其系数分别为负一和正一。 |
+| 数学结论 | 两行有共同辅助输入当且仅当净加速度不超过显式上界，允许两链增益不同。 |
+| Lean 声明 | [`SafeAutonomyCBF.RACBF.Gap.exists_iff`](../ILeanSafeAutonomyCBF/Adaptive/RelaxationProjection.lean#L48) |
+| 适用限制 | 只消去辅助输入，另需检查物理输入域。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="racbf-059"></a>
+
+### RACBF-059 · 最大制动判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Feasibility at maximum braking |
+| 来源 | [第 6 章 · 第 6.3.3 节物理输入投影](Chapter6Coverage.md#projection633) |
+| 数学假设 | 物理力属于给定闭区间，净加速度关于力单调不减，辅助输入自由。 |
+| 数学结论 | 逐点可行当且仅当力区间非空且左端加速度满足上界。 |
+| Lean 声明 | [`SafeAutonomyCBF.RACBF.Gap.box_iff`](../ILeanSafeAutonomyCBF/Adaptive/RelaxationProjection.lean#L59) |
+| 适用限制 | 额外硬约束必须另行求交，保持区间还须检查时变力界。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="racbf-060"></a>
+
+### RACBF-060 · 同增益消元
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Matched-gain cancellation |
+| 来源 | [第 6 章 · 第 6.3.3 节物理输入投影](Chapter6Coverage.md#projection633) |
+| 数学假设 | 主辅两级分别使用相同线性增益，辅助障碍已平移。 |
+| 数学结论 | 上界中的辅助状态和辅助速度抵消，物理间距余量减去预留量。 |
+| Lean 声明 | [`SafeAutonomyCBF.RACBF.Gap.matched`](../ILeanSafeAutonomyCBF/Adaptive/RelaxationProjection.lean#L68) |
+| 适用限制 | 增益不同须保留一般式的状态项。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="racbf-061"></a>
+
+### RACBF-061 · 预留与扰动的余量损失
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Reserve and disturbance losses |
+| 来源 | [第 6 章 · 第 6.3.3 节物理输入投影](Chapter6Coverage.md#projection633) |
+| 数学假设 | 采用相同的两级线性增益和双通道收紧行。 |
+| 数学结论 | 相对名义 HOCBF 上限的代数差等于增益乘积乘预留量、加速度预算及增益和乘速度预算之和。 |
+| Lean 声明 | [`SafeAutonomyCBF.RACBF.Gap.loss`](../ILeanSafeAutonomyCBF/Adaptive/RelaxationProjection.lean#L77) |
+| 适用限制 | 解释为非负损失需相应参数非负。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="racbf-062"></a>
+
+### RACBF-062 · 同增益输入域包含
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Matched-gain input inclusion |
+| 来源 | [第 6 章 · 第 6.3.3 节物理输入投影](Chapter6Coverage.md#projection633) |
+| 数学假设 | 同一物理输入域、加速度函数和扰动预算，增益乘积与预留量之积非负。 |
+| 数学结论 | 双链消元后的输入域包含于无预留的同增益 HOCBF 输入域。 |
+| Lean 声明 | [`SafeAutonomyCBF.RACBF.Gap.subset`](../ILeanSafeAutonomyCBF/Adaptive/RelaxationProjection.lean#L87) |
+| 适用限制 | 只比较状态固定时的输入集合。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="racbf-063"></a>
+
+### RACBF-063 · 输入域真包含判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Strictness of physical input inclusion |
+| 来源 | [第 6 章 · 第 6.3.3 节物理输入投影](Chapter6Coverage.md#projection633) |
+| 数学假设 | 同增益输入域包含条件成立。 |
+| 数学结论 | 真包含当且仅当存在合法物理输入的加速度落在被删去的左开右闭区间。 |
+| Lean 声明 | [`SafeAutonomyCBF.RACBF.Gap.strict_iff`](../ILeanSafeAutonomyCBF/Adaptive/RelaxationProjection.lean#L97) |
+| 适用限制 | 正预留量本身不保证存在这样的输入。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
 ## 自适应方法的理论比较 ADA
