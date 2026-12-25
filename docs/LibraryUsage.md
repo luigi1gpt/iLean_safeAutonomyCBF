@@ -10,7 +10,7 @@
 
 ## 目前可以使用哪些成果
 
-**开发版**　[第 6 章 PACBF](#pacbf) 已完成定义 6.1 与定理 6.1、[定理 6.2](#pacbf-strict)、[定理 6.3 的条件版](#pacbf-qp)及[第 6.2.3 节 ACC 案例](#pacbf-acc)。开发版共 167 个专题模块、964 条公开定理与引理、124 个编号反例及 40 个独立下游模块。
+**开发版**　[第 6 章](Chapter6Coverage.md)已完成定义 6.1 与定理 6.1、[定理 6.2](#pacbf-strict)、[定理 6.3 的条件版](#pacbf-qp)及[第 6.2.3 节 ACC 案例](#pacbf-acc)。第 6.3 节已完成 [RACBF 定义 6.2 与定理 6.4 的条件版](#racbf)。开发版共 170 个专题模块、987 条公开定理与引理、125 个编号反例及 41 个独立下游模块。
 
 `v0.5.0` 收录了[第 5 章的 4/4 项](Chapter5Coverage.md#composite)及审查整改 [P1-01](Chapter5Remediation.md#p1-01)、[P1-02](Chapter5Remediation.md#p1-02)、[P1-03](Chapter5Remediation.md#p1-03)、[P1-04](Chapter5Remediation.md#p1-04)、[P2-01](Chapter5Remediation.md#p2-01)、[P2-02](Chapter5Remediation.md#p2-02)、[P2-03](Chapter5Remediation.md#p2-03)、[P2-04](Chapter5Remediation.md#p2-04)、[P2-05](Chapter5Remediation.md#p2-05)、[P2-06](Chapter5Remediation.md#p2-06)、[P2-07](Chapter5Remediation.md#p2-07)、[P2-08](Chapter5Remediation.md#p2-08)、[P2-09](Chapter5Remediation.md#p2-09)、[P2-10](Chapter5Remediation.md#p2-10)、[P3-01](Chapter5Remediation.md#p3-01)、[P3-02](Chapter5Remediation.md#p3-02) 和 [P3-03](Chapter5Remediation.md#p3-03)。[发布版总入口](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/blob/v0.5.0/ILeanSafeAutonomyCBF.lean)直接导入 73 个模块，覆盖 [154 个专题模块](Architecture.md#modules)和 [883 条公开定理与引理](TheoremIndex.md)。[编号反例](Assumptions.md)共 117 项。
 
@@ -2744,6 +2744,55 @@ open SafeAutonomyCBF.PACBF
 lake build Tests.Counterexamples.PACBFForce Tests.PACBFCalibration Tests.PACBFRecovery
 lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.AdaptiveCruise
 lake -d integration/Downstream --no-cache env leanchecker --verbose IntegralDemo.AdaptiveCruise
+```
+
+<a id="racbf"></a>
+
+## 第 6.3 节的 RACBF 与定理 6.4
+
+使用本地开发版时，只需导入总入口。先选定物理输出 $b$、辅助输出 $r$ 及两组增益。在同一条增广轨迹上分别检查余量 $b-r$ 和下界 $r$。正式标签 `v0.5.0` 尚未包含本节接口。
+
+```lean
+import ILeanSafeAutonomyCBF
+
+open SafeAutonomyCBF.RACBF
+
+#check Data
+#check IsRACBFWith
+#check IsRACBF
+#check IsRACBFWith.expanded_iff
+#check IsRACBFWith.exists_isMaxOn
+#check IsRACBFWith.exists_isMaxOn_free
+#check IsRACBFWith.add_rows
+#check IsRACBFWith.inputs_iff
+#check IsRACBFWith.exists_aux_iff
+#check IsRACBFWith.region_on
+#check IsRACBFWith.aux_on
+#check IsRACBFWith.mem_on
+#check IsRACBFWith.project_on
+#check IsRACBFWith.physical_of_aux_nonneg
+#check IsRACBFWith.forwardInvariant_of_feedback
+#check IsRACBFWith.physical
+```
+
+| 需要回答的问题 | 如何调用 |
+| --- | --- |
+| 如何固定定义 6.2 的见证？ | [式 (6.24)–(6.30)](Chapter6Coverage.md#racbf-definition) 使用 `IsRACBFWith` 固定同一阶数、输出及增益。`region` 只检查余量链，`safe` 还要求辅助状态属于 `auxRegion`。式 (6.30) 的上确界条件覆盖整个 `region`。若实现使用 Lie 导数展开，提交两条链的 `Expandable` 假设后，用 `expanded_iff` 对照实际输入。 |
+| 怎样从上确界得到输入？ | 若当前状态在 `region` 内且 `decisions` 紧，`exists_isMaxOn` 给出满足两行的最大值点。若辅助输入取遍全空间，则 `exists_isMaxOn_free` 只要求物理输入集紧，且可令辅助行取等。这些是逐点选择结论。已有反馈时，直接验证其输出属于 `inputs`，另行核查反馈正则性。 |
+| 能否消去辅助输入？ | [备注 6.4](Chapter6Coverage.md#racbf-adapt) 的 `add_rows` 表明两行相加消去 $\nu$。用 `inputs_iff` 检查同一个 $\nu$ 满足辅助输入界，且辅助行值落在 $[0,\mathrm{combined}]$ 内。当辅助输入取遍全空间时，`exists_aux_iff` 将存在性化为物理输入合法且行值之和非负。该判据逐点使用，不能单凭它保证后继可行。 |
+| 怎样证明实际轨迹安全？ | [定理 6.4 条件版](Chapter6Coverage.md#racbf-safety) 中，`region_on` 与 `aux_on` 分别保持余量链和辅助链。向 `mem_on` 提交负侧符号、实际增广解、完整初值与沿解执行证据。`project_on` 同时给出物理解及 $0\le r\le b$。若已另证 $r$ 全段非负，可用 `physical_of_aux_nonneg` 直接推出物理安全。 |
+| 怎样使用全时结论？ | 对每个状态都能验证实际反馈时，`forwardInvariant_of_feedback` 给出两个集合交集的前向不变性。若已给出整条半轴上的解，用 `physical` 检验全程 $b\ge0$。全局解的存在性需另证。 |
+
+**一阶下游示例。** [两个标量积分器](../integration/Downstream/IntegralDemo/RACBF.lean#L18) 取 $\dot x=u,\ \dot r=\nu$，输入均无界，输出和增益均为恒等函数。[辅助行](../integration/Downstream/IntegralDemo/RACBF.lean#L62)为 $\nu+r$，[余量行](../integration/Downstream/IntegralDemo/RACBF.lean#L69)为 $u-\nu+x-r$。取[全局 Lipschitz 反馈](../integration/Downstream/IntegralDemo/RACBF.lean#L82) $(u,\nu)=(t+3-x,t+2-r)$，两行分别为 $t+2$ 和 $1$，由[实际选择](../integration/Downstream/IntegralDemo/RACBF.lean#L89)构成[定义证书](../integration/Downstream/IntegralDemo/RACBF.lean#L100)。固定 $\nu$ 后还可增大 $u$，故此例[没有最大值点](../integration/Downstream/IntegralDemo/RACBF.lean#L114)。
+
+从 $(x,r)=(2,1)$ 出发，[实际解](../integration/Downstream/IntegralDemo/RACBF.lean#L145)为 $(t+2,t+1)$，沿解[施加的输入](../integration/Downstream/IntegralDemo/RACBF.lean#L135)恒为 $(1,1)$。若起点改取 $(0,2)$，辅助行通过而余量行为 $-1$，[这对输入不合格](../integration/Downstream/IntegralDemo/RACBF.lean#L125)。示例分别调用[前向不变性](../integration/Downstream/IntegralDemo/RACBF.lean#L161)、[闭段投影](../integration/Downstream/IntegralDemo/RACBF.lean#L166)和[全时物理安全](../integration/Downstream/IntegralDemo/RACBF.lean#L176)。
+
+**升至二阶时。** 一阶示例的辅助初值只需 $r(0)\ge0$。在[反例 125](Assumptions.md#racbf-125)中，恒等增益还要求 $\dot r(0)+r(0)\ge0$。其初值为 $(r,\dot r)=(1,-3)$，第二个条件失效。用[二阶对照](Chapter6Coverage.md#racbf-125)核查为什么保持全部余量层仍可能失去物理安全。
+
+```powershell
+lake build Tests.Counterexamples.RACBFInitial
+lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.RACBF
+lake -d integration/Downstream --no-cache env leanchecker --verbose IntegralDemo.RACBF
 ```
 
 <a id="downstream-examples"></a>

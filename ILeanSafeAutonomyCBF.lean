@@ -2,6 +2,8 @@ module
 
 public import ILeanSafeAutonomyCBF.Adaptive.ConstantChain
 public import ILeanSafeAutonomyCBF.Adaptive.Recovery
+public import ILeanSafeAutonomyCBF.Adaptive.Relaxation
+public import ILeanSafeAutonomyCBF.Adaptive.RelaxationInput
 public import ILeanSafeAutonomyCBF.Adaptive.Strict
 public import ILeanSafeAutonomyCBF.Adaptive.TimedForce
 public import ILeanSafeAutonomyCBF.CBF.ForwardInvariance

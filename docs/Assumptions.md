@@ -1,6 +1,6 @@
 # 数学假设与反例清单
 
-[PACBF](Chapter6Coverage.md) · [118 辅助罚权高阶初值](#pacbf-118) · [零权与切换](Chapter6Coverage.md#weights) · [上确界与实际控制](Chapter6Coverage.md#selection) · [119 有限触零](#pacbf-119) · [120 全时比值无界](#pacbf-120) · [121 主链初值与恢复](#pacbf-121) · [122 激活与后继](#pacbf-122) · [123 目标敏感性](#pacbf-123) · [124 保持制动力越界](#pacbf-124)
+[PACBF](Chapter6Coverage.md) · [118 辅助罚权高阶初值](#pacbf-118) · [零权与切换](Chapter6Coverage.md#weights) · [上确界与实际控制](Chapter6Coverage.md#selection) · [119 有限触零](#pacbf-119) · [120 全时比值无界](#pacbf-120) · [121 主链初值与恢复](#pacbf-121) · [122 激活与后继](#pacbf-122) · [123 目标敏感性](#pacbf-123) · [124 保持制动力越界](#pacbf-124) · [125 RACBF 辅助链初值](#racbf-125)
 
 [双圆盘机器人](Chapter5Coverage.md#composite) · [97 有限窗口](#horizon-97) · [98 相对阶](#tangent-98) · [99 投影](#projection-99) · [100 局部陷阱](#stationary-100) · [101 学习行](#conservative-101) · [102 选解与记录](#choice-102) · [103 规则障碍与单步误收](#depth-103) · [104 首停与全批失败](#rate-104) · [105 增广最优保持](#hold-105) · [106 首触评分跳跃](#score-106) · [107 零估计与停止优先级](#priority-107) · [108 合法幂次与非光滑层](#power-108) · [114 双盘冲突](#pair-114) · [115 六秒行程损失](#cap-115) · [116 评分与最优回放](#score-116) · [117 准确率与优化表现](#table-117)
 
@@ -3956,6 +3956,41 @@ $$
 **完整决策**　[起点可行性检验](../Tests/PACBFSample.lean#L51)采用本节初态、第一罚权 $0.1$、辅助输入零、末权 1 和一倍噪声预算。配合各自的松弛量，$u_0$ 与 $u_*$ 均通过同一个冻结程序。对任一 $t>0$，[任何保留原力的决策](../Tests/PACBFSample.lean#L39)均无法通过物理力界。
 
 **适用范围**　失效的是指定保持命令。始终存在满足力界的共同输入，例如[零力](../ILeanSafeAutonomyCBF/Adaptive/TimedForce.lean#L75)。本例没有假设 QP 必定选择 $u_0$，也没有由单一力界的越界推断联合 QP 无解或车辆发生碰撞。
+
+<a id="racbf-125"></a>
+
+## 反例 125 · RACBF 主链保持非负时，物理输出仍可越界
+
+**检验对象**　[定义 6.2 与定理 6.4](Chapter6Coverage.md#racbf-125)（原书第 88–89 页，PDF 第 104–105 页）。若只要求初态满足式 (6.29) 的主链条件和 $r(0)>0$，即使每个时刻都执行式 (6.27) 与 (6.30) 的两条不等式，也不能保证物理输出 $b\ge0$。[Lean 汇总命题](../Tests/Counterexamples/RACBFInitial.lean#L137)同时证明本例的主链交集前向不变。
+
+**二阶系统**　[物理系统](../Examples/RACBFSecondOrder.lean#L31)取 $b=x$，辅助系统沿用[反例 118](#pacbf-118) 的二重积分器。令 $v=\dot x,\ q=\dot r$，两条链的增益均取恒等函数。
+
+$$
+\ddot x=-2v-x+u,\quad -1\le u\le1,\qquad \ddot r=\nu,\quad \nu\in\mathbb R.
+$$
+
+[主链初值](../Examples/RACBFSecondOrder.lean#L237)检查 $\psi_0=x-r$ 和 $\psi_1=v-q+x-r$。[辅助链初值](../Examples/RACBFSecondOrder.lean#L158)检查 $\phi_0=r$ 和 $\phi_1=q+r$。各链的两个量均须非负才能直接沿用高阶保持定理。令 $h=\nu+2q+r$，则[两条末行](../Examples/RACBFSecondOrder.lean#L261)分别为 $h$ 与 $u-h$。[联合输入判据](../Examples/RACBFSecondOrder.lean#L280)为 $u\in[-1,1]$ 且 $0\le h\le u$。[定义 6.2 证书](../Examples/RACBFSecondOrder.lean#L257)覆盖整个主链区域，式 (6.30) 的[上确界为 1](../Examples/RACBFSecondOrder.lean#L332)，并在 $u=1,\ \nu=-2q-r$ 时[实取](../Examples/RACBFSecondOrder.lean#L316)。
+
+**实际执行**　选取[全局 Lipschitz 反馈](../Tests/Counterexamples/RACBFInitial.lean#L34) $u=0,\ \nu=-2q-r$。对所有增广状态，[两条末行均为零](../Tests/Counterexamples/RACBFInitial.lean#L73)，[按原书展开后也取等](../Tests/Counterexamples/RACBFInitial.lean#L127)。闭环从每个初态都有[全时解](../Tests/Counterexamples/RACBFInitial.lean#L60)。取 $(x,v)=(r,q)=(1,-3)$ 作为初态，则
+
+$$
+x(t)=r(t)=(1-2t)e^{-t},\qquad \psi_0(t)=\psi_1(t)=0.
+$$
+
+虽然 $r(0)=1$，但[辅助一级初值](../Tests/Counterexamples/RACBFInitial.lean#L83)为 $-2$。此后 $x(t)$ [恰在 $t>1/2$ 时为负](../Tests/Counterexamples/RACBFInitial.lean#L94)，特别地 $x(1)=-e^{-1}$。沿这条轨迹的[实际控制信号](../Tests/Counterexamples/RACBFInitial.lean#L99)为 $(0,(5-2t)e^{-t})$，在 $[0,\infty)$ 上满足常数为 7 的 Lipschitz 界。
+
+**严格内点加强**　只把初始物理位置改为 $x(0)=2$，其余初值及反馈保持不变。[实际解](../Tests/Counterexamples/RACBFInitial.lean#L164)满足
+
+$$
+\psi_0(t)=(1+t)e^{-t},\qquad
+\psi_1(t)=e^{-t},\qquad x(t)=(2-t)e^{-t}.
+$$
+
+对每个有限 $t\ge0$，[两项主链余量均严格为正](../Tests/Counterexamples/RACBFInitial.lean#L172)，但 $x(3)=-e^{-3}<0$。因此，把主链初值从非负加强到严格正，仍无法补足辅助链初值。
+
+**正例与适用范围**　仍用上述反馈，改取 $(x,v)=(2,-2),\ (r,q)=(1,-1)$。此时两链一级初值均为零，且[全程保持](../Tests/Counterexamples/RACBFInitial.lean#L217) $x(t)=2e^{-t}>r(t)=e^{-t}>0$。进一步，在本例同一反馈和对角初值 $(x,v)=(r,q)=(a,c)$ 下，[所有全时解均满足物理安全的充要条件](../Tests/Counterexamples/RACBFInitial.lean#L192)恰为 $a\ge0$ 且 $a+c\ge0$。
+
+上述必要性限于这一族初态与反馈。一般情形下可用[完整双链初值与实际执行条件](Chapter6Coverage.md#racbf-safety)保证 $b\ge r\ge0$。若已将 $r(t)\ge0$ 单列为全程前提，本例不满足该前提。
 
 ## 更新规则
 

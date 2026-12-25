@@ -963,3 +963,26 @@ v0.6.0-dev	PACBF-078	add	SafeAutonomyCBF.PACBF.RobustGap.feasible_iff	5648053662
 v0.6.0-dev	PACBF-079	add	SafeAutonomyCBF.PACBF.RobustGap.isFeasible_iff	2853967060895298679	冻结鲁棒程序非空的充要条件
 v0.6.0-dev	PACBF-080	add	SafeAutonomyCBF.PACBF.Program.robustRun_of_tube	12894534259082355718	时变状态集内的鲁棒递归可行性
 v0.6.0-dev	PACBF-081	add	SafeAutonomyCBF.PACBF.Program.RobustRun.paths	509378079376728894	给定扰动序列的实际路径提取
+v0.6.0-dev	RACBF-001	add	SafeAutonomyCBF.RACBF.mem_inputs_iff	11627028372593146414	同一控制对的两条执行约束
+v0.6.0-dev	RACBF-002	add	SafeAutonomyCBF.RACBF.sup_nonneg_of_mem	17445977226121760474	实际输入见证联合上确界
+v0.6.0-dev	RACBF-003	add	SafeAutonomyCBF.RACBF.IsRACBFWith.exists_isMaxOn	13639752286730502319	紧联合输入集上的最大化见证
+v0.6.0-dev	RACBF-004	add	SafeAutonomyCBF.RACBF.IsRACBFWith.margin_hocbf	1879426659988710928	增广余量的普通 HOCBF 证书
+v0.6.0-dev	RACBF-005	add	SafeAutonomyCBF.RACBF.value_eq_expansion	3248348384497884820	自治末行的 Lie 展开
+v0.6.0-dev	RACBF-006	add	SafeAutonomyCBF.RACBF.IsRACBFWith.expanded_iff	4114276036134807119	展开执行条件与联合输入等价
+v0.6.0-dev	RACBF-007	add	SafeAutonomyCBF.RACBF.safe_outputs	4434400296454434819	从双链交集投影到物理不等式
+v0.6.0-dev	RACBF-008	add	SafeAutonomyCBF.RACBF.IsRACBFWith.region_on	12274161556238981787	原书主链交集的闭段保持
+v0.6.0-dev	RACBF-009	add	SafeAutonomyCBF.RACBF.IsRACBFWith.aux_on	580097389934808119	辅助高阶交集的闭段保持
+v0.6.0-dev	RACBF-010	add	SafeAutonomyCBF.RACBF.IsRACBFWith.mem_on	1704230100400283134	定理 6.4 的双链闭段条件版
+v0.6.0-dev	RACBF-011	add	SafeAutonomyCBF.RACBF.IsRACBFWith.physical_of_aux_nonneg	12308095142859119155	独立保证松弛量非负时的安全性
+v0.6.0-dev	RACBF-012	add	SafeAutonomyCBF.RACBF.IsRACBFWith.project_on	10146256967295936770	增广解的物理投影及安全界
+v0.6.0-dev	RACBF-013	add	SafeAutonomyCBF.RACBF.IsRACBFWith.region_invariant	15531135175347588633	式 (6.29) 主链交集的前向不变性
+v0.6.0-dev	RACBF-014	add	SafeAutonomyCBF.RACBF.IsRACBFWith.forwardInvariant	11286215876467528359	双链交集的前向不变性
+v0.6.0-dev	RACBF-015	add	SafeAutonomyCBF.RACBF.IsRACBFWith.forwardInvariant_of_feedback	10869115292727197582	逐状态反馈的充分执行条件
+v0.6.0-dev	RACBF-016	add	SafeAutonomyCBF.RACBF.IsRACBFWith.physical	10654953421091836790	定理 6.4 的物理安全条件版
+v0.6.0-dev	RACBF-017	add	SafeAutonomyCBF.RACBF.IsRACBFWith.iterated_margin	18068454727298108803	余量漂移迭代的分离
+v0.6.0-dev	RACBF-018	add	SafeAutonomyCBF.RACBF.IsRACBFWith.split_row	11081420811513127090	辅助输入系数的反号关系
+v0.6.0-dev	RACBF-019	add	SafeAutonomyCBF.RACBF.IsRACBFWith.add_rows	11794632395219067179	两条执行行之和消去辅助输入
+v0.6.0-dev	RACBF-020	add	SafeAutonomyCBF.RACBF.IsRACBFWith.inputs_iff	4358534381933414271	辅助残差的精确区间条件
+v0.6.0-dev	RACBF-021	add	SafeAutonomyCBF.RACBF.IsRACBFWith.aux_zero	5134310067389777886	辅助末行的零点
+v0.6.0-dev	RACBF-022	add	SafeAutonomyCBF.RACBF.IsRACBFWith.exists_aux_iff	7649301742001843237	自由辅助输入下的物理投影充要条件
+v0.6.0-dev	RACBF-023	add	SafeAutonomyCBF.RACBF.IsRACBFWith.exists_isMaxOn_free	8239799119952789552	物理输入集紧时的联合最大值
