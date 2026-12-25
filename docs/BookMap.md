@@ -278,7 +278,7 @@
 - [x] 第 6.2.1 节、定理 6.2 与例 6.2。完成[严格保持](../ILeanSafeAutonomyCBF/Adaptive/Strict.lean#L77)、[选权条件](Chapter6Coverage.md#theorem62)与[式 (6.15) 的闭段等价式](../Examples/PACBFCruiseSelection.lean#L79)，登记[反例 119–121](Assumptions.md#pacbf-119)并验证[独立下游调用](LibraryUsage.md#pacbf-strict)。
 - [x] 第 6.2.2 节、定理 6.3。形式化[式 (6.16)–(6.22)](Chapter6Coverage.md#objective63)，证明[逐点可行判据](../ILeanSafeAutonomyCBF/Synthesis/AdaptiveQP.lean#L55)、[有限步递归](../ILeanSafeAutonomyCBF/Synthesis/AdaptiveFeasibility.lean#L50)及[端点可行性](../ILeanSafeAutonomyCBF/Synthesis/AdaptiveFeasibility.lean#L84)。核验[反例 122](Assumptions.md#pacbf-122)、[备注 6.3 与反例 123](Chapter6Coverage.md#remark63)和[独立下游调用](LibraryUsage.md#pacbf-qp)。
 - [x] 第 6.2.3 节、ACC 与式 (6.23)（书页 83–87，PDF 第 99–103 页）。证明[整段力界](Chapter6Coverage.md#acc-force)、[恢复判据](Chapter6Coverage.md#acc-recovery)、[双扰动下的可行判据](Chapter6Coverage.md#acc-robust)和[指定反馈的递归可行性](../Examples/PACBFPolicy.lean#L95)。核查[300 步物理路径](../Tests/PACBFACC.lean#L34)与[采样间安全](Chapter6Coverage.md#acc-policy)。复用[反例 121](Assumptions.md#pacbf-121)，登记[反例 124](Assumptions.md#pacbf-124)。[独立下游](LibraryUsage.md#pacbf-acc)已检验。原书图 6.1–6.5 作为仿真证据单列。
-- [ ] 第 6.3 节，定义 6.2 与定理 6.4。
+- [x] 第 6.3 节，定义 6.2、定理 6.4 和备注 6.4（书页 87–89，PDF 第 103–105 页）。形式化[式 (6.24)–(6.30)](Chapter6Coverage.md#racbf-definition)。证明[主链交集不变性](../ILeanSafeAutonomyCBF/Adaptive/Relaxation.lean#L91)，补齐辅助链初值后证明[物理安全](Chapter6Coverage.md#racbf-safety)。验证[反例 125](Assumptions.md#racbf-125)及[严格内点版本](../Tests/Counterexamples/RACBFInitial.lean#L172)，复用反例 38 核查[上确界不实取](../Tests/RACBFSelection.lean#L155)。证明[辅助输入消元](Chapter6Coverage.md#racbf-adapt)并完成[独立下游调用](LibraryUsage.md#racbf)。
 - [ ] 第 6.3.1 节，优化问题。
 - [ ] 第 6.3.2 节，案例比较。
 

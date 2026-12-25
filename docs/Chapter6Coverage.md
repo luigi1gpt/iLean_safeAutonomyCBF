@@ -1,6 +1,6 @@
-# 第 6 章逐式核查 · 参数自适应控制障碍函数
+# 第 6 章逐式核查 · 自适应控制障碍函数
 
-[路线 10](BookMap.md#step-10) · [定义与证明](../ILeanSafeAutonomyCBF/Adaptive/PACBF.lean) · [反例 118](Assumptions.md#pacbf-118) · [使用指南](LibraryUsage.md#pacbf) · [编号登记](TheoremChapters.tsv) · [定理 6.2](#theorem62) · [例 6.2 与式 (6.15)](#sacc62) · [定理 6.3](#theorem63) · [备注 6.3](#remark63)
+[路线 10](BookMap.md#step-10) · [PACBF 定义](../ILeanSafeAutonomyCBF/Adaptive/PACBF.lean) · [反例 118](Assumptions.md#pacbf-118) · [使用指南](LibraryUsage.md#pacbf) · [编号登记](TheoremChapters.tsv) · [定理 6.2](#theorem62) · [例 6.2 与式 (6.15)](#sacc62) · [定理 6.3](#theorem63) · [备注 6.3](#remark63) · [定义 6.2](#racbf-definition) · [定理 6.4](#racbf-safety) · [反例 125](#racbf-125) · [备注 6.4](#racbf-adapt)
 
 **定理 6.1**　定理 6.1 的条件版已通过 Lean 4。给定一条增广解，主链与辅助链初值齐全、递推确实表示沿解导数、负侧增益符号正确，并且同一对控制逐时满足真实约束且末权重非负时，原障碍和全部受约束层保持非负。末权重可以取零。对原书展开式另须核对余项和输入系数，或证明执行行沿实际解不超过真实末行。
 
@@ -10,7 +10,9 @@
 
 **第 6.2.3 节**　[式 (6.23) 与反例 124](#acc-force)区分采样点与整段的输入合法性。复用反例 121 给出[有限时间恢复判据](#acc-recovery)，再验证[双通道扰动](#acc-robust)下[300 个保持段的实际执行](#acc-policy)。
 
-四批均以 `v0.5.0` 为稳定基线。定义 6.1 与定理 6.1 从 `6ac98b7` 开始，第 6.2.1 节从 `f09dd16` 开始，第 6.2.2 节从 `821b394` 开始，第 6.2.3 节从 `312be37` 开始，止于第 87 页的 ACC 讨论。按参考书 PDF 页序计数，封面为第 1 页。传统参数估计仅作背景。
+**第 6.3 节**　[定义 6.2](#racbf-definition)区分联合上确界和实际执行条件。[定理 6.4](#racbf-safety)分别证明主链交集不变与物理安全的条件版。[反例 125](#racbf-125)检验辅助高阶初值，[备注 6.4](#racbf-adapt)给出消去辅助控制后的物理输入判据。
+
+五批均以 `v0.5.0` 为稳定基线。定义 6.1 与定理 6.1 从 `6ac98b7` 开始，第 6.2.1 节从 `f09dd16` 开始，第 6.2.2 节从 `821b394` 开始，第 6.2.3 节从 `312be37` 开始，第 6.3 节从 `369d497` 开始，止于备注 6.4。按参考书 PDF 页序计数，封面为第 1 页。传统参数估计仅作背景。
 
 | 书页 | PDF 页 | 对象 | 本批证据 |
 | --- | --- | --- | --- |
@@ -29,6 +31,9 @@
 | 83–84 | 99–100 | ACC、式 (6.23)、图 6.1 | [物理力、增广模型与归一化](#acc-force) |
 | 85–86 | 101–102 | 图 6.2–6.5 | [双通道扰动与逐点可行性](#acc-robust)、[30 秒执行](#acc-policy) |
 | 87 | 103 | 一级负值后的恢复 | [反例 121 的复用与精确条件](#acc-recovery) |
+| 87–89 | 103–105 | 式 (6.24)–(6.30)、定义 6.2 | [双链与输入选择](#racbf-definition) |
+| 89 | 105 | 定理 6.4 | [前向不变性](#racbf-safety)、[物理安全与反例 125](#racbf-125) |
+| 89 | 105 | 备注 6.4 | [辅助输入消元与增益比较](#racbf-adapt) |
 
 <a id="acc"></a>
 
@@ -548,8 +553,166 @@ $$
 
 [独立下游调用](LibraryUsage.md#pacbf-acc)只导入总入口，改用另一套无阻力模型，分别检查[过零时限](../integration/Downstream/IntegralDemo/AdaptiveCruise.lean#L38)、[扰动行](../integration/Downstream/IntegralDemo/AdaptiveCruise.lean#L73)、[有限步执行](../integration/Downstream/IntegralDemo/AdaptiveCruise.lean#L106)和[路径提取](../integration/Downstream/IntegralDemo/AdaptiveCruise.lean#L116)，再核对[真实段导数](../integration/Downstream/IntegralDemo/AdaptiveCruise.lean#L128)。
 
+<a id="racbf-definition"></a>
+
+## 第 6.3 节 · 定义 6.2 与式 (6.24)–(6.30)
+
+**结论**　RACBF 用动态下界 $r$ 改变主链需要维持的余量。定理 6.4 有两个不同的结论。在实际执行条件下，原书所列的初值可用于证明主链交集不变。要从这里推出物理安全，还需要保证下界本身不会变负。[反例 125](#racbf-125)定位了这一步。本批从开发提交 `369d497` 开始，止于备注 6.4。
+
+### 对象与量词
+
+物理状态、控制记作 $x,u$，辅助状态、控制记作 $R,\nu$，增广状态 $y=(x,R)$。[固定数据](../ILeanSafeAutonomyCBF/Adaptive/RACBF.lean#L23)统一给定阶数 $m>0$、两个输出以及两组增益。原书写 $R=(r_1,\ldots,r_m)$ 且 $r=r_1$。在库中用输出映射 $r(R)$ 读取该分量，也允许具有相同相对阶的其他输出。主链和辅助链的增益分别写作 $\alpha,\beta$，取同一族时令 $\beta=\alpha$。Lean 下标从 0 开始。
+
+| 式号 | 数学对象 | Lean 核查 |
+| --- | --- | --- |
+| (6.24) | $\psi_0=b(x)-r(R)$ | [主链余量](../ILeanSafeAutonomyCBF/Adaptive/RACBF.lean#L37)。当 $r\ge0$ 时，$\psi_0\ge0$ 要求 $b\ge r$，并未放宽原物理安全集。 |
+| (6.25) | $\dot R=f_0(R)+g_0(R)\nu$ | 使用控制仿射系统 $A$，并核查 $r$ 是阶数 $m$ 的辅助 HOCBF。[二阶证书](../Examples/RACBFSecondOrder.lean#L169)使用双积分器。 |
+| (6.26) | $\dot y=F(y)+G(y)(u,\nu)$ | [增广系统](../ILeanSafeAutonomyCBF/Adaptive/RACBF.lean#L40)由[既有增广算子](../ILeanSafeAutonomyCBF/Dynamics/Augmentation.lean#L55)构造，$F=(f,f_0)$，$G$ 为两个输入映射的直和。物理通道不读取辅助输入。 |
+| (6.27) | $U_0(t,R)$ | [辅助允许输入](../ILeanSafeAutonomyCBF/Adaptive/RACBF.lean#L44)为满足辅助末行的 $\nu$，同时遵守该系统的输入域。原书的自由标量辅助控制对应原始域 $\mathbb R$。 |
+| (6.28) | $\psi_i=\dot\psi_{i-1}+\alpha_i(\psi_{i-1})$ | [递推](../ILeanSafeAutonomyCBF/Adaptive/RACBF.lean#L48)的低阶项沿增广漂移计算，证明低阶输入系数消失。达到阶数 $m$ 时用[带控制的真实末行](../ILeanSafeAutonomyCBF/Adaptive/RACBF.lean#L63)。 |
+| (6.29) | $C=\bigcap_{i=1}^m C_i$ | [主链交集](../ILeanSafeAutonomyCBF/Adaptive/RACBF.lean#L51)只检查 $\psi_0,\ldots,\psi_{m-1}$。[辅助交集](../ILeanSafeAutonomyCBF/Adaptive/RACBF.lean#L54)检查 $\phi_0=r,\ldots,\phi_{m-1}$。 |
+| (6.30) | 先在 $U\times U_0(t,R)$ 上取主行上确界 | [候选域](../ILeanSafeAutonomyCBF/Adaptive/RACBF.lean#L60)与[实际执行集](../ILeanSafeAutonomyCBF/Adaptive/RACBF.lean#L66)分开。上确界对每个 $y\in C$ 核查，包括没有通过辅助初值检验的点。 |
+
+[固定增益定义](../ILeanSafeAutonomyCBF/Adaptive/RACBF.lean#L71)显式要求物理相对阶、辅助 HOCBF、增广余量的高阶链和相应增益的光滑性。[存在增益版本](../ILeanSafeAutonomyCBF/Adaptive/RACBF.lean#L80)对两组增益作存在量化。两者均以扩展实数表示上确界，保留候选集为空或目标无界的情形。本库使用第 3 章的可微递推、统一相对阶和输入系数检查，增益正则性沿用该接口。这些是所证版本的明确假设，未尝试证明每项正则性均为最弱条件。
+
+令 $P(t,y,u,\nu)$ 为主链真实末行，$Q(t,R,\nu)$ 为辅助链真实末行。[RACBF-001](TheoremIndex.md#racbf-001) 要求在两处使用同一对控制。[RACBF-002](TheoremIndex.md#racbf-002) 从实际输入得到式 (6.30)，[RACBF-003](TheoremIndex.md#racbf-003) 在候选域紧时给出取到最大值的联合输入。[RACBF-004](TheoremIndex.md#racbf-004) 从定义证书得到增广余量的普通 HOCBF 证书。反向直接忽略辅助行会扩大输入域。
+
+### 书面展开与实际控制
+
+对自治输出 $c$ 和增益 $\gamma$，令 $q_0=c,\ q_{i+1}=L_f q_i+\gamma_i(q_i)$。库中按零起始下标把原式的低阶余项写成
+
+$$
+O_c=\sum_{i=0}^{m-2} L_f^{m-1-i}(\gamma_i\circ q_i).
+$$
+
+在[各低阶组合可逐项微分](../ILeanSafeAutonomyCBF/Adaptive/RACBF.lean#L125)时，[RACBF-005](TheoremIndex.md#racbf-005) 证明真实末行等于
+$L_f^m c+L_g L_f^{m-1}c\,u+O_c+\gamma_{m-1}(q_{m-1})$。
+分别代入两套系统，[RACBF-006](TheoremIndex.md#racbf-006) 给出两条书面展开不等式和实际执行集的等价关系。[二阶实例](../Examples/RACBFSecondOrder.lean#L261)逐项验证这一对应，见[反例轨迹的展开行取等](../Tests/Counterexamples/RACBFInitial.lean#L127)。
+
+**式 (6.30) 的两种用法**　定义检查上确界。定理中的“满足 (6.30)”按实际控制对满足括号内不等式并属于候选域处理。若只把上确界条件重复一遍，就不能推出当前反馈的实际行值非负。
+
+- 复用[反例 38](Assumptions.md#hocbf-unattained)中的闭非紧集合 $U=\{(u_1,u_2):u_1,u_2\ge0,\ u_1u_2\ge1\}$，取 $\dot x=-x-u_1,\ \dot r=\nu$，两个输出和增益均取恒等映射。则 $Q=\nu+r\ge0$，$P=-u_1-Q<0$。取 $u=(s,1/s),\ \nu=-r$ 并令 $s\downarrow0$，[上确界为零](../Tests/RACBFSelection.lean#L138)。Lean 验证了[定义 6.2 成立且执行集处处为空](../Tests/RACBFSelection.lean#L155)。此例复用编号 38，用于检验从定义到选择的推理，未提供违反安全性的可执行反馈。
+- 在[独立下游](../integration/Downstream/IntegralDemo/RACBF.lean#L114)中，两个标量积分器的物理控制不受限。提高 $u$ 可以严格提高主行值，虽然没有最大元，依然可以给出合格的实际输入。[另一个候选输入](../integration/Downstream/IntegralDemo/RACBF.lean#L125)违反主行。可行输入、最大值点和任意候选输入各自需要不同的证据。
+
+<a id="racbf-safety"></a>
+
+## 定理 6.4 · 从集合不变性到物理安全
+
+记 $D=\bigcap_{j=0}^{m-1}\{\phi_j\ge0\}$，其中 $\phi_0=r$，其余层由辅助 HOCBF 递推。库中的[加强初始集合](../ILeanSafeAutonomyCBF/Adaptive/RACBF.lean#L57)为
+
+$$
+K=\{(x,R)\in C:\ R\in D\}.
+$$
+
+原书第 88 页的初值说明只明确要求 $r(0)>0$。第 89 页的定理给出主链初值，证明中又使用辅助输出全程非负。关键在于“$r$ 是 HOCBF”是函数及其输入域的证书，不会把任意给定辅助初态变成合格初态。
+
+### 分步证明
+
+在给定闭段 $[a,d]$ 上，要求增广轨迹满足真实微分方程，两行使用相同的实际控制对，并在整个区间执行。对需要作非负比较的链，要求其增益在负半轴取非正值。此条件由[负侧符号接口](../ILeanSafeAutonomyCBF/Adaptive/RACBF.lean#L84)单独给出，不能从只在非负半轴定义的 Class K 条件读出。
+
+1. 对余量使用第 3 章的[逐层保持定理](../ILeanSafeAutonomyCBF/HOCBF/ForwardInvariance.lean#L63)。从 $y(a)\in C$ 和主行非负推出 $y(t)\in C$，从而 $b(x(t))\ge r(R(t))$。这一步用 [RACBF-008](TheoremIndex.md#racbf-008)，不要求辅助初值。
+2. 从同一增广解提取辅助分量，保留反馈中对物理轨迹的依赖。若 $R(a)\in D$，由式 (6.27) 和 [RACBF-009](TheoremIndex.md#racbf-009) 保持辅助交集，特别有 $r(R(t))\ge0$。
+3. [RACBF-010](TheoremIndex.md#racbf-010) 合并两条链，[RACBF-007](TheoremIndex.md#racbf-007) 读出各自零阶不等式，[RACBF-012](TheoremIndex.md#racbf-012) 在给出物理投影满足式 (2.11) 的同时证明 $0\le r(R(t))\le b(x(t))$。
+4. 若有独立证据保证 $r(R(t))\ge0$，[RACBF-011](TheoremIndex.md#racbf-011) 可直接与第一步合用。无需证明辅助高阶交集保持。这解释了为什么完整辅助初值是一般充分修正，不能宣称对任意控制器都必要。
+
+### 全时量词
+
+| 给定条件 | 结论 | 证据 |
+| --- | --- | --- |
+| 对所有从 $C$ 出发的全时解，沿解执行两行，主链增益扩展合格 | 原文式 (6.29) 的主链交集前向不变 | [RACBF-013](TheoremIndex.md#racbf-013) |
+| 对所有从 $K$ 出发的全时解，沿解执行两行，两组增益扩展合格 | 双链交集前向不变 | [RACBF-014](TheoremIndex.md#racbf-014) |
+| 给定反馈在所有时刻、所有状态执行两行，两组增益扩展合格 | 从双链初值出发保持 $K$ | [RACBF-015](TheoremIndex.md#racbf-015) |
+| 给定从 $K$ 出发、实际选择合格的全时解，两组增益扩展合格 | 所有后续时刻均有 $b(x(t))\ge0$ | [RACBF-016](TheoremIndex.md#racbf-016) |
+
+保持定理直接假设相应时间范围上的解，因此无须靠反馈正则性推导存在性。要声称某个初态有可执行的全时轨迹，还须单独给出全时解或前向完备性。反例已同时核查这两点，且控制器满足原书的 Lipschitz 要求。
+
+<a id="racbf-125"></a>
+
+## 反例 125 · 主链安全时物理输出仍会变负
+
+[反例登记](Assumptions.md#racbf-125)与[Lean 汇总命题](../Tests/Counterexamples/RACBFInitial.lean#L137)核查的是没有将 $r(t)\ge0$ 单列为全程假设，也没有要求辅助链完整初值的读法。取 $x$ 表示物理位置、$v=\dot x$，辅助状态为 $(r,q)$。令
+
+$$
+\dot x=v,\quad \dot v=-2v-x+u,\quad u\in[-1,1],\qquad
+\dot r=q,\quad \dot q=\nu,\quad \nu\in\mathbb R.
+$$
+
+物理输出为 $b=x$，两链均为二阶，增益全部取恒等映射。[完整证书](../Examples/RACBFSecondOrder.lean#L257)在整个主链交集上成立。令 $Q=\nu+2q+r$。直接计算有
+
+$$
+\phi_1=q+r,\qquad \psi_0=x-r,\qquad \psi_1=v-q+x-r,
+\qquad P=u-Q.
+$$
+
+从而[实际联合约束](../Examples/RACBFSecondOrder.lean#L280)为 $-1\le u\le1$ 且 $0\le Q\le u$。在任意状态，选择 $u=1,\ \nu=-2q-r$ 都能[达到上确界 1](../Examples/RACBFSecondOrder.lean#L332)。本例实际反馈为 $u=0,\ \nu=-2q-r$，使 $Q=P=0$，[在所有状态执行合格](../Examples/RACBFSecondOrder.lean#L250)。因此失效与无解、上确界不取到或任意选择错误输入无关。
+
+### 同一控制器，三组初值
+
+| 初态 $(x,v)$ 与 $(r,q)$ | 主链 | 辅助一级与物理输出 |
+| --- | --- | --- |
+| $(1,-3)$ 与 $(1,-3)$ | $\psi_0=\psi_1=0$ | $\phi_1(0)=-2$。复用反例 118 的辅助解 $x(t)=r(t)=(1-2t)e^{-t}$，[恰在半秒后为负](../Tests/Counterexamples/RACBFInitial.lean#L94)。 |
+| $(2,-3)$ 与 $(1,-3)$ | $\psi_0=(1+t)e^{-t}>0,\ \psi_1=e^{-t}>0$ | $\phi_1(0)=-2$。[严格内点加强版](../Tests/Counterexamples/RACBFInitial.lean#L172)中 $x(t)=(2-t)e^{-t}$，故 $x(3)=-e^{-3}<0$。 |
+| $(2,-2)$ 与 $(1,-1)$ | $\psi_0=e^{-t}>0,\ \psi_1=0$ | $\phi_1(0)=0$。[双链正例](../Tests/Counterexamples/RACBFInitial.lean#L217)给出 $0<r(t)=e^{-t}<x(t)=2e^{-t}$。 |
+
+反馈是全局 Lipschitz 的线性映射，[所有初值均有全时解](../Tests/Counterexamples/RACBFInitial.lean#L60)。首例沿解的[时间控制信号](../Tests/Counterexamples/RACBFInitial.lean#L99)为 $(0,(5-2t)e^{-t})$，在非负时间轴上有 Lipschitz 常数 7。对首例，[反例 118](Assumptions.md#pacbf-118)提供了辅助分量的失效机制，新增部分把它嵌入满足定义 6.2 的真实增广系统，并且验证了式 (6.29) 的交集对该反馈确实前向不变。
+
+**何时也是必要条件**　限定为上述系统、反馈和对角初值 $(x(0),v(0))=(r(0),q(0))=(a,c)$，[精确判据](../Tests/Counterexamples/RACBFInitial.lean#L192)为
+
+$$
+\text{从该初态出发的每条全时解均满足 }x(t)\ge0\quad(t\ge0)
+\quad\Longleftrightarrow\quad a\ge0\ \land\ a+c\ge0 .
+$$
+
+充分性使用定理 6.4 条件版。必要性来自显式解 $x(t)=(a+(a+c)t)e^{-t}$。若 $a<0$，初始时刻就失效。若 $a\ge0$ 但 $a+c<0$，括号内的线性项最终为负。这个等价式只针对上述初态族，不作为一般 RACBF 额外公理。
+
+**对原文的判断**　若把第 87 页“要求 $r(t)\ge0$”读作全程已知的独立前提，则主链结论已经足够推出物理安全，反例不满足这一前提。若要按原证明从辅助 HOCBF 证书推出该前提，第 88 页的 $r(0)>0$ 加上第 89 页的主链初值并不够。此时应补充辅助高阶初值及实际执行条件。这个缺口不否定式 (6.29) 本身的前向不变性。
+
+<a id="racbf-adapt"></a>
+
+## 备注 6.4 · 物理控制究竟能放宽多少
+
+**同一决策的两行之和**　 令 $H(u)=P(t,y,u,0)+Q(t,R,0)$。这里以零为代入值，无需声称零是合法辅助输入。由增广系统的分块形式，[RACBF-017](TheoremIndex.md#racbf-017) 对未加入增益的漂移迭代证明
+
+$$
+L_F^j(b-r)(x,R)=L_f^j b(x)-L_{f_0}^j r(R),\qquad 0\le j\le m .
+$$
+
+再用相对阶和两条递推链的末层系数条件，[RACBF-018](TheoremIndex.md#racbf-018) 得到主行中辅助输入的系数是辅助行系数的相反数。[RACBF-019](TheoremIndex.md#racbf-019) 于是给出
+
+$$
+P(t,y,u,\nu)+Q(t,R,\nu)=H(u).
+$$
+
+这一步没有将非线性增益分配到差的两项上，也没有要求两组增益相同。
+
+| 控制域 | 精确结论 |
+| --- | --- |
+| 辅助输入有任意原始限制 $V$ | [RACBF-020](TheoremIndex.md#racbf-020) 给出 $(u,\nu)$ 联合可行恰当且仅当 $u\in U,\ \nu\in V$，且 $0\le Q(t,R,\nu)\le H(u)$。若 $H(u)\ge0$，还需检验这个区间可达。 |
+| 原书的自由辅助输入 | 由辅助相对阶，末层输入线性映射非零。[RACBF-021](TheoremIndex.md#racbf-021) 可令 $Q=0$。[RACBF-022](TheoremIndex.md#racbf-022) 因而证明 $\exists\nu$ 配对可行等价于 $u\in U$ 且 $H(u)\ge0$。 |
+| 辅助输入自由且物理域紧 | [RACBF-023](TheoremIndex.md#racbf-023) 先将 $Q$ 固定为零，再在紧物理域上取最大值。联合候选域即使无界，仍可在主链交集上实取式 (6.30) 的最大值。[二阶实例](../Tests/RACBFSelection.lean#L172)直接调用该结论。 |
+
+**固定增益和可变增益的对照**　反例 125 的[物理可行集](../Examples/RACBFSecondOrder.lean#L291)恰为 $[0,1]$，而物理输入盒为 $[-1,1]$。自由调整 $\nu$ 仍无法接受任何负物理输入。[该点的候选域不紧](../Examples/RACBFSecondOrder.lean#L302)，不妨碍最大值实取。
+
+再看一阶积分器 $\dot x=u,\ \dot r=\nu$，固定主增益为恒等映射，辅助增益为 $r\mapsto k r$，$k>0$。[对每个正增益的定义证书](../Tests/RACBFSelection.lean#L97)与[投影判据](../Tests/RACBFSelection.lean#L110)给出
+
+$$
+u+x+(k-1)r\ge0 .
+$$
+
+在同一初态 $x=2,r=1$，普通 CBF 要求 $u\ge-2$。[三组增益检验](../Tests/RACBFSelection.lean#L121)分别得到
+
+| 辅助斜率 $k$ | 物理输入条件 | 相对普通 CBF |
+| --- | --- | --- |
+| $2$ | $u\ge-3$ | 扩大 |
+| $1$ | $u\ge-2$ | 相同 |
+| $1/2$ | $u\ge-3/2$ | 缩小 |
+
+允许两组增益独立选择时，这三种结果都能出现。若规定两组增益必须完全相同，本表只有中间一行对应这种取法。备注所述的输入耦合确实存在，但不能仅凭耦合断言物理可行集必然扩大，更不能直接推出时变输入界或噪声下所有后续时刻均可行。
+
+**独立下游**　[使用指南](LibraryUsage.md#racbf)中的项目只导入总入口，重新构造[一阶证书](../integration/Downstream/IntegralDemo/RACBF.lean#L100)。从 $(2,1)$ 出发，反馈 $(t+3-x,t+2-r)$ 沿[实际解](../integration/Downstream/IntegralDemo/RACBF.lean#L145) $(t+2,t+1)$ 恒取 $(1,1)$。下游分别验证了[双链不变性](../integration/Downstream/IntegralDemo/RACBF.lean#L161)、[闭段物理投影](../integration/Downstream/IntegralDemo/RACBF.lean#L166)和[全时安全](../integration/Downstream/IntegralDemo/RACBF.lean#L176)。
+
 <a id="update"></a>
 
 ## 维护与复验
 
-按[入库流程](TheoremAdmission.md#chapter-membership)登记主库编号与来源。前两批各新增 16 条公开结论，第 6.2.2 节新增 29 条，第 6.2.3 节新增 20 条，第 6 章累计 81 条。[定理 6.3 的下游调用](LibraryUsage.md#pacbf-qp)同时检查任意有限步和保持段端点。定理 6.2 的[下游项目](../integration/Downstream/IntegralDemo/PACBFStrict.lean#L23)直接验证真实轨迹、等价式的两个方向及指数估计，历史中的 `v0.6.0-dev` 仅标识开发批次。Lake 版本仍为 `0.5.0`，正式标签不含本章。按[本地验证](../README.md#本地验证)和[使用说明](LibraryUsage.md#pacbf)复验。
+按[入库流程](TheoremAdmission.md#chapter-membership)登记主库编号与来源。前两批各新增 16 条公开结论，第 6.2.2 节新增 29 条，第 6.2.3 节新增 20 条，第 6.3 节新增 23 条，第 6 章累计 104 条。[定理 6.3 的下游调用](LibraryUsage.md#pacbf-qp)同时检查任意有限步和保持段端点。定理 6.2 的[下游项目](../integration/Downstream/IntegralDemo/PACBFStrict.lean#L23)直接验证真实轨迹、等价式的两个方向及指数估计，历史中的 `v0.6.0-dev` 仅标识开发批次。Lake 版本仍为 `0.5.0`，正式标签不含本章。按[本地验证](../README.md#本地验证)和[使用说明](LibraryUsage.md#pacbf)复验。

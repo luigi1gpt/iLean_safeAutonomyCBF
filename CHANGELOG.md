@@ -2,8 +2,10 @@
 
 ## 未发布
 
+- [第 6.3 节](docs/Chapter6Coverage.md#racbf-definition) 新增 3 个专题模块、23 条公开结论。形式化定义 6.2 及式 (6.24)–(6.30)，证明[主链前向不变性与物理安全条件版](docs/Chapter6Coverage.md#racbf-safety)。
+- 登记[反例 125](docs/Assumptions.md#racbf-125)及严格内点加强版，复用反例 38 核查上确界。证明[备注 6.4 的输入消元判据](docs/Chapter6Coverage.md#racbf-adapt)，完成[独立下游验证](docs/LibraryUsage.md#racbf)。路线 10 完成 5/7。开发版累计 170 个专题模块、987 条公开定理与引理、125 个编号反例及 41 个下游模块，项目版本保持 `0.5.0`。
 - [第 6.2.3 节 ACC 与式 (6.23)](docs/Chapter6Coverage.md#acc-force) 新增 4 个专题模块、20 条公开结论。核对归一化、制动系数变化与整段输入界，登记[反例 124](docs/Assumptions.md#pacbf-124)。复用反例 121，给出[有限时间恢复的积分判据与过零时限](docs/Chapter6Coverage.md#acc-recovery)。
-- 证明[双扰动下的冻结可行判据](docs/Chapter6Coverage.md#acc-robust)及[选定反馈的 300 步安全执行](docs/Chapter6Coverage.md#acc-policy)。新增[独立下游验证](docs/LibraryUsage.md#pacbf-acc)。[路线 10](docs/BookMap.md#step-10)细分为 7 项，已完成 4 项。开发版累计 167 个专题模块、964 条公开定理与引理、124 个编号反例及 40 个下游模块，项目版本保持 `0.5.0`。
+- 证明[双扰动下的冻结可行判据](docs/Chapter6Coverage.md#acc-robust)及[选定反馈的 300 步安全执行](docs/Chapter6Coverage.md#acc-policy)。新增[独立下游验证](docs/LibraryUsage.md#pacbf-acc)。[路线 10](docs/BookMap.md#step-10)细分为 7 项，已完成 4 项。第 6.2.3 节完成时累计 167 个专题模块、964 条公开定理与引理、124 个编号反例及 40 个下游模块，项目版本保持 `0.5.0`。
 - [第 6.2.2 节](docs/Chapter6Coverage.md#objective63) 新增 4 个专题模块、29 条公开结论。形式化式 (6.16)–(6.22)，给出代价补偿、逐点可行判据、[定理 6.3 的有限步条件版](docs/Chapter6Coverage.md#theorem63)与保持段安全条件。
 - 登记[反例 122](docs/Assumptions.md#pacbf-122)和[反例 123](docs/Assumptions.md#pacbf-123)，分别核验提前激活和目标调小后的采样可行性。新增[下游积分器调用](docs/LibraryUsage.md#pacbf-qp)。第 6.2.2 节完成时累计 163 个专题模块、944 条公开定理与引理、123 个编号反例及 39 个下游模块，项目版本保持 `0.5.0`。
 

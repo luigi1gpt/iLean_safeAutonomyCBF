@@ -2,7 +2,7 @@
 
 [查看当前进度](../README.md#形式化路线) · [按原书逐项验收](BookMap.md) · [数学假设与反例](Assumptions.md)　本文的七个阶段按数学依赖划分。路线表按原书编号列出研究任务，每项注明所属的架构阶段。
 
-**[第 6 章开发版](Chapter6Coverage.md)**　主库共 [167 个专题模块](#modules)、255 条项目内直接依赖、[964 条公开定理与引理](TheoremIndex.md)。[反例清单](Assumptions.md#pacbf-118)共 124 项。另列 17 个规划模块。第 6 章以 `v0.5.0` 为稳定基线，已覆盖[带权比较、选权、PACBF、逐步可行性与 ACC 鲁棒安全](#pacbf)。
+**[第 6 章开发版](Chapter6Coverage.md)**　主库共 [170 个专题模块](#modules)、259 条项目内直接依赖、[987 条公开定理与引理](TheoremIndex.md)。[反例清单](Assumptions.md#pacbf-118)共 125 项。另列 16 个规划模块。第 6 章以 `v0.5.0` 为稳定基线，已覆盖[带权比较、选权、PACBF、逐步可行性与 ACC 鲁棒安全](#pacbf)，并新增 [RACBF 双链安全与输入消元](#racbf)。
 
 **[v0.5.0 正式版](Release.md#v0-5-0) · [第 5 章最终复审](Chapter5Remediation.md#final-review)**　保持 `9a9d00c` 的 Lean 模块和导入关系。[章节归属](TheoremAdmission.md#chapter-membership)独立于索引来源和章节回链。该版主库共 [154 个专题模块](#migration)、234 条项目内直接依赖、[883 条公开定理与引理](TheoremIndex.md)。[反例清单](Assumptions.md#table-117)共 117 项。[实验数据的条件推论](#experiment-evidence)单列在测试层。[采样评分](#score-evidence)区分试验、逐点求解与保持段执行。[制动损失](#braking-loss)比较等长回放的位移和加速度投入。[双盘约束](#opposed-rows)给出分别可行与联合不可行的精确条件。[平移迁移](#translated-replay)区分初筛、增广决策与最优回放。[两轮反馈](#feedback-rounds)划分批次停止与部署域保证。发布时另列 20 个规划模块。[Learning.ReplayChoice](#replay-choice) 复用完整窗口和常输入解唯一性。[Learning.RegularDepth](#regular-depth) 比较单步与完整判定。[Learning.StoppingRate](#stopping-rate) 给出失败率换算与停止保证。[Learning.AugmentedHold](#augmented-hold) 给出增广最优保持的递归可行性与采样间安全证书。[首次激活评分](#score-derivative)区分网格上的索引稳定与连续事件的横截条件。[算法 1](#search-priority)区分回放诊断、停止优先级与回退复验。[逐层正则性](#power-regularity)给出幂增益的光滑条件及沿解的导数判据。[全局解与重启](#global-restarts)区分域内存在、沿解保持和逐时计划。[连续分类](#continuous-labels)给出接受域的闭性要求与精确分数的构造。[多行计划](#joint-restarts)连接物理约束、经典 OCP 与固定时域重启。
 
@@ -954,7 +954,7 @@ iLean_safeAutonomyCBF/
 │  │  ├─ {Barrier, Invariant, Forward, Existence, Family, RowBridge, Recursive, FiniteHorizon, CertifiedHold, Candidate, CandidateDomain}
 │  │  └─ {HighOrder, HighOrderControl, Endpoint, Comparison, LowerBound}
 │  ├─ SampledData/{Schedule, BrakingLoss, StoppingMargin, TrackingError, Coverage, IntervalSafety, PrefixIntegral}
-│  ├─ Adaptive/{WeightedChain, PACBF, WeightSelection, ConstantChain, Strict, Objective, Tracking, TimedForce, Recovery, RobustGap, RACBF}
+│  ├─ Adaptive/{WeightedChain, PACBF, WeightSelection, ConstantChain, Strict, Objective, Tracking, TimedForce, Recovery, RobustGap, RACBF, Relaxation, RelaxationInput}
 │  ├─ Robust/Bounds
 │  ├─ EventDriven/{Trigger, Coverage, Safety}
 │  ├─ OptimalControl/{Problem, Conjunction, CBF, Feasibility, QuadraticBounds, HighOrder, Reference}
@@ -1294,9 +1294,13 @@ iLean_safeAutonomyCBF/
 
 [第 6.2.3 节](Chapter6Coverage.md#acc-force) 把与车辆无关的部分留在主库。[TimedForce](../ILeanSafeAutonomyCBF/Adaptive/TimedForce.lean) 把物理力嵌入时变输入盒。[Recovery](../ILeanSafeAutonomyCBF/Adaptive/Recovery.lean) 只依赖 Mathlib。[RobustGap](../ILeanSafeAutonomyCBF/Adaptive/RobustGap.lean) 通过带权比较处理两个扰动通道。[DisturbedHold](../ILeanSafeAutonomyCBF/Synthesis/DisturbedHold.lean) 接入冻结程序，并把选定策略、每段存在性、所有解的安全性和后继可行性分开。带阻力的[车辆模型](../Examples/PACBFVehicle.lean)、[微分方程解](../Examples/PACBFNoiseFlow.lean)和[反馈策略](../Examples/PACBFPolicy.lean)只在案例层组合。下游从[总入口验证另一套动力学](../integration/Downstream/IntegralDemo/AdaptiveCruise.lean)。
 
+<a id="racbf"></a>
+
+[第 6.3 节](Chapter6Coverage.md#racbf-definition) 沿用独立的增广动力学和两条 HOCBF 链。[RACBF](../ILeanSafeAutonomyCBF/Adaptive/RACBF.lean) 定义余量、辅助输出、两类初始集合及共用同一控制对的执行条件。[Relaxation](../ILeanSafeAutonomyCBF/Adaptive/Relaxation.lean) 负责定理 6.4 的闭段保持、前向不变性和物理投影。[RelaxationInput](../ILeanSafeAutonomyCBF/Adaptive/RelaxationInput.lean) 负责备注 6.4 的输入消元与最大值实取。后两者分别依赖 RACBF。具体二阶系统留在[案例层](../Examples/RACBFSecondOrder.lean)。主链交集与双链交集的差别由[反例 125](Assumptions.md#racbf-125)和[独立下游](../integration/Downstream/IntegralDemo/RACBF.lean)复核。
+
 ### 导入规则
 
-- [总入口](../ILeanSafeAutonomyCBF.lean)通过 `public import` 直接导入 79 个专题模块，传递覆盖全部 167 个专题模块。使用 `import ILeanSafeAutonomyCBF` 即可访问全部公开声明。直接导入的模块为 `Adaptive.ConstantChain`、`Adaptive.Recovery`、`Adaptive.Strict`、`Adaptive.TimedForce`、`CBF.ForwardInvariance`、`CBF.Restricted`、`CBF.Violation`、`CLF.ExponentialStability`、`Constraints.JointFeasibility`、`Constraints.OpposedRows`、`Constraints.ScalarBounds`、`Constraints.SymmetricBox`、`Dynamics.GlobalExistence`、`Dynamics.RelativeDegree`、`Feasibility.CandidateDomain`、`Feasibility.Comparison`、`Feasibility.FiniteHorizon`、`Feasibility.LowerBound`、`Feasibility.Positive`、`Feasibility.RowBridge`、`Feasibility.SecondOrder`、`HOCBF.AlongSolution`、`HOCBF.AuxiliaryBoundedness`、`HOCBF.DirectChannels`、`HOCBF.DirectCoefficient`、`HOCBF.ForwardInvariance`、`HOCBF.HOBF`、`HOCBF.InitialGains`、`HOCBF.IntegralSafety`、`HOCBF.Interval`、`HOCBF.OutputSafety`、`HOCBF.Strict`、`Invariance.Intersection`、`Invariance.Nagumo`、`Invariance.SafeExistence`、`Learning.AugmentedHold`、`Learning.AugmentedMargin`、`Learning.ClosedRegion`、`Learning.ContinuousLabels`、`Learning.FeedbackGuarantee`、`Learning.Generalization`、`Learning.GlobalRestarts`、`Learning.PowerChain`、`Learning.PowerSmooth`、`Learning.Replay`、`Learning.ReplayDiagnosis`、`Learning.RegularDepth`、`Learning.RowDerivative`、`Learning.ScoreDerivative`、`Learning.ScoreEvidence`、`Learning.SearchPriority`、`Learning.StoppingRate`、`Learning.TransverseEvent`、`Learning.TranslatedReplay`、`OptimalControl.CostShift`、`OptimalControl.Feasibility`、`OptimalControl.PiecewiseClassical`、`OptimalControl.PiecewiseCost`、`OptimalControl.SquaredEffort`、`Optimization.RelaxedInterval`、`Optimization.ScalarInterval`、`SampledData.BrakingLoss`、`SampledData.StoppingMargin`、`SampledData.TrackingError`、`Synthesis.AdaptiveFeasibility`、`Synthesis.CBFQP`、`Synthesis.DirectResidual`、`Synthesis.DisturbedHold`、`Synthesis.FeasibilityQP`、`Synthesis.FeedbackTracking`、`Synthesis.HeldCBF`、`Synthesis.HeldEndpoint`、`Synthesis.HeldFeasibility`、`Synthesis.HeldProjection`、`Synthesis.HeldSafety`、`Synthesis.HighOrderFeasibility`、`Synthesis.HOCBFMargin`、`Synthesis.HOCBFQP` 和 `Synthesis.HOCBFQPGeometry`。
+- [总入口](../ILeanSafeAutonomyCBF.lean)通过 `public import` 直接导入 81 个专题模块，传递覆盖全部 170 个专题模块。使用 `import ILeanSafeAutonomyCBF` 即可访问全部公开声明。直接导入的模块为 `Adaptive.ConstantChain`、`Adaptive.Recovery`、`Adaptive.Relaxation`、`Adaptive.RelaxationInput`、`Adaptive.Strict`、`Adaptive.TimedForce`、`CBF.ForwardInvariance`、`CBF.Restricted`、`CBF.Violation`、`CLF.ExponentialStability`、`Constraints.JointFeasibility`、`Constraints.OpposedRows`、`Constraints.ScalarBounds`、`Constraints.SymmetricBox`、`Dynamics.GlobalExistence`、`Dynamics.RelativeDegree`、`Feasibility.CandidateDomain`、`Feasibility.Comparison`、`Feasibility.FiniteHorizon`、`Feasibility.LowerBound`、`Feasibility.Positive`、`Feasibility.RowBridge`、`Feasibility.SecondOrder`、`HOCBF.AlongSolution`、`HOCBF.AuxiliaryBoundedness`、`HOCBF.DirectChannels`、`HOCBF.DirectCoefficient`、`HOCBF.ForwardInvariance`、`HOCBF.HOBF`、`HOCBF.InitialGains`、`HOCBF.IntegralSafety`、`HOCBF.Interval`、`HOCBF.OutputSafety`、`HOCBF.Strict`、`Invariance.Intersection`、`Invariance.Nagumo`、`Invariance.SafeExistence`、`Learning.AugmentedHold`、`Learning.AugmentedMargin`、`Learning.ClosedRegion`、`Learning.ContinuousLabels`、`Learning.FeedbackGuarantee`、`Learning.Generalization`、`Learning.GlobalRestarts`、`Learning.PowerChain`、`Learning.PowerSmooth`、`Learning.Replay`、`Learning.ReplayDiagnosis`、`Learning.RegularDepth`、`Learning.RowDerivative`、`Learning.ScoreDerivative`、`Learning.ScoreEvidence`、`Learning.SearchPriority`、`Learning.StoppingRate`、`Learning.TransverseEvent`、`Learning.TranslatedReplay`、`OptimalControl.CostShift`、`OptimalControl.Feasibility`、`OptimalControl.PiecewiseClassical`、`OptimalControl.PiecewiseCost`、`OptimalControl.SquaredEffort`、`Optimization.RelaxedInterval`、`Optimization.ScalarInterval`、`SampledData.BrakingLoss`、`SampledData.StoppingMargin`、`SampledData.TrackingError`、`Synthesis.AdaptiveFeasibility`、`Synthesis.CBFQP`、`Synthesis.DirectResidual`、`Synthesis.DisturbedHold`、`Synthesis.FeasibilityQP`、`Synthesis.FeedbackTracking`、`Synthesis.HeldCBF`、`Synthesis.HeldEndpoint`、`Synthesis.HeldFeasibility`、`Synthesis.HeldProjection`、`Synthesis.HeldSafety`、`Synthesis.HighOrderFeasibility`、`Synthesis.HOCBFMargin`、`Synthesis.HOCBFQP` 和 `Synthesis.HOCBFQPGeometry`。
 - [第 5.2.6 节](#composite)可单独导入 `ILeanSafeAutonomyCBF.Learning.Horizon`。该模块公开导入 `Dynamics.ConstantInput` 和 `Learning.FeedbackReplay`，总入口依次经 `Learning.RegularDepth` 和 `Learning.ReplayChoice` 公开导入该模块，继续导出反馈回放。域外泛化仍由 `Learning.Generalization` 独立导出。
 - [第 4.1 节](#penalty)可按用途独立导入。`Feasibility.Zero` 汇合 `Extrema` 与 `Penalty`，`Feasibility.SecondOrder` 经它导出定理和推论。`Feasibility.Positive` 只依赖 `Feasibility.Penalty`，两条罚权分支都无需引入 QP。只需约束几何时使用 `Constraints.BoxSupport`，通过 `Synthesis.HOCBFMargin` 可将其用于 `Synthesis.HOCBFQP` 中的实际主行。
 - [第 4.2.1 节](#first-order)有两条几何分支。`Constraints.ConflictFree` 经 `Feasibility.Invariant` 接入实际 CBF 行。`Constraints.SymmetricBox` 直接从总入口导出。只需给定闭环解上的一阶结论时导入 `Feasibility.Invariant`，在它之上分别导入 `Feasibility.Candidate` 或 `Feasibility.Recursive`。需要连接第 2 章逐点问题或式 (4.17) 时再导入 `Synthesis.FeasibilityQP`。 [变号点的可行性保持](Chapter4Coverage.md#lower-bound)可单独导入 `Feasibility.LowerBound`，无需依赖 QP。 若要检查哪些采样点还需验证下一次求解，导入 `Feasibility.FiniteHorizon` 即可。它将 `SampledData.Schedule` 的时钟和 `Feasibility.Recursive` 的允许转移结合起来。
@@ -1824,7 +1828,7 @@ python -B scripts/test_evidence.py -v
 
 ## 附录　逐文件依赖清单
 
-下表按拓扑顺序列出 **184 个模块和 285 条直接依赖**，不计 Mathlib、总入口、脚本、案例和测试。路径省略库前缀和 `.lean`。每个依赖项均在使用方之前列出。“仅 Mathlib”表示没有项目内直接依赖。
+下表按拓扑顺序列出 **186 个模块和 287 条直接依赖**，不计 Mathlib、总入口、脚本、案例和测试。路径省略库前缀和 `.lean`。每个依赖项均在使用方之前列出。“仅 Mathlib”表示没有项目内直接依赖。
 
 | 范围 | 专题模块 | 项目内直接依赖 |
 |---|---:|---:|
@@ -1868,8 +1872,9 @@ python -B scripts/test_evidence.py -v
 | 第 6.2.1 节（严格保持、最小罚权与高阶常数选权） | 3 | 5 |
 | 第 6.2.2 节（目标、辅助跟踪、冻结程序与递归可行性） | 4 | 8 |
 | 第 6.2.3 节（时变力、有限恢复、鲁棒行与指定策略递归） | 4 | 4 |
-| **当前已实现** | **167** | **255** |
-| 规划中（第 3 组的 `CBF/Reciprocal`以及第 5–7 组） | 17 | 30 |
+| 第 6.3 节（松弛自适应证书、双链安全与输入消元） | 3 | 4 |
+| **当前已实现** | **170** | **259** |
+| 规划中（第 3 组的 `CBF/Reciprocal`以及第 5–7 组） | 16 | 28 |
 
 清单已检查模块重名、悬空引用、拓扑顺序、顶层目录环路与阶段倒置。另核对高阶不变性不依赖一阶定理 2.1 或 QP，第 8 章的 OCBF 不依赖第 4–7 章的专门定理。这些检查针对设计清单，未编译规划中的模块。
 
@@ -2065,7 +2070,9 @@ python -B scripts/test_evidence.py -v
 | `Adaptive/Recovery` | 已实现恢复积分判据与有限过零时限 | 仅 Mathlib |
 | `Adaptive/RobustGap` | 已实现双扰动的一阶收紧、共同决策及闭段安全 | `Adaptive/WeightedChain` |
 | `Synthesis/DisturbedHold` | 已实现鲁棒冻结程序消元、策略递归与路径提取 | `Adaptive/RobustGap`、`Synthesis/AdaptiveQP` |
-| `Adaptive/RACBF` | 分别保持余量和下界非负 | `Dynamics/Augmentation`、`HOCBF/ForwardInvariance` |
+| `Adaptive/RACBF` | 已实现松弛变量、双链、联合选择与展开式核查 | `Dynamics/Augmentation`、`HOCBF/ForwardInvariance` |
+| `Adaptive/Relaxation` | 已实现主链及双链前向不变性、闭段安全与物理投影 | `Adaptive/RACBF` |
+| `Adaptive/RelaxationInput` | 已实现辅助控制消元、投影判据及非紧域实取的充分条件 | `Adaptive/RACBF` |
 | `Robust/Bounds` | 误差集合与按输入符号给出的保守仿射界 | `Constraints/Affine` |
 | `EventDriven/Trigger` | 模型误差、导数界、重置和触发时刻 | `SampledData/Schedule`、`Robust/Bounds` |
 | `EventDriven/Coverage` | 排除有限时间聚积或处理永久保持 | `EventDriven/Trigger` |
