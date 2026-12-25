@@ -2,6 +2,10 @@
 
 ## 未发布
 
+- [第 6.3.1 节](docs/Chapter6Coverage.md#program631) 新增 5 个专题模块、30 条公开结论。形式化式 (6.31)–(6.33)，核查 [CLF 退化与稳定增益](docs/Chapter6Coverage.md#tracking631)，证明[逐点可行与最优解判据](docs/Chapter6Coverage.md#geometry631)及[最优保持的有限步条件版](docs/Chapter6Coverage.md#recursion631)。
+- 登记[反例 126](docs/Assumptions.md#racbf-126)。同一初态存在成本可积的全程可行轨迹，但逐点最优前缀无法延续。核查[备注 6.5 的参考值](docs/Chapter6Coverage.md#target631)和[备注 6.6 的噪声预留量](docs/Chapter6Coverage.md#noise631)。[新下游实例](docs/LibraryUsage.md#racbf-qp)分别证明逐点与时域最优。
+- 路线 10 将原来的最后一项按书目拆成理论比较与 ACC 案例，进度为 6/8。开发版累计 175 个专题模块、1017 条公开定理与引理、126 个编号反例及 42 个下游模块。项目版本保持 `0.5.0`。
+
 - [第 6.3 节](docs/Chapter6Coverage.md#racbf-definition) 新增 3 个专题模块、23 条公开结论。形式化定义 6.2 及式 (6.24)–(6.30)，证明[主链前向不变性与物理安全条件版](docs/Chapter6Coverage.md#racbf-safety)。
 - 登记[反例 125](docs/Assumptions.md#racbf-125)及严格内点加强版，复用反例 38 核查上确界。证明[备注 6.4 的输入消元判据](docs/Chapter6Coverage.md#racbf-adapt)，完成[独立下游验证](docs/LibraryUsage.md#racbf)。路线 10 完成 5/7。开发版累计 170 个专题模块、987 条公开定理与引理、125 个编号反例及 41 个下游模块，项目版本保持 `0.5.0`。
 - [第 6.2.3 节 ACC 与式 (6.23)](docs/Chapter6Coverage.md#acc-force) 新增 4 个专题模块、20 条公开结论。核对归一化、制动系数变化与整段输入界，登记[反例 124](docs/Assumptions.md#pacbf-124)。复用反例 121，给出[有限时间恢复的积分判据与过零时限](docs/Chapter6Coverage.md#acc-recovery)。

@@ -4,7 +4,7 @@
 
 每条主库公开具名定理或引理都有独立编号。按下表选择要证明的结论，也可用 Ctrl+F 搜索中文、英文、编号或 Lean 名称。条目中的完整声明名链接到源码对应行，复制名称即可在 Lean 中查询。
 
-**第 6 章开发版 · [定义 6.1–6.2 和定理 6.1–6.4 的条件版](Chapter6Coverage.md)**　全库 987 条公开定理与引理。查阅 [PACBF 证书](#pacbf-001)、[严格保持与选权](#pacbf-017)、[目标归一化](#pacbf-033)、[辅助行与跟踪](#pacbf-042)、[逐点可行判据](#pacbf-050)、[递归可行性](#pacbf-059)、[保持段安全](#pacbf-061)、[时变力界](#pacbf-062)与[RACBF](#racbf-001)。
+**第 6 章开发版 · [定义 6.1–6.2 和定理 6.1–6.4 的条件版](Chapter6Coverage.md)**　全库 1017 条公开定理与引理。查阅 [PACBF 证书](#pacbf-001)、[严格保持与选权](#pacbf-017)、[目标归一化](#pacbf-033)、[辅助行与跟踪](#pacbf-042)、[逐点可行判据](#pacbf-050)、[递归可行性](#pacbf-059)、[保持段安全](#pacbf-061)、[时变力界](#pacbf-062)、[RACBF](#racbf-001)及[第 6.3.1 节的优化问题](#racbf-032)。
 
 **[v0.5.0 正式版](Release.md#v0-5-0) · [第 5 章](Chapter5Coverage.md)**　该版共 883 条公开定理与引理。相对 `v0.4.0` 新增 304 条。[最终复审修订](Chapter5Remediation.md#final-review)补充了适用条件，保留 `9a9d00c` 的 Lean 声明及编号历史。P3-02 澄清[给定试验的评分](#learn-038)，新增[首次下标](#learn-261)、[合法前缀](#learn-263)、[离线验收](#learn-265)及[固定罚权比较](#learn-269)。P2-10 新增[制动时机与位移损失](#sd-046)、[严格落后的判据](#sd-050)和[损失上界](#sd-052)。P2-09 新增[单行最大值](#con-036)、[联合最大最小值](#con-037)、[冲突区间](#con-041)与[制动界判据](#con-043)。P2-08 新增[学习行判据](#learn-245)、[最优窗口](#learn-253)、[选解相容](#learn-255)与[反馈批次](#learn-260)。P2-07 新增[两轮首停](#learn-232)、[样本保证](#learn-237)、[有限覆盖](#learn-240)及[稠密推广](#learn-242)。P2-06 新增[物理行编码](#ocp-035)、[剩余时长](#feas-124)、[分段速度匹配](#feas-128)及[共同重启](#feas-131)。P2-05 新增[特征闭包判据](#learn-226)、[全域闭性](#learn-227)、[相对闭性](#learn-228)及[正则分类的必要条件](#learn-231)。P2-04 新增[域内解存在性](#feas-120)、[实际重启](#learn-218)与[闭段拼接](#learn-219)。P2-03 新增[幂增益光滑性](#learn-205)、[递推阶数](#learn-206)和[实际导数解释](#learn-216)。P2-02 新增[回放诊断](#learn-179)、[回退门槛](#learn-186)和[算法 1 严格运行](#learn-193)。P2-01 新增[网格评分](#learn-172)、[横截事件导数](#learn-175)和[精确方向最优化的条件](#learn-169)。P1-04 新增[已执行窗口的安全证书](#learn-159)与[多步执行的存在性](#learn-163)。P1-03 新增[两种失败率的精确界](#learn-145)、[停止保证](#learn-149)和[模型存在条件](#learn-153)。P1-02 新增[单步判定充要条件](#learn-135)、[失效条件](#learn-136)和[负记录判据](#learn-138)。第 5 章 P1-01 新增[选解规则与回放证据](#learn-117)、[记录唯一性](#learn-121)、[存在性](#learn-126)及[正负判据](#learn-128)。另有[复合障碍](#learn-106)、[完整保持窗口](#learn-108)、[学习行保留](#learn-110)、[静止陷阱与进展条件](#learn-113)。另见[增广可行性](#learn-074)、[反馈训练](#learn-082)、[实际求解标签](#learn-092)、[泛化与迁移](#learn-097)。前序工作包括[状态标签](#learn-042)、[定义 5.2](#learn-054)、[式 (5.21)](#learn-062)及[定理 5.1 条件版](#learn-067)。第 5.1 节对应 LEARN-001–041。可从[首次激活](#learn-012)、[分类结果转移](#learn-019)、[有限搜索](#learn-034)和[返回轨迹安全](#learn-041)查起。
 
@@ -26,6 +26,9 @@
 | 目标更小或存在扰动时需要核验什么？ | [固定状态换目标](#pacbf-051) · [激活比较](#pacbf-058) · [最坏余量](#pacbf-053) · [反例 123](Assumptions.md#pacbf-123) |
 | 定理 6.4 可以保证什么？ | [联合执行](#racbf-001) · [原交集](#racbf-013) · [双链保持](#racbf-014) · [物理安全](#racbf-016) · [反例 125](Assumptions.md#racbf-125) |
 | 如何消去松弛变量的辅助控制？ | [输入系数](#racbf-018) · [精确区间](#racbf-020) · [物理投影](#racbf-022) · [最优值实取](#racbf-023) |
+| RACBF-QP 在当前点有解吗？ | [真实误差导数](#racbf-026) · [CLF 退化](#racbf-028) · [投影](#racbf-035) · [QP 判据](#racbf-040) · [实取](#racbf-042) · [唯一性](#racbf-043) |
+| 逐点最优可以延续多久？ | [保持段安全](#racbf-046) · [有限步保证](#racbf-047) · [反例 126](Assumptions.md#racbf-126) |
+| 如何给扰动预留安全距离？ | [观测误差](#racbf-048) · [逐层损失](#racbf-052) · [物理安全](#racbf-053) |
 | 采样评分能否证明最优求解或真实执行？ | [原始判据](#learn-038) · [反例 116](Assumptions.md#score-116) · [执行见证](#learn-263) · [改变罚权](#learn-266) |
 | 表 5.1 的准确率能否预测优化优势？表 5.3 如何换算失败数？ | [反例 117](Assumptions.md#table-117) · [统一深度的调用界](#learn-140) · [统计口径与条件界](Chapter5Coverage.md#failure-counts)。表值推论在测试层。 |
 | 两种控制都通过 60 步判定，进展差多少？ | [反例 115](Assumptions.md#cap-115) · [位移损失](#sd-046) · [保持巡航](#sd-049) · [加速度能量](#sd-051) |
@@ -14096,6 +14099,426 @@ import ILeanSafeAutonomyCBF
 | 数学结论 | 存在联合可行的最大化控制对，可同时让辅助末行取零。 |
 | Lean 声明 | [`SafeAutonomyCBF.RACBF.IsRACBFWith.exists_isMaxOn_free`](../ILeanSafeAutonomyCBF/Adaptive/RelaxationInput.lean#L123) |
 | 适用限制 | 无需联合候选域紧，结论仍只对当前状态成立。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="racbf-024"></a>
+
+### RACBF-024 · 一阶松弛输出的跟踪误差
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | First-order relaxation error |
+| 来源 | [第 6 章 · 式 (6.31)–(6.32) 与跟踪](Chapter6Coverage.md#tracking631) |
+| 数学假设 | 一个正规形坐标，阶数为一。 |
+| 数学结论 | 误差等于辅助输出减参考值。 |
+| Lean 声明 | [`SafeAutonomyCBF.RACBF.error_one`](../ILeanSafeAutonomyCBF/Adaptive/RelaxationTracking.lean#L36) |
+| 适用限制 | 跟踪目标与安全下界是两个量。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="racbf-025"></a>
+
+### RACBF-025 · 高阶期望反馈和误差展开
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Moving target expansion |
+| 来源 | [第 6 章 · 式 (6.31)–(6.32) 与跟踪](Chapter6Coverage.md#tracking631) |
+| 数学假设 | 阶数 m=n+1，n 为正。 |
+| 数学结论 | 误差是末坐标与 n 个加权低阶坐标的和，首坐标先减参考值。 |
+| Lean 声明 | [`SafeAutonomyCBF.RACBF.error_eq`](../ILeanSafeAutonomyCBF/Adaptive/RelaxationTracking.lean#L40) |
+| 适用限制 | 代数式对任意增益成立，稳定性另需条件。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="racbf-026"></a>
+
+### RACBF-026 · 移动目标下的误差导数
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Derivative of the moving error |
+| 来源 | [第 6 章 · 式 (6.31)–(6.32) 与跟踪](Chapter6Coverage.md#tracking631) |
+| 数学假设 | 当前点满足正规形坐标导数条件。 |
+| 数学结论 | 误差沿解的导数表达式为辅助输入加各增益与后继坐标乘积之和。 |
+| Lean 声明 | [`SafeAutonomyCBF.RACBF.NormalAt.derivative`](../ILeanSafeAutonomyCBF/Adaptive/RelaxationTracking.lean#L60) |
+| 适用限制 | 输入采用正规形坐标，变换前的代价须另作核查。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="racbf-027"></a>
+
+### RACBF-027 · 辅助 CLF 行的准确残差
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Exact auxiliary CLF residual |
+| 来源 | [第 6 章 · 式 (6.31)–(6.32) 与跟踪](Chapter6Coverage.md#tracking631) |
+| 数学假设 | 辅助动力学满足正规形条件，CLF 取误差平方。 |
+| 数学结论 | 式 (6.32) 左侧等于两倍误差乘误差导数，再加衰减率乘误差平方。 |
+| Lean 声明 | [`SafeAutonomyCBF.RACBF.NormalAt.residual`](../ILeanSafeAutonomyCBF/Adaptive/RelaxationTracking.lean#L80) |
+| 适用限制 | 含移动目标导数，不能把时变期望状态当作常量。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="racbf-028"></a>
+
+### RACBF-028 · 平方跟踪函数的输入退化判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Vanishing input row of the squared error |
+| 来源 | [第 6 章 · 式 (6.31)–(6.32) 与跟踪](Chapter6Coverage.md#tracking631) |
+| 数学假设 | 正规形条件在当前点成立。 |
+| 数学结论 | CLF 的输入系数为零当且仅当误差为零。 |
+| Lean 声明 | [`SafeAutonomyCBF.RACBF.NormalAt.degenerate_iff`](../ILeanSafeAutonomyCBF/Adaptive/RelaxationTracking.lean#L89) |
+| 适用限制 | 在误差零集上不能据此断言相对阶为一。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="racbf-029"></a>
+
+### RACBF-029 · 松弛趋零时跟踪误差趋零
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Vanishing slack and tracking error |
+| 来源 | [第 6 章 · 式 (6.31)–(6.32) 与跟踪](Chapter6Coverage.md#tracking631) |
+| 数学假设 | 实际辅助解在半轴满足正衰减率的松弛微分不等式，松弛趋零。 |
+| 数学结论 | 跟踪误差趋于零。 |
+| Lean 声明 | [`SafeAutonomyCBF.RACBF.error_tendsto`](../ILeanSafeAutonomyCBF/Adaptive/RelaxationTracking.lean#L104) |
+| 适用限制 | 高阶时还需稳定的低阶动态才能推出位置跟踪。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="racbf-030"></a>
+
+### RACBF-030 · 稳定一阶滤波下的位置跟踪
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Position tracking through a stable filter |
+| 来源 | [第 6 章 · 式 (6.31)–(6.32) 与跟踪](Chapter6Coverage.md#tracking631) |
+| 数学假设 | 位置偏差满足正增益一阶方程，外部驱动趋零。 |
+| 数学结论 | 位置收敛到给定常数。 |
+| Lean 声明 | [`SafeAutonomyCBF.RACBF.filter_tendsto`](../ILeanSafeAutonomyCBF/Adaptive/RelaxationTracking.lean#L113) |
+| 适用限制 | 仅用于给定解，无解存在性结论。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="racbf-031"></a>
+
+### RACBF-031 · 正速率级联的收敛
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Convergence of a stable cascade |
+| 来源 | [第 6 章 · 式 (6.31)–(6.32) 与跟踪](Chapter6Coverage.md#tracking631) |
+| 数学假设 | 有限条一阶滤波方程具有正速率，末端信号趋零。 |
+| 数学结论 | 级联首端的信号趋零。 |
+| Lean 声明 | [`SafeAutonomyCBF.RACBF.cascade_tendsto`](../ILeanSafeAutonomyCBF/Adaptive/RelaxationTracking.lean#L131) |
+| 适用限制 | 需要验证因子分解，各多项式系数为正并不足够。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="racbf-032"></a>
+
+### RACBF-032 · 逐点程序的硬约束判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Point feasibility via the two hard rows |
+| 来源 | [第 6 章 · 式 (6.33) 与执行条件](Chapter6Coverage.md#program631) |
+| 数学假设 | 两条屏障行共用同一决策，CLF 松弛无上界。 |
+| 数学结论 | 逐点可行等价于存在同时满足屏障和当前输入盒的控制对。 |
+| Lean 声明 | [`SafeAutonomyCBF.RACBF.Design.feasible_iff`](../ILeanSafeAutonomyCBF/Synthesis/RelaxationQP.lean#L78) |
+| 适用限制 | 不包括对松弛量另设硬上界的模型。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="racbf-033"></a>
+
+### RACBF-033 · 改变跟踪目标的逐点等价性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Retargeting at a fixed state |
+| 来源 | [第 6 章 · 式 (6.33) 与执行条件](Chapter6Coverage.md#program631) |
+| 数学假设 | 只替换误差函数，保留当前时间、状态和全部硬约束。 |
+| 数学结论 | 替换前后逐点可行性等价。 |
+| Lean 声明 | [`SafeAutonomyCBF.RACBF.Design.retarget_iff`](../ILeanSafeAutonomyCBF/Synthesis/RelaxationQP.lean#L86) |
+| 适用限制 | 不保证最优控制相同，也不比较不同后继状态。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="racbf-034"></a>
+
+### RACBF-034 · 固定物理控制的可扩充判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Extending a fixed physical command |
+| 来源 | [第 6 章 · 式 (6.33) 与执行条件](Chapter6Coverage.md#program631) |
+| 数学假设 | 定义 6.2 证书有效，辅助控制自由。 |
+| 数学结论 | 给定物理控制可配辅助控制及松弛，当且仅当它满足静态域、当前盒和合并行。 |
+| Lean 声明 | [`SafeAutonomyCBF.RACBF.Design.command_iff`](../ILeanSafeAutonomyCBF/Synthesis/RelaxationQP.lean#L92) |
+| 适用限制 | 辅助控制受限时还须检验辅助残差的可达区间。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="racbf-035"></a>
+
+### RACBF-035 · 时变输入界下的可行性充要条件
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Feasibility projected onto the moving box |
+| 来源 | [第 6 章 · 式 (6.33) 与执行条件](Chapter6Coverage.md#program631) |
+| 数学假设 | 定义 6.2 证书有效，辅助控制为任意实数。 |
+| 数学结论 | 逐点可行等价于静态域与当前盒的交中有一个物理控制使两行之和非负。 |
+| Lean 声明 | [`SafeAutonomyCBF.RACBF.Design.projected_iff`](../ILeanSafeAutonomyCBF/Synthesis/RelaxationQP.lean#L103) |
+| 适用限制 | 只对给定时间和状态成立。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="racbf-036"></a>
+
+### RACBF-036 · 有限时域可行过程的安全投影
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Safety of a feasible horizon process |
+| 来源 | [第 6 章 · 式 (6.33) 与执行条件](Chapter6Coverage.md#program631) |
+| 数学假设 | 真实增广解满足全部执行行，两链初值齐全，证书与增益负侧符号成立。 |
+| 数学结论 | 整个闭段上物理输出不低于辅助输出，二者均非负。 |
+| Lean 声明 | [`SafeAutonomyCBF.RACBF.Design.FeasibleOn.safe_on`](../ILeanSafeAutonomyCBF/Synthesis/RelaxationQP.lean#L113) |
+| 适用限制 | 不要求过程最优，也不推导全局解存在性。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="racbf-037"></a>
+
+### RACBF-037 · 联合决策的维数
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Dimension of the joint decision |
+| 来源 | [第 6 章 · QP 表示、实取与唯一性](Chapter6Coverage.md#geometry631) |
+| 数学假设 | 物理输入空间为有限维实向量空间。 |
+| 数学结论 | 两个实标量使决策维数从 q 变为 q+2。 |
+| Lean 声明 | [`SafeAutonomyCBF.RACBF.decision_finrank`](../ILeanSafeAutonomyCBF/Synthesis/RelaxationGeometry.lean#L28) |
+| 适用限制 | 不度量计算导数和求解所需时间。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="racbf-038"></a>
+
+### RACBF-038 · 真实执行行的仿射表示
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Affine representation of the frozen constraints |
+| 来源 | [第 6 章 · QP 表示、实取与唯一性](Chapter6Coverage.md#geometry631) |
+| 数学假设 | 固定时间和状态，以顶层输入系数写出两条屏障行。 |
+| 数学结论 | 逐点程序等于静态输入域、两条屏障行、双边盒和一条松弛行的统一程序。 |
+| Lean 声明 | [`SafeAutonomyCBF.RACBF.Design.point_eq`](../ILeanSafeAutonomyCBF/Synthesis/RelaxationGeometry.lean#L55) |
+| 适用限制 | 静态域的额外限制仍需保留。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="racbf-039"></a>
+
+### RACBF-039 · 完整目标二次性的充要条件
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Quadraticity of the frozen cost |
+| 来源 | [第 6 章 · QP 表示、实取与唯一性](Chapter6Coverage.md#geometry631) |
+| 数学假设 | 两个附加项均为标量平方罚项。 |
+| 数学结论 | 完整代价为至多二次的目标当且仅当物理代价具有该形式。 |
+| Lean 声明 | [`SafeAutonomyCBF.RACBF.Design.quadratic_iff`](../ILeanSafeAutonomyCBF/Synthesis/RelaxationGeometry.lean#L89) |
+| 适用限制 | 严格递增的标量函数可以产生非二次的物理代价。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="racbf-040"></a>
+
+### RACBF-040 · 有限行二次规划判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Finite-row quadratic program criterion |
+| 来源 | [第 6 章 · QP 表示、实取与唯一性](Chapter6Coverage.md#geometry631) |
+| 数学假设 | 输入空间有限维，盒坐标有限，静态输入均无限制。 |
+| 数学结论 | 给定行类型下程序是 QP 当且仅当物理目标是二次目标。 |
+| Lean 声明 | [`SafeAutonomyCBF.RACBF.Design.isQP_iff`](../ILeanSafeAutonomyCBF/Synthesis/RelaxationGeometry.lean#L103) |
+| 适用限制 | 该表示本身不保证凸性或可行性。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="racbf-041"></a>
+
+### RACBF-041 · 标量辅助控制下的硬域紧性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Compactness of the hard domain |
+| 来源 | [第 6 章 · QP 表示、实取与唯一性](Chapter6Coverage.md#geometry631) |
+| 数学假设 | 证书有效，物理静态域与当前盒的交紧，辅助控制为标量。 |
+| 数学结论 | 联合硬可行域紧。 |
+| Lean 声明 | [`SafeAutonomyCBF.RACBF.Design.compact_hard`](../ILeanSafeAutonomyCBF/Synthesis/RelaxationGeometry.lean#L113) |
+| 适用限制 | 利用非零辅助行的标量可逆性，未要求松弛坐标有界。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="racbf-042"></a>
+
+### RACBF-042 · 可行性与最优值实取等价
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Attainment on every feasible slice |
+| 来源 | [第 6 章 · QP 表示、实取与唯一性](Chapter6Coverage.md#geometry631) |
+| 数学假设 | 证书有效，当前物理域紧，物理代价连续。 |
+| 数学结论 | 存在逐点最优解当且仅当逐点可行。 |
+| Lean 声明 | [`SafeAutonomyCBF.RACBF.Design.optimum_iff`](../ILeanSafeAutonomyCBF/Synthesis/RelaxationGeometry.lean#L149) |
+| 适用限制 | 不推出反馈正则性或积分问题存在最优解。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="racbf-043"></a>
+
+### RACBF-043 · 联合决策的唯一最优解
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Unique optimal joint decision |
+| 来源 | [第 6 章 · QP 表示、实取与唯一性](Chapter6Coverage.md#geometry631) |
+| 数学假设 | 在实取条件外，物理代价在静态域严格凸，辅助域凸，程序可行。 |
+| 数学结论 | 正罚权保证物理输入、辅助输入与松弛组成的最优三元组唯一。 |
+| Lean 声明 | [`SafeAutonomyCBF.RACBF.Design.unique_optimum`](../ILeanSafeAutonomyCBF/Synthesis/RelaxationGeometry.lean#L183) |
+| 适用限制 | 没有关于未来可行性的推论。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="racbf-044"></a>
+
+### RACBF-044 · 由逐行变化率得到采样裕量
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Lipschitz margins over a hold |
+| 来源 | [第 6 章 · 采样保持与递归可行性](Chapter6Coverage.md#recursion631) |
+| 数学假设 | 各硬行沿实际保持解在闭段上 Lipschitz，初始余量覆盖常数乘段长。 |
+| 数学结论 | 每一行都满足单侧损失预算。 |
+| Lean 声明 | [`SafeAutonomyCBF.RACBF.Design.buffered_of_lipschitz`](../ILeanSafeAutonomyCBF/Synthesis/RelaxationFeasibility.lean#L46) |
+| 适用限制 | 余量增加时对称的 Lipschitz 界可能过强。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="racbf-045"></a>
+
+### RACBF-045 · 保持段上的全部硬约束
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Preservation of held hard rows |
+| 来源 | [第 6 章 · 采样保持与递归可行性](Chapter6Coverage.md#recursion631) |
+| 数学假设 | 采样时控制对满足硬约束，各行单侧损失不超过初始余量。 |
+| 数学结论 | 同一控制对在整段内满足硬约束，包括时变输入盒。 |
+| Lean 声明 | [`SafeAutonomyCBF.RACBF.Design.hard_on`](../ILeanSafeAutonomyCBF/Synthesis/RelaxationFeasibility.lean#L58) |
+| 适用限制 | 不要求原松弛量整段可用。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="racbf-046"></a>
+
+### RACBF-046 · 保持段安全与后继可行
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Safe hold and a feasible successor |
+| 来源 | [第 6 章 · 采样保持与递归可行性](Chapter6Coverage.md#recursion631) |
+| 数学假设 | 真实保持解从双链初始集合出发，证书、负侧条件及逐行预算成立。 |
+| 数学结论 | 整段保持双链和旧控制对的硬约束，终点允许重新选择松弛。 |
+| Lean 声明 | [`SafeAutonomyCBF.RACBF.Design.held_successor`](../ILeanSafeAutonomyCBF/Synthesis/RelaxationFeasibility.lean#L71) |
+| 适用限制 | 须独立保证保持解存在。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="racbf-047"></a>
+
+### RACBF-047 · 最优采样控制的有限步递归
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Finite recursion for all optimal holds |
+| 来源 | [第 6 章 · 采样保持与递归可行性](Chapter6Coverage.md#recursion631) |
+| 数学假设 | 首点可行且双链初值齐全，物理域紧、代价连续，初态合格，每个最优保持有解，所有解满足损失预算且段末进入下一指定状态域。 |
+| 数学结论 | 任意指定有限步内，全部最优分支均能继续执行，采样间安全且末点可行。 |
+| Lean 声明 | [`SafeAutonomyCBF.RACBF.Design.recursive_of_buffered`](../ILeanSafeAutonomyCBF/Synthesis/RelaxationFeasibility.lean#L102) |
+| 适用限制 | 不包含无限时间覆盖或任意采样长度的保证。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="racbf-048"></a>
+
+### RACBF-048 · 输出观测误差的精确裕量
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Exact reserve for output error |
+| 来源 | [第 6 章 · 备注 6.6 与扰动预算](Chapter6Coverage.md#noise631) |
+| 数学假设 | 误差绝对值不超过非负常数，报告值不低于预留量。 |
+| 数学结论 | 对所有此类读数保证真值非负当且仅当预留量覆盖误差上界。 |
+| Lean 声明 | [`SafeAutonomyCBF.RACBF.output_reserve_iff`](../ILeanSafeAutonomyCBF/Adaptive/RelaxationNoise.lean#L27) |
+| 适用限制 | 误差以输出单位计，不能直接替代动力学扰动界。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="racbf-049"></a>
+
+### RACBF-049 · 线性增益的逐层扰动预算
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Disturbance budgets for linear gains |
+| 来源 | [第 6 章 · 备注 6.6 与扰动预算](Chapter6Coverage.md#noise631) |
+| 数学假设 | 各增益为非负斜率线性映射，末级预算为零，本级斜率乘预算覆盖本级损失与下一层预算之和。 |
+| 数学结论 | 逐层比较所需的增益条件成立。 |
+| Lean 声明 | [`SafeAutonomyCBF.RACBF.covers_linear`](../ILeanSafeAutonomyCBF/Adaptive/RelaxationNoise.lean#L58) |
+| 适用限制 | 这是充分分配规则，未声称一般必要性。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="racbf-050"></a>
+
+### RACBF-050 · 辅助系统保持正预留量
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Preserving a shifted auxiliary floor |
+| 来源 | [第 6 章 · 备注 6.6 与扰动预算](Chapter6Coverage.md#noise631) |
+| 数学假设 | 以辅助输出减预留量为障碍，辅助初值、增益和实际执行行合格，噪声只进入物理通道。 |
+| 数学结论 | 整段内辅助输出至少等于预留量。 |
+| Lean 声明 | [`SafeAutonomyCBF.RACBF.reserve_on`](../ILeanSafeAutonomyCBF/Adaptive/RelaxationNoise.lean#L69) |
+| 适用限制 | 需重新计算辅助链和允许输入。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="racbf-051"></a>
+
+### RACBF-051 · 物理扰动对层导数的影响
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Rate error from physical sensitivity |
+| 来源 | [第 6 章 · 备注 6.6 与扰动预算](Chapter6Coverage.md#noise631) |
+| 数学假设 | 物理方向导数算子范数和扰动范数分别有上界。 |
+| 数学结论 | 扰动造成的层导数损失受两上界乘积控制。 |
+| Lean 声明 | [`SafeAutonomyCBF.RACBF.rateError_bound`](../ILeanSafeAutonomyCBF/Adaptive/RelaxationNoise.lean#L100) |
+| 适用限制 | 界须沿实际轨迹有效。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="racbf-052"></a>
+
+### RACBF-052 · 含扰动主链的逐层下界
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Lower bounds for disturbed levels |
+| 来源 | [第 6 章 · 备注 6.6 与扰动预算](Chapter6Coverage.md#noise631) |
+| 数学假设 | 满足受扰动力学、主链初值、各层方向导数损失界、预算覆盖和标称末行非负。 |
+| 数学结论 | 每一层在闭段上不低于该层预算的负值。 |
+| Lean 声明 | [`SafeAutonomyCBF.RACBF.levels_on`](../ILeanSafeAutonomyCBF/Adaptive/RelaxationNoise.lean#L129) |
+| 适用限制 | 并未保持标称主链集合的全部非负条件。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="racbf-053"></a>
+
+### RACBF-053 · 预留量下的物理安全
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Physical safety with a reserve |
+| 来源 | [第 6 章 · 备注 6.6 与扰动预算](Chapter6Coverage.md#noise631) |
+| 数学假设 | 逐层下界定理的条件成立，辅助输出下界覆盖第零层预算。 |
+| 数学结论 | 实际物理输出在闭段非负。 |
+| Lean 声明 | [`SafeAutonomyCBF.RACBF.physical_of_reserve`](../ILeanSafeAutonomyCBF/Adaptive/RelaxationNoise.lean#L170) |
+| 适用限制 | 仍须证明实际联合控制存在并执行两条对应约束。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
 <a id="maintenance"></a>

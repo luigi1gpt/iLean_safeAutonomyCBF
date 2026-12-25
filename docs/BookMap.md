@@ -279,8 +279,9 @@
 - [x] 第 6.2.2 节、定理 6.3。形式化[式 (6.16)–(6.22)](Chapter6Coverage.md#objective63)，证明[逐点可行判据](../ILeanSafeAutonomyCBF/Synthesis/AdaptiveQP.lean#L55)、[有限步递归](../ILeanSafeAutonomyCBF/Synthesis/AdaptiveFeasibility.lean#L50)及[端点可行性](../ILeanSafeAutonomyCBF/Synthesis/AdaptiveFeasibility.lean#L84)。核验[反例 122](Assumptions.md#pacbf-122)、[备注 6.3 与反例 123](Chapter6Coverage.md#remark63)和[独立下游调用](LibraryUsage.md#pacbf-qp)。
 - [x] 第 6.2.3 节、ACC 与式 (6.23)（书页 83–87，PDF 第 99–103 页）。证明[整段力界](Chapter6Coverage.md#acc-force)、[恢复判据](Chapter6Coverage.md#acc-recovery)、[双扰动下的可行判据](Chapter6Coverage.md#acc-robust)和[指定反馈的递归可行性](../Examples/PACBFPolicy.lean#L95)。核查[300 步物理路径](../Tests/PACBFACC.lean#L34)与[采样间安全](Chapter6Coverage.md#acc-policy)。复用[反例 121](Assumptions.md#pacbf-121)，登记[反例 124](Assumptions.md#pacbf-124)。[独立下游](LibraryUsage.md#pacbf-acc)已检验。原书图 6.1–6.5 作为仿真证据单列。
 - [x] 第 6.3 节，定义 6.2、定理 6.4 和备注 6.4（书页 87–89，PDF 第 103–105 页）。形式化[式 (6.24)–(6.30)](Chapter6Coverage.md#racbf-definition)。证明[主链交集不变性](../ILeanSafeAutonomyCBF/Adaptive/Relaxation.lean#L91)，补齐辅助链初值后证明[物理安全](Chapter6Coverage.md#racbf-safety)。验证[反例 125](Assumptions.md#racbf-125)及[严格内点版本](../Tests/Counterexamples/RACBFInitial.lean#L172)，复用反例 38 核查[上确界不实取](../Tests/RACBFSelection.lean#L155)。证明[辅助输入消元](Chapter6Coverage.md#racbf-adapt)并完成[独立下游调用](LibraryUsage.md#racbf)。
-- [ ] 第 6.3.1 节，优化问题。
-- [ ] 第 6.3.2 节，案例比较。
+- [x] 第 6.3.1 节，RACBF 优化（书页 89–90，PDF 第 105–106 页）。核验[跟踪误差与退化](Chapter6Coverage.md#tracking631)，形式化[式 (6.33)](../ILeanSafeAutonomyCBF/Synthesis/RelaxationQP.lean#L71)，证明[逐点可行充要条件](../ILeanSafeAutonomyCBF/Synthesis/RelaxationQP.lean#L103)、[最优解实取](Chapter6Coverage.md#geometry631)和[有限步条件版](../ILeanSafeAutonomyCBF/Synthesis/RelaxationFeasibility.lean#L102)。登记[反例 126](Assumptions.md#racbf-126)，核查[参考值选择](Chapter6Coverage.md#target631)、[扰动预算](Chapter6Coverage.md#noise631)与[下游复用](LibraryUsage.md#racbf-qp)。
+- [ ] 第 6.3.2 节，PACBF 与 RACBF 的理论比较。
+- [ ] 第 6.3.3 节，使用 RACBF 的 ACC 案例。
 
 <a id="step-11"></a>
 
