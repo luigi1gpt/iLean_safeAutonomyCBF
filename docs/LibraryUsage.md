@@ -10,7 +10,7 @@
 
 ## 目前可以使用哪些成果
 
-**开发版**　[第 6 章](Chapter6Coverage.md)已完成定义 6.1 与定理 6.1、[定理 6.2](#pacbf-strict)、[定理 6.3 的条件版](#pacbf-qp)及[第 6.2.3 节 ACC 案例](#pacbf-acc)。第 6.3 节已完成 [RACBF 定义 6.2 与定理 6.4 的条件版](#racbf)、[第 6.3.1 节的 RACBF 优化](#racbf-qp)和[第 6.3.2 节的比较](#adaptive-comparison)。开发版共 180 个专题模块、1047 条公开定理与引理、127 个编号反例及 43 个独立下游模块。
+**开发版**　[第 6 章](Chapter6Coverage.md)已完成定义 6.1 与定理 6.1、[定理 6.2](#pacbf-strict)、[定理 6.3 的条件版](#pacbf-qp)及[第 6.2.3 节 ACC 案例](#pacbf-acc)。第 6.3 节已完成 [RACBF 定义 6.2 与定理 6.4 的条件版](#racbf)、[第 6.3.1 节的 RACBF 优化](#racbf-qp)、[第 6.3.2 节的比较](#adaptive-comparison)和[第 6.3.3 节的巡航控制](#racbf-acc)。开发版共 182 个专题模块、1057 条公开定理与引理、128 个编号反例及 44 个独立下游模块。
 
 `v0.5.0` 收录了[第 5 章的 4/4 项](Chapter5Coverage.md#composite)及审查整改 [P1-01](Chapter5Remediation.md#p1-01)、[P1-02](Chapter5Remediation.md#p1-02)、[P1-03](Chapter5Remediation.md#p1-03)、[P1-04](Chapter5Remediation.md#p1-04)、[P2-01](Chapter5Remediation.md#p2-01)、[P2-02](Chapter5Remediation.md#p2-02)、[P2-03](Chapter5Remediation.md#p2-03)、[P2-04](Chapter5Remediation.md#p2-04)、[P2-05](Chapter5Remediation.md#p2-05)、[P2-06](Chapter5Remediation.md#p2-06)、[P2-07](Chapter5Remediation.md#p2-07)、[P2-08](Chapter5Remediation.md#p2-08)、[P2-09](Chapter5Remediation.md#p2-09)、[P2-10](Chapter5Remediation.md#p2-10)、[P3-01](Chapter5Remediation.md#p3-01)、[P3-02](Chapter5Remediation.md#p3-02) 和 [P3-03](Chapter5Remediation.md#p3-03)。[发布版总入口](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/blob/v0.5.0/ILeanSafeAutonomyCBF.lean)直接导入 73 个模块，覆盖 [154 个专题模块](Architecture.md#modules)和 [883 条公开定理与引理](TheoremIndex.md)。[编号反例](Assumptions.md)共 117 项。
 
@@ -2899,6 +2899,32 @@ lake build Tests.Counterexamples.AdaptiveComparison Tests.AdaptiveComparison
 lake build Tests.AdaptiveTrajectory Tests.AdaptiveSimulation Tests.AdaptiveHybrid
 lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.AdaptiveComparison
 lake -d integration/Downstream --no-cache env leanchecker --verbose IntegralDemo.AdaptiveComparison
+```
+
+<a id="racbf-acc"></a>
+
+### 第 6.3.3 节 · 判定二阶车辆间距约束
+
+在以本地开发版为依赖的工程中，只导入主库即可使用 `SafeAutonomyCBF.RACBF.Gap`。这里 $b=4$ 米是超出最小安全车距的余量，$s=0$，$(r,q)=(3,0)$，预留 1 米，两个噪声半径均取零。下列命题的参数 $a$ 是扣除阻力后的净加速度。
+
+```lean
+import ILeanSafeAutonomyCBF
+import Mathlib.Tactic.NormNum
+
+open SafeAutonomyCBF.RACBF.Gap
+
+example (a : ℝ) :
+    (∃ ν, 0 ≤ aux (1/10) 1 1 3 0 ν ∧ 0 ≤ main (1/10) 1 0 0 4 0 3 0 a ν) ↔
+      a ≤ 3/10 := by
+  rw [exists_iff, matched]
+  norm_num
+```
+
+[独立工程](../integration/Downstream/IntegralDemo/RelaxationGap.lean#L18)还验证临界加速度 $0.30$ 对有界辅助输入也可行，而 $0.35$ 对自由辅助输入都不可行。[受扰轨迹调用](../integration/Downstream/IntegralDemo/RelaxationGap.lean#L34)取 $b(t)=4+t$，在最坏角点用 `safe_on` 提取两层距离下界。迁移到自己的控制器时，先用 `box_iff` 和真实力界判定当前可行性，再分别提供初值与实际导数、每个保持段的控制有效性和后继可行性。更多调用见[车辆程序](../Examples/RACBFProjection.lean#L43)及[最优反馈条件](Chapter6Coverage.md#optimal633)。
+
+```sh
+lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.RelaxationGap
+lake -d integration/Downstream --no-cache env leanchecker --verbose IntegralDemo.RelaxationGap
 ```
 
 <a id="downstream-examples"></a>

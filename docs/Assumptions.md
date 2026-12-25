@@ -1,6 +1,6 @@
 # 数学假设与反例清单
 
-[PACBF](Chapter6Coverage.md) · [118 辅助罚权高阶初值](#pacbf-118) · [零权与切换](Chapter6Coverage.md#weights) · [上确界与实际控制](Chapter6Coverage.md#selection) · [119 有限触零](#pacbf-119) · [120 全时比值无界](#pacbf-120) · [121 主链初值与恢复](#pacbf-121) · [122 激活与后继](#pacbf-122) · [123 目标敏感性](#pacbf-123) · [124 保持制动力越界](#pacbf-124) · [125 RACBF 辅助链初值](#racbf-125) · [126 逐点最优与时域可行](#racbf-126) · [127 罚权预算与投影次序](#adaptive-127)
+[PACBF](Chapter6Coverage.md) · [118 辅助罚权高阶初值](#pacbf-118) · [零权与切换](Chapter6Coverage.md#weights) · [上确界与实际控制](Chapter6Coverage.md#selection) · [119 有限触零](#pacbf-119) · [120 全时比值无界](#pacbf-120) · [121 主链初值与恢复](#pacbf-121) · [122 激活与后继](#pacbf-122) · [123 目标敏感性](#pacbf-123) · [124 保持制动力越界](#pacbf-124) · [125 RACBF 辅助链初值](#racbf-125) · [126 逐点最优与时域可行](#racbf-126) · [127 罚权预算与投影次序](#adaptive-127) · [128 安全与联合可行](#racbf-128)
 
 [双圆盘机器人](Chapter5Coverage.md#composite) · [97 有限窗口](#horizon-97) · [98 相对阶](#tangent-98) · [99 投影](#projection-99) · [100 局部陷阱](#stationary-100) · [101 学习行](#conservative-101) · [102 选解与记录](#choice-102) · [103 规则障碍与单步误收](#depth-103) · [104 首停与全批失败](#rate-104) · [105 增广最优保持](#hold-105) · [106 首触评分跳跃](#score-106) · [107 零估计与停止优先级](#priority-107) · [108 合法幂次与非光滑层](#power-108) · [114 双盘冲突](#pair-114) · [115 六秒行程损失](#cap-115) · [116 评分与最优回放](#score-116) · [117 准确率与优化表现](#table-117)
 
@@ -4050,6 +4050,31 @@ $$
 [全参数定理](../Tests/Counterexamples/AdaptiveComparison.lean#L151)核验了全部 $M\ge0$ 的三种情形。临界值 1 来自本例的初态、增益和物理盒，不是普适常数。[反例主声明](../Tests/Counterexamples/AdaptiveComparison.lean#L164)还给出两个方向的集合差见证。[非零时段检验](../Tests/Counterexamples/AdaptiveComparison.lean#L192)取 $x(t)=2-3t,\ u=-3,\ p=3$。在 $[0,1/3]$ 上实际导数正确，$x(t)\ge1$，PACBF 行和输入盒全段合格，RACBF 在起点便拒绝该命令。
 
 **结论边界**　对于原书自由罚权的取法，本例支持 PACBF 投影更大。只有另加有限上界，才可能反驳推广到不同权限的包含断言。比较特定输入集合不决定最优策略能否延续，见[共同输入盒下的四步检验](Chapter6Coverage.md#recursion632)。
+
+<a id="racbf-128"></a>
+
+## 反例 128 · 安全物理过程不能单独保证 RACBF-QP 可行
+
+**检验对象**　[第 6.3.3 节](Chapter6Coverage.md#acc633)末段，书页 94，PDF 第 110 页。从一条安全物理轨迹能否直接推出每步联合 QP 都有解？本例使用图 6.10 的车辆参数及 $c_d=0.23$，另取初态。项目检验针对一般推论，不判断图中某一条仿真曲线是否真实发生。
+
+**车辆与轨迹**　设 $v(0)=18.89,\ z(0)=39,\ b(0)=29,\ s(0)=-5$。令 $u(t)=-825$ N，速度与加速度扰动均为零。车辆质量 1650 kg，阻力沿用原模型。[物理解存在](../Examples/RACBFPhysical.lean#L40)，恒力在整个时域合法。先用保持段速度界排除触零，再由正阻力得 $\dot v\le-0.5$。对任意此解，[连续时间估计](../Examples/RACBFPhysical.lean#L53)给出
+
+$$
+0<v(t)\le18.89-0.5t,\qquad
+b(t)\ge29-5t+t^2/4=4+(t-10)^2/4,\quad 0\le t\le30.
+$$
+
+车速不超过 30 m/s，实际车距至少 14 米。物理解与[安全下界](../Examples/RACBFPhysical.lean#L82)使用同一恒力。
+
+**联合约束**　取 $r_a=1$，主辅两链均用增益 $(0.1,1)$。任意辅助初态 $(r,q)$ 的双末行非负都要求 $a\le1.1s+0.1(b-1)=-2.7$。实际最大制动 $u=-0.23Mg$ 只能达到 $a=-2.3676685$，与上界的差给出[精确负余量](../Tests/Counterexamples/RACBFACC.lean#L26)
+
+$$
+\max_{u\in U(0)}(C-a)=-664663/2000000=-0.3323315.
+$$
+
+因此任意 $r,q$ 都[没有合法的联合输入](../Tests/Counterexamples/RACBFACC.lean#L51)，即便辅助加速度无限制、允许调整 CLF 目标和权重，[冻结程序仍无解](../Tests/Counterexamples/RACBFACC.lean#L32)。
+
+**适用边界**　[反例主声明](../Tests/Counterexamples/RACBFACC.lean#L37)取 $r=3,q=0$，此时 $b-r=26$，$r-r_a=2$，主链一级为 $-2.4$。本例缺少定理 6.4 所需的高阶初值，也没有满足双行的闭环控制。它排除了从物理安全单独推出联合可行的推理。补充条件涉及[双链初值、实际末行和整段力界](Chapter6Coverage.md#robust633)以及[后继的延续性](Chapter6Coverage.md#optimal633)。
 
 ## 更新规则
 
