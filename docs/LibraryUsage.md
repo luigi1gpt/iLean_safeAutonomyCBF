@@ -10,7 +10,7 @@
 
 ## 目前可以使用哪些成果
 
-**开发版**　[第 6 章](Chapter6Coverage.md)已完成定义 6.1 与定理 6.1、[定理 6.2](#pacbf-strict)、[定理 6.3 的条件版](#pacbf-qp)及[第 6.2.3 节 ACC 案例](#pacbf-acc)。第 6.3 节已完成 [RACBF 定义 6.2 与定理 6.4 的条件版](#racbf)。开发版共 170 个专题模块、987 条公开定理与引理、125 个编号反例及 41 个独立下游模块。
+**开发版**　[第 6 章](Chapter6Coverage.md)已完成定义 6.1 与定理 6.1、[定理 6.2](#pacbf-strict)、[定理 6.3 的条件版](#pacbf-qp)及[第 6.2.3 节 ACC 案例](#pacbf-acc)。第 6.3 节已完成 [RACBF 定义 6.2 与定理 6.4 的条件版](#racbf)和[第 6.3.1 节的 RACBF 优化](#racbf-qp)。开发版共 175 个专题模块、1017 条公开定理与引理、126 个编号反例及 42 个独立下游模块。
 
 `v0.5.0` 收录了[第 5 章的 4/4 项](Chapter5Coverage.md#composite)及审查整改 [P1-01](Chapter5Remediation.md#p1-01)、[P1-02](Chapter5Remediation.md#p1-02)、[P1-03](Chapter5Remediation.md#p1-03)、[P1-04](Chapter5Remediation.md#p1-04)、[P2-01](Chapter5Remediation.md#p2-01)、[P2-02](Chapter5Remediation.md#p2-02)、[P2-03](Chapter5Remediation.md#p2-03)、[P2-04](Chapter5Remediation.md#p2-04)、[P2-05](Chapter5Remediation.md#p2-05)、[P2-06](Chapter5Remediation.md#p2-06)、[P2-07](Chapter5Remediation.md#p2-07)、[P2-08](Chapter5Remediation.md#p2-08)、[P2-09](Chapter5Remediation.md#p2-09)、[P2-10](Chapter5Remediation.md#p2-10)、[P3-01](Chapter5Remediation.md#p3-01)、[P3-02](Chapter5Remediation.md#p3-02) 和 [P3-03](Chapter5Remediation.md#p3-03)。[发布版总入口](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/blob/v0.5.0/ILeanSafeAutonomyCBF.lean)直接导入 73 个模块，覆盖 [154 个专题模块](Architecture.md#modules)和 [883 条公开定理与引理](TheoremIndex.md)。[编号反例](Assumptions.md)共 117 项。
 
@@ -2793,6 +2793,58 @@ open SafeAutonomyCBF.RACBF
 lake build Tests.Counterexamples.RACBFInitial
 lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.RACBF
 lake -d integration/Downstream --no-cache env leanchecker --verbose IntegralDemo.RACBF
+```
+
+<a id="racbf-qp"></a>
+
+### 第 6.3.1 节 · 选择 RACBF 优化接口
+
+[逐式核查](Chapter6Coverage.md#tracking631)给出式 (6.31)–(6.33) 和备注 6.5–6.6 的假设。开发版使用项目总入口。若先前的证书基于静态输入，当前输入盒仍然要单独检验。
+
+```lean
+import ILeanSafeAutonomyCBF
+
+open SafeAutonomyCBF.RACBF
+
+#check SafeAutonomyCBF.RACBF.error
+#check NormalAt.residual
+#check NormalAt.degenerate_iff
+#check Design.point
+#check Design.command_iff
+#check Design.projected_iff
+#check Design.retarget_iff
+#check Design.isQP_iff
+#check Design.optimum_iff
+#check Design.unique_optimum
+#check Design.Admissible
+#check Design.IsOptimal
+#check Design.FeasibleOn.safe_on
+#check Design.recursive_of_buffered
+#check covers_linear
+#check reserve_on
+#check physical_of_reserve
+```
+
+| 想要的结论 | 调用与核验 |
+| --- | --- |
+| 构造跟踪行 | 用 [error](../ILeanSafeAutonomyCBF/Adaptive/RelaxationTracking.lean#L32) 和正规形坐标。检查 (6.31) 中的移动目标及零误差点退化。 |
+| 检查一个物理输入 | [command_iff](../ILeanSafeAutonomyCBF/Synthesis/RelaxationQP.lean#L92) 在自由辅助输入下检验物理域、当前盒和合并行。辅助控制受限时改用 [feasible_iff](../ILeanSafeAutonomyCBF/Synthesis/RelaxationQP.lean#L78) 保留联合见证。 |
+| 证明 QP 有唯一最优解 | [isQP_iff](../ILeanSafeAutonomyCBF/Synthesis/RelaxationGeometry.lean#L103) 检查二次目标及静态域。[unique_optimum](../ILeanSafeAutonomyCBF/Synthesis/RelaxationGeometry.lean#L183) 另需逐点可行、物理域紧、物理努力连续且严格凸、辅助域凸及证书。 |
+| 从反馈得到闭段安全 | 用 [FeasibleOn](../ILeanSafeAutonomyCBF/Synthesis/RelaxationQP.lean#L56) 绑定共同轨迹和实际执行行，再调用定理 6.4 的过程推论。 |
+| 按时间网格执行 | 按每一硬行给出损失上界。参照[实际调用](../Tests/RACBFRecursion.lean#L96)检验所有最优保持的解存在、损失预算、后继状态域与终点。 |
+| 抵御有界动力学噪声 | [reserve_on](../ILeanSafeAutonomyCBF/Adaptive/RelaxationNoise.lean#L69) 使用平移后的辅助链。对相同解核实每层方向导数损失，再用 [physical_of_reserve](../ILeanSafeAutonomyCBF/Adaptive/RelaxationNoise.lean#L170)。 |
+
+**独立下游实例**　[新的下游文件](../integration/Downstream/IntegralDemo/RelaxationQP.lean)从总入口取得主库接口，并复用下游自己构造的[一阶证书](../integration/Downstream/IntegralDemo/RACBF.lean#L100)。将物理输入限制到 $[1,2]$，从 $(2,1)$ 出发，取 $u=1,\nu=\delta_r=0$。得到 $x=t+2,r=1$。
+
+- [逐点可行与实取](../integration/Downstream/IntegralDemo/RelaxationQP.lean#L52)分别调用投影与最优解实取接口。将平方努力改成标量恒等函数，即得到[非二次目标](../integration/Downstream/IntegralDemo/RelaxationQP.lean#L46)。
+- [任意竞争者的运行成本下界](../integration/Downstream/IntegralDemo/RelaxationQP.lean#L96)只用 $u\ge1$ 和另外两项非负，因此对任意可行轨迹都成立。给定控制恰好达到 1。由此分别证明[逐点最优](../integration/Downstream/IntegralDemo/RelaxationQP.lean#L104)及[任意正时域的积分最优](../integration/Downstream/IntegralDemo/RelaxationQP.lean#L108)，并从同一过程推出[物理安全](../integration/Downstream/IntegralDemo/RelaxationQP.lean#L113)。
+- 一般问题未必有与状态无关的共同下界及达到该界的可行过程。参见[反例 126](Assumptions.md#racbf-126)和[参考值比较](Chapter6Coverage.md#target631)。
+
+```powershell
+lake build Tests.Counterexamples.RACBFHorizon Tests.RACBFRecursion Tests.RACBFTracking
+lake build Tests.RACBFTarget Tests.RACBFNoise Tests.RACBFScope
+lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.RelaxationQP
+lake -d integration/Downstream --no-cache env leanchecker --verbose IntegralDemo.RelaxationQP
 ```
 
 <a id="downstream-examples"></a>

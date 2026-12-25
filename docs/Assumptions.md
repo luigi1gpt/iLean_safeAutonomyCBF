@@ -1,6 +1,6 @@
 # 数学假设与反例清单
 
-[PACBF](Chapter6Coverage.md) · [118 辅助罚权高阶初值](#pacbf-118) · [零权与切换](Chapter6Coverage.md#weights) · [上确界与实际控制](Chapter6Coverage.md#selection) · [119 有限触零](#pacbf-119) · [120 全时比值无界](#pacbf-120) · [121 主链初值与恢复](#pacbf-121) · [122 激活与后继](#pacbf-122) · [123 目标敏感性](#pacbf-123) · [124 保持制动力越界](#pacbf-124) · [125 RACBF 辅助链初值](#racbf-125)
+[PACBF](Chapter6Coverage.md) · [118 辅助罚权高阶初值](#pacbf-118) · [零权与切换](Chapter6Coverage.md#weights) · [上确界与实际控制](Chapter6Coverage.md#selection) · [119 有限触零](#pacbf-119) · [120 全时比值无界](#pacbf-120) · [121 主链初值与恢复](#pacbf-121) · [122 激活与后继](#pacbf-122) · [123 目标敏感性](#pacbf-123) · [124 保持制动力越界](#pacbf-124) · [125 RACBF 辅助链初值](#racbf-125) · [126 逐点最优与时域可行](#racbf-126)
 
 [双圆盘机器人](Chapter5Coverage.md#composite) · [97 有限窗口](#horizon-97) · [98 相对阶](#tangent-98) · [99 投影](#projection-99) · [100 局部陷阱](#stationary-100) · [101 学习行](#conservative-101) · [102 选解与记录](#choice-102) · [103 规则障碍与单步误收](#depth-103) · [104 首停与全批失败](#rate-104) · [105 增广最优保持](#hold-105) · [106 首触评分跳跃](#score-106) · [107 零估计与停止优先级](#priority-107) · [108 合法幂次与非光滑层](#power-108) · [114 双盘冲突](#pair-114) · [115 六秒行程损失](#cap-115) · [116 评分与最优回放](#score-116) · [117 准确率与优化表现](#table-117)
 
@@ -3991,6 +3991,41 @@ $$
 **正例与适用范围**　仍用上述反馈，改取 $(x,v)=(2,-2),\ (r,q)=(1,-1)$。此时两链一级初值均为零，且[全程保持](../Tests/Counterexamples/RACBFInitial.lean#L217) $x(t)=2e^{-t}>r(t)=e^{-t}>0$。进一步，在本例同一反馈和对角初值 $(x,v)=(r,q)=(a,c)$ 下，[所有全时解均满足物理安全的充要条件](../Tests/Counterexamples/RACBFInitial.lean#L192)恰为 $a\ge0$ 且 $a+c\ge0$。
 
 上述必要性限于这一族初态与反馈。一般情形下可用[完整双链初值与实际执行条件](Chapter6Coverage.md#racbf-safety)保证 $b\ge r\ge0$。若已将 $r(t)\ge0$ 单列为全程前提，本例不满足该前提。
+
+<a id="racbf-126"></a>
+
+## 反例 126 · 有完整可行过程，仍无法持续逐点最优
+
+**检验对象**　[第 6.3.1 节式 (6.33)](Chapter6Coverage.md#program631)，书页 89–90，PDF 第 105–106 页。问题有一条全程可行且成本可积的轨迹。每个可行的冻结 QP 都有唯一最优解。但沿真实解连续选取逐点最优，甚至只要求在前 $3/4$ 时段这样做，也无法获得全程可行过程。Lean 汇总见[反例 126](../Tests/Counterexamples/RACBFHorizon.lean#L316)。
+
+### 共同的模型
+
+取 $\dot x=u,\ \dot r=\nu$，$b(x)=x$，初态 $x(0)=r(0)=1$，两链采用恒等增益，$r^\ast=\epsilon=P_r=T=1$。静态物理域及辅助域均为全空间。取 $\mathcal C(s)=s^2$，在静态证书之外施加[时变物理输入盒](../Tests/Counterexamples/RACBFHorizon.lean#L32)。盒宽 $9-8t\ge1$，端点均为 Lipschitz 函数。
+
+$$
+-3\le u\le6-8t,\qquad 0\le \nu+r\le u+x,\qquad
+2(r-1)\nu+(r-1)^2\le\delta_r.
+$$
+
+[执行行](../Tests/Counterexamples/RACBFHorizon.lean#L67)与上式等价。运行成本为 $u^2+\nu^2+\delta_r^2$。这是[有限行 QP](../Tests/Counterexamples/RACBFHorizon.lean#L290)，且[只要可行便有唯一最优解](../Tests/Counterexamples/RACBFHorizon.lean#L295)。
+
+### 为什么最优前缀无法延续
+
+1. 在 $(1,1)$，直到 $t=3/4$ 为止，唯一最优决策均为[零三元组](../Tests/Counterexamples/RACBFHorizon.lean#L88)。沿此解，$x=r=1$。
+2. 还要排除从相同初值出发的其他逐点最优解。由双链安全 $x\ge r\ge0$，可将当前最优决策与 $(0,0,(r-1)^2)$ 比较。最优松弛不超过 $(r-1)^2$，因此 $2(r-1)\nu\le0$。平方误差从零出发且非增，故 $r=1$。比较代价随即为零，从而 $u=\nu=\delta_r=0$。[前缀唯一性证明](../Tests/Counterexamples/RACBFHorizon.lean#L228)不假定反馈唯一解存在。
+3. 从 $x(3/4)=1$ 开始，任何后续控制都必须遵守物理上界。用原函数作[导数比较](../Tests/Counterexamples/RACBFHorizon.lean#L164)得到
+   $$x(1)\le 1+\int_{3/4}^1(6-8t)\,dt=3/4.$$
+   终点 $u(1)\le-2$，故 $u(1)+x(1)\le-5/4$，与共同硬行冲突。即使随意增加松弛也[无法延续](../Tests/Counterexamples/RACBFHorizon.lean#L183)。
+
+### 为什么原时域问题仍然可行
+
+选择 $u=\nu=6-8t$、$\delta_r=40$，则 $x=r=1+6t-4t^2$。主行取等号，辅助末行 $7-2t-4t^2\ge1$。由 $0\le r-1\le9/4$，CLF 残差至多 $2(9/4)6+(9/4)^2=513/16<40$。Lean 验证了[真实方程、全部闭段约束和代价可积性](../Tests/Counterexamples/RACBFHorizon.lean#L146)。该轨迹是可行见证，未声称它使积分最小。
+
+### 采样读法和结论边界
+
+对从零开始的严格递增网格，若要求每一步的最优控制保持、采样间硬行与安全、末点可行，则[当且仅当](../Tests/RACBFRecursion.lean#L130) $\tau_N\le3/4$。若只看孤立时刻的 QP，不能用这个判据代替实际保持检查。普通控制过程和保持过程之间的量词见[递归定理与正反例](Chapter6Coverage.md#recursion631)。
+
+本例检验从“时域问题可行”推到“逐点最优策略可以全程执行”的额外推论。它没有违反定理 6.4 的条件版，也未假设收缩后的每个输入盒在每个安全状态都保留原静态证书的可行见证。
 
 ## 更新规则
 

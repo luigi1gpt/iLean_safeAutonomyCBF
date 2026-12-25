@@ -4,6 +4,8 @@ public import ILeanSafeAutonomyCBF.Adaptive.ConstantChain
 public import ILeanSafeAutonomyCBF.Adaptive.Recovery
 public import ILeanSafeAutonomyCBF.Adaptive.Relaxation
 public import ILeanSafeAutonomyCBF.Adaptive.RelaxationInput
+public import ILeanSafeAutonomyCBF.Adaptive.RelaxationNoise
+public import ILeanSafeAutonomyCBF.Adaptive.RelaxationTracking
 public import ILeanSafeAutonomyCBF.Adaptive.Strict
 public import ILeanSafeAutonomyCBF.Adaptive.TimedForce
 public import ILeanSafeAutonomyCBF.CBF.ForwardInvariance
@@ -81,3 +83,4 @@ public import ILeanSafeAutonomyCBF.Synthesis.HighOrderFeasibility
 public import ILeanSafeAutonomyCBF.Synthesis.HOCBFMargin
 public import ILeanSafeAutonomyCBF.Synthesis.HOCBFQP
 public import ILeanSafeAutonomyCBF.Synthesis.HOCBFQPGeometry
+public import ILeanSafeAutonomyCBF.Synthesis.RelaxationFeasibility
