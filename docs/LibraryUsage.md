@@ -10,7 +10,7 @@
 
 ## 目前可以使用哪些成果
 
-**开发版**　[第 6 章](Chapter6Coverage.md)已完成定义 6.1 与定理 6.1、[定理 6.2](#pacbf-strict)、[定理 6.3 的条件版](#pacbf-qp)及[第 6.2.3 节 ACC 案例](#pacbf-acc)。第 6.3 节已完成 [RACBF 定义 6.2 与定理 6.4 的条件版](#racbf)和[第 6.3.1 节的 RACBF 优化](#racbf-qp)。开发版共 175 个专题模块、1017 条公开定理与引理、126 个编号反例及 42 个独立下游模块。
+**开发版**　[第 6 章](Chapter6Coverage.md)已完成定义 6.1 与定理 6.1、[定理 6.2](#pacbf-strict)、[定理 6.3 的条件版](#pacbf-qp)及[第 6.2.3 节 ACC 案例](#pacbf-acc)。第 6.3 节已完成 [RACBF 定义 6.2 与定理 6.4 的条件版](#racbf)、[第 6.3.1 节的 RACBF 优化](#racbf-qp)和[第 6.3.2 节的比较](#adaptive-comparison)。开发版共 180 个专题模块、1047 条公开定理与引理、127 个编号反例及 43 个独立下游模块。
 
 `v0.5.0` 收录了[第 5 章的 4/4 项](Chapter5Coverage.md#composite)及审查整改 [P1-01](Chapter5Remediation.md#p1-01)、[P1-02](Chapter5Remediation.md#p1-02)、[P1-03](Chapter5Remediation.md#p1-03)、[P1-04](Chapter5Remediation.md#p1-04)、[P2-01](Chapter5Remediation.md#p2-01)、[P2-02](Chapter5Remediation.md#p2-02)、[P2-03](Chapter5Remediation.md#p2-03)、[P2-04](Chapter5Remediation.md#p2-04)、[P2-05](Chapter5Remediation.md#p2-05)、[P2-06](Chapter5Remediation.md#p2-06)、[P2-07](Chapter5Remediation.md#p2-07)、[P2-08](Chapter5Remediation.md#p2-08)、[P2-09](Chapter5Remediation.md#p2-09)、[P2-10](Chapter5Remediation.md#p2-10)、[P3-01](Chapter5Remediation.md#p3-01)、[P3-02](Chapter5Remediation.md#p3-02) 和 [P3-03](Chapter5Remediation.md#p3-03)。[发布版总入口](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/blob/v0.5.0/ILeanSafeAutonomyCBF.lean)直接导入 73 个模块，覆盖 [154 个专题模块](Architecture.md#modules)和 [883 条公开定理与引理](TheoremIndex.md)。[编号反例](Assumptions.md)共 117 项。
 
@@ -2845,6 +2845,60 @@ lake build Tests.Counterexamples.RACBFHorizon Tests.RACBFRecursion Tests.RACBFTr
 lake build Tests.RACBFTarget Tests.RACBFNoise Tests.RACBFScope
 lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.RelaxationQP
 lake -d integration/Downstream --no-cache env leanchecker --verbose IntegralDemo.RelaxationQP
+```
+
+<a id="adaptive-comparison"></a>
+
+### 第 6.3.2 节 · 比较两个设计
+
+先写清楚要比较的对象。以下接口位于 `SafeAutonomyCBF.AdaptiveComparison`，见[假设与证明](Chapter6Coverage.md#projection632)。
+
+| 需要判断的内容 | 入口及使用条件 |
+| --- | --- |
+| 两种方法接受哪些物理输入 | 固定时刻和物理状态。把程序传给 `penaltyCommands` 和 `relaxationCommands`。前者取 `Set.univ` 对应自由末罚权，取 `Set.Iic M` 对应另加上界。用 `comparison` 时需核对辅助硬域非空、末系数正和松弛辅助输入自由。 |
+| 同一轨迹是否可被接受 | 给出实际导数。有限段用 `finite_comparison`，无限域还需用 `relaxation_iff_bounded_penalty` 区分逐时选权和统一上界。 |
+| 递归保证能否迁移 | `Sampled.penalty_iff` 与 `Sampled.relaxation_iff` 接回原接口。`some_transfer` 沿一条执行正向匹配，`all_transfer` 需要反向覆盖全部目标最优执行。 |
+| 维数较少是否有成本优势 | `dimension_order` 给出实际决策类型的维数比较。指定统一模型后用 `model_order`，有附加成本时用 `total_cost_iff`。 |
+| 引入混合约束能保证什么 | `Hybrid.Rows` 是项目一阶扩展，`Hybrid.Execution` 要求真实导数和合格初值，`Hybrid.safe_on` 给出闭段安全。 |
+
+**可直接运行的示例**　从总入口组合两条方向相反的等价式，消去严格正这一中间条件。固定物理路径和时间段以后再选增益。第二个例子按相对阶判断维数。
+
+```lean
+import ILeanSafeAutonomyCBF
+
+open Set SafeAutonomyCBF.AdaptiveComparison
+
+#check free_iff
+#check capped_iff
+#check comparison
+#check relaxation_iff_bounded_penalty
+#check Sampled.some_transfer
+#check Sampled.all_transfer
+#check Hybrid.positive_on
+
+example {a d : ℝ} {x u : ℝ → ℝ}
+    (h₀ : 0 < x a)
+    (hd : ∀ t ∈ Icc a d, HasDerivWithinAt x (u t) (Icc a d) t)
+    (hu : ContinuousOn u (Icc a d)) :
+    PenaltyTrace (Icc a d) x u ↔
+      ∃ k : ℝ, 0 < k ∧ RelaxationTrace (Icc a d) x u
+        (fun z ↦ k * z) (fun z ↦ k * z) := by
+  obtain ⟨hp, hr⟩ := finite_comparison h₀ hd hu
+  exact hp.trans hr.symm
+
+example (m : ℕ) (hm : 0 < m) :
+    Module.finrank ℝ ((ℝ × ℝ) × ℝ) < Module.finrank ℝ (PenaltyDecision ℝ m) ↔
+      2 ≤ m :=
+  (dimension_order ℝ hm).1
+```
+
+[独立下游算例](../integration/Downstream/IntegralDemo/AdaptiveComparison.lean#L26)取 $x=2-t,\ u=-1,\ 0\le t\le1$，直接证明 PACBF 与单位增益 RACBF 都接受该路径。另取 $r=1/2,\ \nu=0,\ p=2,\ k=1$，验证[混合双行与严格正性](../integration/Downstream/IntegralDemo/AdaptiveComparison.lean#L40)。[反例 127](Assumptions.md#adaptive-127)展示改动罚权上界后应怎样重新判定。
+
+```powershell
+lake build Tests.Counterexamples.AdaptiveComparison Tests.AdaptiveComparison
+lake build Tests.AdaptiveTrajectory Tests.AdaptiveSimulation Tests.AdaptiveHybrid
+lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.AdaptiveComparison
+lake -d integration/Downstream --no-cache env leanchecker --verbose IntegralDemo.AdaptiveComparison
 ```
 
 <a id="downstream-examples"></a>
