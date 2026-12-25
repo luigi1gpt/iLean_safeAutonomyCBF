@@ -1,6 +1,6 @@
 # 数学假设与反例清单
 
-[PACBF](Chapter6Coverage.md) · [118 辅助罚权高阶初值](#pacbf-118) · [零权与切换](Chapter6Coverage.md#weights) · [上确界与实际控制](Chapter6Coverage.md#selection) · [119 有限触零](#pacbf-119) · [120 全时比值无界](#pacbf-120) · [121 主链初值与恢复](#pacbf-121) · [122 激活与后继](#pacbf-122) · [123 目标敏感性](#pacbf-123) · [124 保持制动力越界](#pacbf-124) · [125 RACBF 辅助链初值](#racbf-125) · [126 逐点最优与时域可行](#racbf-126)
+[PACBF](Chapter6Coverage.md) · [118 辅助罚权高阶初值](#pacbf-118) · [零权与切换](Chapter6Coverage.md#weights) · [上确界与实际控制](Chapter6Coverage.md#selection) · [119 有限触零](#pacbf-119) · [120 全时比值无界](#pacbf-120) · [121 主链初值与恢复](#pacbf-121) · [122 激活与后继](#pacbf-122) · [123 目标敏感性](#pacbf-123) · [124 保持制动力越界](#pacbf-124) · [125 RACBF 辅助链初值](#racbf-125) · [126 逐点最优与时域可行](#racbf-126) · [127 罚权预算与投影次序](#adaptive-127)
 
 [双圆盘机器人](Chapter5Coverage.md#composite) · [97 有限窗口](#horizon-97) · [98 相对阶](#tangent-98) · [99 投影](#projection-99) · [100 局部陷阱](#stationary-100) · [101 学习行](#conservative-101) · [102 选解与记录](#choice-102) · [103 规则障碍与单步误收](#depth-103) · [104 首停与全批失败](#rate-104) · [105 增广最优保持](#hold-105) · [106 首触评分跳跃](#score-106) · [107 零估计与停止优先级](#priority-107) · [108 合法幂次与非光滑层](#power-108) · [114 双盘冲突](#pair-114) · [115 六秒行程损失](#cap-115) · [116 评分与最优回放](#score-116) · [117 准确率与优化表现](#table-117)
 
@@ -4026,6 +4026,30 @@ $$
 对从零开始的严格递增网格，若要求每一步的最优控制保持、采样间硬行与安全、末点可行，则[当且仅当](../Tests/RACBFRecursion.lean#L130) $\tau_N\le3/4$。若只看孤立时刻的 QP，不能用这个判据代替实际保持检查。普通控制过程和保持过程之间的量词见[递归定理与正反例](Chapter6Coverage.md#recursion631)。
 
 本例检验从“时域问题可行”推到“逐点最优策略可以全程执行”的额外推论。它没有违反定理 6.4 的条件版，也未假设收缩后的每个输入盒在每个安全状态都保留原静态证书的可行见证。
+
+<a id="adaptive-127"></a>
+
+## 反例 127 · 末罚权预算与物理输入的包含方向
+
+**检验对象**　[第 6.3.2 节](Chapter6Coverage.md#projection632)，书页 91，PDF 第 107 页。若省略设计参数的选择权限，直接主张 PACBF 的物理输入投影总包含 RACBF 的投影，即使增益和安全状态都正常，也可能失败。原书 (6.22) 的归一化尺度没有额外限制末罚权，以下把有限预算作为独立的工程变体。
+
+**共同数据**　$\dot x=u,\ b=x,\ x=2$，静态物理输入域为 $\mathbb R$，当前输入盒 $[-4,0]$。PACBF 取一阶、恒等增益，末罚权 $p\ge0$。RACBF 取 $\dot r=\nu,\ r=1$，两条增益均为恒等函数，辅助输入和 CLF 松弛自由。两侧分别验证[定义证书和合格初值](../Tests/Counterexamples/AdaptiveComparison.lean#L74)。例如 $b-r=r=1$，松弛安全条件处于严格内点。
+
+**消元**　两侧都在实际冻结程序中保留同一个物理输入再消元。
+
+- PACBF 要求 $u+2p\ge0$。自由时可取 $p=-u/2$，因此[覆盖整个盒](../Tests/Counterexamples/AdaptiveComparison.lean#L114)。当 $0\le p\le M$ 且 $M\ge0$ 时，[可行集](../Tests/Counterexamples/AdaptiveComparison.lean#L121)恰为 $[\max(-4,-2M),0]$。
+- RACBF 要求 $u-\nu+1\ge0$ 和 $\nu+1\ge0$，即 $-1\le\nu\le u+1$。故[可行集](../Tests/Counterexamples/AdaptiveComparison.lean#L138)恰为 $[-2,0]$。
+
+| 末罚权条件 | PACBF 投影 | 与 RACBF 比较 | 见证 |
+| --- | --- | --- | --- |
+| 自由非负 | $[-4,0]$ | 真超集 | $u=-3$ 在 PACBF 可用，RACBF 无辅助解 |
+| $M=1/2$ | $[-1,0]$ | 真子集 | $u=-2$ 可取 $\nu=-1$，但 PACBF 要求 $p\ge1$ |
+| $M=1$ | $[-2,0]$ | 相等 | 共同左端点可取 $p=1$ 或 $\nu=-1$ |
+| $M=2$ | $[-4,0]$ | 真超集 | $u=-4$ 时 $p=2$ 达上界 |
+
+[全参数定理](../Tests/Counterexamples/AdaptiveComparison.lean#L151)核验了全部 $M\ge0$ 的三种情形。临界值 1 来自本例的初态、增益和物理盒，不是普适常数。[反例主声明](../Tests/Counterexamples/AdaptiveComparison.lean#L164)还给出两个方向的集合差见证。[非零时段检验](../Tests/Counterexamples/AdaptiveComparison.lean#L192)取 $x(t)=2-3t,\ u=-3,\ p=3$。在 $[0,1/3]$ 上实际导数正确，$x(t)\ge1$，PACBF 行和输入盒全段合格，RACBF 在起点便拒绝该命令。
+
+**结论边界**　对于原书自由罚权的取法，本例支持 PACBF 投影更大。只有另加有限上界，才可能反驳推广到不同权限的包含断言。比较特定输入集合不决定最优策略能否延续，见[共同输入盒下的四步检验](Chapter6Coverage.md#recursion632)。
 
 ## 更新规则
 

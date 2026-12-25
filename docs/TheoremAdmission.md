@@ -154,6 +154,8 @@ python -B scripts/test_evidence.py -v
 | RACBF 的积分问题和逐点 QP 是如何关联的？ | 逐项保留共同决策、两个相同罚权及实际时变盒。用[仿射表示和实取条件](Chapter6Coverage.md#geometry631)核查二次性、可行性与最优性。声称积分最优时，须对同初态下的所有可积竞争过程比较。 |
 | 如何从最优解推出后继可行？ | 核对所有最优选择的解存在、整段硬约束损失、状态域闭合和终点见证。说明是否可重选松弛。用[反例 126](Assumptions.md#racbf-126)和[双目标对照](Chapter6Coverage.md#target631)核查量词。 |
 | 如何核查跟踪与鲁棒安全？ | [式 (6.31)–(6.32)](Chapter6Coverage.md#tracking631)要检查目标导数、误差零集、松弛衰减和内部稳定性。[备注 6.6](Chapter6Coverage.md#noise631)要检查噪声注入位置、逐层导数损失、平移辅助初值和实际控制。 |
+| 如何比较 PACBF 与 RACBF 的适应性？ | 固定物理任务、输入域及时间范围。明确哪些辅助初值、增益与罚权可选，区分[无上限与额外硬上界](Assumptions.md#adaptive-127)。给定轨迹之后选参和预先固定一组参数的量词顺序见[反例 120 的复用](Chapter6Coverage.md#trajectory632)。 |
+| 一种方法的投影更大可推出什么？ | 逐层核对[成功分支与所有最优执行](Chapter6Coverage.md#recursion632)的匹配、实取及后继条件。核查[维数和成本模型](Chapter6Coverage.md#dimension632)时列明工作量假设。自行选择的[混合约束](Chapter6Coverage.md#hybrid632)要标明为项目扩展并单独证明安全。 |
 | Lean 行号 | `#L` 指向声明起始行。若标签只有一个反引号包裹的标识符，检查其名称与源码匹配。具名结构字段可用限定名指向字段行，匿名测试指向 `example`。描述性标签能检查目标行是否为声明，错指另一条合法声明仍需人工识别。主库的完整声明名、模块和行号另由 `lake test` 根据 Lean 环境精确核验。 |
 | 直接依赖 | 对照[架构附录](Architecture.md#modules)与每个主库文件头部的导入，核对公开入口和 README。保持一行一个导入，依赖列只写直接依赖。已实现文件和规划文件分别计数。 |
 

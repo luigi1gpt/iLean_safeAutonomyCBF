@@ -2,6 +2,10 @@
 
 ## 未发布
 
+- [第 6.3.2 节](docs/Chapter6Coverage.md#projection632)新增 5 个专题模块和 30 条公开结论。登记[反例 127](docs/Assumptions.md#adaptive-127)，证明指定物理输入的消元判据和受限罚权下的包含关系。复用反例 120 证明[紧时间段和无限时域的差别](docs/Chapter6Coverage.md#trajectory632)。
+- 复用反例 122、126，区分[一条最优执行和全部最优执行](docs/Chapter6Coverage.md#recursion632)，证明同一收缩输入盒下，两种方法的存在型和全称最优保持保证均恰好在步数不超过 3 时成立。另验[决策维数与条件成本](docs/Chapter6Coverage.md#dimension632)、[一阶混合扩展](docs/Chapter6Coverage.md#hybrid632)及[独立下游](docs/LibraryUsage.md#adaptive-comparison)。
+- 路线 10 完成 7/8。开发版累计 180 个专题模块、1047 条公开定理与引理、127 个编号反例及 43 个下游模块。项目版本保持 `0.5.0`。
+
 - [第 6.3.1 节](docs/Chapter6Coverage.md#program631) 新增 5 个专题模块、30 条公开结论。形式化式 (6.31)–(6.33)，核查 [CLF 退化与稳定增益](docs/Chapter6Coverage.md#tracking631)，证明[逐点可行与最优解判据](docs/Chapter6Coverage.md#geometry631)及[最优保持的有限步条件版](docs/Chapter6Coverage.md#recursion631)。
 - 登记[反例 126](docs/Assumptions.md#racbf-126)。同一初态存在成本可积的全程可行轨迹，但逐点最优前缀无法延续。核查[备注 6.5 的参考值](docs/Chapter6Coverage.md#target631)和[备注 6.6 的噪声预留量](docs/Chapter6Coverage.md#noise631)。[新下游实例](docs/LibraryUsage.md#racbf-qp)分别证明逐点与时域最优。
 - 路线 10 将原来的最后一项按书目拆成理论比较与 ACC 案例，进度为 6/8。开发版累计 175 个专题模块、1017 条公开定理与引理、126 个编号反例及 42 个下游模块。项目版本保持 `0.5.0`。

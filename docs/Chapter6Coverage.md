@@ -1,6 +1,6 @@
 # 第 6 章逐式核查 · 自适应控制障碍函数
 
-[路线 10](BookMap.md#step-10) · [PACBF 定义](../ILeanSafeAutonomyCBF/Adaptive/PACBF.lean) · [反例 118](Assumptions.md#pacbf-118) · [使用指南](LibraryUsage.md#pacbf) · [编号登记](TheoremChapters.tsv) · [定理 6.2](#theorem62) · [例 6.2 与式 (6.15)](#sacc62) · [定理 6.3](#theorem63) · [备注 6.3](#remark63) · [定义 6.2](#racbf-definition) · [定理 6.4](#racbf-safety) · [反例 125](#racbf-125) · [备注 6.4](#racbf-adapt) · [第 6.3.1 节](#tracking631) · [逐点判据](#program631) · [反例 126](#racbf-126) · [备注 6.5](#target631) · [备注 6.6](#noise631)
+[路线 10](BookMap.md#step-10) · [PACBF 定义](../ILeanSafeAutonomyCBF/Adaptive/PACBF.lean) · [反例 118](Assumptions.md#pacbf-118) · [使用指南](LibraryUsage.md#pacbf) · [编号登记](TheoremChapters.tsv) · [定理 6.2](#theorem62) · [例 6.2 与式 (6.15)](#sacc62) · [定理 6.3](#theorem63) · [备注 6.3](#remark63) · [定义 6.2](#racbf-definition) · [定理 6.4](#racbf-safety) · [反例 125](#racbf-125) · [备注 6.4](#racbf-adapt) · [第 6.3.1 节](#tracking631) · [逐点判据](#program631) · [反例 126](#racbf-126) · [备注 6.5](#target631) · [备注 6.6](#noise631) · [第 6.3.2 节](#projection632) · [反例 127](#adaptive-127) · [轨迹](#trajectory632) · [递归迁移](#recursion632) · [维数](#dimension632) · [混合模型](#hybrid632)
 
 **定理 6.1**　定理 6.1 的条件版已通过 Lean 4。给定一条增广解，主链与辅助链初值齐全、递推确实表示沿解导数、负侧增益符号正确，并且同一对控制逐时满足真实约束且末权重非负时，原障碍和全部受约束层保持非负。末权重可以取零。对原书展开式另须核对余项和输入系数，或证明执行行沿实际解不超过真实末行。
 
@@ -14,7 +14,9 @@
 
 **第 6.3.1 节**　[跟踪误差](#tracking631)、[式 (6.33)](#program631)、[最优解实取](#geometry631)和[保持段的递归条件](#recursion631)分开验收。[反例 126](#racbf-126)检验逐点最优无法延续的边界。
 
-六批均以 `v0.5.0` 为稳定基线。定义 6.1 与定理 6.1 从 `6ac98b7` 开始，第 6.2.1 节从 `f09dd16` 开始，第 6.2.2 节从 `821b394` 开始，第 6.2.3 节从 `312be37` 开始，第 6.3 节从 `369d497` 开始，第 6.3.1 节从 `24847d5` 开始，止于备注 6.6。按参考书 PDF 页序计数，封面为第 1 页。传统参数估计仅作背景。
+**第 6.3.2 节**　区分[物理输入投影](#projection632)、[轨迹接受](#trajectory632)和[递归可行性](#recursion632)，另核对[维数与计算成本](#dimension632)。[一阶混合模型](#hybrid632)为项目扩展。
+
+七批均以 `v0.5.0` 为稳定基线。定义 6.1 与定理 6.1 从 `6ac98b7` 开始，第 6.2.1 节从 `f09dd16` 开始，第 6.2.2 节从 `821b394` 开始，第 6.2.3 节从 `312be37` 开始，第 6.3 节从 `369d497` 开始，第 6.3.1 节从 `24847d5` 开始，第 6.3.2 节从 `e521d4a` 开始，止于理论比较及其一阶扩展。按参考书 PDF 页序计数，封面为第 1 页。传统参数估计仅作背景。
 
 | 书页 | PDF 页 | 对象 | 本批证据 |
 | --- | --- | --- | --- |
@@ -40,6 +42,7 @@
 | 90 | 106 | 备注 6.5 | [参考值与后继可行性](#target631) |
 | 90 | 106 | 式 (6.33) | [时域与冻结问题](#program631)、[二次形式和最优解](#geometry631)、[反例 126](#racbf-126) |
 | 90 | 106 | 备注 6.6 | [正预留量及扰动损失](#noise631) |
+| 91 | 107 | 第 6.3.2 节 | [两种自适应方法的理论比较](#projection632)、[反例 127](#adaptive-127)与[混合约束](#hybrid632) |
 
 <a id="acc"></a>
 
@@ -850,8 +853,108 @@ $$
 
 **一阶边界检验**　令 $\dot x=u+w,\ \dot r=\nu$，取 $u=r_a-x,\ \nu=r_a-r$，初值 $x=r=r_a>0$。两条标称行均取等号。在这一反馈和单位增益下，对所有 $|w|\le\rho$ 的给定解保证安全[恰好要求](../Tests/RACBFNoise.lean#L150) $\rho\le r_a$。最坏常扰动给出 $x(t)=r_a-\rho+\rho e^{-t}$。[临界情形](../Tests/RACBFNoise.lean#L160)取两者为 1，任意有限时刻均严格安全。[超界情形](../Tests/RACBFNoise.lean#L165)取 $r_a=1,\rho=2$，则 $x(1)=-1+2/e<0$。这项必要性只适用于给定系统和反馈。
 
+<a id="projection632"></a>
+
+## 第 6.3.2 节 · 适应性和保守性如何比较
+
+原书第 91 页（PDF 第 107 页）给出一段定性比较，没有新编号定理。下述判据和算例均按项目命题登记。先固定物理系统、障碍函数、时刻和状态、允许输入及要比较的时间范围。辅助变量可不同。每次比较都要声明哪些参数预先固定、哪些可以按轨迹或按时刻选择。
+
+| 研究对象 | 本节采用的判据 | 需要额外核验的内容 |
+| --- | --- | --- |
+| 逐点适应性 | 消去辅助决策，比较可接受的物理输入集合。若 $U_R\subseteq U_P$，称 P 在该点相对 R 不更保守 | 两个增广状态是否对应同一个物理问题，辅助初值和当前硬域是否合格 |
+| 整段保守性 | 固定同一条物理路径及实际速度，比较可由一条合格辅助轨迹实现的路径集合 | 严格正与非负、可选初值、增益上界和时间域 |
+| 递归可行性 | 比较存在一条成功的最优执行与所有最优执行均成功 | 最优值实取、真实保持、同一输入下的后继匹配、终点可行 |
+| 计算成本 | 分开计算未消元的变量数和有成本模型支持的工作量 | 数据规模、约束行、导数求值、数值条件及算法 |
+
+### 物理输入的精确投影
+
+令 $D=U_s\cap U(t)$。`penaltyCommands` 只投影满足[式 (6.22) 的冻结程序](#program63)的决策，末罚权还可另限于集合 $G$。`relaxationCommands` 投影[式 (6.33)](#program631)的两个硬行及软 CLF 行。主库对每个候选物理输入 $u$ 先固定它，再消去辅助量。自由松弛只消去软行。令 $W$ 为 PACBF 的硬域，$A(u,\nu)$ 为零末罚权偏置，$B$ 为末罚权系数。两种投影判据为
+
+$
+\begin{aligned}
+u\in U_P &\iff \exists\nu,\ (u,\nu)\in W\ \land\
+       (A(u,\nu)\ge0\ \lor\ B>0),\\
+u\in U_P(M) &\iff \exists\nu,\ (u,\nu)\in W\ \land\
+       A(u,\nu)+M\max(B,0)\ge0,\qquad M\ge0 .
+\end{aligned}
+$
+
+第一式允许任意非负末罚权。第二式另加硬上界，$B\le0$ 时选零即可。若 $B>0$ 且原程序的 $W$ 非空，其辅助硬行与物理输入分离，故 $U_P=D$。辅助输入仍必须同时满足所有辅助行。[空域、零斜率与负斜率测试](../Tests/AdaptiveComparison.lean#L19)覆盖三处边界。参见 [ADA-001](TheoremIndex.md#ada-001)、[ADA-002](TheoremIndex.md#ada-002)、[ADA-003](TheoremIndex.md#ada-003)。
+
+在同一物理系统和输入盒下，设 RACBF 满足定义 6.2 的证书且辅助输入自由。[两行消元](#racbf-adapt)给出 $U_R=\{u\in D:H(u)\ge0\}$。在上述 PACBF 全覆盖条件下，$U_R\subseteq U_P$，真包含恰当且仅当存在一个 $u\in D$ 使 $H(u)<0$，相等恰当且仅当整个域上 $H\ge0$。[ADA-004](TheoremIndex.md#ada-004) 用同一时刻和物理状态比较两个程序。定理只需同一物理动力学与输入盒，解释为同一任务的保守性时还应核对两侧所用的障碍及阶数。反例 127 的[直接调用](../Tests/Counterexamples/AdaptiveComparison.lean#L179)同时使用了两侧证书。
+
+对标量盒 $[\ell,h]$ 和门槛 $a$ 定义 $C(a)=[\max(\ell,a),h]$。以截断后的下界比较，并单独考虑空区间。$C(a)\subsetneq C(b)$ 恰当且仅当 $\max(\ell,b)\le h$ 且 $\max(\ell,b)<\max(\ell,a)$。下界相同或两者皆空时投影相等。见 [ADA-005](TheoremIndex.md#ada-005)、[ADA-006](TheoremIndex.md#ada-006)、[ADA-007](TheoremIndex.md#ada-007)。
+
+<a id="adaptive-127"></a>
+
+### 反例 127 · 额外的罚权预算改变包含方向
+
+[独立登记及推导](Assumptions.md#adaptive-127)使用同一积分器、当前输入盒 $[-4,0]$ 和两套完整增广初值。[实际程序](../Tests/Counterexamples/AdaptiveComparison.lean#L164)给出 $U_P=[-4,0]$，$U_R=[-2,0]$。若额外限制 $p\le M$，则 $U_P(M)=[\max(-4,-2M),0]$。对所有 $M\ge0$，[比较结果](../Tests/Counterexamples/AdaptiveComparison.lean#L151)在 $M=1$ 处分界，小于 1 时严格缩小，等于 1 时相同，大于 1 时严格扩大，均相对于 $U_R$。无上限的算例支持原书的一个具体比较。反转只针对忽略参数权限的推广，不能当作对原书自由罚权设定的直接反驳。
+
+<a id="trajectory632"></a>
+
+## 从一个输入到一条物理轨迹
+
+这里 $x$ 表示一阶标量安全输出，$u$ 表示它的实际导数。固定时间集和给定路径，不替换物理控制。`PenaltyTrace` 要求存在一个连续非负乘子 $p$，满足 $u+px\ge0$。`RelaxationTrace` 要求存在一条满足 $\dot r=\nu$ 的轨迹，使 $0\le r\le x$、$u-\nu+\alpha(x-r)\ge0$ 和 $\nu+\beta(r)\ge0$ 同时成立。允许选择合格辅助初值，$\nu$ 无额外限制。两侧都核对相对导数。
+
+1. 两个增益同为 $kz$ 时，两行相加消去 $\nu$。反向可取 $r=x/2,\ \nu=u/2$。因此在非负路径上所需的行恰为 $u+kx\ge0$。若两组增益不同，但都满足项目在非负射线上的 Lipschitz 型 Class K 条件，则取两个 Lipschitz 上界的较大值或更大的正常数，即可得到一条覆盖同一路径的恒定罚权行。见 [ADA-008](TheoremIndex.md#ada-008)、[ADA-009](TheoremIndex.md#ada-009)、[ADA-010](TheoremIndex.md#ada-010)。
+2. 在给定的非负路径及实际导数上，**存在合格的固定双增益松弛提升，等价于存在某个统一有界的非负罚权满足执行行**。必要性由上一步给出。充分性把上界扩大到至少 1，取为两个线性增益。这个方向甚至不要求原罚权连续，构造得到的常数连续。见 [ADA-011](TheoremIndex.md#ada-011)。
+3. 对正初值和连续实际速度，闭射线上允许连续但无统一上限的罚权，恰好接受全时严格正的路径。在有限闭段上，严格正的连续输出有正下界，可以按整段选择一个足够大的常数。此时两种设计的接受范围相同，见 [ADA-012](TheoremIndex.md#ada-012)、[ADA-013](TheoremIndex.md#ada-013)。这给出[定理 6.2 条件版](#theorem62)的一阶比较。若预先锁定增益或辅助初值，要求高阶罚权由指定动力学生成，或允许物理路径触零，则必须重新核查。尤其不能从严格正路径的等价式推出对所有非负路径的无保守性。
+
+**复用反例 120。** 对 $x(t)=e^{-t^2}$，实际输入 $u(t)=-2tx(t)$ 落在 $[-2,2]$。PACBF 可取 $p(t)=2t$。[线性增益证书](../Tests/AdaptiveTrajectory.lean#L53)与[真实联合解](../Tests/AdaptiveTrajectory.lean#L69)验证半分轨迹。在 $[0,T]$ 上，给定 $k>0$，共同斜率可行[当且仅当 $k\ge2T$](../Tests/AdaptiveTrajectory.lean#L84)。每个有限前缀都可单独选参，闭射线上 $2t$ 却无统一上界，故[任意两条固定项目 Class K 增益](../Tests/AdaptiveTrajectory.lean#L110)都无法覆盖该路径。[实际反馈版本](../Tests/AdaptiveTrajectory.lean#L134)结合定理 6.4 的初值和符号条件排除了其他辅助解。RACBF 证书使用自由静态域，沿路径另验相同物理盒。这里比较的是给定轨迹的可接受性，并未证明某个在线优化器会自动生成这些参数。
+
+<a id="recursion632"></a>
+
+## 最优执行与递归可行性
+
+`Sampled` 用同一物理状态和输入类型，分别记录辅助状态、决策、实际执行及有效性检查。零步都要求当前程序非空。`SomeRun` 要求存在一条合格最优分支，`AllRuns` 要求最优解存在、每个最优解都有执行、每条执行均合格且后继递归可行。后者推出前者。关联状态必须有相同物理分量。见 [ADA-014](TheoremIndex.md#ada-014)、[ADA-015](TheoremIndex.md#ada-015)、[ADA-016](TheoremIndex.md#ada-016)。
+
+| 迁移目标 | 每一步核查的方向 | 共同要求 |
+| --- | --- | --- |
+| 一条成功分支 | 对源方法的合格最优执行，在目标方法找到同一物理输入的合格最优执行 | 后继仍关联，终点非空可迁移 |
+| 全部最优执行 | 目标端最优值实取，对每个目标最优决策和每条执行反向找源端匹配，核实执行存在和有效性 | 同一物理输入、后继关联及终点可行 |
+
+[ADA-017](TheoremIndex.md#ada-017)、[ADA-018](TheoremIndex.md#ada-018) 分别接回两套递归接口。PACBF 的 `step` 决定执行语义，若要声称采样间安全，必须在其中检查真实保持段。RACBF 沿用原来的所有保持解与全闭段硬行。测试[复用反例 122](../Tests/AdaptiveSimulation.lean#L32)和[复用反例 126](../Tests/AdaptiveSimulation.lean#L43)分别核对两端语义，再把两个程序放在同一个例子中。
+
+**同一收缩盒的四步检验。** 取 $\dot x=u,\ x(0)=1,\ U(t)=[-3,6-8t]$，RACBF 辅助初值为 1。PACBF 目标为 $u^2+(p-1)^2$，RACBF 沿用反例 126 的目标。按 $t_i=i/4$ 采样。第四步失败已经排除了任意更长的成功前缀，证明无需使用 $t>1$ 时的输入界。
+
+- 在固定的静止状态上，对 $0\le t\le1$，PACBF 投影均[严格更大](../Tests/AdaptiveSimulation.lean#L81)，例如可接受 $u=-3,\ p=3$。这是对该状态的逐点比较。
+- 前三步两种方法的最优物理输入均为零。Lean 验证[真实段解](../Tests/AdaptiveSimulation.lean#L130)、[全称保证的迁移](../Tests/AdaptiveSimulation.lean#L171)及[反向迁移一条分支](../Tests/AdaptiveSimulation.lean#L189)。第四步开始时，最优保持的零输入无法继续满足收缩盒。[任意步数的精确判据](../Tests/AdaptiveSimulation.lean#L243)表明，对每个自然数 $N$，两种方法都满足同一判据。无论要求存在一条成功的最优执行（`SomeRun`），还是要求所有最优执行均成功（`AllRuns`），充要条件都是 $N\le 3$。证明在每一步利用唯一的静止最优决策锁定实际后继，再由保持段终点的盒上界推出步数限制。
+- 若仅在最后一段允许次优控制，PACBF 可取 $(u,p)=(-2,4)$，全段保持合格，$x(1)=1/2$ 且终点可行。RACBF 从同一静止前缀出发需要 $u\ge-1$，末端盒却要求 $u\le-2$，因此即使放弃最优性也找不到满足这两个要求的常值命令。见[末段对照](../Tests/AdaptiveSimulation.lean#L326)。该结论限于这条前缀及保持方式。
+- [并列最优检验](../Tests/AdaptiveSimulation.lean#L303)另取盒 $[-3,-1]$，代价只计物理努力。两项最优选择均取 $u=-1$。$p=2$ 可保持至 $1/4$，$p=1$ 的行却在出发后失效。因而一条最优分支成功不能替代对所有最优选择的保证。
+
+<a id="dimension632"></a>
+
+## 决策维数与计算成本
+
+[式 (6.22)](#objective63)和[式 (6.33)](#program631)按未消元的联合决策比较。对有限维实物理输入空间 $U$，设 $q=\dim U$，正相对阶为 $m$。PACBF 有 $m-1$ 个辅助控制、一个末罚权和 $m-1$ 个松弛量，RACBF 有一个辅助控制和一个松弛量。Lean 直接计算两种乘积类型的 `Module.finrank`，得到
+
+$
+d_P=q+2m-1,\qquad d_R=q+2,\qquad
+d_R<d_P\ \Longleftrightarrow\ m\ge2,\qquad
+d_P<d_R\ \Longleftrightarrow\ m=1 .
+$
+
+见 [ADA-019](TheoremIndex.md#ada-019)、[ADA-020](TheoremIndex.md#ada-020)。若采用相同的严格递增维数成本函数 $f$，上述次序才直接传递给该模型。另有附加工作量 $e_P,e_R$ 时，RACBF 总成本较低恰当且仅当 $e_R-e_P<f(d_P)-f(d_R)$。见 [ADA-021](TheoremIndex.md#ada-021)、[ADA-022](TheoremIndex.md#ada-022)。[模型检验](../Tests/AdaptiveComparison.lean)取 $q=1,m=2,f(d)=d^3$，维数差带来的节省为 $64-27=37$，额外工作多 37 时打平，多 38 时次序反转。这是合成成本，未测量运行时间，也没有从两个多项式上界推出求解器快慢或无条件的方法选择建议。
+
+<a id="hybrid632"></a>
+
+## 一阶混合模型 · 项目扩展
+
+原书提出同时引入松弛量和部分罚权的方向，没有指定唯一的混合方程。本项目选择在物理间隙行使用非负罚权 $p$，在辅助行保留固定增益 $k\ge0$。令 $\dot r=\nu$，沿同一物理执行要求
+
+$
+\dot b-\nu+p(b-r)\ge0,\qquad \nu+kr\ge0 .
+$
+
+- 辅助输入自由时，固定 $p\ge0$ 后投影恰为 $\dot b+kr+p(b-r)\ge0$。可取 $\nu=-kr$。令 $p=k$ 恢复同斜率松弛行的投影，固定 $r=\nu=0$ 恢复一阶罚权行。见 [ADA-023](TheoremIndex.md#ada-023)、[ADA-024](TheoremIndex.md#ada-024)、[ADA-025](TheoremIndex.md#ada-025) 和[实际 RACBF 输入](../Tests/AdaptiveHybrid.lean#L28)、[实际 PACBF 输入](../Tests/AdaptiveHybrid.lean#L70)。
+- 若 $r\le b$，自由罚权可行恰好要求 $r<b$ 或 $\dot b+kr\ge0$。当 $r=b$ 时，调节 $p$ 不再起作用。[零间隙测试](../Tests/AdaptiveHybrid.lean#L88)中纯 PACBF 可行而混合行无解。若 $0\le p\le M$，检验 $p=M$ 即可。对 $0\le r\le b$，在**所有实数速率**上，混合行覆盖同上界的纯罚权行当且仅当 $r=0$ 或 $M\le k$。必要性用 $\dot b=-Mb$，对具体受限输入系统应先确认该速率可达。见 [ADA-026](TheoremIndex.md#ada-026)、[ADA-027](TheoremIndex.md#ada-027)、[ADA-028](TheoremIndex.md#ada-028)。
+- 同一段上的实际相对导数和两行成立且 $0\le r(a)\le b(a)$ 时，分别对 $r$ 和 $b-r$ 作非负比较，得到 $0\le r(t)\le b(t)$。若 $b(a)>0$，则正的预留初值足以保持严格正，预留初值为零时可补充该段罚权有界。见 [ADA-029](TheoremIndex.md#ada-029)、[ADA-030](TheoremIndex.md#ada-030)、[正预留执行](../Tests/AdaptiveHybrid.lean#L46)及[反例 119 的触零复验](../Tests/AdaptiveHybrid.lean#L77)。结论没有涉及高阶混合链的递归最优控制。
+
+[调用与复验](LibraryUsage.md#adaptive-comparison)给出从总入口导入后可直接运行的例子。
+
 <a id="update"></a>
 
 ## 维护与复验
 
-按[入库流程](TheoremAdmission.md#chapter-membership)登记主库编号与来源。前两批各新增 16 条公开结论，第 6.2.2 节新增 29 条，第 6.2.3 节新增 20 条，第 6.3 节新增 23 条，第 6.3.1 节新增 30 条，第 6 章累计 134 条。[式 (6.33) 的下游调用](LibraryUsage.md#racbf-qp)独立证明了逐点最优与积分最优。[定理 6.3 的下游调用](LibraryUsage.md#pacbf-qp)同时检查任意有限步和保持段端点。定理 6.2 的[下游项目](../integration/Downstream/IntegralDemo/PACBFStrict.lean#L23)直接验证真实轨迹、等价式的两个方向及指数估计，历史中的 `v0.6.0-dev` 仅标识开发批次。Lake 版本仍为 `0.5.0`，正式标签不含本章。按[本地验证](../README.md#本地验证)和[使用说明](LibraryUsage.md#pacbf)复验。
+按[入库流程](TheoremAdmission.md#chapter-membership)登记主库编号与来源。前两批各新增 16 条公开结论，第 6.2.2 节新增 29 条，第 6.2.3 节新增 20 条，第 6.3 节新增 23 条，第 6.3.1 节和第 6.3.2 节各新增 30 条，第 6 章累计 164 条。[比较接口的下游调用](LibraryUsage.md#adaptive-comparison)同时核对一条物理路径和一个混合实现。[式 (6.33) 的下游调用](LibraryUsage.md#racbf-qp)独立证明了逐点最优与积分最优。[定理 6.3 的下游调用](LibraryUsage.md#pacbf-qp)同时检查任意有限步和保持段端点。定理 6.2 的[下游项目](../integration/Downstream/IntegralDemo/PACBFStrict.lean#L23)直接验证真实轨迹、等价式的两个方向及指数估计，历史中的 `v0.6.0-dev` 仅标识开发批次。Lake 版本仍为 `0.5.0`，正式标签不含本章。按[本地验证](../README.md#本地验证)和[使用说明](LibraryUsage.md#pacbf)复验。
