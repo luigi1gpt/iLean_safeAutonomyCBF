@@ -1,12 +1,12 @@
 # 第 6 章逐式核查 · 自适应控制障碍函数
 
-[路线 10](BookMap.md#step-10) · [审查整改](Chapter6Remediation.md) · [两种检验域](#pacbf-safe-domain) · [反例 129](Assumptions.md#pacbf-129) · [两种激活](#sampled-activation) · [反例 130](Assumptions.md#pacbf-130) · [递归条件](#sampled-recursion) · [保持裕量](#hold-margin) · [反例 131](Assumptions.md#pacbf-131) · [PACBF 定义](../ILeanSafeAutonomyCBF/Adaptive/PACBF.lean) · [反例 118](Assumptions.md#pacbf-118) · [使用指南](LibraryUsage.md#pacbf) · [编号登记](TheoremChapters.tsv) · [定理 6.2](#theorem62) · [例 6.2 与式 (6.15)](#sacc62) · [定理 6.3](#theorem63) · [备注 6.3](#remark63) · [定义 6.2](#racbf-definition) · [定理 6.4](#racbf-safety) · [反例 125](#racbf-125) · [备注 6.4](#racbf-adapt) · [第 6.3.1 节](#tracking631) · [逐点判据](#program631) · [反例 126](#racbf-126) · [备注 6.5](#target631) · [备注 6.6](#noise631) · [第 6.3.2 节](#projection632) · [反例 127](#adaptive-127) · [轨迹](#trajectory632) · [递归迁移](#recursion632) · [维数](#dimension632) · [混合模型](#hybrid632) · [第 6.3.3 节](#acc633) · [反例 128](Assumptions.md#racbf-128) · [300 步](#execution633) · [最优递归](#optimal633) · [两行联合保持](#joint-hold) · [反例 132](Assumptions.md#racbf-132)
+[路线 10](BookMap.md#step-10) · [审查整改](Chapter6Remediation.md) · [两种检验域](#pacbf-safe-domain) · [反例 129](Assumptions.md#pacbf-129) · [两种激活](#sampled-activation) · [反例 130](Assumptions.md#pacbf-130) · [递归条件](#sampled-recursion) · [保持裕量](#hold-margin) · [反例 131](Assumptions.md#pacbf-131) · [PACBF 定义](../ILeanSafeAutonomyCBF/Adaptive/PACBF.lean) · [反例 118](Assumptions.md#pacbf-118) · [使用指南](LibraryUsage.md#pacbf) · [编号登记](TheoremChapters.tsv) · [定理 6.2](#theorem62) · [例 6.2 与式 (6.15)](#sacc62) · [定理 6.3](#theorem63) · [备注 6.3](#remark63) · [定义 6.2](#racbf-definition) · [定理 6.4](#racbf-safety) · [反例 125](#racbf-125) · [备注 6.4](#racbf-adapt) · [第 6.3.1 节](#tracking631) · [逐点判据](#program631) · [反例 126](#racbf-126) · [备注 6.5](#target631) · [备注 6.6](#noise631) · [第 6.3.2 节](#projection632) · [反例 127](#adaptive-127) · [轨迹](#trajectory632) · [递归迁移](#recursion632) · [维数](#dimension632) · [混合模型](#hybrid632) · [第 6.3.3 节](#acc633) · [反例 128](Assumptions.md#racbf-128) · [300 步](#execution633) · [最优递归](#optimal633) · [两行联合保持](#joint-hold) · [反例 132](Assumptions.md#racbf-132) · [物理安全投影](#pacbf-process) · [反例 133](Assumptions.md#pacbf-133) · [全时安全解](#adaptive-existence) · [反例 134](Assumptions.md#racbf-134) · [持续饱和与切换](#pacbf-retarget) · [反例 135](Assumptions.md#pacbf-135)
 
 **定理 6.1**　定理 6.1 的条件版已通过 Lean 4。给定一条增广解，主链与辅助链初值齐全、递推确实表示沿解导数、负侧增益符号正确，并且同一对控制逐时满足真实约束且末权重非负时，原障碍和全部受约束层保持非负。末权重可以取零。对原书展开式另须核对余项和输入系数，或证明执行行沿实际解不超过真实末行。
 
 **定理 6.2**　物理严格安全、所有受约束层的严格正性、存在可行罚权和给定罚权可行是不同命题。本节给出[四种条件版](#theorem62)和[反例 119–121](Assumptions.md#pacbf-119)，并在[例 6.2](#sacc62)中构造一条满足辅助动力学的罚权轨迹。
 
-**定理 6.3**　冻结程序有精确的[可行判据](#program63)。对执行行激活的采样读法，[反例 122](Assumptions.md#pacbf-122) 否定仅凭提前激活保证后继可行的推论。[反例 130](Assumptions.md#pacbf-130) 进一步覆盖同一采样点的两种激活。给出[定理 6.3 的有限步条件版](#theorem63)并用[反例 123](Assumptions.md#pacbf-123)检查目标调小后的后继。
+**定理 6.3**　冻结程序有精确的[可行判据](#program63)。对执行行激活的采样读法，[反例 122](Assumptions.md#pacbf-122) 否定仅凭提前激活保证后继可行的推论。[反例 130](Assumptions.md#pacbf-130) 进一步覆盖同一采样点的两种激活。给出[定理 6.3 的有限步条件版](#theorem63)并用[反例 123](Assumptions.md#pacbf-123)检查目标调小后的后继。[反例 135](Assumptions.md#pacbf-135) 补足持续最优饱和的情形，并分别核对实际保持与连续重求解。
 
 **第 6.2.3 节**　[式 (6.23) 与反例 124](#acc-force)区分采样点与整段的输入合法性。复用反例 121 给出[有限时间恢复判据](#acc-recovery)，再验证[双通道扰动](#acc-robust)下[300 个保持段的实际执行](#acc-policy)。
 
@@ -27,18 +27,18 @@
 | 75–76 | 91–92 | 式 (6.7)–(6.11) | [增广、辅助高阶初值与共同决策](#initial) |
 | 76–77 | 92–93 | 定义 6.1、式 (6.12) | [证书、上确界与实取](#selection) |
 | 77 | 93 | 式 (6.12)–(6.14) | [漂移余项、输入行与末层权重](#rows) |
-| 77–78 | 93–94 | 定理 6.1、证明及备注 | [有限区间、前向不变性与投影](#safety) |
+| 77–78 | 93–94 | 定理 6.1、证明及备注 | [有限区间、前向不变性与投影](#safety)、[全时解存在](#adaptive-existence) |
 | 78–79 | 94–95 | 第 6.2.1 节、定理 6.2 | [严格保持、必要性和选权](#theorem62) |
 | 80 | 96 | 例 6.2、式 (6.15) | [联合输入判据与动态辅助轨迹](#sacc62) |
 | 80 | 96 | 式 (6.16)–(6.17) | [物理积分问题与时变输入盒](#objective63) |
 | 81 | 97 | 式 (6.18)–(6.20) | [辅助行、跟踪与松弛](#tracking63) |
-| 82 | 98 | 式 (6.21)–(6.22) | [归一化和最优性](#objective63)、[冻结程序](#program63) |
-| 82–83 | 98–99 | 定理 6.3、备注 6.3 | [递归可行性](#theorem63)、[目标与噪声](#remark63) |
+| 82 | 98 | 式 (6.21)–(6.22) | [归一化和最优性](#objective63)、[冻结程序](#program63)、[物理安全过程投影](#pacbf-process) |
+| 82–83 | 98–99 | 定理 6.3、备注 6.3 | [递归可行性](#theorem63)、[目标与噪声](#remark63)、[持续饱和与切换](#pacbf-retarget) |
 | 83–84 | 99–100 | ACC、式 (6.23)、图 6.1 | [物理力、增广模型与归一化](#acc-force) |
 | 85–86 | 101–102 | 图 6.2–6.5 | [双通道扰动与逐点可行性](#acc-robust)、[30 秒执行](#acc-policy) |
 | 87 | 103 | 一级负值后的恢复 | [反例 121 的复用与精确条件](#acc-recovery) |
 | 87–89 | 103–105 | 式 (6.24)–(6.30)、定义 6.2 | [双链与输入选择](#racbf-definition) |
-| 89 | 105 | 定理 6.4 | [前向不变性](#racbf-safety)、[物理安全与反例 125](#racbf-125) |
+| 89 | 105 | 定理 6.4 | [前向不变性](#racbf-safety)、[物理安全与反例 125](#racbf-125)、[全时执行](#adaptive-existence) |
 | 89 | 105 | 备注 6.4 | [辅助输入消元与增益比较](#racbf-adapt) |
 | 89–90 | 105–106 | 辅助正规形与式 (6.31)–(6.32) | [误差、退化和收敛](#tracking631) |
 | 90 | 106 | 备注 6.5 | [参考值与后继可行性](#target631) |
@@ -335,7 +335,7 @@ $$
 | --- | --- | --- |
 | (6.16) | `TimedProblem.OriginalFeasible`、`effortCost`、`OriginalOptimal` | 要求从指定初态出发的实际解、逐时输入与物理安全。比较可积的能耗，省去终端项。 |
 | (6.17) | `TimedBox.atTime` | 每个时刻取同一组坐标、不同时变边界。检查整段时不能只看采样起点。 |
-| (6.21) | `Objective.raw`、`TimedProblem.AugmentedFeasible` | 同一增广解满足物理及辅助动力学、末权重非负和所有执行行。单独调用安全定理才能从这些行推出安全。 |
+| (6.21) | `Objective.raw`、`TimedProblem.AugmentedFeasible` | 同一增广解满足物理及辅助动力学、末权重非负和所有执行行。补全初值与证书后可直接调用[物理安全投影](#pacbf-process)。 |
 | (6.22) | `Objective.normalized`、`Design.horizon` | 仅换代价函数，保持同一组约束。`Design.point` 取实际状态处的一次决策。 |
 
 记 $r=p_m$，$n=m-1$。第 82 页两式中的两项求和都到 $m-1$。$q$ 维物理输入、两组 $n$ 维辅助量和一个标量 $r$ 合计 $q+2m-1$ 个实数。库中决策顺序为 $((u,\nu),r,\delta)$。令 $L=u_{\rm lim}$、$a_i=\nu_{i,\max}$、$s_i=\delta_{i,\max}$、$R=p_{m,\max}$。两种被积函数为
@@ -385,6 +385,29 @@ $$
 - **从证书到见证**　[PACBF-055](TheoremIndex.md#pacbf-055) 使用主链区域、原联合决策集紧性和当前物理盒包含静态输入集，从零末权重处的上确界提取见证。时变盒缩小时须重新检验。无界域可像[反例 122 的证书](../Examples/PACBFActivation.lean#L249)那样直接构造。
 - **从可行到最优**　[PACBF-052](TheoremIndex.md#pacbf-052) 只要求某一非空可行子水平集紧，代价在其上连续。[边界测试](../Tests/AdaptiveFeasibility.lean)验证负方向无界的线性成本可以导致有解却无最优解。此测试用于一般程序，未把无约束通道附加给原书。
 - **从轨迹到单点**　[PACBF-056](TheoremIndex.md#pacbf-056)、[PACBF-057](TheoremIndex.md#pacbf-057) 将 `Design.horizon` 的增广可行过程投影到同一状态，并给出冻结代价的二次性条件。若将书式 (6.12) 作为执行行，还需核对与真实行的[展开关系](#rows)。逐点极小不自动推出积分最优。
+
+<a id="pacbf-process"></a>
+
+## 式 (6.16)–(6.22) · 从给定增广过程到原问题的物理安全
+
+[审查报告第 13 页](第6章_自适应控制障碍函数理论库只读审查报告_92558e0.pdf#page=13)指出，检验某时刻的决策只能说明该时刻的约束成立。原问题还要求整个闭区间上的安全。这里把[定理 6.1 的沿解论证](#safety)用于书页 80–82 的同一条过程。与 [RACBF-036](TheoremIndex.md#racbf-036) 一样，先给出执行证据，再提取安全结论。
+
+令 $T>0$，$P=B.\mathrm{horizon}(y_0,T)$。状态和决策分别写成 $y(t)=(x(t),z(t))$、$w(t)=((u(t),\nu(t)),r(t),\delta(t))$。要求 $P$ 的硬约束来自同一设计 $B$，采用联合系统的实际递归末行。若直接用展开式 (6.14)，先核对[等式或沿解下界](#rows)。单独的上确界检验 (6.12) 没有指定实际执行的输入。
+
+**投影定理**　设设计有受限域真实行证书，递推满足 `Regular` 与 `Signs`，初态属于主链与全部辅助链安全集的交。全域证书可通过 `onSafe` 限制。则
+
+$$
+P.\mathrm{AugmentedFeasible}(y,w)
+\ \Longrightarrow\
+P.\mathrm{OriginalFeasible}(x,u).
+$$
+
+1. [PACBF-102](TheoremIndex.md#pacbf-102) 把实际输入信号写成 $k(t,\cdot)=(u(t),\nu(t))$。由两路微分方程及[增广解等价式](../ILeanSafeAutonomyCBF/Dynamics/Augmentation.lean#L95)合成同一 $[0,T]$ 上的联合解。此步不要求硬约束的具体形式。
+2. [PACBF-103](TheoremIndex.md#pacbf-103) 对时刻 $t$ 取出[当前决策](TheoremIndex.md#pacbf-056)，按[冻结行等价式](TheoremIndex.md#pacbf-054)提取实际输入对。每条辅助行与主行使用同一个 $\nu(t)$，末权 $r(t)$ 来自该决策且非负。
+3. [PACBF-104](TheoremIndex.md#pacbf-104) 用两个起点等式得到 $y(0)=y_0$，再调用[定理 6.1 的沿解证明](../ILeanSafeAutonomyCBF/Adaptive/PACBF.lean#L289)。先由辅助链推出各动态罚权非负，再对主链逐层比较，得到 $y(t)$ 全段留在联合安全集。已知实际过程时，这一步只使用证书中的辅助 HOCBF 条件，无需主行上确界。
+4. [PACBF-105](TheoremIndex.md#pacbf-105) 复用[物理初值、实际解与两类输入约束](../ILeanSafeAutonomyCBF/Adaptive/Objective.lean#L239)，补上 $b(x(t))\ge0$，得到原问题的[完整可行性](../ILeanSafeAutonomyCBF/Adaptive/Objective.lean#L245)。物理状态、控制及时间区间均不改变。
+
+**检验与限制**　[反例 133](Assumptions.md#pacbf-133)删去主链一级初值后，增广过程仍可行，物理输出在 $t=1$ 触零、随后为负。[独立二阶正例](LibraryUsage.md#pacbf-process)在相同输入盒和目标下验证完整初值。这里不构造全时解，也不从逐点有解推出存在可行过程。物理代价、原增广代价及归一化代价的可积性分别核实。投影只传递可行性，不含最优性结论。前述[固定比例标定](#objective63)比较的是同一增广可行域上的两个目标。
 
 <a id="theorem63"></a>
 
@@ -457,10 +480,44 @@ $$
 
 **固定当前状态**　改变 $p_i^*$ 只改软行和目标函数、保持硬域及主行时，[PACBF-051](TheoremIndex.md#pacbf-051) 证明可行性双向保持，与目标是否减小无关。若把目标直接设为当前状态或对 $r$ 增加上限，适用条件已改变。$p_m^*$ 进入末项代价，$p_i^*$ 在 $i<m$ 时通过跟踪误差进入软行。
 
-**比较两条执行**　[PACBF-058](TheoremIndex.md#pacbf-058) 需要一个跨轨迹事实，例如在较大目标首次激活时，较小目标对应的执行也激活。仅有参数大小关系不能提供这一事实。[反例 123](../Tests/PACBFRemark.lean#L280)给出两个采样节点上的差异，两次均从 $t_a=0$ 开始激活。从目标 1 改到 $1/2$ 后，下一节点从可行变为不可行。见[整族公式及读法限制](Assumptions.md#pacbf-123)。原备注中持续取边界控制的无限时域前提需要另核，且某个饱和控制可行不等于所有较小目标的最优轨迹均可继续。
+**比较两条执行**　[PACBF-058](TheoremIndex.md#pacbf-058) 需要一个跨轨迹事实，例如在较大目标首次激活时，较小目标对应的执行也激活。仅有参数大小关系不能提供这一事实。[反例 123](../Tests/PACBFRemark.lean#L280)给出两个采样节点上的差异，两次均从 $t_a=0$ 开始激活。从目标 1 改到 $1/2$ 后，下一节点从可行变为不可行。见[整族公式及读法限制](Assumptions.md#pacbf-123)。[持续饱和加强版](#pacbf-retarget)核查较大目标始终取边界的情形。
 
 **有界噪声**　[PACBF-053](TheoremIndex.md#pacbf-053) 对固定决策验证
 $\forall e\in[-\rho,\rho],\ A(w)+e+rB\ge0\iff A(w)-\rho+rB\ge0$，其中 $\rho\ge0$。量词顺序为先选决策、后容许扰动。[余量测试](../Tests/AdaptiveFeasibility.lean)给出标称取等及增加单位余量的对照。若误差经负系数进入、作用于状态测量、改变输入域或影响后续轨迹，须先构造统一有效的行下界，并对所有允许扰动的实际后继核查留域。只试一个正端点不能提供这类保证。
+
+<a id="pacbf-retarget"></a>
+
+### 备注 6.3 · 持续饱和与改变目标后的递归可行性
+
+原书第 83 页（PDF 第 99 页），[审查报告第 15 页](第6章_自适应控制障碍函数理论库只读审查报告_92558e0.pdf#page=15)。在固定状态只改软行或目标，仍可沿用原来的硬约束见证。跨采样节点时，最优输入会改变下一次求解的状态。仅比较目标大小无法比较两个实际后继。
+
+**反例与适用范围**　[反例 135](Assumptions.md#pacbf-135) 加强反例 123。两次最优执行的主行均在起点取等。大目标的唯一最优控制对任意未来时刻持续取下界，且[每个有限采样前缀都递归可行](../Tests/PACBFSaturationRecursive.lean#L55)。小目标的唯一首步最优决策保持一秒后，[后继对任何目标均不可行](../Examples/PACBFSaturation.lean#L301)。
+
+| 读法 | 结论 |
+| --- | --- |
+| 逐时最优控制持续取边界，执行行在起点激活 | 上述模型满足两个前提，调小目标的采样递归推论失败。 |
+| 可行性要求所有输入都取边界 | [实际有内部可行输入](../Examples/PACBFSaturation.lean#L275)。若要求同一联合输入由可行性唯一确定，可用下文更强条件。 |
+| 式 (6.12) 的上确界取等 | 两个首步取值均[不满足该条件](../Tests/PACBFSaturationScope.lean#L262)。不能据此判定这一读法。 |
+| 只要求存在某个可行策略 | 改变目标后原大目标策略仍[全时可行](../Tests/PACBFSaturationScope.lean#L279)，无需保持新目标下的最优性。 |
+| 每个时刻都重新求解并实际执行新最优输入 | 小目标下[存在短时解](../Tests/PACBFSaturationScope.lean#L227)，任一这样的经典闭段解都满足 [$T<2$](../Tests/PACBFSaturationScope.lean#L131)。上界来自新闭环的状态估计，精确时长待定。 |
+
+**一步判据**　记 $Q$ 为原目标，$R$ 为新目标。两个程序共用转移关系 `step`。在第 $i$ 个节点、状态 $x$ 处，`CanAdvance` 表示至少存在一个最优解，且每个最优解至少对应一次实际转移。`Next` 汇集所有最优解的全部后继，保留其中不可行的状态。令 $C_Q^N(i)$ 为可继续 $N$ 步的状态集，$C_Q^0(i)$ 为冻结可行集。[PACBF-108](TheoremIndex.md#pacbf-108) 给出
+$$
+x\in C_Q^{N+1}(i)\quad\Longleftrightarrow\quad
+\mathrm{CanAdvance}_Q(i,x)\ \land\
+\mathrm{Next}_Q(i,x)\subseteq C_Q^N(i+1).
+$$
+只检验包含关系会漏掉没有最优解或某个最优解无实际后继的情形。
+
+**三种补充条件**
+
+1. **共同可延续域。** 已有参考程序的域族 $K_i$，在其中验证新程序可推进、所有新后继留在 $K_{i+1}$，并验证终端可行性迁移。[PACBF-109](TheoremIndex.md#pacbf-109) 得到新程序的同一域族。
+2. **后继包含。** 终端可行性可迁移，且在参考程序可推进处，新程序也可推进并满足 $\mathrm{Next}_R(i,x)\subseteq\mathrm{Next}_Q(i,x)$。[PACBF-110](TheoremIndex.md#pacbf-110) 对剩余步数归纳。包含方向保证新目标没有未经参考程序检验的后继。该条件充分，[独立下游正例](LibraryUsage.md#pacbf-retarget)证明它并非必要。
+3. **可行性唯一确定联合输入。** 仅更换软行和代价，且新目标最优值可取。把新决策的软松弛改成参考软行的值，即得到同输入的参考可行决策。若所有参考可行决策都使用同一实际联合输入，且转移只依赖当前节点、状态和此输入，则 [PACBF-111](TheoremIndex.md#pacbf-111) 给出迁移。只固定物理输入而允许辅助输入改变状态时，还需验证后继覆盖。
+
+**何时共同域也是必要的**　[允许逐节点任意切换](../ILeanSafeAutonomyCBF/Synthesis/AdaptiveRetarget.lean#L34)要求每次可任选 $Q$ 或 $R$，并对所选目标的每个最优解及其全部实际后继继续验证，末节点两个程序均可行。[PACBF-112](TheoremIndex.md#pacbf-112) 证明，对固定起点及有限终点 $T$，该性质等价于存在包含起点、对两程序都保持的同一域族。必要性取第 $i$ 个域为还能任意切换 $T-i$ 步的全部状态，充分性对剩余步数归纳。[PACBF-113](TheoremIndex.md#pacbf-113) 取两个常值目标序列，得到分别递归可行。
+
+这些条件不要求目标有大小顺序。按节点作出的结论不包含采样间安全性。使用实际保持段时，应独立检查保持期间的状态或执行行，参见[保持裕量](#hold-margin)。
 
 <a id="acc-force"></a>
 
@@ -1269,8 +1326,46 @@ $$
 
 [备用策略](../Examples/RACBFHoldBackup.lean#L29)在物理状态上沿用已有反馈，取 $\nu=0$。从 $r=3,q=0$ 出发，[所有实际辅助解](../Examples/RACBFHoldBackup.lean#L55)保持该状态。把物理段证书和辅助轨迹合并，[全段结论](../Examples/RACBFHoldBackup.lean#L115)给出两硬行、速度与输入界、物理安全、投影可行裕量至少 $1/5$ 及后继留域。[任意有限步](../Examples/RACBFHoldBackup.lean#L124)与[指定扰动序列的四维拼接轨迹](../Examples/RACBFHoldBackup.lean#L142)都从原初态直接执行备用反馈。固定与时变道路各有 300 步实例。没有假设首段采用最优输入后可以无条件切入此策略。
 
+<a id="adaptive-existence"></a>
+
+## 定理 6.1 与 6.4 · 从指定初态得到全时安全解
+
+书页 77–78、89（PDF 第 93–94、105 页）。[审查报告第 14 页](第6章_自适应控制障碍函数理论库只读审查报告_92558e0.pdf#page=14)要求核实全时执行的存在性。原有 [PACBF](#safety) 和 [RACBF](#racbf-safety) 接口回答每条已给定的解是否安全。这里保留这些结论，另补从指定状态出发的存在见证。
+
+令 $F$ 为选定反馈下的**完整增广闭环向量场**，$C(t)$ 为主链与辅助链安全集的交，$z\in C(a)$。将从时刻 $a$ 起的全时解记作 $\mathrm{Sol}_a(F,y)$，新增结论为
+
+$$
+\exists y,\quad \mathrm{Sol}_a(F,y)\ \land\ y(a)=z\ \land\
+\forall t\ge a,\quad y(t)\in C(t)\ \land\ b(x(t))\ge0 .
+$$
+
+**怎样得到这条解**　若已有同一 $F,a,z$ 的 `HasSolutionFrom` 见证，[PACBF-106](TheoremIndex.md#pacbf-106) 与 [RACBF-072](TheoremIndex.md#racbf-072) 分别将它接入定理 6.1 和 6.4。先对合格初态的所有实际解证明执行条件并调用前向不变性，再对选出的解提取物理输出。PACBF 要求真实递归行的受限域证书、`Regular`、`Signs` 和非负末权。RACBF 要求双链证书、`Signs` 及同一控制对的联合执行。初值包含所有受约束层。两条定理都保留指定初值和联合状态，避免只得到某个其他初态的解。
+
+### 三种充分条件及其区别
+
+| 路线 | 需要核对的条件 | 如何得到存在见证 |
+| --- | --- | --- |
+| A · 一致状态 Lipschitz | 两个状态空间完备。$F$ 对各固定状态时间连续，对状态有与未来时刻无关的全局 Lipschitz 常数。 | 复用[统一 Lipschitz 界下的前向完备定理](../ILeanSafeAutonomyCBF/Dynamics/GlobalExistence.lean#L29)得到全时解。若相应的执行约束在每个未来时刻和每个状态成立，可直接调用 [PACBF-107](TheoremIndex.md#pacbf-107) 或 [RACBF-073](TheoremIndex.md#racbf-073)。 |
+| B · 线性增长 | 增广状态空间的闭球紧，$F$ 关于时间与状态联合局部 Lipschitz。每个 $b\ge a$ 存在 $c_b\ge0$，对 $s\in[b,b+2]$ 及所有 $y$ 有 $\|F(s,y)\|\le c_b(1+\|y\|)$。 | [DYN-028](TheoremIndex.md#dyn-028)给出每个初态的全时解。$c_b$ 可随时间窗变化。 |
+| C · 紧集内延拓 | 同样要求闭球紧及联合局部 Lipschitz。初态在紧集 $K$ 内。从任一未来时刻、任一 $K$ 内状态重启的每条**有限段**解都留在 $K$ 内。 | [DYN-029](TheoremIndex.md#dyn-029)只要求给定起点在 $K$ 内，无需全空间线性增长界。 |
+
+路线 B、C 的闭球紧条件在有限维实赋范状态空间中成立。它们的存在结论可直接作为两类 `exists_safe` 的输入。逐状态执行比沿安全起点的解执行更强，[下游对比](LibraryUsage.md#adaptive-existence)检验了两者的区别。三条路线均为充分条件。
+
+### 延拓论证
+
+1. [DYN-027](TheoremIndex.md#dyn-027) 允许每个 $[b,b+1]$ 有自己的正步长 $\delta_b$。在区间内从域内任一状态均可向前解至少 $\delta_b$ 时，依次拼接到 $\min(b+n\delta_b,b+1)$。有限段保持保证下一步可以重启。有限次后到达 $b+1$，再用[统一步长拼接](../ILeanSafeAutonomyCBF/Dynamics/Continuation.lean#L99)覆盖整个半轴。此步不假设唯一性。
+2. [局部构造](../ILeanSafeAutonomyCBF/Dynamics/LocalGrowth.lean#L74)在时间与状态的紧柱体上取得一个 Lipschitz 常数。若半径 $R$ 的球上速度至多为 $MR$，则步长 $1/(M+1)$ 至多为 1，且速度上界乘该步长不超过 $R$。这满足 Picard–Lindelöf 存在定理所需的半径条件。
+3. 在线性增长情形，以当前状态 $x$ 为中心取 $R=1+\|x\|$。球内 $1+\|y\|\le2R$，故 $M=2c_b$ 可独立于该状态选取。从 $[b,b+1]$ 内起步至多前进 1，正好由 $[b,b+2]$ 上的估计覆盖。
+4. 在紧集情形，取包住 $K$ 的闭球并把半径增加 1。在该球与 $[b,b+2]$ 的乘积上取得速度上界。每次重启使用以当前状态为中心的单位闭球。由有限段保持反复使用这个上界，不假定待证的全时解已经存在。
+
+### 正例与适用边界
+
+- [PACBF 增长正例](../Tests/PACBFGrowth.lean#L74)取标量积分器和 $u(t,x)=\min(\max(tx,0),1)$，末权取零。速度有界，却[不存在统一状态 Lipschitz 常数](../Tests/PACBFGrowth.lean#L47)。对候选常数 $K$ 取 $t=K+1$，比较 $x=0$ 与 $1/t$ 即可。路线 B 给出[前向完备](../Tests/PACBFGrowth.lean#L58)。
+- [反例 134](Assumptions.md#racbf-134)中反馈是线性的，联合场含二次项。完整双链初域为 $0\le r_0\le x_0$。在此域内，存在全时安全解当且仅当 $x_0\le1$。在[紧三角形](../Tests/RACBFEscapeCompact.lean#L29)上另行证明[所有有限重启解留域](../Tests/RACBFEscapeCompact.lean#L92)，由路线 C 得到[全时安全解](../Tests/RACBFEscapeCompact.lean#L116)。
+- [独立下游](LibraryUsage.md#adaptive-existence)保留同一控制律、输入盒和 $(2,1)$，只去掉物理漂移的二次项，路线 A 即能证明全时安全。由此可定位逃逸的来源。若问题已单独假定闭环前向完备，反例不满足该前提。它检验的是能否仅由反馈正则性与障碍约束推得全时执行，未否定给定解上的安全保证。
+
 <a id="update"></a>
 
 ## 维护与复验
 
-按[入库流程](TheoremAdmission.md#chapter-membership)登记主库编号与来源。前两批各新增 16 条公开结论，第 6.2.2 节新增 29 条，第 6.2.3 节新增 20 条，第 6.3 节新增 23 条，第 6.3.1 节和第 6.3.2 节各新增 30 条，第 6.3.3 节新增 10 条，初审时第 6 章累计 174 条。[P1-01](Chapter6Remediation.md#p1-01) 新增 PACBF-082–087，[P1-02](Chapter6Remediation.md#p1-02) 新增 PACBF-088–096，[P1-03](Chapter6Remediation.md#p1-03) 新增 PACBF-097–101，[P1-04](Chapter6Remediation.md#p1-04) 新增 RACBF-064–071，累计 202 条。[车辆间距的下游调用](LibraryUsage.md#racbf-acc)直接核验临界加速度和实际受扰解。[比较接口的下游调用](LibraryUsage.md#adaptive-comparison)同时核对一条物理路径和一个混合实现。[式 (6.33) 的下游调用](LibraryUsage.md#racbf-qp)独立证明了逐点最优与积分最优。[定理 6.3 的下游调用](LibraryUsage.md#pacbf-qp)同时检查任意有限步和保持段端点。定理 6.2 的[下游项目](../integration/Downstream/IntegralDemo/PACBFStrict.lean#L23)直接验证真实轨迹、等价式的两个方向及指数估计，历史中的 `v0.6.0-dev` 仅标识开发批次。Lake 版本仍为 `0.5.0`，正式标签不含本章。按[本地验证](../README.md#本地验证)和[使用说明](LibraryUsage.md#pacbf)复验。
+按[入库流程](TheoremAdmission.md#chapter-membership)登记主库编号与来源。前两批各新增 16 条公开结论，第 6.2.2 节新增 29 条，第 6.2.3 节新增 20 条，第 6.3 节新增 23 条，第 6.3.1 节和第 6.3.2 节各新增 30 条，第 6.3.3 节新增 10 条，初审时第 6 章累计 174 条。[P1-01](Chapter6Remediation.md#p1-01) 新增 PACBF-082–087，[P1-02](Chapter6Remediation.md#p1-02) 新增 PACBF-088–096，[P1-03](Chapter6Remediation.md#p1-03) 新增 PACBF-097–101，[P1-04](Chapter6Remediation.md#p1-04) 新增 RACBF-064–071，[P2-01](Chapter6Remediation.md#p2-01) 新增 PACBF-102–105。[P2-02](Chapter6Remediation.md#p2-02) 新增 DYN-027–029、PACBF-106–107 与 RACBF-072–073。[P2-03](Chapter6Remediation.md#p2-03) 新增 PACBF-108–113，累计 219 条。[车辆间距的下游调用](LibraryUsage.md#racbf-acc)直接核验临界加速度和实际受扰解。[比较接口的下游调用](LibraryUsage.md#adaptive-comparison)同时核对一条物理路径和一个混合实现。[式 (6.33) 的下游调用](LibraryUsage.md#racbf-qp)独立证明了逐点最优与积分最优。[定理 6.3 的下游调用](LibraryUsage.md#pacbf-qp)同时检查任意有限步和保持段端点。定理 6.2 的[下游项目](../integration/Downstream/IntegralDemo/PACBFStrict.lean#L23)直接验证真实轨迹、等价式的两个方向及指数估计，历史中的 `v0.6.0-dev` 仅标识开发批次。Lake 版本仍为 `0.5.0`，正式标签不含本章。按[本地验证](../README.md#本地验证)和[使用说明](LibraryUsage.md#pacbf)复验。

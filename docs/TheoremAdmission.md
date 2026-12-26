@@ -148,6 +148,9 @@ python -B scripts/test_evidence.py -v
 | 调小目标或有界扰动是否保持保证？ | 区分同一状态与不同闭环轨迹，注明扰动进入位置、是否共用同一决策及时间范围。参见[备注 6.3](Chapter6Coverage.md#remark63)与[反例 123](Assumptions.md#pacbf-123)。 |
 | 最优命令的鲁棒主行在采样间能否保持？ | 写明保持的决策、实际演化的罚权与可重选的松弛。核对最优解、真实解存在性和段内残差。用[反例 131](Assumptions.md#pacbf-131)区分主行失效、物理越界及后继无解。若使用[保持裕量](Chapter6Coverage.md#hold-margin)，写清覆盖时长及是否改用备用反馈。 |
 | 时变力界是否覆盖整个保持段？ | 对[式 (6.23)](Chapter6Coverage.md#acc-force)核对制动力符号、质量与重力系数，区分输入力除以质量和扣除阻力后的净加速度。注明共同力区间的取法、单调方向或 Lipschitz 余量。用[反例 124](../Tests/Counterexamples/PACBFForce.lean#L43)检验只查起点的推理。 |
+| 改变目标后能否迁移递归可行性？ | 核对激活语义、输入盒和实际转移。区分最优饱和与可行性强制同一联合输入，检查全部最优后继和空分支。固定目标、任意切换和连续重求解须分别验证。对照[反例 135](Assumptions.md#pacbf-135)、[共同可延续域条件](Chapter6Coverage.md#pacbf-retarget)与[独立下游](LibraryUsage.md#pacbf-retarget)。 |
+| 给定初值能否得到全时安全解？ | 分别核对已有解上的不变性与该初值的解存在性。说明执行条件是逐状态还是沿解。若由反馈推导存在性，检查[联合闭环场与延拓条件](Chapter6Coverage.md#adaptive-existence)，用[反例 134](Assumptions.md#racbf-134)和[下游正例](LibraryUsage.md#adaptive-existence)检验时间域、初值和量词。 |
+| 从增广过程能否投影出原问题的可行过程？ | 将约束绑定[同一设计](Chapter6Coverage.md#pacbf-process)，合成两路解并核对实际决策、主辅完整初值、静态和时变输入集。以[反例 133](Assumptions.md#pacbf-133)和[独立正例](LibraryUsage.md#pacbf-process)检验安全投影。涉及积分比较时，另查可积性、可行域和目标次序。 |
 | 是否证明有限时间恢复？ | 区分首次非负和严格转正，检查[加权残差积分](Chapter6Coverage.md#acc-recovery)与初始缺口的大小。用正余量给出期限时，须证明实际解及残差下界覆盖该期限。用[反例 121 的恢复检验](../Tests/PACBFRecovery.lean#L36)排除只凭严格递增推断恢复。 |
 | 鲁棒可行性是否能沿同一策略延续？ | [扰动行](Chapter6Coverage.md#acc-robust)须注明扰动的单位、界及进入位置，核实收紧层初值和辅助输入限制。[策略递归](Chapter6Coverage.md#acc-policy)先定决策再量化扰动，分别核查解存在、所有允许路径的段内安全、后继留域和末端可行性。另证最优性后才可称为最优策略。 |
 | RACBF 有无全段共用的辅助输入？ | 核对[辅助状态的实际演化](Chapter6Coverage.md#joint-hold)、整段物理力盒及跨时刻上下界。分别检验保持原命令、重新选取输入对和备用反馈。以[反例 132](Assumptions.md#racbf-132)检查起点最优、段内合格和终点可重选的区别。 |

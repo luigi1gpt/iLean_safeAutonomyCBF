@@ -10,7 +10,7 @@
 
 ## 目前可以使用哪些成果
 
-**开发版**　[第 6 章](Chapter6Coverage.md)已完成定义 6.1 与定理 6.1、[定理 6.2](#pacbf-strict)、[定理 6.3 的条件版](#pacbf-qp)及[第 6.2.3 节 ACC 案例](#pacbf-acc)。第 6.3 节已完成 [RACBF 定义 6.2 与定理 6.4 的条件版](#racbf)、[第 6.3.1 节的 RACBF 优化](#racbf-qp)、[第 6.3.2 节的比较](#adaptive-comparison)和[第 6.3.3 节的巡航控制](#racbf-acc)。开发版共 184 个专题模块、1085 条公开定理与引理、132 个编号反例及 48 个独立下游模块。参见 [PACBF 保持裕量](#pacbf-hold)与 [RACBF 共同辅助输入](#racbf-hold)。
+**开发版**　[第 6 章](Chapter6Coverage.md)已完成定义 6.1 与定理 6.1、[定理 6.2](#pacbf-strict)、[定理 6.3 的条件版](#pacbf-qp)及[第 6.2.3 节 ACC 案例](#pacbf-acc)。第 6.3 节已完成 [RACBF 定义 6.2 与定理 6.4 的条件版](#racbf)、[第 6.3.1 节的 RACBF 优化](#racbf-qp)、[第 6.3.2 节的比较](#adaptive-comparison)和[第 6.3.3 节的巡航控制](#racbf-acc)。开发版共 188 个专题模块、1102 条公开定理与引理、135 个编号反例及 51 个独立下游模块。参见[目标切换](#pacbf-retarget)、[全时安全解](#adaptive-existence)、 [PACBF 物理安全投影](#pacbf-process)、[PACBF 保持裕量](#pacbf-hold)与 [RACBF 共同辅助输入](#racbf-hold)。
 
 `v0.5.0` 收录了[第 5 章的 4/4 项](Chapter5Coverage.md#composite)及审查整改 [P1-01](Chapter5Remediation.md#p1-01)、[P1-02](Chapter5Remediation.md#p1-02)、[P1-03](Chapter5Remediation.md#p1-03)、[P1-04](Chapter5Remediation.md#p1-04)、[P2-01](Chapter5Remediation.md#p2-01)、[P2-02](Chapter5Remediation.md#p2-02)、[P2-03](Chapter5Remediation.md#p2-03)、[P2-04](Chapter5Remediation.md#p2-04)、[P2-05](Chapter5Remediation.md#p2-05)、[P2-06](Chapter5Remediation.md#p2-06)、[P2-07](Chapter5Remediation.md#p2-07)、[P2-08](Chapter5Remediation.md#p2-08)、[P2-09](Chapter5Remediation.md#p2-09)、[P2-10](Chapter5Remediation.md#p2-10)、[P3-01](Chapter5Remediation.md#p3-01)、[P3-02](Chapter5Remediation.md#p3-02) 和 [P3-03](Chapter5Remediation.md#p3-03)。[发布版总入口](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/blob/v0.5.0/ILeanSafeAutonomyCBF.lean)直接导入 73 个模块，覆盖 [154 个专题模块](Architecture.md#modules)和 [883 条公开定理与引理](TheoremIndex.md)。[编号反例](Assumptions.md)共 117 项。
 
@@ -2724,7 +2724,125 @@ lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.Ad
 lake -d integration/Downstream --no-cache env leanchecker --verbose IntegralDemo.AdaptiveQP
 ```
 
-[反例 122](Assumptions.md#pacbf-122) 可用于识别仅查采样点的论证。[反例 123](Assumptions.md#pacbf-123) 检验改变目标导致后继状态不同的情形。两个例子都不能用来否定满足保持段假设的结论。
+[反例 122](Assumptions.md#pacbf-122) 可用于识别仅查采样点的论证。[反例 123](Assumptions.md#pacbf-123) 检验改变目标导致后继状态不同的情形。两个例子都不能用来否定满足保持段假设的结论。若已知大目标的最优控制持续饱和，参见下节的[目标调整判据](#pacbf-retarget)。
+
+<a id="pacbf-retarget"></a>
+
+### 两个目标下如何复用递归可行性
+
+先区分需要迁移的结论。仅在同一状态改变软行与代价，可用 [`retarget_iff`](TheoremIndex.md#pacbf-051)。要比较后续执行，须把每个最优解和它的每个实际后继都纳入检查。
+
+| 已有条件 | 接口与用途 |
+| --- | --- |
+| 逐步验证 | [`recursive_succ_iff_next`](TheoremIndex.md#pacbf-108) 将非终端条件分为 `CanAdvance` 和 `Next` 包含。 |
+| 两目标的后继都留在共同域中 | 用 [`InvariantThrough.retarget`](TheoremIndex.md#pacbf-109) 构造第二份保持证明，再用 [`switching_iff_exists_common`](TheoremIndex.md#pacbf-112) 证明任意切换，用 [`Switching.recursive_both`](TheoremIndex.md#pacbf-113) 取得两种固定目标的结论。 |
+| 新目标的后继包含于原目标后继集 | [`Recursive.of_next_subset`](TheoremIndex.md#pacbf-110) 还需可执行性和终端可行性迁移。 |
+| 所有可行决策给出相同的实际联合输入 | [`Recursive.retarget_of_forced`](TheoremIndex.md#pacbf-111) 另验转移只取决于该输入和新目标最优值实取。 |
+
+**可运行正例**　[独立下游程序](../integration/Downstream/IntegralDemo/PACBFRetarget.lean#L24)对 $\dot x=u-1$ 采用精确恒输入更新，$0\le u\le1$，主行为 $u-1+rx\ge0$。代价取 $(u^2+(r-q)^2)/2$。首段长 1，其余每段长 $1/2$。对固定 $q\in[0,1]$ 和 $x\in[0,1]$，[最优输入](../integration/Downstream/IntegralDemo/PACBFRetarget.lean#L72)为
+$$
+u_q=\frac{1-qx}{1+x^2},\qquad r_q=q+xu_q .
+$$
+
+从 $x=1$ 出发，参考目标 1 的最优输入[先取下界，随后一直取上界](../integration/Downstream/IntegralDemo/PACBFRetarget.lean#L134)。换成 $1/2$ 后，首次后继为 $1/4$，参考目标首次后继为 0，所以[后继包含不成立](../integration/Downstream/IntegralDemo/PACBFRetarget.lean#L142)。但 $K_0=\{1\}$、$K_i=[0,1]$（$i>0$）对两种目标均[保持](../integration/Downstream/IntegralDemo/PACBFRetarget.lean#L85)。[实际调用](../integration/Downstream/IntegralDemo/PACBFRetarget.lean#L125)证明任意有限步内均可在 1 与给定 $q$ 之间任意切换。
+
+```lean
+theorem switching (N : ℕ) (hq : q ∈ Icc (0 : ℝ) 1) : Switching (Q 1) (Q q) step N 0 1 :=
+  switching_iff_exists_common.mpr ⟨K, by simp [K], reference _, common _ hq⟩
+
+theorem all_depths (N : ℕ) (hq : q ∈ Icc (0 : ℝ) 1) : Recursive (Q q) step N 0 1 :=
+  (switching N hq).recursive_both.2
+```
+
+在边界 $x=0$，约束本身[强制 $u=1$](../integration/Downstream/IntegralDemo/PACBFRetarget.lean#L158)，可分别使用[后继包含](../integration/Downstream/IntegralDemo/PACBFRetarget.lean#L170)和[强制输入迁移](../integration/Downstream/IntegralDemo/PACBFRetarget.lean#L179)。该正例验证采样节点递归可行性。若还需保持段主行合格，应另行核查实际执行。对照[反例 135](Assumptions.md#pacbf-135)可见只检查输入是否饱和会遗漏后继差异。
+
+```powershell
+lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.PACBFRetarget
+lake -d integration/Downstream --keep-toolchain --no-cache env leanchecker --verbose IntegralDemo.PACBFRetarget
+```
+
+<a id="adaptive-existence"></a>
+
+### 从联合闭环获得一条全时安全解
+
+定理 6.1 与 6.4 在给定解上证明安全。若还需构造一条从指定初态出发的解，请先确认完整联合初值，再按已有的执行条件选择下表接口。两种接口都返回同一个见证 `y` 的解条件、初值等式、逐时联合安全性和物理输出非负性。
+
+| 已知条件 | PACBF | RACBF |
+| --- | --- | --- |
+| 已取得该起点的 `HasSolutionFrom`，并知道从安全初态出发的每条全时解均执行约束 | [PACBF-106](TheoremIndex.md#pacbf-106) | [RACBF-072](TheoremIndex.md#racbf-072) |
+| 完备状态空间上，联合闭环逐状态对时间连续，具有时间统一的状态 Lipschitz 常数，且逐状态执行约束 | [PACBF-107](TheoremIndex.md#pacbf-107) | [RACBF-073](TheoremIndex.md#racbf-073) |
+
+**PACBF 示例**　[标量积分器](../integration/Downstream/IntegralDemo/AdaptiveExistence.lean#L25)取 $u(t,x)=\min(t,1)$。从 $x_0\ge0$ 出发，末权为零时闭环的状态 Lipschitz 常数为零。[下游代码](../integration/Downstream/IntegralDemo/AdaptiveExistence.lean#L63)使用受限域证书、正则性、符号与非负末权条件。
+
+```lean
+  certificate.onSafe.exists_safe_of_lipschitz (k := command) (r := fun _ ↦ 0)
+    regular signs (fun _ _ ↦ le_rfl) allowed state_lipschitz time_continuous (start hx)
+```
+
+末权换成 1 时，[域外状态 $x=-1$ 在时刻 0 被拒绝](../integration/Downstream/IntegralDemo/AdaptiveExistence.lean#L70)。闭环未变，先用零末权的不变性得到安全起点的每条解均有 $x(t)\ge0$，据此独立核实[沿解执行](../integration/Downstream/IntegralDemo/AdaptiveExistence.lean#L80)。此时调用[指定初值版本](../integration/Downstream/IntegralDemo/AdaptiveExistence.lean#L89)。
+
+```lean
+  certificate.onSafe.exists_safe (k := command) (r := fun _ ↦ 1)
+    regular signs (fun _ _ ↦ zero_le_one) along
+    (isForwardCompleteFrom_of_lipschitz state_lipschitz time_continuous (x, 0)) (start hx)
+```
+
+**RACBF 示例**　[时变联合场](../integration/Downstream/IntegralDemo/AdaptiveExistence.lean#L104) $F(t,y)=(t+3,t+2)-y$ 的时间项无界，状态 Lipschitz 常数恒为 1。[指定初值版本](../integration/Downstream/IntegralDemo/AdaptiveExistence.lean#L126)适用于 $0\le r_0\le x_0$。另取[反例 134](Assumptions.md#racbf-134) 的输入盒、增益和反馈，仅将物理漂移改为 $-x$。此时 $F(t,y)=-y$，[两行均取等号](../integration/Downstream/IntegralDemo/AdaptiveExistence.lean#L156)。[直接调用](../integration/Downstream/IntegralDemo/AdaptiveExistence.lean#L199)同时覆盖[原初值 $(2,1)$](../integration/Downstream/IntegralDemo/AdaptiveExistence.lean#L206)。
+
+```lean
+  cert.exists_safe_of_lipschitz (k := command) signs (fun t _ ↦ allowed t)
+    state_lipschitz time_continuous (start hr hx)
+```
+
+**没有统一常数时**　[线性增长](TheoremIndex.md#dyn-028)先给出所有起点的前向完备性，应用于 `z` 即得 `HasSolutionFrom`。[紧集保持](TheoremIndex.md#dyn-029)直接给出指定起点的见证。两者的正则性、重启要求和示例见[延拓论证](Chapter6Coverage.md#adaptive-existence)。
+
+在仓库根目录复验四个接口，独立项目只依赖本地主库。
+
+```powershell
+lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.AdaptiveExistence
+lake -d integration/Downstream --keep-toolchain --no-cache env leanchecker --verbose IntegralDemo.AdaptiveExistence
+```
+
+<a id="pacbf-process"></a>
+
+### 将 PACBF 增广过程投影到原问题
+
+需要证明给定控制在整段上安全时，使用[过程投影定理](TheoremIndex.md#pacbf-105)。在 `P := B.horizon y₀ T hT` 上先验证 `augmented : P.AugmentedFeasible y w`。其中 `y` 是状态对，`w t` 按 `((u, ν), r, δ)` 排列。约束要从实际执行过程提取。只有各时刻存在某个可行决策时，尚不能进行这一步。
+
+[独立下游二阶例子](../integration/Downstream/IntegralDemo/PACBFProcess.lean#L157)在导入主库总入口后，以同一个 `augmented` 调用四个接口。以下是在例子命名空间中的调用。
+
+```lean
+theorem joint_path :
+    IsSolutionOn ((joint S A).closedLoop (fun p ↦ (w p.1).1)) y (Icc 0 2) :=
+  augmented.joint_solution
+
+theorem executed : ∀ t ∈ Icc (0 : ℝ) 2,
+    (w t).1 ∈ PACBF.inputs S A D (value S A D) t (y t) (w t).2.1 :=
+  B.inputs_of_augmented augmented
+
+theorem joint_safe : ∀ t ∈ Icc (0 : ℝ) 2, y t ∈ safe S A D t :=
+  B.safe_of_augmented certificate.aux regular signs initial augmented
+
+theorem original : P.OriginalFeasible (fun t ↦ (y t).1) (fun t ↦ (w t).1.1) :=
+  B.original_of_augmented certificate.onSafe regular signs initial augmented
+```
+
+`certificate.onSafe` 将[全域证书](../integration/Downstream/IntegralDemo/PACBFProcess.lean#L98)转换为受限域证书。已有受限域证书时直接传入即可。若只有辅助链证书，可直接使用 [`safe_of_augmented`](TheoremIndex.md#pacbf-104) 获得双链安全。需要指定物理时刻的安全性时，给 `original.safe t ht` 提供 $t\in[0,T]$ 的证明。
+
+**正反例对照**　同一二阶系统 $\dot x=v,\ \dot v=u$ 取 $b=x$、$u=-x-2v$、$p=r=1$、$\nu_1=0$。在 $[0,2]$ 使用时变盒 $[-3,3-t]$，跟踪误差 $p-2$，松弛 $\delta_1=1$。两者初始物理输出为 1，末行均为零。
+
+| 过程 | 初速度 | $\psi_1(0)$ | $x(t)$ | 物理投影 |
+| --- | --- | --- | --- | --- |
+| [下游正例](../integration/Downstream/IntegralDemo/PACBFProcess.lean#L169) | $0$ | $1$ | $(1+t)e^{-t}$ | [全段安全](../integration/Downstream/IntegralDemo/PACBFProcess.lean#L266) |
+| [反例 133](Assumptions.md#pacbf-133) | $-2$ | $-1$ | $(1-t)e^{-t}$ | 终点为 $-e^{-2}<0$ |
+
+正例的辅助输入空间是 `Fin 1 → ℝ`，实际输入为零，仍须检查辅助动力学、辅助 HOCBF 与跟踪行。先验证[完整初值](../integration/Downstream/IntegralDemo/PACBFProcess.lean#L173)、[增广可行过程](../integration/Downstream/IntegralDemo/PACBFProcess.lean#L213)及[三种代价的可积性](../integration/Downstream/IntegralDemo/PACBFProcess.lean#L233)，再[提取四项结论](../integration/Downstream/IntegralDemo/PACBFProcess.lean#L251)。可积性供积分问题使用，安全投影不使用代价比较。源文件可独立构建和重放。
+
+```powershell
+lake --no-cache build Tests.Counterexamples.PACBFProcess
+lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.PACBFProcess
+lake -d integration/Downstream --keep-toolchain --no-cache env leanchecker --verbose IntegralDemo.PACBFProcess
+```
 
 <a id="pacbf-sampled"></a>
 
