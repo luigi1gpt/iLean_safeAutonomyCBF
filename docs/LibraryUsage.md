@@ -10,7 +10,7 @@
 
 ## 目前可以使用哪些成果
 
-**开发版**　[第 6 章](Chapter6Coverage.md)已完成定义 6.1 与定理 6.1、[定理 6.2](#pacbf-strict)、[定理 6.3 的条件版](#pacbf-qp)及[第 6.2.3 节 ACC 案例](#pacbf-acc)。第 6.3 节已完成 [RACBF 定义 6.2 与定理 6.4 的条件版](#racbf)、[第 6.3.1 节的 RACBF 优化](#racbf-qp)、[第 6.3.2 节的比较](#adaptive-comparison)和[第 6.3.3 节的巡航控制](#racbf-acc)。开发版共 182 个专题模块、1057 条公开定理与引理、128 个编号反例及 44 个独立下游模块。
+**开发版**　[第 6 章](Chapter6Coverage.md)已完成定义 6.1 与定理 6.1、[定理 6.2](#pacbf-strict)、[定理 6.3 的条件版](#pacbf-qp)及[第 6.2.3 节 ACC 案例](#pacbf-acc)。第 6.3 节已完成 [RACBF 定义 6.2 与定理 6.4 的条件版](#racbf)、[第 6.3.1 节的 RACBF 优化](#racbf-qp)、[第 6.3.2 节的比较](#adaptive-comparison)和[第 6.3.3 节的巡航控制](#racbf-acc)。开发版共 184 个专题模块、1085 条公开定理与引理、132 个编号反例及 48 个独立下游模块。参见 [PACBF 保持裕量](#pacbf-hold)与 [RACBF 共同辅助输入](#racbf-hold)。
 
 `v0.5.0` 收录了[第 5 章的 4/4 项](Chapter5Coverage.md#composite)及审查整改 [P1-01](Chapter5Remediation.md#p1-01)、[P1-02](Chapter5Remediation.md#p1-02)、[P1-03](Chapter5Remediation.md#p1-03)、[P1-04](Chapter5Remediation.md#p1-04)、[P2-01](Chapter5Remediation.md#p2-01)、[P2-02](Chapter5Remediation.md#p2-02)、[P2-03](Chapter5Remediation.md#p2-03)、[P2-04](Chapter5Remediation.md#p2-04)、[P2-05](Chapter5Remediation.md#p2-05)、[P2-06](Chapter5Remediation.md#p2-06)、[P2-07](Chapter5Remediation.md#p2-07)、[P2-08](Chapter5Remediation.md#p2-08)、[P2-09](Chapter5Remediation.md#p2-09)、[P2-10](Chapter5Remediation.md#p2-10)、[P3-01](Chapter5Remediation.md#p3-01)、[P3-02](Chapter5Remediation.md#p3-02) 和 [P3-03](Chapter5Remediation.md#p3-03)。[发布版总入口](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/blob/v0.5.0/ILeanSafeAutonomyCBF.lean)直接导入 73 个模块，覆盖 [154 个专题模块](Architecture.md#modules)和 [883 条公开定理与引理](TheoremIndex.md)。[编号反例](Assumptions.md)共 117 项。
 
@@ -2603,7 +2603,7 @@ open SafeAutonomyCBF.PACBF
 
 [`Data E Z`](../ILeanSafeAutonomyCBF/Adaptive/PACBF.lean#L27) 依次装入阶数、原障碍、辅助输出、主链增益及每个辅助输出的增益族。`D.p j` 对应书中 $p_{j+1}$。只使用 `j + 1 < D.m` 的动态罚权，末权重作为单独参数传给控制行。
 
-给定物理系统 `S` 和辅助系统 `A`，先建立 `IsPACBFWith S A D (value S A D) a`。行证书记录相对阶、辅助 HOCBF、增益和上确界。若按式 (6.12) 列余项，使用 `IsBookPACBFWith S A D O a`。`Regular S A D` 核对全部受约束层在整个状态空间的可微性与最后一层之前的输入消失，`Signs D` 负责负侧符号。[二阶例子](../Tests/PACBFDouble.lean#L73)分别验证这些条件，并给出[同一决策的构造](../Tests/PACBFDouble.lean#L148)。
+给定物理系统 `S` 和辅助系统 `A`，若在主链交集上检验，建立 `IsPACBFWith S A D (value S A D) a`。若还要求辅助低层合格，使用[受限域接口](#pacbf-safe-domain)。行证书记录相对阶、辅助 HOCBF、增益和上确界。若按式 (6.12) 列余项，使用 `IsBookPACBFWith S A D O a`。`Regular S A D` 核对全部受约束层在整个状态空间的可微性与最后一层之前的输入消失，`Signs D` 负责负侧符号。[二阶例子](../Tests/PACBFDouble.lean#L73)分别验证这些条件，并给出[同一决策的构造](../Tests/PACBFDouble.lean#L148)。
 
 ### 2. 选择与任务匹配的结论
 
@@ -2620,6 +2620,31 @@ open SafeAutonomyCBF.PACBF
 ### 3. 定位未满足的假设
 
 若只知道 $p_i(0)>0$，先查[反例 118](Assumptions.md#pacbf-118)。若上确界为零却找不到输入，查[非紧决策域](../Tests/PACBFSelection.lean#L149)。若不同公式的结果不一致，按[逐式核查](Chapter6Coverage.md#rows)先核对实际联合导数，再核对末权重。所有调用均须区分给定解上的结论和构造解的任务。
+
+<a id="pacbf-safe-domain"></a>
+
+## 例 6.2 如何选用 PACBF 证书
+
+先确定逐点检查的状态集合。令 $C$ 为全部主链初值合格的交集，$K(t)$ 再要求全部辅助低层合格。对固定增益和同一末行，有三种使用方式。
+
+| 手中证据 | 可调用的接口 | 还要检查什么 |
+| --- | --- | --- |
+| 已在 $C$ 上验证定义 6.1 | [`h.onSafe`](TheoremIndex.md#pacbf-082) | 可直接限制到 $K(t)$。 |
+| 只在 $K(t)$ 上验证 | [`cert.full_iff`](TheoremIndex.md#pacbf-083) | 若要扩展，需补上 $C\setminus K(t)$ 对每个非负末权的上确界。若只证沿解安全，可直接使用受限接口。 |
+| 有实际解与真实执行证据 | [`regular.safe_on_of_le`](TheoremIndex.md#pacbf-084) | 还需正阶、辅助 HOCBF、符号、双链初值、非负末权及执行行不超过真实行。无需主行上确界证书。 |
+
+[独立下游二阶例子](../integration/Downstream/IntegralDemo/PACBFSafeDomain.lean)只从项目总入口取库接口。令 $\dot x=v,\ \dot v=u\in[0,1],\ \dot p=\nu$。逐点取 $(0,p^2)$ 得到[受限域证书](../integration/Downstream/IntegralDemo/PACBFSafeDomain.lean#L155)。在 $(x,v,p)=(0,1,-2)$ 上，[相同增益的宽域证书失败](../integration/Downstream/IntegralDemo/PACBFSafeDomain.lean#L164)。
+
+实际执行另取 $(u,\nu)=(1,1)$，从零初值得 $(x,v,p)=(t^2/2,t,t)$。以下[编译通过的调用](../integration/Downstream/IntegralDemo/PACBFSafeDomain.lean#L224)把给定解限制到闭区间，逐时提供执行证据。
+
+```lean
+theorem joint_safety (T : ℝ) : ∀ t ∈ Icc 0 T, path t ∈ safe S A D t :=
+  certificate.mem_on (k := k) (r := fun _ ↦ 0) regular signs
+    (IsSolutionOn.mono (T := Ici 0) solution Icc_subset_Ici_self) initial
+    (fun _ _ ↦ le_rfl) (fun t ht ↦ executes t ht.1)
+```
+
+[`projected`](../integration/Downstream/IntegralDemo/PACBFSafeDomain.lean#L230) 用 `certificate.project_on` 同时返回物理解与输出非负性。若执行条件已对所有安全起始的全时解成立，可用 [`certificate.forwardInvariant`](TheoremIndex.md#pacbf-086)。调用时不能先假定轨迹始终属于 $K(t)$，前向不变性也不保证解存在。与原书例 6.2 直接对应的加速度模型及改选增益的判据见[逐式核查](Chapter6Coverage.md#pacbf-safe-domain)。
 
 <a id="pacbf-strict"></a>
 
@@ -2701,6 +2726,42 @@ lake -d integration/Downstream --no-cache env leanchecker --verbose IntegralDemo
 
 [反例 122](Assumptions.md#pacbf-122) 可用于识别仅查采样点的论证。[反例 123](Assumptions.md#pacbf-123) 检验改变目标导致后继状态不同的情形。两个例子都不能用来否定满足保持段假设的结论。
 
+<a id="pacbf-sampled"></a>
+
+### 识别激活条件和检验实际后继
+
+固定程序 `P`、决策 `z`、辅助行族 `aux` 和原上确界域 `B`。保留 `P.domain ⊆ B` 的证据。以下调用顺序对应[定理 6.3 的两种读法](Chapter6Coverage.md#sampled-activation)。
+
+| 任务 | 入口与注意事项 |
+| --- | --- |
+| 判断激活 | `P.Active aux z` 检查执行行。`P.SupActive B aux z` 对同一末权另查上确界。[`supActive_iff`](TheoremIndex.md#pacbf-090) 可以将后者化为前者及所有竞争行非正。使用书式时还要给出[行恒等式](TheoremIndex.md#pacbf-092)。 |
+| 标注时间 | `FirstSampleActive` 以采样序号为自变量。若需秒数，调用 [`FirstSampleActive.firstActive`](TheoremIndex.md#pacbf-089) 并保留网格限制。连续时间首次取等须另外证明。 |
+| 检验下一步 | 用 [`Program.recursive_one_iff`](TheoremIndex.md#pacbf-093) 检查每个最优决策都有运行、所有实际后继均有硬见证。不要把后继可行性预先写进转移定义。 |
+| 检验多步 | 提供随时间变化的集合族，套用 [`Program.recursive_iff_exists_invariant`](TheoremIndex.md#pacbf-094) 的充分方向。若已有整段硬行证据，直接调用 [`Design.recursive_of_holds`](TheoremIndex.md#pacbf-096)，见[积分器实例](../Tests/PACBFSampledHold.lean#L121)。 |
+
+**独立下游**　[离散示例](../integration/Downstream/IntegralDemo/PACBFSampled.lean#L28) 仅从主库总入口引入项目接口。当前范围 $0\le u\le1$，原证书覆盖 $0\le u\le2$，辅助行 $\nu\ge0$。在最优解 $(u,\nu,r,\delta)=(0,0,1,0)$ 下，固定 $r=1$ 的候选主行为 $x((x-1)^2+u)$。取 $x=1$ 时，[实际输入取等但存在严格正的竞争行](../integration/Downstream/IntegralDemo/PACBFSampled.lean#L55)。取 $x=0$ 时两种激活同时成立。若改取 $\nu=1$，主行上确界仍为零，但[辅助行未取等](../integration/Downstream/IntegralDemo/PACBFSampled.lean#L73)。
+
+从 $x_0=2$ 按 $x_{k+1}=\max(x_k-1,0)+u_k$ 执行。两种[首次激活序号](../integration/Downstream/IntegralDemo/PACBFSampled.lean#L93)分别为 1 和 2。以非负半轴为每个时刻的集合，得到以下[独立调用](../integration/Downstream/IntegralDemo/PACBFSampled.lean#L116)。
+
+```lean
+theorem all_depths (N k : ℕ) (x : ℝ) (hx : 0 ≤ x) :
+    Program.Recursive Q step N k x := by
+  apply (Program.recursive_iff_exists_invariant Q step).mpr
+  refine ⟨fun _ ↦ Ici 0, hx, ?_, ?_, ?_, ?_⟩
+  · exact fun i _ y hy ↦ (Q i y).isFeasible_iff.mp ⟨best, (optimal i y hy).1⟩
+  · exact fun i _ y hy ↦ ⟨best, optimal i y hy⟩
+  · exact fun _ _ _ _ _ _ ↦ ⟨_, rfl⟩
+  · rintro i _ y _ w hw u rfl
+    exact add_nonneg (le_max_right _ _) hw.1.1.1.1
+```
+
+只把转移改成 $x_{k+1}=x_k-1+u_k$，同一个双激活最优解就会把零状态送到 $-1$，[一步递归失败](../integration/Downstream/IntegralDemo/PACBFSampled.lean#L130)。此例检验离散程序接口。连续动力学和零阶保持的证据见[反例 130](Assumptions.md#pacbf-130)。
+
+```sh
+lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.PACBFSampled
+lake -d integration/Downstream --no-cache env leanchecker --verbose IntegralDemo.PACBFSampled
+```
+
 <a id="pacbf-acc"></a>
 
 ## 第 6.2.3 节的 ACC 时变力界、恢复与鲁棒安全
@@ -2744,6 +2805,31 @@ open SafeAutonomyCBF.PACBF
 lake build Tests.Counterexamples.PACBFForce Tests.PACBFCalibration Tests.PACBFRecovery
 lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.AdaptiveCruise
 lake -d integration/Downstream --no-cache env leanchecker --verbose IntegralDemo.AdaptiveCruise
+```
+
+<a id="pacbf-hold"></a>
+
+### P1-03 · 怎样用保持裕量验证一个采样段
+
+[主库](../ILeanSafeAutonomyCBF/Synthesis/AdaptiveHoldMargin.lean)从 `SafeAutonomyCBF.PACBF` 导出 `Program.reserve` 和 `RobustGap` 下的保持判据。按以下顺序使用，先对每段定义局部时间 $t\in[0,d]$。
+
+1. 令 `Q.reserve m` 仅收紧主行。用 `Q.feasible_reserve_iff` 核对原决策及其初始裕量。物理力盒、代价、软约束保持原样。
+2. 在预计的可达范围内，给出 $a(t)-a(0)\le At$、$s(0)-s(t)\le St$、$b(0)-b(t)\le Bt$ 与 $s(t)-\rho+r b(t)\ge L$。由 `row_increment` 检查符号，`row_lower_of_rates` 给出下界。参数含义见[保持裕量](Chapter6Coverage.md#hold-margin)。
+3. 对非负 $p_0,\nu,r$，以 `row_on_of_reserve` 验证整段主行，以 `safe_on_of_reserve` 将实际导数、初值和扰动界接到安全结论。多段重复使用前还要重新核对后继状态、解存在性和选取规则。
+
+[独立下游](../integration/Downstream/IntegralDemo/PACBFHold.lean)只导入总入口和 Mathlib。它取 $d=1$，$b=9/2-t-t^2/2$、$s=-t$、$a=2t$、$w=-1$、$e=1-2t$，扰动半径、初始罚权、速率和末权均为 1。取 $(A,S,B,L)=(2,1,3/2,1)$，采样时[同一决策可行当且仅当 $m\le6$](../integration/Downstream/IntegralDemo/PACBFHold.lean#L41)（限定 $m\ge0$）。[精确多项式](../integration/Downstream/IntegralDemo/PACBFHold.lean#L77)为 $6-5t/2-3t^2-t^3/2$，[线性下界](../integration/Downstream/IntegralDemo/PACBFHold.lean#L82)为 $6-6t$。两者在终点均取零。[实际安全](../integration/Downstream/IntegralDemo/PACBFHold.lean#L94)包括终点。以下为该文件中验证整段主行的代码。
+
+```lean
+theorem full_hold : (∀ t ∈ Icc (0 : ℝ) 1, 0 ≤ R t) ∧ R 1 = 0 := by
+  refine ⟨row_on_of_reserve zero_le_one zero_le_one zero_le_one ha hs hb hl budget, ?_⟩
+  rw [polynomial]
+  norm_num
+```
+
+```powershell
+lake --no-cache build Tests.Counterexamples.PACBFHold Tests.PACBFHoldReserve
+lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.PACBFHold
+lake -d integration/Downstream --no-cache env leanchecker --verbose IntegralDemo.PACBFHold
 ```
 
 <a id="racbf"></a>
@@ -2925,6 +3011,42 @@ example (a : ℝ) :
 ```sh
 lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.RelaxationGap
 lake -d integration/Downstream --no-cache env leanchecker --verbose IntegralDemo.RelaxationGap
+```
+
+<a id="racbf-hold"></a>
+
+### P1-04 · 怎样选择能在整个采样段共用的辅助输入
+
+导入 `ILeanSafeAutonomyCBF`，打开 `SafeAutonomyCBF.RACBF.Gap`。先固定物理输入，给定一组对应的物理轨迹。把物理输入在时刻 $t$ 的合法性写成 `legal t`，把每条路径的间距、名义相对速度、名义加速度写成 `b i t`、`s i t` 和 `a i t`。
+
+| 需要检查的性质 | 可调用接口 |
+| --- | --- |
+| 同一常数 $\nu$ 满足整个闭段的两行与力界 | `jointHold_iff`，逐个时刻和路径核对上下界 |
+| 是否存在这样的 $\nu$ | `exists_jointHold_iff`，比较不同时刻的下界和上界，要求物理路径族非空 |
+| 已知 $q_0=0$ 且 $r_0\ge r_a$ | `aux_on_iff` 和 `jointHold_rest_iff`，直接试终点辅助下界 |
+| 实际四维车辆段是否合格 | 将给定力的实际解和速度范围接到[整段等价判据](../Examples/RACBFHoldJoint.lean#L61) |
+
+[独立下游](../integration/Downstream/IntegralDemo/RACBFHold.lean)在 $[0,1]$ 固定物理输入 0，逐时检查它属于 $[-1,1-t]$。取两链增益均为 1，辅助初值 $(2,0)$，预留 1，$s=1/2,\ a=0,\ w\in[-1,1]$。每条路径具有[实际导数](../integration/Downstream/IntegralDemo/RACBFHold.lean#L31)，间距为 $b(t)=x+(1/2+w)t$。
+
+当 $x=5/2$，对每个时刻单独试选从起点开始保持的输入，都有[一个选择](../integration/Downstream/IntegralDemo/RACBFHold.lean#L60)满足该时刻两行。然而 $L(1)=-2/7>U(0)=-1/2$，同一个输入无法兼顾首尾。以下证明直接实例化跨时刻判据。
+
+```lean
+theorem no_shared : ¬∃ ν, Test (5 / 2) ν := by
+  let w : Error := ⟨0, by norm_num⟩
+  have : Nonempty Error := ⟨w⟩
+  intro h
+  have hc := (exists_jointHold_iff 1 1 0 2 0 legal (b (5 / 2)) s a
+    zero_le_one zero_le_one zero_le_one zero_le_one zero_le_one).mp h
+  have ht := hc.2 1 (by norm_num) 0 (by norm_num) w
+  norm_num [lowerAt, upperAt, response, b, s, a, aux, main] at ht
+```
+
+把初始间距增加 1，取 $x=7/2$，[零辅助输入](../integration/Downstream/IntegralDemo/RACBFHold.lean#L83)及[终点下界 $-2/7$](../integration/Downstream/IntegralDemo/RACBFHold.lean#L95)都能覆盖全段。该示例独立验证八条公开结论，未引用仓库的示例或测试模块。
+
+```powershell
+lake --no-cache build Tests.Counterexamples.RACBFHold Tests.RACBFHoldReserve
+lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.RACBFHold
+lake -d integration/Downstream --no-cache env leanchecker --verbose IntegralDemo.RACBFHold
 ```
 
 <a id="downstream-examples"></a>

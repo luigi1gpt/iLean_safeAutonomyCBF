@@ -1056,3 +1056,31 @@ v0.6.0-dev	RACBF-060	add	SafeAutonomyCBF.RACBF.Gap.matched	667430919722968398	�
 v0.6.0-dev	RACBF-061	add	SafeAutonomyCBF.RACBF.Gap.loss	4860871733168677270	预留与扰动的余量损失
 v0.6.0-dev	RACBF-062	add	SafeAutonomyCBF.RACBF.Gap.subset	15373672833548257376	同增益输入域包含
 v0.6.0-dev	RACBF-063	add	SafeAutonomyCBF.RACBF.Gap.strict_iff	2573287562012023808	输入域真包含判据
+v0.6.0-dev	PACBF-082	add	SafeAutonomyCBF.PACBF.IsPACBFWith.onSafe	3327012254592409901	固定增益证书在双链合格域上的限制
+v0.6.0-dev	PACBF-083	add	SafeAutonomyCBF.PACBF.IsPACBFOnSafeWith.full_iff	8467576516130304380	受限证书扩展到主链交集的充要条件
+v0.6.0-dev	PACBF-084	add	SafeAutonomyCBF.PACBF.Regular.safe_on_of_le	594986920409125500	沿解执行行下界与双链安全
+v0.6.0-dev	PACBF-085	add	SafeAutonomyCBF.PACBF.IsPACBFOnSafeWith.mem_on	7334823210287932654	受限域 PACBF 的闭段安全
+v0.6.0-dev	PACBF-086	add	SafeAutonomyCBF.PACBF.IsPACBFOnSafeWith.forwardInvariant	17373443352569850516	受限域 PACBF 的前向不变性
+v0.6.0-dev	PACBF-087	add	SafeAutonomyCBF.PACBF.IsPACBFOnSafeWith.project_on	10823502811114291334	受限域证书下的物理解与罚权投影
+v0.6.0-dev	PACBF-088	add	SafeAutonomyCBF.PACBF.firstSampleActive_iff	17690841708927402715	首次采样激活的判据
+v0.6.0-dev	PACBF-089	add	SafeAutonomyCBF.PACBF.FirstSampleActive.firstActive	5986663430675447387	从采样序号返回实际时刻
+v0.6.0-dev	PACBF-090	add	SafeAutonomyCBF.PACBF.Program.supActive_iff	13819409912192235239	上确界激活与执行行激活的等价判据
+v0.6.0-dev	PACBF-091	add	SafeAutonomyCBF.PACBF.Program.SupActive.active	1422041888281003108	上确界激活推出执行行激活
+v0.6.0-dev	PACBF-092	add	SafeAutonomyCBF.PACBF.supActive_atPoint_iff	8028028274395269568	式 (6.12) 与冻结程序激活的衔接
+v0.6.0-dev	PACBF-093	add	SafeAutonomyCBF.PACBF.Program.recursive_one_iff	6804239341333716549	一步递归可行的充要条件
+v0.6.0-dev	PACBF-094	add	SafeAutonomyCBF.PACBF.Program.recursive_iff_exists_invariant	8543487094185670801	有限步递归可行与时变集合族的等价性
+v0.6.0-dev	PACBF-095	add	SafeAutonomyCBF.PACBF.Regular.safe_hold	8912001510729550729	无主行上确界假设的保持段安全与后继可行
+v0.6.0-dev	PACBF-096	add	SafeAutonomyCBF.PACBF.Design.recursive_of_holds	15385348529622329766	由实际保持段执行推出多步递归可行
+v0.6.0-dev	PACBF-097	add	SafeAutonomyCBF.PACBF.Program.feasible_reserve_iff	7302500932150727420	保持裕量与原程序可行性的等价条件
+v0.6.0-dev	PACBF-098	add	SafeAutonomyCBF.PACBF.RobustGap.row_increment	17963347648208809036	动态罚权下保持段主行的精确增量
+v0.6.0-dev	PACBF-099	add	SafeAutonomyCBF.PACBF.RobustGap.row_lower_of_rates	2125463882783089380	由单侧变化界估计保持段主行残差
+v0.6.0-dev	PACBF-100	add	SafeAutonomyCBF.PACBF.RobustGap.row_on_of_reserve	11246807427120761206	采样裕量保证闭保持段的主行非负
+v0.6.0-dev	PACBF-101	add	SafeAutonomyCBF.PACBF.RobustGap.safe_on_of_reserve	18143558238287263610	由保持裕量推出双通道扰动下的安全性
+v0.6.0-dev	RACBF-064	add	SafeAutonomyCBF.RACBF.Gap.response_pos	2128737421675633629	零阶保持下辅助输入响应系数的正性
+v0.6.0-dev	RACBF-065	add	SafeAutonomyCBF.RACBF.Gap.aux_hold_iff	6237361794084584187	保持辅助硬行等价于逐时下界
+v0.6.0-dev	RACBF-066	add	SafeAutonomyCBF.RACBF.Gap.main_hold_iff	6504760759431251066	保持主硬行等价于逐时上界
+v0.6.0-dev	RACBF-067	add	SafeAutonomyCBF.RACBF.Gap.lowerAt_mono	12012262777166319954	初始辅助速度为零时下界随时间单调
+v0.6.0-dev	RACBF-068	add	SafeAutonomyCBF.RACBF.Gap.aux_on_iff	7989614161060283257	由终点下界判定整段辅助行
+v0.6.0-dev	RACBF-069	add	SafeAutonomyCBF.RACBF.Gap.jointHold_iff	18190406442201034376	同一保持命令满足两条硬行的充要条件
+v0.6.0-dev	RACBF-070	add	SafeAutonomyCBF.RACBF.Gap.exists_jointHold_iff	868752190705298224	用跨时刻比较消去共同辅助输入
+v0.6.0-dev	RACBF-071	add	SafeAutonomyCBF.RACBF.Gap.jointHold_rest_iff	1373908642095026841	从静止辅助状态构造全段共同输入

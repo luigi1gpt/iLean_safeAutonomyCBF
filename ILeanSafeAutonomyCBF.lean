@@ -5,6 +5,7 @@ public import ILeanSafeAutonomyCBF.Adaptive.ConstantChain
 public import ILeanSafeAutonomyCBF.Adaptive.Hybrid
 public import ILeanSafeAutonomyCBF.Adaptive.Recovery
 public import ILeanSafeAutonomyCBF.Adaptive.Relaxation
+public import ILeanSafeAutonomyCBF.Adaptive.RelaxationHold
 public import ILeanSafeAutonomyCBF.Adaptive.RelaxationInput
 public import ILeanSafeAutonomyCBF.Adaptive.RelaxationNoise
 public import ILeanSafeAutonomyCBF.Adaptive.RelaxationProjection
@@ -74,10 +75,10 @@ public import ILeanSafeAutonomyCBF.SampledData.TrackingError
 public import ILeanSafeAutonomyCBF.Synthesis.AdaptiveComparison
 public import ILeanSafeAutonomyCBF.Synthesis.AdaptiveDimension
 public import ILeanSafeAutonomyCBF.Synthesis.AdaptiveFeasibility
+public import ILeanSafeAutonomyCBF.Synthesis.AdaptiveHoldMargin
 public import ILeanSafeAutonomyCBF.Synthesis.AdaptiveSimulation
 public import ILeanSafeAutonomyCBF.Synthesis.CBFQP
 public import ILeanSafeAutonomyCBF.Synthesis.DirectResidual
-public import ILeanSafeAutonomyCBF.Synthesis.DisturbedHold
 public import ILeanSafeAutonomyCBF.Synthesis.FeasibilityQP
 public import ILeanSafeAutonomyCBF.Synthesis.FeedbackTracking
 public import ILeanSafeAutonomyCBF.Synthesis.HeldCBF
