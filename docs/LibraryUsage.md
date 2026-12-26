@@ -10,7 +10,7 @@
 
 ## 目前可以使用哪些成果
 
-**开发版**　[第 6 章](Chapter6Coverage.md)已完成定义 6.1 与定理 6.1、[定理 6.2](#pacbf-strict)、[定理 6.3 的条件版](#pacbf-qp)及[第 6.2.3 节 ACC 案例](#pacbf-acc)。第 6.3 节已完成 [RACBF 定义 6.2 与定理 6.4 的条件版](#racbf)、[第 6.3.1 节的 RACBF 优化](#racbf-qp)、[第 6.3.2 节的比较](#adaptive-comparison)和[第 6.3.3 节的巡航控制](#racbf-acc)。开发版共 193 个专题模块、1122 条公开定理与引理、139 个编号反例及 55 个独立下游模块。参见[最优反馈正则性](#racbf-feedback)、[冻结最优解](#pacbf-attainment)、[辅助跟踪](#tracking-convergence)、[目标切换](#pacbf-retarget)、[全时安全解](#adaptive-existence)、 [PACBF 物理安全投影](#pacbf-process)、[PACBF 保持裕量](#pacbf-hold)与 [RACBF 共同辅助输入](#racbf-hold)。
+**开发版**　[第 6 章](Chapter6Coverage.md)已完成定义 6.1 与定理 6.1、[定理 6.2](#pacbf-strict)、[定理 6.3 的条件版](#pacbf-qp)及[第 6.2.3 节 ACC 案例](#pacbf-acc)。第 6.3 节已完成 [RACBF 定义 6.2 与定理 6.4 的条件版](#racbf)、[第 6.3.1 节的 RACBF 优化](#racbf-qp)、[第 6.3.2 节的比较](#adaptive-comparison)和[第 6.3.3 节的巡航控制](#racbf-acc)。开发版共 198 个专题模块、1156 条公开定理与引理、144 个编号反例及 59 个独立下游模块。参见[后继重求解](#racbf-exit)、[全域冻结门槛](#racbf-threshold)、[零斜率边界](#adaptive-boundary)、[实际执行](#execution)、[最优反馈正则性](#racbf-feedback)、[冻结最优解](#pacbf-attainment)、[辅助跟踪](#tracking-convergence)、[目标切换](#pacbf-retarget)、[全时安全解](#adaptive-existence)、 [PACBF 物理安全投影](#pacbf-process)、[PACBF 保持裕量](#pacbf-hold)与 [RACBF 共同辅助输入](#racbf-hold)。
 
 `v0.5.0` 收录了[第 5 章的 4/4 项](Chapter5Coverage.md#composite)及审查整改 [P1-01](Chapter5Remediation.md#p1-01)、[P1-02](Chapter5Remediation.md#p1-02)、[P1-03](Chapter5Remediation.md#p1-03)、[P1-04](Chapter5Remediation.md#p1-04)、[P2-01](Chapter5Remediation.md#p2-01)、[P2-02](Chapter5Remediation.md#p2-02)、[P2-03](Chapter5Remediation.md#p2-03)、[P2-04](Chapter5Remediation.md#p2-04)、[P2-05](Chapter5Remediation.md#p2-05)、[P2-06](Chapter5Remediation.md#p2-06)、[P2-07](Chapter5Remediation.md#p2-07)、[P2-08](Chapter5Remediation.md#p2-08)、[P2-09](Chapter5Remediation.md#p2-09)、[P2-10](Chapter5Remediation.md#p2-10)、[P3-01](Chapter5Remediation.md#p3-01)、[P3-02](Chapter5Remediation.md#p3-02) 和 [P3-03](Chapter5Remediation.md#p3-03)。[发布版总入口](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/blob/v0.5.0/ILeanSafeAutonomyCBF.lean)直接导入 73 个模块，覆盖 [154 个专题模块](Architecture.md#modules)和 [883 条公开定理与引理](TheoremIndex.md)。[编号反例](Assumptions.md)共 117 项。
 
@@ -2968,6 +2968,7 @@ open SafeAutonomyCBF.PACBF
 | 需要回答的问题 | 如何调用 |
 | --- | --- |
 | 恒力能否保持到段末？ | [式 (6.23)](Chapter6Coverage.md#acc-force) 的 `mem_iff` 只查一个时刻。`exists_critical_times` 分别取下界最大值和上界最小值，二者可出现在不同时刻。若制动与驱动系数均不增，可用 `holds_iff_end` 只查终点。若只知道两个力界的 Lipschitz 常数，可用 `holds_of_margin` 在起点按段长收紧。 |
+| 保持力相同能否复用原巡航守卫？ | 还需[检查实际辅助指令](#execution)。本例中重建一致当且仅当 $\nu=0$ 且 $r=1$，此时逐段 $p=1/10$。若使用其他指令，应在实际辅助状态上检验当前硬行并传递终点。 |
 | 负初值何时恢复？ | 对 [`RecoveryOn`](Chapter6Coverage.md#acc-recovery) 给出实际导数并证明 $y'+py\ge0$。`recovered_iff` 和 `positive_iff` 分别检查加权残差积分是否不小于或严格大于初始缺口 $-y(a)$。当 $y(a)<0$、$p\ge0$、残差有统一正下界 $\varepsilon$ 且解覆盖到 $a-y(a)/\varepsilon$ 时，`crossing` 给出唯一过零时刻及其后在本段内的严格正性。 |
 | 同一决策能否抵抗全部扰动？ | 在[车距模型](Chapter6Coverage.md#acc-robust)中取 $b'=s+w$、$s'=-\mathrm{acc}-e$、$p'=\nu$。给定非负扰动半径 $\rho,\sigma$ 和 $p\ge0$，用 `row_iff` 将最坏行展开到任意允许的 $w,e$。再向 `safe_on` 提交实际动力学、初始车距余量与罚权及收紧层非负、整段扰动界和执行行。 |
 | 只想知道程序是否可行？ | 加速度关于力单调不减、$\nu\ge-p$ 与 $r\ge0$ 均无上限且松弛量自由时，按[判据示例](../integration/Downstream/IntegralDemo/AdaptiveCruise.lean#L62)调用 `isFeasible_iff`。已有具体决策时按[策略示例](../integration/Downstream/IntegralDemo/AdaptiveCruise.lean#L78)调用 `feasible_iff`。 |
@@ -3148,6 +3149,84 @@ lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.RA
 lake -d integration/Downstream --keep-toolchain --no-cache env leanchecker --verbose IntegralDemo.RACBFFeedback
 ```
 
+<a id="execution"></a>
+
+#### 如何从采样递归证明实际指令在每条解上可行？
+
+从总入口导入 [`AdaptiveExecution`](../ILeanSafeAutonomyCBF/Synthesis/AdaptiveExecution.lean) 和 [`AdaptiveConsistency`](../ILeanSafeAutonomyCBF/Synthesis/AdaptiveConsistency.lean) 的声明。先确定对象是任意最优决策，还是已给定的一条可行策略。
+
+| 已有证据 | 下一步 |
+| --- | --- |
+| 给定端点关系 `step` 上的 `Program.Recursive` | 定义不带安全筛选的 `flow`，保留扰动和完整路径。用 `Sampled.along_of_invariant` 在实际前缀上分别证明 `Covers`、`AllValid`、`Realizable`，再用 [`robustOptimal_of_coverage`](TheoremIndex.md#ada-035)。 |
+| 端点取所有实际路径的像 | 组合 [`penaltyRuns_iff`](TheoremIndex.md#ada-032) 和 [`robustOptimal_iff`](TheoremIndex.md#ada-033)。若缺少某扰动的解，全分支检查仍可能通过，见[反例 140](Assumptions.md#pacbf-140)。 |
+| 有确定的最优选择 | 在可达的非终端节点证明选出的决策最优。将 `check` 写成起点正确与闭段逐时守卫的合取，调用 [`RobustOptimal.robustRun`](TheoremIndex.md#ada-036)。 |
+| 直接给出可行备用策略 | 从其 `Program.RobustRun` 出发，在每条解上核实 `SameHard` 与重建可行。用 [`robustRun_checked_iff`](TheoremIndex.md#pacbf-132) 的反向，再用 [`RobustRun.heldFeasible`](TheoremIndex.md#pacbf-133)。若策略改变，须重验一致性，见[反例 141](Assumptions.md#pacbf-141)。 |
+
+**独立下游**　[完整文件](../integration/Downstream/IntegralDemo/PACBFExecution.lean)只使用主库总入口和 Mathlib。自建两维状态 $(x,p)$ 与一条软行 $\delta\ge p$，在 $x\ge1,\ p\ge0$ 上[唯一最优决策](../integration/Downstream/IntegralDemo/PACBFExecution.lean#L45)为 $(u,\nu,r,\delta)=(0,1,1,p)$。实际模型用单位闭区间上的显式轨迹定义，允许区间外任意延拓。
+
+$$
+x(t)=x_0+ut+\omega t(1-t),\qquad p(t)=p_0+\nu t,\quad\omega\in\{-1,1\}.
+$$
+
+[导数](../integration/Downstream/IntegralDemo/PACBFExecution.lean#L71)为 $(u+\omega(1-2t),\nu)$。两条路径共用端点 $(x_0,p_0+1)$。从 $(1,0)$ 出发，[中点](../integration/Downstream/IntegralDemo/PACBFExecution.lean#L109)分别为 $x=5/4,3/4$。采样点下界 $1$ 无法直接搬到段内，整段下界 $3/4$ 对两条路径均成立。沿解重建保持 $\nu=r=1$，以 $p(t)$ 更新松弛。若一直使用起点松弛，[任何正时刻](../integration/Downstream/IntegralDemo/PACBFExecution.lean#L156)都会违反软行。下游证明覆盖[任意有限步](../integration/Downstream/IntegralDemo/PACBFExecution.lean#L128)，包含实际辅助状态向后继的传递。
+
+下列是[下游最后一步](../integration/Downstream/IntegralDemo/PACBFExecution.lean#L151)，沿用该文件中对 `checked` 和模型的定义。
+
+```lean
+theorem execute (n : ℕ) :
+    Program.RobustRun Q pick flow
+      (fun i z t a ↦ good i z t a ∧ (current i t a).HeldFeasible z) 1 n 0 (1, 0) :=
+  (checked ⟨le_rfl, le_rfl⟩ n).heldFeasible
+```
+
+在仓库根目录复验[两个 300 段保证](../Tests/PACBFCommand.lean#L115)、两个反例和独立下游。
+
+```powershell
+lake --no-cache build Tests.PACBFCommand Tests.Counterexamples.PACBFBranches Tests.Counterexamples.PACBFCommand
+lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.PACBFExecution
+lake -d integration/Downstream --keep-toolchain --no-cache env leanchecker --verbose IntegralDemo.PACBFExecution
+```
+
+<a id="adaptive-boundary"></a>
+
+#### 末罚权系数为零时，如何比较两个可行物理输入集合？
+
+先用 `P.slope = 0` 识别高阶边界。末罚权集合 `G` 传给 `penaltyCommands`。若确有额外的动态辅助输入上限 $M$，才将 `P` 换成 `auxCap P M`。两项限制可以独立使用。计算中保留实际联合域和同一辅助输入，不从目标函数分母推定任何硬上限。
+
+| 已知条件 | 可用定理 |
+| --- | --- |
+| 末罚权集合可能没有非负元素 | [`zero_slope_iff`](TheoremIndex.md#ada-037) 分别检查允许的非负末权和满足执行行的联合输入。若已知有非负元素，用 [`zero_slope_eq`](TheoremIndex.md#ada-038) 消去末权限制。 |
+| 只知道联合域下界或两上限的次序 | [`auxCap_empty`](TheoremIndex.md#ada-040) 判定上下界冲突，[`auxCap_mono`](TheoremIndex.md#ada-039) 传递可行见证。 |
+| 已把联合域化为 $u\in[l,h],\ \nu\ge L$，主行偏置化为 $u-a+c\nu$ | 辅助输入无上界且 $c>0$ 时用 [`zero_slope_full`](TheoremIndex.md#ada-041)。上限满足 $M\ge L$ 且 $c\ge0$ 时用 [`auxCap_projection`](TheoremIndex.md#ada-042)。 |
+| 需要判定包含方向或全盒覆盖 | 先证明对照投影等于 $[b,h]$。$l<b\le h$ 且 $c>0$ 时用 [`auxCap_compare`](TheoremIndex.md#ada-043)。检验是否恢复物理盒则用 [`auxCap_full_iff`](TheoremIndex.md#ada-044)。 |
+
+**独立下游示范**　[完整文件](../integration/Downstream/IntegralDemo/AdaptiveBoundary.lean)从总入口导入理论库，自行定义两个冻结程序，未导入项目示例或测试。物理盒为 $[-3,5]$，两侧均有 $\nu\ge1$ 和软行 $\delta\ge\nu+1$。PACBF 侧主行为 $u-5+2\nu\ge0$，末权集合为 $[3,5]$。对照程序要求 $\nu\le u$，[投影](../integration/Downstream/IntegralDemo/AdaptiveBoundary.lean#L34)为 $[1,5]$。
+
+下列代码摘自[下游投影证明](../integration/Downstream/IntegralDemo/AdaptiveBoundary.lean#L62)，使用同文件的 `P`、`U`、`domain`、`offset` 和 `admissible`。
+
+```lean
+theorem invariant (M : ℝ) : U M = penaltyCommands (auxCap P M) univ :=
+  zero_slope_eq (auxCap P M) rfl admissible
+
+theorem increasing : Monotone U := fun _ _ h ↦ auxCap_mono P h
+
+theorem below {M : ℝ} (hm : M < 1) : U M = ∅ :=
+  auxCap_empty P (fun u ν h ↦ ((domain u ν).mp h).2) hm
+
+theorem projection {M : ℝ} (hm : 1 ≤ M) : U M = cut (-3) 5 (5 - 2 * M) :=
+  auxCap_projection P rfl domain offset (by norm_num) admissible hm
+```
+
+末权集合 $[3,5]$ 不含零，仍给出相同投影。若只允许[负末权](../integration/Downstream/IntegralDemo/AdaptiveBoundary.lean#L51)，投影为空。[对全部实数上限的比较](../integration/Downstream/IntegralDemo/AdaptiveBoundary.lean#L84)在 $M=2$ 处切换，[完整覆盖](../integration/Downstream/IntegralDemo/AdaptiveBoundary.lean#L73)当且仅当 $M\ge4$。该算例还[逐项验证](../integration/Downstream/IntegralDemo/AdaptiveBoundary.lean#L98)了 $M=1,2,3$ 三个实例。原书对应模型及其条件见[反例 142](Assumptions.md#adaptive-142)。
+
+在仓库根目录复验两侧证书、比较定理与独立项目。
+
+```powershell
+lake --no-cache build Tests.PACBFBoundary Tests.RACBFBoundary Tests.Counterexamples.AdaptiveBoundary
+lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.AdaptiveBoundary
+lake -d integration/Downstream --keep-toolchain --no-cache env leanchecker --verbose IntegralDemo.AdaptiveBoundary
+```
+
 <a id="adaptive-comparison"></a>
 
 ### 第 6.3.2 节 · 比较两个设计
@@ -3156,9 +3235,9 @@ lake -d integration/Downstream --keep-toolchain --no-cache env leanchecker --ver
 
 | 需要判断的内容 | 入口及使用条件 |
 | --- | --- |
-| 两种方法接受哪些物理输入 | 固定时刻和物理状态。把程序传给 `penaltyCommands` 和 `relaxationCommands`。前者取 `Set.univ` 对应自由末罚权，取 `Set.Iic M` 对应另加上界。用 `comparison` 时需核对辅助硬域非空、末系数正和松弛辅助输入自由。 |
+| 两种方法接受哪些物理输入 | 固定时刻和物理状态。把程序传给 `penaltyCommands` 和 `relaxationCommands`。前者取 `Set.univ` 对应自由末罚权，取 `Set.Iic M` 对应另加上界。若限制的是动态辅助输入，请用[辅助输入限幅](#adaptive-boundary)。用 `comparison` 时需核对辅助硬域非空、末系数正和松弛辅助输入自由。 |
 | 同一轨迹是否可被接受 | 给出实际导数。有限段用 `finite_comparison`，无限域还需用 `relaxation_iff_bounded_penalty` 区分逐时选权和统一上界。 |
-| 递归保证能否迁移 | `Sampled.penalty_iff` 与 `Sampled.relaxation_iff` 接回原接口。`some_transfer` 沿一条执行正向匹配，`all_transfer` 需要反向覆盖全部目标最优执行。 |
+| 递归保证能否迁移 | `Sampled.penalty_iff` 只接回端点递归。真实扰动和保持段须[另验执行分支](#execution)。`Sampled.relaxation_iff` 接回原 RACBF 接口。`some_transfer` 沿一条执行正向匹配，`all_transfer` 需要反向覆盖全部目标最优执行。 |
 | 维数较少是否有成本优势 | `dimension_order` 给出实际决策类型的维数比较。指定统一模型后用 `model_order`，有附加成本时用 `total_cost_iff`。 |
 | 引入混合约束能保证什么 | `Hybrid.Rows` 是项目一阶扩展，`Hybrid.Execution` 要求真实导数和合格初值，`Hybrid.safe_on` 给出闭段安全。 |
 
@@ -3200,6 +3279,82 @@ lake build Tests.Counterexamples.AdaptiveComparison Tests.AdaptiveComparison
 lake build Tests.AdaptiveTrajectory Tests.AdaptiveSimulation Tests.AdaptiveHybrid
 lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.AdaptiveComparison
 lake -d integration/Downstream --no-cache env leanchecker --verbose IntegralDemo.AdaptiveComparison
+```
+
+<a id="racbf-threshold"></a>
+
+#### 怎样证明每个双链合格状态的冻结 QP 都有解？
+
+从总入口导入 `SafeAutonomyCBF.RACBF.Gap`。记 `F v b r q` 为给定状态的完整冻结程序可行。各个状态可以分别选取物理输入、辅助输入及松弛。`Qualified` 只列两链的零层和一级条件。若要求这四个量都严格为正，选用 `StrictQualified`，保留相同的速度域。
+
+| 要提供的证据 | 作用 |
+| --- | --- |
+| 逐点判据 `hf` | 将 `F v b r q` 证明为最小可用加速度 `a v` 不超过 `cap`。可从 [`box_iff`](TheoremIndex.md#racbf-059) 和软行的可行松弛入手。 |
+| 速度条件 `hV`、`hd`、`hmin` | 指定域内的速度 $V$，验证 $v_p-V-\rho\le0$，并证明 `floorMargin` 在该点取最小值。不能直接假定车速越大越差。 |
+| 合格域与严格域 | 将正增益和上述证据传给 [`uniform_iff`](TheoremIndex.md#racbf-087) 或 [`uniform_strict_iff`](TheoremIndex.md#racbf-088)，得到标量条件。若条件失败，用 [`strict_failure`](TheoremIndex.md#racbf-086) 在同一速度构造严格合格见证。 |
+
+**独立下游**　[实例](../integration/Downstream/IntegralDemo/RACBFThreshold.lean)只导入主库总入口与 Mathlib。速度域为 $(0,10]$，前车速度 $6$，预留量 $2$，两链增益为 $(1/2,2)$，扰动预算为 $(1,1/2)$。自建物理加速度 $a(v,u)=u-v/10$、输入盒 $[-D,2]$ 和软行 $\delta\ge1+\nu$。取 $D\ge0$，使用[逐点消元](../integration/Downstream/IntegralDemo/RACBFThreshold.lean#L34)和[速度下界](../integration/Downstream/IntegralDemo/RACBFThreshold.lean#L47)得到 $g(10)=D-2$。
+
+以下为该文件中对两条公共定理的实际调用，依赖同文件的 `available`、`point_iff`、`worst` 和 `critical`。
+
+```lean
+theorem threshold {D : ℝ} (hD : 0 ≤ D) :
+    CoversDomain (Ioc 0 10) (1/2) 2 1 6 (available D) ↔ 2 ≤ D := by
+  exact (uniform_iff (V := 10) (j := 2) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (worst D) (fun v _ ↦ point_iff hD v)).trans (critical D)
+
+theorem strict_threshold {D : ℝ} (hD : 0 ≤ D) :
+    CoversStrict (Ioc 0 10) (1/2) 2 1 6 (available D) ↔ 2 ≤ D := by
+  exact (uniform_strict_iff (V := 10) (j := 2) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (worst D) (fun v _ ↦ point_iff hD v)).trans (critical D)
+```
+
+- $D=2$ 时，[临界状态](../integration/Downstream/IntegralDemo/RACBFThreshold.lean#L68)为 $(v,b,r,q)=(10,12,2,0)$，此点的[完整可行决策](../integration/Downstream/IntegralDemo/RACBFThreshold.lean#L77)恰好满足 $u=-2,\ \nu=0,\ \delta\ge1$。
+- $D=1$ 时，$(v,b,r,q)=(10,25/2,9/4,0)$ 的四个低层值严格为正，两链一级值均为 $1/8$，[冻结程序无解](../integration/Downstream/IntegralDemo/RACBFThreshold.lean#L89)。
+
+原书对应模型另见[制动门槛推导](Chapter6Coverage.md#racbf-threshold)、[三组预算](../Tests/RACBFThreshold.lean#L50)及[反例 143](Assumptions.md#racbf-143)。在仓库根目录复验。
+
+```powershell
+lake --no-cache build Tests.RACBFThreshold Tests.Counterexamples.RACBFThreshold
+lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.RACBFThreshold
+lake -d integration/Downstream --keep-toolchain --no-cache env leanchecker --verbose IntegralDemo.RACBFThreshold
+```
+
+<a id="racbf-exit"></a>
+
+#### 如何从余量变化率判定保持段末是否还有可行解？
+
+[独立下游 RACBFExit](../integration/Downstream/IntegralDemo/RACBFExit.lean)仅导入库总入口和 Mathlib。设两条链的增益及预留量均为 1，扰动为零，物理输入 $u\in[-1/2,1]$，软行 $1+u\le\delta$。初态 $(b,s,r,q)=(9/2+p,-2,2,0)$。在区间 $[0,0.1]$ 保持 $u,\nu$，分别按 $b'=s,\ s'=-u,\ r'=q,\ q'=\nu$ [验证显式运动方程](../integration/Downstream/IntegralDemo/RACBFExit.lean#L41)。
+
+1. 利用 `box_iff`、`matched` 及松弛见证建立[逐点判据](../integration/Downstream/IntegralDemo/RACBFExit.lean#L62)。每次可重新选择决策，可行当且仅当 $m=2s+b-1+1/2\ge0$，且 $m(0)=p$。
+2. 调用 [`hasDerivWithinAt_margin`](TheoremIndex.md#racbf-089) 得到[沿程导数](../integration/Downstream/IntegralDemo/RACBFExit.lean#L78) $m'=-2u+s$。用 `margin_upper` 和 `margin_lower_on` 分别从导数上界和下界得到沿程估计。
+3. 若导数上界为 $c$ 且 $m(0)+cT<0$，用 [`step_failure`](TheoremIndex.md#racbf-092) 排除重求解。若导数下界为 $c$ 且 $0\le m(0)+cT$，用 [`step_feasible`](TheoremIndex.md#racbf-093) 证明终点有解。应用形状见下方，两条分别使用各自方向的 `hb` 和 `h`。
+
+```lean
+open Set SafeAutonomyCBF.RACBF.Gap
+
+example {m dm : ℝ → ℝ} {T c : ℝ} {F : Prop} (hT : 0 ≤ T)
+    (hd : ∀ t ∈ Icc 0 T, HasDerivWithinAt m (dm t) (Icc 0 T) t)
+    (hb : ∀ t ∈ Icc 0 T, dm t ≤ c) (h : m 0 + c * T < 0) (hf : F ↔ 0 ≤ m T) : ¬ F :=
+  step_failure hT hd hb h hf
+
+example {m dm : ℝ → ℝ} {T c : ℝ} {F : Prop} (hT : 0 ≤ T)
+    (hd : ∀ t ∈ Icc 0 T, HasDerivWithinAt m (dm t) (Icc 0 T) t)
+    (hb : ∀ t ∈ Icc 0 T, c ≤ dm t) (h : 0 ≤ m 0 + c * T) (hf : F ↔ 0 ≤ m T) : F :=
+  step_feasible hT hd hb h hf
+```
+
+| 起始余量 | 所用估计与结论 |
+| --- | --- |
+| [$p=0.01$](../integration/Downstream/IntegralDemo/RACBFExit.lean#L131) | 起点有[可行决策](../integration/Downstream/IntegralDemo/RACBFExit.lean#L91)。所有起点可行决策沿显式路径均有 $m'\le-19/20$。四个低层值全段严格为正，终点 $m\le-17/200$，无法重求解。 |
+| [$p=0.1$](../integration/Downstream/IntegralDemo/RACBFExit.lean#L146) | 取 $(u,\nu,\delta)=(-1/2,-1,1/2)$，有 $m'\ge-1$。全段余量非负，终点可以重新求解。 |
+
+上述模型只验证一步判据。多步递归时，另需证明每种扰动有实际解且所有后继进入下一可延续集合。见[车辆的可延续子域](Chapter6Coverage.md#racbf-exit)及[反例 144](Assumptions.md#racbf-144)。在根目录复验。
+
+```powershell
+lake --no-cache build Tests.Counterexamples.RACBFExit Tests.RACBFContinuation
+lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.RACBFExit
+lake -d integration/Downstream --keep-toolchain --no-cache env leanchecker --verbose IntegralDemo.RACBFExit
 ```
 
 <a id="racbf-acc"></a>

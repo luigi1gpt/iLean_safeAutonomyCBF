@@ -10,6 +10,8 @@ public import ILeanSafeAutonomyCBF.Adaptive.RelaxationHold
 public import ILeanSafeAutonomyCBF.Adaptive.RelaxationInput
 public import ILeanSafeAutonomyCBF.Adaptive.RelaxationNoise
 public import ILeanSafeAutonomyCBF.Adaptive.RelaxationProjection
+public import ILeanSafeAutonomyCBF.Adaptive.RelaxationStep
+public import ILeanSafeAutonomyCBF.Adaptive.RelaxationThreshold
 public import ILeanSafeAutonomyCBF.Adaptive.RelaxationTracking
 public import ILeanSafeAutonomyCBF.Adaptive.Strict
 public import ILeanSafeAutonomyCBF.Adaptive.TimedForce
@@ -76,8 +78,11 @@ public import ILeanSafeAutonomyCBF.SampledData.BrakingLoss
 public import ILeanSafeAutonomyCBF.SampledData.StoppingMargin
 public import ILeanSafeAutonomyCBF.SampledData.TrackingError
 public import ILeanSafeAutonomyCBF.Synthesis.AdaptiveAttainment
+public import ILeanSafeAutonomyCBF.Synthesis.AdaptiveBoundary
 public import ILeanSafeAutonomyCBF.Synthesis.AdaptiveComparison
+public import ILeanSafeAutonomyCBF.Synthesis.AdaptiveConsistency
 public import ILeanSafeAutonomyCBF.Synthesis.AdaptiveDimension
+public import ILeanSafeAutonomyCBF.Synthesis.AdaptiveExecution
 public import ILeanSafeAutonomyCBF.Synthesis.AdaptiveFeasibility
 public import ILeanSafeAutonomyCBF.Synthesis.AdaptiveHoldMargin
 public import ILeanSafeAutonomyCBF.Synthesis.AdaptiveProcess

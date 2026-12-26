@@ -1121,3 +1121,37 @@ v0.6.0-dev	RACBF-076	add	SafeAutonomyCBF.RACBF.Halfspace.cost_gap	13078138065387
 v0.6.0-dev	RACBF-077	add	SafeAutonomyCBF.RACBF.Halfspace.optimal_iff	2311622449808749190	完整冻结程序的唯一投影解
 v0.6.0-dev	RACBF-078	add	SafeAutonomyCBF.RACBF.Halfspace.locallyLipschitzOn	7987791950948174667	变法向量半空间投影的局部 Lipschitz 性
 v0.6.0-dev	RACBF-079	add	SafeAutonomyCBF.RACBF.Halfspace.feedback	15952814284067816267	单半空间投影下最优反馈的局部 Lipschitz 性
+v0.6.0-dev	PACBF-128	add	SafeAutonomyCBF.PACBF.Program.heldFeasible_iff	12357103302642380873	固定硬指令的逐点可行判据
+v0.6.0-dev	PACBF-129	add	SafeAutonomyCBF.PACBF.SameHard.heldFeasible	9474876033350536113	一致重建下的可行性传递
+v0.6.0-dev	PACBF-130	add	SafeAutonomyCBF.PACBF.Program.Checked.heldFeasible	16971544151071721494	执行守卫的硬指令保证
+v0.6.0-dev	PACBF-131	add	SafeAutonomyCBF.PACBF.Program.RobustRun.strengthen	7458059777267807289	同一执行下的守卫传递
+v0.6.0-dev	PACBF-132	add	SafeAutonomyCBF.PACBF.Program.robustRun_checked_iff	3652562516929951192	一致策略增加检查前后的等价性
+v0.6.0-dev	PACBF-133	add	SafeAutonomyCBF.PACBF.Program.RobustRun.heldFeasible	8600850898660898796	鲁棒执行中的实际硬指令可行性
+v0.6.0-dev	ADA-031	add	SafeAutonomyCBF.AdaptiveComparison.Sampled.along_of_invariant	9889298277945492742	沿实际前缀传播局部条件
+v0.6.0-dev	ADA-032	add	SafeAutonomyCBF.AdaptiveComparison.Sampled.penaltyRuns_iff	5786003589353619040	轨迹检查与精确端点递归的分解
+v0.6.0-dev	ADA-033	add	SafeAutonomyCBF.AdaptiveComparison.Sampled.robustOptimal_iff	14443504525761822087	逐扰动有解的鲁棒最优执行判据
+v0.6.0-dev	ADA-034	add	SafeAutonomyCBF.AdaptiveComparison.Sampled.RobustOptimal.allRuns	7184917535578266905	鲁棒最优执行推出全分支通过
+v0.6.0-dev	ADA-035	add	SafeAutonomyCBF.AdaptiveComparison.Sampled.robustOptimal_of_coverage	11721983031677637697	从端点覆盖提升到鲁棒最优执行
+v0.6.0-dev	ADA-036	add	SafeAutonomyCBF.AdaptiveComparison.Sampled.RobustOptimal.robustRun	11618288276266280291	从全体最优分支到已选鲁棒策略
+v0.6.0-dev	ADA-037	add	SafeAutonomyCBF.AdaptiveComparison.zero_slope_iff	7950003406708650574	零斜率下消去末罚权
+v0.6.0-dev	ADA-038	add	SafeAutonomyCBF.AdaptiveComparison.zero_slope_eq	9556577923418055494	零斜率下末罚权集合的投影不变性
+v0.6.0-dev	ADA-039	add	SafeAutonomyCBF.AdaptiveComparison.auxCap_mono	14141841613127990108	辅助输入上限的单调性
+v0.6.0-dev	ADA-040	add	SafeAutonomyCBF.AdaptiveComparison.auxCap_empty	3096067193740604157	辅助上下界冲突时投影为空
+v0.6.0-dev	ADA-041	add	SafeAutonomyCBF.AdaptiveComparison.zero_slope_full	2462834091771096691	零斜率下辅助输入覆盖整个物理盒
+v0.6.0-dev	ADA-042	add	SafeAutonomyCBF.AdaptiveComparison.auxCap_projection	2486204729503815832	零斜率下受限辅助输入的精确投影
+v0.6.0-dev	ADA-043	add	SafeAutonomyCBF.AdaptiveComparison.auxCap_compare	56907958570255714	两投影包含方向的切换判据
+v0.6.0-dev	ADA-044	add	SafeAutonomyCBF.AdaptiveComparison.auxCap_full_iff	14833915139546327705	受限辅助输入恢复完整物理盒的门槛
+v0.6.0-dev	RACBF-080	add	SafeAutonomyCBF.RACBF.Gap.StrictQualified.qualified	15413528163015864321	严格双链合格蕴含低层合格
+v0.6.0-dev	RACBF-081	add	SafeAutonomyCBF.RACBF.Gap.margin_identity	17837543480590449550	同增益冻结余量的精确分解
+v0.6.0-dev	RACBF-082	add	SafeAutonomyCBF.RACBF.Gap.margin_lower	16361098134199953115	合格域上的逐速度余量下界
+v0.6.0-dev	RACBF-083	add	SafeAutonomyCBF.RACBF.Gap.margin_eq_iff	18130870510251352334	冻结余量达到速度下界的充要条件
+v0.6.0-dev	RACBF-084	add	SafeAutonomyCBF.RACBF.Gap.boundary_state	8674795002130662573	速度下界的双链等号状态
+v0.6.0-dev	RACBF-085	add	SafeAutonomyCBF.RACBF.Gap.margin_minimum	15614968049739954095	全体合格状态上联合余量的最小值
+v0.6.0-dev	RACBF-086	add	SafeAutonomyCBF.RACBF.Gap.strict_failure	2274784716787915426	负下界下的严格合格失效见证
+v0.6.0-dev	RACBF-087	add	SafeAutonomyCBF.RACBF.Gap.uniform_iff	15961496915417361116	双链合格域的全域冻结可行判据
+v0.6.0-dev	RACBF-088	add	SafeAutonomyCBF.RACBF.Gap.uniform_strict_iff	4818738238052996118	严格双链合格域的全域冻结可行判据
+v0.6.0-dev	RACBF-089	add	SafeAutonomyCBF.RACBF.Gap.hasDerivWithinAt_margin	16653173099072824993	沿实际路径的联合余量导数
+v0.6.0-dev	RACBF-090	add	SafeAutonomyCBF.RACBF.Gap.margin_upper	11310409580558713292	闭保持段上的余量上界
+v0.6.0-dev	RACBF-091	add	SafeAutonomyCBF.RACBF.Gap.margin_lower_on	17472317534784576158	闭保持段上的余量下界
+v0.6.0-dev	RACBF-092	add	SafeAutonomyCBF.RACBF.Gap.step_failure	6311625044178626403	余量损失导致后继不可行
+v0.6.0-dev	RACBF-093	add	SafeAutonomyCBF.RACBF.Gap.step_feasible	9884450638442346008	初始余量足以保证终点重求解
