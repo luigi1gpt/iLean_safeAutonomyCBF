@@ -148,6 +148,9 @@ python -B scripts/test_evidence.py -v
 | 调小目标或有界扰动是否保持保证？ | 区分同一状态与不同闭环轨迹，注明扰动进入位置、是否共用同一决策及时间范围。参见[备注 6.3](Chapter6Coverage.md#remark63)与[反例 123](Assumptions.md#pacbf-123)。 |
 | 最优命令的鲁棒主行在采样间能否保持？ | 写明保持的决策、实际演化的罚权与可重选的松弛。核对最优解、真实解存在性和段内残差。用[反例 131](Assumptions.md#pacbf-131)区分主行失效、物理越界及后继无解。若使用[保持裕量](Chapter6Coverage.md#hold-margin)，写清覆盖时长及是否改用备用反馈。 |
 | 时变力界是否覆盖整个保持段？ | 对[式 (6.23)](Chapter6Coverage.md#acc-force)核对制动力符号、质量与重力系数，区分输入力除以质量和扣除阻力后的净加速度。注明共同力区间的取法、单调方向或 Lipschitz 余量。用[反例 124](../Tests/Counterexamples/PACBFForce.lean#L43)检验只查起点的推理。 |
+| 逐点唯一能否推出反馈局部 Lipschitz？ | 写明参数域、状态切片和反馈分量。用单半空间投影时核对目标、法向量、阈值和投影在其余硬行与软行上的可行性。分开说明状态反馈、沿解时间信号及解的存在区间。见[充分条件](Chapter6Coverage.md#racbf-feedback)与[反例 139](Assumptions.md#racbf-139)。 |
+| 冻结可行后能否取到最小值？ | 核查各辅助通道的方向、线性罚项符号及实际下界。坐标变换必须同步变换代价。区分正末项权重下的紧子水平集和零权重下的最小末权截面，另核查积分目标的适用范围。见[实取条件](Chapter6Coverage.md#pacbf-attainment)与[反例 138](Assumptions.md#pacbf-138)。 |
+| 代数跟踪约束能否保证内部状态收敛？ | 核对同一实际输入、平方误差在访问点的可微性和端点导数。由全时执行及松弛极限证明误差衰减，再单独验证低阶动力学的稳定性。见[跟踪推导](Chapter6Coverage.md#tracking-convergence)、[周期解](Assumptions.md#pacbf-136)和[初始尖点](Assumptions.md#racbf-137)。 |
 | 改变目标后能否迁移递归可行性？ | 核对激活语义、输入盒和实际转移。区分最优饱和与可行性强制同一联合输入，检查全部最优后继和空分支。固定目标、任意切换和连续重求解须分别验证。对照[反例 135](Assumptions.md#pacbf-135)、[共同可延续域条件](Chapter6Coverage.md#pacbf-retarget)与[独立下游](LibraryUsage.md#pacbf-retarget)。 |
 | 给定初值能否得到全时安全解？ | 分别核对已有解上的不变性与该初值的解存在性。说明执行条件是逐状态还是沿解。若由反馈推导存在性，检查[联合闭环场与延拓条件](Chapter6Coverage.md#adaptive-existence)，用[反例 134](Assumptions.md#racbf-134)和[下游正例](LibraryUsage.md#adaptive-existence)检验时间域、初值和量词。 |
 | 从增广过程能否投影出原问题的可行过程？ | 将约束绑定[同一设计](Chapter6Coverage.md#pacbf-process)，合成两路解并核对实际决策、主辅完整初值、静态和时变输入集。以[反例 133](Assumptions.md#pacbf-133)和[独立正例](LibraryUsage.md#pacbf-process)检验安全投影。涉及积分比较时，另查可积性、可行域和目标次序。 |
