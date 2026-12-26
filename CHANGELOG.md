@@ -1,6 +1,19 @@
 # 版本记录
 
-## 未发布
+## v0.6.0 · 2026-12-27
+
+**第 6 章 · 自适应控制障碍函数**　[候选版本说明](docs/Release.md#candidate-v0-6-0) · [最终复审报告](docs/第6章_最终复审与版本发布条件核查_271b703.pdf) · [逐式核查](docs/Chapter6Coverage.md) · [复用说明](docs/LibraryUsage.md#chapter6-snapshot)
+
+### 本版要点
+
+- 在 `v0.5.0` 基础上新增 44 个专题模块、273 条公开定理与引理、27 个编号反例及 24 个下游模块。主库共 198 个专题模块、1156 条公开定理与引理，反例登记至 144，独立下游共 60 个模块。Lean 与 Mathlib 均沿用 `v4.37.0-rc2`。
+- 形式化定义 6.1、6.2 和定理 6.1–6.4 的条件版，区分沿解安全与全时解存在、严格正性与非负性、单点可行与保持执行，给出 PACBF 和 RACBF 两类巡航控制的扰动与后继条件。
+- 初审 17 项及[最终复审 7 项 P3](docs/Chapter6Remediation.md#final-review)均已处理。核清定理索引中的证书、时域、返回值及执行量词，补充辅助输入限幅的空集分支和图 6.8 名义投影上界，修复嵌套区间链接与中文编号的检查。
+- 保留 `v0.5.0` 的 883 项公开声明及原类型指纹。新增记录保留 `v0.6.0-dev` 标识。版本准备未改变 Lean 声明、依赖锁或工具链。
+
+### 开发与整改记录
+
+以下按开发阶段倒序保留。各条中的版本和累计数量对应当时的快照。
 
 - 第 6 章 [P3-03](docs/Chapter6Remediation.md#p3-03) 补齐 29 条历史反例的独立锚点，按登记标题核对编号、区间和并列引用。原来漏报的 3 处错指均可检出。三项 P3 [联合验收](docs/Chapter6Remediation.md#p3-checkpoint)，整改累计 17 / 17。
 - 第 6 章 [P3-02](docs/Chapter6Remediation.md#p3-02) 修复归一化目标和三个独立公式块，澄清 [ADA-004](docs/TheoremIndex.md#ada-004) 与反例 127 的证书使用范围。新增[前提测试](Tests/AdaptiveComparisonPremises.lean)和[下游等号实例](integration/Downstream/IntegralDemo/AdaptiveProjection.lean)，保留公开接口及反例编号。整改累计 16 / 17。

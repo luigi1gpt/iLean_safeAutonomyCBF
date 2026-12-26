@@ -454,7 +454,7 @@ $$
 | [执行行激活](../ILeanSafeAutonomyCBF/Synthesis/AdaptiveQP.lean#L48) | 实际决策可行，所选 $w$ 使 $F(w,r)=0$，同时每条辅助行取等。 |
 | [上确界激活](../ILeanSafeAutonomyCBF/Synthesis/AdaptiveFeasibility.lean#L157) | 同一决策可行、每条辅助行取等，且 $\sup_{v\in B} F(v,r)=0$。固定 $r$，不对末权再求上确界。 |
 
-实际硬决策域包含于 $B$ 时，[PACBF-090](TheoremIndex.md#pacbf-090) 证明上确界激活等价于执行行激活并且所有 $v\in B$ 都满足 $F(v,r)\le0$。因此[上确界激活推出执行行激活](TheoremIndex.md#pacbf-091)，反向需要排除严格正的竞争行。实际输入已经提供可行见证，这一步无需紧性。把冻结行换成书式 (6.12) 时，[PACBF-092](TheoremIndex.md#pacbf-092) 要求逐决策核对展开式。只在实际执行输入上相等不足以转移上确界。
+实际硬决策域包含于 $B$ 时，[PACBF-090](TheoremIndex.md#pacbf-090) 证明上确界激活等价于执行行激活并且所有 $v\in B$ 都满足 $F(v,r)\le0$。因此[PACBF-091](TheoremIndex.md#pacbf-091) 给出上确界激活推出执行行激活，反向需要排除严格正的竞争行。实际输入已经提供可行见证，这一步无需紧性。把冻结行换成书式 (6.12) 时，[PACBF-092](TheoremIndex.md#pacbf-092) 要求逐决策核对展开式。只在实际执行输入上相等不足以转移上确界。
 
 [首次采样激活](TheoremIndex.md#pacbf-088)要求该序号激活且所有更早序号均未激活。[PACBF-089](TheoremIndex.md#pacbf-089) 将序号映射到非负单调时钟上的网格事件。连续时间取等可能早于首次采样取等。[反例 130](Assumptions.md#pacbf-130) 的实际行在 $1/4$ 秒首次为零，随后至第 1 秒前严格为负。上确界在第 1 秒首次为零。两者在一秒网格上均于第 1 秒首次取等。
 
@@ -1127,8 +1127,10 @@ $$
 | --- | --- |
 | [ADA-041](TheoremIndex.md#ada-041) | 若 $c>0$，辅助输入无上界，则每个盒内 $u$ 可取 $\nu=\max(L,(a-u)/c)$。即使末权系数为零，投影仍可能覆盖全盒。 |
 | [ADA-042](TheoremIndex.md#ada-042) | 若 $c\ge0,\ M\ge L$，任何可行输入必有 $u\ge a-cM$。反向取 $\nu=M$，故 $U_P(M)=[\max(l,a-cM),h]$。下端大于上端时为空。 |
-| [ADA-043](TheoremIndex.md#ada-043) | 若 $c>0$ 且对照投影为 $R=[b,h]$，其中 $l<b\le h$，比较两区间左端即得 $U_P(M)\subsetneq R$、$U_P(M)=R$、$R\subsetneq U_P(M)$ 分别当且仅当 $M$ 小于、等于、大于 $(a-b)/c$。 |
-| [ADA-044](TheoremIndex.md#ada-044) | 若 $l\le h,\ c>0$，投影等于全盒当且仅当 $M\ge(a-l)/c$。当 $b=l$ 时应使用这条判据，继续放宽上限不能超过物理盒。 |
+| [ADA-043](TheoremIndex.md#ada-043) | 已证 $U_P(M)=[\max(l,a-cM),h]$ 和 $R=[b,h]$，且 $l<b\le h,\ c>0$。比较两区间左端即得 $U_P(M)\subsetneq R$、$U_P(M)=R$、$R\subsetneq U_P(M)$ 分别当且仅当 $M$ 小于、等于、大于 $(a-b)/c$。 |
+| [ADA-044](TheoremIndex.md#ada-044) | 已证 $U_P(M)=[\max(l,a-cM),h]$，且 $l\le h,\ c>0$。投影等于全盒当且仅当 $M\ge(a-l)/c$。当 $b=l$ 时应使用这条判据。 |
+
+**先检查辅助输入区间**　在本模型中，$M\ge L$ 是用 ADA-042 建立投影等式的前提。ADA-043 和 ADA-044 直接接收这个等式。若 $M<L$，应先用 ADA-040 得到空集。例如取 $[l,h]=[0,2]$、$b=a=c=1$、$L=2$、$M=1$。没有 $\nu$ 能满足 $2\le\nu\le1$，所以 $U_P(1)=\varnothing\subsetneq[1,2]$。跳过区间检查而直接代入 $[\max(l,a-cM),h]$ 会误得全盒 $[0,2]$，连包含方向也会颠倒。
 
 **反例 142 的实际程序**　[共同二阶积分器](../Tests/Counterexamples/AdaptiveBoundary.lean#L30)取 $(x,v)=(1,-2)$，盒为 $[-4,4]$。PACBF 的[低层初值](../Tests/PACBFBoundary.lean#L38)使 $v+p_1x=0$，而 $p_1'=\nu_P$ 仍出现在[主行](../Tests/PACBFBoundary.lean#L75)中。RACBF 的[两链初值](../Tests/RACBFBoundary.lean#L158)均为 $(1/2,1)$，两行相加得到[合并行](../Tests/RACBFBoundary.lean#L196) $u+8v+16x=u$。
 
@@ -1425,6 +1427,40 @@ $$
 | 第 92 页图 6.8 | 自上而下为 $u(t)/M$、$r(t)$、$r_2(t)$，横轴均为时间（s）。[图例](#pacbf-figures)列四种固定路面及打滑。中图在 $t=0$ 附近能辨认约 3、4、6 三组高度，底图在零附近起步。曲线重叠，缺少逐路面初值表和原始序列，不能把这些读数当成精确输入。 |
 | 库内解释 | 双积分器中 $r$ 为位移（m），$q=r_2=\dot r$（m/s），$\nu=\dot q$（m/s²）。按正文取初态 $(3,0)$。另选跟踪目标 $r^*=3$ 和 $\kappa=0.1$，其中 $r^*$ 与初值数值相等，作用不同。$r_a$ 决定硬下界。 |
 | 独立试算 | 采用第一组权重、名义预算 $(0,0)$、$q=0$ 和车辆初态 $(20,100)$。对四种固定路面及所有 $3\le r\le6$，取 $u=\nu=0$ 并选择松弛可满足[完整起点程序](../Tests/AdaptiveACCFigures.lean#L84)。这只验证起点可行性，不确定各条曲线的初值或最优指令。 |
+
+**图 6.8 的起始控制量**　第一幅子图在 $t=0$ 附近的 $u/M$ 读数约为 $3.9$ m/s²，与图 6.7 右端相近。这个值接近力盒上界 $c_a g=3.924$ m/s²，还需核对两条障碍约束允许的上界。
+
+固定库内[车辆初态](../Tests/AdaptiveACCFigures.lean#L69)和名义预算 $(\rho,\sigma)=(0,0)$，取 $b=90$ m、$s=-6.11$ m/s、$r_a=1$ m。主辅两链均取增益 $(0.1,1)$，辅助输入自由，两条软行允许分别选取松弛。由[物理力投影](../Examples/RACBFProjection.lean#L22)和[同增益消元](../ILeanSafeAutonomyCBF/Adaptive/RelaxationProjection.lean#L68)，力盒内的 $u$ 能配成一个可行决策，当且仅当净加速度 $a$ 不超过下式的上界。代入[阻力与质量](../Tests/AdaptiveACCFigures.lean#L41)可换算为图中纵坐标。
+
+$$
+\begin{aligned}
+a &\le 1.1(-6.11)+0.1(90-1)=2.179\ \mathrm{m/s^2},\\
+u &\le 1650\times 2.179+200.1=3795.45\ \mathrm{N},\\
+u/M &\le 3795.45/1650\approx 2.30027\ \mathrm{m/s^2}.
+\end{aligned}
+$$
+
+下列 Lean 例子可在仓库内复验力盒中的精确上界 $75909/20$ N。图上约 $3.9$ m/s² 的读数超出该模型的上界。同增益使 $r,q$ 在两行之和中抵消，目标权重也不进入硬约束。仅改变辅助初值或目标权重无法解释差异。原书没有完整说明两条链各自的实现，也未提供起点控制序列，不能据此判定原仿真有误。
+
+```lean
+import Examples.RACBFProjection
+import Examples.RACBFBraking
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+
+open SafeAutonomyCBF SafeAutonomyCBF.PACBF Examples
+open Examples.ACC (gap rel)
+open Examples.ACCResistance (table Model)
+open Examples.PACBFForce (start)
+
+example (η P target κ r q u : ℝ) (B : ForceBounds) :
+    (∃ z, (RACBFACC.gained (1/10) η P target κ B 0 0 0 start r q).Feasible z ∧
+      z.1.1 = u) ↔ u ∈ (B.box.atTime 0).inputs ∧ u ≤ 75909/20 := by
+  rw [RACBFACC.projected_iff, RACBF.Gap.matched]
+  refine and_congr_right fun _ ↦ ?_
+  norm_num [start, gap, rel, table, Model.acceleration, Model.resistance, Real.sign_of_pos]
+  constructor <;> intro h <;> linarith
+```
 
 #### 图 6.9、6.10 比较了什么？
 
@@ -1807,4 +1843,4 @@ $$
 
 ## 维护与复验
 
-按[入库流程](TheoremAdmission.md#chapter-membership)登记主库编号与来源。前两批各新增 16 条公开结论，第 6.2.2 节新增 29 条，第 6.2.3 节新增 20 条，第 6.3 节新增 23 条，第 6.3.1 节和第 6.3.2 节各新增 30 条，第 6.3.3 节新增 10 条，初审时第 6 章累计 174 条。[P1-01](Chapter6Remediation.md#p1-01) 新增 PACBF-082–087，[P1-02](Chapter6Remediation.md#p1-02) 新增 PACBF-088–096，[P1-03](Chapter6Remediation.md#p1-03) 新增 PACBF-097–101，[P1-04](Chapter6Remediation.md#p1-04) 新增 RACBF-064–071，[P2-01](Chapter6Remediation.md#p2-01) 新增 PACBF-102–105。[P2-02](Chapter6Remediation.md#p2-02) 新增 DYN-027–029、PACBF-106–107 与 RACBF-072–073。[P2-03](Chapter6Remediation.md#p2-03) 新增 PACBF-108–113。[P2-04](Chapter6Remediation.md#p2-04) 新增 PACBF-114–118 与 RACBF-074。[P2-05](Chapter6Remediation.md#p2-05) 新增 PACBF-119–127。[P2-06](Chapter6Remediation.md#p2-06) 新增 RACBF-075–079，[P2-07](Chapter6Remediation.md#p2-07) 新增 PACBF-128–133、ADA-031–036，[P2-08](Chapter6Remediation.md#p2-08) 新增 ADA-037–044，[P2-09](Chapter6Remediation.md#p2-09) 新增 RACBF-080–088，[P2-10](Chapter6Remediation.md#p2-10) 新增 RACBF-089–093，累计 273 条。[车辆间距的下游调用](LibraryUsage.md#racbf-acc)直接核验临界加速度和实际受扰解。[比较接口的下游调用](LibraryUsage.md#adaptive-comparison)同时核对一条物理路径和一个混合实现。[式 (6.33) 的下游调用](LibraryUsage.md#racbf-qp)独立证明了逐点最优与积分最优。[定理 6.3 的下游调用](LibraryUsage.md#pacbf-qp)同时检查任意有限步和保持段端点。定理 6.2 的[下游项目](../integration/Downstream/IntegralDemo/PACBFStrict.lean#L23)直接验证真实轨迹、等价式的两个方向及指数估计，历史中的 `v0.6.0-dev` 仅标识开发批次。Lake 版本仍为 `0.5.0`，正式标签不含本章。按[本地验证](../README.md#本地验证)和[使用说明](LibraryUsage.md#pacbf)复验。
+按[入库流程](TheoremAdmission.md#chapter-membership)登记主库编号与来源。前两批各新增 16 条公开结论，第 6.2.2 节新增 29 条，第 6.2.3 节新增 20 条，第 6.3 节新增 23 条，第 6.3.1 节和第 6.3.2 节各新增 30 条，第 6.3.3 节新增 10 条，初审时第 6 章累计 174 条。[P1-01](Chapter6Remediation.md#p1-01) 新增 PACBF-082–087，[P1-02](Chapter6Remediation.md#p1-02) 新增 PACBF-088–096，[P1-03](Chapter6Remediation.md#p1-03) 新增 PACBF-097–101，[P1-04](Chapter6Remediation.md#p1-04) 新增 RACBF-064–071，[P2-01](Chapter6Remediation.md#p2-01) 新增 PACBF-102–105。[P2-02](Chapter6Remediation.md#p2-02) 新增 DYN-027–029、PACBF-106–107 与 RACBF-072–073。[P2-03](Chapter6Remediation.md#p2-03) 新增 PACBF-108–113。[P2-04](Chapter6Remediation.md#p2-04) 新增 PACBF-114–118 与 RACBF-074。[P2-05](Chapter6Remediation.md#p2-05) 新增 PACBF-119–127。[P2-06](Chapter6Remediation.md#p2-06) 新增 RACBF-075–079，[P2-07](Chapter6Remediation.md#p2-07) 新增 PACBF-128–133、ADA-031–036，[P2-08](Chapter6Remediation.md#p2-08) 新增 ADA-037–044，[P2-09](Chapter6Remediation.md#p2-09) 新增 RACBF-080–088，[P2-10](Chapter6Remediation.md#p2-10) 新增 RACBF-089–093，累计 273 条。[车辆间距的下游调用](LibraryUsage.md#racbf-acc)直接核验临界加速度和实际受扰解。[比较接口的下游调用](LibraryUsage.md#adaptive-comparison)同时核对一条物理路径和一个混合实现。[式 (6.33) 的下游调用](LibraryUsage.md#racbf-qp)独立证明了逐点最优与积分最优。[定理 6.3 的下游调用](LibraryUsage.md#pacbf-qp)同时检查任意有限步和保持段端点。定理 6.2 的[下游项目](../integration/Downstream/IntegralDemo/PACBFStrict.lean#L23)直接验证真实轨迹、等价式的两个方向及指数估计，历史中的 `v0.6.0-dev` 仅标识开发批次。[候选版](Release.md#candidate-v0-6-0)的 Lake 版本为 `0.6.0`，正式标签 `v0.5.0` 不含本章。按[本地验证](../README.md#本地验证)和[使用说明](LibraryUsage.md#pacbf)复验。

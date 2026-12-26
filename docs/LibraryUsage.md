@@ -10,7 +10,7 @@
 
 ## 目前可以使用哪些成果
 
-**开发版**　[第 6 章](Chapter6Coverage.md)已完成定义 6.1 与定理 6.1、[定理 6.2](#pacbf-strict)、[定理 6.3 的条件版](#pacbf-qp)及[第 6.2.3 节 ACC 案例](#pacbf-acc)。第 6.3 节已完成 [RACBF 定义 6.2 与定理 6.4 的条件版](#racbf)、[第 6.3.1 节的 RACBF 优化](#racbf-qp)、[第 6.3.2 节的比较](#adaptive-comparison)和[第 6.3.3 节的巡航控制](#racbf-acc)。开发版共 198 个专题模块、1156 条公开定理与引理、144 个编号反例及 60 个独立下游模块。参见[两种投影的比较](#ada-004-call)、[后继重求解](#racbf-exit)、[全域冻结门槛](#racbf-threshold)、[零斜率边界](#adaptive-boundary)、[实际执行](#execution)、[最优反馈正则性](#racbf-feedback)、[冻结最优解](#pacbf-attainment)、[辅助跟踪](#tracking-convergence)、[目标切换](#pacbf-retarget)、[全时安全解](#adaptive-existence)、 [PACBF 物理安全投影](#pacbf-process)、[PACBF 保持裕量](#pacbf-hold)与 [RACBF 共同辅助输入](#racbf-hold)。
+**[v0.6.0 候选版](Release.md#candidate-v0-6-0)**　[第 6 章](Chapter6Coverage.md)已完成定义 6.1 与定理 6.1、[定理 6.2](#pacbf-strict)、[定理 6.3 的条件版](#pacbf-qp)及[第 6.2.3 节 ACC 案例](#pacbf-acc)。第 6.3 节已完成 [RACBF 定义 6.2 与定理 6.4 的条件版](#racbf)、[第 6.3.1 节的 RACBF 优化](#racbf-qp)、[第 6.3.2 节的比较](#adaptive-comparison)和[第 6.3.3 节的巡航控制](#racbf-acc)。候选版共 198 个专题模块、1156 条公开定理与引理、144 个编号反例及 60 个独立下游模块。参见[两种投影的比较](#ada-004-call)、[后继重求解](#racbf-exit)、[全域冻结门槛](#racbf-threshold)、[零斜率边界](#adaptive-boundary)、[实际执行](#execution)、[最优反馈正则性](#racbf-feedback)、[冻结最优解](#pacbf-attainment)、[辅助跟踪](#tracking-convergence)、[目标切换](#pacbf-retarget)、[全时安全解](#adaptive-existence)、 [PACBF 物理安全投影](#pacbf-process)、[PACBF 保持裕量](#pacbf-hold)与 [RACBF 共同辅助输入](#racbf-hold)。
 
 `v0.5.0` 收录了[第 5 章的 4/4 项](Chapter5Coverage.md#composite)及审查整改 [P1-01](Chapter5Remediation.md#p1-01)、[P1-02](Chapter5Remediation.md#p1-02)、[P1-03](Chapter5Remediation.md#p1-03)、[P1-04](Chapter5Remediation.md#p1-04)、[P2-01](Chapter5Remediation.md#p2-01)、[P2-02](Chapter5Remediation.md#p2-02)、[P2-03](Chapter5Remediation.md#p2-03)、[P2-04](Chapter5Remediation.md#p2-04)、[P2-05](Chapter5Remediation.md#p2-05)、[P2-06](Chapter5Remediation.md#p2-06)、[P2-07](Chapter5Remediation.md#p2-07)、[P2-08](Chapter5Remediation.md#p2-08)、[P2-09](Chapter5Remediation.md#p2-09)、[P2-10](Chapter5Remediation.md#p2-10)、[P3-01](Chapter5Remediation.md#p3-01)、[P3-02](Chapter5Remediation.md#p3-02) 和 [P3-03](Chapter5Remediation.md#p3-03)。[发布版总入口](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/blob/v0.5.0/ILeanSafeAutonomyCBF.lean)直接导入 73 个模块，覆盖 [154 个专题模块](Architecture.md#modules)和 [883 条公开定理与引理](TheoremIndex.md)。[编号反例](Assumptions.md)共 117 项。
 
@@ -1999,6 +1999,11 @@ Lean 检查形式化模型下的数学推断。MATLAB、Simulink 或 Python 可�
 | [第 4 章最终复审](Chapter4Remediation.md#final-review)的 579 条公开定理与引理 | `"6f3184f6f27cce64229952a45ec11fbfea114b98"` | [`6f3184f`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/6f3184f6f27cce64229952a45ec11fbfea114b98) |
 | [第 3 章最终复审](Chapter3Remediation.md#final-review)所用快照，含 382 条公开定理与引理 | `"a4645ac902df58bf9b321233ea7b6de544bf4aa8"` | [`a4645ac`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/a4645ac902df58bf9b321233ea7b6de544bf4aa8) |
 | [第 5 章最终复审](Chapter5Remediation.md#final-review)的 883 条公开定理与引理 | `"9a9d00c78ce0a5682b7bbe96e141c13878a6cefd"` | [`9a9d00c`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/9a9d00c78ce0a5682b7bbe96e141c13878a6cefd) |
+| [第 6 章最终复审](Chapter6Remediation.md#final-review)的 1156 条公开定理与引理 | `"271b703746604f3d5d997442a294748c5118d6ca"` | [`271b703`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/271b703746604f3d5d997442a294748c5118d6ca) |
+
+<a id="chapter6-snapshot"></a>
+
+**复用第 6 章**　[复审快照](第6章_最终复审与版本发布条件核查_271b703.pdf)的 Lean 源码与候选版相同。使用下方 Git 配置时，将 `rev` 改为 `"271b703746604f3d5d997442a294748c5118d6ca"`，更新依赖后核对锁文件中的提交号。也可使用发布预检核准的完整提交号，获得修订后的文档与检查脚本。请从[同一提交的下游示例](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/tree/271b703746604f3d5d997442a294748c5118d6ca/integration/Downstream)选择调用。两种方式均不依赖尚未创建的 `v0.6.0` 标签。
 
 <a id="chapter5-snapshot"></a>
 
@@ -2578,7 +2583,7 @@ example {O : Online ℝ ℝ ℝ Unit} {p d : ℝ} {r : Trial ℝ ℝ} {n : ℕ}
 
 ## 使用定义 6.1 和定理 6.1
 
-本节使用第 6 章开发版。正式标签 `v0.5.0` 对应第 5 章，不含以下声明。直接运行仓库内[独立下游](../integration/Downstream/IntegralDemo/PACBF.lean)时使用路径依赖，示例与主库来自同一工作区。
+本节使用第 6 章候选版。正式标签 `v0.5.0` 对应第 5 章，不含以下声明。直接运行仓库内[独立下游](../integration/Downstream/IntegralDemo/PACBF.lean)时使用路径依赖，示例与主库来自同一工作区。
 
 ```powershell
 lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.PACBF
@@ -2650,7 +2655,7 @@ theorem joint_safety (T : ℝ) : ∀ t ∈ Icc 0 T, path t ∈ safe S A D t :=
 
 ## 使用定理 6.2 的条件版
 
-本节基于开发版。以下查询只需总入口，实际调用见[独立下游的严格性示例](../integration/Downstream/IntegralDemo/PACBFStrict.lean)。
+本节基于候选版。以下查询只需总入口，实际调用见[独立下游的严格性示例](../integration/Downstream/IntegralDemo/PACBFStrict.lean)。
 
 ```lean
 import ILeanSafeAutonomyCBF
@@ -2687,7 +2692,7 @@ lake build Tests.PACBFStrict Tests.PACBFAdaptivity Tests.PACBFCruiseSelection
 
 ## 第 6.2.2 节的 PACBF-QP 与定理 6.3
 
-使用开发版主库总入口。给定正相对阶 `m`，令辅助输入和松弛向量分别为 `Fin (m - 1) → ℝ`。冻结决策 `z` 中，`z.1.1` 是物理输入，`z.1.2` 是辅助输入，`z.2.1` 是非负末权重，`z.2.2` 是松弛向量。下游项目已逐一检查以下声明。
+使用候选版主库总入口。给定正相对阶 `m`，令辅助输入和松弛向量分别为 `Fin (m - 1) → ℝ`。冻结决策 `z` 中，`z.1.1` 是物理输入，`z.1.2` 是辅助输入，`z.2.1` 是非负末权重，`z.2.2` 是松弛向量。下游项目已逐一检查以下声明。
 
 ```lean
 import ILeanSafeAutonomyCBF
@@ -2730,7 +2735,7 @@ lake -d integration/Downstream --no-cache env leanchecker --verbose IntegralDemo
 
 ### 怎样从冻结可行性证明最优解存在
 
-用开发版总入口 `import ILeanSafeAutonomyCBF`。给定 `PACBF.Design`，固定时间 $t$ 和状态 $y$，先核准该点的联合可行性，再区分以下需求。
+用候选版总入口 `import ILeanSafeAutonomyCBF`。给定 `PACBF.Design`，固定时间 $t$ 和状态 $y$，先核准该点的联合可行性，再区分以下需求。
 
 | 需要的结论 | 调用与补充假设 |
 | --- | --- |
@@ -2762,7 +2767,7 @@ lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.Ad
 
 ### 怎样从实际软行得到跟踪保证
 
-使用本地开发版总入口 `import ILeanSafeAutonomyCBF`，打开 `SafeAutonomyCBF`。先确定手头证据能覆盖哪一段时间。
+使用本地候选版总入口 `import ILeanSafeAutonomyCBF`，打开 `SafeAutonomyCBF`。先确定手头证据能覆盖哪一段时间。
 
 | 已有证据 | 可直接使用的结论 |
 | --- | --- |
@@ -2942,7 +2947,7 @@ lake -d integration/Downstream --no-cache env leanchecker --verbose IntegralDemo
 
 ## 第 6.2.3 节的 ACC 时变力界、恢复与鲁棒安全
 
-从开发版总入口可查询以下声明。若要把采样点的决策保持到下一时刻，先找整段可用的力区间，再用它构造 `RobustGap.program`。单次程序可行后，仍须检查实际轨迹。
+从候选版总入口可查询以下声明。若要把采样点的决策保持到下一时刻，先找整段可用的力区间，再用它构造 `RobustGap.program`。单次程序可行后，仍须检查实际轨迹。
 
 ```lean
 import ILeanSafeAutonomyCBF
@@ -3013,7 +3018,7 @@ lake -d integration/Downstream --no-cache env leanchecker --verbose IntegralDemo
 
 ## 第 6.3 节的 RACBF 与定理 6.4
 
-使用本地开发版时，只需导入总入口。先选定物理输出 $b$、辅助输出 $r$ 及两组增益。在同一条增广轨迹上分别检查余量 $b-r$ 和下界 $r$。正式标签 `v0.5.0` 尚未包含本节接口。
+使用本地候选版时，只需导入总入口。先选定物理输出 $b$、辅助输出 $r$ 及两组增益。在同一条增广轨迹上分别检查余量 $b-r$ 和下界 $r$。正式标签 `v0.5.0` 尚未包含本节接口。
 
 ```lean
 import ILeanSafeAutonomyCBF
@@ -3062,7 +3067,7 @@ lake -d integration/Downstream --no-cache env leanchecker --verbose IntegralDemo
 
 ### 第 6.3.1 节 · 选择 RACBF 优化接口
 
-[逐式核查](Chapter6Coverage.md#tracking631)给出式 (6.31)–(6.33) 和备注 6.5–6.6 的假设。开发版使用项目总入口。若先前的证书基于静态输入，当前输入盒仍然要单独检验。
+[逐式核查](Chapter6Coverage.md#tracking631)给出式 (6.31)–(6.33) 和备注 6.5–6.6 的假设。候选版使用项目总入口。若先前的证书基于静态输入，当前输入盒仍然要单独检验。
 
 ```lean
 import ILeanSafeAutonomyCBF
@@ -3198,7 +3203,9 @@ lake -d integration/Downstream --keep-toolchain --no-cache env leanchecker --ver
 | 末罚权集合可能没有非负元素 | [`zero_slope_iff`](TheoremIndex.md#ada-037) 分别检查允许的非负末权和满足执行行的联合输入。若已知有非负元素，用 [`zero_slope_eq`](TheoremIndex.md#ada-038) 消去末权限制。 |
 | 只知道联合域下界或两上限的次序 | [`auxCap_empty`](TheoremIndex.md#ada-040) 判定上下界冲突，[`auxCap_mono`](TheoremIndex.md#ada-039) 传递可行见证。 |
 | 已把联合域化为 $u\in[l,h],\ \nu\ge L$，主行偏置化为 $u-a+c\nu$ | 辅助输入无上界且 $c>0$ 时用 [`zero_slope_full`](TheoremIndex.md#ada-041)。上限满足 $M\ge L$ 且 $c\ge0$ 时用 [`auxCap_projection`](TheoremIndex.md#ada-042)。 |
-| 需要判定包含方向或全盒覆盖 | 先证明对照投影等于 $[b,h]$。$l<b\le h$ 且 $c>0$ 时用 [`auxCap_compare`](TheoremIndex.md#ada-043)。检验是否恢复物理盒则用 [`auxCap_full_iff`](TheoremIndex.md#ada-044)。 |
+| 已证 $U_P(M)=[\max(l,a-cM),h]$，且 $c>0$ | 若对照投影为 $[b,h]$ 且 $l<b\le h$，用 [`auxCap_compare`](TheoremIndex.md#ada-043) 比较包含方向。若 $l\le h$，用 [`auxCap_full_iff`](TheoremIndex.md#ada-044) 判定是否覆盖全盒，后者不需要对照投影。 |
+
+两条比较定理都要求传入投影等式 `hp`。在上表的限幅模型中，先比较 $M$ 和 $L$。若 $M<L$，用 `auxCap_empty` 得到空集。若 $M\ge L$，且末权集合含非负元素、$c>0$，可用 `auxCap_projection` 构造 `hp`，再应用门槛判据。跳过这一步可能颠倒包含方向，见[区间核查算例](Chapter6Coverage.md#adaptive-boundary)。
 
 **独立下游示范**　[完整文件](../integration/Downstream/IntegralDemo/AdaptiveBoundary.lean)从总入口导入理论库，自行定义两个冻结程序，未导入项目示例或测试。物理盒为 $[-3,5]$，两侧均有 $\nu\ge1$ 和软行 $\delta\ge\nu+1$。PACBF 侧主行为 $u-5+2\nu\ge0$，末权集合为 $[3,5]$。对照程序要求 $\nu\le u$，[投影](../integration/Downstream/IntegralDemo/AdaptiveBoundary.lean#L34)为 $[1,5]$。
 
@@ -3369,7 +3376,7 @@ lake -d integration/Downstream --keep-toolchain --no-cache env leanchecker --ver
 
 ### 第 6.3.3 节 · 判定二阶车辆间距约束
 
-在以本地开发版为依赖的工程中，只导入主库即可使用 `SafeAutonomyCBF.RACBF.Gap`。这里 $b=4$ 米是超出最小安全车距的余量，$s=0$，$(r,q)=(3,0)$，预留 1 米，两个噪声半径均取零。下列命题的参数 $a$ 是扣除阻力后的净加速度。
+在以本地候选版为依赖的工程中，只导入主库即可使用 `SafeAutonomyCBF.RACBF.Gap`。这里 $b=4$ 米是超出最小安全车距的余量，$s=0$，$(r,q)=(3,0)$，预留 1 米，两个噪声半径均取零。下列命题的参数 $a$ 是扣除阻力后的净加速度。
 
 ```lean
 import ILeanSafeAutonomyCBF
@@ -3444,7 +3451,7 @@ name = "IntegralDemo"
 globs = ["IntegralDemo.+"]
 ```
 
-在**下游项目根目录**构建两个目标。`v0.5.0` 包含 [`IntegralDemo.ParameterSearch`](../integration/Downstream/IntegralDemo/ParameterSearch.lean)、[`IntegralDemo.CertifiedRegion`](../integration/Downstream/IntegralDemo/CertifiedRegion.lean)、[`IntegralDemo.AugmentedQP`](../integration/Downstream/IntegralDemo/AugmentedQP.lean)、[`IntegralDemo.Horizon`](../integration/Downstream/IntegralDemo/Horizon.lean) 和 [`IntegralDemo.ScoreEvidence`](../integration/Downstream/IntegralDemo/ScoreEvidence.lean) 等示例，合计 36 个下游模块。为了复现发布验证，请让示例和主库使用同一标签。
+在**下游项目根目录**构建两个目标。[第 6 章快照](#chapter6-snapshot)和当前候选版共 60 个模块，含 `Tank` 和 59 个 `IntegralDemo` 模块。`v0.5.0` 包含 [`IntegralDemo.ParameterSearch`](../integration/Downstream/IntegralDemo/ParameterSearch.lean)、[`IntegralDemo.CertifiedRegion`](../integration/Downstream/IntegralDemo/CertifiedRegion.lean)、[`IntegralDemo.AugmentedQP`](../integration/Downstream/IntegralDemo/AugmentedQP.lean)、[`IntegralDemo.Horizon`](../integration/Downstream/IntegralDemo/Horizon.lean) 和 [`IntegralDemo.ScoreEvidence`](../integration/Downstream/IntegralDemo/ScoreEvidence.lean) 等示例，合计 36 个下游模块。为了复现发布验证，请让示例和主库使用同一标签。
 
 ```powershell
 lake build Tank IntegralDemo

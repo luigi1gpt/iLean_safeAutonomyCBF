@@ -11,6 +11,21 @@
 
 正式项目标签采用 `vX.Y.Z`。工具链使用自己的版本号。例如，`v0.1.0`、`v0.2.0`、`v0.3.0` 均使用 Lean 与 Mathlib `v4.37.0-rc2`。定理历史的 `v0.2.0-dev` 与 `v0.3.0-dev` 标记保留了开发阶段的新增记录。使用已发布的代码时，请引用正式版本标签。
 
+<a id="candidate-v0-6-0"></a>
+
+## v0.6.0 发布准备
+
+**候选范围**　第 6 章自适应控制障碍函数。[最终复审报告](第6章_最终复审与版本发布条件核查_271b703.pdf)审查 [`271b703`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/271b703746604f3d5d997442a294748c5118d6ca)，覆盖 [PR #66](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/pull/66) 合并后的 17 项初审整改。新增的 [7 项 P3](Chapter6Remediation.md#final-review)随本次准备一并修正。当前正式标签仍为 [v0.5.0](#v0-5-0)。
+
+| 条件 | 核对方式 |
+| --- | --- |
+| 版本与变更 | [Lake 顶层版本](../lakefile.toml)为 `0.6.0`，[变更记录](../CHANGELOG.md)首个正式版本条目为 `v0.6.0 · 2026-12-27`。日期对应候选记录，不代表已经发布。 |
+| 数学接口 | [历史表](TheoremHistory.tsv)沿用 `v0.5.0` 的 883 条记录，追加 273 条 `v0.6.0-dev` 事件。含 PACBF 133 条、RACBF 93 条、ADA 44 条、DYN 3 条。反例范围为 118–144。 |
+| 可复验范围 | [引用复审快照](LibraryUsage.md#chapter6-snapshot)与候选版使用同一份 Lean 源码。核心库、实例、测试和独立下游分别重放 199、138、323、60 个模块。正式标签 `v0.5.0` 的下游仍为 36 个模块。 |
+| 发布判定 | 以准备工作合并后的默认分支完整 SHA 为准。核实最新 `push` 的 `build` 与 `release-check-tests`，再用同一 SHA 和 `v0.6.0` 运行 [Project release check](../.github/workflows/release-check.yml)。 |
+
+预检只确认特定提交的发布条件。若默认分支更新，须重新核验。创建正式标签、按标签重建下游、核验标签 CI 和发布 GitHub Release 均留待正式发布阶段。
+
 <a id="candidate-v0-5-0"></a>
 <a id="v0-5-0"></a>
 
