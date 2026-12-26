@@ -138,6 +138,8 @@ python -B scripts/test_evidence.py -v
 | 对象 | 维护要求 |
 |---|---|
 | 文档链接 | 扫描 README、CHANGELOG 和 `docs/` 顶层 Markdown 的本地行内链接。文件应存在。跨页定位优先使用显式 `<a id="…">`，也可引用 README 的简单标题。代码围栏和 HTML 注释不计入证据，不访问外部网址。 |
+| 反例登记 | 在 [Assumptions.md](Assumptions.md) 中，每个主登记标题前一条可见行单列唯一的显式锚点。新标题用 `## 反例 N · 标题`。编号取自标题，保持主登记唯一。沿用原编号的限制版本须有对应主登记。 |
+| 反例链接 | 指向清单时，`反例 118`、`118 辅助罚权…` 等明确编号与目标登记必须一致。区间和并列引用指向首例，成员均须登记，区间不可逆序。跨例讨论要指向不同证明时，分别给出链接。纯说明文字只查目标是否存在。见[专项测试](Chapter6Remediation.md#p3-03)。 |
 | 覆盖表 | 第 2 章查编号和目标锚点，原书定位沿用 [BookMap](BookMap.md#evidence)。第 3–6 章按章节比对覆盖表引用与[索引](TheoremIndex.md#maintenance)来源栏。每个来源锚点到下一锚点之间都必须出现对应编号的回链，其他位置的补充引用可以保留。多来源条目逐个核对。 |
 | 第 4 章编号完整性 | 本章已核定 [编号历史](TheoremHistory.tsv)中 `v0.4.0-dev` 和 `v0.4.0` 的 `add` 事件属于第 4 章。扣除已退役编号后，独立检查每个在用编号的来源及回链。改名和修订不移除编号。此归属规则仅用于本批，其他版本须按实际章节另行确定。 |
 | 第 5、6 章编号完整性 | [独立章节清单](TheoremChapters.tsv)与[编号历史](TheoremHistory.tsv)共同确定在用编号。对照[章节登记规则](#chapter-membership)检查来源和回链。 |
@@ -201,7 +203,7 @@ python -B scripts/test_evidence.py -v
 | 各条约束的输入是否必须相同？ | [联合可行性测试](../Tests/JointFeasibility.lean)验证公共输入判据和空族情形。[两条仿射约束反例](../Tests/Counterexamples/JointFeasibility.lean)检验交换存在量词与全称量词的后果。 |
 | 轨迹约束、问题可行性、代价最小化是否区分？ | [仿射行测试](../Tests/BarrierRows.lean)与[最优性测试](../Tests/OptimalControl.lean)核对式 (2.17)–(2.20)。[四个反例](Assumptions.md#ocp)检验输入冲突、解的时间域、负值延拓和初值。 |
 | 逐点问题是否真正有最优解？ | [式 (2.21) 正例](../Tests/Pointwise.lean)分别核对仿射表示、最优松弛、最优值与唯一性。[反例](../Tests/Counterexamples/Pointwise.lean)检验不可行、零权重多解和非凸代价不取最小值。 |
-| 从逐点可行性推出了哪些闭环性质？ | [反馈测试](../Tests/FeedbackSafety.lean)分别检查可行性量词、正则性、全局解与零松弛估计。[常目标跟踪](../Tests/RelaxedCLF.lean)检查同一解上的松弛衰减。[反例十三至十五](Assumptions.md#feedback)检验有界松弛、硬 CLF 证书和逐点最优性各自的作用。 |
+| 从逐点可行性推出了哪些闭环性质？ | [反馈测试](../Tests/FeedbackSafety.lean)分别检查可行性量词、正则性、全局解与零松弛估计。[常目标跟踪](../Tests/RelaxedCLF.lean)检查同一解上的松弛衰减。[反例十三至十五](Assumptions.md#case-13)检验有界松弛、硬 CLF 证书和逐点最优性各自的作用。 |
 | 连续时间证明能否用于零阶保持？ | [区间测试](../Tests/Interval.lean)核对解的时域与延拓。[采样测试](../Tests/SampledData.lean)分别核对保持输入、左右导数、端点衔接、时间覆盖和行值裕度。[采样示例](../Examples/SampledIntegrator.lean#L180)提供模型专用的精确周期界。[调用测试与反例](../Tests/Counterexamples/SampledData.lean)覆盖阈值等号、初值零、采样状态安全但段内越界等情形。 |
 | 增广系统中的取值、提升和半开段动力学能否实际复用？ | [P2-09 的三项调用](Chapter3Coverage.md#integral-witnesses)逐条对应库内实例与下游实例。核查联合最大点、每条原解的兼容提升、保持期间变化的物理输入和切换点单侧导数。 |
 | 初值构造与沿解保持能否衔接？ | [P2-10](Chapter3Remediation.md#p2-10-evidence) 分别核查逐点选择、统一选择和同一组增益的 HOBF 证书。检查索引是否包含最高层、零值障碍和[反例 57](Chapter3Coverage.md#ce-57)的量词。 |
@@ -244,7 +246,7 @@ python -B scripts/test_evidence.py -v
 | 逐点共同输入是否由整段解实现？ | 固定初值、时域和问题数据，查明作用于实际轨迹的输入。证明[整段可行](Chapter4Coverage.md#realized-input)时核验解存在的依据，区分控制器选择失败和所有合法输入均失败。参见[反例 70](Assumptions.md#candidate-escape-70)、[短时域正例](../Tests/Counterexamples/CandidateEscape.lean#L175)及[完整反馈正例](../integration/Downstream/IntegralDemo/Feasibility.lean#L252)。 |
 | 能否把一步最优保持推广到任意步？ | 分别核查[实际分段解的存在](TheoremIndex.md#sd-029)、所有允许后继留域、时钟覆盖和闭段安全。逐时重新求解与旧输入持续满足硬行须区分。对照[反例 68](Assumptions.md#acc-hold-68)和[反例 71](Assumptions.md#hold-conservative-71)，给出[同一执行上的多步测试](../Tests/ACCOptimalExecution.lean#L63)。 |
 | 高阶推广能否继承一阶结论？ | 对照[式 (4.22)–(4.27)](Chapter4Coverage.md#high-order)核验递推末行与展开式、最高控制系数及新障碍导数的消去项。区分[选到共同输入](TheoremIndex.md#feas-038)、实际执行、整段解和每个后继。用[反例 64](Assumptions.md#high-degree-64)、[反例 65](Assumptions.md#high-candidate-65)、[多约束测试](../Tests/HighOrderFamily.lean)和[独立下游](../integration/Downstream/IntegralDemo/HighOrder.lean)核验边界。 |
-| 使用保守裕度或归一化时如何保留原结论？ | 对照[例 4.4](Chapter4Coverage.md#acc-example44)检查不等式方向、缩放的正性、实际求导的函数及残差是否仍只依赖状态。分别验证点态共同输入、实际执行、给定时域和局部解存在性，用[反例 66 和正例](Assumptions.md#acc-candidate-66)核对量词及全域证书的适用边界。 |
+| 使用保守裕度或归一化时如何保留原结论？ | 对照[例 4.4](Chapter4Coverage.md#acc-example44)检查不等式方向、缩放的正性、实际求导的函数及残差是否仍只依赖状态。分别验证点态共同输入、实际执行、给定时域和局部解存在性，用[反例 66 和正例](Assumptions.md#case-66)核对量词及全域证书的适用边界。 |
 | 如何核对输入约束与图中单位？ | 在同一决策上写清单位、正比例因子和阻力等平移项。核对上下界与反算公式，分别检查误拒和误收。把[模型精确值与位图估读](Chapter4Coverage.md#acc-units)分列，标明待确认的绘图变量。 |
 | 如何审查带松弛的采样 QP？ | [式 (4.36)](Chapter4Coverage.md#acc-matrix)逐行核对系数与右端符号、单位、松弛权限及目标常数。分别验证逐点可行、最优解、保持段存在、采样间安全和后继可行。用[反例 67–68](Assumptions.md#acc-matrix-67)检查是否误用了物理约束或量词。 |
 | 索引中的数学结论是否与 Lean 返回类型一致？ | [P3-01](Chapter3Remediation.md#p3-01-evidence) 将 HSD-007、HSD-010 直接返回的集合成员关系放在“数学结论”栏。将证明用到的逐行符号和输入条件另列为“中间事实”，注明提取接口和额外假设，分别用库内及独立下游调用核验。 |

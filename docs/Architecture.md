@@ -200,7 +200,7 @@ flowchart BT
 
 [Constraints.Attainment](../ILeanSafeAutonomyCBF/Constraints/Attainment.lean) 仅导入项目中的 `CBF.Basic` 和 `CLF.Basic`，不依赖输入盒、目标函数或最优控制问题。固定状态后，两行都关于输入连续。紧性在此用来取到极值，得到满足相应约束的输入和 `IsMaxOn` 或 `IsMinOn` 证明。
 
-[CBF-011](TheoremIndex.md#cbf-011) 要求给定安全状态，[CLF-005](TheoremIndex.md#clf-005) 适用于任意状态。二者都不要求输入集为凸集。联合可行性和反馈正则性在后续模块中另行处理。仅假设输入集闭时，见[反例二十八、二十九](Assumptions.md#attainment)。
+[CBF-011](TheoremIndex.md#cbf-011) 要求给定安全状态，[CLF-005](TheoremIndex.md#clf-005) 适用于任意状态。二者都不要求输入集为凸集。联合可行性和反馈正则性在后续模块中另行处理。仅假设输入集闭时，见[反例二十八、二十九](Assumptions.md#unattained-cbf)。
 
 <a id="violation"></a>
 
@@ -735,7 +735,7 @@ $$
 
 [`FeasibleFeedback`](../ILeanSafeAutonomyCBF/Synthesis/FeedbackSafety.lean) 要求在每个 $t\ge0$ 和每个安全状态 $z$ 上，同一对 $(k(t,z),\delta(t,z))$ 满足式 (2.21) 的全部约束。`OptimalFeedback` 还要求选到最小点，`OptimalFeedback.feasible` 可直接提供所需的可行性。
 
-1. **先证安全。** 另给出同一个 $b,\alpha$ 的定义 2.3 证书与实际控制律 $k$ 关于时间和状态的联合局部 Lipschitz 性。`FeasibleFeedback.forwardInvariant` 把输入允许性与 CBF 硬约束交给定理 2.1，从而得到每条已有全局解的安全性。此步无需松弛函数连续。[反例三十](Assumptions.md#jumping-feedback)证明逐点唯一最优性不足以保证反馈正则性。
+1. **先证安全。** 另给出同一个 $b,\alpha$ 的定义 2.3 证书与实际控制律 $k$ 关于时间和状态的联合局部 Lipschitz 性。`FeasibleFeedback.forwardInvariant` 把输入允许性与 CBF 硬约束交给定理 2.1，从而得到每条已有全局解的安全性。此步无需松弛函数连续。[反例三十](Assumptions.md#case-30)证明逐点唯一最优性不足以保证反馈正则性。
 2. **再沿安全解估计。** 初值安全时，`FeasibleFeedback.along` 允许在每个 $t\ge0$ 将选择条件代入实际状态 $x(t)$。[反馈跟踪模块](../ILeanSafeAutonomyCBF/Synthesis/FeedbackTracking.lean)使用同一个控制输入和沿解的 $\delta(t,x(t))$，把 CLF 行交给[松弛下降估计](#relaxed)。所需的松弛上界或趋零条件应按这条解核实。
 3. **选择跟踪结论。** `safe_and_limsup` 还需要安全集上的统一二次下界，以及一个非负常数作为沿解松弛的上界。`safe_and_tendsto` 在有限维情形自动取得二次下界，另要求沿解松弛趋零。对式 (2.20) 的有限时域可行解，`Feasible.relaxedAlong` 可直接在 $[0,T]$ 上使用区间估计。
 4. **核对结论范围。** 证明全局解存在仍需前向完备性或其他存在性依据。仅给出有界正松弛一般不能推出精确收敛。[反例十五](../Tests/Counterexamples/OptimalRelaxation.lean)还表明，即便存在零松弛的联合可行输入，逐点唯一最优决策仍可能持续选择正松弛。
@@ -877,7 +877,7 @@ $$
 | 沿解保持 | 将 Lie 行值解释为沿解的经典导数须核对可微性。单用辅助行保持原行可行时，检查 $L$ 的初值、光滑性及增益符号。要同时保持 $L,\varphi$ 非负，两者初值都应非负，解须留域。[FEAS-057](TheoremIndex.md#feas-057) 对实际共同执行要求两者均为 $C^1$。[FEAS-058](TheoremIndex.md#feas-058) 对固定最大化输入的解将这一正则性要求放宽为域内各点可微。 |
 | ACC 实例 | [`ACCMargin`](../Examples/ACCMargin.lean)联系力界、精确裕度与保守裕度。[`ACCCandidate`](../Examples/ACCCandidate.lean)处理辅助行、系数匹配、候选函数及速度上界。[`ACCComparison`](../Examples/ACCComparison.lean)在正速度域实例化通用比较条件。[`ACCExactDegree`](../Examples/ACCExactDegree.lean)求出精确裕度的相对阶与残差判据。[`ACCRestricted`](../Examples/ACCRestricted.lean)把制动极值与受限域证书联系起来。 |
 
-[反例 66](Assumptions.md#acc-candidate-66)中，满足式 (4.35) 且全程执行候选行的反馈仍会耗尽原行的可行裕度。失效时的状态仍在高阶交集内，因此也排除了该组增益在整个交集上的有界输入 HOCBF 证书。正速度域之外的原始符号阻力模型和第 4.3 节的控制问题不在本例验证范围内。
+[反例 66](Assumptions.md#case-66)中，满足式 (4.35) 且全程执行候选行的反馈仍会耗尽原行的可行裕度。失效时的状态仍在高阶交集内，因此也排除了该组增益在整个交集上的有界输入 HOCBF 证书。正速度域之外的原始符号阻力模型和第 4.3 节的控制问题不在本例验证范围内。
 
 <a id="acc-case"></a>
 
@@ -1314,6 +1314,8 @@ iLean_safeAutonomyCBF/
 <a id="compare632"></a>
 
 [第 6.3.2 节](Chapter6Coverage.md#projection632)把同一物理任务下的比较分为三层。`Synthesis/AdaptiveComparison` 消去两个冻结程序各自的辅助决策。`Adaptive/ComparisonTrajectory` 在整条物理轨迹上选择罚权或辅助解，`Adaptive/Hybrid` 单独研究一阶混合扩展。`Synthesis/AdaptiveSimulation` 将不同最优决策和保持解关联到同一物理状态，分别迁移一条成功分支和所有最优执行。`Synthesis/AdaptiveDimension` 直接计算两种决策空间的维数，将求解成本模型列为额外假设。主库不依赖[反例 127](Assumptions.md#adaptive-127)或[独立下游](LibraryUsage.md#adaptive-comparison)。
+
+[P3-02](Chapter6Remediation.md#p3-02) 在两个位置检查 [ADA-004](TheoremIndex.md#ada-004)。[库内测试](../Tests/AdaptiveComparisonPremises.lean)复用反例 127 的物理设计和标量 RACBF 证书，单独检验真包含的前提。[下游示例](../integration/Downstream/IntegralDemo/AdaptiveProjection.lean)从总入口调用同一声明，仅复用下游自己的设计及证书，证明相等。两者都不向主库增加依赖。
 
 <a id="acc633"></a>
 
@@ -1864,6 +1866,8 @@ python -B scripts/test_evidence.py -v
 公理审查使用 `Lean.collectAxioms` 检查主库、示例与测试声明的传递依赖，包括文件私有声明。只允许 `propext`、`Classical.choice`、`Quot.sound`，发现 `sorryAx` 或其他公理即失败。`leanchecker` 分别重放三个范围的声明，进度脚本检查清单与 README 的一致性。还须人工核对原文与 Lean 命题的定义域、量词、实际输入、正则性和解存在性。
 
 [文档检查器](../scripts/check_evidence.py)从[章节清单](TheoremChapters.tsv)与[编号历史](TheoremHistory.tsv)读取第 5、6 章应覆盖的在用编号，独立核对[索引](TheoremIndex.md#maintenance)的来源和[第 5 章](Chapter5Coverage.md#update)、[第 6 章](Chapter6Coverage.md#update)覆盖表的回链。章节归属与小节锚点分开核对，检查器可以报告两个方向同时丢失的编号。详见[维护规则](TheoremAdmission.md#chapter-membership)与[故障验证](Chapter5Remediation.md#p3-01)。
+
+[反例链接检查](Chapter6Remediation.md#p3-03)使用[反例清单](Assumptions.md)的可见登记标题与紧邻的显式锚点建立映射。普通链接先核对文件和锚点。对指向清单且明确给出反例编号的链接，再比较显示编号与目标登记，同时检查成组引用的成员。编号取自标题，锚点可以不含数字。错误信息列出来源文件、行号、原链接、显示编号和实际编号。[故障测试](../scripts/test_evidence.py)复用相同的检查入口。
 
 [架构检查](../scripts/check_architecture.py)按路径将附录与主库逐文件配对，提取导入头中每行一条的 `import` 或 `public import`。附录的直接依赖只列本项目的专题模块。检查程序核对每条边的方向和端点、模块及边的计数、依赖先于使用方的顺序，并对照总入口的公开导入列表、README 导入示例及传递可达性。尚无源码的规划行单独计数，不要求提前建立文件。新增或移动模块时应一起更新附录、总入口和文档中的当前数字。详见[检查范围](TheoremAdmission.md#evidence-checks)。
 

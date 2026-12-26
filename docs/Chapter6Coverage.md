@@ -1,6 +1,6 @@
 # 第 6 章逐式核查 · 自适应控制障碍函数
 
-[路线 10](BookMap.md#step-10) · [审查整改](Chapter6Remediation.md) · [两种检验域](#pacbf-safe-domain) · [反例 129](Assumptions.md#pacbf-129) · [两种激活](#sampled-activation) · [反例 130](Assumptions.md#pacbf-130) · [递归条件](#sampled-recursion) · [保持裕量](#hold-margin) · [反例 131](Assumptions.md#pacbf-131) · [PACBF 定义](../ILeanSafeAutonomyCBF/Adaptive/PACBF.lean) · [反例 118](Assumptions.md#pacbf-118) · [使用指南](LibraryUsage.md#pacbf) · [编号登记](TheoremChapters.tsv) · [定理 6.2](#theorem62) · [例 6.2 与式 (6.15)](#sacc62) · [定理 6.3](#theorem63) · [备注 6.3](#remark63) · [定义 6.2](#racbf-definition) · [定理 6.4](#racbf-safety) · [反例 125](#racbf-125) · [备注 6.4](#racbf-adapt) · [第 6.3.1 节](#tracking631) · [逐点判据](#program631) · [反例 126](#racbf-126) · [备注 6.5](#target631) · [备注 6.6](#noise631) · [第 6.3.2 节](#projection632) · [反例 127](#adaptive-127) · [轨迹](#trajectory632) · [递归迁移](#recursion632) · [维数](#dimension632) · [混合模型](#hybrid632) · [第 6.3.3 节](#acc633) · [反例 128](Assumptions.md#racbf-128) · [300 步](#execution633) · [最优递归](#optimal633) · [两行联合保持](#joint-hold) · [反例 132](Assumptions.md#racbf-132) · [物理安全投影](#pacbf-process) · [反例 133](Assumptions.md#pacbf-133) · [全时安全解](#adaptive-existence) · [反例 134](Assumptions.md#racbf-134) · [持续饱和与切换](#pacbf-retarget) · [反例 135](Assumptions.md#pacbf-135) · [内部收敛](#tracking-convergence) · [反例 136](Assumptions.md#pacbf-136) · [反例 137](Assumptions.md#racbf-137) · [冻结最优解存在](#pacbf-attainment) · [反例 138](Assumptions.md#pacbf-138) · [反馈正则性](#racbf-feedback) · [反例 139](Assumptions.md#racbf-139) · [实际执行与指令](#execution) · [反例 140](Assumptions.md#pacbf-140) · [反例 141](Assumptions.md#pacbf-141) · [高阶边界](#adaptive-boundary) · [反例 142](Assumptions.md#adaptive-142) · [全域冻结门槛](#racbf-threshold) · [反例 143](Assumptions.md#racbf-143) · [后继可行性](#racbf-exit) · [反例 144](Assumptions.md#racbf-144)
+[路线 10](BookMap.md#step-10) · [审查整改](Chapter6Remediation.md) · [图 6.2–6.3](#pacbf-figures) · [图 6.8–6.10](#racbf-figures) · [两种检验域](#pacbf-safe-domain) · [反例 129](Assumptions.md#pacbf-129) · [两种激活](#sampled-activation) · [反例 130](Assumptions.md#pacbf-130) · [递归条件](#sampled-recursion) · [保持裕量](#hold-margin) · [反例 131](Assumptions.md#pacbf-131) · [PACBF 定义](../ILeanSafeAutonomyCBF/Adaptive/PACBF.lean) · [反例 118](Assumptions.md#pacbf-118) · [使用指南](LibraryUsage.md#pacbf) · [编号登记](TheoremChapters.tsv) · [定理 6.2](#theorem62) · [例 6.2 与式 (6.15)](#sacc62) · [定理 6.3](#theorem63) · [备注 6.3](#remark63) · [定义 6.2](#racbf-definition) · [定理 6.4](#racbf-safety) · [反例 125](#racbf-125) · [备注 6.4](#racbf-adapt) · [第 6.3.1 节](#tracking631) · [逐点判据](#program631) · [反例 126](#racbf-126) · [备注 6.5](#target631) · [备注 6.6](#noise631) · [第 6.3.2 节](#projection632) · [反例 127](#adaptive-127) · [轨迹](#trajectory632) · [递归迁移](#recursion632) · [维数](#dimension632) · [混合模型](#hybrid632) · [第 6.3.3 节](#acc633) · [反例 128](Assumptions.md#racbf-128) · [300 步](#execution633) · [最优递归](#optimal633) · [两行联合保持](#joint-hold) · [反例 132](Assumptions.md#racbf-132) · [物理安全投影](#pacbf-process) · [反例 133](Assumptions.md#pacbf-133) · [全时安全解](#adaptive-existence) · [反例 134](Assumptions.md#racbf-134) · [持续饱和与切换](#pacbf-retarget) · [反例 135](Assumptions.md#pacbf-135) · [内部收敛](#tracking-convergence) · [反例 136](Assumptions.md#pacbf-136) · [反例 137](Assumptions.md#racbf-137) · [冻结最优解存在](#pacbf-attainment) · [反例 138](Assumptions.md#pacbf-138) · [反馈正则性](#racbf-feedback) · [反例 139](Assumptions.md#racbf-139) · [实际执行与指令](#execution) · [反例 140](Assumptions.md#pacbf-140) · [反例 141](Assumptions.md#pacbf-141) · [高阶边界](#adaptive-boundary) · [反例 142](Assumptions.md#adaptive-142) · [全域冻结门槛](#racbf-threshold) · [反例 143](Assumptions.md#racbf-143) · [后继可行性](#racbf-exit) · [反例 144](Assumptions.md#racbf-144)
 
 **定理 6.1**　定理 6.1 的条件版已通过 Lean 4。给定一条增广解，主链与辅助链初值齐全、递推确实表示沿解导数、负侧增益符号正确，并且同一对控制逐时满足真实约束且末权重非负时，原障碍和全部受约束层保持非负。末权重可以取零。对原书展开式另须核对余项和输入系数，或证明执行行沿实际解不超过真实末行。
 
@@ -35,7 +35,7 @@
 | 82 | 98 | 式 (6.21)–(6.22) | [归一化和最优性](#objective63)、[冻结程序](#program63)、[物理安全过程投影](#pacbf-process)、[最小值实取](#pacbf-attainment) |
 | 82–83 | 98–99 | 定理 6.3、备注 6.3 | [递归可行性](#theorem63)、[目标与噪声](#remark63)、[持续饱和与切换](#pacbf-retarget) |
 | 83–84 | 99–100 | ACC、式 (6.23)、图 6.1 | [物理力、增广模型与归一化](#acc-force) |
-| 85–86 | 101–102 | 图 6.2–6.5 | [双通道扰动与逐点可行性](#acc-robust)、[30 秒执行](#acc-policy) |
+| 85–86 | 101–102 | 图 6.2–6.5 | [道路图例与坐标](#pacbf-figures)、[双通道扰动与逐点可行性](#acc-robust)、[30 秒执行](#acc-policy) |
 | 87 | 103 | 一级负值后的恢复 | [反例 121 的复用与精确条件](#acc-recovery) |
 | 87–89 | 103–105 | 式 (6.24)–(6.30)、定义 6.2 | [双链与输入选择](#racbf-definition) |
 | 89 | 105 | 定理 6.4 | [前向不变性](#racbf-safety)、[物理安全与反例 125](#racbf-125)、[全时执行](#adaptive-existence) |
@@ -45,7 +45,7 @@
 | 90 | 106 | 式 (6.33) | [时域与冻结问题](#program631)、[二次形式和最优解](#geometry631)、[反例 126](#racbf-126) |
 | 90 | 106 | 备注 6.6 | [正预留量及扰动损失](#noise631) |
 | 91 | 107 | 第 6.3.2 节 | [两种自适应方法的理论比较](#projection632)、[反例 127](#adaptive-127)与[混合约束](#hybrid632) |
-| 91–94 | 107–110 | 第 6.3.3 节 | [RACBF-ACC](#acc633)、[图 6.6–6.10](#execution633)、[反例 128](Assumptions.md#racbf-128)与[最优递归](#optimal633) |
+| 91–94 | 107–110 | 第 6.3.3 节 | [RACBF-ACC](#acc633)、[图 6.6–6.10](#execution633)、[实验参数对照](#racbf-figures)、[反例 128](Assumptions.md#racbf-128)与[最优递归](#optimal633) |
 
 <a id="acc"></a>
 
@@ -580,7 +580,7 @@ $$
 第 84 页的末项尺度写作 $p_{1,\max}^2$，式 (6.22) 惩罚的是末权偏差。本例将同一数值尺度用于 $p_2$ 的偏差。[本库冻结目标](../Examples/PACBFACC.lean#L34)取
 
 $$
-\frac{\eta(u/M)^2+2\eta\nu+\tfrac12\delta_1^2+\eta\delta_{\rm acc}^2+\tfrac12(r-1)^2}{u_{\rm lim} .
+\frac{\eta(u/M)^2+2\eta\nu+\tfrac12\delta_1^2+\eta\delta_{\rm acc}^2+\tfrac12(r-1)^2}{u_{\rm lim}} .
 $$
 
 [二次表示](../Examples/PACBFACC.lean#L47)与权重和条件分别核验。两个跟踪目标为 $p_1^*=0.1,\ v_d=24$，[软行](../Examples/PACBFACC.lean#L38)松弛可自由选取。上述参考尺度不充当 $\nu$、末权或松弛的硬上限。目标自身也不能强制实际反馈保持可行。
@@ -588,8 +588,28 @@ $$
 | 图与书页 | 可从图文得到的证据 | 本库的验证边界 |
 | --- | --- | --- |
 | 6.1，第 84 页 | 以车距余量为横坐标，随接近前车从右往左读。制动界在激活后收缩，图中标记了 HOCBF 算例的失效。 | 核查归一化和恒力保持。[固定第一权重](../Examples/PACBFVehicle.lean#L180)时执行行与第 4 章 HOCBF 行相同。 |
-| 6.2、6.3，第 85 页 | 比较 $c_d=0.40,0.33,0.30,0.26,0.23$ 及变化界下速度、罚权与输入的变化。 | 曲线反映所选参数与轨迹，不能推出所有较弱制动能力下均无安全策略。 |
+| 6.2，第 85 页 | 横轴为净间距 $b(x(t))$（m），纵轴为 $u(t)/M$（m/s²）。时间沿箭头大体从右往左，虚线标出驱动上界和各制动下界。 | [五种固定路面与打滑情形](#pacbf-figures)分别辨认。图中没有独立的速度轨迹。 |
+| 6.3，第 85 页 | 三幅子图共用时间横轴（s），自上而下为 $u(t)/M$、$p_1(t)$、$p_2(t)$。中图图例适用于三幅子图。 | 图示罚权变化依赖所选目标和轨迹，不能推出所有较弱制动能力下均无安全策略。 |
 | 6.4、6.5，第 86–87 页 | 固定 $c_d=0.23$，比较一倍和两倍噪声。图中两倍噪声 HOCBF 的失效标记约为 6.9 s。 | 检查两组初值裕量。一倍幅值下给出逐路径证明。图示时刻与随机轨迹未作为 Lean 结论。 |
+
+<a id="pacbf-figures"></a>
+
+#### P3-01 · 图 6.2–6.3 的道路编号和纵轴
+
+书页 84–85（PDF 第 100–101 页）。第 84 页给出 $T=30$ s、$p_1(0)=p_1^*=0.1$、$p_2^*=1$ 以及上文的 $e^{-12}$ 权重。$p_2^*$ 是目标，实际末罚权可变化。按两图图例分别转录后，均得到以下前五条曲线。最后一列对照[图 6.8](#racbf-figures)，同一颜色在两组图中可对应不同的制动能力。
+
+| $c_d$ | 图 6.2、6.3 的曲线 | $-c_d g$（m/s²） | $-c_d M g$（N） | 图 6.8 的曲线 |
+| --- | --- | ---: | ---: | --- |
+| 0.40 | road 1 蓝 | −3.924 | −6474.6 | 无此固定路面 |
+| 0.35 | road 2 橙 | −3.4335 | −5665.275 | road 1 蓝 |
+| 0.30 | road 3 黄 | −2.943 | −4855.95 | road 2 橙 |
+| 0.26 | road 4 紫 | −2.5506 | −4208.49 | road 3 黄 |
+| 0.23 | road 5 绿 | −2.2563 | −3722.895 | road 4 紫 |
+| 随时间下降 | slipping 浅蓝 | 随时间变化 | 随时间变化 | slipping 绿 |
+
+**单位换算**　$u$ 是纵向控制力（N）。各图绘制的控制量为单位质量控制力 $u/M$，上界 $c_a g=3.924$ m/s²。以图 6.2 的 road 2 为例，$M=1650$ kg，$v=20$ m/s 处阻力为 $200.1$ N。取制动力下界时，[Lean 核验](../Tests/AdaptiveACCFigures.lean#L41)得到 $u/M=-3.4335$ m/s²。按[物理方程](../Examples/ACCUnits.lean#L78)扣除阻力后，$a=u/M-667/5500\approx-3.55477$ m/s²。速度方程含扰动时还需加上 $e$ 才得到 $\dot v$。图 6.3 未另标罚权单位。按本库恒等增益模型 $\psi_1=s+p_1 b$ 和 $\dot\psi_1+p_2\psi_1$ 做量纲分析，$p_1,p_2$ 均有时间倒数的量纲。
+
+**证据范围**　图例和坐标轴来自人工逐图核对。[转录列表检查](../Tests/AdaptiveACCFigures.lean#L33)区分两套道路编号。图 6.2、6.3 的 road 2 为 $0.35$，先前误列的 $0.33$ 与这里的制动系数无关。打滑曲线只表示 $c_d(t)$ 下降，图 6.1 的端点及本库自定的单段压力测试时长另见[式 (6.23)](#acc-force)。以五个固定力盒分别调用[指定 PACBF 反馈](../Tests/AdaptiveACCFigures.lean#L54)，在库内半幅预算 $(2,0.45)$ 下均有 300 步保证。半幅预算和该反馈用于补充检验，图示曲线不提供重放原控制器所需的逐点决策和松弛数据。
 
 **固定增益的对照**　对 $0<v\le30$ 且 $s+0.1b\ge0$ 的状态，取 $\nu=0,\ p=0.1,\ r=1$。[名义共同见证](../Tests/PACBFSample.lean#L66)证明 $u=-3237.3$ N 在上述变化界内满足完整名义程序，也属于第 4 章固定输入盒下的 HOCBF 输入集。因而仅凭约束激活，不能推出这些前提下的逐点无解。该结论不假设下一采样点仍满足一级条件，也未证明仿真中选择的控制器采用这一见证。
 
@@ -1045,20 +1065,28 @@ $$
 
 ### 物理输入的精确投影
 
-令 $D=U_s\cap U(t)$。`penaltyCommands` 只投影满足[式 (6.22) 的冻结程序](#program63)的决策，末罚权还可另限于集合 $G$。`relaxationCommands` 投影[式 (6.33)](#program631)的两个硬行及软 CLF 行。主库对每个候选物理输入 $u$ 先固定它，再消去辅助量。自由松弛只消去软行。令 $W$ 为 PACBF 的硬域，$A(u,\nu)$ 为零末罚权偏置，$B$ 为末罚权系数。两种投影判据为
+令 $D=U_s\cap U(t)$。`penaltyCommands` 只投影满足[式 (6.22) 的冻结程序](#program63)的决策，末罚权还可另限于集合 $G$。`relaxationCommands` 投影[式 (6.33)](#program631)的两个硬行及软 CLF 行。主库对每个候选物理输入 $u$ 先固定它，再消去辅助量。自由松弛只消去软行。令 $W$ 为 PACBF 的硬域，$A(u,\nu)$ 为零末罚权偏置，$B$ 为末罚权系数。记自由末罚权和带上界 $M\ge0$ 的投影分别为 $U_P$ 和 $U_P(M)$。
 
-$
+$$
 \begin{aligned}
-u\in U_P &\iff \exists\nu,\ (u,\nu)\in W\ \land\
-       (A(u,\nu)\ge0\ \lor\ B>0),\\
-u\in U_P(M) &\iff \exists\nu,\ (u,\nu)\in W\ \land\
-       A(u,\nu)+M\max(B,0)\ge0,\qquad M\ge0 .
+u\in U_P &\iff \exists\nu,\ (u,\nu)\in W \land \bigl(A(u,\nu)\ge0 \lor B>0\bigr),\\
+u\in U_P(M) &\iff \exists\nu,\ (u,\nu)\in W \land A(u,\nu)+M\max(B,0)\ge0 .
 \end{aligned}
-$
+$$
 
 第一式允许任意非负末罚权。第二式另加硬上界，$B\le0$ 时选零即可。若 $B>0$ 且原程序的 $W$ 非空，其辅助硬行与物理输入分离，故 $U_P=D$。辅助输入仍必须同时满足所有辅助行。[空域、零斜率与负斜率测试](../Tests/AdaptiveComparison.lean#L19)覆盖三处边界。参见 [ADA-001](TheoremIndex.md#ada-001)、[ADA-002](TheoremIndex.md#ada-002)、[ADA-003](TheoremIndex.md#ada-003)。
 
-在同一物理系统和输入盒下，设 RACBF 满足定义 6.2 的证书且辅助输入自由。[两行消元](#racbf-adapt)给出 $U_R=\{u\in D:H(u)\ge0\}$。在上述 PACBF 全覆盖条件下，$U_R\subseteq U_P$，真包含恰当且仅当存在一个 $u\in D$ 使 $H(u)<0$，相等恰当且仅当整个域上 $H\ge0$。[ADA-004](TheoremIndex.md#ada-004) 用同一时刻和物理状态比较两个程序。定理只需同一物理动力学与输入盒，解释为同一任务的保守性时还应核对两侧所用的障碍及阶数。反例 127 的[直接调用](../Tests/Counterexamples/AdaptiveComparison.lean#L179)同时使用了两侧证书。
+#### 两种投影的包含与相等
+
+[ADA-004](TheoremIndex.md#ada-004)固定同一时刻 $t$ 和物理状态 $x$。两侧辅助状态可以不同。下表按 [Lean 声明](../ILeanSafeAutonomyCBF/Synthesis/AdaptiveComparison.lean#L99)列出其余七个显式前提。
+
+| 输入 | 在证明中的作用 |
+| --- | --- |
+| `hS`、`hb` | 两侧的 `plant` 相等，`bounds` 也相等。后者是整套时变输入界的等式。某一时刻恰好得到相同区间，单凭这一点无法提供 `hb`。 |
+| `hs`、`ha` | PACBF 末罚权系数严格为正，物理输入与辅助输入的联合硬域非空。末罚权本身非负且无额外上界。[全覆盖定理](../ILeanSafeAutonomyCBF/Synthesis/AdaptiveComparison.lean#L85)据此给出 $U_P=D$。 |
+| `h`、`ht`、`hf` | RACBF 提供从 $a$ 开始的 `IsRACBFWith` 证书，$a\le t$，辅助输入集合为全空间。[两行消元](#racbf-adapt)给出 $U_R=\{u\in D:H(u)\ge0\}$。 |
+
+因此 $U_R\subseteq U_P$。真包含等价于存在 $u\in D$ 使 $H(u)<0$，相等等价于整个 $D$ 上 $H\ge0$。这是对冻结程序可行输入的比较。若要解释同一安全任务的保守性，还须核对物理障碍与阶数。定理无需完整的 `IsPACBFWith` 证书，结论也不保证沿轨迹安全。
 
 对标量盒 $[\ell,h]$ 和门槛 $a$ 定义 $C(a)=[\max(\ell,a),h]$。以截断后的下界比较，并单独考虑空区间。$C(a)\subsetneq C(b)$ 恰当且仅当 $\max(\ell,b)\le h$ 且 $\max(\ell,b)<\max(\ell,a)$。下界相同或两者皆空时投影相等。见 [ADA-005](TheoremIndex.md#ada-005)、[ADA-006](TheoremIndex.md#ada-006)、[ADA-007](TheoremIndex.md#ada-007)。
 
@@ -1067,6 +1095,12 @@ $
 ### 反例 127 · 额外的罚权预算改变包含方向
 
 [独立登记及推导](Assumptions.md#adaptive-127)使用同一积分器、当前输入盒 $[-4,0]$ 和两套完整增广初值。[实际程序](../Tests/Counterexamples/AdaptiveComparison.lean#L164)给出 $U_P=[-4,0]$，$U_R=[-2,0]$。若额外限制 $p\le M$，则 $U_P(M)=[\max(-4,-2M),0]$。对所有 $M\ge0$，[比较结果](../Tests/Counterexamples/AdaptiveComparison.lean#L151)在 $M=1$ 处分界，小于 1 时严格缩小，等于 1 时相同，大于 1 时严格扩大，均相对于 $U_R$。无上限的算例支持原书的一个具体比较。反转只针对忽略参数权限的推广，不能当作对原书自由罚权设定的直接反驳。
+
+**两份证书与一次调用**　[原例](../Tests/Counterexamples/AdaptiveComparison.lean#L74)将两侧证书和两项初值证明打包为 `certificates`。[反例本体](../Tests/Counterexamples/AdaptiveComparison.lean#L164)由区间计算得出。另一个[调用示例](../Tests/Counterexamples/AdaptiveComparison.lean#L179)在 $t=0,\ x=2$ 取联合硬域见证 $(0,0)$ 和正斜率 $2$。其中 `certificates.2.1` 取出 RACBF 证书，分别传给 `comparison` 和 `command_iff`。示例再用已知的分离输入 $-3$ 和 `h.2.1.mpr` 得出真包含。证明引用了合取声明，传入定理的证书只有其中一项。
+
+**独立核对**　[新增测试](../Tests/AdaptiveComparisonPremises.lean#L30)直接算得 $H(-3)=-1$。在本例的一阶设计中，改变末增益 $g$ 不影响联合硬域见证 $(-3,0)$。当 $g(2)>0$ 时，`free_iff` 给出 $-3\in U_P$。用独立的[标量 RACBF 证书](../Tests/RACBFSelection.lean#L97)和 ADA-004 得到 $U_R\subsetneq U_P$，[取恒等增益](../Tests/AdaptiveComparisonPremises.lean#L50)即恢复原例。整个检验无须使用 `certificates` 或 `counterexample127` 的结论。
+
+[常数增益检验](../Tests/AdaptiveComparisonPremises.lean#L54)取 $g\equiv2$。因为 $g(0)\ne0$，它违反 Class $\mathcal K$ 的零点条件，任何起始时间都无法获得该设计的完整 PACBF 证书。此时上述真包含仍成立。这个变体只检验定理的前提，不能作为满足定义 6.1 的安全控制器。相等分支见[独立下游调用](LibraryUsage.md#ada-004-call)。
 
 <a id="adaptive-boundary"></a>
 
@@ -1143,11 +1177,13 @@ $$
 
 [式 (6.22)](#objective63)和[式 (6.33)](#program631)按未消元的联合决策比较。对有限维实物理输入空间 $U$，设 $q=\dim U$，正相对阶为 $m$。PACBF 有 $m-1$ 个辅助控制、一个末罚权和 $m-1$ 个松弛量，RACBF 有一个辅助控制和一个松弛量。Lean 直接计算两种乘积类型的 `Module.finrank`，得到
 
-$
-d_P=q+2m-1,\qquad d_R=q+2,\qquad
-d_R<d_P\ \Longleftrightarrow\ m\ge2,\qquad
-d_P<d_R\ \Longleftrightarrow\ m=1 .
-$
+$$
+\begin{aligned}
+d_P &= q+2m-1,\qquad d_R=q+2,\\
+d_R < d_P &\iff m\ge2,\\
+d_P < d_R &\iff m=1 .
+\end{aligned}
+$$
 
 见 [ADA-019](TheoremIndex.md#ada-019)、[ADA-020](TheoremIndex.md#ada-020)。若采用相同的严格递增维数成本函数 $f$，上述次序才直接传递给该模型。另有附加工作量 $e_P,e_R$ 时，RACBF 总成本较低恰当且仅当 $e_R-e_P<f(d_P)-f(d_R)$。见 [ADA-021](TheoremIndex.md#ada-021)、[ADA-022](TheoremIndex.md#ada-022)。[模型检验](../Tests/AdaptiveComparison.lean)取 $q=1,m=2,f(d)=d^3$，维数差带来的节省为 $64-27=37$，额外工作多 37 时打平，多 38 时次序反转。这是合成成本，未测量运行时间，也没有从两个多项式上界推出求解器快慢或无条件的方法选择建议。
 
@@ -1157,9 +1193,9 @@ $
 
 原书提出同时引入松弛量和部分罚权的方向，没有指定唯一的混合方程。本项目选择在物理间隙行使用非负罚权 $p$，在辅助行保留固定增益 $k\ge0$。令 $\dot r=\nu$，沿同一物理执行要求
 
-$
+$$
 \dot b-\nu+p(b-r)\ge0,\qquad \nu+kr\ge0 .
-$
+$$
 
 - 辅助输入自由时，固定 $p\ge0$ 后投影恰为 $\dot b+kr+p(b-r)\ge0$。可取 $\nu=-kr$。令 $p=k$ 恢复同斜率松弛行的投影，固定 $r=\nu=0$ 恢复一阶罚权行。见 [ADA-023](TheoremIndex.md#ada-023)、[ADA-024](TheoremIndex.md#ada-024)、[ADA-025](TheoremIndex.md#ada-025) 和[实际 RACBF 输入](../Tests/AdaptiveHybrid.lean#L28)、[实际 PACBF 输入](../Tests/AdaptiveHybrid.lean#L70)。
 - 若 $r\le b$，自由罚权可行恰好要求 $r<b$ 或 $\dot b+kr\ge0$。当 $r=b$ 时，调节 $p$ 不再起作用。[零间隙测试](../Tests/AdaptiveHybrid.lean#L88)中纯 PACBF 可行而混合行无解。若 $0\le p\le M$，检验 $p=M$ 即可。对 $0\le r\le b$，在**所有实数速率**上，混合行覆盖同上界的纯罚权行当且仅当 $r=0$ 或 $M\le k$。必要性用 $\dot b=-Mb$，对具体受限输入系统应先确认该速率可达。见 [ADA-026](TheoremIndex.md#ada-026)、[ADA-027](TheoremIndex.md#ada-027)、[ADA-028](TheoremIndex.md#ada-028)。
@@ -1175,7 +1211,7 @@ $
 
 ### 车辆、双链与目标
 
-沿用[第 6.2.3 节的车辆](#acc-force)，$x=(v,z)$，$b=z-10$，$s=13.89-v$，$a=(u-F_R(v))/1650$。初态 $(20,100)$，目标速度 24，保持周期 0.1 秒。图中的纵轴 $u/M$ 与含阻力的净加速度 $a$ 不同。以 $r'=q,\ q'=\nu$ 表示辅助双积分器，取 $(r,q)=(3,0)$，预留量 $r_a=1$ 米。
+沿用[第 6.2.3 节的车辆](#acc-force)，$x=(v,z)$，$b=z-10$，$s=13.89-v$，$a=(u-F_R(v))/1650$。初态 $(20,100)$，目标速度 24，保持周期 0.1 秒。图 6.6–6.9 中的控制量 $u/M$ 与含阻力的净加速度 $a$ 不同。图 6.10 另画 $b$ 和 $\psi_1$。以 $r'=q,\ q'=\nu$ 表示辅助双积分器，取 $(r,q)=(3,0)$，预留量 $r_a=1$ 米。
 
 为使主链从 $b-r$ 起步、辅助链从 $r-r_a$ 起步，[定义 6.2 的数据](../Examples/RACBFVehicle.lean#L36)使用同时平移的两个输出 $b-r_a$ 和 $r-r_a$。两链采用常线性增益，主链为 $(k_1,k_2)$，辅助链为 $(j_1,j_2)$。先取二者均为 $(0.1,1)$。这是便于比较的明确设定，原书没有逐项给出两链全部实现细节。[无力盒证书](../Examples/RACBFVehicle.lean#L233)适用于光滑延拓和无限制的物理力。加入 (6.23) 后，须核对[真实正速度上的 Lie 导数行](../Examples/RACBFVehicle.lean#L211)、[双链初值](../Examples/RACBFVehicle.lean#L221)和[与力盒的交集](../Tests/RACBFExecution.lean#L24)。
 
@@ -1208,7 +1244,7 @@ $$
 
 [一级判据 RACBF-054](TheoremIndex.md#racbf-054)和[末行判据 RACBF-055](TheoremIndex.md#racbf-055)使用误差角点 $(-\rho,\sigma)$。微分对象是状态函数 $H$，因此不要求 $w$ 可微。对给定实际解，若增益、扰动半径非负，初始 $b\ge r,\ H\ge0,\ r\ge r_a,\ q+j_1(r-r_a)\ge0$，整个闭段上 $M,A\ge0$，则四个条件保持，实际一级非负且 $b\ge r\ge r_a$，见 [RACBF-056](TheoremIndex.md#racbf-056)。可测状态、动力学扰动及其幅值是建模前提。若误差同时进入测量反馈或阻力估计，需要重新推导。
 
-**原书初态**　此时 $b=90,\ s=-6.11$。取 $c_d=0.23$，同增益下，[联合可行的充要条件](../Tests/RACBFACCNoise.lean#L42)为
+**按正文设定的初态**　取 $(v,z,r,q)=(20,100,3,0)$，此时 $b=90,\ s=-6.11$。取 $c_d=0.23$，同增益下，[联合可行的充要条件](../Tests/RACBFACCNoise.lean#L42)为
 
 $$
 \sigma+1.1\rho\ \le\ 501223/110000.
@@ -1375,6 +1411,47 @@ $$
 
 另见[独立下游的两个初始余量](LibraryUsage.md#racbf-exit)及[联合验收](Chapter6Remediation.md#p2-exit-checkpoint)。
 
+<a id="racbf-figures"></a>
+
+### P3-01 · 图 6.8–6.10 的初态、权重和扰动
+
+书页 91–94（PDF 第 107–110 页）。以下按原书正文、图面读数和 Lean 模型分别记录。图 6.8 沿用第一组权重。图 6.9、6.10 均在第 93 页（PDF 第 109 页），比较实验的讨论延续至第 94 页。
+
+#### 图 6.8 的初值怎样读取？
+
+| 证据 | 核查结果 |
+| --- | --- |
+| 第 91 页正文 | 初始辅助状态向量为 $(3,0)$，预留量 $r_a=1$ m，时域 30 s，$c_0=p_{\rm acc}=e^{-4}$，$P_r=1/2$。本页写作 $p_1=0.1,\ p_2=1$。第 93 页比较实验写作 $k_1=0.1,\ k_2=1$。 |
+| 第 92 页图 6.8 | 自上而下为 $u(t)/M$、$r(t)$、$r_2(t)$，横轴均为时间（s）。[图例](#pacbf-figures)列四种固定路面及打滑。中图在 $t=0$ 附近能辨认约 3、4、6 三组高度，底图在零附近起步。曲线重叠，缺少逐路面初值表和原始序列，不能把这些读数当成精确输入。 |
+| 库内解释 | 双积分器中 $r$ 为位移（m），$q=r_2=\dot r$（m/s），$\nu=\dot q$（m/s²）。按正文取初态 $(3,0)$。另选跟踪目标 $r^*=3$ 和 $\kappa=0.1$，其中 $r^*$ 与初值数值相等，作用不同。$r_a$ 决定硬下界。 |
+| 独立试算 | 采用第一组权重、名义预算 $(0,0)$、$q=0$ 和车辆初态 $(20,100)$。对四种固定路面及所有 $3\le r\le6$，取 $u=\nu=0$ 并选择松弛可满足[完整起点程序](../Tests/AdaptiveACCFigures.lean#L84)。这只验证起点可行性，不确定各条曲线的初值或最优指令。 |
+
+#### 图 6.9、6.10 比较了什么？
+
+| 图 | 轴与图例 | 读图限制 |
+| --- | --- | --- |
+| 6.9 | 横轴 $b(x(t))$（m），纵轴 $u(t)/M$（m/s²）。红线为 PACBF，绿线为 RACBF。沿箭头从右往左读，虚线为 $c_a g$ 和 $-c_d g$。 | 图内标注了该次 RACBF 未利用的间距范围。两者的目标权重、辅助状态和可行约束不同。图上所见的激活先后不能推出一般的集合包含关系。 |
+| 6.10 | 横轴为时间（s），上图是 $b(x(t))$（m），下图是一级量 $\psi_1$（库内线性增益模型中为 m/s）。红线为 PACBF，绿线为 RACBF，另有蓝色 HOCBF。 | 按各方法的定义解释一级量。$b\ge0$ 是物理间距条件，不能代替终端行或下一步 QP 的可行性检验，见[反例 128](Assumptions.md#racbf-128)和[反例 144](Assumptions.md#racbf-144)。 |
+
+第 93 页固定 $c_d=0.23$，两通道的随机取值范围为 $[-4,4]$ m/s 与 $[-0.9,0.9]$ m/s²。正文描述逐时等概率取值，未给出可逐点复验的噪声序列。库内采用 $\dot b=s+w,\ \dot v=a+e$ 的[有界扰动约定](#acc-robust)，对每段连续且落在指定矩形内的路径量化，段间允许跳变。无需独立性假设，未验证概率或声称复原作者样本。
+
+| 组别 | 代价与参考量 | 一级增益及扰动处理 |
+| --- | --- | --- |
+| PACBF，图 6.2–6.3 与第 93 页比较 | $c_0=p_{\rm acc}=e^{-12}$，$W_1=2e^{-12}$，$P_1=Q=0.5$，$p_1^*=0.1,\ p_2^*=1$。 | 第 84 页还给出 $p_1(0)=0.1$。固定该值时，库内半幅和全幅预算下的[一级下界](../Tests/PACBFSample.lean#L25)分别为 $0.89$、$-1.11$。半幅 300 步结果不外推到全幅。 |
+| RACBF，图 6.8 | [第一组](../Examples/RACBFACC.lean#L58)使用 $e^{-4}$ 和 $0.5$。 | 库内按常数主增益 $(0.1,1)$ 建模。图 6.3 展示的 PACBF 时变罚权另计。名义试算与下方半幅反馈分别检验。 |
+| RACBF，图 6.9–6.10 | [第二组](../Examples/RACBFACC.lean#L61)使用 $c_0=p_{\rm acc}=0.005,\ P_r=0.495,\ r_a=1$ m。 | 第 93 页给出 $(k_1,k_2)=(0.1,1)$。若在库内对完整矩形收紧，起点 $H=-1.41$，且[冻结程序无解](../Tests/RACBFACCNoise.lean#L47)。 |
+| 库内全幅备用反馈 | 保留第二组权重。 | 第一主增益改为 $0.12$，其余三项为 $1,0.1,1$。用 $(4,0.9)$ 路径界，固定 $r=3,\ q=\nu=0$。另用 $0.1163$ 作证明中的比较增益。 |
+
+[Lean 参数检查](../Tests/AdaptiveACCFigures.lean#L69)核对车辆初态、时域和两组代价。[程序对照](../Tests/AdaptiveACCFigures.lean#L112)验证在任意采样点固定状态、输入盒及扰动预算后，仅更换 RACBF 目标权重保持硬域不变，并核对半幅与全幅反馈实际调用的增益。第 84、92 页分别报告单步用时小于 $0.01$ s，第 92 页还注明 MATLAB 和处理器型号。该实测值与采样间隔 $0.1$ s 含义不同，也不保证其他平台的求解时限。
+
+**改变辅助初值的影响**　只作库内灵敏度检验。固定 $b=90,\ s=-6.11,\ q=0$，取全幅预算和修正增益 $0.12$。由 [Lean 精确计算](../Tests/AdaptiveACCFigures.lean#L102) 得
+
+$$
+H(0)=0.69-0.12r(0),\qquad H(0)\ge0 \iff r(0)\le 23/4 .
+$$
+
+试取 $r(0)=3,4,6$，分别得到 $0.33,0.21,-0.03$。此处的 $0.33$ 是一级下界，单位 m/s。取 6 只说明在这组条件下一级初值不合格，不能据此认定图 6.8 使用该参数或出现碰撞。
+
 <a id="execution633"></a>
 
 ### 300 步反馈与采样间安全
@@ -1384,13 +1461,13 @@ $$
 | 场景 | 验证结果及边界 |
 |---|---|
 | 图 6.6，制动能力下降 | 复用[反例 124 的局部压力测试](#acc-force)。本项目让系数在一个 0.1 秒段内从 0.37 降到 0.20，未从图中推断真实激活时刻。旧制动力在左端[通过名义 QP 却不能保持整段](../Tests/RACBFExecution.lean#L81)。 |
-| 图 6.7–6.8，四种路面 | 检查 $c_d=0.35,0.30,0.26,0.23$，并验证[各自的 300 步执行](../Tests/RACBFExecution.lean#L71)。图中 $r,r_2$ 的变化是仿真记录。下面分别核验常值和时变辅助状态。 |
-| 图 6.9，保守性 | 上一节的同点投影检验独立于图中轨迹。原书比较使用不同目标，激活先后还受控制选择影响。 |
+| 图 6.7–6.8，四种路面 | [四路面 300 步检验](../Tests/RACBFExecution.lean#L71)沿用这些图的四个固定 $c_d$，实际调用[第二组权重、全幅预算与修正增益](../Examples/RACBFFullPolicy.lean#L152)。辅助状态恒为 $(3,0)$，未复现图 6.8 的时变曲线。第一组权重另见[实验参数核查](#racbf-figures)。 |
+| 图 6.9，保守性 | [同点投影检验](../Tests/RACBFConservatism.lean#L93)独立于图中轨迹。原书比较使用不同目标，激活先后还受控制选择影响。 |
 | 图 6.10，噪声与安全 | 区分随机样本、路径上的 $b\ge0$、每步可行和对全部允许扰动的保证。原书 MATLAB 单步用时、随机样本和曲线均未作为 Lean 性能定理或精确回放。 |
 
 **半幅扰动**　采用原主增益 $(0.1,1)$、半幅预算 $(2,0.45)$，取 $q=\nu=0$。用 $z-r$ 平移距离，[保持真实导数](../Examples/RACBFPolicy.lean#L39)，得到[初值合格恰为 $1\le r\le8.9$](../Examples/RACBFPolicy.lean#L59)。在始终覆盖 $[-2475,1650]$ N 的时变盒内，[任意有限步可延续](../Examples/RACBFPolicy.lean#L110)。令 $r=3$，复用第 6.2.3 节反馈得到[300 个实际保持段](../Examples/RACBFPolicy.lean#L133)。
 
-**全幅扰动**　取 $(\rho,\sigma)=(4,0.9)$，将第一主增益改为 $0.12$，其余三项仍为 $1,0.1,1$。沿用图 6.9 的第二组权重与同一初态。两个扰动在段内连续，段间可以跳变，允许任意依赖关系。保持 $r=3,\ q=\nu=0$，给出[显式反馈](../Examples/RACBFFullFlow.lean#L42)
+**全幅扰动**　取 $(\rho,\sigma)=(4,0.9)$，将第一主增益改为 $0.12$，其余三项仍为 $1,0.1,1$。使用图 6.9 的第二组权重，初态按第 91 页正文设为 $(20,100,3,0)$。两个扰动在段内连续，段间可以跳变，允许任意依赖关系。保持 $r=3,\ q=\nu=0$，给出[显式反馈](../Examples/RACBFFullFlow.lean#L42)
 
 $$
 u_i=\begin{cases}
