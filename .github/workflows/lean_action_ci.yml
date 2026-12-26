@@ -95,17 +95,30 @@ jobs:
         run: |
           lake --no-cache test
           bash .github/scripts/disk-usage.sh "Tests and audit"
-      - name: Build and replay the independent downstream project
+      - name: Build the independent downstream project
         run: |
           lake -d integration/Downstream --keep-toolchain --no-cache --update build
-          lake -d integration/Downstream --no-cache env leanchecker --verbose Tank
-          lake -d integration/Downstream --no-cache env leanchecker --verbose IntegralDemo
           bash .github/scripts/disk-usage.sh "Downstream"
-      - name: Replay library, examples and tests in the Lean kernel
+      # Each replay task imports a separate environment. Limit concurrent
+      # imports and stream each module name even when stdout is a pipe.
+      - name: Replay the independent downstream project
+        env:
+          LEAN_NUM_THREADS: '2'
         run: |
-          lake env leanchecker --verbose ILeanSafeAutonomyCBF
-          lake env leanchecker --verbose Examples
-          lake env leanchecker --verbose Tests
+          free -h
+          for target in Tank IntegralDemo; do
+            echo "Checking $target"
+            /usr/bin/time -v lake -d integration/Downstream --no-cache env stdbuf -oL leanchecker --verbose "$target"
+          done
+      - name: Replay library, examples and tests in the Lean kernel
+        env:
+          LEAN_NUM_THREADS: '2'
+        run: |
+          free -h
+          for target in ILeanSafeAutonomyCBF Examples Tests; do
+            echo "Checking $target"
+            /usr/bin/time -v lake env stdbuf -oL leanchecker --verbose "$target"
+          done
       - name: Save validated archives for future branches and pull requests
         if: github.event_name == 'push' && github.ref_type == 'branch' && github.ref_name == github.event.repository.default_branch && steps.mathlib.outputs.cache-hit != 'true'
         uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25 # v5
