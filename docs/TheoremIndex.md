@@ -4,7 +4,7 @@
 
 每条主库公开具名定理或引理都有独立编号。按下表选择要证明的结论，也可用 Ctrl+F 搜索中文、英文、编号或 Lean 名称。条目中的完整声明名链接到源码对应行，复制名称即可在 Lean 中查询。
 
-**第 6 章开发版 · [定义 6.1–6.2 和定理 6.1–6.4 的条件版](Chapter6Coverage.md)**　全库 1156 条公开定理与引理。查阅 [PACBF 证书](#pacbf-001)、[受限域与沿解安全](#pacbf-082)、[严格保持与选权](#pacbf-017)、[目标归一化](#pacbf-033)、[辅助行与跟踪](#pacbf-042)、[逐点可行判据](#pacbf-050)、[物理安全过程投影](#pacbf-105)、[全时解存在](#dyn-027)、[PACBF 全时安全](#pacbf-107)、[持续饱和与目标切换](#pacbf-112)、[四阶跟踪](#pacbf-117)、[冻结最优解存在](#pacbf-127)、[最优反馈正则性](#racbf-079)、[执行分支覆盖](#ada-035)、[硬指令一致性](#pacbf-133)、[零斜率消元](#ada-037)、[辅助限幅与包含方向](#ada-043)、[全域冻结门槛](#racbf-087)、[严格合格域](#racbf-088)、[后继不可行](#racbf-092)、[初始余量](#racbf-093)、[RACBF 沿解软行](#racbf-074)、[RACBF 全时安全](#racbf-073)、[递归可行性](#pacbf-059)、[两种激活与首次采样](#pacbf-088)、[一步与有限步充要条件](#pacbf-093)、[真实保持段](#pacbf-095)、[保持段安全](#pacbf-061)、[时变力界](#pacbf-062)、[保持裕量与受扰安全](#pacbf-097)、[RACBF](#racbf-001)及[第 6.3.1 节的优化问题](#racbf-032)。 第 6.3.2 节见[两类方法比较](#ada-001)及[混合模型](#ada-023)。第 6.3.3 节见[受扰安全](#racbf-056)与[同增益消元](#racbf-060)及[两行联合保持](#racbf-064)。
+**[v0.6.0 候选版](Release.md#candidate-v0-6-0) · [定义 6.1–6.2 和定理 6.1–6.4 的条件版](Chapter6Coverage.md)**　全库 1156 条公开定理与引理。查阅 [PACBF 证书](#pacbf-001)、[受限域与沿解安全](#pacbf-082)、[严格保持与选权](#pacbf-017)、[目标归一化](#pacbf-033)、[辅助行与跟踪](#pacbf-042)、[逐点可行判据](#pacbf-050)、[物理安全过程投影](#pacbf-105)、[全时解存在](#dyn-027)、[PACBF 全时安全](#pacbf-107)、[持续饱和与目标切换](#pacbf-112)、[四阶跟踪](#pacbf-117)、[冻结最优解存在](#pacbf-127)、[最优反馈正则性](#racbf-079)、[执行分支覆盖](#ada-035)、[硬指令一致性](#pacbf-133)、[零斜率消元](#ada-037)、[辅助限幅与包含方向](#ada-043)、[全域冻结门槛](#racbf-087)、[严格合格域](#racbf-088)、[后继不可行](#racbf-092)、[初始余量](#racbf-093)、[RACBF 沿解软行](#racbf-074)、[RACBF 全时安全](#racbf-073)、[递归可行性](#pacbf-059)、[两种激活与首次采样](#pacbf-088)、[一步与有限步充要条件](#pacbf-093)、[真实保持段](#pacbf-095)、[保持段安全](#pacbf-061)、[时变力界](#pacbf-062)、[保持裕量与受扰安全](#pacbf-097)、[RACBF](#racbf-001)及[第 6.3.1 节的优化问题](#racbf-032)。 第 6.3.2 节见[两类方法比较](#ada-001)及[混合模型](#ada-023)。第 6.3.3 节见[受扰安全](#racbf-056)与[同增益消元](#racbf-060)及[两行联合保持](#racbf-064)。
 
 **[v0.5.0 正式版](Release.md#v0-5-0) · [第 5 章](Chapter5Coverage.md)**　该版共 883 条公开定理与引理。相对 `v0.4.0` 新增 304 条。[最终复审修订](Chapter5Remediation.md#final-review)补充了适用条件，保留 `9a9d00c` 的 Lean 声明及编号历史。P3-02 澄清[给定试验的评分](#learn-038)，新增[首次下标](#learn-261)、[合法前缀](#learn-263)、[离线验收](#learn-265)及[固定罚权比较](#learn-269)。P2-10 新增[制动时机与位移损失](#sd-046)、[严格落后的判据](#sd-050)和[损失上界](#sd-052)。P2-09 新增[单行最大值](#con-036)、[联合最大最小值](#con-037)、[冲突区间](#con-041)与[制动界判据](#con-043)。P2-08 新增[学习行判据](#learn-245)、[最优窗口](#learn-253)、[选解相容](#learn-255)与[反馈批次](#learn-260)。P2-07 新增[两轮首停](#learn-232)、[样本保证](#learn-237)、[有限覆盖](#learn-240)及[稠密推广](#learn-242)。P2-06 新增[物理行编码](#ocp-035)、[剩余时长](#feas-124)、[分段速度匹配](#feas-128)及[共同重启](#feas-131)。P2-05 新增[特征闭包判据](#learn-226)、[全域闭性](#learn-227)、[相对闭性](#learn-228)及[正则分类的必要条件](#learn-231)。P2-04 新增[域内解存在性](#feas-120)、[实际重启](#learn-218)与[闭段拼接](#learn-219)。P2-03 新增[幂增益光滑性](#learn-205)、[递推阶数](#learn-206)和[实际导数解释](#learn-216)。P2-02 新增[回放诊断](#learn-179)、[回退门槛](#learn-186)和[算法 1 严格运行](#learn-193)。P2-01 新增[网格评分](#learn-172)、[横截事件导数](#learn-175)和[精确方向最优化的条件](#learn-169)。P1-04 新增[已执行窗口的安全证书](#learn-159)与[多步执行的存在性](#learn-163)。P1-03 新增[两种失败率的精确界](#learn-145)、[停止保证](#learn-149)和[模型存在条件](#learn-153)。P1-02 新增[单步判定充要条件](#learn-135)、[失效条件](#learn-136)和[负记录判据](#learn-138)。第 5 章 P1-01 新增[选解规则与回放证据](#learn-117)、[记录唯一性](#learn-121)、[存在性](#learn-126)及[正负判据](#learn-128)。另有[复合障碍](#learn-106)、[完整保持窗口](#learn-108)、[学习行保留](#learn-110)、[静止陷阱与进展条件](#learn-113)。另见[增广可行性](#learn-074)、[反馈训练](#learn-082)、[实际求解标签](#learn-092)、[泛化与迁移](#learn-097)。前序工作包括[状态标签](#learn-042)、[定义 5.2](#learn-054)、[式 (5.21)](#learn-062)及[定理 5.1 条件版](#learn-067)。第 5.1 节对应 LEARN-001–041。可从[首次激活](#learn-012)、[分类结果转移](#learn-019)、[有限搜索](#learn-034)和[返回轨迹安全](#learn-041)查起。
 
@@ -12781,7 +12781,7 @@ import ILeanSafeAutonomyCBF
 | --- | --- |
 | 英文名称 | An admissible maximum on a compact joint domain |
 | 来源 | [第 6 章 · 定义 6.1 的控制量词](Chapter6Coverage.md#selection) |
-| 数学假设 | 给定定义 6.1 的行证书、时刻和交集中状态，末权重非负，联合决策域紧，末行在该域连续。 |
+| 数学假设 | 给定起点为 $a$ 的定义 6.1 行证书，$a\le t$，状态在主链交集中，末权重非负，联合决策域紧，末行在该域连续。 |
 | 数学结论 | 存在满足末行的共同输入，且在原联合决策域上达到最大值。 |
 | Lean 声明 | [`SafeAutonomyCBF.PACBF.IsPACBFWith.exists_isMaxOn`](../ILeanSafeAutonomyCBF/Adaptive/PACBF.lean#L205) |
 | 适用限制 | 紧性不是定义 6.1 的默认前提。未给出连续选取。 |
@@ -13062,7 +13062,7 @@ import ILeanSafeAutonomyCBF
 | 英文名称 | Constructing positive constants at each order |
 | 来源 | [第 6 章 · 定理 6.2 的高阶常数选权](Chapter6Coverage.md#constant-chain) |
 | 数学假设 | 标量轨迹全局具有 $m$ 阶连续导数，在指定闭段严格正，各层取恒等增益。 |
-| 数学结论 | 可选一族正常数，使所有用到的递推量可微，第 0 至第 $m$ 层在该段均严格正。 |
+| 数学结论 | 可选一族正常数，使每个 $j<m$ 的递推量在实线上可微，且每个 $j\le m$ 的递推量在指定闭段严格正。 |
 | Lean 声明 | [`SafeAutonomyCBF.PACBF.exists_constantChain`](../ILeanSafeAutonomyCBF/Adaptive/ConstantChain.lean#L37) |
 | 适用限制 | 常数依赖轨迹和时域，尚须单独验证辅助动力学。 |
 | 验证状态 | ✅ Lean 4 已验证 |
@@ -13117,7 +13117,7 @@ import ILeanSafeAutonomyCBF
 | --- | --- |
 | 英文名称 | Strict preservation of one selected PACBF level |
 | 来源 | [第 6 章 · 定理 6.2 的增广轨迹上的条件版](Chapter6Coverage.md#joint-strict) |
-| 数学假设 | 完整联合初值，所选层初值严格正，链正则、符号合格、实际联合输入逐时满足下界行，末罚权非负。选择最后受约束层时还要末罚权有界。 |
+| 数学假设 | 给定执行行的定义 6.1 固定见证证书 `IsPACBFWith` 和闭段联合解。联合初值完整，所选层 $j<m$ 初值严格正，链正则、符号合格。末罚权非负，$j+1=m$ 时还须在闭段有上界。实际联合输入逐时准入且满足执行行，该行沿实际决策不超过真实行。 |
 | 数学结论 | 给定闭段解的指定层始终严格正。 |
 | Lean 声明 | [`SafeAutonomyCBF.PACBF.IsPACBFWith.level_pos_on_of_le`](../ILeanSafeAutonomyCBF/Adaptive/Strict.lean#L46) |
 | 适用限制 | 执行行沿实际决策不超过真实行。其他层只要求初值非负。 |
@@ -13131,7 +13131,7 @@ import ILeanSafeAutonomyCBF
 | --- | --- |
 | 英文名称 | Strict physical safety along an augmented solution |
 | 来源 | [第 6 章 · 定理 6.2 的增广轨迹上的条件版](Chapter6Coverage.md#joint-strict) |
-| 数学假设 | 给定全时解与完整联合初值，原障碍初值严格正，递推正则、符号合格，末权非负且实际控制满足真实行。一阶时要求末权在有限前缀有界。 |
+| 数学假设 | 给定真实行的定义 6.1 固定见证证书 `IsPACBFWith`、全时解与完整联合初值。原障碍初值严格正，递推正则、符号合格，末权非负且实际控制逐时准入并满足真实行。一阶时要求末权在每个有限前缀有界。 |
 | 数学结论 | 原物理障碍沿给定解全时严格正。 |
 | Lean 声明 | [`SafeAutonomyCBF.PACBF.IsPACBFWith.physical_pos`](../ILeanSafeAutonomyCBF/Adaptive/Strict.lean#L77) |
 | 适用限制 | 二阶及更高阶由第一动态罚权的连续性取得所需界。没有证明全局解存在。 |
@@ -13145,7 +13145,7 @@ import ILeanSafeAutonomyCBF
 | --- | --- |
 | 英文名称 | Continuous terminal selection on a fixed augmented path |
 | 来源 | [第 6 章 · 定理 6.2 的增广轨迹上的条件版](Chapter6Coverage.md#joint-strict) |
-| 数学假设 | 给定全时联合解和逐时准入的联合决策，辅助初值完整，各主链受约束层起点严格正，链正则、符号合格，末层未加权导数连续。 |
+| 数学假设 | 给定真实行的定义 6.1 固定见证证书 `IsPACBFWith`、全时联合解和逐时准入的联合决策。辅助初值完整，各主链受约束层起点严格正，链正则、符号合格，末层未加权导数沿解连续。 |
 | 数学结论 | 主链各受约束层全时严格正，当且仅当存在连续非负末罚权使实际行逐时成立。 |
 | Lean 声明 | [`SafeAutonomyCBF.PACBF.IsPACBFWith.strict_iff`](../ILeanSafeAutonomyCBF/Adaptive/Strict.lean#L95) |
 | 适用限制 | 固定动态罚权及实际输入。高阶时左侧要求所有受约束层严格正，强于只要求物理障碍严格正。 |
@@ -13313,7 +13313,7 @@ import ILeanSafeAutonomyCBF
 | --- | --- |
 | 英文名称 | Attainment on a free scalar channel |
 | 来源 | [第 6 章 · 式 (6.18)–(6.20)](Chapter6Coverage.md#tracking63) |
-| 数学假设 | 高阶链满足相对阶条件，标量辅助输入集为全空间。 |
+| 数学假设 | 给定起点为 $a$ 的辅助输出高阶链证书 `HasHOCBFChain`，$a\le t$，标量辅助输入集为全空间。 |
 | 数学结论 | 存在一个允许的辅助输入使该行成立。 |
 | Lean 声明 | [`SafeAutonomyCBF.PACBF.auxInputs_nonempty`](../ILeanSafeAutonomyCBF/Adaptive/Tracking.lean#L59) |
 | 适用限制 | 不同时处理其他行及主障碍约束。 |
@@ -13467,8 +13467,8 @@ import ILeanSafeAutonomyCBF
 | --- | --- |
 | 英文名称 | A hard witness from compact decisions |
 | 来源 | [第 6 章 · 式 (6.22) 的逐点程序](Chapter6Coverage.md#program63) |
-| 数学假设 | 真实证书有效，状态在主链区域，联合决策集紧，当前盒包含静态物理输入集。 |
-| 数学结论 | 在零末权重处实取一个非负主行见证。 |
+| 数学假设 | 给定起点为 $a$ 的真实行证书，$a\le t$，状态在主链区域，联合决策集紧，当前盒包含静态物理输入集。 |
+| 数学结论 | 返回硬约束见证 `Program.HardWitness`，即存在域内决策 $w$ 使偏置 $A(w)\ge0$ 或末权斜率 $B>0$。证明在零末权处取到最大值，构造了左支 $A(w)\ge0$。 |
 | Lean 声明 | [`SafeAutonomyCBF.PACBF.IsPACBFWith.hardWitness`](../ILeanSafeAutonomyCBF/Synthesis/AdaptiveQP.lean#L126) |
 | 适用限制 | 缩小输入盒或无界辅助域时需另证实取。 |
 | 验证状态 | ✅ Lean 4 已验证 |
@@ -13551,7 +13551,7 @@ import ILeanSafeAutonomyCBF
 | --- | --- |
 | 英文名称 | Held PACBF safety and endpoint feasibility |
 | 来源 | [第 6 章 · 定理 6.3 的条件版](Chapter6Coverage.md#theorem63) |
-| 数学假设 | 真实证书、正则性、符号及初值合格，首点可行，实际保持解在半开段满足联合硬行及物理盒，段内硬约束成立时刻集闭。 |
+| 数学假设 | 保持段满足 $a<d$，真实证书、正则性、符号及初值合格，首点可行。实际保持解在 $[a,d)$ 满足联合硬行及物理盒，两者在 $[a,d]$ 内同时成立的时刻集闭。 |
 | 数学结论 | 闭段上保持增广安全和输入界，末端即使更换软行和目标也可行。 |
 | Lean 声明 | [`SafeAutonomyCBF.PACBF.IsPACBFWith.held_successor`](../ILeanSafeAutonomyCBF/Synthesis/AdaptiveFeasibility.lean#L115) |
 | 适用限制 | 末端只给出可行决策，下一段仍须验证实际执行。 |
@@ -14603,7 +14603,7 @@ import ILeanSafeAutonomyCBF
 | --- | --- |
 | 英文名称 | Joint attainment under compactness |
 | 来源 | [第 6 章 · 定义 6.2 与式 (6.24)–(6.30)](Chapter6Coverage.md#racbf-definition) |
-| 数学假设 | 定义 6.2 的固定增益证书，当前点属于主链交集，联合候选域紧。 |
+| 数学假设 | 给定起点为 $a$ 的定义 6.2 固定增益证书，$a\le t$，当前点属于主链交集，联合候选域紧。 |
 | 数学结论 | 存在满足两个约束且达到主行最大值的控制对。 |
 | Lean 声明 | [`SafeAutonomyCBF.RACBF.IsRACBFWith.exists_isMaxOn`](../ILeanSafeAutonomyCBF/Adaptive/RACBF.lean#L103) |
 | 适用限制 | 逐点的最大化不提供反馈正则性。 |
@@ -14827,7 +14827,7 @@ import ILeanSafeAutonomyCBF
 | --- | --- |
 | 英文名称 | Cancellation in the sum of terminal rows |
 | 来源 | [第 6 章 · 备注 6.4 与辅助输入消元](Chapter6Coverage.md#racbf-adapt) |
-| 数学假设 | 两行使用同一证书、时刻和状态，固定物理控制。 |
+| 数学假设 | 两行使用同一起点为 $a$ 的定义 6.2 证书，$a\le t$，在同一时刻和状态计算，固定物理控制。 |
 | 数学结论 | 末行之和与辅助输入无关，等于将其置零时的两行之和。 |
 | Lean 声明 | [`SafeAutonomyCBF.RACBF.IsRACBFWith.add_rows`](../ILeanSafeAutonomyCBF/Adaptive/RelaxationInput.lean#L76) |
 | 适用限制 | 零仅用于求值，不要求零为允许控制。 |
@@ -14855,7 +14855,7 @@ import ILeanSafeAutonomyCBF
 | --- | --- |
 | 英文名称 | Zeroing the auxiliary terminal row |
 | 来源 | [第 6 章 · 备注 6.4 与辅助输入消元](Chapter6Coverage.md#racbf-adapt) |
-| 数学假设 | 定义 6.2 证书提供非零的辅助末层输入系数。 |
+| 数学假设 | 给定起点为 $a$ 的定义 6.2 证书，$a\le t$。该证书保证辅助末层输入系数非零。 |
 | 数学结论 | 在整个辅助输入空间中存在使辅助行取零的向量。 |
 | Lean 声明 | [`SafeAutonomyCBF.RACBF.IsRACBFWith.aux_zero`](../ILeanSafeAutonomyCBF/Adaptive/RelaxationInput.lean#L97) |
 | 适用限制 | 有额外辅助输入约束时该向量可能不被允许。 |
@@ -14869,7 +14869,7 @@ import ILeanSafeAutonomyCBF
 | --- | --- |
 | 英文名称 | Exact projection with free auxiliary actuation |
 | 来源 | [第 6 章 · 备注 6.4 与辅助输入消元](Chapter6Coverage.md#racbf-adapt) |
-| 数学假设 | 辅助输入的原始取值集为全空间，固定增益证书成立。 |
+| 数学假设 | 给定起点为 $a$ 的定义 6.2 固定增益证书，$a\le t$，辅助输入的原始取值集为全空间。 |
 | 数学结论 | 指定物理输入存在配对辅助输入，当且仅当物理输入合法且两行之和非负。 |
 | Lean 声明 | [`SafeAutonomyCBF.RACBF.IsRACBFWith.exists_aux_iff`](../ILeanSafeAutonomyCBF/Adaptive/RelaxationInput.lean#L109) |
 | 适用限制 | 只描述当前点，未比较不同状态或增益的最优决策。 |
@@ -14883,7 +14883,7 @@ import ILeanSafeAutonomyCBF
 | --- | --- |
 | 英文名称 | Joint attainment with compact physical controls |
 | 来源 | [第 6 章 · 备注 6.4 与辅助输入消元](Chapter6Coverage.md#racbf-adapt) |
-| 数学假设 | 物理输入集紧，辅助控制自由，定义 6.2 证书成立，当前状态属于主链交集。 |
+| 数学假设 | 给定起点为 $a$ 的定义 6.2 证书，$a\le t$，当前状态属于主链交集，物理输入集紧，辅助控制自由。 |
 | 数学结论 | 存在联合可行的最大化控制对，可同时让辅助末行取零。 |
 | Lean 声明 | [`SafeAutonomyCBF.RACBF.IsRACBFWith.exists_isMaxOn_free`](../ILeanSafeAutonomyCBF/Adaptive/RelaxationInput.lean#L123) |
 | 适用限制 | 无需联合候选域紧，结论仍只对当前状态成立。 |
@@ -15037,7 +15037,7 @@ import ILeanSafeAutonomyCBF
 | --- | --- |
 | 英文名称 | Extending a fixed physical command |
 | 来源 | [第 6 章 · 式 (6.33) 与执行条件](Chapter6Coverage.md#program631) |
-| 数学假设 | 定义 6.2 证书有效，辅助控制自由。 |
+| 数学假设 | 给定起点为 $a$ 的定义 6.2 证书，$a\le t$，辅助控制自由。 |
 | 数学结论 | 给定物理控制可配辅助控制及松弛，当且仅当它满足静态域、当前盒和合并行。 |
 | Lean 声明 | [`SafeAutonomyCBF.RACBF.Design.command_iff`](../ILeanSafeAutonomyCBF/Synthesis/RelaxationQP.lean#L92) |
 | 适用限制 | 辅助控制受限时还须检验辅助残差的可达区间。 |
@@ -15051,7 +15051,7 @@ import ILeanSafeAutonomyCBF
 | --- | --- |
 | 英文名称 | Feasibility projected onto the moving box |
 | 来源 | [第 6 章 · 式 (6.33) 与执行条件](Chapter6Coverage.md#program631) |
-| 数学假设 | 定义 6.2 证书有效，辅助控制为任意实数。 |
+| 数学假设 | 给定起点为 $a$ 的定义 6.2 证书，$a\le t$，辅助控制为任意实数。 |
 | 数学结论 | 逐点可行等价于静态域与当前盒的交中有一个物理控制使两行之和非负。 |
 | Lean 声明 | [`SafeAutonomyCBF.RACBF.Design.projected_iff`](../ILeanSafeAutonomyCBF/Synthesis/RelaxationQP.lean#L103) |
 | 适用限制 | 只对给定时间和状态成立。 |
@@ -15135,7 +15135,7 @@ import ILeanSafeAutonomyCBF
 | --- | --- |
 | 英文名称 | Compactness of the hard domain |
 | 来源 | [第 6 章 · QP 表示、实取与唯一性](Chapter6Coverage.md#geometry631) |
-| 数学假设 | 证书有效，物理静态域与当前盒的交紧，辅助控制为标量。 |
+| 数学假设 | 给定起点为 $a$ 的定义 6.2 证书，$a\le t$，物理静态域与当前盒的交紧，辅助控制为标量。 |
 | 数学结论 | 联合硬可行域紧。 |
 | Lean 声明 | [`SafeAutonomyCBF.RACBF.Design.compact_hard`](../ILeanSafeAutonomyCBF/Synthesis/RelaxationGeometry.lean#L113) |
 | 适用限制 | 利用非零辅助行的标量可逆性，未要求松弛坐标有界。 |
@@ -15149,7 +15149,7 @@ import ILeanSafeAutonomyCBF
 | --- | --- |
 | 英文名称 | Attainment on every feasible slice |
 | 来源 | [第 6 章 · QP 表示、实取与唯一性](Chapter6Coverage.md#geometry631) |
-| 数学假设 | 证书有效，当前物理域紧，物理代价连续。 |
+| 数学假设 | 给定起点为 $a$ 的定义 6.2 证书，$a\le t$，物理静态域与当前盒的交紧，物理代价连续。 |
 | 数学结论 | 存在逐点最优解当且仅当逐点可行。 |
 | Lean 声明 | [`SafeAutonomyCBF.RACBF.Design.optimum_iff`](../ILeanSafeAutonomyCBF/Synthesis/RelaxationGeometry.lean#L149) |
 | 适用限制 | 不推出反馈正则性或积分问题存在最优解。 |
@@ -15163,7 +15163,7 @@ import ILeanSafeAutonomyCBF
 | --- | --- |
 | 英文名称 | Unique optimal joint decision |
 | 来源 | [第 6 章 · QP 表示、实取与唯一性](Chapter6Coverage.md#geometry631) |
-| 数学假设 | 在实取条件外，物理代价在静态域严格凸，辅助域凸，程序可行。 |
+| 数学假设 | 给定起点为 $a$ 的定义 6.2 证书，$a\le t$，物理静态域与当前盒的交紧。物理代价连续且在静态域严格凸，辅助域凸，程序可行。 |
 | 数学结论 | 正罚权保证物理输入、辅助输入与松弛组成的最优三元组唯一。 |
 | Lean 声明 | [`SafeAutonomyCBF.RACBF.Design.unique_optimum`](../ILeanSafeAutonomyCBF/Synthesis/RelaxationGeometry.lean#L183) |
 | 适用限制 | 没有关于未来可行性的推论。 |
@@ -16089,8 +16089,8 @@ import ILeanSafeAutonomyCBF
 | --- | --- |
 | 英文名称 | Transfer for every optimal execution |
 | 来源 | [第 6 章 · 递归可行性迁移](Chapter6Coverage.md#recursion632) |
-| 数学假设 | 源端有全称保证，目标最优实取，每个目标最优决策及执行均获源端反向匹配，保持输入、合格性、后继关联和终点可行。 |
-| 数学结论 | 在步数预算内目标端所有最优决策均可执行且所有执行成功。 |
+| 数学假设 | 初态关联，$k+n\le T$，源端有 $n$ 步全称保证。关联节点上可行性从源端传至目标端。在每个 $i<T$ 的关联节点，源端最优实取蕴含目标端最优实取。对每个目标最优决策 $v$，先选物理指令相同的源最优决策 $w$。若 $w$ 有执行，则 $v$ 也有执行。对 $v$ 的每条执行 $g$，同一个 $w$ 都有匹配执行 $h$，且 $h$ 合格蕴含 $g$ 合格与后继关联。 |
+| 数学结论 | 目标端满足 $n$ 步全称保证。每个非末节点都有最优决策，每个最优决策都有执行，所有执行均合格且终点可行。 |
 | Lean 声明 | [`SafeAutonomyCBF.AdaptiveComparison.Sampled.all_transfer`](../ILeanSafeAutonomyCBF/Synthesis/AdaptiveSimulation.lean#L87) |
 | 适用限制 | 只给逐点集合包含或单一前向匹配均不够。 |
 | 验证状态 | ✅ Lean 4 已验证 |

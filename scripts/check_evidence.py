@@ -28,10 +28,15 @@ ID = r"[A-Z]+-[0-9]{3,}"
 ENTRY = re.compile(rf"^### ({ID}) · ")
 ANCHOR = re.compile(r'<a id="([^"]+)">')
 LINK = re.compile(r"\]\(([^()\s]+)\)")
+# Treat escaped characters, inline math and code as opaque for bracket pairing.
+# For example, the closing bracket of $(-\infty,0]$ is part of the formula.
+INLINE_TOKEN = re.compile(r"\\.|\$(?:\\.|[^$\\])*\$|`[^`]*`|\[|" + LINK.pattern + r"|\]")
 COVERAGE = re.compile(r"Chapter(\d+)Coverage\.md")
 CASES = Path("docs/Assumptions.md")
 # Match the registration itself, not headings that merely discuss a case.
-NUM = r"(?:[0-9]+|[零一二三四五六七八九十百]+)"
+# Chinese numerals need a delimiter or a connective, as in 反例一至三 and
+# 反例二十八的系统. A descriptive title like 反例一览 has no case number.
+NUM = r"(?:[0-9]+|[零一二三四五六七八九十百]+(?=$|[^\w]|[至到与及和的]))"
 CASE_ENTRY = re.compile(
     rf"^(?:#+ (?:例 [\d.、]+ 与)?|\*\*)反例\s*({NUM})(\s*的限制版本)?(?=\s|。|\*|·|$)"
 )
@@ -141,6 +146,18 @@ def anchors(path: Path, rows: list[tuple[int, str]], errors: list[str]) -> set[s
     return ids
 
 
+def inline_links(row: str):
+    """Yield complete labels and targets for this project's single-line links."""
+    starts = []
+    for token in INLINE_TOKEN.finditer(row):
+        if token[0] == "[":
+            starts.append(token.end())
+        elif token[0].startswith("]") and starts:
+            start = starts.pop()
+            if token[1] is not None:
+                yield row[start:token.start()], token[1]
+
+
 def check_links(root: Path, pages: dict, targets: dict, errors: list[str]) -> str:
     @lru_cache(maxsize=None)
     def resolve(dest: Path) -> Path | None:
@@ -160,8 +177,7 @@ def check_links(root: Path, pages: dict, targets: dict, errors: list[str]) -> st
             indexed = path.name == INDEX and row.startswith("| Lean 声明 |")
             if indexed and not re.fullmatch(r"\| Lean 声明 \| \[`[^`]+`\]\([^)]+\.lean#L\d+\) \|", row):
                 errors.append(f"{path}:{number}: {current} malformed Lean declaration link")
-            for match in LINK.finditer(row):
-                url = match[1]
+            for label, url in inline_links(row):
                 if re.match(r"^(?:https?://|mailto:)", url):
                     continue
                 total += 1
@@ -176,14 +192,12 @@ def check_links(root: Path, pages: dict, targets: dict, errors: list[str]) -> st
                     if anchor and anchor not in targets.get(page, set()):
                         errors.append(f"{loc}: missing Markdown anchor")
                     elif page == CASES:
-                        label = row[:match.start()].rsplit("[", 1)[-1]
                         check_case_label(label, anchor, loc, registry, numbers, errors)
                 elif anchor and target.suffix == ".lean":
                     lines += 1
                     if not re.fullmatch(r"L\d+", anchor):
                         errors.append(f"{loc}: expected #L followed by a line number")
                         continue
-                    label = row[:match.start()].rsplit("[", 1)[-1]
                     error = check_line(target, int(anchor[1:]), label, indexed)
                     if error:
                         errors.append(f"{loc}: {error}")
@@ -252,7 +266,7 @@ def check_coverage(pages: dict, errors: list[str], *, root: Path = ROOT) -> str:
                 errors.append(f"{index}:{line}: {current} duplicate ID or mismatched anchor")
             entries[current] = line
         if current and row.startswith("| 来源 |"):
-            for link in LINK.findall(row):
+            for _, link in inline_links(row):
                 file, _, section = link.partition("#")
                 if COVERAGE.fullmatch(Path(file).name):
                     sources[Path(file).name].add((current, section))
@@ -271,11 +285,10 @@ def check_coverage(pages: dict, errors: list[str], *, root: Path = ROOT) -> str:
         for line, row in pages[path]:
             for anchor in ANCHOR.findall(row):
                 section = anchor
-            for link in LINK.finditer(row):
-                file, _, ref = link[1].partition("#")
+            for label, link in inline_links(row):
+                file, _, ref = link.partition("#")
                 if Path(file).name != INDEX:
                     continue
-                label = row[:link.start()].rsplit("[", 1)[-1]
                 if any(token.lower() != ref for token in re.findall(ID, label)):
                     errors.append(f"{path}:{line}: ID in [{label}] disagrees with #{ref}")
                 if not re.fullmatch(ID, ref.upper()):

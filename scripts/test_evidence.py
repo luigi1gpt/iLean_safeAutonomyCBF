@@ -75,6 +75,34 @@ class CaseLinkTests(unittest.TestCase):
         self.assertEqual(len(errors), 1)
         self.assertIn("missing Markdown anchor", errors[0])
 
+    def test_nested_case_labels(self):
+        for label in ("反例 118 的区间 [0,1]", "反例 118 的区间 [a,b]", "反例 118–120 [I=[0,1]]"):
+            with self.subTest(label=label):
+                good = f"[{label}](docs/Assumptions.md#first)"
+                bad = f"[{label}](docs/Assumptions.md#pacbf-118)"
+                errors = self.diagnostics(f"{good} {bad} {good}")
+                self.assertEqual(len(errors), 1)
+                self.assertIn(f"[{label}] displays counterexample 118, target has counterexample 119",
+                              errors[0])
+
+    def test_escaped_and_literal_brackets(self):
+        for label in (r"反例 118 的区间 \[0,1\]", r"反例 118 的区间 $(-\infty,0]$",
+                      "反例 118 的区间 $[a,b)$", "反例 118 的记号 `]`"):
+            with self.subTest(label=label):
+                errors = self.diagnostics(f"[{label}](docs/Assumptions.md#pacbf-118)")
+                self.assertEqual(len(errors), 1)
+                self.assertIn(f"[{label}] displays counterexample 118", errors[0])
+
+    def test_chinese_number_boundaries(self):
+        errors = self.diagnostics(
+            "[反例一览](docs/Assumptions.md#general) [反例清单](docs/Assumptions.md)\n"
+            "[反例 118 和反例一览](docs/Assumptions.md#first)\n"
+            "[反例一的区间 [a,b]](docs/Assumptions.md#first)\n"
+            "[反例四十一与反例一](docs/Assumptions.md#legacy)")
+        self.assertEqual(len(errors), 2)
+        self.assertIn("displays counterexample 1, target has counterexample 118", errors[0])
+        self.assertIn("displays counterexample 41, target has counterexample 1", errors[1])
+
     def test_correct_and_legacy(self):
         self.assertEqual(self.diagnostics(
             "[反例一](docs/Assumptions.md#legacy) [反例四十一](docs/Assumptions.md#old)\n"

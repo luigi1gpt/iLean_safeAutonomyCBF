@@ -1,6 +1,6 @@
 # 第 6 章只读审查整改台账
 
-[审查报告](第6章_自适应控制障碍函数理论库只读审查报告_92558e0.pdf) · [逐式核查](Chapter6Coverage.md) · [路线 10](BookMap.md#step-10) · [P1-01 验收](#p1-01) · [P1-02 验收](#p1-02) · [P1-03 验收](#p1-03) · [P1-04 验收](#p1-04) · [四项联合验收](#p1-checkpoint) · [P2-01 验收](#p2-01) · [P2-02 验收](#p2-02) · [P2-03 验收](#p2-03) · [三项联合验收](#p2-checkpoint) · [P2-04 验收](#p2-04) · [P2-05 验收](#p2-05) · [P2-06 验收](#p2-06) · [P2-04 至 P2-06 联合验收](#p2-feedback-checkpoint) · [P2-07 验收](#p2-07) · [P2-08 验收](#p2-08) · [P2-09 验收](#p2-09) · [P2-10 验收](#p2-10) · [P2-07 至 P2-10 联合验收](#p2-exit-checkpoint) · [P3-01 验收](#p3-01) · [P3-02 验收](#p3-02) · [P3-03 验收](#p3-03) · [三项联合验收](#p3-checkpoint)
+[最终复审与版本准备](#final-review) · [初审报告](第6章_自适应控制障碍函数理论库只读审查报告_92558e0.pdf) · [逐式核查](Chapter6Coverage.md) · [路线 10](BookMap.md#step-10) · [P1-01 验收](#p1-01) · [P1-02 验收](#p1-02) · [P1-03 验收](#p1-03) · [P1-04 验收](#p1-04) · [四项联合验收](#p1-checkpoint) · [P2-01 验收](#p2-01) · [P2-02 验收](#p2-02) · [P2-03 验收](#p2-03) · [三项联合验收](#p2-checkpoint) · [P2-04 验收](#p2-04) · [P2-05 验收](#p2-05) · [P2-06 验收](#p2-06) · [P2-04 至 P2-06 联合验收](#p2-feedback-checkpoint) · [P2-07 验收](#p2-07) · [P2-08 验收](#p2-08) · [P2-09 验收](#p2-09) · [P2-10 验收](#p2-10) · [P2-07 至 P2-10 联合验收](#p2-exit-checkpoint) · [P3-01 验收](#p3-01) · [P3-02 验收](#p3-02) · [P3-03 验收](#p3-03) · [三项联合验收](#p3-checkpoint)
 
 **基线与范围**　稳定版为 [v0.5.0](Release.md#v0-5-0)。报告审查 [92558e0](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/92558e0fd4f3ea4f9e3cb9186964fb4f3c573caa)，[PR #61](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/pull/61) 仅增加该 PDF。[分支验证](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/51808364664)、[合并请求验证](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/51808412531)和[主分支验证](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/51810973011)均通过。整改从主分支检查点 [9e1fa50](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/9e1fa503ff2dff692b8a5bf6f766ee597d7d0dfc) 开始。这三次运行只覆盖审查检查点，后续代码按下方记录单独验收。四项 P1 经 [PR #62](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/pull/62) 合入 [`122cc85`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/122cc8524490ce8d2ea554de1116de95c564d3fb)，[工作分支](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/51884929583)、[合并请求](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/51884954300)及[主分支](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/51887798062)验证均通过。P2-01 至 P2-03 在该基线上联合验收。三项经 [PR #63](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/pull/63) 合入 [`980ebdf`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/980ebdff0214d390507e7003d2448190441834d8)。[主分支验证](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/51908250272)通过。P2-04 至 P2-06 在该检查点上[联合验收](#p2-feedback-checkpoint)。三项经 [PR #64](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/pull/64) 合入 [`ecceb6d`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/ecceb6d227cba213d7d9150bacc261e2b418794e)，[工作分支](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/51930152173)、[合并请求](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/51930156558)及[主分支](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/51932690772)均已通过。P2-07 至 P2-10 以该提交为基线，见[四项联合验收](#p2-exit-checkpoint)。
 
@@ -516,3 +516,23 @@ P2-07 至 P2-10 经 [PR #65](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/
 - 内核重放与源文件清单逐项匹配，主库及总入口 199 个、示例 138 个、测试 323 个、独立下游 60 个，共 720 个不同模块。P3-01、P3-02 的三个新增 Lean 文件与 P3-03 开工前逐字节一致。
 - 反例 1–144 的主登记完整且无重号。另用内存副本将每条带编号的链接改指下一个主登记，最后一例回绕至首例。926 处单例和 65 处成组引用均检出错指，共 991 处。再逐个编号生成一次错指，144 例全部检出。
 - 文档核对覆盖 19 份文档、15,355 个本地链接和 5,638 处 Lean 行引用。18 组文档测试、13 组离线发布检查、路线核对及 `git diff --check` 全部通过。
+
+<a id="final-review"></a>
+
+## 第 6 章最终复审与 v0.6.0 发布准备
+
+**复审基线**　[PR #66](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/pull/66) 合入 [`271b703`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/271b703746604f3d5d997442a294748c5118d6ca)，[默认分支 CI](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/51977729769) 通过。[最终复审报告](第6章_最终复审与版本发布条件核查_271b703.pdf)确认初审 17 项均达到验收目标。新增 P0、P1、P2 均为 0，以下 7 项 P3 与初审分开计数。报告保留复审时的版本、行号及故障样本，复验修正以当前文档和脚本为准。
+
+| 编号 | 修正与验收依据 |
+| --- | --- |
+| F-01 | [PACBF-026](TheoremIndex.md#pacbf-026) 将可微性限定在 $j<m$，严格正性覆盖 $j\le m$。[PACBF-030](TheoremIndex.md#pacbf-030) 至 [032](TheoremIndex.md#pacbf-032) 补全固定见证证书，区分下界行与真实行。 |
+| F-02 | 对照 Lean 签名，补列 13 处 $a\le t$ 和 [PACBF-061 的 $a<d$](TheoremIndex.md#pacbf-061)。[PACBF-044](TheoremIndex.md#pacbf-044) 明确给出高阶链证书。覆盖 [RACBF 辅助输入消元](TheoremIndex.md#racbf-021)与[最优性](TheoremIndex.md#racbf-042)等接口。 |
+| F-03 | [PACBF-055](TheoremIndex.md#pacbf-055) 返回 `HardWitness` 的析取。单独说明证明使用零末权构造左支，不能从返回类型直接提取该分支。 |
+| F-04 | [ADA-016](TheoremIndex.md#ada-016) 先固定与目标最优决策对应的源决策，再要求执行存在性传递及全部目标执行的反向匹配，排除无执行时的空真。 |
+| F-05 | [辅助限幅](Chapter6Coverage.md#adaptive-boundary)和[调用说明](LibraryUsage.md#adaptive-boundary)先判定空投影，再建立区间表示。ADA-043、044 以该等式为前提，不能将 $M<L$ 的情形直接代入。 |
+| F-06 | [图 6.8](Chapter6Coverage.md#racbf-figures) 增补名义初态同增益模型的可执行 Lean 算例。力盒内上界 3795.45 N 对应 $u/M$ 约 2.30027 m/s²。图上约 3.9 m/s² 是近似读数，不能单凭该差异判定仿真错误。 |
+| F-07 | [检查器](../scripts/check_evidence.py)读取完整链接文字。[回归测试](../scripts/test_evidence.py)验证内层区间、转义、代码和公式括号、正确与错误目标，以及“反例一览”等无编号说明。原有 991 处带编号链接的错指样本全部检出。 |
+
+**版本准备**　[Lake 版本](../lakefile.toml)设为 `0.6.0`，[CHANGELOG](../CHANGELOG.md)追加带日期和正文的 v0.6.0 条目。[发布说明](Release.md#candidate-v0-6-0)区分复审快照、候选提交与正式标签。保持 Lean 源码、依赖锁和 1156 项公开结果的编号历史不变。
+
+**复验**　按[本地验证](../README.md#本地验证)和[下游验证](../README.md#独立下游验证)核对构建、审计和内核重放。文档测试共 21 组，离线发布检查共 13 组。把图 6.8 的代码块交给 `lake env lean -DwarningAsError=true --stdin` 可单独验证。合并后的 CI 与手动预检以同一完整提交号的 GitHub Actions 记录为准。
