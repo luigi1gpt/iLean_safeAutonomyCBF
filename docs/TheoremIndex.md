@@ -88,7 +88,7 @@
 | 高阶约束何时可行，新障碍一定是一阶吗 | [末行 FEAS-024](#feas-024) · [裕度 FEAS-028](#feas-028) · [线性增益 FEAS-034](#feas-034) · [反例 64](Assumptions.md#high-degree-64) |
 | 定理 4.4、4.5 如何得到一条可行轨迹 | [辅助行 FEAS-035](#feas-035) · [固定控制 FEAS-040](#feas-040) · [共同反馈 FEAS-052](#feas-052) · [反例 65](Assumptions.md#high-candidate-65) |
 | 式 (4.27) 和多行约束如何使用 | [轨迹 FEAS-042](#feas-042) · [多行 FEAS-046](#feas-046) · [QP FEAS-048](#feas-048) · [后继 FEAS-051](#feas-051) |
-| 例 4.4 的速度界何时足够 | [保守下界 FEAS-054](#feas-054) · [联合判据 FEAS-056](#feas-056) · [制动构造 FEAS-058](#feas-058) · [反例 66](Assumptions.md#acc-candidate-66) |
+| 例 4.4 的速度界何时足够 | [保守下界 FEAS-054](#feas-054) · [联合判据 FEAS-056](#feas-056) · [制动构造 FEAS-058](#feas-058) · [反例 66](Assumptions.md#case-66) |
 | 式 (4.36) 的松弛 QP 何时有唯一解 | [可行集凸性 OPT-016](#opt-016) · [罚权必要性 OPT-017](#opt-017) · [三行表示 OPT-018](#opt-018) · [存在 OPT-019](#opt-019) · [唯一 OPT-020](#opt-020) |
 | 定理 4.1 和推论 4.1 能否用非负罚权实现 | [全局比较 PEN-012](#pen-012) · [零输入 PEN-013](#pen-013) · [零权与证书 PEN-003](#pen-003) |
 | 小正罚权何时足够，如何保留指定初值 | [紧域 PEN-016](#pen-016) · [损失界 PEN-017](#pen-017) · [二阶 PEN-020](#pen-020) · [反例 58、59](Assumptions.md#penalty-58) |
@@ -110,7 +110,7 @@
 | 原输入的上下界如何保持 | [一阶 IHOCBF-002](#ihocbf-002) · [高阶 IHOCBF-004](#ihocbf-004) · [反例四十二](Assumptions.md#ihocbf-box) |
 | 如何构造定义 3.5 的证书 | [控制分解 IHOCBF-006](#ihocbf-006) · [实际选择 IHOCBF-007](#ihocbf-007) · [紧域取值 IHOCBF-008](#ihocbf-008) |
 | 每个指定直达通道都还起作用吗 | [逐列相对阶 IHOCBF-017](#ihocbf-017) · [递推行 IHOCBF-018](#ihocbf-018) · [域内变化 IHOCBF-020](#ihocbf-020) · [反例四十七](Assumptions.md#dropped-direct-channel) |
-| 原漂移的二阶直达系数何时准确 | [系数差 IHOCBF-023](#ihocbf-023) · [域上判据 IHOCBF-025](#ihocbf-025) · [比较值 IHOCBF-027](#ihocbf-027) · [余项 IHOCBF-028](#ihocbf-028) · [反例四十八](Assumptions.md#direct-coefficient) |
+| 原漂移的二阶直达系数何时准确 | [系数差 IHOCBF-023](#ihocbf-023) · [域上判据 IHOCBF-025](#ihocbf-025) · [比较值 IHOCBF-027](#ihocbf-027) · [余项 IHOCBF-028](#ihocbf-028) · [反例四十八](Assumptions.md#case-48) |
 | 定理 3.3 对哪些解成立 | [主交集 IHOCBF-010](#ihocbf-010) · [联合不变性 IHOCBF-012](#ihocbf-012) · [投影 IHOCBF-013](#ihocbf-013) · [原系统 IHOCBF-014](#ihocbf-014) |
 | <a id="integral-witnesses"></a>如何在具体系统中调用这三条定理 | [紧域取值 IHOCBF-008](#ihocbf-008) · [全体原解提升 IHOCBF-014](#ihocbf-014) · [分段方程 HSD-008](#hsd-008) · [库内实例](Assumptions.md#integral-witnesses) · [独立下游](LibraryUsage.md#integral-demo) |
 | ACC 的二次增益如何保号 | [有限区间 FND-014](#fnd-014) · [全局界 FND-015](#fnd-015) · [负值侧 FND-016](#fnd-016) · [比较引理 FND-017](#fnd-017) |
@@ -204,7 +204,7 @@ import ILeanSafeAutonomyCBF
 | 数学假设 | `S.IsCBFWith b α` 成立，$k(t,z)$ 对时间和状态联合局部 Lipschitz。对每个 $t\ge0$、每个 $z\in C$，$k(t,z)$ 属于 `S.safeInputs b α z`。 |
 | 数学结论 | 闭环 $F(t,z)=f(z)+g(z)k(t,z)$ 保持 $C$ 前向不变。 |
 | Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.IsCBFWith.forwardInvariant`](../ILeanSafeAutonomyCBF/CBF/ForwardInvariance.lean#L54) |
-| 适用限制 | 仅在一条轨迹仍安全时检查输入不够，见[反例一](Assumptions.md#thm21)。要保证每个安全初值都有解，还须验证前向完备性，见 [INV-001](#inv-001)。 |
+| 适用限制 | 仅在一条轨迹仍安全时检查输入不够，见[反例一](Assumptions.md#case-1)。要保证每个安全初值都有解，还须验证前向完备性，见 [INV-001](#inv-001)。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
 <a id="cbf-002"></a>
@@ -334,7 +334,7 @@ import ILeanSafeAutonomyCBF
 | 数学假设 | `S.IsCLFWith V c₁ c₂ c₃` 成立。对所有 $t\ge t_0$ 和所有状态 $z$，$k(t,z)$ 属于 `S.clfInputs V c₃ z`。 |
 | 数学结论 | 闭环满足 `IsExponentiallyStableFrom`。所有解共享增益 $M=\sqrt{c_2/c_1}$ 和速率 $r=c_3/2$。 |
 | Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.IsCLFWith.exponentiallyStable`](../ILeanSafeAutonomyCBF/CLF/ExponentialStability.lean#L57) |
-| 适用限制 | 须使用同一个 $c_3$。仅有下确界条件不够，见[反例二](Assumptions.md#thm22)。估计针对已有解。 |
+| 适用限制 | 须使用同一个 $c_3$。仅有下确界条件不够，见[反例二](Assumptions.md#case-2)。估计针对已有解。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
 <a id="clf-002"></a>
@@ -362,7 +362,7 @@ import ILeanSafeAutonomyCBF
 | 数学假设 | `S.IsCLFWith V c₁ c₂ c₃` 成立，$x$ 是从 $t_0$ 起的闭环解。沿此解每个 $s\ge t_0$ 的实际输入都满足相应的允许性和下降条件。 |
 | 数学结论 | 对 $t\ge t_0$，$V(x(t))\le e^{-c_3(t-t_0)}V(x(t_0))$。 |
 | Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.IsCLFWith.value_le_exp`](../ILeanSafeAutonomyCBF/CLF/ExponentialStability.lean#L32) |
-| 适用限制 | 这是函数值估计。允许正残差的松弛条件通常不足，见[反例四](Assumptions.md#relaxation)。 |
+| 适用限制 | 这是函数值估计。允许正残差的松弛条件通常不足，见[反例四](Assumptions.md#case-4)。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
 <a id="clf-004"></a>
@@ -436,7 +436,7 @@ import ILeanSafeAutonomyCBF
 | 数学假设 | 同一向量场 $F$ 分别保持 $A$ 和 $B$ 前向不变。 |
 | 数学结论 | $A\cap B$ 对 $F$ 前向不变。可直接调用 `hA.inter hB`。 |
 | Lean 声明 | [`SafeAutonomyCBF.IsForwardInvariant.inter`](../ILeanSafeAutonomyCBF/Invariance/Intersection.lean#L18) |
-| 适用限制 | 仅在交集上检查两条 CBF 不等式不够，见[反例三](Assumptions.md#intersection)。 |
+| 适用限制 | 仅在交集上检查两条 CBF 不等式不够，见[反例三](Assumptions.md#case-3)。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
 <a id="inv-003"></a>
@@ -506,7 +506,7 @@ import ILeanSafeAutonomyCBF
 | 数学假设 | 安全集从 $a$ 起在半轴上不变，$b$ 在零水平点 $z$ 可微，且存在从 $(a,z)$ 出发的半轴解。 |
 | 数学结论 | $Db(z)F(a,z)\ge 0$。 |
 | Lean 声明 | [`SafeAutonomyCBF.IsForwardInvariantFrom.boundary_nonneg`](../ILeanSafeAutonomyCBF/Invariance/Nagumo.lean#L54) |
-| 适用限制 | 只约束时刻 $a$。其他初值有解不能代替该点有解，见[反例十六](Assumptions.md#nagumo)。 |
+| 适用限制 | 只约束时刻 $a$。其他初值有解不能代替该点有解，见[反例十六](Assumptions.md#case-16)。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
 <a id="inv-014"></a>
@@ -534,7 +534,7 @@ import ILeanSafeAutonomyCBF
 | 数学假设 | $F$ 联合局部 Lipschitz，$b\in C^1$，每个零水平点有严格上升方向。对每个 $t\ge a$ 及每个零水平点 $z$，存在从 $(t,z)$ 出发的半轴解。 |
 | 数学结论 | 安全集从每个 $t\ge a$ 起都前向不变，当且仅当对每个这样的 $t$ 及零水平点 $z$ 都有 $Db(z)F(t,z)\ge0$。 |
 | Lean 声明 | [`SafeAutonomyCBF.forall_forwardInvariantFrom_iff_boundary`](../ILeanSafeAutonomyCBF/Invariance/Nagumo.lean#L87) |
-| 适用限制 | 仅固定一个初始时刻不够，见[反例二十一](Assumptions.md#nagumo)。 |
+| 适用限制 | 仅固定一个初始时刻不够，见[反例二十一](Assumptions.md#case-21)。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
 <a id="inv-016"></a>
@@ -548,7 +548,7 @@ import ILeanSafeAutonomyCBF
 | 数学假设 | $f$ 局部 Lipschitz，$b\in C^1$，每个零水平点 $z$ 有严格上升方向，且存在从 $(0,z)$ 出发的半轴解。 |
 | 数学结论 | 安全集对 $\dot x=f(x)$ 前向不变，当且仅当每个零水平点 $z$ 都满足 $Db(z)f(z)\ge0$。 |
 | Lean 声明 | [`SafeAutonomyCBF.forwardInvariant_iff_boundary_autonomous`](../ILeanSafeAutonomyCBF/Invariance/Nagumo.lean#L101) |
-| 适用限制 | 充分性需要此处的正则表示，见[反例二十](Assumptions.md#nagumo)。适用于单个光滑不等式。 |
+| 适用限制 | 充分性需要此处的正则表示，见[反例二十](Assumptions.md#case-20)。适用于单个光滑不等式。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
 <a id="inv-017"></a>
@@ -768,7 +768,7 @@ import ILeanSafeAutonomyCBF
 | 数学假设 | `IsJointlyFeasible D C` 成立。 |
 | 数学结论 | `IsIndividuallyFeasible D C` 成立。对每个指标，复用同一个共同输入即可。 |
 | Lean 声明 | [`SafeAutonomyCBF.IsJointlyFeasible.individually`](../ILeanSafeAutonomyCBF/Constraints/JointFeasibility.lean#L46) |
-| 适用限制 | 逆命题一般不成立。即使只有两条一维仿射约束且允许集为闭区间，仍可能冲突，见[反例五](Assumptions.md#joint)。 |
+| 适用限制 | 逆命题一般不成立。即使只有两条一维仿射约束且允许集为闭区间，仍可能冲突，见[反例五](Assumptions.md#case-5)。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
 <a id="con-004"></a>
@@ -1424,7 +1424,7 @@ import ILeanSafeAutonomyCBF
 | 数学假设 | 实内积输入空间，输入盒紧，当前状态问题可行，控制代价为 $\lVert u\rVert^2$，$p_t>0$。 |
 | 数学结论 | 式 (2.21) 存在唯一的全局最优决策对。 |
 | Lean 声明 | [`SafeAutonomyCBF.OCP.CBFData.pointwise_hasUniqueOptimum`](../ILeanSafeAutonomyCBF/Synthesis/CBFQP.lean#L135) |
-| 适用限制 | 只对固定状态作结论。[反例十五](Assumptions.md#horizon-cost)表明逐点唯一最优反馈在式 (2.17) 和 (2.20) 下均可能非全程最优。[反例三十](Assumptions.md#jumping-feedback)表明最优反馈仍可在安全集内部跳变。 |
+| 适用限制 | 只对固定状态作结论。[反例十五](Assumptions.md#case-15)表明逐点唯一最优反馈在式 (2.17) 和 (2.20) 下均可能非全程最优。[反例三十](Assumptions.md#case-30)表明最优反馈仍可在安全集内部跳变。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
 ## 松弛下降与常目标跟踪
@@ -1540,7 +1540,7 @@ import ILeanSafeAutonomyCBF
 | 数学假设 | 给定时间域 $I$ 上的 `RelaxedAlong`，$a\le t$，$[a,t]\subseteq I$，并且对每个 $s\in[a,t]$ 都有 $\delta(s)\le M$。 |
 | 数学结论 | $V(x(t))\le e^{-c(t-a)}V(x(a))+(M/c)(1-e^{-c(t-a)})$。 |
 | Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.RelaxedAlong.value_le`](../ILeanSafeAutonomyCBF/CLF/Relaxed.lean#L55) |
-| 适用限制 | 允许 $a=t$。若 $a>t$，`Icc a t` 为空，见[反例二十五](Assumptions.md#time-order)。只需沿解的松弛上界，无须全局硬 CLF 证书。 |
+| 适用限制 | 允许 $a=t$。若 $a>t$，`Icc a t` 为空，见[反例二十五](Assumptions.md#case-25)。只需沿解的松弛上界，无须全局硬 CLF 证书。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
 <a id="rclf-004"></a>
@@ -1582,7 +1582,7 @@ import ILeanSafeAutonomyCBF
 | 数学假设 | 给定时间域 $I$ 上的 `RelaxedAlong`，$a\le t$，$[a,t]\subseteq I$，对每个 $s\in[a,t]$ 都有 $\delta(s)\le M$。另有 $c_1>0$ 且终点 $c_1\lVert x(t)-K\rVert^2\le V(x(t))$。 |
 | 数学结论 | $\lVert x(t)-K\rVert\le\sqrt{(e^{-c(t-a)}V(x(a))+(M/c)(1-e^{-c(t-a)}))/c_1}$。 |
 | Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.RelaxedAlong.error_le`](../ILeanSafeAutonomyCBF/CLF/Tracking.lean#L27) |
-| 适用限制 | 只涉及这段已有解，不保证解能继续延拓。允许 $a=t$，不可反向使用，见[反例二十五](Assumptions.md#time-order)。 |
+| 适用限制 | 只涉及这段已有解，不保证解能继续延拓。允许 $a=t$，不可反向使用，见[反例二十五](Assumptions.md#case-25)。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
 <a id="rclf-007"></a>
@@ -1684,7 +1684,7 @@ import ILeanSafeAutonomyCBF
 | 数学假设 | 每个非负时刻、每个安全状态上都选择式 (2.21) 的最优决策。 |
 | 数学结论 | 同一对控制与松弛函数构成 `FeasibleFeedback`。 |
 | Lean 声明 | [`SafeAutonomyCBF.OCP.CBFData.OptimalFeedback.feasible`](../ILeanSafeAutonomyCBF/Synthesis/FeedbackSafety.lean#L35) |
-| 适用限制 | 只传递可行性。连续性和局部 Lipschitz 性不能由最优性推出，见[反例三十](Assumptions.md#jumping-feedback)。 |
+| 适用限制 | 只传递可行性。连续性和局部 Lipschitz 性不能由最优性推出，见[反例三十](Assumptions.md#case-30)。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
 <a id="fb-002"></a>
@@ -1698,7 +1698,7 @@ import ILeanSafeAutonomyCBF
 | 数学假设 | 在全安全集上选择可行决策，同一系统和增益满足定义 2.3，实际控制函数 $k$ 联合局部 Lipschitz。 |
 | 数学结论 | 闭环保持 $b\ge0$ 的安全集。 |
 | Lean 声明 | [`SafeAutonomyCBF.OCP.CBFData.FeasibleFeedback.forwardInvariant`](../ILeanSafeAutonomyCBF/Synthesis/FeedbackSafety.lean#L39) |
-| 适用限制 | 复用定理 2.1，仅对已有全局解。无需松弛量局部 Lipschitz。[反例三十](Assumptions.md#jumping-feedback)说明 QP-010 和 FB-001 不能替代控制律的正则性假设。 |
+| 适用限制 | 复用定理 2.1，仅对已有全局解。无需松弛量局部 Lipschitz。[反例三十](Assumptions.md#case-30)说明 QP-010 和 FB-001 不能替代控制律的正则性假设。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
 <a id="fb-003"></a>
@@ -1882,7 +1882,7 @@ import ILeanSafeAutonomyCBF
 | 数学假设 | 从 $a$ 起半轴不变，每条安全初值的 $[a,b]$ 解都与某条半轴解在该区间一致。 |
 | 数学结论 | $C$ 在 $[a,b]$ 上前向不变。 |
 | Lean 声明 | [`SafeAutonomyCBF.IsForwardInvariantFrom.on_of_extension`](../ILeanSafeAutonomyCBF/Invariance/Interval.lean#L67) |
-| 适用限制 | [反例十六](Assumptions.md#sampled)说明去掉延拓条件后可能失败。 |
+| 适用限制 | [反例十六](Assumptions.md#case-16)说明去掉延拓条件后可能失败。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
 <a id="cbf-006"></a>
@@ -1966,7 +1966,7 @@ import ILeanSafeAutonomyCBF
 | 数学假设 | 用自然数索引的严格递增实数时刻列，每一段都以有限时刻结束。 |
 | 数学结论 | 闭段覆盖 $[t_0,\infty)$ 当且仅当 $t_n\to+\infty$。 |
 | Lean 声明 | [`SafeAutonomyCBF.SampledData.Schedule.covers_ray_iff`](../ILeanSafeAutonomyCBF/SampledData/Schedule.lean#L79) |
-| 适用限制 | 严格递增本身不够，见[反例十九](Assumptions.md#sampled)。 |
+| 适用限制 | 严格递增本身不够，见[反例十九](Assumptions.md#case-19)。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
 <a id="sd-006"></a>
@@ -2134,7 +2134,7 @@ import ILeanSafeAutonomyCBF
 | 数学假设 | 给定 `IsExecution` 和趋于正无穷的采样时刻列。 |
 | 数学结论 | 从 $t_0$ 起全程安全当且仅当每段在自己的闭区间上安全。 |
 | Lean 声明 | [`SafeAutonomyCBF.SampledData.IsExecution.safe_iff_of_tendsto`](../ILeanSafeAutonomyCBF/SampledData/IntervalSafety.lean#L126) |
-| 适用限制 | 只检查端点不够，见[反例十八](Assumptions.md#sampled)。 |
+| 适用限制 | 只检查端点不够，见[反例十八](Assumptions.md#case-18)。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
 <a id="sd-018"></a>
@@ -2376,7 +2376,7 @@ import ILeanSafeAutonomyCBF
 | 数学假设 | 分段执行满足 `PiecewiseAdmissible`。 |
 | 数学结论 | 拼接状态在 $[0,T]$ 上连续。 |
 | Lean 声明 | [`SafeAutonomyCBF.OCP.PiecewiseAdmissible.continuousOn`](../ILeanSafeAutonomyCBF/OptimalControl/PiecewiseClassical.lean#L78) |
-| 适用限制 | 不能由连续性推出可微性，见[反例二十四](Assumptions.md#piecewise)。 |
+| 适用限制 | 不能由连续性推出可微性，见[反例二十四](Assumptions.md#case-24)。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
 <a id="ocp-018"></a>
@@ -4678,7 +4678,7 @@ import ILeanSafeAutonomyCBF
 | 数学假设 | 证书和增益满足比较条件。固定原反馈的每条安全初值解均有满足联合初值、控制一致和实际约束的增广提升。 |
 | 数学结论 | 原安全集前向不变，且原控制沿全部此类解合法。 |
 | Lean 声明 | [`SafeAutonomyCBF.IntegralExtension.IsIHOCBFWith.forwardInvariant_of_lifts`](../ILeanSafeAutonomyCBF/HOCBF/IntegralSafety.lean#L94) |
-| 适用限制 | 提升为充分条件。未由单向投影推断覆盖，见[反例四十三](Assumptions.md#ihocbf-lift)。 |
+| 适用限制 | 提升为充分条件。未由单向投影推断覆盖，见[反例四十三](Assumptions.md#case-43)。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
 <a id="ihocbf-015"></a>
@@ -4902,7 +4902,7 @@ import ILeanSafeAutonomyCBF
 | 数学假设 | 原输出全空间可微，原漂移导数在 x 可微，H 全局恒定。二阶增广主链成立且 t ≥ a。 |
 | 数学结论 | 对任意直达与辅助决策，实际末级值等于固定零输入截距、采用原漂移直达系数的比较值。 |
 | Lean 声明 | [`SafeAutonomyCBF.IntegralExtension.value_eq_of_shortGain_const`](../ILeanSafeAutonomyCBF/HOCBF/DirectCoefficient.lean#L155) |
-| 适用限制 | 恒定是充分条件。[反例四十八](Assumptions.md#direct-coefficient)说明状态相关系数可能改变同一决策的判定。 |
+| 适用限制 | 恒定是充分条件。[反例四十八](Assumptions.md#case-48)说明状态相关系数可能改变同一决策的判定。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
 ## 第 3.4 节补充 · 物理输入界与完整辅助状态有界性
@@ -15921,10 +15921,10 @@ import ILeanSafeAutonomyCBF
 | --- | --- |
 | 英文名称 | Inclusion and equality of the two command projections |
 | 来源 | [第 6 章 · 物理输入投影](Chapter6Coverage.md#projection632) |
-| 数学假设 | 同一物理系统、状态、时刻和输入盒，PACBF 满足全覆盖条件，RACBF 有证书且辅助输入自由。 |
+| 数学假设 | 固定 $t,x$，两侧 `plant` 和 `bounds` 分别相等。PACBF 末罚权无额外上界，系数严格为正，联合硬域非空。RACBF 有从 $a$ 开始的证书，$a\le t$ 且辅助输入自由。见[七个显式前提](Chapter6Coverage.md#projection632)。 |
 | 数学结论 | RACBF 投影包含于 PACBF 投影。严格包含等价于合并行在域内某处为负，相等等价于在域内处处非负。 |
 | Lean 声明 | [`SafeAutonomyCBF.AdaptiveComparison.comparison`](../ILeanSafeAutonomyCBF/Synthesis/AdaptiveComparison.lean#L99) |
-| 适用限制 | 比较相同安全任务时应另核对物理障碍和阶数，不能反推轨迹优劣。 |
+| 适用限制 | 无须[完整 PACBF 证书](../Tests/AdaptiveComparisonPremises.lean#L54)。比较相同安全任务时应另核对物理障碍和阶数，不能反推轨迹优劣。见[独立下游调用](LibraryUsage.md#ada-004-call)。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
 <a id="ada-005"></a>

@@ -2,6 +2,9 @@
 
 ## 未发布
 
+- 第 6 章 [P3-03](docs/Chapter6Remediation.md#p3-03) 补齐 29 条历史反例的独立锚点，按登记标题核对编号、区间和并列引用。原来漏报的 3 处错指均可检出。三项 P3 [联合验收](docs/Chapter6Remediation.md#p3-checkpoint)，整改累计 17 / 17。
+- 第 6 章 [P3-02](docs/Chapter6Remediation.md#p3-02) 修复归一化目标和三个独立公式块，澄清 [ADA-004](docs/TheoremIndex.md#ada-004) 与反例 127 的证书使用范围。新增[前提测试](Tests/AdaptiveComparisonPremises.lean)和[下游等号实例](integration/Downstream/IntegralDemo/AdaptiveProjection.lean)，保留公开接口及反例编号。整改累计 16 / 17。
+- 第 6 章 [P3-01](docs/Chapter6Remediation.md#p3-01) 修正[图 6.2–6.3 的道路系数和坐标说明](docs/Chapter6Coverage.md#pacbf-figures)，分列[图 6.8–6.10 的正文、图示与执行参数](docs/Chapter6Coverage.md#racbf-figures)。新增 [7 条 Lean 测试](Tests/AdaptiveACCFigures.lean)，核验单位、权重和初值对照。整改累计 15 / 17。
 - 第 6 章 [P2-10](docs/Chapter6Remediation.md#p2-10) 新增 RACBF-089–093，证明联合余量变化率与重新求解判据。[反例 144](docs/Assumptions.md#racbf-144) 在同一扰动下排除全部起点可行控制的鲁棒重启保证。验证[备用反馈子域](docs/Chapter6Coverage.md#racbf-exit)及[独立下游](docs/LibraryUsage.md#racbf-exit)。[P2-07 至 P2-10 联合验收](docs/Chapter6Remediation.md#p2-exit-checkpoint)覆盖 34 条新增公开定理及反例 140–144。P2 完成 10 / 10，整改累计 14 / 17。
 - 第 6 章 [P2-09](docs/Chapter6Remediation.md#p2-09) 新增 RACBF-080–088，证明[合格域与严格合格域的全域冻结可行性充要条件](docs/Chapter6Coverage.md#racbf-threshold)。[反例 143](docs/Assumptions.md#racbf-143) 在全幅预算下四个低层值严格为正仍无解，同点半幅预算可行。核验[三组临界值](Tests/RACBFThreshold.lean#L42)及[独立下游](docs/LibraryUsage.md#racbf-threshold)。整改进度 13 / 17。
 - 第 6 章 [P2-08](docs/Chapter6Remediation.md#p2-08) 新增 ADA-037–044，证明末权系数为零时的[消元、辅助限幅与投影比较](docs/Chapter6Coverage.md#adaptive-boundary)。[反例 142](docs/Assumptions.md#adaptive-142) 验证二阶系统在 $M=4$ 时两投影相等，在 $M\ge8$ 时恢复完整物理盒。[独立下游](docs/LibraryUsage.md#adaptive-boundary)检验另一组切换门槛和空投影。整改进度 12 / 17。
@@ -180,7 +183,7 @@
 - [输入界及精确裕度](Examples/ACCMargin.lean)给出合法高阶输入存在的充要条件。正速度下去掉阻力项得到严格较小的裕度。[归一化与候选条件](Examples/ACCCandidate.lean)核对一阶相对阶、增益选择和速度上界，保留边界等号。
 - [保守裕度比较定理](ILeanSafeAutonomyCBF/Feasibility/Comparison.lean)在给定解上从下界保持推导原行可行性。另证明共同输入判据、实际执行下的保持性和固定极值输入的构造，见 [ACC 调用](Examples/ACCComparison.lean)。
 - [车距判据](Examples/ACCComparison.lean#L55)分别刻画给定车速时的精确可行条件和对所有上界内正车速的保守条件。由正速初值与比较条件证明[局部安全制动解存在](Examples/ACCComparison.lean#L192)。
-- [反例 66](docs/Assumptions.md#acc-candidate-66)给出满足速度界和候选行却失去可行输入的闭环解。失效点仍在高阶交集内，因而该模型和增益在整个交集上没有有界输入 HOCBF 证书。[制动反馈](Tests/ACCBraking.lean)从相同初值给出可行轨迹。另一个初值验证速度上界对有限时域硬约束可行性并非必要。
+- [反例 66](docs/Assumptions.md#case-66)给出满足速度界和候选行却失去可行输入的闭环解。失效点仍在高阶交集内，因而该模型和增益在整个交集上没有有界输入 HOCBF 证书。[制动反馈](Tests/ACCBraking.lean)从相同初值给出可行轨迹。另一个初值验证速度上界对有限时域硬约束可行性并非必要。
 - [总入口](ILeanSafeAutonomyCBF.lean)新增 `Feasibility.Comparison`，直接公开导入 39 个模块。[独立下游](integration/Downstream/IntegralDemo/Comparison.lean)在二阶系统上复用比较定理，累计 9 个下游模块。见[调用说明](docs/LibraryUsage.md#acc-example44)。
 
 ### 第 4.2.2 节一般理论
@@ -243,19 +246,19 @@
 ### 第 3 章 · 第 3.5 节高阶 QP 与机器人控制
 
 - 新增 [HOCBF-QP 和 iHOCBF-QP](ILeanSafeAutonomyCBF/Synthesis/HOCBFQP.lean)、[凸性和取优条件](ILeanSafeAutonomyCBF/Synthesis/HOCBFQPGeometry.lean)及[高阶采样间安全](ILeanSafeAutonomyCBF/Synthesis/HeldSafety.lean)。登记 HQP-001 至 HQP-022、HSD-001 至 HSD-011。该阶段结束时主库累计 309 条公开定理与引理。
-- 检验[机器人相对阶](Examples/Robot.lean)、[两套硬约束](Examples/RobotQP.lean)、[零转向条件](Examples/RobotSteering.lean)及[保持段积分](Examples/RobotCost.lean)。[反例四十四至四十六](docs/Assumptions.md#hocbf-qp)检验采样间越界、逐点目标与终端代价、遗漏辅助行。
+- 检验[机器人相对阶](Examples/Robot.lean)、[两套硬约束](Examples/RobotQP.lean)、[零转向条件](Examples/RobotSteering.lean)及[保持段积分](Examples/RobotCost.lean)。[反例四十四至四十六](docs/Assumptions.md#held-hocbf)检验采样间越界、逐点目标与终端代价、遗漏辅助行。
 - 验证[ACC 首个采样区间](Examples/ACCHeldQP.lean)、[机器人可行运动](Examples/RobotHold.lean)及[增广控制切换](Tests/HeldSafety.lean)。[第 3 章路线](docs/BookMap.md#step-8)完成 7/7 项。
 
 ### 第 3 章 · 多输入系统与积分型高阶控制障碍函数
 
 - 形式化[定义 3.4](ILeanSafeAutonomyCBF/Dynamics/ChannelDegree.lean)和[定义 3.5](ILeanSafeAutonomyCBF/HOCBF/Integral.lean)。证明[定理 3.3 的条件版本](ILeanSafeAutonomyCBF/HOCBF/IntegralSafety.lean)，提供[输入界](ILeanSafeAutonomyCBF/HOCBF/AuxiliaryBounds.lean)和[增广解的投影](ILeanSafeAutonomyCBF/Dynamics/Augmentation.lean)，包括注 3.4 的非仿射接口。
-- 核对[独轮车的三阶导数](Examples/UnicycleIntegral.lean)。[反例四十一至四十三](docs/Assumptions.md#ihocbf)分别检验印刷式符号、辅助初值和投影范围。补充[混合阶次证书](Examples/IntegralBarrier.lean)及[独轮车沿解安全性](Examples/UnicycleSafety.lean)。
+- 核对[独轮车的三阶导数](Examples/UnicycleIntegral.lean)。[反例四十一至四十三](docs/Assumptions.md#ihocbf-derivative)分别检验印刷式符号、辅助初值和投影范围。补充[混合阶次证书](Examples/IntegralBarrier.lean)及[独轮车沿解安全性](Examples/UnicycleSafety.lean)。
 - 登记 DYN-008 至 DYN-012、RD-013 至 RD-024、IHOCBF-001 至 IHOCBF-014，新增 31 条公开定理与引理。[第 3 章路线](docs/BookMap.md#step-8)累计完成 6/7 项。
 
 ### 第 3 章 · 例 2.1、例 3.1–3.2 与第 3.3 节 ACC
 
 - 新增[二次增益比较](ILeanSafeAutonomyCBF/Foundations/QuadraticComparison.lean)、[有界标量输入](ILeanSafeAutonomyCBF/Constraints/ScalarBounds.lean)与[沿解高阶安全性](ILeanSafeAutonomyCBF/HOCBF/AlongSolution.lean)。登记 FND-014 至 FND-017、CON-016 至 CON-018 和 HOCBF-035 至 HOCBF-037。
-- 形式化[车辆模型和式 (3.10)](Examples/AdaptiveCruiseControl.lean)，证明[输入可行性充要条件](Examples/ACCFeasibility.lean)及[两类增益的安全性](Examples/ACCSafety.lean)。[原书初值](Tests/ACC.lean)允许整个输入区间，[反例三十九、四十](docs/Assumptions.md#acc-feasibility)均严格满足两层初始条件但无可行控制。
+- 形式化[车辆模型和式 (3.10)](Examples/AdaptiveCruiseControl.lean)，证明[输入可行性充要条件](Examples/ACCFeasibility.lean)及[两类增益的安全性](Examples/ACCSafety.lean)。[原书初值](Tests/ACC.lean)允许整个输入区间，[反例三十九、四十](docs/Assumptions.md#acc-linear-exit)均严格满足两层初始条件但无可行控制。
 - 验证[从原书初值出发的连续反馈和全局解](Tests/ACCTrajectory.lean)，区分[速度跟踪、长期安全和有限时域代价](Examples/ACCTracking.lean)。更新[使用示例](docs/LibraryUsage.md#acc)和[形式化路线](docs/BookMap.md#step-8)，第 3 章累计完成 5/7 项。
 
 ### 第 3 章 · 定义 3.3 与定理 3.2
@@ -274,7 +277,7 @@
 
 - [时间全导数](ILeanSafeAutonomyCBF/Dynamics/TotalDerivative.lean)给出时变输出的求导分解与沿解链式法则，登记 [DYN-005 至 DYN-007](docs/TheoremIndex.md#dyn-005)。
 - [相对阶](ILeanSafeAutonomyCBF/Dynamics/RelativeDegree.lean)定义漂移 Lie 导数迭代和区域相对阶，证明首次非零、子集限制、唯一性及实际输出的迭代导数公式，登记 [RD-001 至 RD-012](docs/TheoremIndex.md#rd-001)。
-- [单积分器和双积分器测试](Tests/RelativeDegree.lean)验证一阶、二阶和区间端点。[反例三十一至三十三](docs/Assumptions.md#relative-degree)分别检验退化点、单点条件与允许输入集。
+- [单积分器和双积分器测试](Tests/RelativeDegree.lean)验证一阶、二阶和区间端点。[反例三十一至三十三](docs/Assumptions.md#no-finite-degree)分别检验退化点、单点条件与允许输入集。
 
 ## v0.2.0 · 2026-12-16
 
@@ -300,14 +303,14 @@
 
 - 完成[第 2.5 节第 5 项](docs/BookMap.md#step-7)。将标量保号与区间不变性推广到任意起点，式 (2.20) 与保持执行复用同一个[区间安全定理](ILeanSafeAutonomyCBF/CBF/Interval.lean)。原有公开声明的类型不变。
 - 建立[采样时钟、零阶保持和分段解](ILeanSafeAutonomyCBF/SampledData/Schedule.lean)，证明[时间覆盖、状态连续与安全拼接](ILeanSafeAutonomyCBF/SampledData/IntervalSafety.lean)及[保持期间的裕度判据](ILeanSafeAutonomyCBF/Synthesis/HeldCBF.lean)。新增 `FND-011`、`INV-005` 至 `INV-010`、`CBF-006` 和 `SD-001` 至 `SD-020`。
-- 验证单积分器采样反馈的[精确安全周期](Examples/SampledIntegrator.lean#L180)和[反例十六至十九](docs/Assumptions.md#sampled)，涵盖解的延拓、采样行可行、所有采样状态安全和有限时间聚积。
+- 验证单积分器采样反馈的[精确安全周期](Examples/SampledIntegrator.lean#L180)和[反例十六至十九](docs/Assumptions.md#case-16)，涵盖解的延拓、采样行可行、所有采样状态安全和有限时间聚积。
 
 ### 边界判据、状态域与分段执行
 
 - 完成[第 2 章覆盖核对与正则边界整改](docs/Chapter2Remediation.md)。保留 `INV-004`，新增 `INV-011` 至 `INV-016`，证明式 (2.6) 在[自治场和时变场](ILeanSafeAutonomyCBF/Invariance/Nagumo.lean)下各自的充要条件。
 - 补充[反例十六的边界可解性检验](Tests/Interval.lean#L93)，新增[退化表示](Tests/Counterexamples/DegenerateBoundary.lean)与[时变场重启](Tests/Counterexamples/InitialTime.lean)两个反例。
 
-- 新增 [INV-017](docs/TheoremIndex.md#inv-017)，从安全集的前向不变性和集合包含关系推得沿解状态约束。复用 INV-002 验证[同一闭环的有界交集](Tests/StateDomain.lean#L54)，新增[反例二十二、二十三](docs/Assumptions.md#state-domain)检验状态越界与初值范围。
+- 新增 [INV-017](docs/TheoremIndex.md#inv-017)，从安全集的前向不变性和集合包含关系推得沿解状态约束。复用 INV-002 验证[同一闭环的有界交集](Tests/StateDomain.lean#L54)，新增[反例二十二、二十三](docs/Assumptions.md#case-22)检验状态越界与初值范围。
 
 - 增加[有限分段 OCP 和 OCP-CBF](docs/Assumptions.md#piecewise)，保留原有经典接口。登记 `SD-021` 至 `SD-024`、`DYN-004` 和 `OCP-013` 至 `OCP-025`，涵盖有限安全、切换速度匹配、两种可积性与代价加和。
 - 新增[反例二十四](Tests/Counterexamples/Piecewise.lean#L171)，同时验证[输入跳变但速度匹配的正例](Tests/Piecewise.lean#L102)和[非零终端罚与松弛罚](Tests/PiecewiseCost.lean#L101)。[第 2 章整改](docs/Chapter2Remediation.md#p1)的四项 P1 已验收。
@@ -320,9 +323,9 @@
 
 - 新增 [CBF-011 与 CLF-005](docs/Assumptions.md#attainment)，从紧输入集上的函数证书取得满足单行约束的输入。QP-008 复用 CBF-011，原接口和紧性条件不变。新增[闭非紧反例二十八、二十九](Tests/Counterexamples/Unattained.lean)及[紧盒对照](Tests/Attainment.lean)。
 
-- 新增[反例三十](docs/Assumptions.md#jumping-feedback)。通过二维欧氏输入盒和式 (2.21) 的实际接口，证明每个状态都有唯一最优解，任何可行反馈仍会在安全集内部跳变。另证所选最优反馈下的闭环前向完备且安全。QP-010 和 FB-002 的声明保持不变。
+- 新增[反例三十](docs/Assumptions.md#case-30)。通过二维欧氏输入盒和式 (2.21) 的实际接口，证明每个状态都有唯一最优解，任何可行反馈仍会在安全集内部跳变。另证所选最优反馈下的闭环前向完备且安全。QP-010 和 FB-002 的声明保持不变。
 
-- 扩展[反例十五](docs/Assumptions.md#horizon-cost)，证明同一初值下两条轨迹均可行且代价可积。通过精确积分，验证式 (2.21) 的逐点唯一最优策略在式 (2.17) 和 (2.20) 下均非全程最优。沿用已有编号和主库接口。
+- 扩展[反例十五](docs/Assumptions.md#case-15)，证明同一初值下两条轨迹均可行且代价可积。通过精确积分，验证式 (2.21) 的逐点唯一最优策略在式 (2.17) 和 (2.20) 下均非全程最优。沿用已有编号和主库接口。
 
 ### 下游复用与工程验证
 

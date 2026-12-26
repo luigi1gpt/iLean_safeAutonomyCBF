@@ -52,7 +52,7 @@
 
 **处置**　[IHOCBF-022 至 IHOCBF-030](Chapter3Coverage.md#direct-coefficient)覆盖二阶、标量辅助状态的情形。固定辅助决策，实际值与保留零直达输入截距、仅替换直达系数的比较值之差为 $sL_{g_n}L_{g_s}b$。检查[逐方向及区间相等条件](LibraryUsage.md#direct-coefficient)，并区分余项能否依赖直达决策。对非空受限域，独立余项存在当且仅当修正项在域内恒定。对全空间则须处处为零。一般阶继续使用实际增广递推。
 
-**验收**　[常系数正例](../Tests/DirectCoefficient.lean#L67)给出相同的联合判定。[反例 48](Assumptions.md#direct-coefficient)从[状态相关模型](../Examples/ShortChannel.lean#L40)推导二阶主链，验证[同一允许决策](../Tests/Counterexamples/DirectCoefficient.lean#L75)在两种算法下分别得到 $1/4$ 和 $-1/8$。两行在该状态的[上确界均为正无穷](../Tests/Counterexamples/DirectCoefficient.lean#L110)。结论限于直达系数和余项的具体读法，不否定使用完整递推的条件安全定理。
+**验收**　[常系数正例](../Tests/DirectCoefficient.lean#L67)给出相同的联合判定。[反例 48](Assumptions.md#case-48)从[状态相关模型](../Examples/ShortChannel.lean#L40)推导二阶主链，验证[同一允许决策](../Tests/Counterexamples/DirectCoefficient.lean#L75)在两种算法下分别得到 $1/4$ 和 $-1/8$。两行在该状态的[上确界均为正无穷](../Tests/Counterexamples/DirectCoefficient.lean#L110)。结论限于直达系数和余项的具体读法，不否定使用完整递推的条件安全定理。
 
 **2026 年 12 月 17 日 · 三项 P1 本地复验**　主库构建及全库测试通过。以 `v0.2.0` 和 `db7fa68` 分别核对定理历史。公理审查覆盖 166 个模块、3,516 个声明（含自动生成项），325 条公开定理与引理通过索引、总入口及历史检查。主库 70 个模块（含总入口）、示例 25 个、测试 71 个全部通过内核重放，清单与源码一致。独立下游水箱工程构建与重放通过。[区间判据调用示例](LibraryUsage.md#direct-coefficient)在主项目和下游通过严格编译。路线检查与 13 项发布检查测试通过。核对 40 个原书编号对象、79 组定理索引双向引用、18 个本章反例及全部 16 个整改编号。
 

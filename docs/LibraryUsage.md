@@ -10,7 +10,7 @@
 
 ## 目前可以使用哪些成果
 
-**开发版**　[第 6 章](Chapter6Coverage.md)已完成定义 6.1 与定理 6.1、[定理 6.2](#pacbf-strict)、[定理 6.3 的条件版](#pacbf-qp)及[第 6.2.3 节 ACC 案例](#pacbf-acc)。第 6.3 节已完成 [RACBF 定义 6.2 与定理 6.4 的条件版](#racbf)、[第 6.3.1 节的 RACBF 优化](#racbf-qp)、[第 6.3.2 节的比较](#adaptive-comparison)和[第 6.3.3 节的巡航控制](#racbf-acc)。开发版共 198 个专题模块、1156 条公开定理与引理、144 个编号反例及 59 个独立下游模块。参见[后继重求解](#racbf-exit)、[全域冻结门槛](#racbf-threshold)、[零斜率边界](#adaptive-boundary)、[实际执行](#execution)、[最优反馈正则性](#racbf-feedback)、[冻结最优解](#pacbf-attainment)、[辅助跟踪](#tracking-convergence)、[目标切换](#pacbf-retarget)、[全时安全解](#adaptive-existence)、 [PACBF 物理安全投影](#pacbf-process)、[PACBF 保持裕量](#pacbf-hold)与 [RACBF 共同辅助输入](#racbf-hold)。
+**开发版**　[第 6 章](Chapter6Coverage.md)已完成定义 6.1 与定理 6.1、[定理 6.2](#pacbf-strict)、[定理 6.3 的条件版](#pacbf-qp)及[第 6.2.3 节 ACC 案例](#pacbf-acc)。第 6.3 节已完成 [RACBF 定义 6.2 与定理 6.4 的条件版](#racbf)、[第 6.3.1 节的 RACBF 优化](#racbf-qp)、[第 6.3.2 节的比较](#adaptive-comparison)和[第 6.3.3 节的巡航控制](#racbf-acc)。开发版共 198 个专题模块、1156 条公开定理与引理、144 个编号反例及 60 个独立下游模块。参见[两种投影的比较](#ada-004-call)、[后继重求解](#racbf-exit)、[全域冻结门槛](#racbf-threshold)、[零斜率边界](#adaptive-boundary)、[实际执行](#execution)、[最优反馈正则性](#racbf-feedback)、[冻结最优解](#pacbf-attainment)、[辅助跟踪](#tracking-convergence)、[目标切换](#pacbf-retarget)、[全时安全解](#adaptive-existence)、 [PACBF 物理安全投影](#pacbf-process)、[PACBF 保持裕量](#pacbf-hold)与 [RACBF 共同辅助输入](#racbf-hold)。
 
 `v0.5.0` 收录了[第 5 章的 4/4 项](Chapter5Coverage.md#composite)及审查整改 [P1-01](Chapter5Remediation.md#p1-01)、[P1-02](Chapter5Remediation.md#p1-02)、[P1-03](Chapter5Remediation.md#p1-03)、[P1-04](Chapter5Remediation.md#p1-04)、[P2-01](Chapter5Remediation.md#p2-01)、[P2-02](Chapter5Remediation.md#p2-02)、[P2-03](Chapter5Remediation.md#p2-03)、[P2-04](Chapter5Remediation.md#p2-04)、[P2-05](Chapter5Remediation.md#p2-05)、[P2-06](Chapter5Remediation.md#p2-06)、[P2-07](Chapter5Remediation.md#p2-07)、[P2-08](Chapter5Remediation.md#p2-08)、[P2-09](Chapter5Remediation.md#p2-09)、[P2-10](Chapter5Remediation.md#p2-10)、[P3-01](Chapter5Remediation.md#p3-01)、[P3-02](Chapter5Remediation.md#p3-02) 和 [P3-03](Chapter5Remediation.md#p3-03)。[发布版总入口](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/blob/v0.5.0/ILeanSafeAutonomyCBF.lean)直接导入 73 个模块，覆盖 [154 个专题模块](Architecture.md#modules)和 [883 条公开定理与引理](TheoremIndex.md)。[编号反例](Assumptions.md)共 117 项。
 
@@ -42,9 +42,9 @@
 | 各条约束分别可行，是否就有共同输入？ | [点态联合可行性](#joint)给出共同输入判据并证明单向推论。[两行反例](../Tests/Counterexamples/JointFeasibility.lean)否定逆命题。 |
 | OCP-CBF 轨迹何时满足原安全约束？ | [有限时域调用](#ocp)给出同一轨迹的转移条件，另见[问题可行性的充要条件](TheoremIndex.md#ocp-009)。 |
 | 逐点优化问题是否有唯一解？ | [式 (2.21) 的调用示例](#pointwise)给出可行性和唯一最优决策的充分条件。后继可行性取决于[实际控制与保持规则](#first-order)。 |
-| 两次更新之间怎样保证安全？ | [采样控制示例](#sampled)以保持执行和整段证书为前提。[反例十八](Assumptions.md#sampled)检验只看采样状态与输入的局限。 |
-| 各状态都有唯一解，可以直接调用反馈安全定理吗？ | 检查实际控制律的局部 Lipschitz 性。参见[反馈定理的使用条件](#feedback)和[反例三十](Assumptions.md#jumping-feedback)。 |
-| 如何从逐点可行决策得到闭环安全和目标跟踪？ | [连续反馈示例](#feedback)用同一条轨迹说明各自所需条件。[反例十五](Assumptions.md#feedback)说明正松弛罚权和唯一最优性仍不足以保证收敛。 |
+| 两次更新之间怎样保证安全？ | [采样控制示例](#sampled)以保持执行和整段证书为前提。[反例十八](Assumptions.md#case-18)检验只看采样状态与输入的局限。 |
+| 各状态都有唯一解，可以直接调用反馈安全定理吗？ | 检查实际控制律的局部 Lipschitz 性。参见[反馈定理的使用条件](#feedback)和[反例三十](Assumptions.md#case-30)。 |
+| 如何从逐点可行决策得到闭环安全和目标跟踪？ | [连续反馈示例](#feedback)用同一条轨迹说明各自所需条件。[反例十五](Assumptions.md#case-15)说明正松弛罚权和唯一最优性仍不足以保证收敛。 |
 | 怎样独立复用 iHOCBF 的取值、提升和采样投影定理？ | [`IntegralDemo`](#integral-demo) 从标量动力学建立证书，分别调用三条定理。见[库内对照](Chapter3Coverage.md#integral-witnesses)。 |
 | 空方向族能证明什么，怎样取得实际通道？ | [定义 3.4 的量词](#channel-family)区分逐项条件和指标见证。[独立下游例子](#channel-family-demo)对照空族、单通道与固定扩展。 |
 | 控制输入首次显式出现在哪一阶输出导数中？ | [定义 3.1](#relative-degree)给出指定状态集上的相对阶判据。[沿解公式](TheoremIndex.md#rd-012)可用于始终留在该集合中的轨迹段。 |
@@ -142,7 +142,7 @@ example (hC : IsForwardInvariant F C) (hX : IsForwardInvariant F X)
   (hC.inter hX) x hx h0
 ```
 
-[有界域示例](../Tests/StateDomain.lean#L44)用实际的 CBF 和 CLF 证明两种条件。[反例二十二和二十三](Assumptions.md#state-domain)分别说明缺少集合关系和放宽初值范围的后果。若只有一条有限时域的可行轨迹，可直接使用 [`hCX (h.safe t ht)`](../Tests/StateDomain.lean#L28)。
+[有界域示例](../Tests/StateDomain.lean#L44)用实际的 CBF 和 CLF 证明两种条件。[反例二十二和二十三](Assumptions.md#case-22)分别说明缺少集合关系和放宽初值范围的后果。若只有一条有限时域的可行轨迹，可直接使用 [`hCX (h.safe t ht)`](../Tests/StateDomain.lean#L28)。
 
 <a id="nagumo"></a>
 
@@ -246,7 +246,7 @@ example (h : P.Feasible x u)
 
 第一段证明保留同一状态和输入。若手中只有 `h : D.IsFeasible`，则 `h.toOCP h₀ hα` 给出 `P.IsFeasible`。第二段从一条已知的安全轨迹出发，还需要这条轨迹的实际控制满足全程 CBF 不等式。`exists_slack_iff` 构造一个满足要求的松弛函数。
 
-若目标是证明最优性，还要验证 `CostIntegrable` 并与所有可积的可行候选比较。参见[非零目标的完整证明](../Tests/OptimalControl.lean)、[逐时提取共同输入](TheoremIndex.md#ocp-005)和[反例六至九](Assumptions.md#ocp)。
+若目标是证明最优性，还要验证 `CostIntegrable` 并与所有可积的可行候选比较。参见[非零目标的完整证明](../Tests/OptimalControl.lean)、[逐时提取共同输入](TheoremIndex.md#ocp-005)和[反例六至九](Assumptions.md#case-6)。
 
 <a id="piecewise"></a>
 
@@ -653,7 +653,7 @@ example {x : ℝ → E} {d : ℝ} (h : S.IsBookHOCBFWith b α m a)
 | 验证步骤 | 在仓库中复核 |
 | --- | --- |
 | 建立系统与两组控制约束 | [车辆模型](../Examples/AdaptiveCruiseControl.lean)采用状态顺序 $(v,z)$。先用 $b=z-\delta$、$w=v_p-v$ 计算 $\psi_1$，再把二阶控制条件写为 $B(x)-u\ge0$。 |
-| 核对高阶初值及当前可行性 | [区间判据](../Examples/ACCFeasibility.lean)和[原书参数测试](../Tests/ACC.lean)分开验证 $b,\psi_1\ge0$ 与控制输入是否存在。[反例三十九、四十](Assumptions.md#acc-feasibility)说明前者不能推出后者。 |
+| 核对高阶初值及当前可行性 | [区间判据](../Examples/ACCFeasibility.lean)和[原书参数测试](../Tests/ACC.lean)分开验证 $b,\psi_1\ge0$ 与控制输入是否存在。[反例三十九、四十](Assumptions.md#acc-linear-exit)说明前者不能推出后者。 |
 | 证明给定轨迹的连续时间安全性 | [沿解定理](../Examples/ACCSafety.lean)中的 `linear_safe` 和 `quadratic_safe` 分别处理两种增益。[显式轨迹](../Tests/ACCTrajectory.lean)用 $u=(v_p-v)/2$ 检验从原书初值出发时的实际输入。 |
 | 区分安全、速度跟踪与最优性 | [跟踪误差和加速度代价](../Examples/ACCTracking.lean)分别处理 $V=(v-v_d)^2$ 与 $J=\int_a^d u^2\,dt$。在恒速前车模型中，若要求无限时域安全，则[极限车速不能超过前车速度](Assumptions.md#acc-tracking)。安全本身不保证最小化代价。 |
 
@@ -811,7 +811,7 @@ example (h : W.IsIHOCBFWith b α m a)
   (h.project hs hb hy ha hu).2
 ```
 
-若需证明给定原反馈对所有安全初值都有效，可用 [IHOCBF-014](TheoremIndex.md#ihocbf-014)，补充每条原解都能与兼容的辅助轨迹配对的证明。[反例四十三](Assumptions.md#ihocbf-lift)说明单向投影的局限。
+若需证明给定原反馈对所有安全初值都有效，可用 [IHOCBF-014](TheoremIndex.md#ihocbf-014)，补充每条原解都能与兼容的辅助轨迹配对的证明。[反例四十三](Assumptions.md#case-43)说明单向投影的局限。
 
 **核对原书例 3.3 与例 3.4。** 在仓库中运行 `lake build Tests.Counterexamples.Unicycle`，查看[实际三阶导数](../Tests/Counterexamples/Unicycle.lean#L109)、[控制决策对照](../Tests/Counterexamples/Unicycle.lean#L136)和[独轮车投影](../Examples/UnicycleSafety.lean#L134)。距离函数在圆心不可微，宜使用该例的沿解证明。[完整推导](Assumptions.md#ihocbf)说明适用区域与补充条件。示例和反例由测试目标构建，不经主库总入口导出。
 
@@ -1568,7 +1568,7 @@ lake -d integration/Downstream --no-cache build IntegralDemo.HighOrder
 
 **先区分可行裕度和速度上界。** 在[正速度 ACC 模型](Chapter4Coverage.md#acc-example44)中，设 $p_1,p_2>0$，$\sigma=p_1+p_2$。用式 (4.29) 的精确裕度 $B$ 判断[当前原行可行性](../Examples/ACCMargin.lean#L114)，判据是 $B\ge0$。式 (4.30) 去掉阻力项后得到 $\widehat B=B-F_r(v)/M$。以 $L=\widehat B/\sigma$ 为辅助障碍，[归一化后的辅助行](../Examples/ACCCandidate.lean#L142)为 $L_fL+L_gL\,u+\sigma L=H+\varphi$，其中 $H$ 是原 HOCBF 末行。因为 $\sigma L<B$，$L\ge0$ 足以保证当前原行可行。
 
-式 (4.35) 的速度上界[等价于 $\varphi\ge0$](../Examples/ACCCandidate.lean#L177)，单独满足它仍可能失去原行可行性，见[反例 66](Assumptions.md#acc-candidate-66)。完整的带松弛 QP 见[第 4.3 节](#acc-case)。
+式 (4.35) 的速度上界[等价于 $\varphi\ge0$](../Examples/ACCCandidate.lean#L177)，单独满足它仍可能失去原行可行性，见[反例 66](Assumptions.md#case-66)。完整的带松弛 QP 见[第 4.3 节](#acc-case)。
 
 **复用到自己的模型。** 从 `v0.4.0` 主库总入口导入 [`HighFeasibilityComparison`](../ILeanSafeAutonomyCBF/Feasibility/Comparison.lean#L43)。在给定域 $X$ 上证明同一个合法输入 `lo` 最大化末行、$\sigma>0$、$\sigma L\le B$、上述辅助行恒等式以及 $L_f\varphi+L_g\varphi\,\mathrm{lo}\ge0$。给定此证书 `h` 后，按需要选择以下接口。
 
@@ -3235,11 +3235,18 @@ lake -d integration/Downstream --keep-toolchain --no-cache env leanchecker --ver
 
 | 需要判断的内容 | 入口及使用条件 |
 | --- | --- |
-| 两种方法接受哪些物理输入 | 固定时刻和物理状态。把程序传给 `penaltyCommands` 和 `relaxationCommands`。前者取 `Set.univ` 对应自由末罚权，取 `Set.Iic M` 对应另加上界。若限制的是动态辅助输入，请用[辅助输入限幅](#adaptive-boundary)。用 `comparison` 时需核对辅助硬域非空、末系数正和松弛辅助输入自由。 |
+| 两种方法接受哪些物理输入 | 固定时刻和物理状态。把程序传给 `penaltyCommands` 和 `relaxationCommands`。前者取 `Set.univ` 对应自由末罚权，取 `Set.Iic M` 对应另加上界。若限制的是动态辅助输入，请用[辅助输入限幅](#adaptive-boundary)。调用 `comparison` 前核对[七项前提](Chapter6Coverage.md#projection632)。 |
 | 同一轨迹是否可被接受 | 给出实际导数。有限段用 `finite_comparison`，无限域还需用 `relaxation_iff_bounded_penalty` 区分逐时选权和统一上界。 |
 | 递归保证能否迁移 | `Sampled.penalty_iff` 只接回端点递归。真实扰动和保持段须[另验执行分支](#execution)。`Sampled.relaxation_iff` 接回原 RACBF 接口。`some_transfer` 沿一条执行正向匹配，`all_transfer` 需要反向覆盖全部目标最优执行。 |
 | 维数较少是否有成本优势 | `dimension_order` 给出实际决策类型的维数比较。指定统一模型后用 `model_order`，有附加成本时用 `total_cost_iff`。 |
 | 引入混合约束能保证什么 | `Hybrid.Rows` 是项目一阶扩展，`Hybrid.Execution` 要求真实导数和合格初值，`Hybrid.safe_on` 给出闭段安全。 |
+
+<a id="ada-004-call"></a>
+
+**直接比较两个冻结程序**　[ADA-004](TheoremIndex.md#ada-004) 允许两侧采用不同的辅助状态。令 `h` 为 `comparison` 的返回值。`h.1` 给出 $U_R\subseteq U_P$，`h.2.1.mpr` 把合并行的负值见证变为真包含，`h.2.2.mpr` 把整个投影上的非负性变为相等。末罚权非负且不另设上限。若另加上限，应重新使用 `capped_iff`。
+
+- **真包含**　[反例 127 的独立测试](../Tests/AdaptiveComparisonPremises.lean#L38)用正斜率和联合硬域见证处理 PACBF 侧。RACBF 侧传入从零开始的证书，检查 $0\le t$ 和辅助输入自由。取 $u=-3$，合并行等于 $-1$。
+- **相等**　[下游设计](../integration/Downstream/IntegralDemo/AdaptiveProjection.lean#L25)把原 PACBF 设计的物理系统和整套时变输入界都换成 RACBF 设计所用的数据。此时可用两个 `rfl` 提供对应等式，无需移用旧物理系统的 PACBF 证书。对 $t\ge0,\ x>0$，联合硬域见证为 $(1,0)$，末罚权系数为 $x$。在 $[1,2]$ 上有 $H(u)=u+x>0$，所以[两侧投影均为该区间](../integration/Downstream/IntegralDemo/AdaptiveProjection.lean#L31)。
 
 **可直接运行的示例**　从总入口组合两条方向相反的等价式，消去严格正这一中间条件。固定物理路径和时间段以后再选增益。第二个例子按相对阶判断维数。
 
@@ -3275,10 +3282,11 @@ example (m : ℕ) (hm : 0 < m) :
 [独立下游算例](../integration/Downstream/IntegralDemo/AdaptiveComparison.lean#L26)取 $x=2-t,\ u=-1,\ 0\le t\le1$，直接证明 PACBF 与单位增益 RACBF 都接受该路径。另取 $r=1/2,\ \nu=0,\ p=2,\ k=1$，验证[混合双行与严格正性](../integration/Downstream/IntegralDemo/AdaptiveComparison.lean#L40)。[反例 127](Assumptions.md#adaptive-127)展示改动罚权上界后应怎样重新判定。
 
 ```powershell
-lake build Tests.Counterexamples.AdaptiveComparison Tests.AdaptiveComparison
+lake build Tests.Counterexamples.AdaptiveComparison Tests.AdaptiveComparison Tests.AdaptiveComparisonPremises
 lake build Tests.AdaptiveTrajectory Tests.AdaptiveSimulation Tests.AdaptiveHybrid
-lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.AdaptiveComparison
-lake -d integration/Downstream --no-cache env leanchecker --verbose IntegralDemo.AdaptiveComparison
+lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.AdaptiveComparison IntegralDemo.AdaptiveProjection
+lake -d integration/Downstream --keep-toolchain --no-cache env leanchecker --verbose IntegralDemo.AdaptiveComparison
+lake -d integration/Downstream --keep-toolchain --no-cache env leanchecker --verbose IntegralDemo.AdaptiveProjection
 ```
 
 <a id="racbf-threshold"></a>

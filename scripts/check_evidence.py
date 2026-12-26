@@ -29,6 +29,80 @@ ENTRY = re.compile(rf"^### ({ID}) · ")
 ANCHOR = re.compile(r'<a id="([^"]+)">')
 LINK = re.compile(r"\]\(([^()\s]+)\)")
 COVERAGE = re.compile(r"Chapter(\d+)Coverage\.md")
+CASES = Path("docs/Assumptions.md")
+# Match the registration itself, not headings that merely discuss a case.
+NUM = r"(?:[0-9]+|[零一二三四五六七八九十百]+)"
+CASE_ENTRY = re.compile(
+    rf"^(?:#+ (?:例 [\d.、]+ 与)?|\*\*)反例\s*({NUM})(\s*的限制版本)?(?=\s|。|\*|·|$)"
+)
+CASE_LABEL = re.compile(rf"(?:反例|负例)\s*({NUM})|^\s*([0-9]+)(?=\s|$|[、·–—-])")
+CASE_NEXT = re.compile(rf"\s*(至|到|[-–—、，,与及和])\s*(?:(?:反例|负例)\s*)?({NUM})")
+
+
+def case_number(text: str) -> int:
+    """Arabic numbers and the Chinese numerals used by the early chapters."""
+    if text.isdecimal():
+        return int(text)
+    total = digit = 0
+    for char in text:
+        if char in "百十":
+            total += (digit or 1) * (100 if char == "百" else 10)
+            digit = 0
+        else:
+            digit = "零一二三四五六七八九".index(char)
+    return total + digit
+
+
+def case_registry(rows, errors: list[str]) -> dict[str, int]:
+    """Bind each explicit anchor to the next visible registration, never to its suffix."""
+    registry = {}
+    primary = {}
+    pending = None
+    for line, text in rows:
+        if not text.strip():
+            continue
+        entry = CASE_ENTRY.match(text)
+        if entry:
+            n = case_number(entry[1])
+            loc = f"{CASES}:{line}: counterexample {n}"
+            if not pending:
+                errors.append(f"{loc} missing preceding explicit anchor")
+            else:
+                registry[pending] = n
+            if not entry[2]:  # A restricted variant shares its original number.
+                if n in primary:
+                    errors.append(f"{loc} already registered on line {primary[n]}")
+                primary[n] = line
+        anchor = ANCHOR.match(text.strip())
+        pending = anchor[1] if anchor else None
+    for anchor, n in registry.items():
+        if n not in primary:
+            errors.append(f"{CASES}#{anchor}: counterexample {n} has no primary registration")
+    return registry
+
+
+def check_case_label(label: str, anchor: str, loc: str, registry: dict[str, int],
+                     numbers: set[int], errors: list[str]) -> None:
+    """A group link opens its first case. Every referenced case must exist."""
+    first = CASE_LABEL.search(label)
+    if not first:
+        return  # Descriptive links still undergo the ordinary anchor check.
+    n = case_number(first[1] or first[2])
+    target = registry.get(anchor)
+    if target != n:
+        actual = f"counterexample {target}" if target is not None else "no registered counterexample"
+        errors.append(f"{loc}: [{label}] displays counterexample {n}, target has {actual}")
+        return
+    pos = first.end()
+    while part := CASE_NEXT.match(label, pos):
+        end = case_number(part[2])
+        if part[1] in ("至", "到", "-", "–", "—"):
+            # Bound the work by the register, even for malformed large endpoints.
+            if end < n or sum(n <= k <= end for k in numbers) != end - n + 1:
+                errors.append(f"{loc}: [{label}] invalid counterexample range {n}–{end}")
+        elif end not in numbers:
+            errors.append(f"{loc}: [{label}] unknown counterexample {end}")
+        n, pos = end, part.end()
 
 
 def prose(path: Path):
@@ -73,6 +147,8 @@ def check_links(root: Path, pages: dict, targets: dict, errors: list[str]) -> st
         target = (root / dest).resolve()
         return target if target.is_relative_to(root) and target.exists() else None
 
+    registry = case_registry(pages.get(CASES, []), errors)
+    numbers = set(registry.values())
     total = lines = 0
     for path, rows in pages.items():
         current = ""
@@ -95,9 +171,13 @@ def check_links(root: Path, pages: dict, targets: dict, errors: list[str]) -> st
                 loc = f"{path}:{number}: {current + ' ' if current else ''}{url}"
                 if target is None:
                     errors.append(f"{loc}: missing or non-local target")
-                elif anchor and target.suffix == ".md":
-                    if anchor not in targets.get(target.relative_to(root), set()):
+                elif target.suffix == ".md":
+                    page = target.relative_to(root)
+                    if anchor and anchor not in targets.get(page, set()):
                         errors.append(f"{loc}: missing Markdown anchor")
+                    elif page == CASES:
+                        label = row[:match.start()].rsplit("[", 1)[-1]
+                        check_case_label(label, anchor, loc, registry, numbers, errors)
                 elif anchor and target.suffix == ".lean":
                     lines += 1
                     if not re.fullmatch(r"L\d+", anchor):
@@ -107,7 +187,8 @@ def check_links(root: Path, pages: dict, targets: dict, errors: list[str]) -> st
                     error = check_line(target, int(anchor[1:]), label, indexed)
                     if error:
                         errors.append(f"{loc}: {error}")
-    return f"{len(pages)} documents, {total} local links, {lines} Lean line references"
+    return (f"{len(pages)} documents, {total} local links, {lines} Lean line references, "
+            f"{len(numbers)} registered counterexamples")
 
 
 def expected_chapters(history: Path, registry: Path, errors: list[str]) -> dict[str, set[str]]:

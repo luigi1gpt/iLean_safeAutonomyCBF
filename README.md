@@ -14,6 +14,12 @@
 
 [路线 10](docs/BookMap.md#step-10) 已完成 **8 / 8**。以 [`v0.5.0`](docs/Release.md#v0-5-0) 为稳定基线，已完成[定义 6.1 与定理 6.1](docs/Chapter6Coverage.md#safety)、[严格保持与选权](docs/Chapter6Coverage.md#theorem62)、[第 6.2.2 节与定理 6.3 的条件版](docs/Chapter6Coverage.md#theorem63)、[第 6.2.3 节 ACC 与式 (6.23)](docs/Chapter6Coverage.md#acc-force)、[定义 6.2 与定理 6.4](docs/Chapter6Coverage.md#racbf-definition)、[第 6.3.1 节的 RACBF 优化问题](docs/Chapter6Coverage.md#program631)、[第 6.3.2 节的理论比较](docs/Chapter6Coverage.md#projection632)和[第 6.3.3 节的 RACBF 巡航控制](docs/Chapter6Coverage.md#acc633)。开发版共 **198 个专题模块、1156 条公开定理与引理、144 个编号反例**。正式标签仍只含第 2–5 章。
 
+**[第 6 章整改完成](docs/Chapter6Remediation.md#p3-checkpoint)**　[P3-03](docs/Chapter6Remediation.md#p3-03) 将反例编号与登记标题逐项核对。即使目标锚点存在，指向错误反例的链接也会报错。参见[反例清单](docs/Assumptions.md)和[维护规则](docs/TheoremAdmission.md#evidence-checks)。
+
+**[第 6 章 P3-02](docs/Chapter6Remediation.md#p3-02)**　修复四处公式显示，核清 [ADA-004 的七项前提](docs/Chapter6Coverage.md#projection632)。[反例 127 复验](Tests/AdaptiveComparisonPremises.lean)和[独立下游](integration/Downstream/IntegralDemo/AdaptiveProjection.lean)分别验证真包含与相等。PACBF 侧使用正斜率和联合硬域非空，RACBF 侧传入完整证书。
+
+**[第 6 章 P3-01](docs/Chapter6Remediation.md#p3-01)**　核对[图 6.2–6.3](docs/Chapter6Coverage.md#pacbf-figures)与[图 6.8–6.10](docs/Chapter6Coverage.md#racbf-figures)。两组道路图的 road 2 分别为 $0.35$ 和 $0.30$。区分图示 $u/M$ 与车辆净加速度，分别列出正文初值、曲线近似读数与库内参数。[Lean 参数测试](Tests/AdaptiveACCFigures.lean)覆盖两套道路编号、权重、扰动及增益选择。
+
 **[第 6 章 P2-10](docs/Chapter6Remediation.md#p2-10)**　[反例 144](docs/Assumptions.md#racbf-144) 的起点有最优解。同一允许扰动下，所有可行控制保持 $0.1$ 秒后，双链低层条件仍严格合格，下一次 QP 却无解。已证明[余量变化率判据和可延续子域](docs/Chapter6Coverage.md#racbf-exit)，验证[独立下游](docs/LibraryUsage.md#racbf-exit)。见 [P2-07 至 P2-10 联合验收](docs/Chapter6Remediation.md#p2-exit-checkpoint)。
 
 **[第 6 章 P2-09](docs/Chapter6Remediation.md#p2-09)**　[反例 143](docs/Assumptions.md#racbf-143) 的主链和辅助链四个低层值均严格为正，全幅扰动预算下的冻结 QP 仍无解。对同增益 ACC 模型，已证明[全域冻结可行性的充要条件](docs/Chapter6Coverage.md#racbf-threshold)。制动系数 $0.23$ 能覆盖名义和半幅预算下的全部合格状态，不能覆盖全幅预算。见[三组临界力盒](Tests/RACBFThreshold.lean#L42)及[独立下游](docs/LibraryUsage.md#racbf-threshold)。
@@ -181,7 +187,7 @@ rev = "v0.5.0"
 ### 第 4.2.2 节例 4.4 · 速度上界与共同控制
 
 - **式 (4.28)–(4.35)**　在正速度域内，[精确裕度](Examples/ACCMargin.lean)非负等价于高阶末行有合法输入。去掉阻力项给出较保守的充分条件。将保守裕度除以 $p_1+p_2$ 后，可核对[辅助行与候选函数](Examples/ACCCandidate.lean)之间的恒等式。
-- **速度上界的适用范围**　[反例 66](docs/Assumptions.md#acc-candidate-66)中，车速恒为 $8$，低于上界 $9$。实际控制初始满足各行，此后始终满足力界和候选行，但在 $t>6/7$ 时原高阶行已无合法输入。该例在整个高阶交集上没有有界输入 HOCBF 证书。
+- **速度上界的适用范围**　[反例 66](docs/Assumptions.md#case-66)中，车速恒为 $8$，低于上界 $9$。实际控制初始满足各行，此后始终满足力界和候选行，但在 $t>6/7$ 时原高阶行已无合法输入。该例在整个高阶交集上没有有界输入 HOCBF 证书。
 - **补充条件**　已证明[给定车速的精确车距判据](Examples/ACCComparison.lean#L55)和[覆盖所有符合速度界的正车速所需的保守车距](Examples/ACCComparison.lean#L68)。正速度、完整高阶初值、保守裕度和速度界等条件满足时，存在[正时长的局部安全制动解](Examples/ACCComparison.lean#L192)。时长可以依赖初始状态。
 - **两条可行轨迹**　[同一初值改用制动反馈](Tests/ACCBraking.lean#L113)后，一秒内高阶行值始终至少为 $1$。[另一条轨迹](Tests/ACCBraking.lean#L137)在前半秒超出速度上界，仍在整秒内满足各硬约束。使用[比较定理](ILeanSafeAutonomyCBF/Feasibility/Comparison.lean)时，需要分别检查初值、解的范围及实际控制满足的约束。
 
@@ -260,7 +266,7 @@ rev = "v0.5.0"
 | 物理输入受限，全部辅助状态就有界吗？ | [反例五十一](docs/Assumptions.md#unbounded-51)中 $1\le z\le2$，内部状态 $w=t$。可另查[闭盒连续重构或有界次水平集](docs/LibraryUsage.md#auxiliary-boundedness)。 |
 | 所有合格起点解都满足印刷式 (3.7)，能保证安全吗？ | [反例五十](docs/Assumptions.md#all-solutions-50)中零反馈在所有状态都通过，仍有一族解越界。保留印刷式时，可用[沿解比较条件](docs/LibraryUsage.md#book-inputs-from)证明安全。 |
 | 高阶约束处处满足，是否就有全局安全解？ | [反例四十九](docs/Assumptions.md#finite-escape-49)在 $t=\pi/2$ 发生有限时间逃逸。可用[存在与延拓接口](docs/LibraryUsage.md#continuation)单独核对完整闭环场。 |
-| 式 (3.16) 的直达系数何时与实际递推一致？ | [二阶判据](docs/Chapter3Coverage.md#direct-coefficient)检查混合导数。[反例四十八](docs/Assumptions.md#direct-coefficient)中同一决策得到相反判定，两个上确界仍相同。 |
+| 式 (3.16) 的直达系数何时与实际递推一致？ | [二阶判据](docs/Chapter3Coverage.md#direct-coefficient)检查混合导数。[反例四十八](docs/Assumptions.md#case-48)中同一决策得到相反判定，两个上确界仍相同。 |
 | 增广后，每个直达输入都还能起作用吗？ | [反例四十七](docs/Assumptions.md#dropped-direct-channel)说明整行非零仍可能丢列。[加强版](docs/Chapter3Coverage.md#direct-channels)逐列核查提升和相对阶，[域内可调性](docs/LibraryUsage.md#direct-channels)还需允许的非零步长。 |
 | 静止起步时，转向能直接影响避障行吗？ | [原书初值](Examples/Robot.lean)处的转向系数为零，驱动力或其变化率仍有效。[另一边界点](Tests/Robot.lean)上两套 QP 仍可行，整行控制系数却都消失。 |
 | 起点没有转向项，就一定无法绕行吗？ | 还需[逐点取优、软行与代价条件](docs/Chapter3Coverage.md#robot-symmetry)。[两套跨段定理](Examples/RobotSampled.lean#L125)另用连续避障推出目标不可达。改变软行可使机器人在首段[原地旋转](Tests/RobotSampled.lean#L83)。 |
@@ -293,7 +299,7 @@ rev = "v0.5.0"
 
 ## 形式化路线
 
-全书路线已完成 **11 / 15** 项。[第 2 章](docs/Chapter2Coverage.md#decisions)已验收 **19 / 19**，[第 3 章](docs/Chapter3Coverage.md#decisions)已验收 **7 / 7**，[第 4 章](docs/Chapter4Coverage.md)已验收 **3 / 3**，[第 5 章](docs/Chapter5Coverage.md)已完成 **4 / 4**。[第 6 章](docs/Chapter6Coverage.md)已完成 **8 / 8**，其中[定理 6.3](docs/Chapter6Coverage.md#theorem63)按有限步条件版验收，[定理 6.4](docs/Chapter6Coverage.md#racbf-safety)区分主链不变性和物理安全。[理论比较](docs/Chapter6Coverage.md#projection632)与[RACBF 的 ACC 案例](docs/Chapter6Coverage.md#acc633)均已完成。第 6 章只读审查已完成，[整改进度](docs/Chapter6Remediation.md)为 **14 / 17**，未进入第 7 章。全书路线和审查整改分别计数，[第 4 章整改](docs/Chapter4Remediation.md)为 **15 / 15**，[第 5 章整改](docs/Chapter5Remediation.md)为 **17 / 17**。
+全书路线已完成 **11 / 15** 项。[第 2 章](docs/Chapter2Coverage.md#decisions)已验收 **19 / 19**，[第 3 章](docs/Chapter3Coverage.md#decisions)已验收 **7 / 7**，[第 4 章](docs/Chapter4Coverage.md)已验收 **3 / 3**，[第 5 章](docs/Chapter5Coverage.md)已完成 **4 / 4**。[第 6 章](docs/Chapter6Coverage.md)已完成 **8 / 8**，其中[定理 6.3](docs/Chapter6Coverage.md#theorem63)按有限步条件版验收，[定理 6.4](docs/Chapter6Coverage.md#racbf-safety)区分主链不变性和物理安全。[理论比较](docs/Chapter6Coverage.md#projection632)与[RACBF 的 ACC 案例](docs/Chapter6Coverage.md#acc633)均已完成。第 6 章只读审查已完成，[整改进度](docs/Chapter6Remediation.md)为 **17 / 17**，未进入第 7 章。全书路线和审查整改分别计数，[第 4 章整改](docs/Chapter4Remediation.md)为 **15 / 15**，[第 5 章整改](docs/Chapter5Remediation.md)为 **17 / 17**。
 
 <details>
 <summary>展开全书路线。表内“下一步”指首个未完成的理论主题。`v0.5.0` 已覆盖至第 5.2.6 节，开发版已完成至第 6.3.3 节。</summary>
@@ -326,7 +332,7 @@ rev = "v0.5.0"
 
 </details>
 
-第 2.5 节全部五项验收已完成，覆盖[点态联合可行性](docs/Assumptions.md#joint)、[有限时域 OCP 和 OCP-CBF](docs/Assumptions.md#ocp)、[逐点优化及二次规划](docs/Assumptions.md#pointwise)、[可行反馈的安全性及松弛 CLF 估计](docs/Assumptions.md#feedback)以及[采样控制与零阶保持](docs/Assumptions.md#sampled)。第 2 章共收录三十个编号反例，其中[反例三十](docs/Assumptions.md#jumping-feedback)说明即使逐点最优决策唯一，反馈仍可能跳变。使用首发版 `v0.1.0` 的下游项目可按[公开依赖配置](docs/LibraryUsage.md#public-dependency)升级至 `v0.5.0`，使用自 `v0.2.0` 起提供的第 2.5 节接口。
+第 2.5 节全部五项验收已完成，覆盖[点态联合可行性](docs/Assumptions.md#joint)、[有限时域 OCP 和 OCP-CBF](docs/Assumptions.md#ocp)、[逐点优化及二次规划](docs/Assumptions.md#pointwise)、[可行反馈的安全性及松弛 CLF 估计](docs/Assumptions.md#feedback)以及[采样控制与零阶保持](docs/Assumptions.md#sampled)。第 2 章共收录三十个编号反例，其中[反例三十](docs/Assumptions.md#case-30)说明即使逐点最优决策唯一，反馈仍可能跳变。使用首发版 `v0.1.0` 的下游项目可按[公开依赖配置](docs/LibraryUsage.md#public-dependency)升级至 `v0.5.0`，使用自 `v0.2.0` 起提供的第 2.5 节接口。
 
 点击表中的理论内容可查看原书页码、Lean 证据和未完成的任务。[更新进度](docs/BookMap.md#update) · [按数学依赖组织的七阶段架构](docs/Architecture.md#migration)
 
@@ -493,7 +499,7 @@ python -B scripts/test_evidence.py -v
 
 随后三条 `leanchecker` 命令让 Lean 内核分别重放主库、示例与测试。`Roadmap.lean` 核对本页路线表、清单和已勾选项中的 Lean 文件路径。
 
-最后两条命令使用 Python 3.10 及以上版本的标准库。Linux 可用 `python3`。[文档与架构检查](scripts/check_evidence.py)核对本地链接、声明位置、第 3–6 章的来源回链和主库导入关系。[回归测试](scripts/test_evidence.py)在临时副本中检验单向链接缺失、双向链接同时缺失、章节归属、声明行和模块依赖。第 5、6 章在用编号另据[独立清单](docs/TheoremChapters.tsv)与[编号历史](docs/TheoremHistory.tsv)复核。[持续集成](.github/workflows/lean_action_ci.yml)在 `build` 开始时运行这两步。文档对数学命题的解释仍须[人工复核](docs/TheoremAdmission.md#evidence-checks)。
+最后两条命令使用 Python 3.10 及以上版本的标准库。Linux 可用 `python3`。[文档与架构检查](scripts/check_evidence.py)核对本地链接、反例显示编号和目标登记、声明位置、第 3–6 章的来源回链和主库导入关系。[回归测试](scripts/test_evidence.py)在临时副本中检验反例错指、单向链接缺失、双向链接同时缺失、章节归属、声明行和模块依赖。第 5、6 章在用编号另据[独立清单](docs/TheoremChapters.tsv)与[编号历史](docs/TheoremHistory.tsv)复核。[持续集成](.github/workflows/lean_action_ci.yml)在 `build` 开始时运行这两步。文档对数学命题的解释仍须[人工复核](docs/TheoremAdmission.md#evidence-checks)。
 
 若内核重放时内存占用过高，可在单独的 PowerShell 会话中先运行 `$env:LEAN_NUM_THREADS = "2"`，再依次执行上述三条 `leanchecker` 命令。此设置限制并发数，检查范围不变。
 
@@ -538,7 +544,7 @@ python -B scripts/test_evidence.py -v
 - [`IntegralDemo.FiniteHorizon`](integration/Downstream/IntegralDemo/FiniteHorizon.lean) 检验末段只剩半秒时的后继求解、多个允许输入和无后继的情况。
 - [`IntegralDemo.ParameterSearch`](integration/Downstream/IntegralDemo/ParameterSearch.lean) 验证有限搜索返回的可执行性和逐段安全。
 
-这里验证本地路径依赖，开发版共 59 个下游模块，含[后继可行性](integration/Downstream/IntegralDemo/RACBFExit.lean)、[冻结门槛](integration/Downstream/IntegralDemo/RACBFThreshold.lean)、[高阶边界](integration/Downstream/IntegralDemo/AdaptiveBoundary.lean)、[真实分支](integration/Downstream/IntegralDemo/PACBFExecution.lean)、[最优反馈](integration/Downstream/IntegralDemo/RACBFFeedback.lean)、[冻结最优解](integration/Downstream/IntegralDemo/AdaptiveAttainment.lean)、[实际跟踪行](integration/Downstream/IntegralDemo/TrackingConvergence.lean)、[四阶收敛](integration/Downstream/IntegralDemo/FourthTracking.lean)、[目标切换](integration/Downstream/IntegralDemo/PACBFRetarget.lean)、[全时安全解的独立检验](integration/Downstream/IntegralDemo/AdaptiveExistence.lean)、[二阶物理安全投影](integration/Downstream/IntegralDemo/PACBFProcess.lean)、[跨时刻共同输入](integration/Downstream/IntegralDemo/RACBFHold.lean)、[保持裕量的独立检验](integration/Downstream/IntegralDemo/PACBFHold.lean)、[PACBF](integration/Downstream/IntegralDemo/PACBF.lean)、[二阶受限域证书](integration/Downstream/IntegralDemo/PACBFSafeDomain.lean)、[采样激活与递归](integration/Downstream/IntegralDemo/PACBFSampled.lean)、[严格保持和选权](integration/Downstream/IntegralDemo/PACBFStrict.lean)、[采样可行性](integration/Downstream/IntegralDemo/AdaptiveQP.lean)、[双扰动轨迹](integration/Downstream/IntegralDemo/AdaptiveCruise.lean)、[RACBF](integration/Downstream/IntegralDemo/RACBF.lean)、[时域最优实例](integration/Downstream/IntegralDemo/RelaxationQP.lean)、[一阶轨迹和混合执行](integration/Downstream/IntegralDemo/AdaptiveComparison.lean)与[二阶车辆间距](integration/Downstream/IntegralDemo/RelaxationGap.lean)。`v0.5.0` 的 [36 个下游模块](docs/Release.md#v0-5-0)也已按正式标签独立构建并重放。使用 Git 依赖时，请按[下游示例配置](docs/LibraryUsage.md#downstream-examples)同时固定主库和示例的版本。`v0.4.0` 包含其中 16 个模块，`v0.3.0` 包含其中 5 个。
+这里验证本地路径依赖，开发版共 60 个下游模块，含[相等投影](integration/Downstream/IntegralDemo/AdaptiveProjection.lean)、[后继可行性](integration/Downstream/IntegralDemo/RACBFExit.lean)、[冻结门槛](integration/Downstream/IntegralDemo/RACBFThreshold.lean)、[高阶边界](integration/Downstream/IntegralDemo/AdaptiveBoundary.lean)、[真实分支](integration/Downstream/IntegralDemo/PACBFExecution.lean)、[最优反馈](integration/Downstream/IntegralDemo/RACBFFeedback.lean)、[冻结最优解](integration/Downstream/IntegralDemo/AdaptiveAttainment.lean)、[实际跟踪行](integration/Downstream/IntegralDemo/TrackingConvergence.lean)、[四阶收敛](integration/Downstream/IntegralDemo/FourthTracking.lean)、[目标切换](integration/Downstream/IntegralDemo/PACBFRetarget.lean)、[全时安全解的独立检验](integration/Downstream/IntegralDemo/AdaptiveExistence.lean)、[二阶物理安全投影](integration/Downstream/IntegralDemo/PACBFProcess.lean)、[跨时刻共同输入](integration/Downstream/IntegralDemo/RACBFHold.lean)、[保持裕量的独立检验](integration/Downstream/IntegralDemo/PACBFHold.lean)、[PACBF](integration/Downstream/IntegralDemo/PACBF.lean)、[二阶受限域证书](integration/Downstream/IntegralDemo/PACBFSafeDomain.lean)、[采样激活与递归](integration/Downstream/IntegralDemo/PACBFSampled.lean)、[严格保持和选权](integration/Downstream/IntegralDemo/PACBFStrict.lean)、[采样可行性](integration/Downstream/IntegralDemo/AdaptiveQP.lean)、[双扰动轨迹](integration/Downstream/IntegralDemo/AdaptiveCruise.lean)、[RACBF](integration/Downstream/IntegralDemo/RACBF.lean)、[时域最优实例](integration/Downstream/IntegralDemo/RelaxationQP.lean)、[一阶轨迹和混合执行](integration/Downstream/IntegralDemo/AdaptiveComparison.lean)与[二阶车辆间距](integration/Downstream/IntegralDemo/RelaxationGap.lean)。`v0.5.0` 的 [36 个下游模块](docs/Release.md#v0-5-0)也已按正式标签独立构建并重放。使用 Git 依赖时，请按[下游示例配置](docs/LibraryUsage.md#downstream-examples)同时固定主库和示例的版本。`v0.4.0` 包含其中 16 个模块，`v0.3.0` 包含其中 5 个。
 
 ### 示例和回归测试
 
@@ -740,7 +746,7 @@ $$
 \delta_r^*(u)=\max\{0,L_fV(x)+L_gV(x)u+\epsilon V(x)\}.
 $$
 
-当输入盒紧、问题可行且控制代价关于输入连续时，[最优决策存在](docs/TheoremIndex.md#qp-009)。若输入属于实内积空间，控制代价为 $\lVert u\rVert^2$ 且 $p_t>0$，则[最优决策唯一](docs/TheoremIndex.md#qp-010)。[调用示例](docs/LibraryUsage.md#pointwise)展示如何从定义 2.3 的证书推导这些结论。[反例十二](docs/Assumptions.md#pointwise)说明仅要求严格递增仍可能没有最小点。上述结论只针对当前状态。
+当输入盒紧、问题可行且控制代价关于输入连续时，[最优决策存在](docs/TheoremIndex.md#qp-009)。若输入属于实内积空间，控制代价为 $\lVert u\rVert^2$ 且 $p_t>0$，则[最优决策唯一](docs/TheoremIndex.md#qp-010)。[调用示例](docs/LibraryUsage.md#pointwise)展示如何从定义 2.3 的证书推导这些结论。[反例十二](docs/Assumptions.md#case-12)说明仅要求严格递增仍可能没有最小点。上述结论只针对当前状态。
 
 ## 第 2.5 节 · 可行反馈的安全性与松弛 CLF 估计
 

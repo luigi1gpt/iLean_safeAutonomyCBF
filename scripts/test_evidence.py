@@ -8,7 +8,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from check_evidence import CHAPTERS, HISTORY, INDEX, check_coverage, expected_chapters
+from check_evidence import (CASES, CHAPTERS, HISTORY, INDEX, anchors, check_coverage,
+                            check_links, expected_chapters, prose)
 from check_lean_source import check_line, lean_lines
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -29,6 +30,102 @@ def drop_links(uid, chapter, section):
         return text.replace(f"[{uid}](TheoremIndex.md#{uid.lower()})", uid, 1)
 
     return {"TheoremIndex.md": drop_source, coverage: drop_backlink}
+
+
+class CaseLinkTests(unittest.TestCase):
+    """Numbered links are resolved against the register, not the URL spelling."""
+
+    records = """<a id="legacy"></a>
+**反例一** 说明
+<a id="old"></a>
+
+### 例 3.3、3.4 与反例四十一 · 说明
+<a id="limit"></a>
+## 反例 118 的限制版本 · 说明
+<a id="first"></a>
+## 反例 118 · 说明
+<a id="pacbf-118"></a>
+## 反例 119 · 说明
+<a id="end"></a>
+### 反例 120 · 说明
+<a id="general"></a>
+#### 高阶初值正例与反例 42 对照
+"""
+
+    def diagnostics(self, text, *, records=None):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory).resolve()
+            (root / CASES.parent).mkdir()
+            (root / CASES).write_text(records or self.records, encoding="utf-8")
+            (root / "README.md").write_text(text, encoding="utf-8")
+            pages = {p: list(prose(root / p)) for p in (CASES, Path("README.md"))}
+            errors = []
+            targets = {p: anchors(p, rows, errors) for p, rows in pages.items()}
+            check_links(root, pages, targets, errors)
+            return errors
+
+    def test_wrong_existing_anchor(self):
+        errors = self.diagnostics("Heading\n[反例 118](docs/Assumptions.md#pacbf-118)")
+        self.assertEqual(len(errors), 1)
+        for part in ("README.md:2:", "#pacbf-118", "counterexample 118", "counterexample 119"):
+            self.assertIn(part, errors[0])
+
+    def test_missing_anchor(self):
+        errors = self.diagnostics("[反例 118](docs/Assumptions.md#missing)")
+        self.assertEqual(len(errors), 1)
+        self.assertIn("missing Markdown anchor", errors[0])
+
+    def test_correct_and_legacy(self):
+        self.assertEqual(self.diagnostics(
+            "[反例一](docs/Assumptions.md#legacy) [反例四十一](docs/Assumptions.md#old)\n"
+            "[反例 118](docs/Assumptions.md#first) [反例 118 的限制版本](docs/Assumptions.md#limit)\n"
+            "[非零平移负例 119](docs/Assumptions.md#pacbf-118)"), [])
+
+    def test_same_page_navigation(self):
+        errors = self.diagnostics("", records=self.records + "[118 辅助罚权](#pacbf-118) [119](#first)")
+        self.assertEqual(len(errors), 2)
+        for error in errors:
+            self.assertIn(f"{CASES}:", error)
+        self.assertIn("counterexample 119", errors[0])
+        self.assertIn("counterexample 118", errors[1])
+
+    def test_range_and_list(self):
+        self.assertEqual(self.diagnostics(
+            "[反例 118–120](docs/Assumptions.md#first)\n"
+            "[反例 118、119 与反例 120](docs/Assumptions.md#first)\n"
+            "[反例一百一十八至一百二十](docs/Assumptions.md#first)"), [])
+        errors = self.diagnostics(
+            "[反例 118–120](docs/Assumptions.md#end)\n"
+            "[反例 118–121](docs/Assumptions.md#first)\n"
+            "[反例 120、负例 121](docs/Assumptions.md#end)\n"
+            "[反例 119–118](docs/Assumptions.md#pacbf-118)")
+        self.assertEqual(len(errors), 4)
+        self.assertIn("target has counterexample 120", errors[0])
+        self.assertIn("range 118–121", errors[1])
+        self.assertIn("unknown counterexample 121", errors[2])
+        self.assertIn("range 119–118", errors[3])
+
+    def test_description_and_unregistered_section(self):
+        errors = self.diagnostics(
+            "[四阶周期解](docs/Assumptions.md#general) [式 (6.13)](docs/Assumptions.md#first)\n"
+            "[数学假设与反例清单](docs/Assumptions.md)\n"
+            "[反例 118](docs/Assumptions.md#general)\n"
+            "[反例 118](docs/Assumptions.md)")
+        self.assertEqual(len(errors), 2)
+        self.assertTrue(all("no registered counterexample" in e for e in errors))
+
+    def test_bad_registrations(self):
+        errors = self.diagnostics("", records=self.records +
+                                  "## 反例 118 · 重复\n<a id=\"other\"></a>\n"
+                                  "## 反例 999 的限制版本 · 无主登记")
+        self.assertEqual(len(errors), 3)
+        self.assertIn("missing preceding explicit anchor", errors[0])
+        self.assertIn("already registered", errors[1])
+        self.assertIn("no primary registration", errors[2])
+
+    def test_hidden_links_ignored(self):
+        bad = "[反例 119](docs/Assumptions.md#first)"
+        self.assertEqual(self.diagnostics(f"<!-- {bad} -->\n```markdown\n{bad}\n```"), [])
 
 
 class EvidenceTests(unittest.TestCase):
@@ -77,6 +174,20 @@ class EvidenceTests(unittest.TestCase):
             self.assertEqual(restored, baseline)
         if "-v" in sys.argv:
             print(f"Detected and restored {', '.join(changes)}:\n" + "\n".join(output.splitlines()[:-1]))
+        return output
+
+    def test_counterexample_links_in_coverage(self):
+        doc = "Chapter6Coverage.md"
+        link = "[反例 118](Assumptions.md#pacbf-118)"
+        rows = prose(self.root / "docs" / doc)
+        lines = [i for i, row in rows for _ in range(row.count(link))]
+        self.assertTrue(lines)
+        wrong = link.replace("#pacbf-118", "#pacbf-119")
+        detail = "displays counterexample 118, target has counterexample 119"
+        output = self.fault({doc: lambda text: text.replace(link, wrong)}, detail)
+        self.assertEqual(output.count(detail), len(lines))
+        for line in lines:
+            self.assertIn(f"{doc}:{line}: Assumptions.md#pacbf-119", output)
 
     def test_source_backlink_and_double_deletion(self):
         baseline = self.check(0)

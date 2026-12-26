@@ -57,7 +57,7 @@
 | (2.18) | 14 / 31 | 核心 · A | [`OCP.Feasible`](../ILeanSafeAutonomyCBF/OptimalControl/Problem.lean#L61) 对整个 $[0,T]$ 要求安全，含两个端点。原问题可行必有安全初值，见 [OCP-002](TheoremIndex.md#ocp-002)。[有限分段版本](TheoremIndex.md#ocp-015)复用 SD-010 将安全性传到终点。 |
 | (2.19) | 14 / 31 | 核心 · C | [`InputBox`](../ILeanSafeAutonomyCBF/Constraints/InputBox.lean#L15) 用连续线性泛函表示分量界。[`euclidean`](../ILeanSafeAutonomyCBF/Constraints/InputBox.lean#L46) 恢复有限维欧氏输入盒，[CON-015](TheoremIndex.md#con-015) 给出紧性。一般坐标未必分离点。 |
 | (2.20) | 15 / 32 | 核心 · B | [`OCP.CBFData`](../ILeanSafeAutonomyCBF/OptimalControl/CBF.lean#L26) 给出 K 类见证与正定目标二次型。代价用松弛平方积分替换终端罚项，同一输入满足硬 CBF 行和软 CLF 行。完整 CBF、硬 CLF 证书另验。[反例十五](../Tests/Counterexamples/OptimalRelaxation.lean#L360)给出含松弛罚项的严格代价差。[OCP-006](TheoremIndex.md#ocp-006) 只消去自由松弛。分段接口分别检查[活动段两行](TheoremIndex.md#ocp-020)、[代价可积性](TheoremIndex.md#ocp-024)和[加和](TheoremIndex.md#ocp-025)。 |
-| (2.21) | 16 / 33 | 核心 · C | [`pointwise`](../ILeanSafeAutonomyCBF/Synthesis/CBFQP.lean#L27) 实例化 [`PointProblem`](../ILeanSafeAutonomyCBF/Optimization/QuadraticProgram.lean#L40)。[QP-006](TheoremIndex.md#qp-006) 证明可行域凸。[QP-007](TheoremIndex.md#qp-007) 的二次规划表示还需有限维、有限坐标及二次目标。最小点存在、唯一及反馈正则性分别核对。[反例十五](../Tests/Counterexamples/OptimalRelaxation.lean#L366)否定逐点唯一最优必然推出任一有限时域问题的全程最优。[反例三十](Assumptions.md#jumping-feedback)在每个状态满足 QP-010，但不满足 FB-002 的控制律正则性前提。 |
+| (2.21) | 16 / 33 | 核心 · C | [`pointwise`](../ILeanSafeAutonomyCBF/Synthesis/CBFQP.lean#L27) 实例化 [`PointProblem`](../ILeanSafeAutonomyCBF/Optimization/QuadraticProgram.lean#L40)。[QP-006](TheoremIndex.md#qp-006) 证明可行域凸。[QP-007](TheoremIndex.md#qp-007) 的二次规划表示还需有限维、有限坐标及二次目标。最小点存在、唯一及反馈正则性分别核对。[反例十五](../Tests/Counterexamples/OptimalRelaxation.lean#L366)否定逐点唯一最优必然推出任一有限时域问题的全程最优。[反例三十](Assumptions.md#case-30)在每个状态满足 QP-010，但不满足 FB-002 的控制律正则性前提。 |
 
 <a id="theorems"></a>
 
@@ -96,12 +96,12 @@ D 类用于下列**具体推断**。表中编号来自[项目反例清单](Assum
 
 | 被排除的推断 | 项目证据 | 可用的结论 |
 | --- | --- | --- |
-| 仅在某条轨迹尚安全时检查即可保安全，或只要 CLF 下确界合格就能对任意输入保证下降 | [反例一](Assumptions.md#thm21)、[反例二](Assumptions.md#thm22) | 按定理 2.1、2.2 的不同量词检查实际输入。 |
-| 只在交集上检查两行就能保持交集，或松弛可行就有硬下降证书 | [反例三](Assumptions.md#intersection)、[反例四](Assumptions.md#relaxation) | [INV-002](TheoremIndex.md#inv-002) 要求同一闭环分别保持两个集合。松弛与硬下降分开验证。 |
-| 各行分别可行即有共同输入，或原问题与式 (2.20) 的可行性无条件等价 | [反例五](Assumptions.md#joint)、[反例六至九](Assumptions.md#ocp) | 分开核对初值、负侧延拓、全程行和解能否延拓。反例七具备 CBF 证书，但缺少前向完备性。 |
-| 松弛可修复硬行冲突，或严格递增的代价足以确保唯一最小点 | [反例十至十二](Assumptions.md#pointwise) | [QP-009](TheoremIndex.md#qp-009) 需可行、紧输入盒和连续控制代价。[QP-010](TheoremIndex.md#qp-010) 在实内积空间平方代价、正罚权等条件下给出唯一性。 |
-| 有界松弛或逐点唯一最优足以推出渐近跟踪 | [反例十三至十五](Assumptions.md#feedback) | [FB-002](TheoremIndex.md#fb-002) 的安全结论另需 CBF 证书与局部 Lipschitz 反馈。给定安全初值和全局解，[FB-006](TheoremIndex.md#fb-006) 在二次下界和松弛上界下给误差上极限，[FB-007](TheoremIndex.md#fb-007) 在有限维且沿解松弛趋零时给渐近跟踪。有限区间估计须有 $a\le t$，见 [P2-04](Chapter2Remediation.md#p2-04)。 |
-| 全局解安全就覆盖所有有限解，检查每个样本就有段内安全，或严格递增时刻列必覆盖半轴 | [反例十六至十九](Assumptions.md#sampled) | 需要分别检查延拓、整段证据和时间覆盖。[SD-010](TheoremIndex.md#sd-010) 只需有限前缀证据，SD-019、020 则对所有段量化。 |
+| 仅在某条轨迹尚安全时检查即可保安全，或只要 CLF 下确界合格就能对任意输入保证下降 | [反例一](Assumptions.md#case-1)、[反例二](Assumptions.md#case-2) | 按定理 2.1、2.2 的不同量词检查实际输入。 |
+| 只在交集上检查两行就能保持交集，或松弛可行就有硬下降证书 | [反例三](Assumptions.md#case-3)、[反例四](Assumptions.md#case-4) | [INV-002](TheoremIndex.md#inv-002) 要求同一闭环分别保持两个集合。松弛与硬下降分开验证。 |
+| 各行分别可行即有共同输入，或原问题与式 (2.20) 的可行性无条件等价 | [反例五](Assumptions.md#case-5)、[反例六至九](Assumptions.md#case-6) | 分开核对初值、负侧延拓、全程行和解能否延拓。反例七具备 CBF 证书，但缺少前向完备性。 |
+| 松弛可修复硬行冲突，或严格递增的代价足以确保唯一最小点 | [反例十至十二](Assumptions.md#case-10) | [QP-009](TheoremIndex.md#qp-009) 需可行、紧输入盒和连续控制代价。[QP-010](TheoremIndex.md#qp-010) 在实内积空间平方代价、正罚权等条件下给出唯一性。 |
+| 有界松弛或逐点唯一最优足以推出渐近跟踪 | [反例十三至十五](Assumptions.md#case-13) | [FB-002](TheoremIndex.md#fb-002) 的安全结论另需 CBF 证书与局部 Lipschitz 反馈。给定安全初值和全局解，[FB-006](TheoremIndex.md#fb-006) 在二次下界和松弛上界下给误差上极限，[FB-007](TheoremIndex.md#fb-007) 在有限维且沿解松弛趋零时给渐近跟踪。有限区间估计须有 $a\le t$，见 [P2-04](Chapter2Remediation.md#p2-04)。 |
+| 全局解安全就覆盖所有有限解，检查每个样本就有段内安全，或严格递增时刻列必覆盖半轴 | [反例十六至十九](Assumptions.md#case-16) | 需要分别检查延拓、整段证据和时间覆盖。[SD-010](TheoremIndex.md#sd-010) 只需有限前缀证据，SD-019、020 则对所有段量化。 |
 | 任意光滑表示的边界导数非负都足以保安全，或从零时刻安全即可推出时变场在所有时刻的边界条件 | [退化表示](../Tests/Counterexamples/DegenerateBoundary.lean#L48)、[时变重启](../Tests/Counterexamples/InitialTime.lean#L70) | 充分性检查正则性。必要性检查相应时刻、相应初值的解是否存在，见[反例十六的补充](../Tests/Interval.lean#L93)。 |
 | 合规输入保持 $C$ 即可保证 $X$，或 $C\subseteq X$ 且 $C$ 不变就能推出 $X$ 不变 | [反例二十二](../Tests/Counterexamples/StateDomain.lean#L45)、[反例二十三](../Tests/StateDomain.lean#L70) | 额外核对集合关系和初值。即使存在不变子集，仍须分别分析从 $X\setminus C$ 出发的状态。 |
 | 分段满足两行与输入盒、全程安全连续且代价可积，就能把同一轨迹用作经典解 | [反例二十四](../Tests/Counterexamples/Piecewise.lean#L171) | 逐个检查[内部切换速度](TheoremIndex.md#ocp-018)。另一条轨迹仍可能使两种经典问题可行。 |
@@ -112,4 +112,4 @@ D 类用于下列**具体推断**。表中编号来自[项目反例清单](Assum
 | 闭输入集上，定义 2.4 的下确界条件保证每个状态都有硬 CLF 输入 | [反例二十九](../Tests/Counterexamples/Unattained.lean#L119) | 负状态的所有行值都严格为正。紧集取值见 [CLF-005](TheoremIndex.md#clf-005)，两行联合可行性另证。 |
 | 紧输入盒、严格凸代价和逐点唯一最优性足以保证最优反馈连续 | [反例三十](../Tests/Counterexamples/JumpingFeedback.lean#L255) | 每个可行反馈都在安全集内跳变。[FB-001](TheoremIndex.md#fb-001) 只给可行性。[FB-002](TheoremIndex.md#fb-002) 另需局部 Lipschitz 条件。此例的[实际闭环仍安全](../Tests/Counterexamples/JumpingFeedback.lean#L271)。 |
 
-**证据边界**　[单积分器精确周期界](../Examples/SampledIntegrator.lean#L180)已迁入可导入示例。它只适用于无输入限幅、单位负反馈增益的周期采样模型，见[量词与限制](Assumptions.md#sampled-integrator)。报告基线有 19 个编号反例。第 21 页临时检验中的退化边界例已转为反例二十。项目另增时变重启反例二十一。第 9 页的状态域推导已转为反例二十二，另增检验初值范围的反例二十三。第 14 页折点推导与不可微性检验已纳入反例二十四。第 13 页反向时间例已纳入反例二十五。第 8 页关于集合吸引和进入时刻的两段手算已转为反例二十六、二十七。第 9 页的闭非紧输入集、系统代入与两条证书已纳入反例二十八、二十九。第 12 页的跳变例已通过控制仿射系统和完整的式 (2.21) 接口验证，见反例三十。第 13 页的积分手算已在[反例十五](Assumptions.md#horizon-cost)中机证。其余未入库的临时检验不计入覆盖。以后新增对应证明时，依[整改更新规则](Chapter2Remediation.md#update)补上正式声明、前提与可复现证据，同时保留原始报告。
+**证据边界**　[单积分器精确周期界](../Examples/SampledIntegrator.lean#L180)已迁入可导入示例。它只适用于无输入限幅、单位负反馈增益的周期采样模型，见[量词与限制](Assumptions.md#sampled-integrator)。报告基线有 19 个编号反例。第 21 页临时检验中的退化边界例已转为反例二十。项目另增时变重启反例二十一。第 9 页的状态域推导已转为反例二十二，另增检验初值范围的反例二十三。第 14 页折点推导与不可微性检验已纳入反例二十四。第 13 页反向时间例已纳入反例二十五。第 8 页关于集合吸引和进入时刻的两段手算已转为反例二十六、二十七。第 9 页的闭非紧输入集、系统代入与两条证书已纳入反例二十八、二十九。第 12 页的跳变例已通过控制仿射系统和完整的式 (2.21) 接口验证，见反例三十。第 13 页的积分手算已在[反例十五](Assumptions.md#case-15)中机证。其余未入库的临时检验不计入覆盖。以后新增对应证明时，依[整改更新规则](Chapter2Remediation.md#update)补上正式声明、前提与可复现证据，同时保留原始报告。

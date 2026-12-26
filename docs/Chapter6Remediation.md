@@ -1,16 +1,18 @@
 # 第 6 章只读审查整改台账
 
-[审查报告](第6章_自适应控制障碍函数理论库只读审查报告_92558e0.pdf) · [逐式核查](Chapter6Coverage.md) · [路线 10](BookMap.md#step-10) · [P1-01 验收](#p1-01) · [P1-02 验收](#p1-02) · [P1-03 验收](#p1-03) · [P1-04 验收](#p1-04) · [四项联合验收](#p1-checkpoint) · [P2-01 验收](#p2-01) · [P2-02 验收](#p2-02) · [P2-03 验收](#p2-03) · [三项联合验收](#p2-checkpoint) · [P2-04 验收](#p2-04) · [P2-05 验收](#p2-05) · [P2-06 验收](#p2-06) · [P2-04 至 P2-06 联合验收](#p2-feedback-checkpoint) · [P2-07 验收](#p2-07) · [P2-08 验收](#p2-08) · [P2-09 验收](#p2-09) · [P2-10 验收](#p2-10) · [P2-07 至 P2-10 联合验收](#p2-exit-checkpoint)
+[审查报告](第6章_自适应控制障碍函数理论库只读审查报告_92558e0.pdf) · [逐式核查](Chapter6Coverage.md) · [路线 10](BookMap.md#step-10) · [P1-01 验收](#p1-01) · [P1-02 验收](#p1-02) · [P1-03 验收](#p1-03) · [P1-04 验收](#p1-04) · [四项联合验收](#p1-checkpoint) · [P2-01 验收](#p2-01) · [P2-02 验收](#p2-02) · [P2-03 验收](#p2-03) · [三项联合验收](#p2-checkpoint) · [P2-04 验收](#p2-04) · [P2-05 验收](#p2-05) · [P2-06 验收](#p2-06) · [P2-04 至 P2-06 联合验收](#p2-feedback-checkpoint) · [P2-07 验收](#p2-07) · [P2-08 验收](#p2-08) · [P2-09 验收](#p2-09) · [P2-10 验收](#p2-10) · [P2-07 至 P2-10 联合验收](#p2-exit-checkpoint) · [P3-01 验收](#p3-01) · [P3-02 验收](#p3-02) · [P3-03 验收](#p3-03) · [三项联合验收](#p3-checkpoint)
 
 **基线与范围**　稳定版为 [v0.5.0](Release.md#v0-5-0)。报告审查 [92558e0](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/92558e0fd4f3ea4f9e3cb9186964fb4f3c573caa)，[PR #61](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/pull/61) 仅增加该 PDF。[分支验证](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/51808364664)、[合并请求验证](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/51808412531)和[主分支验证](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/51810973011)均通过。整改从主分支检查点 [9e1fa50](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/9e1fa503ff2dff692b8a5bf6f766ee597d7d0dfc) 开始。这三次运行只覆盖审查检查点，后续代码按下方记录单独验收。四项 P1 经 [PR #62](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/pull/62) 合入 [`122cc85`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/122cc8524490ce8d2ea554de1116de95c564d3fb)，[工作分支](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/51884929583)、[合并请求](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/51884954300)及[主分支](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/51887798062)验证均通过。P2-01 至 P2-03 在该基线上联合验收。三项经 [PR #63](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/pull/63) 合入 [`980ebdf`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/980ebdff0214d390507e7003d2448190441834d8)。[主分支验证](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/51908250272)通过。P2-04 至 P2-06 在该检查点上[联合验收](#p2-feedback-checkpoint)。三项经 [PR #64](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/pull/64) 合入 [`ecceb6d`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/ecceb6d227cba213d7d9150bacc261e2b418794e)，[工作分支](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/51930152173)、[合并请求](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/51930156558)及[主分支](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/51932690772)均已通过。P2-07 至 P2-10 以该提交为基线，见[四项联合验收](#p2-exit-checkpoint)。
+
+P2-07 至 P2-10 经 [PR #65](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/pull/65) 合入 [`112e99c`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/112e99cdd0ceed4f7d0ead8b06b0e9230324f62b)。[工作分支](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/51957224630)、[合并请求](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/51957267548)和[主分支](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/51960153638)均验证通过。三项 P3 均以该检查点为基线，见[联合验收](#p3-checkpoint)。
 
 | 等级 | 完成 / 总数 | 内容 |
 | --- | --- | --- |
 | P0 | 0 / 0 | 初审未发现阻断性问题。 |
 | P1 | 4 / 4 | 检验域、采样激活及两类自适应控制的保持检验均已完成。 |
 | P2 | 10 / 10 | 已完成物理安全投影、全时安全解存在性、持续饱和下的目标调整、内部跟踪收敛、冻结最优解存在性、最优反馈正则性、实际执行与辅助指令一致性、高阶边界上的输入投影比较、双链全域冻结可行性门槛、后继不可行与可延续子域。 |
-| P3 | 0 / 3 | 涉及图例、公式与引用、反例链接检查。 |
-| **合计** | **14 / 17** | 与本章八项形式化进度分别统计。 |
+| P3 | 3 / 3 | 完成图例与参数核查、公式显示与调用条件修正、反例编号与链接一致性检查。 |
+| **合计** | **17 / 17** | 与本章八项形式化进度分别统计。 |
 
 <a id="p1-01"></a>
 
@@ -418,3 +420,99 @@
 - 下游直接引用本地库。对四份下游文件的 42 条定理逐一执行 `#print axioms`，只出现 `propext`、`Classical.choice` 和 `Quot.sound`。使用指南中的两段重求解判据示例已通过 Lean。
 - 内核重放逐项匹配 717 个不同模块。主库及总入口 199 个、示例 138 个、测试 321 个、独立下游 59 个。首次示例重放与全库构建重叠，读取 `Examples.DirectChannels.olean` 时文件暂缺。全库构建结束后整批示例复验通过，未改动原示例。
 - 文档核验覆盖 19 份文档、15,207 个本地链接、5,596 处 Lean 行引用，以及 198 个专题模块、305 条直接依赖和 104 个总入口导入。9 组文档故障测试、13 组离线发布检查测试及路线核对均通过。
+
+<a id="p3-01"></a>
+
+## P3-01 · 道路图例、物理量和实验参数
+
+**范围**　[初审第 25 页](第6章_自适应控制障碍函数理论库只读审查报告_92558e0.pdf#page=25)，原书第 6.2.3、6.3.3 节。图面信息由人工对照原书，Lean 检验转录参数的数学后果。项目没有这些图的逐点原始数据，未拟合或重绘仿真轨迹。
+
+| 步骤 | 结论及证据 |
+| --- | --- |
+| 1. 基线 | `112e99c`，稳定版 `v0.5.0`，Lean 与 Mathlib 均为 `v4.37.0-rc2`。原书 `1234978-3-031-27576-0.pdf` 的 SHA-256 为 `b5b5718851a9ac3a8cbca06fe3b0a527efd7bd8bb53b719ef27ecaf5a5fc6f90`，与初审第 28 页一致。 |
+| 2. 道路编号 | [图 6.2、6.3](Chapter6Coverage.md#pacbf-figures)位于书页 85（PDF 第 101 页）。两图 road 2 均为 $0.35$。图 6.8 从 $0.35$ 开始编号，road 2 为 $0.30$。打滑曲线单列。[编号测试](../Tests/AdaptiveACCFigures.lean#L33)核对两套转录。 |
+| 3. 物理量 | 图 6.2 横轴是 $b$，图 6.3 横轴是时间。控制纵轴为 $u/M$。在图 6.2 的 road 2 上，[物理下界](../Tests/AdaptiveACCFigures.lean#L41)为 $-5665.275$ N，单位质量控制力 $-3.4335$ m/s²，初速 20 m/s 时还要扣除阻力项 $667/5500$ m/s²。 |
+| 4. 图 6.8 | 书页 91–92（PDF 第 107–108 页）。正文 $(3,0)$ 与中图约 3、4、6 的多组起点分别记录。[名义试算](../Tests/AdaptiveACCFigures.lean#L84)覆盖四个固定路面及 $r\in[3,6]$。 |
+| 5. 图 6.9、6.10 | 两图均在书页 93（PDF 第 109 页），讨论续至书页 94。[参数表](Chapter6Coverage.md#racbf-figures)列清两种方法的目标与原书扰动。区分随机样本、库内半幅反馈和全幅备用反馈。图中激活次序与 MATLAB 耗时均只作原书实验记录。 |
+| 6. Lean 回归 | [五路面 PACBF 反馈](../Tests/AdaptiveACCFigures.lean#L54)验证半幅预算下各 300 步。核对[初态和权重](../Tests/AdaptiveACCFigures.lean#L69)、[修正增益下的初值门槛](../Tests/AdaptiveACCFigures.lean#L102)及[程序调用](../Tests/AdaptiveACCFigures.lean#L112)。$H(0)=0.33$ 保留。 |
+| 7. 同步文档 | 更新逐式核查、[反例 128](Assumptions.md#racbf-128)与[反例 132](Assumptions.md#racbf-132)的参数边界、[路线](BookMap.md#step-10)、[项目入口](../README.md)、[变更记录](../CHANGELOG.md)及本台账。 |
+| 8. 本地验收 | 只新增一份测试模块和 7 条测试定理。原有 Lean 文件、1,156 条公开定理与引理、144 个反例编号及版本保持不变。 |
+
+**验收边界**　没有将图 6.8 中的近似高度指定为某一路面的精确初值。全幅扰动下 $r(0)\le23/4$ 仅刻画给定车辆初态、$q(0)=0$ 与修正增益 $0.12$ 时的一级条件。四路面 300 步回归调用的是第二组权重下的指定反馈，未证明原图控制序列最优或逐点一致。
+
+**本地验证记录**
+
+- 主库、`Checks`、`lake --no-cache test` 和独立下游构建通过。公理审计覆盖 659 个模块、15,760 项声明（含自动生成项）。另对新增的 7 条测试定理逐条执行 `#print axioms`，仅出现 `propext`、`Classical.choice` 和 `Quot.sound`。
+- Lean 内核重放与源码逐项匹配，共 718 个不同模块，含主库及总入口 199 个、示例 138 个、测试 322 个、独立下游 59 个。1,156 条公开定理与引理的索引、总入口可见性和编号历史均通过检查。
+- 独立复算五种固定路面的制动力下界及其单位质量值，10 个数值均与表格一致。反例 1–144 各登记一次。
+- 文档核验覆盖 19 份文档、15,264 个本地链接和 5,618 处 Lean 行引用。9 组文档故障测试、13 组离线发布检查测试及路线核对均通过。本次成果保留在本地，待三项 P3 完成后统一同步。
+
+<a id="p3-02"></a>
+
+## P3-02 · 公式显示与 ADA-004 的证书要求
+
+**范围**　[初审第 25 页](第6章_自适应控制障碍函数理论库只读审查报告_92558e0.pdf#page=25)按 `92558e0` 定位。以下采用章节锚点，便于复查经过前序整改后移位的公式。主库证明、反例 127 的原始文件和编号均保持不变。
+
+| 步骤 | 结论及证据 |
+| --- | --- |
+| 1. 基线 | `112e99c`。保留 P3-01 的六份文档变更及[参数测试](../Tests/AdaptiveACCFigures.lean)。项目仍为 `v0.5.0`，Lean 及 Mathlib 均为 `v4.37.0-rc2`。 |
+| 2. 归一化目标 | 补齐[第 6.2.3 节目标](Chapter6Coverage.md#acc-force)分母的右花括号。对照[冻结代价](../Examples/PACBFACC.lean#L34)，五项共用 $u_{\rm lim}=(c_a g)^2$，保留线性项 $2\eta\nu$。 |
+| 3. 公式显示 | [物理输入投影](Chapter6Coverage.md#projection632)、[决策维数](Chapter6Coverage.md#dimension632)、[一阶混合约束](Chapter6Coverage.md#hybrid632)改用独立双美元符号块。去掉投影式行末多余的反斜杠，保留上界前提 $M\ge0$。 |
+| 4. 定理签名 | 按[七项前提](Chapter6Coverage.md#projection632)核对 [ADA-004](TheoremIndex.md#ada-004)。PACBF 侧用正斜率和联合硬域非空，RACBF 侧需要证书、时间条件和自由辅助输入。物理系统与整套时变输入界分别相等。 |
+| 5. 原始调用 | [证书与初值](../Tests/Counterexamples/AdaptiveComparison.lean#L74)以合取打包。[原调用](../Tests/Counterexamples/AdaptiveComparison.lean#L179)两次投影 `certificates.2.1`，取出的都是 RACBF 证书。[反例本体](../Tests/Counterexamples/AdaptiveComparison.lean#L164)另由区间证明得到。 |
+| 6. Lean 验证 | [四条测试定理](../Tests/AdaptiveComparisonPremises.lean#L30)算得 $H(-3)=-1$，对任意 $g(2)>0$ 证明本例真包含，并分别代入恒等增益和常数增益。另在[独立下游](../integration/Downstream/IntegralDemo/AdaptiveProjection.lean#L31)证明 $t\ge0,\ x>0$ 时两个投影都等于 $[1,2]$。 |
+| 7. 文档 | 同步逐式说明、[定理索引](TheoremIndex.md#ada-004)、[反例登记](Assumptions.md#adaptive-127)、[调用指南](LibraryUsage.md#ada-004-call)、[架构](Architecture.md)、[路线](BookMap.md#step-10)、[项目入口](../README.md)、[变更记录](../CHANGELOG.md)及本台账。 |
+| 8. 本地验收 | 核对公式渲染、Lean 构建、公理依赖、公开接口、内核重放和文档证据。保留本地成果，三项 P3 完成后统一同步。 |
+
+**适用范围**　常数增益 $g\equiv2$ 在零点不为零，故无法取得定义 6.1 的完整证书。真包含仍然成立，说明该证书并非本例冻结比较的必要条件。此变体用作接口测试，不新增编号反例，也不据此推导闭环安全性。
+
+**本地验证记录**
+
+- 从逐式说明的四个独立公式块读取原始 TeX，在离线 Edge 中用 MathJax 3.2.2 生成 SVG。逐式查看分母、逻辑连接符、对齐及上下标。四式均无解析错误，在 780 像素宽的正文区内无溢出。验证不涉及 GitHub 在线页面。
+- 对 ADA-004、原例的证书与反例结论、新增四条测试定理及下游定理分别执行 `#print axioms`，只出现 `propext`、`Classical.choice` 和 `Quot.sound`。[使用指南](LibraryUsage.md#ada-004-call)中的可运行 Lean 示例通过编译。
+- 主库、`Checks`、`lake --no-cache test` 与本地路径依赖的独立下游构建均通过。公理审计覆盖 660 个模块、15,769 项声明（含自动生成项）。1,156 条公开定理与引理的索引、总入口可见性及编号历史通过检查，反例 1–144 各登记一次。
+- 内核重放覆盖 720 个不同模块，逐一匹配主库及总入口 199 个、示例 138 个、测试 323 个、独立下游 60 个。P3-01 参数测试与开工前的文件逐字节一致。
+- 文档检查覆盖 19 份文档、15,325 个本地链接和 5,638 处 Lean 行引用。9 组文档故障测试、13 组离线发布检查测试、路线核对及 `git diff --check` 均通过。
+
+<a id="p3-03"></a>
+
+## P3-03 · 反例编号与链接目标
+
+[初审第 26 页](第6章_自适应控制障碍函数理论库只读审查报告_92558e0.pdf#page=26)发现，显示反例 118 的文字即使指向反例 119，目标锚点仍然存在。检查器以前会放过这类错误。下表中的错指由测试注入，原始第 6 章文档未发现此项错指。
+
+### 故障复验
+
+在 `112e99c` 加 P3-01、P3-02 的本地副本上，仅改动 `Chapter6Coverage.md` 对应的内存行。每次都从原数据重新生成样本。运行锚点、链接和章节覆盖检查，得到以下报错数。
+
+| 样本 | 注入位置 | 修复前 | 修复后 |
+| --- | --- | ---: | ---: |
+| 原始文档 | 无 | 0 | 0 |
+| 反例 118 改指不存在的 `pacbf-999` | 第 3、82、863 行 | 3 | 3 |
+| 反例 118 改指存在的 `pacbf-119` | 第 3、82、863 行 | **0** | **3** |
+| 定理 `PACBF-001` 只改显示编号为 `PACBF-002` | 第 68 行 | 1 | 1 |
+
+### 编号依据与链接规则
+
+1. [反例清单](Assumptions.md)的主登记标题确定编号，前一条可见行的显式锚点确定位置。补齐 29 个缺失的独立锚点，保留旧专题入口。现有 144 个主登记，另有反例 65 的限制版本共用该编号。检查器不从锚点后缀猜编号。
+2. 在 12 份文档中将 98 处带编号的旧引用定位到具体登记。原先指向 Nagumo 讨论的反例十六改指主登记。反例十五的主登记和全程代价比较分别提供入口。章节中的数学命题和 Lean 声明均不变。
+3. [检查程序](../scripts/check_evidence.py)处理同页及跨页的项目行内链接。明确写出反例号或以数字开头的清单导航要与目标相符。连续区间和并列编号定位首例，并核对全部成员。无编号说明只核对文件与锚点。错误报告列出来源、行号、原链接和两个编号。见[维护规则](TheoremAdmission.md#evidence-checks)。
+4. [回归测试](../scripts/test_evidence.py)保留原有 9 组，新增 8 组小样本和 1 组隔离的项目副本测试。后者自动查找每个原链接，核对诊断数量与行号，并复验恢复后的副本。小样本覆盖真实错指、缺失锚点、中文编号、同页数字导航、成组引用、无编号说明、登记异常和不参与检查的内容。
+
+<a id="p3-checkpoint"></a>
+
+## P3-01 至 P3-03 联合验收
+
+**范围**　`112e99c` 上的三项 P3 合并验收。项目仍为 `v0.5.0`，Lean 与 Mathlib 均为 `v4.37.0-rc2`。本次检查点完成第 6 章初审的 17 项整改，未开展下一章工作。
+
+| 项目 | 验收依据 |
+| --- | --- |
+| [P3-01](#p3-01) | 保留五幅图的[道路与物理量](Chapter6Coverage.md#pacbf-figures)、[初值和增益](Chapter6Coverage.md#racbf-figures)核查及七条参数测试。 |
+| [P3-02](#p3-02) | 保留四个修复后的公式块、[ADA-004](TheoremIndex.md#ada-004) 的证书说明、四条前提测试及[下游等号实例](LibraryUsage.md#ada-004-call)。 |
+| [P3-03](#p3-03) | 复验错指、缺失、正常链接及编号区间。两项 Python 检查均纳入现有 [Lean Action CI](../.github/workflows/lean_action_ci.yml) 的 `build` 任务。 |
+
+**本地联合验证记录**
+
+- `lake --no-cache build`、`Checks`、`lake --no-cache test` 与独立下游构建通过。公理审计覆盖 660 个模块和 15,769 项声明（含自动生成项）。1,156 条公开定理与引理的索引、总入口可见性及编号历史均通过检查。
+- 内核重放与源文件清单逐项匹配，主库及总入口 199 个、示例 138 个、测试 323 个、独立下游 60 个，共 720 个不同模块。P3-01、P3-02 的三个新增 Lean 文件与 P3-03 开工前逐字节一致。
+- 反例 1–144 的主登记完整且无重号。另用内存副本将每条带编号的链接改指下一个主登记，最后一例回绕至首例。926 处单例和 65 处成组引用均检出错指，共 991 处。再逐个编号生成一次错指，144 例全部检出。
+- 文档核对覆盖 19 份文档、15,355 个本地链接和 5,638 处 Lean 行引用。18 组文档测试、13 组离线发布检查、路线核对及 `git diff --check` 全部通过。
