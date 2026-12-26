@@ -1,6 +1,6 @@
 # 数学假设与反例清单
 
-[PACBF](Chapter6Coverage.md) · [118 辅助罚权高阶初值](#pacbf-118) · [零权与切换](Chapter6Coverage.md#weights) · [上确界与实际控制](Chapter6Coverage.md#selection) · [119 有限触零](#pacbf-119) · [120 全时比值无界](#pacbf-120) · [121 主链初值与恢复](#pacbf-121) · [122 激活与后继](#pacbf-122) · [123 目标敏感性](#pacbf-123) · [124 保持制动力越界](#pacbf-124) · [125 RACBF 辅助链初值](#racbf-125) · [126 逐点最优与时域可行](#racbf-126) · [127 罚权预算与投影次序](#adaptive-127) · [128 安全与联合可行](#racbf-128) · [129 固定增益证书的检验域](#pacbf-129) · [130 两种激活与后继失效](#pacbf-130) · [131 最优命令的保持失效](#pacbf-131) · [132 RACBF 辅助硬行失效](#racbf-132)
+[PACBF](Chapter6Coverage.md) · [118 辅助罚权高阶初值](#pacbf-118) · [零权与切换](Chapter6Coverage.md#weights) · [上确界与实际控制](Chapter6Coverage.md#selection) · [119 有限触零](#pacbf-119) · [120 全时比值无界](#pacbf-120) · [121 主链初值与恢复](#pacbf-121) · [122 激活与后继](#pacbf-122) · [123 目标敏感性](#pacbf-123) · [124 保持制动力越界](#pacbf-124) · [125 RACBF 辅助链初值](#racbf-125) · [126 逐点最优与时域可行](#racbf-126) · [127 罚权预算与投影次序](#adaptive-127) · [128 安全与联合可行](#racbf-128) · [129 固定增益证书的检验域](#pacbf-129) · [130 两种激活与后继失效](#pacbf-130) · [131 最优命令的保持失效](#pacbf-131) · [132 RACBF 辅助硬行失效](#racbf-132) · [133 增广过程投影](#pacbf-133) · [134 RACBF 有限时间逃逸](#racbf-134) · [135 持续饱和与后继](#pacbf-135)
 
 [双圆盘机器人](Chapter5Coverage.md#composite) · [97 有限窗口](#horizon-97) · [98 相对阶](#tangent-98) · [99 投影](#projection-99) · [100 局部陷阱](#stationary-100) · [101 学习行](#conservative-101) · [102 选解与记录](#choice-102) · [103 规则障碍与单步误收](#depth-103) · [104 首停与全批失败](#rate-104) · [105 增广最优保持](#hold-105) · [106 首触评分跳跃](#score-106) · [107 零估计与停止优先级](#priority-107) · [108 合法幂次与非光滑层](#power-108) · [114 双盘冲突](#pair-114) · [115 六秒行程损失](#cap-115) · [116 评分与最优回放](#score-116) · [117 准确率与优化表现](#table-117)
 
@@ -3864,6 +3864,8 @@ $$
 
 **精确修正**　对该反馈的整族[显式解](../Tests/Counterexamples/PACBFMainInitial.lean#L74)，全程物理严格正当且仅当 $x_0>0$ 且 $x_0+v_0\ge0$，允许第一递推量初值为零。该判据针对指定反馈。参见[一般增广轨迹的充分条件](Chapter6Coverage.md#joint-strict)。
 
+**第 6.2.2 节的过程检验**　[反例 133](#pacbf-133)在完整的增广优化约束下复用这条轨迹，证明即使三种积分目标均可积，缺失一级初值仍会使原问题的物理安全投影失效。
+
 **第 6.2.3 节的恢复检验**　原书第 87 页（PDF 第 103 页）讨论噪声使 $\psi_1$ 暂时为负之后的恢复。以进入负值后的某一时刻为局部起点，上述实际解给出 $\dot\psi_1=e^{-t}>0$，但[任意有限时刻都有 $\psi_1(t)<0$](../Tests/PACBFRecovery.lean#L36)。进一步只把末权重改成 $p_2=1/2$，同一条轨迹上[实际主行严格为正](../Tests/PACBFRecovery.lean#L54)。尽管 $\dot\psi_1+p_2\psi_1=e^{-t}/2>0$，其[累计加权余量](../Tests/PACBFRecovery.lean#L73)在任何有限时刻仍小于初始亏损 1。
 
 因此，从负值开始严格递增不足以保证有限时间恢复。若 $p_2\ge0$ 且实际主行在整个考察区间上有统一下界 $\varepsilon>0$，在[恢复定理](../ILeanSafeAutonomyCBF/Adaptive/Recovery.lean#L134)的正则性和解时域条件下，从 $a$ 时刻的负值出发，至迟在 $a-\psi_1(a)/\varepsilon$ 触零，随后在该区间内严格为正。参见[恢复的精确积分判据](Chapter6Coverage.md#acc-recovery)。此处检验从负值恢复的推理，未模拟噪声导致首次越界的过程。
@@ -3923,7 +3925,7 @@ $$
 | $1$ | $(0,1)$ | $(0,0)$ | 必须取 $u=1$，$(1,1)$ 最优 |
 | $1/2$ | $(1/4,3/4)$ | $(0,1/4)$ | 最大余量 $-1/2$，无解 |
 
-[两组同初态比较](../Tests/PACBFRemark.lean#L280)表明首个节点的目标改变了后继状态。在同一冻结状态上，硬域不变时仍有[重设目标的可行性等价式](TheoremIndex.md#pacbf-051)。本例只检查两个节点，未证明较大目标从激活开始在无限时域持续满足原备注的饱和要求。
+[两组同初态比较](../Tests/PACBFRemark.lean#L280)表明首个节点的目标改变了后继状态。在同一冻结状态上，硬域不变时仍有[重设目标的可行性等价式](TheoremIndex.md#pacbf-051)。本例只检查两个节点，未证明较大目标从激活开始在无限时域持续满足原备注的饱和要求。该问题另见[反例 135](#pacbf-135)。
 
 <a id="pacbf-124"></a>
 
@@ -4243,6 +4245,119 @@ $$
 B'(0^+)=-79203/343750<0.
 $$
 [只加辅助裕量的检验](../Tests/RACBFHoldReserve.lean#L23)证明，充分小的正时刻主行立即失败。这是反例 132 的补充检验。再预留主行裕量 $0.07$ 后，[双裕量正例](../Tests/RACBFHoldReserve.lean#L45)在所有允许扰动下覆盖首个闭段。另见[备用反馈的有限步保证](Chapter6Coverage.md#joint-hold)。
+
+<a id="pacbf-133"></a>
+
+## 反例 133 · 增广可行过程缺少主链初值时的投影失效
+
+**待检验的推断**　给定式 (6.21)–(6.22) 的增广可行过程，若只要求 $b(x(0))>0$ 和辅助链初值合格，能否省去主链的高阶初值，仍推出原物理过程可行？[汇总定理](../Tests/Counterexamples/PACBFProcess.lean#L189)给出否定答案。
+
+**与反例 121 的关系**　[原例](#pacbf-121)检验严格安全。这里复用[同一条轨迹](../Tests/Counterexamples/PACBFMainInitial.lean#L90)和[同一个反馈](../Tests/Counterexamples/PACBFMainInitial.lean#L24)，将标量辅助输入[写成单通道输入](../Tests/Counterexamples/PACBFProcess.lean#L58)，新增时变输入盒、跟踪行、积分目标及两个完整过程谓词的检验。失败的结论是原问题要求的非负安全，故独立登记。
+
+取 $\dot x=v,\ \dot v=u,\ \dot p=\nu_1$，$b=x$，全部增益取恒等函数。规定 $T=2$、$(x_0,v_0,p_0)=(1,-2,1)$，$u=-x-2v$，$p=r=1$，$\nu_1=0$。于是
+
+$$
+x(t)=(1-t)e^{-t},\qquad v(t)=(t-2)e^{-t},\qquad u(t)=(3-t)e^{-t}.
+$$
+
+| 检验项 | 在 $[0,2]$ 上的证据 |
+| --- | --- |
+| 证书与初值 | [全域证书](../Tests/Counterexamples/PACBFProcess.lean#L71)、[正则性](../Tests/Counterexamples/PACBFProcess.lean#L81)及符号条件成立。$p(0)=1$，$b(0)=1$，但 $\psi_1(0)=-1$。 |
+| 时变输入 | [上下限](../Tests/Counterexamples/PACBFProcess.lean#L95)取 $-3$ 和 $\max(1,3-\max(t,0))$，均为 Lipschitz 函数。本段上 $0\le u(t)\le 3-t$，通过[逐时检验](../Tests/Counterexamples/PACBFProcess.lean#L137)。 |
+| 实际执行 | 辅助行 $\nu_1+p=1$。跟踪误差 $p-2=-1$，$V=(p-2)^2=1$，故 $\dot V+V=1=\delta_1$。实际主行 $u+2v+x=0$。两路实际解与所有行组成[增广可行过程](../Tests/Counterexamples/PACBFProcess.lean#L146)。 |
+| 积分代价 | [目标数据](../Tests/Counterexamples/PACBFProcess.lean#L103)取 $C(s)=s^2$，末权目标为 1，四个系数均为 $1/4$。尺度为 $(9,1,1,1)$，其中 9 是[参考盒](../Tests/Counterexamples/PACBFProcess.lean#L112) $[-3,3]$ 上的能耗上确界。沿该过程三项被积函数为 $u^2$、$u^2+1/4$、$u^2/36+1/4$，[分别可积](../Tests/Counterexamples/PACBFProcess.lean#L168)。 |
+
+**输入集与代价的范围**　全域证书使用系统的静态输入集 $\mathbb R$。有限时变盒是设计另加的约束，须再核对实际的 $u(t)$。能耗尺度的参考集合取整个时域内输入盒的并集 $[-3,3]$。沿例子分别检查三项目标的可积性，没有假定式 (6.21) 和式 (6.22) 的两组系数满足共同正比例标定。
+
+**失效原因**　$\psi_1(t)=v(t)+x(t)=-e^{-t}$。末行取等号只能使这一负值趋近零。$b(1)=0$，此后物理输出转负，特别是 $b(2)=-e^{-2}<0$。因此同一投影满足 `Admissible`，却不满足 `OriginalFeasible`。这只否定删去主链初值后的普遍推论，未排除其他控制在同一初态下满足安全约束。
+
+[正例](LibraryUsage.md#pacbf-process)仅改变初速度，保持系统、增益、输入盒、目标和控制律，得到 $\psi_1(0)=1$。完整条件及证明见[过程投影](Chapter6Coverage.md#pacbf-process)与 [PACBF-105](TheoremIndex.md#pacbf-105)。
+
+<a id="racbf-134"></a>
+
+## 反例 134 · RACBF 双链始终合格，闭环仍在有限时间逃逸
+
+**待检验的推断**　定理 6.4 的反馈若全局 Lipschitz、在所有状态都选取合法输入，且完整双链初值合格，能否仅据此推出从该初值出发存在全时安全解？[反例汇总](../Tests/Counterexamples/RACBFEscape.lean#L100)给出否定答案。这里全时指从 $t=0$ 起覆盖整个 $[0,+\infty)$。
+
+**模型与证书**　取[一阶系统](../Examples/RACBFEscape.lean#L25)
+$$
+\dot x=x^2-x+u,\qquad \dot r=\nu,\qquad
+u\in[-1,1],\quad \nu\in\mathbb R,\qquad k(t,x,r)=(0,-r).
+$$
+物理障碍、松弛输出和两条增益均取恒等映射。[联合安全集](../Examples/RACBFEscape.lean#L52)为 $0\le r\le x$。[反馈](../Examples/RACBFEscape.lean#L41)的 Lipschitz 常数为 1。辅助行 $\dot r+r=0$，[主行](../Examples/RACBFEscape.lean#L102)为 $\dot x-\dot r+x-r=x^2\ge0$。因此[全域执行与证书](../Examples/RACBFEscape.lean#L113)成立，任一安全起点的解在[已有的闭时间段](../Examples/RACBFEscape.lean#L134)上保持安全。联合场局部 Lipschitz，却在安全集上也[超过任意仿射增长上界](../Tests/Counterexamples/RACBFEscape.lean#L34)。
+
+**精确阈值**　记 $D(t)=x_0+(1-x_0)e^t$。在 $D(t)>0$ 的区间内，[显式解](../Examples/RACBFEscapeFlow.lean#L36)为
+$$
+x(t)=\frac{x_0}{D(t)},\qquad r(t)=r_0 e^{-t}.
+$$
+
+| 问题 | Lean 验证的充要条件 |
+| --- | --- |
+| 任意初态的[全时解存在性](../Tests/Counterexamples/RACBFEscape.lean#L56) | $x_0\le1$，对 $r_0$ 没有要求。 |
+| [全时联合安全解存在性](../Tests/Counterexamples/RACBFEscape.lean#L61) | $0\le r_0\le x_0\le1$，含 $x_0=1$。 |
+| $0\le r_0\le x_0$ 且 $x_0>1$ 时，[闭段 $[0,d]$ 上有安全解](../Tests/Counterexamples/RACBFEscape.lean#L76)，$d\ge0$ | $d<\tau$，其中 $\tau=\log(x_0/(x_0-1))$。 |
+
+当 $x_0\le1$ 且 $t\ge0$ 时，$D(t)=1+(1-x_0)(e^t-1)\ge1$，因此[显式解在整个半轴上成立](../Examples/RACBFEscapeFlow.lean#L84)。此步不要求初值安全。若再要求联合安全，则 $t=0$ 给出必要的初值约束，双链不变性保证其充分性。
+
+**为何不能换一条解延拓**　对任意闭段解令 $H(t)=x(t)D(t)-x_0$。有 $H'=xH$、$H(0)=0$。在该段上 $x$ 连续有界，由 Grönwall 估计得[恒等式](../Examples/RACBFEscapeFlow.lean#L125) $x(t)D(t)=x_0$。这一推导没有先除以 $D(t)$。若解到达 $\tau$，左端为零，右端大于 1，矛盾。在 $[0,\tau)$ 上 $D(t)>0$，且 $D(t)\to0^+$，故[任意覆盖该半开区间的解](../Tests/Counterexamples/RACBFEscape.lean#L94)均满足 $x(t)\to+\infty$。
+
+**独立见证**　取 $(x_0,r_0)=(2,1)$，两条初始裕量均为 1。此时 $x(t)=2/(2-e^t)$、$r(t)=e^{-t}$，最大前向存在区间恰为 $[0,\log 2)$。整个区间内都满足联合安全条件。失效的是在该反馈下把执行延至任意未来时刻的推断。若另有前向完备假设，本例不满足该假设。它也未排除其他反馈的可能性。
+
+**补充条件**　[三条延拓路线](Chapter6Coverage.md#adaptive-existence)分别检查闭环场的统一状态 Lipschitz 条件、分时间窗线性增长或紧集内的有限段保持。[同系统紧集正例](../Tests/RACBFEscapeCompact.lean#L116)限制初态，[独立下游正例](LibraryUsage.md#adaptive-existence)保留初态并去掉二次漂移项。
+
+<a id="pacbf-135"></a>
+
+## 反例 135 · 大目标持续最优饱和，小目标仍会失去后继
+
+**检验对象**　原书第 83 页（PDF 第 99 页）备注 6.3。[反例 123](#pacbf-123)只比较两个采样点。这里保留相同的物理障碍、初始状态、输入盒与目标，只将第二条动力学从 $\dot y=u$ 改为 $\dot y=5u-1$。较大目标的最优输入从首次执行行取等开始始终取下界。较小目标的唯一首步最优决策保持一秒后，下一次求解已无可行输入。[汇总证明](../Tests/Counterexamples/PACBFSaturation.lean#L151)与[实际采样递归](../Tests/PACBFSaturationRecursive.lean#L87)分别核查这两个层面。
+
+### 模型与首步最优性
+
+[控制仿射系统](../Examples/PACBFSaturation.lean#L33)为
+$$
+\dot x=-1-2y+u,\qquad \dot y=5u-1,\qquad b=x,\qquad (x_0,y_0)=(1,0).
+$$
+
+[静态证书](../Examples/PACBFSaturation.lean#L71)使用自由物理输入，辅助块为空，一阶增益取恒等映射。另验[原书展开行](../Examples/PACBFSaturation.lean#L90)、[正则性、符号和联合初值](../Tests/Counterexamples/PACBFSaturation.lean#L20)。实际冻结程序另加式 (6.17) 的输入盒。设 $q$ 为目标罚权，$r$ 为优化变量，[代价](../Examples/PACBFSaturation.lean#L134)和[可行条件](../Examples/PACBFSaturation.lean#L146)为
+$$
+J_q=\tfrac12\bigl(u^2+(r-q)^2\bigr),\quad
+0\le u\le1,\quad r\ge0,\quad V=-1-2y+u+rx\ge0 .
+$$
+
+初态给出 $u+r\ge1$。写 $q=1-2a$，$0\le a<1/2$。对任一可行决策，
+$$
+J_q(u,r)-J_q(a,1-a)
+=\tfrac12\bigl((u-a)^2+(r-1+a)^2\bigr)+a(u+r-1).
+$$
+[代价差下界](../Examples/PACBFSaturation.lean#L175)给出[唯一最优解](../Examples/PACBFSaturation.lean#L191) $(a,1-a)$。两次最优解的执行行都在初始时刻取等。固定各自的 $r>0$，另选 $u=1$ 即可使残差严格为正，因此[上确界激活](../Tests/PACBFSaturationScope.lean#L262)在初态不成立。
+
+### 同一初态的两条执行
+
+[恒输入解](../Examples/PACBFSaturation.lean#L211)满足 $x=1+(u-1)t-(5u-1)t^2$、$y=(5u-1)t$。
+
+| 性质 | 大目标 $q=1$ | 小目标 $q=1/2$ |
+| --- | --- | --- |
+| 唯一首步决策 $(u,r)$ | $(0,1)$ | $(1/4,3/4)$ |
+| 物理状态 | $x=1-t+t^2\ge3/4$，$y=-t$ | $x=(1-t)(1+t/4)$，$y=t/4$ |
+| 保持原命令时的执行行 | $t+t^2\ge0$，$t\ge0$ | $-(17t+3t^2)/16<0$，$t>0$ |
+| 一秒后 | $(1,-1)$，仍有零代价解 | $(0,1/4)$，所有决策均有 $V\le-1/2$ |
+
+- [大目标](../Tests/Counterexamples/PACBFSaturation.lean#L132)沿整条轨迹的代价恒为零，每次最优解均唯一。任意从 0 开始的严格递增采样时刻下，[保持段唯一性](../Tests/PACBFSaturationRecursive.lean#L30)保证所有实际后继都与该解一致，故[任意有限步均递归可行](../Tests/PACBFSaturationRecursive.lean#L55)。
+- [小目标](../Examples/PACBFSaturation.lean#L281)在 $[0,1]$ 物理安全，期间[原命令的执行行立即转负](../Examples/PACBFSaturation.lean#L221)。到一秒时，$rx=0$，而 $-1-2y+u\le-1/2$，即便改变目标或重新选择 $r$ 也[无法修复该状态](../Examples/PACBFSaturation.lean#L301)。实际一秒保持已足以[否定一步递归可行性](../Tests/PACBFSaturationRecursive.lean#L79)。
+
+### 哪一种饱和
+
+[冻结程序可行](../Tests/Counterexamples/PACBFSaturation.lean#L70)当且仅当 $x>0$ 或 $y\le0$。[存在严格内部输入](../Tests/Counterexamples/PACBFSaturation.lean#L45)当且仅当 $x>0$ 或 $y<0$。因此[可行且所有可行输入均饱和](../Tests/Counterexamples/PACBFSaturation.lean#L86)当且仅当 $x\le0$ 且 $y=0$。在物理安全集内只有原点满足该条件，此时必须取 $u=1$。
+
+大目标沿途都可用[内部输入 $(1/2,1)$](../Examples/PACBFSaturation.lean#L275)。该例检验最优控制始终取边界的读法。若要求可行性本身强制取边界，或者把激活理解为上确界取等，该例不满足相应前提。
+
+### 连续重求解与可行控制的区别
+
+沿原保持轨迹，$0\le t<1$ 的[冻结问题均有唯一最优解](../Tests/PACBFSaturationScope.lean#L190)，正时刻的最优决策已[不同于原命令](../Tests/PACBFSaturationScope.lean#L214)。若实际更换输入，必须重新求解状态方程。
+
+对从同一初态出发、每一时刻都执行小目标最优解的[经典闭段解](../Tests/PACBFSaturationScope.lean#L34)，已证明[短时存在](../Tests/PACBFSaturationScope.lean#L227)。在 $x\le1,y\ge0$ 时，若 $u<1/4$，将输入提高到 $1/4$ 并等量减少 $r$ 仍可行且严格降低代价，故[最优输入至少为 $1/4$](../Tests/PACBFSaturationScope.lean#L41)。连续归纳与微分不等式给出[状态界](../Tests/PACBFSaturationScope.lean#L109) $y(t)\ge t/4$、$x(t)\le1-t^2/4$。若能运行至 2，则 $x\le0,y>0$ 与冻结可行性矛盾。故任意这样的闭段均有 [$T<2$](../Tests/PACBFSaturationScope.lean#L131)。这里没有确定精确最大时长，也没有把一秒保持的终点当作新轨迹的终点。
+
+若只问能否找到一条可行执行，小目标可以沿大目标轨迹始终采用 $(0,1)$，[全时可行且安全](../Tests/PACBFSaturationScope.lean#L279)。失效的是对最优执行的普遍保证。充分条件及独立正例见[目标调整与递归可行性](Chapter6Coverage.md#pacbf-retarget)。
 
 ## 更新规则
 

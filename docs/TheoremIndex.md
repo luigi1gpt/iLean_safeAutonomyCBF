@@ -4,7 +4,7 @@
 
 每条主库公开具名定理或引理都有独立编号。按下表选择要证明的结论，也可用 Ctrl+F 搜索中文、英文、编号或 Lean 名称。条目中的完整声明名链接到源码对应行，复制名称即可在 Lean 中查询。
 
-**第 6 章开发版 · [定义 6.1–6.2 和定理 6.1–6.4 的条件版](Chapter6Coverage.md)**　全库 1085 条公开定理与引理。查阅 [PACBF 证书](#pacbf-001)、[受限域与沿解安全](#pacbf-082)、[严格保持与选权](#pacbf-017)、[目标归一化](#pacbf-033)、[辅助行与跟踪](#pacbf-042)、[逐点可行判据](#pacbf-050)、[递归可行性](#pacbf-059)、[两种激活与首次采样](#pacbf-088)、[一步与有限步充要条件](#pacbf-093)、[真实保持段](#pacbf-095)、[保持段安全](#pacbf-061)、[时变力界](#pacbf-062)、[保持裕量与受扰安全](#pacbf-097)、[RACBF](#racbf-001)及[第 6.3.1 节的优化问题](#racbf-032)。 第 6.3.2 节见[两类方法比较](#ada-001)及[混合模型](#ada-023)。第 6.3.3 节见[受扰安全](#racbf-056)与[同增益消元](#racbf-060)及[两行联合保持](#racbf-064)。
+**第 6 章开发版 · [定义 6.1–6.2 和定理 6.1–6.4 的条件版](Chapter6Coverage.md)**　全库 1102 条公开定理与引理。查阅 [PACBF 证书](#pacbf-001)、[受限域与沿解安全](#pacbf-082)、[严格保持与选权](#pacbf-017)、[目标归一化](#pacbf-033)、[辅助行与跟踪](#pacbf-042)、[逐点可行判据](#pacbf-050)、[物理安全过程投影](#pacbf-105)、[全时解存在](#dyn-027)、[PACBF 全时安全](#pacbf-107)、[持续饱和与目标切换](#pacbf-112)、[RACBF 全时安全](#racbf-073)、[递归可行性](#pacbf-059)、[两种激活与首次采样](#pacbf-088)、[一步与有限步充要条件](#pacbf-093)、[真实保持段](#pacbf-095)、[保持段安全](#pacbf-061)、[时变力界](#pacbf-062)、[保持裕量与受扰安全](#pacbf-097)、[RACBF](#racbf-001)及[第 6.3.1 节的优化问题](#racbf-032)。 第 6.3.2 节见[两类方法比较](#ada-001)及[混合模型](#ada-023)。第 6.3.3 节见[受扰安全](#racbf-056)与[同增益消元](#racbf-060)及[两行联合保持](#racbf-064)。
 
 **[v0.5.0 正式版](Release.md#v0-5-0) · [第 5 章](Chapter5Coverage.md)**　该版共 883 条公开定理与引理。相对 `v0.4.0` 新增 304 条。[最终复审修订](Chapter5Remediation.md#final-review)补充了适用条件，保留 `9a9d00c` 的 Lean 声明及编号历史。P3-02 澄清[给定试验的评分](#learn-038)，新增[首次下标](#learn-261)、[合法前缀](#learn-263)、[离线验收](#learn-265)及[固定罚权比较](#learn-269)。P2-10 新增[制动时机与位移损失](#sd-046)、[严格落后的判据](#sd-050)和[损失上界](#sd-052)。P2-09 新增[单行最大值](#con-036)、[联合最大最小值](#con-037)、[冲突区间](#con-041)与[制动界判据](#con-043)。P2-08 新增[学习行判据](#learn-245)、[最优窗口](#learn-253)、[选解相容](#learn-255)与[反馈批次](#learn-260)。P2-07 新增[两轮首停](#learn-232)、[样本保证](#learn-237)、[有限覆盖](#learn-240)及[稠密推广](#learn-242)。P2-06 新增[物理行编码](#ocp-035)、[剩余时长](#feas-124)、[分段速度匹配](#feas-128)及[共同重启](#feas-131)。P2-05 新增[特征闭包判据](#learn-226)、[全域闭性](#learn-227)、[相对闭性](#learn-228)及[正则分类的必要条件](#learn-231)。P2-04 新增[域内解存在性](#feas-120)、[实际重启](#learn-218)与[闭段拼接](#learn-219)。P2-03 新增[幂增益光滑性](#learn-205)、[递推阶数](#learn-206)和[实际导数解释](#learn-216)。P2-02 新增[回放诊断](#learn-179)、[回退门槛](#learn-186)和[算法 1 严格运行](#learn-193)。P2-01 新增[网格评分](#learn-172)、[横截事件导数](#learn-175)和[精确方向最优化的条件](#learn-169)。P1-04 新增[已执行窗口的安全证书](#learn-159)与[多步执行的存在性](#learn-163)。P1-03 新增[两种失败率的精确界](#learn-145)、[停止保证](#learn-149)和[模型存在条件](#learn-153)。P1-02 新增[单步判定充要条件](#learn-135)、[失效条件](#learn-136)和[负记录判据](#learn-138)。第 5 章 P1-01 新增[选解规则与回放证据](#learn-117)、[记录唯一性](#learn-121)、[存在性](#learn-126)及[正负判据](#learn-128)。另有[复合障碍](#learn-106)、[完整保持窗口](#learn-108)、[学习行保留](#learn-110)、[静止陷阱与进展条件](#learn-113)。另见[增广可行性](#learn-074)、[反馈训练](#learn-082)、[实际求解标签](#learn-092)、[泛化与迁移](#learn-097)。前序工作包括[状态标签](#learn-042)、[定义 5.2](#learn-054)、[式 (5.21)](#learn-062)及[定理 5.1 条件版](#learn-067)。第 5.1 节对应 LEARN-001–041。可从[首次激活](#learn-012)、[分类结果转移](#learn-019)、[有限搜索](#learn-034)和[返回轨迹安全](#learn-041)查起。
 
@@ -21,6 +21,9 @@
 | 定理 6.1 在哪些条件下可用？ | [闭段安全](#pacbf-011) · [全时解](#pacbf-012) · [原状态投影](#pacbf-014) · [展开行](#pacbf-016) |
 | 什么时候需要严格安全和连续选权？ | [严格保持](#pacbf-031) · [定理 6.2 的轨迹等价式](#pacbf-032) · [选权上界](#pacbf-022) |
 | 如何建立 (6.22) 并保留 (6.21) 的最优解？ | [辅助行](#pacbf-043) · [误差导数](#pacbf-046) · [权重补偿](#pacbf-038) · [积分最优性](#pacbf-041) |
+| 持续饱和能否保证调小目标后仍然可行？ | [最优后继](#pacbf-108) · [共同域](#pacbf-109) · [后继包含](#pacbf-110) · [强制输入](#pacbf-111) · [任意切换](#pacbf-112) · [两个固定目标](#pacbf-113) · [反例 135](Assumptions.md#pacbf-135) |
+| 自适应反馈能否从指定状态一直安全执行？ | [有限窗延拓](#dyn-027) · [线性增长](#dyn-028) · [紧集保持](#dyn-029) · [PACBF](#pacbf-106) · [RACBF](#racbf-072) · [有限时间逃逸](Assumptions.md#racbf-134) |
+| 给定 PACBF 增广过程，如何证明原问题全段安全？ | [联合解](#pacbf-102) · [实际输入](#pacbf-103) · [双链安全](#pacbf-104) · [物理投影](#pacbf-105) |
 | 当前 PACBF-QP 能否求解，下一步能否继续？ | [可行判据](#pacbf-050) · [取到最优解](#pacbf-052) · [递归可行](#pacbf-059) · [保持段端点](#pacbf-061) · [反例 122](Assumptions.md#pacbf-122) |
 | ACC 在制动力下降或出现扰动后还能保持安全吗？ | [整段力界](#pacbf-066) · [有限时间恢复](#pacbf-070) · [鲁棒安全](#pacbf-077) · [多步策略](#pacbf-080) · [反例 124](Assumptions.md#pacbf-124) |
 | 目标更小或存在扰动时需要核验什么？ | [固定状态换目标](#pacbf-051) · [激活比较](#pacbf-058) · [最坏余量](#pacbf-053) · [反例 123](Assumptions.md#pacbf-123) |
@@ -12646,6 +12649,50 @@ import ILeanSafeAutonomyCBF
 | 适用限制 | 这是最坏情况上界。更精确的比较可用加权恒等式。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
+## 第 6 章的解延拓条件
+
+<a id="dyn-027"></a>
+
+### DYN-027 · 按有限时间窗拼接可重启的局部解
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Continuation with a common lifetime on each time window |
+| 来源 | [第 6 章 · 定理 6.1 与 6.4 的全时解存在性](Chapter6Coverage.md#adaptive-existence) |
+| 数学假设 | 每个单位时间窗内，从域内任一状态和任一时刻可解至少相同正时长。每条有限重启解留在域内，初态在域内。 |
+| 数学结论 | 从给定时刻与初态出发，存在覆盖整个未来半轴的解。 |
+| Lean 声明 | [`SafeAutonomyCBF.hasSolutionFrom_of_local_steps`](../ILeanSafeAutonomyCBF/Dynamics/LocalGrowth.lean#L30) |
+| 适用限制 | 步长可以随时间窗变化。逐点局部存在本身不能保证拼接覆盖任意有限时刻。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="dyn-028"></a>
+
+### DYN-028 · 局部 Lipschitz 与分时段线性增长推出前向完备
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Forward completeness from local Lipschitz continuity and linear growth |
+| 来源 | [第 6 章 · 定理 6.1 与 6.4 的全时解存在性](Chapter6Coverage.md#adaptive-existence) |
+| 数学假设 | 状态空间闭球紧，向量场关于时间与状态联合局部 Lipschitz，任意未来长度为 2 的时间窗内有统一的状态线性增长界。 |
+| 数学结论 | 从指定时刻的每个状态出发，至少有一条全时解。 |
+| Lean 声明 | [`SafeAutonomyCBF.isForwardCompleteFrom_of_linearGrowth`](../ILeanSafeAutonomyCBF/Dynamics/LocalGrowth.lean#L106) |
+| 适用限制 | 增长常数可随时间窗变化。需检查闭环向量场，反馈本身的增长界不够。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="dyn-029"></a>
+
+### DYN-029 · 紧集内有限段保持推出全时解存在
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Global existence by trapping finite solutions in a compact set |
+| 来源 | [第 6 章 · 定理 6.1 与 6.4 的全时解存在性](Chapter6Coverage.md#adaptive-existence) |
+| 数学假设 | 状态空间闭球紧，联合场局部 Lipschitz。给定紧集，每次从其中重启的任意有限段解均留在其中。 |
+| 数学结论 | 从指定起点和紧集内的指定状态出发，存在一条全时解。 |
+| Lean 声明 | [`SafeAutonomyCBF.hasSolutionFrom_of_compact`](../ILeanSafeAutonomyCBF/Dynamics/LocalGrowth.lean#L127) |
+| 适用限制 | 结论限于该初始集合。只对已经存在的全时解证明不变性，不能代替有限段保持。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
 ## 参数自适应控制障碍函数 PACBF
 
 <a id="pacbf-001"></a>
@@ -14062,6 +14109,174 @@ import ILeanSafeAutonomyCBF
 | 适用限制 | 对给定解成立。解存在、物理输入界及跨段延续须另证。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
+<a id="pacbf-102"></a>
+
+### PACBF-102 · 合成物理与辅助过程的联合解
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Joint solution of the physical and auxiliary processes |
+| 来源 | [第 6 章 · 式 (6.16)–(6.22) 的过程投影](Chapter6Coverage.md#pacbf-process) |
+| 数学假设 | 给定同一时域上的增广可行过程，两路解按实际决策信号执行。 |
+| 数学结论 | 将输入对视为只读时间的反馈，增广状态满足联合系统的闭区间解方程。 |
+| Lean 声明 | [`SafeAutonomyCBF.PACBF.TimedProblem.AugmentedFeasible.joint_solution`](../ILeanSafeAutonomyCBF/Synthesis/AdaptiveProcess.lean#L24) |
+| 适用限制 | 允许一般硬约束谓词。该步只合成已有解，不产生安全性。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="pacbf-103"></a>
+
+### PACBF-103 · 从增广可行过程提取实际联合输入
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Executed inputs of a feasible PACBF process |
+| 来源 | [第 6 章 · 式 (6.16)–(6.22) 的过程投影](Chapter6Coverage.md#pacbf-process) |
+| 数学假设 | 过程满足同一设计的 `Design.horizon`，包括实际两路动力学和逐时冻结约束。 |
+| 数学结论 | 每个时刻的实际输入对满足全部辅助约束与当时末权下的真实主行。 |
+| Lean 声明 | [`SafeAutonomyCBF.PACBF.Design.inputs_of_augmented`](../ILeanSafeAutonomyCBF/Synthesis/AdaptiveProcess.lean#L45) |
+| 适用限制 | 使用实际决策，不能用各时刻另有可行输入代替。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="pacbf-104"></a>
+
+### PACBF-104 · 增广可行过程的双链安全
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Safety of both chains along a feasible PACBF process |
+| 来源 | [第 6 章 · 式 (6.16)–(6.22) 的过程投影](Chapter6Coverage.md#pacbf-process) |
+| 数学假设 | 辅助 HOCBF 证书齐全，递推满足 `Regular` 与 `Signs`，主辅完整初值合格，给定同一设计的增广可行过程。 |
+| 数学结论 | 在整个闭时域内保持主链与所有辅助链的安全集合。 |
+| Lean 声明 | [`SafeAutonomyCBF.PACBF.Design.safe_of_augmented`](../ILeanSafeAutonomyCBF/Synthesis/AdaptiveProcess.lean#L55) |
+| 适用限制 | 已知真实执行，故无需额外检验主行上确界。未断言过程存在或可延拓。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="pacbf-105"></a>
+
+### PACBF-105 · 增广可行过程的物理安全投影
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Physical safety projection of a feasible PACBF process |
+| 来源 | [第 6 章 · 式 (6.16)–(6.22) 的过程投影](Chapter6Coverage.md#pacbf-process) |
+| 数学假设 | 同一设计具有受限域真实行证书，满足 `Regular`、`Signs` 及主辅完整初值，给定增广可行过程。 |
+| 数学结论 | 同一物理状态与控制在原问题中满足初值、动力学、静态与时变输入界和全段安全。 |
+| Lean 声明 | [`SafeAutonomyCBF.PACBF.Design.original_of_augmented`](../ILeanSafeAutonomyCBF/Synthesis/AdaptiveProcess.lean#L70) |
+| 适用限制 | 只推出 `OriginalFeasible`。目标可积性与最优性另验，缺失主链初值见[反例 133](Assumptions.md#pacbf-133)。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="pacbf-106"></a>
+
+### PACBF-106 · 由指定初态的存在见证得到 PACBF 全时安全解
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | A safe PACBF solution from a given start |
+| 来源 | [第 6 章 · 定理 6.1 与 6.4 的全时解存在性](Chapter6Coverage.md#adaptive-existence) |
+| 数学假设 | 定理 6.1 的受限域真实行证书、正则性、符号、非负末权和完整初值齐全。所有合格起点的全时解均执行实际行，且指定初态有全时解。 |
+| 数学结论 | 存在保留给定起点的全时联合解，所有主辅层保持合格且物理输出非负。 |
+| Lean 声明 | [`SafeAutonomyCBF.PACBF.IsPACBFOnSafeWith.exists_safe`](../ILeanSafeAutonomyCBF/Adaptive/Existence.lean#L35) |
+| 适用限制 | 存在见证须对应相同闭环、时刻与初态。可由全域证书经 `onSafe` 调用。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="pacbf-107"></a>
+
+### PACBF-107 · 一致状态 Lipschitz 条件下的 PACBF 全时安全解
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | PACBF global safety under a uniform state Lipschitz bound |
+| 来源 | [第 6 章 · 定理 6.1 与 6.4 的全时解存在性](Chapter6Coverage.md#adaptive-existence) |
+| 数学假设 | 两状态空间完备，联合闭环对状态一致全局 Lipschitz、对时间连续。满足受限域证书、正则性、符号、非负末权、逐状态实际执行和完整初值。 |
+| 数学结论 | 构造从该初态出发的全时联合解并证明全程联合安全、物理输出非负。 |
+| Lean 声明 | [`SafeAutonomyCBF.PACBF.IsPACBFOnSafeWith.exists_safe_of_lipschitz`](../ILeanSafeAutonomyCBF/Adaptive/Existence.lean#L48) |
+| 适用限制 | 逐状态执行是充分条件。仅沿解执行或缺少一致常数时可使用 [PACBF-106](#pacbf-106)。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="pacbf-108"></a>
+
+### PACBF-108 · 递归可行的最优后继判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Recursive feasibility via all optimal successors |
+| 来源 | [第 6 章 · 备注 6.3 的目标调整与递归可行性](Chapter6Coverage.md#pacbf-retarget) |
+| 数学假设 | 指定采样程序、转移关系、起点与剩余步数。 |
+| 数学结论 | 递归可行 $N+1$ 步当且仅当最优解存在、每个最优解都可执行且所有最优后继均可继续 $N$ 步。 |
+| Lean 声明 | [`SafeAutonomyCBF.PACBF.Program.recursive_succ_iff_next`](../ILeanSafeAutonomyCBF/Synthesis/AdaptiveRetarget.lean#L42) |
+| 适用限制 | 后继集为空时，集合包含自动成立，仍须验证最优解实取与可执行性。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="pacbf-109"></a>
+
+### PACBF-109 · 在共同可延续域上调整目标
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Retargeting on a common continuation domain |
+| 来源 | [第 6 章 · 备注 6.3 的目标调整与递归可行性](Chapter6Coverage.md#pacbf-retarget) |
+| 数学假设 | 参考程序的逐时状态集可保持，终端可行性可迁移。新程序在域内每个非终端节点取得最优值，每个最优解可执行且所有后继均留在下一域。 |
+| 数学结论 | 同一状态集族对新程序也满足有限时域保持条件。 |
+| Lean 声明 | [`SafeAutonomyCBF.PACBF.Program.InvariantThrough.retarget`](../ILeanSafeAutonomyCBF/Synthesis/AdaptiveRetarget.lean#L56) |
+| 适用限制 | 无需两个目标的最优后继相同。该结论只涉及采样节点。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="pacbf-110"></a>
+
+### PACBF-110 · 由最优后继包含迁移递归可行性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Transfer of recursive feasibility by optimal successor inclusion |
+| 来源 | [第 6 章 · 备注 6.3 的目标调整与递归可行性](Chapter6Coverage.md#pacbf-retarget) |
+| 数学假设 | 同一转移关系下，参考目标递归可行，终端可行性与可执行性可迁移。在参考程序可推进的各状态，新目标的所有最优后继均落入参考目标的最优后继集。 |
+| 数学结论 | 新目标从同一状态出发具有相同步数的递归可行性。 |
+| Lean 声明 | [`SafeAutonomyCBF.PACBF.Program.Recursive.of_next_subset`](../ILeanSafeAutonomyCBF/Synthesis/AdaptiveRetarget.lean#L72) |
+| 适用限制 | 包含方向从新目标指向参考目标。这是充分条件，[下游正例](LibraryUsage.md#pacbf-retarget)说明其非必要性。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="pacbf-111"></a>
+
+### PACBF-111 · 可行性唯一确定实际输入时的目标迁移
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Retargeting when feasibility forces the applied input |
+| 来源 | [第 6 章 · 备注 6.3 的目标调整与递归可行性](Chapter6Coverage.md#pacbf-retarget) |
+| 数学假设 | 仅更换软行和代价。在参考程序可推进处，所有可行决策具有相同联合输入，新目标最优解实取，转移仅依赖实际输入、节点和状态。 |
+| 数学结论 | 参考程序的递归可行性传递给新程序，无需固定末罚权或松弛变量。 |
+| Lean 声明 | [`SafeAutonomyCBF.PACBF.Program.Recursive.retarget_of_forced`](../ILeanSafeAutonomyCBF/Synthesis/AdaptiveRetarget.lean#L87) |
+| 适用限制 | 要求全部影响状态的输入被唯一确定。只知某个最优输入饱和不够，见[反例 135](Assumptions.md#pacbf-135)。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="pacbf-112"></a>
+
+### PACBF-112 · 任意目标切换与共同可延续域的等价性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Arbitrary target switching iff a common invariant family exists |
+| 来源 | [第 6 章 · 备注 6.3 的目标调整与递归可行性](Chapter6Coverage.md#pacbf-retarget) |
+| 数学假设 | 两个程序使用相同的状态、决策类型与实际转移关系。指定初态、起始节点及有限步数。 |
+| 数学结论 | 每个节点均可任选目标且所有分支递归可行，当且仅当存在包含初态的共同逐时保持域。 |
+| Lean 声明 | [`SafeAutonomyCBF.PACBF.Program.switching_iff_exists_common`](../ILeanSafeAutonomyCBF/Synthesis/AdaptiveRetarget.lean#L111) |
+| 适用限制 | 终端要求两程序均可行。共同域可随时域改变，无需终端最优性。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="pacbf-113"></a>
+
+### PACBF-113 · 任意切换保证两个固定目标分别递归可行
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Recursive feasibility of both fixed targets under switching |
+| 来源 | [第 6 章 · 备注 6.3 的目标调整与递归可行性](Chapter6Coverage.md#pacbf-retarget) |
+| 数学假设 | 在指定有限步内允许逐节点任意选择两种目标，所有最优分支及后继都可继续。 |
+| 数学结论 | 各自保持一个固定目标均递归可行。 |
+| Lean 声明 | [`SafeAutonomyCBF.PACBF.Program.Switching.recursive_both`](../ILeanSafeAutonomyCBF/Synthesis/AdaptiveRetarget.lean#L160) |
+| 适用限制 | 两条固定目标轨迹未覆盖混合切换序列，逆向推断需要另证。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
 ## 松弛自适应控制障碍函数 RACBF
 
 <a id="racbf-001"></a>
@@ -15056,6 +15271,34 @@ import ILeanSafeAutonomyCBF
 | 数学结论 | 存在共同辅助加速度当且仅当把该加速度取为终点辅助下界即可满足整段联合约束。 |
 | Lean 声明 | [`SafeAutonomyCBF.RACBF.Gap.jointHold_rest_iff`](../ILeanSafeAutonomyCBF/Adaptive/RelaxationHold.lean#L124) |
 | 适用限制 | 只保证该选择可行，未声称它最小化代价。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="racbf-072"></a>
+
+### RACBF-072 · 由指定初态的存在见证得到 RACBF 全时安全解
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | A safe RACBF solution from a given start |
+| 来源 | [第 6 章 · 定理 6.1 与 6.4 的全时解存在性](Chapter6Coverage.md#adaptive-existence) |
+| 数学假设 | 有定理 6.4 的证书、增益符号及双链完整初值。合格起点的全时解上，同一控制对满足两条约束，且指定初态有全时解。 |
+| 数学结论 | 存在从该初态出发的全时联合解，两链均保持安全，物理输出非负。 |
+| Lean 声明 | [`SafeAutonomyCBF.RACBF.IsRACBFWith.exists_safe`](../ILeanSafeAutonomyCBF/Adaptive/Existence.lean#L68) |
+| 适用限制 | 存在性可限制在给定初始域，不自动扩展到整个主链区域。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="racbf-073"></a>
+
+### RACBF-073 · 一致状态 Lipschitz 条件下的 RACBF 全时安全解
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | RACBF global safety under a uniform state Lipschitz bound |
+| 来源 | [第 6 章 · 定理 6.1 与 6.4 的全时解存在性](Chapter6Coverage.md#adaptive-existence) |
+| 数学假设 | 两状态空间完备，联合闭环对状态一致全局 Lipschitz、对时间连续。有证书、正确增益符号、逐状态两行执行及双链完整初值。 |
+| 数学结论 | 从指定初态得到全时解、联合安全和物理输出非负。 |
+| Lean 声明 | [`SafeAutonomyCBF.RACBF.IsRACBFWith.exists_safe_of_lipschitz`](../ILeanSafeAutonomyCBF/Adaptive/Existence.lean#L79) |
+| 适用限制 | 只对反馈施加全局 Lipschitz 条件仍可能有限时间逃逸，见[反例 134](Assumptions.md#racbf-134)。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
 ## 自适应方法的理论比较 ADA

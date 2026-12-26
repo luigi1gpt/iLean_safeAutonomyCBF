@@ -1,16 +1,16 @@
 # 第 6 章只读审查整改台账
 
-[审查报告](第6章_自适应控制障碍函数理论库只读审查报告_92558e0.pdf) · [逐式核查](Chapter6Coverage.md) · [路线 10](BookMap.md#step-10) · [P1-01 验收](#p1-01) · [P1-02 验收](#p1-02) · [P1-03 验收](#p1-03) · [P1-04 验收](#p1-04) · [四项联合验收](#p1-checkpoint)
+[审查报告](第6章_自适应控制障碍函数理论库只读审查报告_92558e0.pdf) · [逐式核查](Chapter6Coverage.md) · [路线 10](BookMap.md#step-10) · [P1-01 验收](#p1-01) · [P1-02 验收](#p1-02) · [P1-03 验收](#p1-03) · [P1-04 验收](#p1-04) · [四项联合验收](#p1-checkpoint) · [P2-01 验收](#p2-01) · [P2-02 验收](#p2-02) · [P2-03 验收](#p2-03) · [三项联合验收](#p2-checkpoint)
 
-**基线与范围**　稳定版为 [v0.5.0](Release.md#v0-5-0)。报告审查 [92558e0](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/92558e0fd4f3ea4f9e3cb9186964fb4f3c573caa)，[PR #61](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/pull/61) 仅增加该 PDF。[分支验证](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/51808364664)、[合并请求验证](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/51808412531)和[主分支验证](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/51810973011)均通过。整改从主分支检查点 [9e1fa50](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/9e1fa503ff2dff692b8a5bf6f766ee597d7d0dfc) 开始。这三次运行只覆盖审查检查点，后续代码按下方记录单独验收。
+**基线与范围**　稳定版为 [v0.5.0](Release.md#v0-5-0)。报告审查 [92558e0](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/92558e0fd4f3ea4f9e3cb9186964fb4f3c573caa)，[PR #61](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/pull/61) 仅增加该 PDF。[分支验证](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/51808364664)、[合并请求验证](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/51808412531)和[主分支验证](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/51810973011)均通过。整改从主分支检查点 [9e1fa50](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/9e1fa503ff2dff692b8a5bf6f766ee597d7d0dfc) 开始。这三次运行只覆盖审查检查点，后续代码按下方记录单独验收。四项 P1 经 [PR #62](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/pull/62) 合入 [`122cc85`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/122cc8524490ce8d2ea554de1116de95c564d3fb)，[工作分支](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/51884929583)、[合并请求](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/51884954300)及[主分支](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/51887798062)验证均通过。P2-01 至 P2-03 在该基线上联合验收。
 
 | 等级 | 完成 / 总数 | 内容 |
 | --- | --- | --- |
 | P0 | 0 / 0 | 初审未发现阻断性问题。 |
 | P1 | 4 / 4 | 检验域、采样激活及两类自适应控制的保持检验均已完成。 |
-| P2 | 0 / 10 | 涉及物理安全投影、解存在、跟踪、输入、正则性、扰动分支与后继可行性。 |
+| P2 | 3 / 10 | 已完成物理安全投影、全时安全解存在性和持续饱和下的目标调整。其余涉及跟踪、输入、正则性、扰动分支与后继可行性。 |
 | P3 | 0 / 3 | 涉及图例、公式与引用、反例链接检查。 |
-| **合计** | **4 / 17** | 与本章八项形式化进度分别统计。 |
+| **合计** | **7 / 17** | 与本章八项形式化进度分别统计。 |
 
 <a id="p1-01"></a>
 
@@ -128,3 +128,92 @@
 - `lake -d integration/Downstream --keep-toolchain --no-cache build` 通过。独立项目引用本地工作区，未更改项目版本 `0.5.0`、Lean 与 Mathlib 版本或发布标签。
 - Lean 内核重放清单与源码模块名逐项相符。主库含总入口 185 个、示例 126 个、测试 297 个、独立下游 48 个，共 656 个不同模块，全部通过。
 - 路线和文档证据核查通过，覆盖 19 份文档、13,797 个本地链接、5,070 处 Lean 行引用及 285 条项目内直接依赖。9 组文档故障测试和 13 组离线发布检查测试通过。
+
+<a id="p2-01"></a>
+
+## P2-01 · 从增广可行过程到物理安全过程
+
+**范围**　基线 `122cc85`。[报告第 13 页](第6章_自适应控制障碍函数理论库只读审查报告_92558e0.pdf#page=13)要求为式 (6.16)–(6.22) 补上过程投影。新增四项公开结果，沿用原有过程定义以及反例 121 的声明和编号。
+
+| 步骤 | 已核实的结果 |
+| --- | --- |
+| 1. 核对原书 | [书页 80–82](Chapter6Coverage.md#objective63)分别要求物理安全和增广执行，投影使用 `Design.horizon` 的实际约束。 |
+| 2. 联合解 | [PACBF-102](TheoremIndex.md#pacbf-102) 用两路实际信号合成闭区间联合解。 |
+| 3. 实际输入 | [PACBF-103](TheoremIndex.md#pacbf-103) 从同一决策取出辅助约束及实际主行。 |
+| 4. 双链与物理投影 | [PACBF-104](TheoremIndex.md#pacbf-104) 保持联合安全集。[PACBF-105](TheoremIndex.md#pacbf-105) 继承物理过程的初值、解与输入界，补足全段安全。 |
+| 5. 独立登记 | [反例 133](Assumptions.md#pacbf-133) 复用 [121](Assumptions.md#pacbf-121) 的轨迹。$b(0)=1$，$\psi_1(0)=-1$，实际末行恒零，增广过程可行，但 $b(2)=-e^{-2}$。 |
+| 6. 下游正例 | [非空辅助通道二阶过程](LibraryUsage.md#pacbf-process)在相同设计参数下取 $v_0=0$，得到 $\psi_1(0)=1$。直接[调用投影定理](../integration/Downstream/IntegralDemo/PACBFProcess.lean#L263)得到物理可行性，两例均另验三项积分目标可积。 |
+| 7. 全库回归 | 主库、测试、公理、定理索引与历史、独立下游及 Lean 内核重放分别检查。 |
+| 8. 文档与路线 | 同步[原书覆盖表](Chapter6Coverage.md#pacbf-process)、[路线](BookMap.md#step-10)、[接口索引](TheoremIndex.md#pacbf-102)和[入库核查](TheoremAdmission.md)。第 6 章共 206 条公开结果。 |
+
+**适用边界**　结论针对同一已给定的增广可行过程，不保证任意逐点选择可沿解实现，也不推导物理目标最优性。缺失主链初值可使该投影失败，仍可能存在其他安全控制。
+
+### P2-01 本地验收记录
+
+- `lake --no-cache build`、`lake --no-cache build Checks` 和 `lake --no-cache test` 通过。以 `122cc85` 为编号历史基线，公理检查覆盖 610 个模块和 14,536 项声明（含自动生成项）。1,089 条公开定理与引理的索引、总入口可见性及编号历史一致，反例编号覆盖 1–133。
+- 独立下游项目经本地路径依赖构建。主库含入口 186 个模块、示例 126 个、测试 298 个、独立下游 49 个。四组内核重放均通过，日志与源文件清单逐项匹配，共 659 个不同模块。首次读取依赖文件遇到访问错误，另一次主库重放因内存占用过高中止，最终按双线程模式从头复验。
+- 形式化路线仍为 11 / 15。19 份文档的 13,900 个本地链接、5,099 处 Lean 行引用以及 185 个专题模块的 286 条直接依赖、92 个入口导入均通过核查。9 组文档故障测试与 13 组离线发布脚本测试通过。
+- 原主库模块、原测试与示例均保留。总入口仅增加 `Synthesis.AdaptiveProcess` 公开导入。验证使用 Lean 和 Mathlib `v4.37.0-rc2`，Lake 版本仍为 `0.5.0`。本项在单项验收时保留在本地，随 P2-01 至 P2-03 联合验收统一同步。
+
+<a id="p2-02"></a>
+
+## P2-02 · 定理 6.1 与 6.4 的全时安全解存在性
+
+**问题**　从联合安全初值出发，障碍约束可以保证每条已有解都保持安全。若该初值没有覆盖整个未来半轴的解，这一性质仍可能成立。为此，分别证明指定反馈下的解存在性与沿解保持。
+
+| 核查步骤 | 结果与证据 |
+| --- | --- |
+| 1. 原文与量词 | [书页 77–78、89](Chapter6Coverage.md#adaptive-existence) 对应定理 6.1 与 6.4。保留有限段和半轴不变性，增加同一初值、同一反馈下的存在见证。 |
+| 2. 反馈与证书 | [反例 134](Assumptions.md#racbf-134) 的 $k=(0,-r)$ 全局 Lipschitz。主、辅行分别为 $x^2$ 和零，联合域为 $0\le r\le x$。闭环仅局部 Lipschitz，安全域上也无仿射增长界。 |
+| 3. 有限时间逃逸 | 初态 $(2,1)$ 的[解](../Examples/RACBFEscapeFlow.lean#L46)为 $(2/(2-e^t),e^{-t})$。由[恒等式](../Examples/RACBFEscapeFlow.lean#L125)排除同一初态的任何解延至 $\log 2$。 |
+| 4. 精确存在域 | [全时解](../Tests/Counterexamples/RACBFEscape.lean#L56)存在当且仅当 $x_0\le1$。[全时联合安全解](../Tests/Counterexamples/RACBFEscape.lean#L61)存在当且仅当 $0\le r_0\le x_0\le1$。若 $x_0>1$，最大前向存在时间为 $\log(x_0/(x_0-1))$，且[任意覆盖该半开段的解](../Tests/Counterexamples/RACBFEscape.lean#L94)的物理分量均趋于正无穷。 |
+| 5. 延拓条件 | [DYN-027](TheoremIndex.md#dyn-027) 拼接各时间窗的局部解。由 [DYN-028](TheoremIndex.md#dyn-028) 核验[有界饱和反馈](../Tests/PACBFGrowth.lean#L74)，由 [DYN-029](TheoremIndex.md#dyn-029) 核验[反例系统在紧集内重启](../Tests/RACBFEscapeCompact.lean#L116)。 |
+| 6. 安全接口与下游 | [PACBF-106](TheoremIndex.md#pacbf-106)、[RACBF-072](TheoremIndex.md#racbf-072) 接收指定初值的全时解。[PACBF-107](TheoremIndex.md#pacbf-107)、[RACBF-073](TheoremIndex.md#racbf-073) 用统一状态 Lipschitz 界与时间连续性构造解。[独立下游](LibraryUsage.md#adaptive-existence)实际调用四个接口。 |
+| 7. 全库回归 | 核查增量前后的主库、示例、测试、下游、公理依赖、总入口和编号历史。反例 133 与二阶投影正例继续参加回归。 |
+| 8. 文档与登记 | 更新[验收范围](Chapter6Coverage.md#adaptive-existence)、[路线](BookMap.md#step-10)、[分层与依赖](Architecture.md#modules)及[入库检查](TheoremAdmission.md)。第 6 章新增 7 条公开结果，累计 213 条。 |
+
+**适用边界**　充要条件与精确逃逸时间针对反例 134 的固定闭环。对一般 PACBF 与 RACBF，三组条件仅给出充分保证。延拓定理不负责选择反馈，仍须核查完整初值、证书、增益符号与实际执行条件。若问题已假设前向完备，则本例不能否定带该前提的结论。
+
+### P2-02 本地验收记录
+
+- 以 `122cc85` 为基线保留 P2-01 本地成果。`lake --no-cache build`、`lake --no-cache build Checks` 与 `lake --no-cache test` 通过。公理检查覆盖 617 个模块、14,631 项声明（含自动生成项）。1,096 条公开定理和引理的索引、入口可见性与编号历史均通过核查。
+- Lean 与 Mathlib 均为 `v4.37.0-rc2`。逐项核实反例 1–134，原有 P2-01 的三份 Lean 文件与本次开始时逐字节一致。章节归属和编号历史各追加 7 条。
+- 形式化路线保持 11 / 15。19 份文档的 14,034 个本地链接、5,148 处 Lean 行引用，以及 187 个专题模块的 291 条直接依赖和 94 个入口导入均通过检查。9 组文档故障测试与 13 组离线发布脚本测试通过。
+- Lean 内核重放全部通过。主库含总入口 188 个模块、示例 128 个、测试 301 个、独立下游 50 个。重放日志与源码模块名逐项匹配，共 667 个不同模块，无遗漏或重复。
+- 主库总入口在 P2-01 基础上增加 `Dynamics.LocalGrowth` 和 `Adaptive.Existence`。独立下游项目使用本地路径依赖构建通过。项目版本仍为 `0.5.0`，本项随 P2-01 至 P2-03 联合验收统一同步。
+
+<a id="p2-03"></a>
+
+## P2-03 · 备注 6.3 的持续饱和与递归可行性
+
+**问题**　调小目标罚权不改变同一冻结状态的硬可行性。若大目标的唯一最优输入从首次激活起始终饱和，能否保证小目标的最优执行也可以持续求解？在执行行取等的采样语义下，[反例 135](Assumptions.md#pacbf-135) 给出否定答案。
+
+| 核查步骤 | 结果与证据 |
+| --- | --- |
+| 1. 量词与激活 | [备注 6.3](Chapter6Coverage.md#pacbf-retarget) 区分目标 $q$ 与决策 $r$、最优饱和与强制饱和。初态两次最优执行行均取等，另选 $u=1$ 即可排除[上确界取等](../Tests/PACBFSaturationScope.lean#L262)。 |
+| 2. 系统与检验域 | [沿用反例 123](Assumptions.md#pacbf-123) 的初态、主行和代价，仅改为 $\dot y=5u-1$。静态证书采用自由输入，冻结程序另加 $[0,1]$。证明[可行、内部可行与强制饱和的精确条件](../Tests/Counterexamples/PACBFSaturation.lean#L45)。 |
+| 3. 首步唯一性 | [代价差](../Examples/PACBFSaturation.lean#L175)给出两个唯一最优决策 $(0,1)$ 和 $(1/4,3/4)$，并核准目标尺度与联合初值。 |
+| 4. 大目标 | $u=0$ 持续取下界，$x(t)\ge3/4$，最优代价始终为零。从零开始任意严格递增采样时刻下，由[实际解唯一性](../Tests/PACBFSaturationRecursive.lean#L30)证明[任意有限步递归可行](../Tests/PACBFSaturationRecursive.lean#L55)。 |
+| 5. 小目标 | 一秒保持期间物理输出非负。执行行在正时刻失效，后继主行最大值为 $-1/2$。[一步递归失败](../Tests/PACBFSaturationRecursive.lean#L79)，而[实际连续重求解](../Tests/PACBFSaturationScope.lean#L227)短时有解，任意闭段解均有 [$T<2$](../Tests/PACBFSaturationScope.lean#L131)。 |
+| 6. 补充条件 | [PACBF-108–113](Chapter6Coverage.md#pacbf-retarget) 给出最优后继判据、共同域、后继包含与强制输入的迁移条件。任意切换下的递归可行性与存在共同域等价。 |
+| 7. 登记与复用 | [反例汇总](../Tests/Counterexamples/PACBFSaturation.lean#L151)与[独立下游正例](LibraryUsage.md#pacbf-retarget)验证两种结果。正例中两个目标的首个后继不同，仍可在任意有限步内任意切换。 |
+| 8. 联合验收 | 保留 P2-01 与 P2-02 的源文件和登记历史，按 [P2-01 至 P2-03 联合验收](#p2-checkpoint)执行全库检查。 |
+
+**适用边界**　大目标的最优控制始终饱和，沿途仍有内部可行输入。若采用可行性强制饱和或上确界激活的读法，本例缺少相应前提。小目标也能[沿用大目标的全时可行策略](../Tests/PACBFSaturationScope.lean#L279)，因而不能把最优执行失败扩大为不存在可行控制。两秒是排除闭段解的上界，未求连续最优执行的精确最大时长。
+
+<a id="p2-checkpoint"></a>
+
+## P2-01 至 P2-03 联合验收
+
+稳定版 `v0.5.0`，整改基线 `122cc85`。三项共新增 17 条公开结果和 3 个独立编号反例。第 6 章已登记 219 条公开结果。Lean 与 Mathlib 均为 `v4.37.0-rc2`，未改版本、工具链或发布标签。
+
+| 整改项 | 主库登记 | 反例 | 独立下游验证 |
+| --- | --- | --- | --- |
+| [P2-01](#p2-01) | PACBF-102–105 | [133](Assumptions.md#pacbf-133) | [二阶物理安全过程投影](LibraryUsage.md#pacbf-process) |
+| [P2-02](#p2-02) | DYN-027–029、PACBF-106–107、RACBF-072–073 | [134](Assumptions.md#racbf-134) | [全时解与双链安全](LibraryUsage.md#adaptive-existence) |
+| [P2-03](#p2-03) | PACBF-108–113 | [135](Assumptions.md#pacbf-135) | [目标切换、后继包含及强制输入](LibraryUsage.md#pacbf-retarget) |
+
+- `lake --no-cache build`、`lake --no-cache build Checks`、`lake --no-cache test` 与独立下游项目构建通过。公理审计覆盖 622 个模块、14,815 项声明（含自动生成项）。1,102 条公开定理与引理的索引、总入口可见性及编号历史均通过核对，反例 1–135 各有独立条目。
+- P2-01 和 P2-02 的 11 份 Lean 模块与本项开始前逐字节一致。P2-03 仅在总入口增加 `Synthesis.AdaptiveRetarget`，在两份编号记录中各追加 6 条。
+- 形式化路线保持 11 / 15。19 份文档的 14,186 个本地链接、5,212 处 Lean 行引用、188 个专题模块的 292 条项目内直接依赖与 95 个入口导入均通过检查。9 组文档故障测试与 13 组离线发布检查测试通过。
+- Lean 内核重放共核对 673 个不同模块，含主库及总入口 189 个、示例 129 个、测试 304 个与独立下游 51 个。首次测试重放与构建并行，日志仅包含 302 个模块。构建完成后单独重放 `Tests.CertifiedRegion` 和 `Tests.Nagumo` 均通过。合并日志后与源码模块名逐一相符，无重复或遗漏。

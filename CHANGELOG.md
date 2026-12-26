@@ -2,6 +2,12 @@
 
 ## 未发布
 
+- 第 6 章 [P2-03](docs/Chapter6Remediation.md#p2-03) 增加 PACBF-108–113。以[反例 135](docs/Assumptions.md#pacbf-135)区分最优饱和与强制饱和、保持与连续重求解。给出[后继包含、强制输入和共同可延续域](docs/Chapter6Coverage.md#pacbf-retarget)下的迁移结果。独立下游验证[后继不同仍可任意切换](docs/LibraryUsage.md#pacbf-retarget)。
+
+- 第 6 章 [P2-02](docs/Chapter6Remediation.md#p2-02) 增加 DYN-027–029、PACBF-106–107、RACBF-072–073。分时间窗延拓支持线性增长和紧集保持两种条件，两类自适应反馈均可从指定初态构造全时安全解。[反例 134](docs/Assumptions.md#racbf-134) 给出固定反馈下的精确存在域与逃逸时间。同步增加[独立下游验证](docs/LibraryUsage.md#adaptive-existence)。
+
+- [P2-01](docs/Chapter6Remediation.md#p2-01) 新增 PACBF-102–105，证明[从增广可行过程到原问题物理安全过程的投影](docs/Chapter6Coverage.md#pacbf-process)。将反例 121 加入时变输入盒、跟踪松弛与积分目标后独立登记为[反例 133](docs/Assumptions.md#pacbf-133)。[二阶下游正例](docs/LibraryUsage.md#pacbf-process)实际调用四条定理。
+
 - [P1-04](docs/Chapter6Remediation.md#p1-04) 新增 RACBF-064–071，给出[全段联合可行判据](docs/Chapter6Coverage.md#joint-hold)。[反例 132](docs/Assumptions.md#racbf-132) 证明修正增益下原最优输入对立即违反辅助行，单独提高辅助裕量仍可能违反主行。验证双裕量修正的首段执行、备用反馈的任意有限步鲁棒安全和[独立下游复用](docs/LibraryUsage.md#racbf-hold)。[四项 P1 联合验收](docs/Chapter6Remediation.md#p1-checkpoint)覆盖反例 129–132。
 
 - [P1-03](docs/Chapter6Remediation.md#p1-03) 新增 PACBF-097–101，提供[保持裕量与双通道安全判据](docs/Chapter6Coverage.md#hold-margin)。[反例 131](docs/Assumptions.md#pacbf-131) 证明首段保持原唯一最优命令会违反硬约束，净间距和重选可行性仍保持。刻画[首段最小裕量](Examples/PACBFHoldThreshold.lean)，证明备用反馈的任意有限步鲁棒安全，补充[独立下游调用](docs/LibraryUsage.md#pacbf-hold)。

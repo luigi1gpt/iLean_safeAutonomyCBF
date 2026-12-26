@@ -1084,3 +1084,20 @@ v0.6.0-dev	RACBF-068	add	SafeAutonomyCBF.RACBF.Gap.aux_on_iff	798961416106028325
 v0.6.0-dev	RACBF-069	add	SafeAutonomyCBF.RACBF.Gap.jointHold_iff	18190406442201034376	同一保持命令满足两条硬行的充要条件
 v0.6.0-dev	RACBF-070	add	SafeAutonomyCBF.RACBF.Gap.exists_jointHold_iff	868752190705298224	用跨时刻比较消去共同辅助输入
 v0.6.0-dev	RACBF-071	add	SafeAutonomyCBF.RACBF.Gap.jointHold_rest_iff	1373908642095026841	从静止辅助状态构造全段共同输入
+v0.6.0-dev	PACBF-102	add	SafeAutonomyCBF.PACBF.TimedProblem.AugmentedFeasible.joint_solution	4611848155227358783	合成物理与辅助过程的联合解
+v0.6.0-dev	PACBF-103	add	SafeAutonomyCBF.PACBF.Design.inputs_of_augmented	12758863676031042057	从增广可行过程提取实际联合输入
+v0.6.0-dev	PACBF-104	add	SafeAutonomyCBF.PACBF.Design.safe_of_augmented	16406491120048436290	增广可行过程的双链安全
+v0.6.0-dev	PACBF-105	add	SafeAutonomyCBF.PACBF.Design.original_of_augmented	978759639736815861	增广可行过程的物理安全投影
+v0.6.0-dev	DYN-027	add	SafeAutonomyCBF.hasSolutionFrom_of_local_steps	6314879623562989307	按有限时间窗拼接可重启的局部解
+v0.6.0-dev	DYN-028	add	SafeAutonomyCBF.isForwardCompleteFrom_of_linearGrowth	9432280992070679610	局部 Lipschitz 与分时段线性增长推出前向完备
+v0.6.0-dev	DYN-029	add	SafeAutonomyCBF.hasSolutionFrom_of_compact	5658542935993549410	紧集内有限段保持推出全时解存在
+v0.6.0-dev	PACBF-106	add	SafeAutonomyCBF.PACBF.IsPACBFOnSafeWith.exists_safe	16260990232329000249	由指定初态的存在见证得到 PACBF 全时安全解
+v0.6.0-dev	PACBF-107	add	SafeAutonomyCBF.PACBF.IsPACBFOnSafeWith.exists_safe_of_lipschitz	12810526176789999078	一致状态 Lipschitz 条件下的 PACBF 全时安全解
+v0.6.0-dev	RACBF-072	add	SafeAutonomyCBF.RACBF.IsRACBFWith.exists_safe	4423426765509434544	由指定初态的存在见证得到 RACBF 全时安全解
+v0.6.0-dev	RACBF-073	add	SafeAutonomyCBF.RACBF.IsRACBFWith.exists_safe_of_lipschitz	7263777119579250919	一致状态 Lipschitz 条件下的 RACBF 全时安全解
+v0.6.0-dev	PACBF-108	add	SafeAutonomyCBF.PACBF.Program.recursive_succ_iff_next	3575056980973738117	递归可行的最优后继判据
+v0.6.0-dev	PACBF-109	add	SafeAutonomyCBF.PACBF.Program.InvariantThrough.retarget	7824614824921327586	在共同可延续域上调整目标
+v0.6.0-dev	PACBF-110	add	SafeAutonomyCBF.PACBF.Program.Recursive.of_next_subset	17252952555885778843	由最优后继包含迁移递归可行性
+v0.6.0-dev	PACBF-111	add	SafeAutonomyCBF.PACBF.Program.Recursive.retarget_of_forced	4342223679265903761	可行性唯一确定实际输入时的目标迁移
+v0.6.0-dev	PACBF-112	add	SafeAutonomyCBF.PACBF.Program.switching_iff_exists_common	17299329832538102452	任意目标切换与共同可延续域的等价性
+v0.6.0-dev	PACBF-113	add	SafeAutonomyCBF.PACBF.Program.Switching.recursive_both	13604776666588032166	任意切换保证两个固定目标分别递归可行

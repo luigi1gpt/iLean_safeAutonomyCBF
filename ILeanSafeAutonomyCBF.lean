@@ -2,6 +2,7 @@ module
 
 public import ILeanSafeAutonomyCBF.Adaptive.ComparisonTrajectory
 public import ILeanSafeAutonomyCBF.Adaptive.ConstantChain
+public import ILeanSafeAutonomyCBF.Adaptive.Existence
 public import ILeanSafeAutonomyCBF.Adaptive.Hybrid
 public import ILeanSafeAutonomyCBF.Adaptive.Recovery
 public import ILeanSafeAutonomyCBF.Adaptive.Relaxation
@@ -21,6 +22,7 @@ public import ILeanSafeAutonomyCBF.Constraints.OpposedRows
 public import ILeanSafeAutonomyCBF.Constraints.ScalarBounds
 public import ILeanSafeAutonomyCBF.Constraints.SymmetricBox
 public import ILeanSafeAutonomyCBF.Dynamics.GlobalExistence
+public import ILeanSafeAutonomyCBF.Dynamics.LocalGrowth
 public import ILeanSafeAutonomyCBF.Dynamics.RelativeDegree
 public import ILeanSafeAutonomyCBF.Feasibility.CandidateDomain
 public import ILeanSafeAutonomyCBF.Feasibility.Comparison
@@ -76,6 +78,8 @@ public import ILeanSafeAutonomyCBF.Synthesis.AdaptiveComparison
 public import ILeanSafeAutonomyCBF.Synthesis.AdaptiveDimension
 public import ILeanSafeAutonomyCBF.Synthesis.AdaptiveFeasibility
 public import ILeanSafeAutonomyCBF.Synthesis.AdaptiveHoldMargin
+public import ILeanSafeAutonomyCBF.Synthesis.AdaptiveProcess
+public import ILeanSafeAutonomyCBF.Synthesis.AdaptiveRetarget
 public import ILeanSafeAutonomyCBF.Synthesis.AdaptiveSimulation
 public import ILeanSafeAutonomyCBF.Synthesis.CBFQP
 public import ILeanSafeAutonomyCBF.Synthesis.DirectResidual
