@@ -1,6 +1,6 @@
 # 数学假设与反例清单
 
-[PACBF](Chapter6Coverage.md) · [118 辅助罚权高阶初值](#pacbf-118) · [零权与切换](Chapter6Coverage.md#weights) · [上确界与实际控制](Chapter6Coverage.md#selection) · [119 有限触零](#pacbf-119) · [120 全时比值无界](#pacbf-120) · [121 主链初值与恢复](#pacbf-121) · [122 激活与后继](#pacbf-122) · [123 目标敏感性](#pacbf-123) · [124 保持制动力越界](#pacbf-124) · [125 RACBF 辅助链初值](#racbf-125) · [126 逐点最优与时域可行](#racbf-126) · [127 罚权预算与投影次序](#adaptive-127) · [128 安全与联合可行](#racbf-128) · [129 固定增益证书的检验域](#pacbf-129) · [130 两种激活与后继失效](#pacbf-130) · [131 最优命令的保持失效](#pacbf-131) · [132 RACBF 辅助硬行失效](#racbf-132) · [133 增广过程投影](#pacbf-133) · [134 RACBF 有限时间逃逸](#racbf-134) · [135 持续饱和与后继](#pacbf-135)
+[PACBF](Chapter6Coverage.md) · [118 辅助罚权高阶初值](#pacbf-118) · [零权与切换](Chapter6Coverage.md#weights) · [上确界与实际控制](Chapter6Coverage.md#selection) · [119 有限触零](#pacbf-119) · [120 全时比值无界](#pacbf-120) · [121 主链初值与恢复](#pacbf-121) · [122 激活与后继](#pacbf-122) · [123 目标敏感性](#pacbf-123) · [124 保持制动力越界](#pacbf-124) · [125 RACBF 辅助链初值](#racbf-125) · [126 逐点最优与时域可行](#racbf-126) · [127 罚权预算与投影次序](#adaptive-127) · [128 安全与联合可行](#racbf-128) · [129 固定增益证书的检验域](#pacbf-129) · [130 两种激活与后继失效](#pacbf-130) · [131 最优命令的保持失效](#pacbf-131) · [132 RACBF 辅助硬行失效](#racbf-132) · [133 增广过程投影](#pacbf-133) · [134 RACBF 有限时间逃逸](#racbf-134) · [135 持续饱和与后继](#pacbf-135) · [136 零误差与振荡](#pacbf-136) · [137 不可微的误差平方](#racbf-137) · [138 负通道与无下界](#pacbf-138)
 
 [双圆盘机器人](Chapter5Coverage.md#composite) · [97 有限窗口](#horizon-97) · [98 相对阶](#tangent-98) · [99 投影](#projection-99) · [100 局部陷阱](#stationary-100) · [101 学习行](#conservative-101) · [102 选解与记录](#choice-102) · [103 规则障碍与单步误收](#depth-103) · [104 首停与全批失败](#rate-104) · [105 增广最优保持](#hold-105) · [106 首触评分跳跃](#score-106) · [107 零估计与停止优先级](#priority-107) · [108 合法幂次与非光滑层](#power-108) · [114 双盘冲突](#pair-114) · [115 六秒行程损失](#cap-115) · [116 评分与最优回放](#score-116) · [117 准确率与优化表现](#table-117)
 
@@ -4358,6 +4358,96 @@ $$
 对从同一初态出发、每一时刻都执行小目标最优解的[经典闭段解](../Tests/PACBFSaturationScope.lean#L34)，已证明[短时存在](../Tests/PACBFSaturationScope.lean#L227)。在 $x\le1,y\ge0$ 时，若 $u<1/4$，将输入提高到 $1/4$ 并等量减少 $r$ 仍可行且严格降低代价，故[最优输入至少为 $1/4$](../Tests/PACBFSaturationScope.lean#L41)。连续归纳与微分不等式给出[状态界](../Tests/PACBFSaturationScope.lean#L109) $y(t)\ge t/4$、$x(t)\le1-t^2/4$。若能运行至 2，则 $x\le0,y>0$ 与冻结可行性矛盾。故任意这样的闭段均有 [$T<2$](../Tests/PACBFSaturationScope.lean#L131)。这里没有确定精确最大时长，也没有把一秒保持的终点当作新轨迹的终点。
 
 若只问能否找到一条可行执行，小目标可以沿大目标轨迹始终采用 $(0,1)$，[全时可行且安全](../Tests/PACBFSaturationScope.lean#L279)。失效的是对最优执行的普遍保证。充分条件及独立正例见[目标调整与递归可行性](Chapter6Coverage.md#pacbf-retarget)。
+
+<a id="pacbf-136"></a>
+
+## 反例 136 · PACBF 辅助链严格可行且跟踪误差恒零，位置仍不收敛
+
+**被检验的推断**　式 (6.19) 的所有反馈系数为正，且实际解全程通过辅助 HOCBF 和零松弛的式 (6.20)，是否就能保证 $p(t)\to p^\ast$？
+
+**构造**　取 $m-i=4$ 的[四阶积分链](../Examples/PACBFTrackingFourth.lean#L38)，$p^\ast=5$，$k=(1,1,1)$。设 $\nu(t)=\cos t$。[实际解](../Tests/Counterexamples/PACBFTrackingCycle.lean#L32)为
+
+$$
+(p,p',p'',p''')=(5+\cos t,-\sin t,-\cos t,\sin t).
+$$
+
+[相对阶](../Examples/PACBFTrackingFourth.lean#L77)为 4，[四阶导数](../Tests/Counterexamples/PACBFTrackingCycle.lean#L41)正是输入，含初点右导。令 $z=p-5$，则 $e=z'''+z''+z'+z=0$，故 $V=e^2=0$、$\delta=0$ 且[软行取等](../Tests/Counterexamples/PACBFTrackingCycle.lean#L61)。三个正系数给出的多项式为 $(\lambda+1)(\lambda^2+1)$，其中一对纯虚根允许振荡持续存在。
+
+**硬约束核查**　恒等增益下已有[辅助 HOCBF 证书](../Examples/PACBFTrackingFourth.lean#L153)。[前四级](../Tests/Counterexamples/PACBFTrackingCycle.lean#L76)依次为 $5+\cos t$、$5+\cos t-\sin t$、$5-2\sin t$、$5-2\cos t-2\sin t$。代入实际输入后，[末行](../Tests/Counterexamples/PACBFTrackingCycle.lean#L87)为 $5-4\cos t$。五个值均至少为 1。
+
+**结论**　沿 $2n\pi$ 和 $(2n+1)\pi$ 分别得到 6 和 4，所以[不存在任何实数极限](../Tests/Counterexamples/PACBFTrackingCycle.lean#L95)。[总定理](../Tests/Counterexamples/PACBFTrackingCycle.lean#L109)只检验这个辅助块，不假设它来自完整物理 QP 的最优解。改用稳定因子和衰减误差可保证[四坐标收敛](Chapter6Coverage.md#tracking-convergence)。
+
+<a id="racbf-137"></a>
+
+## 反例 137 · RACBF 代数软行通过，实际右导数却违反软行
+
+**被检验的推断**　通用 `Design.error` 允许任意状态函数。如果没有可微性保证，能否直接从式 (6.32) 的代数检验推出沿解的逐点微分不等式？
+
+**构造**　物理系统与辅助系统均为积分器，取 $(u,\nu)=(1,1)$，在 $[0,1]$ 上令 $(x,r)=(2+t,1+t)$。取 $e(r)=1+|r-1|$，$V=e^2$，衰减率为 1。令 $\delta(0)=1$，在 $0<t\le1$ 时令 $\delta(t)=8$。该[可行过程](../Tests/Counterexamples/RACBFNonsmooth.lean#L123)满足两条硬约束，$x-r=1$ 且 $r>0$。[运行代价](../Tests/Counterexamples/RACBFNonsmooth.lean#L140)在 $(0,1]$ 为 66，初点的松弛跳变不破坏可积性。
+
+| 初点检验 | Lean 验证结果 |
+| --- | --- |
+| 状态函数 | $V$ 在 $r=1$ 的左右导数分别为 $-2$ 和 $2$，[不可微](../Tests/Counterexamples/RACBFNonsmooth.lean#L51)。此处 [`fderiv` 默认取零](../Tests/Counterexamples/RACBFNonsmooth.lean#L57)。 |
+| 代数软行 | [残差](../Tests/Counterexamples/RACBFNonsmooth.lean#L106)为 $0+V(1)=1=\delta(0)$。 |
+| 实际轨迹 | $V(1+t)=(1+t)^2$ 在初点的[区间内导数](../Tests/Counterexamples/RACBFNonsmooth.lean#L157)为 2，[真实残差](../Tests/Counterexamples/RACBFNonsmooth.lean#L166)为 $2+1=3>1$。 |
+
+[总定理](../Tests/Counterexamples/RACBFNonsmooth.lean#L173)否定无正则性假设的逐点推广。违例只在初点出现，未否定几乎处处的说法，也未否定原书光滑正规形。[对照](../Tests/Counterexamples/RACBFNonsmooth.lean#L63)把误差换成 $|r-1|$，误差仍有尖点，平方却是光滑函数。可直接对平方施加[沿解求导所需的条件](Chapter6Coverage.md#tracking-convergence)。
+
+<a id="pacbf-138"></a>
+
+## 反例 138 · 辅助输入方向反转后，冻结代价可无下界
+
+**被检验的推断**　将式 (6.21)–(6.22) 中的正系数线性罚项直接用于负方向的辅助输入。即使有完整 PACBF 证书、正权重、有限物理输入盒和可行决策，冻结优化是否一定能取到最小值？
+
+**模型与证书**　[物理系统与辅助系统](../Examples/PACBFOrientation.lean#L49)为 $\dot x=v,\ \dot v=u\in[-1,1],\ \dot p=g\nu$。取 $b=x$、$\alpha(x)=2x^3/(1+x^2)$，其余增益为恒等函数。这里 $r$ 表示末权。第一层为 $h=v+p\alpha(x)$，[辅助行](../Examples/PACBFOrientation.lean#L65)与[真实主行](../Examples/PACBFOrientation.lean#L165)分别为
+
+$$
+p+g\nu\ge0,\qquad u+g\nu\alpha(x)+p\alpha'(x)v+rh\ge0.
+$$
+
+[完整主链域的见证](../Examples/PACBFOrientation.lean#L216)适用于每个 $g\ne0$、每个满足 $x\ge0,h\ge0$ 的状态和每个 $r\ge0$。令 $u=0$、$q=g\nu$。当 $x>0$ 时取 $q=\max(-p,-p\alpha'(x)v/\alpha(x))$。当 $x=0$ 时，$\alpha(0)=\alpha'(0)=0$，取 $q=-p$，主行只剩 $rh\ge0$。由此得到[递归定义的证书](../Examples/PACBFOrientation.lean#L238)和[原书展开式的证书](../Examples/PACBFOrientation.lean#L257)。
+
+**冻结见证**　固定 $g=-1$、$t=0$、$(x,v,p)=(1,0,1)$，两个跟踪目标都为 1。努力函数取平方，四项归一化权重均为 $1/4$，四种尺度均为 1，已核对[权重和物理尺度](../Examples/PACBFOrientation.lean#L271)。此时 $\nu\le1$，主行为 $u-\nu+r\ge0$。对任意 $N\ge0$ 取
+
+$$
+(u,\nu,r,\delta)=(0,-N,1,0).
+$$
+
+| 检查项 | Lean 结论 |
+| --- | --- |
+| [冻结程序可行](../Tests/Counterexamples/PACBFNegativeChannel.lean#L32) | 物理输入满足静态和时变约束，末权非负。 |
+| [各行裕量](../Tests/Counterexamples/PACBFNegativeChannel.lean#L38) | 主行与辅助行均为 $1+N$，误差为零，松弛为零，软行取等。 |
+| [两种代价](../Tests/Counterexamples/PACBFNegativeChannel.lean#L46) | 物理努力、松弛和末权偏差的代价均为零，故两式在该射线上都等于 $-N/4$。 |
+
+给定任何候选下界 $b_0\in\mathbb R$，取 $N=\max(0,1-4b_0)$ 即得代价严格小于 $b_0$。[总定理](../Tests/Counterexamples/PACBFNegativeChannel.lean#L71)同时证明两个冻结问题可行、可行代价无下界、均无最优解。见[正通道对照与变量替换](Chapter6Coverage.md#pacbf-attainment)。
+
+**边界**　原书式 (6.18) 写出下界时已限定通道系数为正。本例针对保留原线性罚项的负通道扩展。取 $\mu=-\nu$ 使动力学变成 $\dot p=\mu$ 后，同一代价中的线性项是 $-\mu/4$。改用 $+\mu/4$ 会改变优化目标。这里没有证明整段轨迹上积分目标无下界。
+
+<a id="racbf-139"></a>
+
+## 反例 139 · 联合安全域上处处唯一最优，仍无局部 Lipschitz 最优反馈
+
+**待检验的推论**　若式 (6.33) 对应的每个冻结 QP 都有唯一最优解，能否直接取得定理 6.4 所需的控制器正则性？[Lean 总定理](../Tests/Counterexamples/RACBFFeedback.lean#L190)给出否定答案。失效点处两条安全裕量均为 1。
+
+**完整系统**　取 $\dot x=u-1,\ \dot r=\nu$，两链一阶，增益为恒等函数。令 $x_+=\max(x,0)$，取
+
+$$
+b(x)=2+x+\frac23 x_+^{3/2},\qquad b'(x)=1+\sqrt{x_+}.
+$$
+
+[实现](../Examples/RACBFMoving.lean#L148)使用 $x\sqrt{x}$，Lean 中 `Real.sqrt` 在非正半轴取零。[导数证明](../Examples/RACBFMoving.lean#L150)在零点直接检查差商。导数连续且至少为 1，在[零点附近没有 Lipschitz 界](../Tests/Counterexamples/RACBFFeedback.lean#L168)。静态输入均无限制，[定义 6.2 的证书](../Examples/RACBFMoving.lean#L172)成立。冻结程序另有物理盒 $[-2,2]$，跟踪目标、衰减率与罚权均取 1，代价为 $u^2+\nu^2+\delta^2$。
+
+**排除不可行和多解的干扰**　对任意 $t\ge0$ 和联合安全点 $0\le r\le b(x)$，常输入 $(1,0)$ 满足[全部硬约束](../Tests/Counterexamples/RACBFFeedback.lean#L39)，软约束可用松弛补足。物理盒紧、代价严格凸，调用 [RACBF-043](TheoremIndex.md#racbf-043) 得到[逐点唯一最优](../Tests/Counterexamples/RACBFFeedback.lean#L53)。因此确实存在[全域最优选择](../Tests/Counterexamples/RACBFFeedback.lean#L69)。
+
+**破坏局部估计**　固定 $r=1$，比较 $(0,1)$ 和 $(s^2,1)$，其中 $0<s\le1/4$。记 $a=1+s,\ d=s-s^2-\frac23s^3$，两点都在[严格安全域](../Examples/RACBFMoving.lean#L187)。[完整约束](../Examples/RACBFMoving.lean#L198)为 $-2\le u\le2,\ \nu\ge-1,\ au-\nu\ge d,\ \delta\ge0$。对应[唯一最优解](../Examples/RACBFMoving.lean#L262)在 $s=0$ 取零，在 $s>0$ 时为
+
+$$
+(u^*,\nu^*,\delta^*)=\left(\frac{ad}{1+a^2},-\frac{d}{1+a^2},0\right).
+$$
+
+由 $d\ge s/2$ 和 $1+a^2\le3$，得 $|u^*|,|\nu^*|\ge s/6$，而状态距离只有 $s^2$。给定任意有限常数 $K\ge0$ 和任意相对邻域，可在其中[选取](../Tests/Counterexamples/RACBFFeedback.lean#L102)满足 $K s^2<s/6$ 的点。即使只要求在某个相对邻域内逐点最优，两个分量及联合输入都[无法满足局部 Lipschitz 估计](../Tests/Counterexamples/RACBFFeedback.lean#L130)。
+
+**边界**　该例没有否定定理 6.4 的条件命题。它排除了从逐点唯一性直接推出最优状态反馈正则性的推论。常输入仍是 Lipschitz 的可行控制。这里没有断言最优反馈不连续、沿某条解的时间信号不规则、闭环无解或实际失去安全性。见[投影充分条件与正例](Chapter6Coverage.md#racbf-feedback)。
 
 ## 更新规则
 

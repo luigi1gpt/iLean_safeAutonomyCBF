@@ -13,6 +13,7 @@ public import ILeanSafeAutonomyCBF.Adaptive.RelaxationProjection
 public import ILeanSafeAutonomyCBF.Adaptive.RelaxationTracking
 public import ILeanSafeAutonomyCBF.Adaptive.Strict
 public import ILeanSafeAutonomyCBF.Adaptive.TimedForce
+public import ILeanSafeAutonomyCBF.Adaptive.TrackingConvergence
 public import ILeanSafeAutonomyCBF.CBF.ForwardInvariance
 public import ILeanSafeAutonomyCBF.CBF.Restricted
 public import ILeanSafeAutonomyCBF.CBF.Violation
@@ -74,6 +75,7 @@ public import ILeanSafeAutonomyCBF.Optimization.ScalarInterval
 public import ILeanSafeAutonomyCBF.SampledData.BrakingLoss
 public import ILeanSafeAutonomyCBF.SampledData.StoppingMargin
 public import ILeanSafeAutonomyCBF.SampledData.TrackingError
+public import ILeanSafeAutonomyCBF.Synthesis.AdaptiveAttainment
 public import ILeanSafeAutonomyCBF.Synthesis.AdaptiveComparison
 public import ILeanSafeAutonomyCBF.Synthesis.AdaptiveDimension
 public import ILeanSafeAutonomyCBF.Synthesis.AdaptiveFeasibility
@@ -81,6 +83,7 @@ public import ILeanSafeAutonomyCBF.Synthesis.AdaptiveHoldMargin
 public import ILeanSafeAutonomyCBF.Synthesis.AdaptiveProcess
 public import ILeanSafeAutonomyCBF.Synthesis.AdaptiveRetarget
 public import ILeanSafeAutonomyCBF.Synthesis.AdaptiveSimulation
+public import ILeanSafeAutonomyCBF.Synthesis.AdaptiveTracking
 public import ILeanSafeAutonomyCBF.Synthesis.CBFQP
 public import ILeanSafeAutonomyCBF.Synthesis.DirectResidual
 public import ILeanSafeAutonomyCBF.Synthesis.FeasibilityQP
@@ -95,3 +98,4 @@ public import ILeanSafeAutonomyCBF.Synthesis.HOCBFMargin
 public import ILeanSafeAutonomyCBF.Synthesis.HOCBFQP
 public import ILeanSafeAutonomyCBF.Synthesis.HOCBFQPGeometry
 public import ILeanSafeAutonomyCBF.Synthesis.RelaxationFeasibility
+public import ILeanSafeAutonomyCBF.Synthesis.RelaxationFeedback

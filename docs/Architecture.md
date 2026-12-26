@@ -2,7 +2,7 @@
 
 [查看当前进度](../README.md#形式化路线) · [按原书逐项验收](BookMap.md) · [数学假设与反例](Assumptions.md)　本文的七个阶段按数学依赖划分。路线表按原书编号列出研究任务，每项注明所属的架构阶段。
 
-**[第 6 章开发版](Chapter6Coverage.md)**　主库共 [188 个专题模块](#modules)、292 条项目内直接依赖、[1102 条公开定理与引理](TheoremIndex.md)。[反例清单](Assumptions.md#pacbf-118)共 135 项。另列 16 个规划模块。第 6 章以 `v0.5.0` 为稳定基线，已覆盖[带权比较、选权、PACBF、逐步可行性与 ACC 鲁棒安全](#pacbf)，并新增 [RACBF 双链安全、输入消元、跟踪、优化与鲁棒保持](#racbf)、[两种自适应方法的比较](#compare632)和[二阶 RACBF-ACC](#acc633)。
+**[第 6 章开发版](Chapter6Coverage.md)**　主库共 [193 个专题模块](#modules)、299 条项目内直接依赖、[1122 条公开定理与引理](TheoremIndex.md)。[反例清单](Assumptions.md#pacbf-118)共 139 项。另列 16 个规划模块。第 6 章以 `v0.5.0` 为稳定基线，已覆盖[带权比较、选权、PACBF、逐步可行性与 ACC 鲁棒安全](#pacbf)，并新增 [RACBF 双链安全、输入消元、跟踪、优化与鲁棒保持](#racbf)、[两种自适应方法的比较](#compare632)和[二阶 RACBF-ACC](#acc633)。
 
 **[v0.5.0 正式版](Release.md#v0-5-0) · [第 5 章最终复审](Chapter5Remediation.md#final-review)**　保持 `9a9d00c` 的 Lean 模块和导入关系。[章节归属](TheoremAdmission.md#chapter-membership)独立于索引来源和章节回链。该版主库共 [154 个专题模块](#migration)、234 条项目内直接依赖、[883 条公开定理与引理](TheoremIndex.md)。[反例清单](Assumptions.md#table-117)共 117 项。[实验数据的条件推论](#experiment-evidence)单列在测试层。[采样评分](#score-evidence)区分试验、逐点求解与保持段执行。[制动损失](#braking-loss)比较等长回放的位移和加速度投入。[双盘约束](#opposed-rows)给出分别可行与联合不可行的精确条件。[平移迁移](#translated-replay)区分初筛、增广决策与最优回放。[两轮反馈](#feedback-rounds)划分批次停止与部署域保证。发布时另列 20 个规划模块。[Learning.ReplayChoice](#replay-choice) 复用完整窗口和常输入解唯一性。[Learning.RegularDepth](#regular-depth) 比较单步与完整判定。[Learning.StoppingRate](#stopping-rate) 给出失败率换算与停止保证。[Learning.AugmentedHold](#augmented-hold) 给出增广最优保持的递归可行性与采样间安全证书。[首次激活评分](#score-derivative)区分网格上的索引稳定与连续事件的横截条件。[算法 1](#search-priority)区分回放诊断、停止优先级与回退复验。[逐层正则性](#power-regularity)给出幂增益的光滑条件及沿解的导数判据。[全局解与重启](#global-restarts)区分域内存在、沿解保持和逐时计划。[连续分类](#continuous-labels)给出接受域的闭性要求与精确分数的构造。[多行计划](#joint-restarts)连接物理约束、经典 OCP 与固定时域重启。
 
@@ -955,7 +955,7 @@ iLean_safeAutonomyCBF/
 │  │  ├─ {Barrier, Invariant, Forward, Existence, Family, RowBridge, Recursive, FiniteHorizon, CertifiedHold, Candidate, CandidateDomain}
 │  │  └─ {HighOrder, HighOrderControl, Endpoint, Comparison, LowerBound}
 │  ├─ SampledData/{Schedule, BrakingLoss, StoppingMargin, TrackingError, Coverage, IntervalSafety, PrefixIntegral}
-│  ├─ Adaptive/{WeightedChain, PACBF, WeightSelection, ConstantChain, Strict, Objective, Tracking, TimedForce, Recovery, RobustGap, RACBF, Relaxation, RelaxationInput, RelaxationTracking, RelaxationNoise, RelaxationGap, RelaxationProjection, RelaxationHold, Existence, ComparisonTrajectory, Hybrid}
+│  ├─ Adaptive/{WeightedChain, PACBF, WeightSelection, ConstantChain, Strict, Objective, ObjectiveSublevel, Tracking, TimedForce, Recovery, RobustGap, RACBF, Relaxation, RelaxationInput, RelaxationTracking, TrackingConvergence, RelaxationNoise, RelaxationGap, RelaxationProjection, RelaxationHold, Existence, ComparisonTrajectory, Hybrid}
 │  ├─ Robust/Bounds
 │  ├─ EventDriven/{Trigger, Coverage, Safety}
 │  ├─ OptimalControl/{Problem, Conjunction, CBF, Feasibility, QuadraticBounds, HighOrder, Reference}
@@ -965,9 +965,9 @@ iLean_safeAutonomyCBF/
 │  │  ├─ {CBFQP, FeedbackSafety, FeedbackTracking, HeldCBF, HeldEndpoint, HeldFeasibility, FeasibilityQP}
 │  │  ├─ {HOCBFQP, HOCBFQPGeometry, HOCBFMargin, HeldSafety, HeldProjection}
 │  │  ├─ {HighOrderFeasibility, DirectResidual}
-│  │  ├─ {AdaptiveQP, AdaptiveProcess, AdaptiveFeasibility, AdaptiveRetarget, DisturbedHold, AdaptiveHoldMargin}
-│  │  ├─ {RelaxationQP, RelaxationGeometry, RelaxationFeasibility}
-│  │  ├─ {AdaptiveComparison, AdaptiveSimulation, AdaptiveDimension}
+│  │  ├─ {AdaptiveQP, AdaptiveAttainment, AdaptiveProcess, AdaptiveFeasibility, AdaptiveRetarget, DisturbedHold, AdaptiveHoldMargin}
+│  │  ├─ {RelaxationQP, RelaxationGeometry, RelaxationFeasibility, RelaxationFeedback}
+│  │  ├─ {AdaptiveComparison, AdaptiveSimulation, AdaptiveDimension, AdaptiveTracking}
 │  │  └─ OCBF
 │  ├─ Recovery/PositiveDegree
 │  ├─ Learning/
@@ -1319,6 +1319,12 @@ iLean_safeAutonomyCBF/
 
 [第 6.3.3 节](Chapter6Coverage.md#acc633)将通用二阶双链放在 `Adaptive/RelaxationGap`，由 `Adaptive/RelaxationProjection` 公开导出。前者处理实际解与扰动，后者消去辅助输入并刻画物理力域。两个模块都不含车辆参数。车辆的 [Lie 导数](../Examples/RACBFVehicle.lean)、[冻结优化](../Examples/RACBFACC.lean)与[最优解存在性](../Examples/RACBFOptimal.lean)留在案例层。半幅反馈复用已有车辆路径，全幅反馈证明[新速度界及解存在](../Examples/RACBFFullFlow.lean)。[指定反馈](../Examples/RACBFFullPolicy.lean)与[所有最优命令的条件定理](../Examples/RACBFOptimalRun.lean)分别陈述，避免在归纳时替换控制器。主库与下游均不依赖测试。
 
+[P2-06](Chapter6Remediation.md#p2-06) 的 [Synthesis/RelaxationFeedback](../ILeanSafeAutonomyCBF/Synthesis/RelaxationFeedback.lean) 只依赖 [PointProblem](../ILeanSafeAutonomyCBF/Optimization/QuadraticProgram.lean#L40)。它从主行投影和完整可行性推出唯一最优决策，再用参数域上的行系数和阈值证明[最优反馈局部 Lipschitz](Chapter6Coverage.md#racbf-feedback)。[一阶模型](../Examples/RACBFMoving.lean)负责把真实的 `RACBF.Design.point` 化为所需的行，供[反例 139](../Tests/Counterexamples/RACBFFeedback.lean#L190)和[正例](../Tests/RACBFFeedback.lean#L99)共用。[下游](../integration/Downstream/IntegralDemo/RACBFFeedback.lean)从总入口复用投影定理，自行给出两参数约束。
+
+[P2-05](Chapter6Remediation.md#p2-05) 将目标函数的界与具体约束分开。[Adaptive/ObjectiveSublevel](../ILeanSafeAutonomyCBF/Adaptive/ObjectiveSublevel.lean) 对归一化目标证明连续性和两种紧性条件。[Synthesis/AdaptiveAttainment](../ILeanSafeAutonomyCBF/Synthesis/AdaptiveAttainment.lean) 组合已有冻结程序，证明可行集闭性、最小可行末权及[最优解存在性](Chapter6Coverage.md#pacbf-attainment)。总入口通过后者同时导出这两个专题。[二阶模型](../Examples/PACBFOrientation.lean)、[反例 138](../Tests/Counterexamples/PACBFNegativeChannel.lean)和[通道方向对照](../Tests/PACBFAttainment.lean)只在主库之外依赖具体坐标和参数。
+
+[P2-04](Chapter6Remediation.md#p2-04) 将[跟踪的分析条件](Chapter6Coverage.md#tracking-convergence)与具体优化过程分开。[Adaptive/TrackingConvergence](../ILeanSafeAutonomyCBF/Adaptive/TrackingConvergence.lean) 复用两类跟踪误差的共同定义和一阶滤波引理，给出全时误差衰减与四阶坐标收敛。[Synthesis/AdaptiveTracking](../ILeanSafeAutonomyCBF/Synthesis/AdaptiveTracking.lean) 从原有两种可行过程取出实际软行及区间内导数，无需改变 `Design` 的字段或构造方式。[四阶积分链](../Examples/PACBFTrackingFourth.lean)及其[正例](../Tests/PACBFTrackingStable.lean)、[周期反例](../Tests/Counterexamples/PACBFTrackingCycle.lean)和[不可微的 RACBF 检验](../Tests/Counterexamples/RACBFNonsmooth.lean)均留在主库之外。
+
 [P2-03](Chapter6Remediation.md#p2-03) 的 [AdaptiveRetarget](../ILeanSafeAutonomyCBF/Synthesis/AdaptiveRetarget.lean) 仅依赖 `AdaptiveFeasibility`。它复用 `Program.Recursive` 与 `InvariantThrough`，分开检查最优解存在性、所有最优解的可执行性、最优后继与终端可行性。切换结果适用于同一状态、决策类型和转移关系下的两个程序。比较不同辅助系统的执行仍使用 `AdaptiveSimulation`。[反例 135 的模型](../Examples/PACBFSaturation.lean)、[采样递归检验](../Tests/PACBFSaturationRecursive.lean)和[连续重求解](../Tests/PACBFSaturationScope.lean)保留在主库之外。
 
 [P2-02](Chapter6Remediation.md#p2-02) 将两类证书的安全结论与解的延拓分开。[Adaptive.Existence](../ILeanSafeAutonomyCBF/Adaptive/Existence.lean)接收指定起点的全时解，或从联合闭环的统一状态 Lipschitz 界和时间连续性构造解。[Dynamics.LocalGrowth](../ILeanSafeAutonomyCBF/Dynamics/LocalGrowth.lean)仅依赖通用的解拼接模块，允许各时间窗使用不同步长。应用方可用线性增长或紧集保持取得 `HasSolutionFrom` 后再调用两类 `exists_safe`。这保留了通用延拓结论在其他动力系统中的可复用性。[反例 134](Assumptions.md#racbf-134)的阈值和精确逃逸时间只针对其指定闭环，保留在 `Examples` 和 `Tests`。
@@ -1329,7 +1335,7 @@ iLean_safeAutonomyCBF/
 
 ### 导入规则
 
-- [总入口](../ILeanSafeAutonomyCBF.lean)通过 `public import` 直接导入 95 个专题模块，传递覆盖全部 188 个专题模块。使用 `import ILeanSafeAutonomyCBF` 即可访问全部公开声明。直接导入的模块为`Adaptive.ComparisonTrajectory`、`Adaptive.ConstantChain`、`Adaptive.Existence`、`Adaptive.Hybrid`、`Adaptive.Recovery`、`Adaptive.Relaxation`、`Adaptive.RelaxationHold`、`Adaptive.RelaxationInput`、`Adaptive.RelaxationNoise`、`Adaptive.RelaxationProjection`、`Adaptive.RelaxationTracking`、`Adaptive.Strict`、`Adaptive.TimedForce`、`CBF.ForwardInvariance`、`CBF.Restricted`、`CBF.Violation`、`CLF.ExponentialStability`、`Constraints.JointFeasibility`、`Constraints.OpposedRows`、`Constraints.ScalarBounds`、`Constraints.SymmetricBox`、`Dynamics.GlobalExistence`、`Dynamics.LocalGrowth`、`Dynamics.RelativeDegree`、`Feasibility.CandidateDomain`、`Feasibility.Comparison`、`Feasibility.FiniteHorizon`、`Feasibility.LowerBound`、`Feasibility.Positive`、`Feasibility.RowBridge`、`Feasibility.SecondOrder`、`HOCBF.AlongSolution`、`HOCBF.AuxiliaryBoundedness`、`HOCBF.DirectChannels`、`HOCBF.DirectCoefficient`、`HOCBF.ForwardInvariance`、`HOCBF.HOBF`、`HOCBF.InitialGains`、`HOCBF.IntegralSafety`、`HOCBF.Interval`、`HOCBF.OutputSafety`、`HOCBF.Strict`、`Invariance.Intersection`、`Invariance.Nagumo`、`Invariance.SafeExistence`、`Learning.AugmentedHold`、`Learning.AugmentedMargin`、`Learning.ClosedRegion`、`Learning.ContinuousLabels`、`Learning.FeedbackGuarantee`、`Learning.Generalization`、`Learning.GlobalRestarts`、`Learning.PowerChain`、`Learning.PowerSmooth`、`Learning.Replay`、`Learning.ReplayDiagnosis`、`Learning.RegularDepth`、`Learning.RowDerivative`、`Learning.ScoreDerivative`、`Learning.ScoreEvidence`、`Learning.SearchPriority`、`Learning.StoppingRate`、`Learning.TransverseEvent`、`Learning.TranslatedReplay`、`OptimalControl.CostShift`、`OptimalControl.Feasibility`、`OptimalControl.PiecewiseClassical`、`OptimalControl.PiecewiseCost`、`OptimalControl.SquaredEffort`、`Optimization.RelaxedInterval`、`Optimization.ScalarInterval`、`SampledData.BrakingLoss`、`SampledData.StoppingMargin`、`SampledData.TrackingError`、`Synthesis.AdaptiveComparison`、`Synthesis.AdaptiveDimension`、`Synthesis.AdaptiveFeasibility`、`Synthesis.AdaptiveHoldMargin`、`Synthesis.AdaptiveProcess`、`Synthesis.AdaptiveRetarget`、`Synthesis.AdaptiveSimulation`、`Synthesis.CBFQP`、`Synthesis.DirectResidual`、`Synthesis.FeasibilityQP`、`Synthesis.FeedbackTracking`、`Synthesis.HeldCBF`、`Synthesis.HeldEndpoint`、`Synthesis.HeldFeasibility`、`Synthesis.HeldProjection`、`Synthesis.HeldSafety`、`Synthesis.HighOrderFeasibility`、`Synthesis.HOCBFMargin`、`Synthesis.HOCBFQP`、`Synthesis.HOCBFQPGeometry` 和 `Synthesis.RelaxationFeasibility`。
+- [总入口](../ILeanSafeAutonomyCBF.lean)通过 `public import` 直接导入 99 个专题模块，传递覆盖全部 193 个专题模块。使用 `import ILeanSafeAutonomyCBF` 即可访问全部公开声明。直接导入的模块为`Adaptive.ComparisonTrajectory`、`Adaptive.ConstantChain`、`Adaptive.Existence`、`Adaptive.Hybrid`、`Adaptive.Recovery`、`Adaptive.Relaxation`、`Adaptive.RelaxationHold`、`Adaptive.RelaxationInput`、`Adaptive.RelaxationNoise`、`Adaptive.RelaxationProjection`、`Adaptive.RelaxationTracking`、`Adaptive.Strict`、`Adaptive.TimedForce`、`Adaptive.TrackingConvergence`、`CBF.ForwardInvariance`、`CBF.Restricted`、`CBF.Violation`、`CLF.ExponentialStability`、`Constraints.JointFeasibility`、`Constraints.OpposedRows`、`Constraints.ScalarBounds`、`Constraints.SymmetricBox`、`Dynamics.GlobalExistence`、`Dynamics.LocalGrowth`、`Dynamics.RelativeDegree`、`Feasibility.CandidateDomain`、`Feasibility.Comparison`、`Feasibility.FiniteHorizon`、`Feasibility.LowerBound`、`Feasibility.Positive`、`Feasibility.RowBridge`、`Feasibility.SecondOrder`、`HOCBF.AlongSolution`、`HOCBF.AuxiliaryBoundedness`、`HOCBF.DirectChannels`、`HOCBF.DirectCoefficient`、`HOCBF.ForwardInvariance`、`HOCBF.HOBF`、`HOCBF.InitialGains`、`HOCBF.IntegralSafety`、`HOCBF.Interval`、`HOCBF.OutputSafety`、`HOCBF.Strict`、`Invariance.Intersection`、`Invariance.Nagumo`、`Invariance.SafeExistence`、`Learning.AugmentedHold`、`Learning.AugmentedMargin`、`Learning.ClosedRegion`、`Learning.ContinuousLabels`、`Learning.FeedbackGuarantee`、`Learning.Generalization`、`Learning.GlobalRestarts`、`Learning.PowerChain`、`Learning.PowerSmooth`、`Learning.Replay`、`Learning.ReplayDiagnosis`、`Learning.RegularDepth`、`Learning.RowDerivative`、`Learning.ScoreDerivative`、`Learning.ScoreEvidence`、`Learning.SearchPriority`、`Learning.StoppingRate`、`Learning.TransverseEvent`、`Learning.TranslatedReplay`、`OptimalControl.CostShift`、`OptimalControl.Feasibility`、`OptimalControl.PiecewiseClassical`、`OptimalControl.PiecewiseCost`、`OptimalControl.SquaredEffort`、`Optimization.RelaxedInterval`、`Optimization.ScalarInterval`、`SampledData.BrakingLoss`、`SampledData.StoppingMargin`、`SampledData.TrackingError`、`Synthesis.AdaptiveAttainment`、`Synthesis.AdaptiveComparison`、`Synthesis.AdaptiveDimension`、`Synthesis.AdaptiveFeasibility`、`Synthesis.AdaptiveHoldMargin`、`Synthesis.AdaptiveProcess`、`Synthesis.AdaptiveRetarget`、`Synthesis.AdaptiveSimulation`、`Synthesis.AdaptiveTracking`、`Synthesis.CBFQP`、`Synthesis.DirectResidual`、`Synthesis.FeasibilityQP`、`Synthesis.FeedbackTracking`、`Synthesis.HeldCBF`、`Synthesis.HeldEndpoint`、`Synthesis.HeldFeasibility`、`Synthesis.HeldProjection`、`Synthesis.HeldSafety`、`Synthesis.HighOrderFeasibility`、`Synthesis.HOCBFMargin`、`Synthesis.HOCBFQP`、`Synthesis.HOCBFQPGeometry`、`Synthesis.RelaxationFeasibility` 和 `Synthesis.RelaxationFeedback`。
 - [第 5.2.6 节](#composite)可单独导入 `ILeanSafeAutonomyCBF.Learning.Horizon`。该模块公开导入 `Dynamics.ConstantInput` 和 `Learning.FeedbackReplay`，总入口依次经 `Learning.RegularDepth` 和 `Learning.ReplayChoice` 公开导入该模块，继续导出反馈回放。域外泛化仍由 `Learning.Generalization` 独立导出。
 - [第 4.1 节](#penalty)可按用途独立导入。`Feasibility.Zero` 汇合 `Extrema` 与 `Penalty`，`Feasibility.SecondOrder` 经它导出定理和推论。`Feasibility.Positive` 只依赖 `Feasibility.Penalty`，两条罚权分支都无需引入 QP。只需约束几何时使用 `Constraints.BoxSupport`，通过 `Synthesis.HOCBFMargin` 可将其用于 `Synthesis.HOCBFQP` 中的实际主行。
 - [第 4.2.1 节](#first-order)有两条几何分支。`Constraints.ConflictFree` 经 `Feasibility.Invariant` 接入实际 CBF 行。`Constraints.SymmetricBox` 直接从总入口导出。只需给定闭环解上的一阶结论时导入 `Feasibility.Invariant`，在它之上分别导入 `Feasibility.Candidate` 或 `Feasibility.Recursive`。需要连接第 2 章逐点问题或式 (4.17) 时再导入 `Synthesis.FeasibilityQP`。 [变号点的可行性保持](Chapter4Coverage.md#lower-bound)可单独导入 `Feasibility.LowerBound`，无需依赖 QP。 若要检查哪些采样点还需验证下一次求解，导入 `Feasibility.FiniteHorizon` 即可。它将 `SampledData.Schedule` 的时钟和 `Feasibility.Recursive` 的允许转移结合起来。
@@ -1857,7 +1863,7 @@ python -B scripts/test_evidence.py -v
 
 ## 附录　逐文件依赖清单
 
-下表按拓扑顺序列出 **204 个模块和 320 条直接依赖**，不计 Mathlib、总入口、脚本、案例和测试。路径省略库前缀和 `.lean`。每个依赖项均在使用方之前列出。“仅 Mathlib”表示没有项目内直接依赖。
+下表按拓扑顺序列出 **209 个模块和 327 条直接依赖**，不计 Mathlib、总入口、脚本、案例和测试。路径省略库前缀和 `.lean`。每个依赖项均在使用方之前列出。“仅 Mathlib”表示没有项目内直接依赖。
 
 | 范围 | 专题模块 | 项目内直接依赖 |
 |---|---:|---:|
@@ -1910,7 +1916,10 @@ python -B scripts/test_evidence.py -v
 | 第 6 章 P2-01 新增（PACBF 物理安全过程投影） | 1 | 1 |
 | 第 6 章 P2-02 新增（延拓与全时安全解） | 2 | 5 |
 | 第 6 章 P2-03 新增（目标调整与递归可行性） | 1 | 1 |
-| **当前已实现** | **188** | **292** |
+| 第 6 章 P2-04 新增（内部收敛与沿解求导） | 2 | 3 |
+| 第 6 章 P2-05 新增（辅助方向与最优解存在性） | 2 | 3 |
+| 第 6 章 P2-06 新增（冻结最优反馈的正则性） | 1 | 1 |
+| **当前已实现** | **193** | **299** |
 | 规划中（第 3 组的 `CBF/Reciprocal`以及第 5–7 组） | 16 | 28 |
 
 清单已检查模块重名、悬空引用、拓扑顺序、顶层目录环路与阶段倒置。另核对高阶不变性不依赖一阶定理 2.1 或 QP，第 8 章的 OCBF 不依赖第 4–7 章的专门定理。这些检查针对设计清单，未编译规划中的模块。
@@ -2101,8 +2110,10 @@ python -B scripts/test_evidence.py -v
 | `Adaptive/ConstantChain` | 已实现恒等增益下高阶常数选权的闭段等价式 | `Adaptive/WeightSelection` |
 | `Adaptive/Strict` | 已实现指定层严格保持、物理严格安全与固定轨迹连续选权 | `Adaptive/PACBF`、`Adaptive/WeightSelection` |
 | `Adaptive/Objective` | 已实现时变输入盒、两种积分问题与代价换算 | `Optimization/QuadraticProgram`、`OptimalControl/Problem` |
+| `Adaptive/ObjectiveSublevel` | 已实现归一化目标连续性及两类紧子水平集 | `Adaptive/Objective` |
 | `Adaptive/Tracking` | 已实现标量辅助输入界、移动目标与松弛行 | `CLF/Basic`、`HOCBF/Basic` |
 | `Synthesis/AdaptiveQP` | 已实现联合决策、硬约束判据、最优解实取及其与积分问题的衔接 | `Adaptive/Objective`、`Adaptive/PACBF`、`Adaptive/Tracking` |
+| `Synthesis/AdaptiveAttainment` | 已实现冻结可行集闭性、最小可行末权及最优解存在 | `Synthesis/AdaptiveQP`、`Adaptive/ObjectiveSublevel` |
 | `Synthesis/AdaptiveProcess` | 已实现给定增广过程的联合解、执行行、双链保持及原问题可行性投影 | `Synthesis/AdaptiveQP` |
 | `Synthesis/AdaptiveFeasibility` | 已实现两种激活与首次采样、递归可行的充要条件、实际保持段与多步延续 | `Synthesis/AdaptiveQP` |
 | `Synthesis/AdaptiveRetarget` | 已实现后继覆盖、强制输入、共同可延续域与任意目标切换 | `Synthesis/AdaptiveFeasibility` |
@@ -2116,9 +2127,12 @@ python -B scripts/test_evidence.py -v
 | `Adaptive/Existence` | 已实现 PACBF 与 RACBF 的全时安全解存在性 | `Adaptive/PACBF`、`Adaptive/Relaxation`、`Dynamics/GlobalExistence`、`Invariance/SafeExistence` |
 | `Adaptive/RelaxationInput` | 已实现辅助控制消元、投影判据及非紧域实取的充分条件 | `Adaptive/RACBF` |
 | `Adaptive/RelaxationTracking` | 已实现正规形下移动目标、CLF 输入退化及稳定级联 | `Adaptive/Tracking`、`CLF/Relaxed`、`Foundations/TrackingBound` |
+| `Adaptive/TrackingConvergence` | 已实现误差衰减、三因子增益及四坐标收敛 | `Adaptive/RelaxationTracking` |
 | `Synthesis/RelaxationQP` | 已实现时变盒、RACBF 控制对、松弛及可积过程 | `Adaptive/Objective`、`Adaptive/Relaxation`、`Adaptive/RelaxationInput`、`CLF/Basic` |
+| `Synthesis/AdaptiveTracking` | 已实现两类可行过程的跟踪微分不等式 | `Synthesis/AdaptiveQP`、`Synthesis/RelaxationQP` |
 | `Synthesis/RelaxationGeometry` | 已实现联合仿射表示、标量辅助紧性与最优解 | `Synthesis/RelaxationQP`、`Synthesis/HOCBFQPGeometry` |
 | `Synthesis/RelaxationFeasibility` | 已实现逐行损失界、保持段安全及有限步递归 | `Synthesis/RelaxationGeometry` |
+| `Synthesis/RelaxationFeedback` | 已实现单半空间投影、代价差、唯一最优决策及反馈正则性 | `Optimization/QuadraticProgram` |
 | `Adaptive/RelaxationGap` | 已实现二阶双链的逐层扰动判据和实际轨迹安全 | `Adaptive/WeightedChain` |
 | `Adaptive/RelaxationHold` | 已实现输入响应、辅助下界与主行上界、跨时刻联合可行判据 | `Adaptive/RelaxationGap` |
 | `Adaptive/RelaxationProjection` | 已实现有界与自由辅助输入的消元、最大制动及保守性判据 | `Adaptive/RelaxationGap` |

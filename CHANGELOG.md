@@ -2,6 +2,9 @@
 
 ## 未发布
 
+- 第 6 章 [P2-06](docs/Chapter6Remediation.md#p2-06) 新增 RACBF-075–079。[反例 139](docs/Assumptions.md#racbf-139) 具有全安全域唯一最优解，但两个输入在同一严格内点均无局部 Lipschitz 界。证明[单半空间投影下的充分条件](docs/Chapter6Coverage.md#racbf-feedback)，验证[二次障碍项正例](Tests/RACBFFeedback.lean#L99)与[下游主行切换](docs/LibraryUsage.md#racbf-feedback)。[P2-04 至 P2-06](docs/Chapter6Remediation.md#p2-feedback-checkpoint) 共新增 20 条公开结果和反例 136–139，整改进度 10 / 17。版本仍为 `0.5.0`。
+- 第 6 章 [P2-05](docs/Chapter6Remediation.md#p2-05) 新增 PACBF-119–127。证明[冻结最优解的存在条件](docs/Chapter6Coverage.md#pacbf-attainment)，覆盖 $Q>0$ 与 $Q=0$。登记[反例 138](docs/Assumptions.md#pacbf-138)，核对负方向辅助输入的两种代价均无下界，并在[独立下游](docs/LibraryUsage.md#pacbf-attainment)验证最优值 $7/64$。
+- 第 6 章 [P2-04](docs/Chapter6Remediation.md#p2-04) 新增 PACBF-114–118 与 RACBF-074。证明[沿解跟踪微分不等式、误差衰减及四阶收敛](docs/Chapter6Coverage.md#tracking-convergence)。独立登记[反例 136](docs/Assumptions.md#pacbf-136)和[反例 137](docs/Assumptions.md#racbf-137)，在[独立下游](docs/LibraryUsage.md#tracking-convergence)核验两种最小松弛和相异稳定速率。
 - 第 6 章 [P2-03](docs/Chapter6Remediation.md#p2-03) 增加 PACBF-108–113。以[反例 135](docs/Assumptions.md#pacbf-135)区分最优饱和与强制饱和、保持与连续重求解。给出[后继包含、强制输入和共同可延续域](docs/Chapter6Coverage.md#pacbf-retarget)下的迁移结果。独立下游验证[后继不同仍可任意切换](docs/LibraryUsage.md#pacbf-retarget)。
 
 - 第 6 章 [P2-02](docs/Chapter6Remediation.md#p2-02) 增加 DYN-027–029、PACBF-106–107、RACBF-072–073。分时间窗延拓支持线性增长和紧集保持两种条件，两类自适应反馈均可从指定初态构造全时安全解。[反例 134](docs/Assumptions.md#racbf-134) 给出固定反馈下的精确存在域与逃逸时间。同步增加[独立下游验证](docs/LibraryUsage.md#adaptive-existence)。

@@ -10,7 +10,7 @@
 
 ## 目前可以使用哪些成果
 
-**开发版**　[第 6 章](Chapter6Coverage.md)已完成定义 6.1 与定理 6.1、[定理 6.2](#pacbf-strict)、[定理 6.3 的条件版](#pacbf-qp)及[第 6.2.3 节 ACC 案例](#pacbf-acc)。第 6.3 节已完成 [RACBF 定义 6.2 与定理 6.4 的条件版](#racbf)、[第 6.3.1 节的 RACBF 优化](#racbf-qp)、[第 6.3.2 节的比较](#adaptive-comparison)和[第 6.3.3 节的巡航控制](#racbf-acc)。开发版共 188 个专题模块、1102 条公开定理与引理、135 个编号反例及 51 个独立下游模块。参见[目标切换](#pacbf-retarget)、[全时安全解](#adaptive-existence)、 [PACBF 物理安全投影](#pacbf-process)、[PACBF 保持裕量](#pacbf-hold)与 [RACBF 共同辅助输入](#racbf-hold)。
+**开发版**　[第 6 章](Chapter6Coverage.md)已完成定义 6.1 与定理 6.1、[定理 6.2](#pacbf-strict)、[定理 6.3 的条件版](#pacbf-qp)及[第 6.2.3 节 ACC 案例](#pacbf-acc)。第 6.3 节已完成 [RACBF 定义 6.2 与定理 6.4 的条件版](#racbf)、[第 6.3.1 节的 RACBF 优化](#racbf-qp)、[第 6.3.2 节的比较](#adaptive-comparison)和[第 6.3.3 节的巡航控制](#racbf-acc)。开发版共 193 个专题模块、1122 条公开定理与引理、139 个编号反例及 55 个独立下游模块。参见[最优反馈正则性](#racbf-feedback)、[冻结最优解](#pacbf-attainment)、[辅助跟踪](#tracking-convergence)、[目标切换](#pacbf-retarget)、[全时安全解](#adaptive-existence)、 [PACBF 物理安全投影](#pacbf-process)、[PACBF 保持裕量](#pacbf-hold)与 [RACBF 共同辅助输入](#racbf-hold)。
 
 `v0.5.0` 收录了[第 5 章的 4/4 项](Chapter5Coverage.md#composite)及审查整改 [P1-01](Chapter5Remediation.md#p1-01)、[P1-02](Chapter5Remediation.md#p1-02)、[P1-03](Chapter5Remediation.md#p1-03)、[P1-04](Chapter5Remediation.md#p1-04)、[P2-01](Chapter5Remediation.md#p2-01)、[P2-02](Chapter5Remediation.md#p2-02)、[P2-03](Chapter5Remediation.md#p2-03)、[P2-04](Chapter5Remediation.md#p2-04)、[P2-05](Chapter5Remediation.md#p2-05)、[P2-06](Chapter5Remediation.md#p2-06)、[P2-07](Chapter5Remediation.md#p2-07)、[P2-08](Chapter5Remediation.md#p2-08)、[P2-09](Chapter5Remediation.md#p2-09)、[P2-10](Chapter5Remediation.md#p2-10)、[P3-01](Chapter5Remediation.md#p3-01)、[P3-02](Chapter5Remediation.md#p3-02) 和 [P3-03](Chapter5Remediation.md#p3-03)。[发布版总入口](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/blob/v0.5.0/ILeanSafeAutonomyCBF.lean)直接导入 73 个模块，覆盖 [154 个专题模块](Architecture.md#modules)和 [883 条公开定理与引理](TheoremIndex.md)。[编号反例](Assumptions.md)共 117 项。
 
@@ -2726,6 +2726,64 @@ lake -d integration/Downstream --no-cache env leanchecker --verbose IntegralDemo
 
 [反例 122](Assumptions.md#pacbf-122) 可用于识别仅查采样点的论证。[反例 123](Assumptions.md#pacbf-123) 检验改变目标导致后继状态不同的情形。两个例子都不能用来否定满足保持段假设的结论。若已知大目标的最优控制持续饱和，参见下节的[目标调整判据](#pacbf-retarget)。
 
+<a id="pacbf-attainment"></a>
+
+### 怎样从冻结可行性证明最优解存在
+
+用开发版总入口 `import ILeanSafeAutonomyCBF`。给定 `PACBF.Design`，固定时间 $t$ 和状态 $y$，先核准该点的联合可行性，再区分以下需求。
+
+| 需要的结论 | 调用与补充假设 |
+| --- | --- |
+| 已有一个非空紧子水平集 | 直接使用 [`Program.exists_optimal`](TheoremIndex.md#pacbf-052) 并提供代价在该集合上的连续性。 |
+| 已知每个辅助输入的可行下界 | [`Design.exists_optimal_of_lower`](TheoremIndex.md#pacbf-127) 需要有效的目标参数、努力函数在非负实轴上连续、当前物理域紧和冻结可行。无需额外限制末权。 |
+| 需要最小化所用的紧集 | $Q>0$ 时用 [`isCompact_sublevel_of_lower`](TheoremIndex.md#pacbf-125)。$Q=0$ 时用 [`isCompact_least_sublevel`](TheoremIndex.md#pacbf-126) 和 [`isLeast_terminal`](TheoremIndex.md#pacbf-123)。 |
+| 要排除最优解 | 给出代价无实数下界的证明，调用 [`Program.no_optimal_of_not_bddBelow`](TheoremIndex.md#pacbf-122)。仅证明可行域无界还不够。 |
+
+**独立下游调用**　[二阶 PACBF 过程](../integration/Downstream/IntegralDemo/AdaptiveAttainment.lean#L28)在 $0\le t\le2$ 时的物理域为 $[-3,3-t]$。辅助系统静态输入不受限，实际辅助行 $\nu_0+p\ge0$ 和 $p=1$ 给出[下界 $-1$](../integration/Downstream/IntegralDemo/AdaptiveAttainment.lean#L41)。从原过程提取可行决策后即可写出[完整调用](../integration/Downstream/IntegralDemo/AdaptiveAttainment.lean#L62)。
+
+```lean
+theorem attained {t : ℝ} (ht : t ∈ Icc 0 2) : ∃ z, (B.point t (y t)).IsOptimal z :=
+  B.exists_optimal_of_lower (L := fun _ ↦ -1) valid effort (compact_box ht) (lower t)
+    (feasible ht)
+```
+
+- 原设计 $Q=1/4$ 时，[所有可行子水平集紧](../integration/Downstream/IntegralDemo/AdaptiveAttainment.lean#L57)。
+- 保留全部约束，改取 $Q=0,c_0=1/2$，其余权重仍为 $1/4$。主行斜率为 $\exp(-t)>0$，故可以任意增大可行末权而不改变代价。[每个非空可行子水平集都不紧](../integration/Downstream/IntegralDemo/AdaptiveAttainment.lean#L112)，但[存在最优解且最小末权截面紧](../integration/Downstream/IntegralDemo/AdaptiveAttainment.lean#L82)。
+- [显式求解](../integration/Downstream/IntegralDemo/AdaptiveAttainment.lean#L159)得到 $(u,\nu_0,r,\delta_0)=(0,3/8,t,1/4)$，最小值为 $7/64$。把 $r$ 改为[最小可行值](../integration/Downstream/IntegralDemo/AdaptiveAttainment.lean#L175) $\max(0,(5t-3)/8)$ 后，[仍取到同一最小值](../integration/Downstream/IntegralDemo/AdaptiveAttainment.lean#L189)。原轨迹要求 $p\equiv1$，因而要求 $\nu_0=0$。不能把上述冻结最优指令直接拼成该轨迹的最优执行。
+
+在仓库根目录执行以下命令，分别复验[负通道反例](Assumptions.md#pacbf-138)、[正向与换坐标对照](../Tests/PACBFAttainment.lean)和下游调用。
+
+```powershell
+lake --no-cache build Tests.Counterexamples.PACBFNegativeChannel Tests.PACBFAttainment
+lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.AdaptiveAttainment
+```
+
+<a id="tracking-convergence"></a>
+
+### 怎样从实际软行得到跟踪保证
+
+使用本地开发版总入口 `import ILeanSafeAutonomyCBF`，打开 `SafeAutonomyCBF`。先确定手头证据能覆盖哪一段时间。
+
+| 已有证据 | 可直接使用的结论 |
+| --- | --- |
+| PACBF 增广过程 `h`、通道 `i`、时刻证明 `ht` 和误差平方的可微性 `hd` | [`B.tracking_of_augmented h i ht hd`](TheoremIndex.md#pacbf-114) 返回区间内导数及其与同一通道松弛的关系。 |
+| RACBF 的 `FeasibleOn` 证明 `h` | [`h.tracking ht hd`](TheoremIndex.md#racbf-074) 取得同样的逐点结论。两者都可用 `obtain ⟨d, hdV, hle⟩ := …` 提取导数、导数证明与不等式。 |
+| 整条时间射线上有实际解、正衰减率、平方沿途可微、逐时执行且松弛趋零 | [`PACBF.trackingError_tendsto_of_row`](TheoremIndex.md#pacbf-115) 给出标量误差趋零。 |
+| 另有四阶正规形和三个正速率 | 调用 [`PACBF.fourth_tendsto_of_row`](TheoremIndex.md#pacbf-118)。若已知误差趋零和前三个坐标的导数关系，可直接用 [`fourth_tendsto_of_error`](TheoremIndex.md#pacbf-117)，无需构造优化问题。 |
+
+在[闭区间下游例](../integration/Downstream/IntegralDemo/TrackingConvergence.lean)中，固定状态轨迹，允许全部可行决策竞争。利用导数唯一性证明下界，再用一个可行过程取到它。
+
+- [PACBF 二阶实例](../integration/Downstream/IntegralDemo/TrackingConvergence.lean#L30) 的 0 号通道误差恒为 $-1$，故 $[0,2]$ 内逐时最小松弛为 1。
+- [RACBF 实例](../integration/Downstream/IntegralDemo/TrackingConvergence.lean#L90) 取 $x=t+2,r=t+1$，$e=|r-1|$。在初点误差不可微，但[平方光滑](../integration/Downstream/IntegralDemo/TrackingConvergence.lean#L64)。任给 $T>0$ 和 $t\in[0,T]$，最小松弛为 $2t+t^2$，由[同一过程](../integration/Downstream/IntegralDemo/TrackingConvergence.lean#L76)取到。两例均未比较不同轨迹的总成本。
+- [全时四阶实例](../integration/Downstream/IntegralDemo/FourthTracking.lean#L52) 用 `Fin 4 → ℝ` 独立表示坐标。取速率 $(1,2,3)$，对应系数 $(6,11,6)$。$p=5+\exp(-t)$ 从 6 出发，[RACBF 移动误差恒零](../integration/Downstream/IntegralDemo/FourthTracking.lean#L43)。同一误差可直接交给 PACBF 的四阶定理，得到 $(5,0,0,0)$ 四个极限。
+- 在同一[独立四阶积分器](../integration/Downstream/IntegralDemo/FourthTracking.lean#L71)上，[实际轨迹](../integration/Downstream/IntegralDemo/FourthTracking.lean#L95)不变，改用速率 $(2,3,4)$ 后，误差变为 $6\exp(-t)$。衰减率为 2 时，[零松弛软行取等](../integration/Downstream/IntegralDemo/FourthTracking.lean#L123)。[直接调用两条全时定理](../integration/Downstream/IntegralDemo/FourthTracking.lean#L133)分别证明误差从 6 趋零、四个坐标趋于 $(5,0,0,0)$。
+
+在仓库根目录执行以下命令即可单独复验两个下游文件。完整的[推导和适用范围](Chapter6Coverage.md#tracking-convergence)说明了为什么还需稳定性条件。
+
+```powershell
+lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.TrackingConvergence IntegralDemo.FourthTracking
+```
+
 <a id="pacbf-retarget"></a>
 
 ### 两个目标下如何复用递归可行性
@@ -3049,6 +3107,45 @@ lake build Tests.Counterexamples.RACBFHorizon Tests.RACBFRecursion Tests.RACBFTr
 lake build Tests.RACBFTarget Tests.RACBFNoise Tests.RACBFScope
 lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.RelaxationQP
 lake -d integration/Downstream --no-cache env leanchecker --verbose IntegralDemo.RelaxationQP
+```
+
+<a id="racbf-feedback"></a>
+
+#### 如何从冻结最优解得到局部 Lipschitz 反馈
+
+[反例 139](Assumptions.md#racbf-139) 说明，逐点取得唯一最优解后仍需估计不同参数下的解。对于两个标量输入，可以使用 [`SafeAutonomyCBF.RACBF.Halfspace`](../ILeanSafeAutonomyCBF/Synthesis/RelaxationFeedback.lean)。该接口接受 `PointProblem (ℝ × ℝ)`，因此也能直接用于 [`RACBF.Design.point`](../ILeanSafeAutonomyCBF/Synthesis/RelaxationQP.lean#L47)。
+
+1. 写出参数域和主行 $a u+c\nu\ge d$，证明所有可行点都满足该行。检查输入努力代价为 $u^2+\nu^2$，松弛罚权严格为正。
+2. 用 `Halfspace.project a c d` 生成决策。证明 $a^2+c^2>0$，再核验该决策满足**完整**程序，尤其是零松弛时的 CLF 行。调用 [`optimal_iff`](../ILeanSafeAutonomyCBF/Synthesis/RelaxationFeedback.lean#L66) 得到最优性的充要条件。
+3. 若只需要投影公式的正则性，使用 [`locallyLipschitzOn`](../ILeanSafeAutonomyCBF/Synthesis/RelaxationFeedback.lean#L93)。若要证明任一逐点求解器的选择在指定域上局部 Lipschitz，使用 [`feedback`](../ILeanSafeAutonomyCBF/Synthesis/RelaxationFeedback.lean#L120)。紧域上可通过 `LocallyLipschitzOn.exists_lipschitzOnWith_of_compact` 得到共同常数，参见[一维切片](../Tests/RACBFFeedback.lean#L86)和[二维联合状态](../Tests/RACBFFeedback.lean#L269)。
+
+**独立下游**　[两参数程序](../integration/Downstream/IntegralDemo/RACBFFeedback.lean#L22)取 $p\in\mathbb R,\ q\le1$。最小化 $u^2+\nu^2+2\delta^2$，约束为 $pu-2\nu\ge q,\ -1\le u\le1,\ \nu\ge-1,\ \delta\ge u-1/2$。由主行投影得到
+
+$$
+(u^*,\nu^*,\delta^*)=\left(\frac{p\max(0,q)}{p^2+4},\frac{-2\max(0,q)}{p^2+4},0\right).
+$$
+
+[额外约束的裕量](../integration/Downstream/IntegralDemo/RACBFFeedback.lean#L35)来自 $|u^*|\le1/4,\ \nu^*\ge-1/2,\ u^*-1/2\le-1/4$。据此验证[唯一最优](../integration/Downstream/IntegralDemo/RACBFFeedback.lean#L62)。主行[恰在 $q\ge0$ 时取等](../integration/Downstream/IntegralDemo/RACBFFeedback.lean#L80)。[任意最优选择](../integration/Downstream/IntegralDemo/RACBFFeedback.lean#L67)在整个参数域局部 Lipschitz，包括切换点。
+
+下列调用节选自独立项目。`strip`、`program`、`normal_pos` 和 `feasible` 均由下游定义或证明。该文件只导入主库总入口及 Mathlib。
+
+```lean
+theorem optimal_feedback {k : ℝ × ℝ → (ℝ × ℝ) × ℝ}
+    (hk : ∀ x ∈ strip, (program x).IsOptimal (k x)) : LocallyLipschitzOn strip k :=
+  Halfspace.feedback (Q := program) (a := Prod.fst) (b := fun _ ↦ -2) (d := Prod.snd)
+    LipschitzWith.prod_fst.locallyLipschitz.locallyLipschitzOn
+    (LocallyLipschitz.const _).locallyLipschitzOn
+    LipschitzWith.prod_snd.locallyLipschitz.locallyLipschitzOn
+    (fun x _ ↦ normal_pos x) (fun _ _ _ ↦ rfl) (by norm_num [program])
+    (fun _ _ _ hz ↦ hz.1.1) (fun _ hx ↦ feasible hx) hk
+```
+
+在仓库根目录复验反例、正例和独立下游。
+
+```powershell
+lake --no-cache build Tests.Counterexamples.RACBFFeedback Tests.RACBFFeedback
+lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.RACBFFeedback
+lake -d integration/Downstream --keep-toolchain --no-cache env leanchecker --verbose IntegralDemo.RACBFFeedback
 ```
 
 <a id="adaptive-comparison"></a>

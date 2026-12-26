@@ -1101,3 +1101,23 @@ v0.6.0-dev	PACBF-110	add	SafeAutonomyCBF.PACBF.Program.Recursive.of_next_subset	
 v0.6.0-dev	PACBF-111	add	SafeAutonomyCBF.PACBF.Program.Recursive.retarget_of_forced	4342223679265903761	可行性唯一确定实际输入时的目标迁移
 v0.6.0-dev	PACBF-112	add	SafeAutonomyCBF.PACBF.Program.switching_iff_exists_common	17299329832538102452	任意目标切换与共同可延续域的等价性
 v0.6.0-dev	PACBF-113	add	SafeAutonomyCBF.PACBF.Program.Switching.recursive_both	13604776666588032166	任意切换保证两个固定目标分别递归可行
+v0.6.0-dev	PACBF-114	add	SafeAutonomyCBF.PACBF.Design.tracking_of_augmented	7097802328891977932	由增广过程得到逐通道跟踪微分不等式
+v0.6.0-dev	PACBF-115	add	SafeAutonomyCBF.PACBF.trackingError_tendsto_of_row	15212778685524071103	沿全时解由消失松弛推出跟踪误差趋零
+v0.6.0-dev	PACBF-116	add	SafeAutonomyCBF.PACBF.trackingError_fourth	13886108221751463304	四阶辅助块的三因子跟踪误差展开
+v0.6.0-dev	PACBF-117	add	SafeAutonomyCBF.PACBF.fourth_tendsto_of_error	4320891631219722109	由末坐标误差衰减推出四个坐标收敛
+v0.6.0-dev	PACBF-118	add	SafeAutonomyCBF.PACBF.fourth_tendsto_of_row	8458859933206502887	由正规形的实际软行推出四个坐标收敛
+v0.6.0-dev	RACBF-074	add	SafeAutonomyCBF.RACBF.Design.FeasibleOn.tracking	7610096843826403412	由 RACBF 可行过程得到跟踪微分不等式
+v0.6.0-dev	PACBF-119	add	SafeAutonomyCBF.PACBF.Objective.continuous_normalized	15429235957790361455	归一化罚函数在决策空间上的连续性
+v0.6.0-dev	PACBF-120	add	SafeAutonomyCBF.PACBF.Objective.Valid.isCompact_sublevel_of_mem	1724488914534650867	限制末权范围时的归一化代价紧子水平集
+v0.6.0-dev	PACBF-121	add	SafeAutonomyCBF.PACBF.Objective.Valid.isCompact_sublevel	6408317540756798549	正末项权重下的归一化代价紧子水平集
+v0.6.0-dev	PACBF-122	add	SafeAutonomyCBF.PACBF.Program.no_optimal_of_not_bddBelow	507420885767746649	可行代价无下界排除最优决策
+v0.6.0-dev	PACBF-123	add	SafeAutonomyCBF.PACBF.Program.isLeast_terminal	1117547441741915662	固定控制与松弛时的最小可行末权
+v0.6.0-dev	PACBF-124	add	SafeAutonomyCBF.PACBF.Design.isClosed_feasible	9567263616475591229	PACBF 冻结程序的可行集闭性
+v0.6.0-dev	PACBF-125	add	SafeAutonomyCBF.PACBF.Design.isCompact_sublevel_of_lower	9121531721287143626	由辅助输入下界推出可行子水平集紧性
+v0.6.0-dev	PACBF-126	add	SafeAutonomyCBF.PACBF.Design.isCompact_least_sublevel	9239627253057558218	零末项权重时的最小末权紧截面
+v0.6.0-dev	PACBF-127	add	SafeAutonomyCBF.PACBF.Design.exists_optimal_of_lower	1454444301896546086	辅助输入有下界时冻结最优解存在
+v0.6.0-dev	RACBF-075	add	SafeAutonomyCBF.RACBF.Halfspace.row	15168148551517036470	半空间投影后的主行值
+v0.6.0-dev	RACBF-076	add	SafeAutonomyCBF.RACBF.Halfspace.cost_gap	13078138065387448667	相对投影点的代价差下界
+v0.6.0-dev	RACBF-077	add	SafeAutonomyCBF.RACBF.Halfspace.optimal_iff	2311622449808749190	完整冻结程序的唯一投影解
+v0.6.0-dev	RACBF-078	add	SafeAutonomyCBF.RACBF.Halfspace.locallyLipschitzOn	7987791950948174667	变法向量半空间投影的局部 Lipschitz 性
+v0.6.0-dev	RACBF-079	add	SafeAutonomyCBF.RACBF.Halfspace.feedback	15952814284067816267	单半空间投影下最优反馈的局部 Lipschitz 性
