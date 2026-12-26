@@ -2,12 +2,21 @@
 
 ## 未发布
 
+- [P1-04](docs/Chapter6Remediation.md#p1-04) 新增 RACBF-064–071，给出[全段联合可行判据](docs/Chapter6Coverage.md#joint-hold)。[反例 132](docs/Assumptions.md#racbf-132) 证明修正增益下原最优输入对立即违反辅助行，单独提高辅助裕量仍可能违反主行。验证双裕量修正的首段执行、备用反馈的任意有限步鲁棒安全和[独立下游复用](docs/LibraryUsage.md#racbf-hold)。[四项 P1 联合验收](docs/Chapter6Remediation.md#p1-checkpoint)覆盖反例 129–132。
+
+- [P1-03](docs/Chapter6Remediation.md#p1-03) 新增 PACBF-097–101，提供[保持裕量与双通道安全判据](docs/Chapter6Coverage.md#hold-margin)。[反例 131](docs/Assumptions.md#pacbf-131) 证明首段保持原唯一最优命令会违反硬约束，净间距和重选可行性仍保持。刻画[首段最小裕量](Examples/PACBFHoldThreshold.lean)，证明备用反馈的任意有限步鲁棒安全，补充[独立下游调用](docs/LibraryUsage.md#pacbf-hold)。
+
+- [P1-02](docs/Chapter6Remediation.md#p1-02) 新增 PACBF-088–096，区分[两种激活](docs/Chapter6Coverage.md#sampled-activation)，证明一步与有限步递归可行的充要条件及实际保持段的充分条件。[反例 130](docs/Assumptions.md#pacbf-130) 验证采样双激活后仍可失效，并给出激活点的精确修正，证明[一次修正后的多步延续](Examples/PACBFSampledContinuation.lean)。新增[独立下游验证](docs/LibraryUsage.md#pacbf-sampled)。开发版共 182 个专题模块、1072 条公开定理与引理、130 个编号反例和 46 个下游模块。
+
+- [P1-01](docs/Chapter6Remediation.md#p1-01) 增加 PACBF-082–087，保留原主链域证书，证明受限域安全及例 6.2 的两种证书判据。登记[反例 129](docs/Assumptions.md#pacbf-129)，增加[独立下游调用](docs/LibraryUsage.md#pacbf-safe-domain)。该项完成时共 182 个专题模块、1063 条公开定理与引理、129 个编号反例及 45 个下游模块。
+- [第 6 章只读审查报告](docs/第6章_自适应控制障碍函数理论库只读审查报告_92558e0.pdf)经 [PR #61](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/pull/61) 合入主分支，检查点为 [9e1fa50](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/9e1fa503ff2dff692b8a5bf6f766ee597d7d0dfc)。
+
 - [第 6.3.3 节](docs/Chapter6Coverage.md#acc633)新增 2 个专题模块与 RACBF-054–063。登记[反例 128](docs/Assumptions.md#racbf-128)，证明同一物理点的三种输入域严格包含，给出初态扰动预算与两条增益门槛。
 - 验证半幅扰动及修正主增益后的全幅扰动反馈。四种固定制动系数及下降场景均有 [300 步递归执行与采样间安全证明](docs/Chapter6Coverage.md#execution633)。另验证[非零辅助输入的 30 秒轨迹](Tests/RACBFMoving.lean#L86)并给出[最优执行的条件版](docs/Chapter6Coverage.md#optimal633)。
 
 - [第 6.3.2 节](docs/Chapter6Coverage.md#projection632)新增 5 个专题模块和 30 条公开结论。登记[反例 127](docs/Assumptions.md#adaptive-127)，证明指定物理输入的消元判据和受限罚权下的包含关系。复用反例 120 证明[紧时间段和无限时域的差别](docs/Chapter6Coverage.md#trajectory632)。
 - 复用反例 122、126，区分[一条最优执行和全部最优执行](docs/Chapter6Coverage.md#recursion632)，证明同一收缩输入盒下，两种方法的存在型和全称最优保持保证均恰好在步数不超过 3 时成立。另验[决策维数与条件成本](docs/Chapter6Coverage.md#dimension632)、[一阶混合扩展](docs/Chapter6Coverage.md#hybrid632)及[独立下游](docs/LibraryUsage.md#adaptive-comparison)。
-- 路线 10 完成 8/8。开发版累计 182 个专题模块、1057 条公开定理与引理、128 个编号反例及 44 个下游模块。项目版本保持 `0.5.0`。
+- 路线 10 完成 8/8。初审前累计 182 个专题模块、1057 条公开定理与引理、128 个编号反例及 44 个下游模块。项目版本保持 `0.5.0`。
 
 - [第 6.3.1 节](docs/Chapter6Coverage.md#program631) 新增 5 个专题模块、30 条公开结论。形式化式 (6.31)–(6.33)，核查 [CLF 退化与稳定增益](docs/Chapter6Coverage.md#tracking631)，证明[逐点可行与最优解判据](docs/Chapter6Coverage.md#geometry631)及[最优保持的有限步条件版](docs/Chapter6Coverage.md#recursion631)。
 - 登记[反例 126](docs/Assumptions.md#racbf-126)。同一初态存在成本可积的全程可行轨迹，但逐点最优前缀无法延续。核查[备注 6.5 的参考值](docs/Chapter6Coverage.md#target631)和[备注 6.6 的噪声预留量](docs/Chapter6Coverage.md#noise631)。[新下游实例](docs/LibraryUsage.md#racbf-qp)分别证明逐点与时域最优。

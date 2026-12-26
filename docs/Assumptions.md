@@ -1,6 +1,6 @@
 # 数学假设与反例清单
 
-[PACBF](Chapter6Coverage.md) · [118 辅助罚权高阶初值](#pacbf-118) · [零权与切换](Chapter6Coverage.md#weights) · [上确界与实际控制](Chapter6Coverage.md#selection) · [119 有限触零](#pacbf-119) · [120 全时比值无界](#pacbf-120) · [121 主链初值与恢复](#pacbf-121) · [122 激活与后继](#pacbf-122) · [123 目标敏感性](#pacbf-123) · [124 保持制动力越界](#pacbf-124) · [125 RACBF 辅助链初值](#racbf-125) · [126 逐点最优与时域可行](#racbf-126) · [127 罚权预算与投影次序](#adaptive-127) · [128 安全与联合可行](#racbf-128)
+[PACBF](Chapter6Coverage.md) · [118 辅助罚权高阶初值](#pacbf-118) · [零权与切换](Chapter6Coverage.md#weights) · [上确界与实际控制](Chapter6Coverage.md#selection) · [119 有限触零](#pacbf-119) · [120 全时比值无界](#pacbf-120) · [121 主链初值与恢复](#pacbf-121) · [122 激活与后继](#pacbf-122) · [123 目标敏感性](#pacbf-123) · [124 保持制动力越界](#pacbf-124) · [125 RACBF 辅助链初值](#racbf-125) · [126 逐点最优与时域可行](#racbf-126) · [127 罚权预算与投影次序](#adaptive-127) · [128 安全与联合可行](#racbf-128) · [129 固定增益证书的检验域](#pacbf-129) · [130 两种激活与后继失效](#pacbf-130) · [131 最优命令的保持失效](#pacbf-131) · [132 RACBF 辅助硬行失效](#racbf-132)
 
 [双圆盘机器人](Chapter5Coverage.md#composite) · [97 有限窗口](#horizon-97) · [98 相对阶](#tangent-98) · [99 投影](#projection-99) · [100 局部陷阱](#stationary-100) · [101 学习行](#conservative-101) · [102 选解与记录](#choice-102) · [103 规则障碍与单步误收](#depth-103) · [104 首停与全批失败](#rate-104) · [105 增广最优保持](#hold-105) · [106 首触评分跳跃](#score-106) · [107 零估计与停止优先级](#priority-107) · [108 合法幂次与非光滑层](#power-108) · [114 双盘冲突](#pair-114) · [115 六秒行程损失](#cap-115) · [116 评分与最优回放](#score-116) · [117 准确率与优化表现](#table-117)
 
@@ -4075,6 +4075,174 @@ $$
 因此任意 $r,q$ 都[没有合法的联合输入](../Tests/Counterexamples/RACBFACC.lean#L51)，即便辅助加速度无限制、允许调整 CLF 目标和权重，[冻结程序仍无解](../Tests/Counterexamples/RACBFACC.lean#L32)。
 
 **适用边界**　[反例主声明](../Tests/Counterexamples/RACBFACC.lean#L37)取 $r=3,q=0$，此时 $b-r=26$，$r-r_a=2$，主链一级为 $-2.4$。本例缺少定理 6.4 所需的高阶初值，也没有满足双行的闭环控制。它排除了从物理安全单独推出联合可行的推理。补充条件涉及[双链初值、实际末行和整段力界](Chapter6Coverage.md#robust633)以及[后继的延续性](Chapter6Coverage.md#optimal633)。
+
+<a id="pacbf-129"></a>
+
+## 反例 129 · 例 6.2 的受限域证书不能直接扩展到主链交集
+
+**原书与目标。** 定义 6.1、式 (6.7)、(6.12) 及例 6.2 的式 (6.15)，对应书页 75–77、80。考察[固定恒等增益的两种量词](Chapter6Coverage.md#pacbf-safe-domain)。只把上确界检验从主链与辅助链共同合格的状态扩展到整个主链交集，其余数据保持不变。
+
+取 $\dot v=u,\dot z=2-v,\dot p=\nu$，$u\in[-1,1]$，$b=z-1$。在[状态](../Tests/Counterexamples/PACBFSACCDomain.lean#L28) $(v,z,p)=(1,1,-3)$，有 $b=0$、$s=2-v=1$、$h=s+pb=1$。[主链两层合格](../Tests/Counterexamples/PACBFSACCDomain.lean#L30)，但 $p<0$，该点不在双链安全集。辅助行要求 $\nu\ge3$。由于 $b=0$，辅助输入无法改变主行，故
+
+$$
+V=-u-3+r,\qquad \sup_{-1\le u\le1,\ \nu\ge3} V=r-2.
+$$
+
+| 末罚权 | 上确界与输入 | 含义 |
+| --- | --- | --- |
+| $r=0$ | $-2$，无共同输入 | 定义 6.1 要求对每个非负末权检验，此处已失败。 |
+| $r=1$ | $-1$，无共同输入 | 对应例 6.2 实际使用的单位末权。 |
+| $r=2$ | $0$，[取 $(-1,3)$](../Tests/Counterexamples/PACBFSACCDomain.lean#L56) | 对所有 $r$，[共同输入存在当且仅当 $r\ge2$](../Tests/Counterexamples/PACBFSACCDomain.lean#L51)。 |
+
+[反例总命题](../Tests/Counterexamples/PACBFSACCDomain.lean#L63)同时证明[精确上确界](../Tests/Counterexamples/PACBFSACCDomain.lean#L43)、受限证书成立、递归行及相同余项的书式宽域固定增益证书均失败。负罚权仅用于检验主链交集的量词，不把它当作可接受的实际初始化。
+
+**修正与适用范围。** 保持原恒等增益时，限定主链和全部辅助低层初值，执行同一控制对。保留上述物理初态而改取 $p(0)=0$，[真实轨迹](../Examples/PACBFSACCDomain.lean#L302)满足闭段安全条件。若必须核验原主链域，可[另选第一主增益](../Examples/PACBFSACCAlternative.lean#L115)。对本例相同的物理系统、辅助输出和阶数，[允许选择增益的 IsPACBF 成立](../Tests/PACBFSACCAlternative.lean#L13)。本反例不推翻定理 6.1 已入库的沿解安全结论。
+
+<a id="pacbf-130"></a>
+
+## 反例 130 · 执行行和上确界在同一采样点取零，下一程序仍不可行
+
+**检验对象**　定理 6.3，书页 82–83。保留[反例 122](#pacbf-122)，另验[两种激活](Chapter6Coverage.md#sampled-activation)。[总命题](../Tests/Counterexamples/PACBFSampled.lean#L174)使用一秒采样、三秒实验时域，在每个采样点求解原冻结程序，保持实际输入。末罚权 $r$ 为非负决策量。
+
+**系统与目标**　取 $b=x$，初态 $(x,s)=(1,-1)$，$u\in[-1,0]^2$。时钟 $s$ 是物理状态。第一输入系数恒为 1，故[相对阶为一](../Examples/PACBFSampledModel.lean#L77)，辅助块为空。按[真实动力学](../Examples/PACBFSampledModel.lean#L52)和[书式展开](../Examples/PACBFSampledModel.lean#L106)有
+
+$$
+\dot s=1,\qquad
+\dot x=-3s^2+u_1-3s^2(1+x)u_2,\qquad F=\dot x+rx .
+$$
+
+$x\ge0$ 时取 $(0,-1)$ 达到[上确界](../Examples/PACBFSampledModel.lean#L116) $(3s^2+r)x$，对每个非负末权均成立，原[宽域证书](../Examples/PACBFSampledModel.lean#L138)通过。冻结程序[全域可行的充要条件](../Examples/PACBFSampledQP.lean#L164)为 $x\ge0$ 或 $s=0$。后一项说明仅凭 $x<0$ 并不能证明程序无解。
+
+使用欧氏范数，输入努力上确界为 [2](../Examples/PACBFSampledQP.lean#L39)，末权目标为 4、尺度为 1。两项系数均为 $1/2$，[归一化代价](../Examples/PACBFSampledQP.lean#L55)为
+
+$$
+J(u,r)=\frac{\lVert u\rVert_2^2}{4}+\frac{(r-4)^2}{2}.
+$$
+
+它只在 $(u_1,u_2,r)=(0,0,4)$ 时为零。该决策[最优当且仅当](../Examples/PACBFSampledQP.lean#L104) $3s^2\le4x$。从原初态另取 $(0,-1/2)$ 可保持 $x=1$ 至实验结束，故[最大物理可行前缀](../Examples/PACBFSampledPaths.lean#L154)为 3 秒。它与最优执行的可延续性是不同的问题。
+
+| 秒 | $(x,s)$ | 执行行及上确界 | 冻结程序 |
+| --- | --- | --- | --- |
+| 0 | $(1,-1)$ | $r=4$ 时为 [1 和 7](../Tests/Counterexamples/PACBFSampled.lean#L43) | 零输入与末权 4 唯一最优。 |
+| 1 | $(0,0)$ | 二者首次在采样点同为 0。此处[上确界](../Tests/Counterexamples/PACBFSampled.lean#L49)对全部非负末权均为 0。 | [同一指令仍唯一最优](../Tests/Counterexamples/PACBFSampled.lean#L100)，且 $1<3$。 |
+| 2 | $(-1,1)$ | 任意合法物理输入的主行为 $-3+u_1-r$，[上确界](../Tests/Counterexamples/PACBFSampled.lean#L134)为 $-3-r\le-3$。 | 无可行决策。 |
+
+零输入的[唯一保持轨迹](../Examples/PACBFSampledPaths.lean#L48)为 $s=t-1,\ x=(1-t)^3$。第一个保持段物理安全，[一步递归成立](../Tests/Counterexamples/PACBFSampled.lean#L152)，[两步递归失败](../Tests/Counterexamples/PACBFSampled.lean#L169)。实际行 $(1-t)^2(1-4t)$ 于 $1/4$ 秒首次取零，在 $(1/4,1)$ 为负。故[首次采样取等](../Tests/Counterexamples/PACBFSampled.lean#L76)和[连续时间首次取等](../Tests/Counterexamples/PACBFSampled.lean#L64)必须区分。该反例不否定要求整段逐时执行的版本。
+
+**激活点的精确修正**　在第 1 秒，当前合法决策必须有 $u_1=0$。记 $v=u_2\in[-1,0]$。对每个这样的决策，[保持解存在](../Examples/PACBFSampledBoundary.lean#L77)且[唯一](../Examples/PACBFSampledBoundary.lean#L83)。当 $v=0$ 时，任意 $d>1$ 都有 $x(d)=(1-d)^3<0$。[缩短第二个保持段仍会失败](../Tests/Counterexamples/PACBFSampled.lean#L114)。当 $v<0$ 时，
+
+$$
+x(d)=\frac{1+v}{v}\left(\exp(-v(d-1)^3)-1\right).
+$$
+
+因此任意 $d>1$，从这一激活点出发，[后继程序可行](../Examples/PACBFSampledBoundary.lean#L131)与[整段安全且执行真实行](../Examples/PACBFSampledBoundary.lean#L146)都等价于 $v=-1$。仅在此状态补入 $u_2=-1$，[修正后的可行域](../Examples/PACBFSampledBoundary.lean#L169)恰好保留有保持解且所有保持解都能继续的决策。目标函数不变，[唯一最优解](../Examples/PACBFSampledBoundary.lean#L208)为 $(0,-1,4)$，[代价](../Examples/PACBFSampledBoundary.lean#L199)为 $1/4$，整段保持 $x=0$。这个点上的判据只针对从该点出发的一段。
+
+**一次改动后的多步延续**　[修正程序](../Examples/PACBFSampledContinuation.lean#L23)仅在第 1 秒且状态为 $(0,0)$ 时增加 $u_2=-1$，[每个节点的目标函数保持不变](../Examples/PACBFSampledContinuation.lean#L26)。自此沿 $x=0,\ s=t-1$ 运行。对 $t>1$，原程序要求 $u_1-3s^2(1+u_2)\ge0$，而 $u_1\le0,\ 1+u_2\ge0$。这已经[强制 $u_1=0,\ u_2=-1$](../Examples/PACBFSampledContinuation.lean#L32)，目标再选出 $r=4$。所有真实保持解都到达[同一个边界后继](../Examples/PACBFSampledContinuation.lean#L67)。因此，从原初态开始，[修正程序对任意有限步递归可行](../Examples/PACBFSampledContinuation.lean#L97)，三秒实验对应三次转移。此修正保留了第一个保持段内执行行曾为负的事实。其他系统或初值须另查[一般的多步条件](Chapter6Coverage.md#sampled-recursion)。
+
+<a id="pacbf-131"></a>
+
+## 反例 131 · 初始唯一最优的 PACBF 命令在保持中立即违反鲁棒主行
+
+**反驳的推断**　给定满足式 (6.23) 的恒定力盒，若一倍扰动下的收紧 QP 有唯一最优解，则固定其物理力、第一罚权导数和末权，可以在整个首段维持同一鲁棒主行。参见[汇总定理](../Tests/Counterexamples/PACBFHold.lean#L34)及[报告第 11 页](第6章_自适应控制障碍函数理论库只读审查报告_92558e0.pdf#page=11)。这是对[库内冻结模型](Chapter6Coverage.md#acc-robust)的采样推论的检验。原书第 83–87 页给出了参数和仿真，未指定本库的鲁棒收紧程序。
+
+**同一完整优化问题**　取 $v_0=20,\ z_0=100,\ p_0=0.1,\ b_0=90,\ s_0=-6.11$，$c_d=0.23,\ c_a=0.4$，力以 N 计。令 $\rho=2,\ \sigma=0.45,\ H=s-\rho+pb$，初始 $H_0=0.89$。用 $\eta=e^{-12}$、$D=(0.4g)^2$，沿用[完整目标](../Examples/PACBFACC.lean#L34)及两项软约束。记 $a=(u-200.1)/1650$，其中 $200.1$ 是初始阻力。为同时检查修正程序，要求主行 $R\ge m$，原问题取 $m=0$。
+
+$$
+\begin{aligned}
+D J &= \eta\big[(u/1650)^2+2\nu+\delta_v^2\big]
+       +\tfrac12\big[\delta_p^2+(r-1)^2\big],\\
+90\nu &\ge a+1.261-0.89r+m,\qquad \nu\ge-0.1,\quad r\ge0,\\
+\delta_p&\ge0,\qquad \delta_v\ge160-8a>0.
+\end{aligned}
+$$
+
+对任意 $m\ge0$，[最优候选](../Examples/PACBFHoldData.lean#L28)取
+$$
+u_*=6474.6,\quad a_*=(u_*-200.1)/1650,\quad
+r_*=1+1.78\eta/90,\quad
+\nu_m=(a_*+1.261-0.89r_*+m)/90,\quad
+(\delta_p,\delta_v)=(0,160-8a_*).
+$$
+
+[完整可行性](../Examples/PACBFHoldOptimum.lean#L49)包括力盒和辅助行。令 $d=a_*-a,\ q=160-8a,\ E=90\nu-a-1.261+0.89r-m$。将[目标差逐项分解](../Examples/PACBFHoldOptimum.lean#L77)得
+
+$$
+D(J-J_*)=\eta\left[d(65d+G)+E/45+(\delta_v-q)(\delta_v+q)\right]
++\tfrac12\left[\delta_p^2+(r-r_*)^2\right],
+\qquad G=2560-128a_*-2u_*/1650-1/45>0.
+$$
+
+每项非负。等号依次固定力、主行余量、两项松弛与末权，因此[最优解唯一](../Examples/PACBFHoldOptimum.lean#L146)。这里没有把参考归一化常数改作决策上限。
+
+**一个实际的允许扰动**　取 $(w,e)=(-2,0.45)$ 并保持 $(u_*,\nu_0,r_*)$，使 $p(t)=0.1+\nu_0t$。对每对允许的连续扰动，带物理阻力的解在 $[0,0.1]$ 上[存在](../Examples/PACBFHoldFlow.lean#L144)且[唯一](../Examples/PACBFHoldFlow.lean#L160)。这个常值扰动使[鲁棒下界恰等于实际导数行](../Examples/PACBFHoldDerivative.lean#L42)。用 $F_R'(20)=15$、$\dot b(0)=-8.11$ 及 $\dot p=\nu_0$，得到
+
+$$
+R(0)=0,\quad H'(0^+)=-0.89r_*,\qquad
+R'(0^+)=\left(15/1650-0.1\right)(a_*+0.45)-16.22\nu_0-0.89r_*^2.
+$$
+
+[严格界](../Examples/PACBFHoldDerivative.lean#L100)为 $-2.03<R'(0^+)<-2.02$。因此存在 $0<\varepsilon\le0.1$，每个 $0<t<\varepsilon$ 均有 $R(t)<0$。[即使重新选择两项松弛](../Tests/Counterexamples/PACBFHold.lean#L25)也不能修复这组三个固定决策。
+
+**结论边界**　对所有允许扰动，整段仍有 $b\ge89.1$ m、$H\ge0.37$，[重新选择决策时每个冻结程序仍可行](../Examples/PACBFHoldReserve.lean#L60)。这与[反例 130](#pacbf-130)的后继无解不同，也与[反例 124](#pacbf-124)的力盒收缩不同。这里的力始终合法。失效的是保持命令的微分不等式，不能推出碰撞、下一程序无解或仿真失败概率。只缩短到另一个正采样间隔无法消除起点右侧的失效。[保持裕量和备用反馈](Chapter6Coverage.md#hold-margin)分别给出首段和多步修正。首段的[临界裕量](../Examples/PACBFHoldThreshold.lean#L88)严格为正，取其一半仍不足。
+
+<a id="racbf-132"></a>
+
+## 反例 132 · RACBF 唯一最优输入在首段立即违反辅助硬约束
+
+**待检验的推断**　全幅扰动下，若最初的鲁棒 QP 有唯一最优解、两条硬行均合格，保持该输入对是否足以满足首段执行条件？[汇总定理](../Tests/Counterexamples/RACBFHold.lean#L40)给出否定答案。参见[第 6 章初审第 12 页](第6章_自适应控制障碍函数理论库只读审查报告_92558e0.pdf#page=12)与[联合保持判据](Chapter6Coverage.md#joint-hold)。
+
+**适用范围**　原书第 6.3.3 节，印刷第 91–94 页。第 93 页比较实验取 $c_d=0.23$、$c_0=p_{\rm acc}=0.005$、$P_r=0.495$、$r_a=1$，扰动幅值为 $4$ 和 $0.9$。书中主增益为 $0.1$，库内全幅收紧模型在这个增益下[初态无解](#racbf-128)。这里研究[主增益修正至 $0.12$ 的程序](../Examples/RACBFHoldData.lean#L21)。本例没有从图 6.10 反推控制器，也不涉及噪声出现的概率。
+
+### 完整冻结问题与唯一性
+
+取 $(v,z,r,q)=(20,100,3,0)$、$b=z-10=90$、$s=13.89-v=-6.11$，主链增益 $(0.12,1)$，辅助链增益 $(0.1,1)$。主链一级下界 $H=s-4-q+0.12(b-r)=0.33$。辅助一级为 $q+0.1(r-1)=0.2$。两条末行在起点同时取等号时，导出候选解。设 $a=(u-200.1)/1650$，$D=(0.4g)^2$，完整问题可写成
+
+$$
+\begin{aligned}
+D J&=0.005\big[(u/1650)^2+\delta_v^2\big]+0.495\big[\nu^2+\delta_r^2\big],\\
+-0.23Mg&\le u\le0.4Mg,\quad \nu\ge-0.2,\quad a+\nu\le-1.7832,\\
+\delta_r&\ge0,\quad \delta_v\ge160-8a .
+\end{aligned}
+$$
+
+[冻结可行的等价条件](../Examples/RACBFHoldOptimum.lean#L58)保留了两项软松弛。取 $a_*=-1.5832$，得到
+
+$$
+(u_*,\nu_*,\delta_{r*},\delta_{v*})=(-2412.18,-0.2,0,172.6656).
+$$
+
+其中力的单位为 N。对任意竞争解，令 $d=(u_*-u)/1650,\ n=\nu-\nu_*,\ S=\delta_v-\delta_{v*}$。两硬行和速度软行给出 $0\le n\le d,\ S\ge8d$。[精确目标差](../Examples/RACBFHoldOptimum.lean#L109)为
+
+$$
+\begin{aligned}
+200D(J-J_*)&=d^2+99n^2+99\delta_r^2+S^2\\
+&\quad +(16\delta_{v*}-2u_*/1650-40)d+(40+198\nu_*)n\\
+&\quad +40(d-n)+2\delta_{v*}(S-8d).
+\end{aligned}
+$$
+
+右侧每项非负。等号迫使四个决策都与候选解相同。[原完整程序的解唯一](../Examples/RACBFHoldOptimum.lean#L187)，同一分解还适用于下文的双裕量程序。
+
+### 保持失效和终点重新求解
+
+在 $[0,0.1]$ 内固定 $(u_*,\nu_*)$。对于段内连续、逐时满足给定幅值的每一对扰动，[四维增广解存在](../Examples/RACBFHoldFlow.lean#L117)。对任意这样的解，[辅助双积分器](../Examples/RACBFHoldFlow.lean#L57)满足
+
+$$
+q(t)=-t/5,\qquad r(t)=3-t^2/10,\qquad
+A(t)=\nu_*+1.1q(t)+0.1(r(t)-1)=-0.22t-0.01t^2.
+$$
+
+于是 $A(0)=0$，在每个 $0<t\le0.1$ 均有 $A(t)<0$，终点为 $-0.0221$。这与物理扰动的取值无关。即使允许两项松弛随时重选，[固定输入对仍不可行](../Examples/RACBFHoldJoint.lean#L88)。因此连要求段内合格的一步 `Run` 都不成立。
+
+**哪些性质仍然成立**　[实际轨迹](../Examples/RACBFHoldEndpoint.lean#L72)满足 $b\ge1$ 和受扰一级非负。若可同时重选两个输入，则[投影裕量](../Examples/RACBFHoldEndpoint.lean#L30)在整段至少为 $0.7$，包括终点在内的每个时刻均[有最优解](../Examples/RACBFHoldEndpoint.lean#L79)。这项投影裕量与旧命令的辅助残差是两个不同的量。反例不否定带 `Held` 假设的递归定理，也不表示车辆发生碰撞。
+
+### 为什么还要同时检查主行
+
+只把辅助行初始裕量提高到 $0.02$，最优命令变为 $(-2445.18,-0.18)$。此时辅助行全段合格。取常扰动 $(w,e)=(-4,0.9)$，实际主行 $B$ 满足 $B(0)=0$，且
+$$
+B'(0^+)=-79203/343750<0.
+$$
+[只加辅助裕量的检验](../Tests/RACBFHoldReserve.lean#L23)证明，充分小的正时刻主行立即失败。这是反例 132 的补充检验。再预留主行裕量 $0.07$ 后，[双裕量正例](../Tests/RACBFHoldReserve.lean#L45)在所有允许扰动下覆盖首个闭段。另见[备用反馈的有限步保证](Chapter6Coverage.md#joint-hold)。
 
 ## 更新规则
 

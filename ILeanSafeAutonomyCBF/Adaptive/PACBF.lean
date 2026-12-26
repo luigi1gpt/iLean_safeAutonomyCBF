@@ -111,6 +111,18 @@ structure IsPACBFWith (row : E × Z → ℝ → U × V → ℝ) (a : ℝ) : Prop
   sup_nonneg : ∀ t ≥ a, ∀ y ∈ region S A D, ∀ r : ℝ, 0 ≤ r →
     (0 : EReal) ≤ ⨆ w : decisions S A D t y.2, (row y r w : EReal)
 
+/-- Restricted variant of Definition 6.1. Only the supremum domain changes:
+all lower auxiliary levels must hold as well as (6.7). Keep the gains,
+decision set and universal quantifier over terminal weights unchanged. -/
+structure IsPACBFOnSafeWith (row : E × Z → ℝ → U × V → ℝ) (a : ℝ) : Prop where
+  degree : S.HasRelativeDegreeOn D.b univ D.m
+  aux : ∀ j, j + 1 < D.m →
+    A.IsHOCBFWith (D.p j ∘ Prod.snd) (D.β j) (D.m - (j + 1)) a
+  gain : ∀ j < D.m, ClassKOn (D.α j) (Ici 0)
+  smooth : ∀ j, j + 1 < D.m → ContDiffOn ℝ (D.m - (j + 1)) (D.α j) (Ici 0)
+  sup_nonneg : ∀ t ≥ a, ∀ y ∈ safe S A D t, ∀ r : ℝ, 0 ≤ r →
+    (0 : EReal) ≤ ⨆ w : decisions S A D t y.2, (row y r w : EReal)
+
 /-- (6.12) for fixed gain witnesses and an independently specified O.
 Use the row identity or the domination theorem to transfer safety. -/
 def IsBookPACBFWith (O : E × Z → ℝ) (a : ℝ) : Prop :=
@@ -133,6 +145,24 @@ structure Signs (D : Data E Z) : Prop where
 
 variable {S A D} {a d t : ℝ} {y : ℝ → E × Z} {r : ℝ → ℝ}
   {k : ℝ × (E × Z) → U × V} {row : E × Z → ℝ → U × V → ℝ}
+
+/-- Restriction preserves the chosen gains and the tested row. -/
+theorem IsPACBFWith.onSafe (h : IsPACBFWith S A D row a) :
+    IsPACBFOnSafeWith S A D row a :=
+  ⟨h.degree, h.aux, h.gain, h.smooth, fun t ht z hz ↦ h.sup_nonneg t ht z hz.1⟩
+
+/-- Extending a restricted certificate requires exactly the missing tests
+where an auxiliary lower level fails, with the same gains and row. -/
+theorem IsPACBFOnSafeWith.full_iff (h : IsPACBFOnSafeWith S A D row a) :
+    IsPACBFWith S A D row a ↔
+      ∀ t ≥ a, ∀ z ∈ region S A D, z.2 ∉ auxRegion A D t → ∀ c : ℝ, 0 ≤ c →
+        (0 : EReal) ≤ ⨆ w : decisions S A D t z.2, (row z c w : EReal) := by
+  refine ⟨fun H t ht z hz _ ↦ H.sup_nonneg t ht z hz, fun outside ↦
+    ⟨h.degree, h.aux, h.gain, h.smooth, ?_⟩⟩
+  intro t ht z hz
+  by_cases ha : z.2 ∈ auxRegion A D t
+  · exact h.sup_nonneg t ht z ⟨hz, ha⟩
+  · exact outside t ht z hz ha
 
 /-- (6.12) equals the recursive row for all ambient decisions exactly when
 both the drift remainder and the displayed input row are correct. -/
@@ -191,9 +221,10 @@ theorem safe_outputs (hm : 0 < D.m) {z : E × Z} (hz : z ∈ safe S A D t) :
   refine ⟨hz.1 0 hm, fun j hj ↦ ?_⟩
   exact mem_hocbfRegion_iff.mp (hz.2 j hj) 0 (by omega)
 
-/-- The full set of auxiliary initials and the executed (6.11) preserve
-every auxiliary level, even when some penalties reach zero. -/
-theorem IsPACBFWith.aux_on (h : IsPACBFWith S A D row a) (hs : Signs D)
+private theorem aux_on_of_chains
+    (haux : ∀ j, j + 1 < D.m →
+      A.IsHOCBFWith (D.p j ∘ Prod.snd) (D.β j) (D.m - (j + 1)) a)
+    (hs : Signs D)
     (hx : IsSolutionOn ((joint S A).closedLoop k) y (Icc a d))
     (ha : (y a).2 ∈ auxRegion A D a)
     (hu : ∀ t ∈ Icc a d, k (t, y t) ∈ decisions S A D t (y t).2) :
@@ -202,8 +233,17 @@ theorem IsPACBFWith.aux_on (h : IsPACBFWith S A D row a) (hs : Signs D)
     solutionOn_augment_snd (S := S) (A := A) (R := ContinuousLinearMap.id ℝ U)
       (J := 0) (Un := S.inputs) (hUn := S.closed_inputs) hx
   intro t ht j hj
-  exact (h.aux j hj).chain.mem_on le_rfl hz (ha j hj)
+  exact (haux j hj).chain.mem_on le_rfl hz (ha j hj)
     (fun i hi _ _ ↦ hs.aux j hj i hi _) (fun s hst _ ↦ ((hu s hst).2.2 j hj).2) t ht
+
+/-- The full set of auxiliary initials and the executed (6.11) preserve
+every auxiliary level, even when some penalties reach zero. -/
+theorem IsPACBFWith.aux_on (h : IsPACBFWith S A D row a) (hs : Signs D)
+    (hx : IsSolutionOn ((joint S A).closedLoop k) y (Icc a d))
+    (ha : (y a).2 ∈ auxRegion A D a)
+    (hu : ∀ t ∈ Icc a d, k (t, y t) ∈ decisions S A D t (y t).2) :
+    ∀ t ∈ Icc a d, (y t).2 ∈ auxRegion A D t :=
+  aux_on_of_chains h.aux hs hx ha hu
 
 /-- Safety on a given interval with the true last row. Differentiate each
 lower level along the joint solution and propagate from m down to zero. -/
@@ -243,6 +283,24 @@ theorem Regular.region_on (h : Regular S A D) (hm : 0 < D.m) (hs : Signs D)
   intro t ht j hj
   simpa only [Y, ite_eq_left hj] using hall j hj t ht
 
+/-- Safety depends on actual execution, independently of the supremum.
+Require the rows along the supplied path without first assuming that
+this path stays in the very set under consideration. -/
+theorem Regular.safe_on_of_le (hreg : Regular S A D) (hm : 0 < D.m)
+    (haux : ∀ j, j + 1 < D.m →
+      A.IsHOCBFWith (D.p j ∘ Prod.snd) (D.β j) (D.m - (j + 1)) a)
+    (hs : Signs D)
+    (hx : IsSolutionOn ((joint S A).closedLoop k) y (Icc a d))
+    (ha : y a ∈ safe S A D a) (hr : ∀ t ∈ Icc a d, 0 ≤ r t)
+    (hu : ∀ t ∈ Icc a d, k (t, y t) ∈ inputs S A D row t (y t) (r t))
+    (hle : ∀ t ∈ Icc a d, row (y t) (r t) (k (t, y t)) ≤ value S A D (y t) (r t) (k (t, y t))) :
+    ∀ t ∈ Icc a d, y t ∈ safe S A D t := by
+  have hz := aux_on_of_chains haux hs hx ha.2 (fun s hst ↦ (hu s hst).1)
+  have hp : ∀ j, j + 1 < D.m → ∀ s ∈ Icc a d, 0 ≤ D.p j (y s).2 :=
+    fun j hj s hst ↦ mem_hocbfRegion_iff.mp (hz s hst j hj) 0 (by omega)
+  exact fun s hst ↦ ⟨hreg.region_on hm hs hx ha.1 hp hr
+    (fun t ht ↦ (hu t ht).2.trans (hle t ht)) s hst, hz s hst⟩
+
 /-- A certified implementation can underestimate the true row on the executed path. -/
 theorem IsPACBFWith.mem_on_of_le (h : IsPACBFWith S A D row a)
     (hreg : Regular S A D) (hs : Signs D)
@@ -250,12 +308,8 @@ theorem IsPACBFWith.mem_on_of_le (h : IsPACBFWith S A D row a)
     (ha : y a ∈ safe S A D a) (hr : ∀ t ∈ Icc a d, 0 ≤ r t)
     (hu : ∀ t ∈ Icc a d, k (t, y t) ∈ inputs S A D row t (y t) (r t))
     (hle : ∀ t ∈ Icc a d, row (y t) (r t) (k (t, y t)) ≤ value S A D (y t) (r t) (k (t, y t))) :
-    ∀ t ∈ Icc a d, y t ∈ safe S A D t := by
-  have hz := h.aux_on hs hx ha.2 (fun s hst ↦ (hu s hst).1)
-  have hp : ∀ j, j + 1 < D.m → ∀ s ∈ Icc a d, 0 ≤ D.p j (y s).2 :=
-    fun j hj s hst ↦ mem_hocbfRegion_iff.mp (hz s hst j hj) 0 (by omega)
-  exact fun s hst ↦ ⟨hreg.region_on h.degree.pos hs hx ha.1 hp hr
-    (fun t ht ↦ (hu t ht).2.trans (hle t ht)) s hst, hz s hst⟩
+    ∀ t ∈ Icc a d, y t ∈ safe S A D t :=
+  hreg.safe_on_of_le h.degree.pos h.aux hs hx ha hr hu hle
 
 /-- Theorem 6.1 on a finite interval. The implementation uses the same pair
 of decisions for (6.11) and the actual last inequality. -/
@@ -334,5 +388,36 @@ theorem IsBookPACBFWith.forwardInvariant {O : E × Z → ℝ} (h : IsBookPACBFWi
   refine IsPACBFWith.forwardInvariant_of_le h hreg hs hr hu ?_
   intro x _ _ t _
   exact le_of_eq ((printed_eq_value_iff O (x t) (r t)).mpr ⟨hO _, hrow _⟩ _)
+
+/-- Theorem 6.1 on a given interval with the restricted certificate. -/
+theorem IsPACBFOnSafeWith.mem_on (h : IsPACBFOnSafeWith S A D (value S A D) a)
+    (hreg : Regular S A D) (hs : Signs D)
+    (hx : IsSolutionOn ((joint S A).closedLoop k) y (Icc a d))
+    (ha : y a ∈ safe S A D a) (hr : ∀ t ∈ Icc a d, 0 ≤ r t)
+    (hu : ∀ t ∈ Icc a d, k (t, y t) ∈ inputs S A D (value S A D) t (y t) (r t)) :
+    ∀ t ∈ Icc a d, y t ∈ safe S A D t :=
+  hreg.safe_on_of_le h.degree.pos h.aux hs hx ha hr hu (fun _ _ ↦ le_rfl)
+
+/-- All safe-start solutions satisfying the actual rows remain safe. -/
+theorem IsPACBFOnSafeWith.forwardInvariant (h : IsPACBFOnSafeWith S A D (value S A D) a)
+    (hreg : Regular S A D) (hs : Signs D) (hr : ∀ t ≥ a, 0 ≤ r t)
+    (hu : ∀ y, IsSolutionFrom ((joint S A).closedLoop k) y a → y a ∈ safe S A D a →
+      ∀ t ≥ a, k (t, y t) ∈ inputs S A D (value S A D) t (y t) (r t)) :
+    IsTimeVaryingInvariantFrom ((joint S A).closedLoop k) (safe S A D) a := by
+  intro x hx ha s hst
+  exact h.mem_on hreg hs (IsSolutionOn.mono (T := Ici a) hx Icc_subset_Ici_self)
+    ha (fun t ht ↦ hr t ht.1) (fun t ht ↦ hu x hx ha t ht.1) s (right_mem_Icc.mpr hst)
+
+/-- Project a restricted-certificate solution to the plant and all penalty outputs. -/
+theorem IsPACBFOnSafeWith.project_on (h : IsPACBFOnSafeWith S A D (value S A D) a)
+    (hreg : Regular S A D) (hs : Signs D)
+    (hx : IsSolutionOn ((joint S A).closedLoop k) y (Icc a d))
+    (ha : y a ∈ safe S A D a) (hr : ∀ t ∈ Icc a d, 0 ≤ r t)
+    (hu : ∀ t ∈ Icc a d, k (t, y t) ∈ inputs S A D (value S A D) t (y t) (r t)) :
+    IsSolutionOn (S.closedLoop (liftedInput (ContinuousLinearMap.id ℝ U) 0 k y))
+        (fun s ↦ (y s).1) (Icc a d) ∧
+    ∀ t ∈ Icc a d, 0 ≤ D.b (y t).1 ∧ ∀ j, j + 1 < D.m → 0 ≤ D.p j (y t).2 :=
+  ⟨solutionOn_augment_fst (A := A) (Un := S.inputs) (hUn := S.closed_inputs) hx,
+    fun s ht ↦ safe_outputs h.degree.pos (h.mem_on hreg hs hx ha hr hu s ht)⟩
 
 end SafeAutonomyCBF.PACBF
