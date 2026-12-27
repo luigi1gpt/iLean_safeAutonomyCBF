@@ -293,7 +293,7 @@
 
 架构阶段 5 · PDF 第 111–124 页 · 复用 7、8，可与 10 并行
 
-**进度 6 / 7**　已验收[模型匹配](Chapter7Coverage.md#matching)、[触发与重置](Chapter7Coverage.md#event721)、[一阶单段安全](Chapter7Coverage.md#robust721)、[高阶单段安全](Chapter7Coverage.md#high-hold)、[单智能体多段安全与时间覆盖](Chapter7Coverage.md#multi-hold)和[多智能体扩展](Chapter7Coverage.md#multi-agent)。定理 7.1、7.2 均按条件版计，多智能体结论按项目推广定理登记。第 7.3 节已单列为第七项，尚未开展。
+**进度 7 / 7**　已验收[模型匹配](Chapter7Coverage.md#matching)、[触发与重置](Chapter7Coverage.md#event721)、[一阶单段安全](Chapter7Coverage.md#robust721)、[高阶单段安全](Chapter7Coverage.md#high-hold)、[单智能体多段安全与时间覆盖](Chapter7Coverage.md#multi-hold)、[多智能体扩展](Chapter7Coverage.md#multi-agent)和[未知车辆动力学 ACC](Chapter7Coverage.md#acc73)。定理 7.1、7.2 按条件版计，多智能体结论按项目推广定理登记。第 7 章系统性只读审查另行开展。
 
 - [x] 假设 7.1 与式 (7.1)。验证[已知坐标表](../ILeanSafeAutonomyCBF/Dynamics/ModelMatching.lean#L26)、[共同输入](../ILeanSafeAutonomyCBF/Dynamics/ModelMatching.lean#L133)、[同阶判据](../ILeanSafeAutonomyCBF/Dynamics/ModelMatching.lean#L62)、[反例 145](Assumptions.md#coordinate-145)、[非仿射正例](../Examples/UnknownPlant.lean#L95)与[独立下游](../integration/Downstream/IntegralDemo/ModelMatching.lean#L125)。
 - [x] 第 7.2.1 节基础部分。核对[误差导数和 CBF 展开](../ILeanSafeAutonomyCBF/EventDriven/Error.lean#L78)、[积分目标](../Tests/EventObjective.lean#L27)及[松弛行](../Tests/EventObjective.lean#L57)。验证[反例 146](Assumptions.md#vector-trigger-146)、[首次触界](../ILeanSafeAutonomyCBF/EventDriven/Trigger.lean#L111)、[无后继](../ILeanSafeAutonomyCBF/EventDriven/Trigger.lean#L177)、[重置充要条件](../ILeanSafeAutonomyCBF/EventDriven/Reset.lean#L81)、[整段误差界](../ILeanSafeAutonomyCBF/EventDriven/Hold.lean#L94)与[独立下游](../integration/Downstream/IntegralDemo/EventHold.lean#L92)。
@@ -301,7 +301,7 @@
 - [x] 第 7.2.2 节式 (7.21)–(7.31) 与定理 7.2 单段条件版。验证[反例 148](Assumptions.md#mixed-evaluation-148)、[真实高阶递推](Chapter7Coverage.md#chain722)、[极值与输入列](Chapter7Coverage.md#row722)、[冻结优化](Chapter7Coverage.md#program722)和[首次触界](Chapter7Coverage.md#trigger722)。证明[高阶闭段安全](../ILeanSafeAutonomyCBF/EventDriven/HighSafety.lean#L106)，核验[独立下游](../integration/Downstream/IntegralDemo/HighHold.lean#L134)。
 - [x] 证明[定理 7.1](../ILeanSafeAutonomyCBF/EventDriven/LowSequence.lean#L93)和[定理 7.2](../ILeanSafeAutonomyCBF/EventDriven/HighSequence.lean#L71)的单智能体多段条件版，处理闭前缀、[排除聚积的条件](Chapter7Coverage.md#dwell-multi)和永久保持，验证[反例 149](Assumptions.md#event-zeno-149)。
 - [x] 第 7.2.3 节多智能体事件触发控制。核验[式 (7.32)](Chapter7Coverage.md#domain723)、[反例 150](Assumptions.md#sign-150)、[联合可行性](Chapter7Coverage.md#joint723)及[七类事件的时间覆盖](Chapter7Coverage.md#seven723)，证明[一阶](../ILeanSafeAutonomyCBF/EventDriven/MultiSafety.lean#L70)和[高阶](../ILeanSafeAutonomyCBF/EventDriven/MultiSafety.lean#L83)多段推广定理，用[独立下游](../integration/Downstream/IntegralDemo/MultiAgent.lean#L300)检验提前截断和同时触发。
-- [ ] 第 7.3 节未知车辆动力学下的自适应巡航控制（ACC）案例。
+- [x] 第 7.3 节未知车辆动力学下的 ACC。[真实模型与二阶相对阶](../Examples/UnknownACC.lean#L108)，核查[式 (7.36)](../Examples/ACCGapTrace.lean#L86)、[式 (7.37)](Chapter7Coverage.md#reset73)及[图 7.2](Chapter7Coverage.md#figure73)。验证[反例 151](Assumptions.md#acc-sampling-151)和[定理 7.2 的调用](../Examples/ACCEventHold.lean#L265)，证明 [Decision.feasible_iff](../ILeanSafeAutonomyCBF/EventDriven/GapProgram.lean#L136) 与 [Execution.recursive](../ILeanSafeAutonomyCBF/EventDriven/GapHold.lean#L124)，完成[独立下游验证](../integration/Downstream/IntegralDemo/UnknownACC.lean#L108)。
 
 ## 第 8–10 章 · 最优控制与应用
 

@@ -4,7 +4,7 @@
 
 每条主库公开具名定理或引理都有独立编号。按下表选择要证明的结论，也可用 Ctrl+F 搜索中文、英文、编号或 Lean 名称。条目中的完整声明名链接到源码对应行，复制名称即可在 Lean 中查询。
 
-**[第 7.2.3 节多智能体扩展](Chapter7Coverage.md#multi-agent) · 开发版**　新增 [EVT-134 至 EVT-168](#multi-agent)，主库累计 1335 条。参见[反例 150](Assumptions.md#sign-150)、[共同输入](#evt-149)、[高阶多段安全](#evt-166)和[七类事件全时安全](#evt-168)。
+**[第 7.3 节未知动力学 ACC](Chapter7Coverage.md#acc73) · 开发版**　新增 [EVT-169 至 EVT-192](#unknown-acc)，主库累计 1359 条。参见[反例 151](Assumptions.md#acc-sampling-151)、[累计更新的残差](#evt-177)、[全盒可行性](#evt-186)和[有限步递归可行性](#evt-192)。[多智能体扩展](#multi-agent)保留 EVT-134 至 EVT-168。
 
 **[单智能体多段安全与时间覆盖](Chapter7Coverage.md#multi-hold)**　[EVT-100 至 EVT-133](#multi-hold)。参见[反例 149](Assumptions.md#event-zeno-149)、[非 Zeno 条件](#evt-113)、[定理 7.1](#evt-118)、[定理 7.2](#evt-132)与[永久末段](#evt-133)。
 
@@ -47,6 +47,7 @@
 | 当前 PACBF-QP 能否求解，下一步能否继续？ | [可行判据](#pacbf-050) · [取到最优解](#pacbf-052) · [递归可行](#pacbf-059) · [保持段端点](#pacbf-061) · [反例 122](Assumptions.md#pacbf-122) |
 | ACC 在制动力下降或出现扰动后还能保持安全吗？ | [整段力界](#pacbf-066) · [有限时间恢复](#pacbf-070) · [鲁棒安全](#pacbf-077) · [多步策略](#pacbf-080) · [反例 124](Assumptions.md#pacbf-124) |
 | 目标更小或存在扰动时需要核验什么？ | [固定状态换目标](#pacbf-051) · [激活比较](#pacbf-058) · [最坏余量](#pacbf-053) · [反例 123](Assumptions.md#pacbf-123) |
+| 采样点都安全，车距还会越界吗？ | [反例 151](Assumptions.md#acc-sampling-151) · [五通道裕量](#evt-189) · [单段安全](#evt-190) · [递归可行性](#evt-192) |
 | 系数变号一定有首次触发时刻吗？ | [反例 150](Assumptions.md#sign-150) · [非零起步与触零](#evt-136) · [严格异号](#evt-138) · [七类事件](#evt-158) |
 | 多邻居能共用同一决策吗？ | [共同搜索样本](#evt-141) · [向量决策](#evt-146) · [标量判据](#evt-149) |
 | 邻居提前触发如何传递安全？ | [截断](#evt-150) · [时间覆盖](#evt-161) · [一阶](#evt-165) · [高阶](#evt-166) · [同一自车](#evt-168) |
@@ -19040,6 +19041,346 @@ import ILeanSafeAutonomyCBF
 | 数学结论 | 时间表覆盖整个未来半轴且全部成对输出同时非负。 |
 | Lean 声明 | [`SafeAutonomyCBF.EventDriven.seven_low`](../ILeanSafeAutonomyCBF/EventDriven/Network.lean#L46) |
 | 适用限制 | 给定同步更新的执行，不推出联合决策存在、最优性或异步安全。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="unknown-acc"></a>
+
+## 第 7 章 · 第 7.3 节未知车辆动力学下的 ACC
+
+<a id="evt-169"></a>
+
+### EVT-169 · 真实车距速率的导数
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Derivative of the physical range rate |
+| 来源 | [第 7 章 · 式 (7.33)–(7.36) 的车距通道（项目推论）](Chapter7Coverage.md#row73) |
+| 数学假设 | 速度服从式 (7.33)，前车匀速，车距扰动在段内有给定导数。 |
+| 数学结论 | 车距加速度为扰动导数减真实加速度。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Gap.real_accel`](../ILeanSafeAutonomyCBF/EventDriven/GapRow.lean#L55) |
+| 适用限制 | 扰动幅值界不给出导数界。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-170"></a>
+
+### EVT-170 · 式 (7.36) 的时变修正
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Time varying correction to the gap row |
+| 来源 | [第 7 章 · 式 (7.33)–(7.36) 的车距通道（项目推论）](Chapter7Coverage.md#row73) |
+| 数学假设 | 在可唯一微分的点给出模型偏移、模型速度及误差速率的导数和值。 |
+| 数学结论 | 物理二阶残差等于式 (7.36) 左端加上第二偏移的导数。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Gap.corrected_row`](../ILeanSafeAutonomyCBF/EventDriven/GapRow.lean#L68) |
+| 适用限制 | 不对跳变本身求导。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-171"></a>
+
+### EVT-171 · 车距加速度重构的充要条件
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Exact reconstruction of range acceleration |
+| 来源 | [第 7 章 · 式 (7.33)–(7.36) 的车距通道（项目推论）](Chapter7Coverage.md#row73) |
+| 数学假设 | 已给出真实扰动、阻力与名义数据。 |
+| 数学结论 | 重构加速度等于实际值当且仅当误差二阶项保留增益差与阻力差。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Gap.error_accel_iff`](../ILeanSafeAutonomyCBF/EventDriven/GapRow.lean#L85) |
+| 适用限制 | 代数恒等式不保证这些量可测。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-172"></a>
+
+### EVT-172 · 重构车距的一阶导数
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Derivative of reconstructed clearance |
+| 来源 | [第 7 章 · 式 (7.33)–(7.36) 的车距通道（项目推论）](Chapter7Coverage.md#row73) |
+| 数学假设 | 保持段满足模型及车距误差的导数关系。 |
+| 数学结论 | 名义余量加误差的导数为重构车距速率。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Gap.Follows.gap_deriv`](../ILeanSafeAutonomyCBF/EventDriven/GapRow.lean#L104) |
+| 适用限制 | 单侧导数按当前时间集取值。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-173"></a>
+
+### EVT-173 · 冻结偏移下的车距二阶导数
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Range acceleration with fixed offsets |
+| 来源 | [第 7 章 · 式 (7.33)–(7.36) 的车距通道（项目推论）](Chapter7Coverage.md#row73) |
+| 数学假设 | 保持段按同一力执行，两个偏移固定。 |
+| 数学结论 | 车距速率的导数为名义加速度的相反数加误差二阶项。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Gap.Follows.rate_deriv`](../ILeanSafeAutonomyCBF/EventDriven/GapRow.lean#L108) |
+| 适用限制 | 切换后重新取导数。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-174"></a>
+
+### EVT-174 · 车距两层的闭段安全
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Two gap levels on a closed hold |
+| 来源 | [第 7 章 · 式 (7.33)–(7.36) 的车距通道（项目推论）](Chapter7Coverage.md#row73) |
+| 数学假设 | 两层初值非负，重构轨迹符合导数关系，整段末行非负。 |
+| 数学结论 | 物理车距余量及其一阶辅助量保持非负。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Gap.Follows.safe`](../ILeanSafeAutonomyCBF/EventDriven/GapRow.lean#L117) |
+| 适用限制 | 采用单位增益，须另证整段末行。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-175"></a>
+
+### EVT-175 · 任意校正后的双通道残差
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Two residuals after an arbitrary correction |
+| 来源 | [第 7 章 · 式 (7.37) 的重置审查（项目推论）](Chapter7Coverage.md#reset73) |
+| 数学假设 | 物理数据在重置两侧一致，允许模型求值速度与控制力切换。 |
+| 数学结论 | 新误差对等于旧误差对减校正量加两项失配。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.GapReset.Data.residual`](../ILeanSafeAutonomyCBF/EventDriven/GapReset.lean#L64) |
+| 适用限制 | 旧值与新值均为单侧量。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-176"></a>
+
+### EVT-176 · 重置后两阶误差清零判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Exact cancellation at restart |
+| 来源 | [第 7 章 · 式 (7.37) 的重置审查（项目推论）](Chapter7Coverage.md#reset73) |
+| 数学假设 | 给出同步前的速度评价点和新旧力。 |
+| 数学结论 | 两阶误差同时为零当且仅当校正量包含旧误差及失配。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.GapReset.Data.zero_iff`](../ILeanSafeAutonomyCBF/EventDriven/GapReset.lean#L70) |
+| 适用限制 | 控制器未必知道实际增益。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-177"></a>
+
+### EVT-177 · 累计更新留下的历史项
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | History remaining after cumulative updates |
+| 来源 | [第 7 章 · 式 (7.37) 的重置审查（项目推论）](Chapter7Coverage.md#reset73) |
+| 数学假设 | 第 k 项为当前事件的实际创新，按式 (7.37) 更新旧偏移。 |
+| 数学结论 | 新误差对等于失配减去先前各项之和。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.GapReset.Data.cumulative`](../ILeanSafeAutonomyCBF/EventDriven/GapReset.lean#L78) |
+| 适用限制 | 第零项由调用者指定。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-178"></a>
+
+### EVT-178 · 累计更新的严格再入判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Strict restart after cumulative updates |
+| 来源 | [第 7 章 · 式 (7.37) 的重置审查（项目推论）](Chapter7Coverage.md#reset73) |
+| 数学假设 | 当前项与切换前误差一致，给出两个误差半径。 |
+| 数学结论 | 对历史和、评价点与力差的两个绝对值检验等价于严格再入。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.GapReset.Data.cumulative_inside_iff`](../ILeanSafeAutonomyCBF/EventDriven/GapReset.lean#L85) |
+| 适用限制 | 另需同步位置、速度并检查其他监测通道。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-179"></a>
+
+### EVT-179 · 单次增量后的剩余误差
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Mismatch after a single innovation |
+| 来源 | [第 7 章 · 式 (7.37) 的重置审查（项目推论）](Chapter7Coverage.md#reset73) |
+| 数学假设 | 以当前一次误差对修正两个偏移。 |
+| 数学结论 | 更新后只剩求值速度差和力切换引起的失配。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.GapReset.Data.increment`](../ILeanSafeAutonomyCBF/EventDriven/GapReset.lean#L94) |
+| 适用限制 | 这是替代更新律。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-180"></a>
+
+### EVT-180 · 同步速度后换力的严格再入
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Strict entry under a new force |
+| 来源 | [第 7 章 · 式 (7.37) 的重置审查（项目推论）](Chapter7Coverage.md#reset73) |
+| 数学假设 | 在同步速度处用旧力重算创新并作单次校正。 |
+| 数学结论 | 速率半径严格正且增益差乘力跳幅小于质量乘二阶半径，恰好保证两阶严格再入。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.GapReset.Data.synced_inside_iff`](../ILeanSafeAutonomyCBF/EventDriven/GapReset.lean#L100) |
+| 适用限制 | 未检查后续时间内的增长。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-181"></a>
+
+### EVT-181 · 全允许力区间的重启判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Uniform restart over a force interval |
+| 来源 | [第 7 章 · 式 (7.37) 的重置审查（项目推论）](Chapter7Coverage.md#reset73) |
+| 数学假设 | 旧力属于有界闭区间，速度已同步并作单次校正。 |
+| 数学结论 | 全部允许新力都能严格再入当且仅当最远端点满足跳幅判据且一阶半径为正。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.GapReset.Data.synced_all_iff`](../ILeanSafeAutonomyCBF/EventDriven/GapReset.lean#L109) |
+| 适用限制 | 不推出整个区间均满足安全行。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-182"></a>
+
+### EVT-182 · 二次阻力下的最坏速度
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Worst speed under quadratic drag |
+| 来源 | [第 7 章 · 全盒鲁棒力与冻结优化（项目推论）](Chapter7Coverage.md#program73) |
+| 数学假设 | 速度区间上阻力为二次式且二次系数正，质量正。 |
+| 数学结论 | 将阻力除以质量再减二倍速度所得函数的顶点截到区间即得最小点。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Gap.quadratic_minimum`](../ILeanSafeAutonomyCBF/EventDriven/GapProgram.lean#L47) |
+| 适用限制 | 含符号阻力须验证所用分支。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-183"></a>
+
+### EVT-183 · 五维独立盒的鲁棒行判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Exact row test on the independent box |
+| 来源 | [第 7 章 · 全盒鲁棒力与冻结优化（项目推论）](Chapter7Coverage.md#program73) |
+| 数学假设 | 给定最坏速度和非负半径。 |
+| 数学结论 | 对盒内所有点的行非负当且仅当最坏速度与其余四个下端点组成的点通过检验。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Gap.Minimum.robust_iff`](../ILeanSafeAutonomyCBF/EventDriven/GapProgram.lean#L77) |
+| 适用限制 | 未利用可达性或安全域的相关约束。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-184"></a>
+
+### EVT-184 · 鲁棒行给出的力上限
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Force cap from the robust row |
+| 来源 | [第 7 章 · 全盒鲁棒力与冻结优化（项目推论）](Chapter7Coverage.md#program73) |
+| 数学假设 | 质量严格正并固定最坏点。 |
+| 数学结论 | 最坏点鲁棒行非负等价于输入不超过解析上限。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Gap.Decision.cap_iff`](../ILeanSafeAutonomyCBF/EventDriven/GapProgram.lean#L126) |
+| 适用限制 | 物理力界另取交集。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-185"></a>
+
+### EVT-185 · 物理力和鲁棒行的联合约束
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Force interval with a robust gap constraint |
+| 来源 | [第 7 章 · 全盒鲁棒力与冻结优化（项目推论）](Chapter7Coverage.md#program73) |
+| 数学假设 | 最坏速度证书与力界已给定。 |
+| 数学结论 | 硬可行等价于满足物理力界以及整个独立盒上的鲁棒行。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Gap.Decision.hard_iff`](../ILeanSafeAutonomyCBF/EventDriven/GapProgram.lean#L131) |
+| 适用限制 | 松弛量仅用于速度跟踪。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-186"></a>
+
+### EVT-186 · 冻结可行性的最小力判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Feasibility at the minimum allowed force |
+| 来源 | [第 7 章 · 全盒鲁棒力与冻结优化（项目推论）](Chapter7Coverage.md#program73) |
+| 数学假设 | 允许力区间非空，跟踪行可自由松弛。 |
+| 数学结论 | 冻结问题可行当且仅当最小允许力通过最坏点检验。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Gap.Decision.feasible_iff`](../ILeanSafeAutonomyCBF/EventDriven/GapProgram.lean#L136) |
+| 适用限制 | 不蕴含下个决策仍可行。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-187"></a>
+
+### EVT-187 · 冻结车距问题的二次规划表示
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Quadratic program representation of the frozen gap problem |
+| 来源 | [第 7 章 · 全盒鲁棒力与冻结优化（项目推论）](Chapter7Coverage.md#program73) |
+| 数学假设 | 固定参考阻力、质量、目标及松弛罚权。 |
+| 数学结论 | 受限力区间与仿射跟踪行给出二次规划。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Gap.Decision.quadratic`](../ILeanSafeAutonomyCBF/EventDriven/GapProgram.lean#L146) |
+| 适用限制 | 目标偏移的选择会影响最优力。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-188"></a>
+
+### EVT-188 · 冻结最优解唯一性的充要条件
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Unique optimizer exactly when feasible |
+| 来源 | [第 7 章 · 全盒鲁棒力与冻结优化（项目推论）](Chapter7Coverage.md#program73) |
+| 数学假设 | 质量正，松弛罚权严格正，硬约束为闭区间。 |
+| 数学结论 | 完整力与松弛量的最优对唯一存在当且仅当问题可行。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Gap.Decision.unique_iff`](../ILeanSafeAutonomyCBF/EventDriven/GapProgram.lean#L152) |
+| 适用限制 | 不推出积分目标最优。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-189"></a>
+
+### EVT-189 · 传感器裕量推出全段在盒
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | From sampled margins to continuous box membership |
+| 来源 | [第 7 章 · 传感器裕量与递归可行性（项目推论）](Chapter7Coverage.md#hold73) |
+| 数学假设 | 采样覆盖、测量误差、最大读数年龄、五通道变化界及收紧检查成立。 |
+| 数学结论 | 每个受覆盖时刻均属于原监测盒。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Gap.Guard.contains`](../ILeanSafeAutonomyCBF/EventDriven/GapHold.lean#L56) |
+| 适用限制 | 误差加速度的变化界需要独立证据。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-190"></a>
+
+### EVT-190 · 采样监测下的单段物理安全
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Physical safety with buffered sampling |
+| 来源 | [第 7 章 · 传感器裕量与递归可行性（项目推论）](Chapter7Coverage.md#hold73) |
+| 数学假设 | 同一硬可行力驱动整段，初始两层非负且传感器裕量成立。 |
+| 数学结论 | 闭段上真实车距余量与一阶辅助量均非负。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Gap.Decision.safe_hold`](../ILeanSafeAutonomyCBF/EventDriven/GapHold.lean#L78) |
+| 适用限制 | 不依赖连续首次触界，须独立检查覆盖和变化界。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-191"></a>
+
+### EVT-191 · 制动裕量推出冻结可行
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | A sufficient braking reserve for feasibility |
+| 来源 | [第 7 章 · 传感器裕量与递归可行性（项目推论）](Chapter7Coverage.md#hold73) |
+| 数学假设 | 同步中心、接近速度下界及模型速率偏差受控，制动能力覆盖误差预算，一阶辅助量非负。 |
+| 数学结论 | 最小允许力满足鲁棒硬约束，因此存在可行决策。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Gap.Decision.Reserve.feasible`](../ILeanSafeAutonomyCBF/EventDriven/GapHold.lean#L96) |
+| 适用限制 | 充分条件，未声称必要。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-192"></a>
+
+### EVT-192 · 有限多段递归可行与采样间安全
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Recursive feasibility and intersample safety on a finite horizon |
+| 来源 | [第 7 章 · 传感器裕量与递归可行性（项目推论）](Chapter7Coverage.md#hold73) |
+| 数学假设 | 初始两层非负，各决策点含终点有制动裕量。可行时求解并执行，经验证的物理余量和速率逐段衔接。 |
+| 数学结论 | 每个决策点有唯一最优对，前 N 段执行最优解，整个闭时域两层安全。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Gap.Execution.recursive`](../ILeanSafeAutonomyCBF/EventDriven/GapHold.lean#L124) |
+| 适用限制 | 不构造任意随机样本下的全局解，终点不要求再执行一段。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
 <a id="maintenance"></a>
