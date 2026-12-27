@@ -1,6 +1,6 @@
 # CBF 理论库的使用方式与最终定位
 
-**[快速安装 v0.6.0](#public-dependency)** · [锁定标签和示例](#chapter6-snapshot) · [下游构建与重放](#downstream-examples)
+**[快速安装 v0.6.0](#public-dependency)** · [锁定标签和示例](#chapter6-snapshot) · [下游构建与重放](#downstream-examples) · [第 7.1 节开发版](#model-matching)
 
 **[v0.5.0 正式版](Release.md#v0-5-0)**　[第 5.1 节 · 从学习参数到执行验证](#learning) · [采样评分与罚权](#score-evidence) · [实验记录与计数](#experiment-evidence) · [公式与适用条件](Chapter5Coverage.md) · [状态标签与定理 5.1](#certified-region) · [反例 82–87](Assumptions.md#fit-82) · [反例 88–91](Assumptions.md#initial-88) · [式 (5.22) 与图 5.5](#augmented) · [反例 92–96](Assumptions.md#augmented-92) · [第 5.2.6 节 · 多步可行性与目标触达](#composite) · [反例 97–101](Assumptions.md#horizon-97) · [回放选择与反例 102](#replay-choice) · [单步判定与反例 103](#regular-depth) · [停止指标与反例 104](#stopping-rate) · [增广保持与反例 105](#augmented-hold) · [首次激活评分与反例 106](#score-derivative) · [算法 1 与反例 107](#search-priority) · [幂增益与反例 108](#power-regularity) · [全局解、二阶重启与反例 109](#global-restarts) · [连续分类与反例 110](#continuous-labels) · [多行物理计划与反例 111](#joint-restarts) · [两轮反馈与反例 112](#feedback-rounds) · [平移复用与反例 113](#translated-replay) · [共同输入与反例 114](#opposed-rows) · [制动损失与反例 115](#braking-loss)。复现第 5 章发布时的结果，请固定[正式标签 `v0.5.0`](#public-dependency)。需要复现审查过程时可选用[复审快照](#chapter5-snapshot)。
 
@@ -12,7 +12,9 @@
 
 ## 目前可以使用哪些成果
 
-**[v0.6.0 正式版](Release.md#v0-6-0)**　[第 6 章](Chapter6Coverage.md)收录定义 6.1 与定理 6.1 的条件版、[定理 6.2 的条件版](#pacbf-strict)、[定理 6.3 的条件版](#pacbf-qp)及[第 6.2.3 节 ACC 案例](#pacbf-acc)。第 6.3 节已完成 [RACBF 定义 6.2 与定理 6.4 的条件版](#racbf)、[第 6.3.1 节的 RACBF 优化](#racbf-qp)、[第 6.3.2 节的比较](#adaptive-comparison)和[第 6.3.3 节的巡航控制](#racbf-acc)。全库共 198 个专题模块、1156 条公开定理与引理、144 个编号反例及 60 个独立下游模块。参见[标签引用与复审快照](#chapter6-snapshot)、[两种投影的比较](#ada-004-call)、[后继重求解](#racbf-exit)、[全域冻结门槛](#racbf-threshold)、[零斜率边界](#adaptive-boundary)、[实际执行](#execution)、[最优反馈正则性](#racbf-feedback)、[冻结最优解](#pacbf-attainment)、[辅助跟踪](#tracking-convergence)、[目标切换](#pacbf-retarget)、[全时安全解](#adaptive-existence)、 [PACBF 物理安全投影](#pacbf-process)、[PACBF 保持裕量](#pacbf-hold)与 [RACBF 共同辅助输入](#racbf-hold)。
+**[第 7.1 节开发版](Chapter7Coverage.md)**　[真实系统与模型的相对阶](#model-matching)新增 11 条主库结论，见 [MDL-001 至 MDL-011](TheoremIndex.md#model-matching)。本地开发版共 200 个专题模块、1167 条公开定理与引理、145 个编号反例和 61 个下游模块。
+
+**[v0.6.0 正式版](Release.md#v0-6-0)**　[第 6 章](Chapter6Coverage.md)收录定义 6.1 与定理 6.1 的条件版、[定理 6.2 的条件版](#pacbf-strict)、[定理 6.3 的条件版](#pacbf-qp)及[第 6.2.3 节 ACC 案例](#pacbf-acc)。第 6.3 节已完成 [RACBF 定义 6.2 与定理 6.4 的条件版](#racbf)、[第 6.3.1 节的 RACBF 优化](#racbf-qp)、[第 6.3.2 节的比较](#adaptive-comparison)和[第 6.3.3 节的巡航控制](#racbf-acc)。该版共 198 个专题模块、1156 条公开定理与引理、144 个编号反例及 60 个独立下游模块。参见[标签引用与复审快照](#chapter6-snapshot)、[两种投影的比较](#ada-004-call)、[后继重求解](#racbf-exit)、[全域冻结门槛](#racbf-threshold)、[零斜率边界](#adaptive-boundary)、[实际执行](#execution)、[最优反馈正则性](#racbf-feedback)、[冻结最优解](#pacbf-attainment)、[辅助跟踪](#tracking-convergence)、[目标切换](#pacbf-retarget)、[全时安全解](#adaptive-existence)、 [PACBF 物理安全投影](#pacbf-process)、[PACBF 保持裕量](#pacbf-hold)与 [RACBF 共同辅助输入](#racbf-hold)。
 
 `v0.5.0` 收录了[第 5 章的 4/4 项](Chapter5Coverage.md#composite)及审查整改 [P1-01](Chapter5Remediation.md#p1-01)、[P1-02](Chapter5Remediation.md#p1-02)、[P1-03](Chapter5Remediation.md#p1-03)、[P1-04](Chapter5Remediation.md#p1-04)、[P2-01](Chapter5Remediation.md#p2-01)、[P2-02](Chapter5Remediation.md#p2-02)、[P2-03](Chapter5Remediation.md#p2-03)、[P2-04](Chapter5Remediation.md#p2-04)、[P2-05](Chapter5Remediation.md#p2-05)、[P2-06](Chapter5Remediation.md#p2-06)、[P2-07](Chapter5Remediation.md#p2-07)、[P2-08](Chapter5Remediation.md#p2-08)、[P2-09](Chapter5Remediation.md#p2-09)、[P2-10](Chapter5Remediation.md#p2-10)、[P3-01](Chapter5Remediation.md#p3-01)、[P3-02](Chapter5Remediation.md#p3-02) 和 [P3-03](Chapter5Remediation.md#p3-03)。[发布版总入口](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/blob/v0.5.0/ILeanSafeAutonomyCBF.lean)直接导入 73 个模块，覆盖 [154 个专题模块](Architecture.md#modules)和 [883 条公开定理与引理](TheoremIndex.md)。[编号反例](Assumptions.md)共 117 项。
 
@@ -3438,6 +3440,36 @@ lake --no-cache build Tests.Counterexamples.RACBFHold Tests.RACBFHoldReserve
 lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.RACBFHold
 lake -d integration/Downstream --no-cache env leanchecker --verbose IntegralDemo.RACBFHold
 ```
+
+<a id="model-matching"></a>
+
+## 第 7.1 节 · 用已知相对阶检查模型
+
+在开发工作区中导入 `ILeanSafeAutonomyCBF` 并打开 `SafeAutonomyCBF.ModelMatching`。本节接口尚未包含在正式标签 `v0.6.0` 中。在本仓库根目录执行以下命令可复验[新增下游示例](../integration/Downstream/IntegralDemo/ModelMatching.lean)。
+
+```powershell
+lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.ModelMatching
+```
+
+- 手里有坐标表时，以 `KnownCoordinateDegrees` 验证真实场。再查模型的每一项，得到 `CoordinatesMatch`。如果输出恰为坐标 `c i`，用 `h.output i`。若输出是两个坐标之差，先排查[输入抵消](Assumptions.md#coordinate-145)。
+- 对指定安全函数，已知真实输出的阶后，可以逐行检验模型并使用 [`matches_iff_rows`](TheoremIndex.md#mdl-008)。对非仿射场，可参考[三次输入正例](../Examples/UnknownPlant.lean#L129)，用 `of_velocity_range` 迁移已知阶数。
+- 如果两系统均为仿射，漂移相等且各点的输入像相同，可以直接得到模型侧证书。以下示例只需要总入口。
+
+```lean
+import ILeanSafeAutonomyCBF
+
+open Set SafeAutonomyCBF SafeAutonomyCBF.ModelMatching
+
+example {E U : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup U] [NormedSpace ℝ U]
+    {S A : ControlAffineSystem E U} {b : E → ℝ} {D : Set E} {m : ℕ}
+    (h : S.HasRelativeDegreeOn b D m) (hf : S.f = A.f)
+    (hg : ∀ z ∈ D, range (S.g z) = range (A.g z)) :
+    A.HasRelativeDegreeOn b D m :=
+  (of_same_drift h hf hg).2
+```
+
+独立下游对[速度](../integration/Downstream/IntegralDemo/ModelMatching.lean#L70)和[位置](../integration/Downstream/IntegralDemo/ModelMatching.lean#L74)分别调用这一判据，再用 [`leading_on`](TheoremIndex.md#mdl-011) 将证书应用于同一输入驱动的两条轨迹。输出同为二阶时，[实际二阶导数](../integration/Downstream/IntegralDemo/ModelMatching.lean#L125)仍可一正一负。
 
 <a id="downstream-examples"></a>
 

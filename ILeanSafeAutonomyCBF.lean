@@ -26,6 +26,7 @@ public import ILeanSafeAutonomyCBF.Constraints.ScalarBounds
 public import ILeanSafeAutonomyCBF.Constraints.SymmetricBox
 public import ILeanSafeAutonomyCBF.Dynamics.GlobalExistence
 public import ILeanSafeAutonomyCBF.Dynamics.LocalGrowth
+public import ILeanSafeAutonomyCBF.Dynamics.ModelMatching
 public import ILeanSafeAutonomyCBF.Dynamics.RelativeDegree
 public import ILeanSafeAutonomyCBF.Feasibility.CandidateDomain
 public import ILeanSafeAutonomyCBF.Feasibility.Comparison
