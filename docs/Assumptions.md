@@ -1,6 +1,6 @@
 # 数学假设与反例清单
 
-[反例 147 · 鲁棒行仍会漏触发](#robust-trigger-147) · [定理 7.1 单段版](Chapter7Coverage.md#safety721) · [反例 146 · 触发等号](#vector-trigger-146) · [重置条件](Chapter7Coverage.md#reset721) · [假设 7.1 与式 (7.1)](Chapter7Coverage.md) · [反例 145 · 坐标匹配与输入抵消](#coordinate-145) · [模型匹配的补充条件](Chapter7Coverage.md#matching)
+[反例 148 · 混合评价点](#mixed-evaluation-148) · [定理 7.2 单段版](Chapter7Coverage.md#safety722) · [反例 147 · 鲁棒行仍会漏触发](#robust-trigger-147) · [定理 7.1 单段版](Chapter7Coverage.md#safety721) · [反例 146 · 触发等号](#vector-trigger-146) · [重置条件](Chapter7Coverage.md#reset721) · [假设 7.1 与式 (7.1)](Chapter7Coverage.md) · [反例 145 · 坐标匹配与输入抵消](#coordinate-145) · [模型匹配的补充条件](Chapter7Coverage.md#matching)
 
 [PACBF](Chapter6Coverage.md) · [118 辅助罚权高阶初值](#pacbf-118) · [零权与切换](Chapter6Coverage.md#weights) · [上确界与实际控制](Chapter6Coverage.md#selection) · [119 有限触零](#pacbf-119) · [120 全时比值无界](#pacbf-120) · [121 主链初值与恢复](#pacbf-121) · [122 激活与后继](#pacbf-122) · [123 目标敏感性](#pacbf-123) · [124 保持制动力越界](#pacbf-124) · [125 RACBF 辅助链初值](#racbf-125) · [126 逐点最优与时域可行](#racbf-126) · [127 罚权预算与投影次序](#adaptive-127) · [128 安全与联合可行](#racbf-128) · [129 固定增益证书的检验域](#pacbf-129) · [130 两种激活与后继失效](#pacbf-130) · [131 最优命令的保持失效](#pacbf-131) · [132 RACBF 辅助硬行失效](#racbf-132) · [133 增广过程投影](#pacbf-133) · [134 RACBF 有限时间逃逸](#racbf-134) · [135 持续饱和与后继](#pacbf-135) · [136 零误差与振荡](#pacbf-136) · [137 不可微的误差平方](#racbf-137) · [138 负通道与无下界](#pacbf-138) · [139 唯一最优与反馈正则性](#racbf-139) · [140 执行分支遗漏](#pacbf-140) · [141 实际辅助指令](#pacbf-141) · [142 零斜率与辅助输入上限](#adaptive-142) · [143 双链严格合格与冻结无解](#racbf-143) · [144 起点合格与后继无解](#racbf-144)
 
@@ -4718,6 +4718,42 @@ $$
 | $t=2$ | 模型位移两分量同时触界，整组读法首次触发。 |
 
 [汇总证明 `counterexample147`](../Tests/Counterexamples/RobustVectorTrigger.lean#L230)同时给出两种首次时间及失安区间。**修正条件**是在新指令下严格起步并连续监测，任一分量触界即结束旧段，使用[零点处的严格比较](Chapter7Coverage.md#boundary721)补齐安全论证。直接调用修正版验证了[首次触界段](../Tests/RobustHold.lean#L48)和[更短的无触界段](../Tests/RobustHold.lean#L78)。若在 $1/2$ 重置并更换输入，之后的轨迹需重新分析。
+
+<a id="mixed-evaluation-148"></a>
+
+## 反例 148 · 两侧输出同阶，混合评价点仍不能直接消项
+
+[第 7.2.2 节式 (7.21)](Chapter7Coverage.md#chain722)涉及把模型输入方向代入真实状态处的输出微分。能否由两侧输出均为二阶，直接推出 $Db(x)g_a(y)=0$？[Lean 汇总证明](../Tests/Counterexamples/MixedEvaluation.lean#L232)给出否定答案。
+
+**系统与相对阶。** 取输入 $u\in[-1,1]$，$b(z)=z_1+z_2^2$。真实系统与模型共用输入方向 $g(z)=(-2z_2,1)$，漂移只差一个常量。
+
+$$
+\dot x=((1-2u)x_2,u+1/2),\qquad
+\dot y=((1-2u)y_2,u).
+$$
+
+在 $z_2>0$ 上，[两个坐标各为一阶](../Tests/Counterexamples/MixedEvaluation.lean#L79)。对任意 $z$ 都有 $Db(z)g(z)=0$。实际与模型输出的一阶导数分别为 $2x_2$ 和 $y_2$，再求导得 $2u+1$ 和 $u$，故[两侧输出在全空间同为二阶](../Tests/Counterexamples/MixedEvaluation.lean#L131)。
+
+**共同保持解。** 从 $(0,1)$ 同步出发，保持 $u=1/2$。[真实与模型轨迹](../Tests/Counterexamples/MixedEvaluation.lean#L149)为 $x(t)=(0,1+t)$ 和 $y(t)=(0,1+t/2)$。取 $0\le t\le1$，$e=(0,t/2)$，$\dot e=(0,1/2)$，$\ddot e=0$。误差、两阶导数及模型位移均[严格处于单位盒内](../Tests/Counterexamples/MixedEvaluation.lean#L204)。两侧 $b$ 和 $\dot b+b$ 均非负。
+
+**漏掉的项。** 在同一对状态处代入候选指令 $u$，有
+
+$$
+Db(x(t))g_a(y(t))u=tu,\qquad
+Db(x(t))(F(x(t),u)-F_a(y(t),u))=1+\tfrac32t-tu.
+$$
+
+[完整求和](../Tests/Counterexamples/MixedEvaluation.lean#L220)时两项中的 $tu$ 抵消，提前删去第一项会破坏这个抵消。在实际指令下，[真实第一层减去纯漂移候选层](../Tests/Counterexamples/MixedEvaluation.lean#L303)等于 $t/2$。对 $t>0$，即便任意改变最高阶误差导数，也[无法使该低层等式成立](../Tests/Counterexamples/MixedEvaluation.lean#L393)。
+
+| $t=1$ 的单位输入系数 | 精确值 | 固定的对象 |
+| --- | --- | --- |
+| [冻结模型列](../Tests/Counterexamples/MixedEvaluation.lean#L324) | 1 | 冻结误差再对模型状态求 Lie 导数 |
+| [真实系统列](../Tests/Counterexamples/MixedEvaluation.lean#L347) | 2 | 在真实系统上求二阶输出 |
+| [候选增广列](../Tests/Counterexamples/MixedEvaluation.lean#L339) | 3 | 对纯漂移生成的第一层取模型输入方向，值为 $2+t$ |
+
+[三列比较](../Tests/Counterexamples/MixedEvaluation.lean#L413)同时验证该点属于候选搜索域。第三列对应的递推已经失配，不能把它解释成真实系统的输入系数。
+
+**修正与限度。** 先核对[低层递推](TheoremIndex.md#evt-066)和[真实链](TheoremIndex.md#evt-068)，再计算[完整末行](TheoremIndex.md#evt-080)。若使用冻结列，应补验[系数识别条件](TheoremIndex.md#evt-081)。本例只反驳由同阶推出混合点直接消项及无条件换列的推理。两条轨迹均安全，不能据此断定[定理 7.2 的安全结论](Chapter7Coverage.md#safety722)为假。
 
 ## 更新规则
 
