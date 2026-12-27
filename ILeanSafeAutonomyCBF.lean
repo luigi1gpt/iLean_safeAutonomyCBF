@@ -28,6 +28,7 @@ public import ILeanSafeAutonomyCBF.Dynamics.GlobalExistence
 public import ILeanSafeAutonomyCBF.Dynamics.LocalGrowth
 public import ILeanSafeAutonomyCBF.Dynamics.ModelMatching
 public import ILeanSafeAutonomyCBF.Dynamics.RelativeDegree
+public import ILeanSafeAutonomyCBF.EventDriven.Hold
 public import ILeanSafeAutonomyCBF.Feasibility.CandidateDomain
 public import ILeanSafeAutonomyCBF.Feasibility.Comparison
 public import ILeanSafeAutonomyCBF.Feasibility.FiniteHorizon

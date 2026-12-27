@@ -4,7 +4,9 @@
 
 每条主库公开具名定理或引理都有独立编号。按下表选择要证明的结论，也可用 Ctrl+F 搜索中文、英文、编号或 Lean 名称。条目中的完整声明名链接到源码对应行，复制名称即可在 Lean 中查询。
 
-**[第 7.1 节 · 模型匹配](Chapter7Coverage.md) · 开发版**　新增 11 条，主库累计 1167 条。查阅[真实系统的一般输入阶](#mdl-001)、[与定义 3.1 的等价性](#mdl-005)、[假设 7.1](#mdl-006)、[逐行充要条件](#mdl-008)、[速度集合](#mdl-009)、[仿射输入像](#mdl-010)及[共同输入](#mdl-011)。[反例 145](Assumptions.md#coordinate-145)说明为什么需要单独验证安全输出。
+**[第 7.2.1 节基础部分](Chapter7Coverage.md#event721) · 开发版**　新增 [EVT-001 至 EVT-027](#event-driven)，主库累计 1194 条。查阅[误差与一阶约束](#evt-006)、[首次触界](#evt-011)、[无后继情形](#evt-015)、[漂移修正](#evt-020)和[重置后整段误差界](#evt-027)。
+
+**[第 7.1 节 · 模型匹配](Chapter7Coverage.md)**　该节收录 11 条。查阅[真实系统的一般输入阶](#mdl-001)、[与定义 3.1 的等价性](#mdl-005)、[假设 7.1](#mdl-006)、[逐行充要条件](#mdl-008)、[速度集合](#mdl-009)、[仿射输入像](#mdl-010)及[共同输入](#mdl-011)。[反例 145](Assumptions.md#coordinate-145)说明为什么需要单独验证安全输出。
 
 **[v0.6.0 正式版](Release.md#v0-6-0) · [定义 6.1–6.2 和定理 6.1–6.4 的条件版](Chapter6Coverage.md)**　该版本含 1156 条公开定理与引理。查阅 [PACBF 证书](#pacbf-001)、[受限域与沿解安全](#pacbf-082)、[严格保持与选权](#pacbf-017)、[目标归一化](#pacbf-033)、[辅助行与跟踪](#pacbf-042)、[逐点可行判据](#pacbf-050)、[物理安全过程投影](#pacbf-105)、[全时解存在](#dyn-027)、[PACBF 全时安全](#pacbf-107)、[持续饱和与目标切换](#pacbf-112)、[四阶跟踪](#pacbf-117)、[冻结最优解存在](#pacbf-127)、[最优反馈正则性](#racbf-079)、[执行分支覆盖](#ada-035)、[硬指令一致性](#pacbf-133)、[零斜率消元](#ada-037)、[辅助限幅与包含方向](#ada-043)、[全域冻结门槛](#racbf-087)、[严格合格域](#racbf-088)、[后继不可行](#racbf-092)、[初始余量](#racbf-093)、[RACBF 沿解软行](#racbf-074)、[RACBF 全时安全](#racbf-073)、[递归可行性](#pacbf-059)、[两种激活与首次采样](#pacbf-088)、[一步与有限步充要条件](#pacbf-093)、[真实保持段](#pacbf-095)、[保持段安全](#pacbf-061)、[时变力界](#pacbf-062)、[保持裕量与受扰安全](#pacbf-097)、[RACBF](#racbf-001)及[第 6.3.1 节的优化问题](#racbf-032)。 第 6.3.2 节见[两类方法比较](#ada-001)及[混合模型](#ada-023)。第 6.3.3 节见[受扰安全](#racbf-056)与[同增益消元](#racbf-060)及[两行联合保持](#racbf-064)。
 
@@ -37,6 +39,9 @@
 | 当前 PACBF-QP 能否求解，下一步能否继续？ | [可行判据](#pacbf-050) · [取到最优解](#pacbf-052) · [递归可行](#pacbf-059) · [保持段端点](#pacbf-061) · [反例 122](Assumptions.md#pacbf-122) |
 | ACC 在制动力下降或出现扰动后还能保持安全吗？ | [整段力界](#pacbf-066) · [有限时间恢复](#pacbf-070) · [鲁棒安全](#pacbf-077) · [多步策略](#pacbf-080) · [反例 124](Assumptions.md#pacbf-124) |
 | 目标更小或存在扰动时需要核验什么？ | [固定状态换目标](#pacbf-051) · [激活比较](#pacbf-058) · [最坏余量](#pacbf-053) · [反例 123](Assumptions.md#pacbf-123) |
+| 真实状态误差如何进入一阶 CBF？ | [重建输出](#evt-002) · [实际误差导数](#evt-004) · [不等式等价](#evt-006) |
+| 何时需要重新求解？ | [首次触界](#evt-012) · [为何不能等到整组同时触界](Assumptions.md#vector-trigger-146) · [事件不存在时](#evt-015) |
+| 如何避免新控制导致初始速差越界？ | [充要条件](#evt-020) · [全部新输入](#evt-022) · [单段验证](#evt-027) |
 | 定理 6.4 可以保证什么？ | [联合执行](#racbf-001) · [原交集](#racbf-013) · [双链保持](#racbf-014) · [物理安全](#racbf-016) · [反例 125](Assumptions.md#racbf-125) |
 | 如何消去松弛变量的辅助控制？ | [输入系数](#racbf-018) · [精确区间](#racbf-020) · [物理投影](#racbf-022) · [最优值实取](#racbf-023) |
 | RACBF-QP 在当前点有解吗？ | [真实误差导数](#racbf-026) · [CLF 退化](#racbf-028) · [投影](#racbf-035) · [QP 判据](#racbf-040) · [实取](#racbf-042) · [唯一性](#racbf-043) |
@@ -16645,6 +16650,388 @@ import ILeanSafeAutonomyCBF
 | 数学结论 | 真实输出和模型输出的第 $m$ 阶导数分别由真实速率及模型仿射表达式给出。 |
 | Lean 声明 | [`SafeAutonomyCBF.ModelMatching.MatchesOutput.leading_on`](../ILeanSafeAutonomyCBF/Dynamics/ModelMatching.lean#L141) |
 | 适用限制 | 两式使用同一时刻的输入，导数值可不同，参见[独立下游](LibraryUsage.md#model-matching)。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="event-driven"></a>
+
+## 第 7.2.1 节 · 误差、触发时刻与模型重置
+
+<a id="evt-001"></a>
+
+### EVT-001 · 从模型与误差重建真实状态
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Plant state reconstruction |
+| 来源 | [第 7.2.1 节 · 式 (7.2)–(7.6) · 轨迹误差与 CBF 展开（项目推论）](Chapter7Coverage.md#error721) |
+| 数学假设 | 任意真实轨迹、模型轨迹及同一时刻。 |
+| 数学结论 | 模型状态与真实减模型的误差之和等于真实状态。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.add_stateError`](../ILeanSafeAutonomyCBF/EventDriven/Error.lean#L30) |
+| 适用限制 | 纯代数关系，不涉及误差大小。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-002"></a>
+
+### EVT-002 · 重建输出的链式法则
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Chain rule for the reconstructed output |
+| 来源 | [第 7.2.1 节 · 式 (7.2)–(7.6) · 轨迹误差与 CBF 展开（项目推论）](Chapter7Coverage.md#error721) |
+| 数学假设 | 模型和误差在同一时间集内有导数，输出在两状态之和处可微。 |
+| 数学结论 | 输出导数等于同一微分分别作用于模型速度和误差速度所得两项之和。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.hasDerivWithinAt_reconstructed`](../ILeanSafeAutonomyCBF/EventDriven/Error.lean#L35) |
+| 适用限制 | 不要求模型与误差相互独立。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-003"></a>
+
+### EVT-003 · 状态误差在给定段内的导数
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Within-derivative of state error |
+| 来源 | [第 7.2.1 节 · 式 (7.2)–(7.6) · 轨迹误差与 CBF 展开（项目推论）](Chapter7Coverage.md#error721) |
+| 数学假设 | 给定共同输入的两条解，时刻属于该段。 |
+| 数学结论 | 误差的段内导数为真实速度减模型速度。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.hasDerivWithinAt_stateError`](../ILeanSafeAutonomyCBF/EventDriven/Error.lean#L51) |
+| 适用限制 | 不跨越模型重置点取双侧导数。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-004"></a>
+
+### EVT-004 · 唯一导数下的速度差公式
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Velocity difference on a unique derivative domain |
+| 来源 | [第 7.2.1 节 · 式 (7.2)–(7.6) · 轨迹误差与 CBF 展开（项目推论）](Chapter7Coverage.md#error721) |
+| 数学假设 | 给定共同执行，时间集具有唯一导数且含所取时刻。 |
+| 数学结论 | 误差的域内导数等于两侧在实际输入下的速差。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.derivWithin_stateError`](../ILeanSafeAutonomyCBF/EventDriven/Error.lean#L56) |
+| 适用限制 | 两个速度在各自状态处计算。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-005"></a>
+
+### EVT-005 · 使用实际速差时的四项恒等式
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Four-term identity with actual velocity error |
+| 来源 | [第 7.2.1 节 · 式 (7.2)–(7.6) · 轨迹误差与 CBF 展开（项目推论）](Chapter7Coverage.md#error721) |
+| 数学假设 | 使用真实减模型的状态差、同一输入与相应速差。 |
+| 数学结论 | 式 (7.6) 四项之和等于真实场的输出速率加增益项。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.modelCBFValue_errorRate`](../ILeanSafeAutonomyCBF/EventDriven/Error.lean#L70) |
+| 适用限制 | 微分算子的代数恒等式，解释为轨迹导数另需可微。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-006"></a>
+
+### EVT-006 · 沿解的一阶 CBF 不等式等价性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Equivalence of the two CBF inequalities along solutions |
+| 来源 | [第 7.2.1 节 · 式 (7.2)–(7.6) · 轨迹误差与 CBF 展开（项目推论）](Chapter7Coverage.md#error721) |
+| 数学假设 | 给定共同执行及唯一导数时间集，输出在所取时刻的真实状态可微。 |
+| 数学结论 | 式 (7.5) 与使用实际误差和段内导数的式 (7.6) 逐点等价。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.cbf_iff_modelCBFValue`](../ILeanSafeAutonomyCBF/EventDriven/Error.lean#L78) |
+| 适用限制 | 不允许删去误差导数项，未证明闭环安全。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-007"></a>
+
+### EVT-007 · 首次触发时刻唯一
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Uniqueness of the first occurrence |
+| 来源 | [第 7.2.1 节 · 式 (7.18) · 首次触界（项目推论）](Chapter7Coverage.md#trigger721) |
+| 数学假设 | 同一谓词、相同起点，两个时刻均为严格晚于起点的首次出现。 |
+| 数学结论 | 两个时刻相等。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.FirstAfter.unique`](../ILeanSafeAutonomyCBF/EventDriven/Trigger.lean#L29) |
+| 适用限制 | 不保证事件存在。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-008"></a>
+
+### EVT-008 · 严格内点不触界
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Strict membership excludes contact |
+| 来源 | [第 7.2.1 节 · 式 (7.18) · 首次触界（项目推论）](Chapter7Coverage.md#trigger721) |
+| 数学假设 | 三组监测量在该时刻逐分量严格小于阈值。 |
+| 数学结论 | 该时刻没有分量触界。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Monitor.Inside.not_hit`](../ILeanSafeAutonomyCBF/EventDriven/Trigger.lean#L74) |
+| 适用限制 | 单点结论。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-009"></a>
+
+### EVT-009 · 整组触界蕴含分量触界
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Vector equality implies a component contact |
+| 来源 | [第 7.2.1 节 · 式 (7.18) · 首次触界（项目推论）](Chapter7Coverage.md#trigger721) |
+| 数学假设 | 坐标族非空，某一组的所有分量同时触界。 |
+| 数学结论 | 至少一个分量触界。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Monitor.VectorHit.hit`](../ILeanSafeAutonomyCBF/EventDriven/Trigger.lean#L81) |
+| 适用限制 | 逆向不成立，见[反例 146](Assumptions.md#vector-trigger-146)。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-010"></a>
+
+### EVT-010 · 无较早触界推出闭界
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Closed bounds without earlier contact |
+| 来源 | [第 7.2.1 节 · 式 (7.18) · 首次触界（项目推论）](Chapter7Coverage.md#trigger721) |
+| 数学假设 | 闭段内各分量连续，起点严格在界内，开段内无分量触界。 |
+| 数学结论 | 全闭段满足三组非严格界。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Monitor.within_of_no_earlier`](../ILeanSafeAutonomyCBF/EventDriven/Trigger.lean#L95) |
+| 适用限制 | 不要求末端实际触发或坐标数有限。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-011"></a>
+
+### EVT-011 · 首次触界前后端点的误差界
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Strict and closed bounds up to first contact |
+| 来源 | [第 7.2.1 节 · 式 (7.18) · 首次触界（项目推论）](Chapter7Coverage.md#trigger721) |
+| 数学假设 | 从严格内点起步，监测量在闭段内逐分量连续，终点是首次触界。 |
+| 数学结论 | 左闭右开段上严格满足界，闭段上满足非严格界。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Monitor.bounds_until_first`](../ILeanSafeAutonomyCBF/EventDriven/Trigger.lean#L111) |
+| 适用限制 | 终点采用重置前的旧段数据。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-012"></a>
+
+### EVT-012 · 首次触界与首次不再严格在界内等价
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | First boundary contact and first loss of strictness |
+| 来源 | [第 7.2.1 节 · 式 (7.18) · 首次触界（项目推论）](Chapter7Coverage.md#trigger721) |
+| 数学假设 | 闭段内逐分量连续，起点严格在界内。 |
+| 数学结论 | 终点首次有分量触界，当且仅当它是首次不满足严格界的时刻。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Monitor.first_iff`](../ILeanSafeAutonomyCBF/EventDriven/Trigger.lean#L123) |
+| 适用限制 | 相切也会触发，不要求穿越。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-013"></a>
+
+### EVT-013 · 无触界的有限保持段
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Strict bounds on a contact-free interval |
+| 来源 | [第 7.2.1 节 · 式 (7.18) · 首次触界（项目推论）](Chapter7Coverage.md#trigger721) |
+| 数学假设 | 闭段内逐分量连续，起点严格在界内，直至终点均无后继触界。 |
+| 数学结论 | 含终点在内的整段均在严格界内。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Monitor.inside_of_no_hit`](../ILeanSafeAutonomyCBF/EventDriven/Trigger.lean#L138) |
+| 适用限制 | 只涉及给定时域。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-014"></a>
+
+### EVT-014 · 有限坐标下首次触界存在
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Existence of a first contact for finite monitors |
+| 来源 | [第 7.2.1 节 · 式 (7.18) · 首次触界（项目推论）](Chapter7Coverage.md#trigger721) |
+| 数学假设 | 坐标有限，闭段内逐分量连续，起点严格在界内，段内存在晚于起点的触界。 |
+| 数学结论 | 存在不晚于终点的首次触界时刻。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Monitor.exists_first`](../ILeanSafeAutonomyCBF/EventDriven/Trigger.lean#L158) |
+| 适用限制 | 利用有限个闭触界集合在紧时间段上的并。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-015"></a>
+
+### EVT-015 · 唯一首次触界或永久保持严格界
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Unique first contact or strict bounds forever |
+| 来源 | [第 7.2.1 节 · 式 (7.18) · 首次触界（项目推论）](Chapter7Coverage.md#trigger721) |
+| 数学假设 | 有限坐标，监测轨迹在起点以后的整个闭半轴连续，初始严格在界内。 |
+| 数学结论 | 存在唯一首次触界，或对所有未来时刻保持严格界。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Monitor.first_or_forever`](../ILeanSafeAutonomyCBF/EventDriven/Trigger.lean#L177) |
+| 适用限制 | 预设一条全未来轨迹，不保证解延拓或排除多段事件聚积。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-016"></a>
+
+### EVT-016 · 常量平移实现漂移更新
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Realizing a reset by constant drift translation |
+| 来源 | [第 7.2.1 节 · 式 (7.19)–(7.20) · 重置与新输入（项目推论）](Chapter7Coverage.md#reset721) |
+| 数学假设 | 给定旧模型、真实状态、旧模型状态及修正向量。 |
+| 数学结论 | 平移漂移函数并同步状态可满足两条重置等式。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.shiftDrift_reset`](../ILeanSafeAutonomyCBF/EventDriven/Reset.lean#L41) |
+| 适用限制 | 只是点值处方的一种实现，保留输入集和增益函数。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-017"></a>
+
+### EVT-017 · 同步后状态误差为零
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Zero state error after synchronization |
+| 来源 | [第 7.2.1 节 · 式 (7.19)–(7.20) · 重置与新输入（项目推论）](Chapter7Coverage.md#reset721) |
+| 数学假设 | 一次模型重置满足状态同步和漂移更新。 |
+| 数学结论 | 新模型状态与真实状态之差为零。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.IsModelReset.zero_error`](../ILeanSafeAutonomyCBF/EventDriven/Reset.lean#L60) |
+| 适用限制 | 不约束误差导数。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-018"></a>
+
+### EVT-018 · 切换后速差的精确分解
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Exact post-switch rate residual |
+| 来源 | [第 7.2.1 节 · 式 (7.19)–(7.20) · 重置与新输入（项目推论）](Chapter7Coverage.md#reset721) |
+| 数学假设 | 给定一次重置、真实场及前后两条输入。 |
+| 数学结论 | 新速差等于旧速差扣除修正量，再加两侧输入贡献的变化差。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.IsModelReset.residual`](../ILeanSafeAutonomyCBF/EventDriven/Reset.lean#L65) |
+| 适用限制 | 使用各自段内的速度，未假定两条输入相同。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-019"></a>
+
+### EVT-019 · 累加修正的历史余项
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Residual of the cumulative update |
+| 来源 | [第 7.2.1 节 · 式 (7.19)–(7.20) · 重置与新输入（项目推论）](Chapter7Coverage.md#reset721) |
+| 数学假设 | 将所有样本之和加在旧漂移上，当前样本等于旧速差。 |
+| 数学结论 | 新速差为切换差额减去当前以前的样本之和。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.IsModelReset.residual_sum`](../ILeanSafeAutonomyCBF/EventDriven/Reset.lean#L73) |
+| 适用限制 | 和从索引零开始，需明确第零个样本。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-020"></a>
+
+### EVT-020 · 新速差严格达标的充要条件
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Exact correction intervals for strict rate bounds |
+| 来源 | [第 7.2.1 节 · 式 (7.19)–(7.20) · 重置与新输入（项目推论）](Chapter7Coverage.md#reset721) |
+| 数学假设 | 已重置，给定坐标、阈值和实际选取的前后输入。 |
+| 数学结论 | 新速差逐分量严格达标，当且仅当修正量逐分量落在以旧速差加切换差额为中心的开区间。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.IsModelReset.strict_iff`](../ILeanSafeAutonomyCBF/EventDriven/Reset.lean#L81) |
+| 适用限制 | 须用新输入校核。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-021"></a>
+
+### EVT-021 · 新输入已知时的速差充分条件
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Sufficient rate margin for a selected command |
+| 来源 | [第 7.2.1 节 · 式 (7.19)–(7.20) · 重置与新输入（项目推论）](Chapter7Coverage.md#reset721) |
+| 数学假设 | 旧速差扣除修正后的绝对值与切换差额绝对值之和逐分量严格小于阈值。 |
+| 数学结论 | 重置后速差满足严格界。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.IsModelReset.strict_of_budget`](../ILeanSafeAutonomyCBF/EventDriven/Reset.lean#L93) |
+| 适用限制 | 未利用两项抵消，是充分条件。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-022"></a>
+
+### EVT-022 · 求解前对全部新输入预留裕量
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Uniform margin for all admissible next commands |
+| 来源 | [第 7.2.1 节 · 式 (7.19)–(7.20) · 重置与新输入（项目推论）](Chapter7Coverage.md#reset721) |
+| 数学假设 | 所有允许新输入的切换差额有统一分量界，与修正后旧速差的绝对值相加仍严格小于阈值。 |
+| 数学结论 | 每个允许的新输入均使重置后的速差严格达标。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.IsModelReset.strict_for_inputs`](../ILeanSafeAutonomyCBF/EventDriven/Reset.lean#L103) |
+| 适用限制 | 未证明允许输入集非空或 QP 可行。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-023"></a>
+
+### EVT-023 · 模型状态盒的位移判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Displacement characterization of the model box |
+| 来源 | [第 7.2.1 节 · 式 (7.9)–(7.11) 与算法 1 · 单段执行（项目推论）](Chapter7Coverage.md#hold721) |
+| 数学假设 | 给定线性坐标、状态域、中心及半径。 |
+| 数学结论 | 属于模型盒当且仅当属于状态域且各位移分量的绝对值不超过半径。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.mem_modelBox_iff`](../ILeanSafeAutonomyCBF/EventDriven/Hold.lean#L33) |
+| 适用限制 | 位移界单独不能保证模型驻域。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-024"></a>
+
+### EVT-024 · 实际保持段的监测量连续性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Continuity of the observed traces on a hold |
+| 来源 | [第 7.2.1 节 · 式 (7.9)–(7.11) 与算法 1 · 单段执行（项目推论）](Chapter7Coverage.md#hold721) |
+| 数学假设 | 固定输入下给定共同解，真实速度沿该段连续。 |
+| 数学结论 | 误差、速差与模型位移的各坐标在该段连续。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.regular_observe`](../ILeanSafeAutonomyCBF/EventDriven/Hold.lean#L54) |
+| 适用限制 | 未假设未知场全局连续，不跨越重置。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-025"></a>
+
+### EVT-025 · 重置后严格起步的充要条件
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Strict initialization after a reset |
+| 来源 | [第 7.2.1 节 · 式 (7.9)–(7.11) 与算法 1 · 单段执行（项目推论）](Chapter7Coverage.md#hold721) |
+| 数学假设 | 给定重置，状态误差和模型位移的半径均严格为正。 |
+| 数学结论 | 三组监测量初值严格达标当且仅当新输入下速差逐分量严格达标。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.inside_reset_iff`](../ILeanSafeAutonomyCBF/EventDriven/Hold.lean#L68) |
+| 适用限制 | 只判定起点。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-026"></a>
+
+### EVT-026 · 闭界与实测导数及模型盒等价
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Observed bounds in terms of actual derivatives |
+| 来源 | [第 7.2.1 节 · 式 (7.9)–(7.11) 与算法 1 · 单段执行（项目推论）](Chapter7Coverage.md#hold721) |
+| 数学假设 | 给定共同保持段、唯一导数时间集和域内模型状态。 |
+| 数学结论 | 闭界恰好是状态误差界、实际误差导数界及模型盒成员关系。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.within_observe_iff`](../ILeanSafeAutonomyCBF/EventDriven/Hold.lean#L84) |
+| 适用限制 | 使用同一保持输入。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-027"></a>
+
+### EVT-027 · 重置至首次触界的实际误差界
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Actual error bounds from reset to first contact |
+| 来源 | [第 7.2.1 节 · 式 (7.9)–(7.11) 与算法 1 · 单段执行（项目推论）](Chapter7Coverage.md#hold721) |
+| 数学假设 | 重置及速差裕量通过检查，状态和位移半径为正。给定共同保持解、连续真实速度、模型驻域与首次触界终点。 |
+| 数学结论 | 从重置后直到下一次重置前的闭段，在所选坐标上满足式 (7.9)–(7.11)，包括实际误差导数界。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.bounds_after_reset`](../ILeanSafeAutonomyCBF/EventDriven/Hold.lean#L94) |
+| 适用限制 | 全状态结论需完整坐标族。未推导安全性、QP 可行性或多段时间覆盖。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
 <a id="maintenance"></a>

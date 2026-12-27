@@ -1,6 +1,6 @@
 # CBF 理论库的使用方式与最终定位
 
-**[快速安装 v0.6.0](#public-dependency)** · [锁定标签和示例](#chapter6-snapshot) · [下游构建与重放](#downstream-examples) · [第 7.1 节开发版](#model-matching)
+**[快速安装 v0.6.0](#public-dependency)** · [锁定标签和示例](#chapter6-snapshot) · [下游构建与重放](#downstream-examples) · [第 7.1 节](#model-matching) · [第 7.2.1 节基础部分](#event-hold)
 
 **[v0.5.0 正式版](Release.md#v0-5-0)**　[第 5.1 节 · 从学习参数到执行验证](#learning) · [采样评分与罚权](#score-evidence) · [实验记录与计数](#experiment-evidence) · [公式与适用条件](Chapter5Coverage.md) · [状态标签与定理 5.1](#certified-region) · [反例 82–87](Assumptions.md#fit-82) · [反例 88–91](Assumptions.md#initial-88) · [式 (5.22) 与图 5.5](#augmented) · [反例 92–96](Assumptions.md#augmented-92) · [第 5.2.6 节 · 多步可行性与目标触达](#composite) · [反例 97–101](Assumptions.md#horizon-97) · [回放选择与反例 102](#replay-choice) · [单步判定与反例 103](#regular-depth) · [停止指标与反例 104](#stopping-rate) · [增广保持与反例 105](#augmented-hold) · [首次激活评分与反例 106](#score-derivative) · [算法 1 与反例 107](#search-priority) · [幂增益与反例 108](#power-regularity) · [全局解、二阶重启与反例 109](#global-restarts) · [连续分类与反例 110](#continuous-labels) · [多行物理计划与反例 111](#joint-restarts) · [两轮反馈与反例 112](#feedback-rounds) · [平移复用与反例 113](#translated-replay) · [共同输入与反例 114](#opposed-rows) · [制动损失与反例 115](#braking-loss)。复现第 5 章发布时的结果，请固定[正式标签 `v0.5.0`](#public-dependency)。需要复现审查过程时可选用[复审快照](#chapter5-snapshot)。
 
@@ -12,7 +12,7 @@
 
 ## 目前可以使用哪些成果
 
-**[第 7.1 节开发版](Chapter7Coverage.md)**　[真实系统与模型的相对阶](#model-matching)新增 11 条主库结论，见 [MDL-001 至 MDL-011](TheoremIndex.md#model-matching)。本地开发版共 200 个专题模块、1167 条公开定理与引理、145 个编号反例和 61 个下游模块。
+**[第 7 章开发版](Chapter7Coverage.md)**　[模型匹配](#model-matching)见 [MDL-001 至 MDL-011](TheoremIndex.md#model-matching)，[单个事件区间](#event-hold)见 [EVT-001 至 EVT-027](TheoremIndex.md#event-driven)。本地开发版共 204 个专题模块、1194 条公开定理与引理、146 个编号反例和 62 个下游模块。
 
 **[v0.6.0 正式版](Release.md#v0-6-0)**　[第 6 章](Chapter6Coverage.md)收录定义 6.1 与定理 6.1 的条件版、[定理 6.2 的条件版](#pacbf-strict)、[定理 6.3 的条件版](#pacbf-qp)及[第 6.2.3 节 ACC 案例](#pacbf-acc)。第 6.3 节已完成 [RACBF 定义 6.2 与定理 6.4 的条件版](#racbf)、[第 6.3.1 节的 RACBF 优化](#racbf-qp)、[第 6.3.2 节的比较](#adaptive-comparison)和[第 6.3.3 节的巡航控制](#racbf-acc)。该版共 198 个专题模块、1156 条公开定理与引理、144 个编号反例及 60 个独立下游模块。参见[标签引用与复审快照](#chapter6-snapshot)、[两种投影的比较](#ada-004-call)、[后继重求解](#racbf-exit)、[全域冻结门槛](#racbf-threshold)、[零斜率边界](#adaptive-boundary)、[实际执行](#execution)、[最优反馈正则性](#racbf-feedback)、[冻结最优解](#pacbf-attainment)、[辅助跟踪](#tracking-convergence)、[目标切换](#pacbf-retarget)、[全时安全解](#adaptive-existence)、 [PACBF 物理安全投影](#pacbf-process)、[PACBF 保持裕量](#pacbf-hold)与 [RACBF 共同辅助输入](#racbf-hold)。
 
@@ -3470,6 +3470,39 @@ example {E U : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 ```
 
 独立下游对[速度](../integration/Downstream/IntegralDemo/ModelMatching.lean#L70)和[位置](../integration/Downstream/IntegralDemo/ModelMatching.lean#L74)分别调用这一判据，再用 [`leading_on`](TheoremIndex.md#mdl-011) 将证书应用于同一输入驱动的两条轨迹。输出同为二阶时，[实际二阶导数](../integration/Downstream/IntegralDemo/ModelMatching.lean#L125)仍可一正一负。
+
+<a id="event-hold"></a>
+
+## 第 7.2.1 节 · 检查单个事件区间
+
+使用本地开发版的总入口 `ILeanSafeAutonomyCBF`。稳定标签 `v0.6.0` 尚不含本节声明。可在仓库根目录运行
+
+```powershell
+lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.EventHold
+```
+
+1. **先核实监测量的来源。** 若已有两条共同执行的轨迹，以 [`observe`](../ILeanSafeAutonomyCBF/EventDriven/Hold.lean#L40) 提供同一输入和本段起点。由 [`regular_observe`](TheoremIndex.md#evt-024) 验证连续性，另给出真实速度沿段连续的证据。要验证全状态界，传入完整坐标系。只传入部分投影时，结论也只覆盖这些投影。直接使用 `Monitor` 可以研究纯信号问题，此时没有自动获得的动力学含义。
+2. **检查重置后的起点。** [`inside_reset_iff`](TheoremIndex.md#evt-025) 在同步后把初始条件化成新速差的严格界。若在选择新输入之前就要检查，用 [`strict_for_inputs`](TheoremIndex.md#evt-022) 对全部允许指令留出裕量。若已选定指令，用 [`strict_iff`](TheoremIndex.md#evt-020) 做精确判定。
+3. **按第一个分量触界截断。** `FirstAfter M.Hit a b` 记录从 $a$ 起首次触界是 $b$。整组向量等号可能错过更早的接触，见[反例 146](Assumptions.md#vector-trigger-146)。下面的代码在只知道某个有限时域内发生过触界时，提取第一次触界及直到该时刻的闭界。
+
+```lean
+import ILeanSafeAutonomyCBF
+
+open Set SafeAutonomyCBF.EventDriven
+
+example {ι : Type*} [Finite ι] {M : Monitor ι} {a T : ℝ}
+    (hc : M.Regular (Icc a T)) (ha : M.Inside a)
+    (hit : ∃ q ∈ Ioc a T, M.Hit q) :
+    ∃ b ≤ T, FirstAfter M.Hit a b ∧ ∀ q ∈ Icc a b, M.Within q := by
+  obtain ⟨b, hb, first⟩ := Monitor.exists_first hc ha hit
+  have sub : Icc a b ⊆ Icc a T := Icc_subset_Icc le_rfl hb
+  have reg : M.Regular (Icc a b) :=
+    ⟨fun i ↦ (hc.1 i).mono sub, fun i ↦ (hc.2.1 i).mono sub,
+      fun i ↦ (hc.2.2 i).mono sub⟩
+  exact ⟨b, hb, first, (Monitor.bounds_until_first reg ha first).2⟩
+```
+
+**两条实际分支**　[下游模型](../integration/Downstream/IntegralDemo/EventHold.lean#L19)从同一次重置出发。选 $u=1$ 时，先证明[首次触界时刻](../integration/Downstream/IntegralDemo/EventHold.lean#L74)，再调用 [`bounds_after_reset`](TheoremIndex.md#evt-027) 核实[实际误差导数界](../integration/Downstream/IntegralDemo/EventHold.lean#L92)。选 $u=0$ 时，调用 [`first_or_forever`](TheoremIndex.md#evt-015) 处理[永久无触界](../integration/Downstream/IntegralDemo/EventHold.lean#L105)。如果解仅给到某个有限终点，则用 [`inside_of_no_hit`](TheoremIndex.md#evt-013)，不能推断终点之后的行为。
 
 <a id="downstream-examples"></a>
 

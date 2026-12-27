@@ -1,6 +1,6 @@
 # 数学假设与反例清单
 
-[假设 7.1 与式 (7.1)](Chapter7Coverage.md) · [反例 145 · 坐标匹配与输入抵消](#coordinate-145) · [模型匹配的补充条件](Chapter7Coverage.md#matching)
+[反例 146 · 触发等号](#vector-trigger-146) · [重置条件](Chapter7Coverage.md#reset721) · [假设 7.1 与式 (7.1)](Chapter7Coverage.md) · [反例 145 · 坐标匹配与输入抵消](#coordinate-145) · [模型匹配的补充条件](Chapter7Coverage.md#matching)
 
 [PACBF](Chapter6Coverage.md) · [118 辅助罚权高阶初值](#pacbf-118) · [零权与切换](Chapter6Coverage.md#weights) · [上确界与实际控制](Chapter6Coverage.md#selection) · [119 有限触零](#pacbf-119) · [120 全时比值无界](#pacbf-120) · [121 主链初值与恢复](#pacbf-121) · [122 激活与后继](#pacbf-122) · [123 目标敏感性](#pacbf-123) · [124 保持制动力越界](#pacbf-124) · [125 RACBF 辅助链初值](#racbf-125) · [126 逐点最优与时域可行](#racbf-126) · [127 罚权预算与投影次序](#adaptive-127) · [128 安全与联合可行](#racbf-128) · [129 固定增益证书的检验域](#pacbf-129) · [130 两种激活与后继失效](#pacbf-130) · [131 最优命令的保持失效](#pacbf-131) · [132 RACBF 辅助硬行失效](#racbf-132) · [133 增广过程投影](#pacbf-133) · [134 RACBF 有限时间逃逸](#racbf-134) · [135 持续饱和与后继](#pacbf-135) · [136 零误差与振荡](#pacbf-136) · [137 不可微的误差平方](#racbf-137) · [138 负通道与无下界](#pacbf-138) · [139 唯一最优与反馈正则性](#racbf-139) · [140 执行分支遗漏](#pacbf-140) · [141 实际辅助指令](#pacbf-141) · [142 零斜率与辅助输入上限](#adaptive-142) · [143 双链严格合格与冻结无解](#racbf-143) · [144 起点合格与后继无解](#racbf-144)
 
@@ -4662,6 +4662,34 @@ $$
 [坐标证书](../Tests/Counterexamples/CoordinateDegree.lean#L124)包含真实侧已知的完整坐标表和模型侧的逐项验证。[沿解导数](../Tests/Counterexamples/CoordinateDegree.lean#L90)只要求给定两条解、相同的输入和时间集导数唯一。[`counterexample145`](../Tests/Counterexamples/CoordinateDegree.lean#L144)排除任何共同阶数，不依赖某条采样轨迹。
 
 **精确修正**　在上述族中，第二个输入系数固定为 1。要与真实输出同阶，必须消去一阶行 $a-1$，故 $a=1$。此时二阶行等于 1，条件也充分。见[充要条件](../Tests/Counterexamples/CoordinateDegree.lean#L154)。对其他系统可用[逐行判据](TheoremIndex.md#mdl-008)或[速度集合条件](TheoremIndex.md#mdl-009)。[一、二阶正例](../Tests/UnknownPlant.lean#L17)说明非仿射真实场也可能匹配。
+
+<a id="vector-trigger-146"></a>
+
+## 反例 146 · 等待整组分量同时触界会漏报
+
+**被否定的推断**　把式 (7.18) 中的每个向量等号都解释为该组分量同时达到各自半径，仍能保证在下次事件前满足式 (7.9)–(7.11)。原书的文字强调分量界，按箱形区域的任一面首次接触来触发可以避免这个问题。详见[逐式核查](Chapter7Coverage.md#trigger721)。
+
+在 $\mathbb R^2$ 上取真实系统 $\dot x=(u-2x_2,u)$，模型 $\dot y=(u,u)$。两侧从零出发，在 $[-1,1]$ 中选同一固定输入 $u=1$。两个坐标及安全输出 $b(x)=x_1$ 在两侧均为一阶，已验证[完整坐标表](../Tests/Counterexamples/VectorTrigger.lean#L52)与[输出匹配](../Tests/Counterexamples/VectorTrigger.lean#L63)。
+
+[实际解](../Tests/Counterexamples/VectorTrigger.lean#L84)和[误差导数](../Tests/Counterexamples/VectorTrigger.lean#L91)给出
+
+$$
+x(t)=(t-t^2,t),\qquad y(t)=(t,t),\qquad
+e(t)=(-t^2,0),\qquad \dot e(t)=(-2t,0).
+$$
+
+令 $w=\nu=(1,1)$，$s=(2,2)$。三组量在[初始时刻严格达标](../Tests/Counterexamples/VectorTrigger.lean#L121)且[连续](../Tests/Counterexamples/VectorTrigger.lean#L148)。前两组的第二分量恒为零，故这两组永远无法满足整组等号。
+
+| 时刻 | 同一条未重置轨迹上的事实 |
+| --- | --- |
+| $1/2$ | 速差第一分量的绝对值达到 1，[任一分量触界](../Tests/Counterexamples/VectorTrigger.lean#L153)首次发生。 |
+| $1$ | 状态误差第一分量触界，真实输出回到零。 |
+| $1<t<2$ | 真实输出为负，模型输出为正。 |
+| $2$ | 模型位移的两个分量同时达到 2，[整组等号读法](../Tests/Counterexamples/VectorTrigger.lean#L144)才首次触发。 |
+
+在 $t\ge 0$ 上，[三组闭界成立当且仅当 $t\le 1/2$](../Tests/Counterexamples/VectorTrigger.lean#L181)，[真实输出非负当且仅当 $t\le 1$](../Tests/Counterexamples/VectorTrigger.lean#L96)。[汇总证明 `counterexample146`](../Tests/Counterexamples/VectorTrigger.lean#L193)比较同一保持输入下的触发规则。若在 $1/2$ 已重新求解，后续轨迹可能改变。此处未检验式 (7.16) 或定理 7.1 的全部假设，未断言修正后的闭环仍会失守。
+
+**修正条件**　任一通道的任一分量触界即触发。在严格起步和段内连续的条件下，[首次触界前严格达标，终点满足闭界](TheoremIndex.md#evt-011)。重置后以新指令复查[速差条件](TheoremIndex.md#evt-020)。没有后继事件时须明确执行段的时间域，见[无触界情形](TheoremIndex.md#evt-015)。
 
 ## 更新规则
 
