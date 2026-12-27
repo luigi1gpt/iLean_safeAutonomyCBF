@@ -1299,3 +1299,38 @@ v0.7.0-dev	EVT-130	add	SafeAutonomyCBF.EventDriven.theorem72_prefix	851888523404
 v0.7.0-dev	EVT-131	add	SafeAutonomyCBF.EventDriven.theorem72_active	2508180989044224658	活动保持段的真实全链安全性
 v0.7.0-dev	EVT-132	add	SafeAutonomyCBF.EventDriven.theorem72_multi	6348576603355482895	定理 7.2 的多保持区间条件版
 v0.7.0-dev	EVT-133	add	SafeAutonomyCBF.EventDriven.theorem72_tail	9623932784607285163	定理 7.2 的有限事件与永久末段
+v0.7.0-dev	EVT-134	add	SafeAutonomyCBF.EventDriven.SignEvent.changed_of_zero	217477903043925374	非零起步后的零点改变三值符号
+v0.7.0-dev	EVT-135	add	SafeAutonomyCBF.EventDriven.SignEvent.zero_by_changed	10321713162357327978	连续系数变号必经零点
+v0.7.0-dev	EVT-136	add	SafeAutonomyCBF.EventDriven.SignEvent.first_iff_zero	15705924540077337614	首次三值符号变化等价于首次零点
+v0.7.0-dev	EVT-137	add	SafeAutonomyCBF.EventDriven.SignEvent.first_or_forever	17385237725097782218	非零初值下首次变号或全程同号
+v0.7.0-dev	EVT-138	add	SafeAutonomyCBF.EventDriven.SignEvent.not_first_opposite	12476990189176113176	连续系数的严格异号没有首个正时刻
+v0.7.0-dev	EVT-139	add	SafeAutonomyCBF.EventDriven.SignEvent.dwell_le	7802993922204345706	系数触零的延迟下界
+v0.7.0-dev	EVT-140	add	SafeAutonomyCBF.EventDriven.packPair_mem_iff	16939427968063644069	六块成对搜索域与重排后的搜索域等价
+v0.7.0-dev	EVT-141	add	SafeAutonomyCBF.EventDriven.jointPoints_nonempty_iff	14682177522591969199	联合搜索域非空的共同自车样本判据
+v0.7.0-dev	EVT-142	add	SafeAutonomyCBF.EventDriven.jointPoints_sync	4167493420539688900	安全中心给出联合域见证
+v0.7.0-dev	EVT-143	add	SafeAutonomyCBF.EventDriven.AgentBox.samples_compact	491975741811256102	有限完整坐标下的单体样本紧性
+v0.7.0-dev	EVT-144	add	SafeAutonomyCBF.EventDriven.pairCell_compact	16364314650010231548	成对安全搜索域紧性
+v0.7.0-dev	EVT-145	add	SafeAutonomyCBF.EventDriven.jointPoints_compact	763642754735455346	共享自车样本的联合搜索域紧性
+v0.7.0-dev	EVT-146	add	SafeAutonomyCBF.EventDriven.joint_rows_lift_iff	9734993642874965342	共享输入的鲁棒行与两端辅助约束等价
+v0.7.0-dev	EVT-147	add	SafeAutonomyCBF.EventDriven.Bound.joint_value	17995206205212983580	共同输入保证联合样本的每条模型不等式
+v0.7.0-dev	EVT-148	add	SafeAutonomyCBF.EventDriven.mem_scalar_rows_iff	14638064587084356744	标量共同控制的端点判据
+v0.7.0-dev	EVT-149	add	SafeAutonomyCBF.EventDriven.scalar_rows_feasible_iff	1516280651616081804	有界标量输入的联合可行充要条件
+v0.7.0-dev	EVT-150	add	SafeAutonomyCBF.EventDriven.FirstAfter.cut	12077742964622555062	共同首次事件对每个局部段的截断
+v0.7.0-dev	EVT-151	add	SafeAutonomyCBF.EventDriven.FirstAfter.winner	13521717338256996126	共同首次触发必有局部或附加原因
+v0.7.0-dev	EVT-152	add	SafeAutonomyCBF.EventDriven.next_union	975293471467259696	有限族局部首次时刻的合并
+v0.7.0-dev	EVT-153	add	SafeAutonomyCBF.EventDriven.next_race	9131386399591048812	合并局部事件族与附加事件
+v0.7.0-dev	EVT-154	add	SafeAutonomyCBF.EventDriven.race_covers	11813747249796948421	覆盖全部触发原因的驻留时间判据
+v0.7.0-dev	EVT-155	add	SafeAutonomyCBF.EventDriven.Monitor.pair_hit	14696948247853956141	成对监测等价于双方触界的析取
+v0.7.0-dev	EVT-156	add	SafeAutonomyCBF.EventDriven.seven_eq_race	9169365031687847530	七类事件与成对监测加符号事件等价
+v0.7.0-dev	EVT-157	add	SafeAutonomyCBF.EventDriven.switches_next	6838462549771907578	有限输入列的首次符号事件
+v0.7.0-dev	EVT-158	add	SafeAutonomyCBF.EventDriven.seven_next	12565023296585314870	七类事件的首次触发或永久无事件
+v0.7.0-dev	EVT-159	add	SafeAutonomyCBF.EventDriven.ColumnDwell.dwell_le	8449987808030554818	多列首次符号变化的驻留时间
+v0.7.0-dev	EVT-160	add	SafeAutonomyCBF.EventDriven.seven_dwell	3393977073470709680	七类事件的共同驻留时间下界
+v0.7.0-dev	EVT-161	add	SafeAutonomyCBF.EventDriven.seven_covers	11770770118047136107	七类事件的非 Zeno 充分条件
+v0.7.0-dev	EVT-162	add	SafeAutonomyCBF.EventDriven.high_race_covers	10394347089855754774	高阶成对事件和符号事件的时间覆盖
+v0.7.0-dev	EVT-163	add	SafeAutonomyCBF.EventDriven.multi_low_hold	12814119421759259427	一阶多智能体共同保持段安全
+v0.7.0-dev	EVT-164	add	SafeAutonomyCBF.EventDriven.multi_high_hold	5605422301328160095	高阶多智能体共同保持段安全
+v0.7.0-dev	EVT-165	add	SafeAutonomyCBF.EventDriven.multi_low	12187869564226954045	一阶多智能体多段条件安全
+v0.7.0-dev	EVT-166	add	SafeAutonomyCBF.EventDriven.multi_high	12114430774158945457	高阶多智能体多段条件安全
+v0.7.0-dev	EVT-167	add	SafeAutonomyCBF.EventDriven.LowPiece.egoColumn_eq	11116099684463878046	自车偏导输入列与成对输入列的识别
+v0.7.0-dev	EVT-168	add	SafeAutonomyCBF.EventDriven.seven_low	17862545437691029471	七类事件下的全时覆盖和共同安全

@@ -4,7 +4,9 @@
 
 每条主库公开具名定理或引理都有独立编号。按下表选择要证明的结论，也可用 Ctrl+F 搜索中文、英文、编号或 Lean 名称。条目中的完整声明名链接到源码对应行，复制名称即可在 Lean 中查询。
 
-**[单智能体多段安全与时间覆盖](Chapter7Coverage.md#multi-hold) · 开发版**　新增 [EVT-100 至 EVT-133](#multi-hold)，主库累计 1300 条。参见[反例 149](Assumptions.md#event-zeno-149)、[非 Zeno 条件](#evt-113)、[定理 7.1](#evt-118)、[定理 7.2](#evt-132)与[永久末段](#evt-133)。
+**[第 7.2.3 节多智能体扩展](Chapter7Coverage.md#multi-agent) · 开发版**　新增 [EVT-134 至 EVT-168](#multi-agent)，主库累计 1335 条。参见[反例 150](Assumptions.md#sign-150)、[共同输入](#evt-149)、[高阶多段安全](#evt-166)和[七类事件全时安全](#evt-168)。
+
+**[单智能体多段安全与时间覆盖](Chapter7Coverage.md#multi-hold)**　[EVT-100 至 EVT-133](#multi-hold)。参见[反例 149](Assumptions.md#event-zeno-149)、[非 Zeno 条件](#evt-113)、[定理 7.1](#evt-118)、[定理 7.2](#evt-132)与[永久末段](#evt-133)。
 
 **[第 7.2.2 节 · 定理 7.2 单段版](Chapter7Coverage.md#high-hold)**　[EVT-060 至 EVT-099](#high-hold)。参见[二阶求导](#evt-063)、[真实递推](#evt-068)、[冻结列检验](#evt-081)和[单段安全](#evt-098)。
 
@@ -45,6 +47,9 @@
 | 当前 PACBF-QP 能否求解，下一步能否继续？ | [可行判据](#pacbf-050) · [取到最优解](#pacbf-052) · [递归可行](#pacbf-059) · [保持段端点](#pacbf-061) · [反例 122](Assumptions.md#pacbf-122) |
 | ACC 在制动力下降或出现扰动后还能保持安全吗？ | [整段力界](#pacbf-066) · [有限时间恢复](#pacbf-070) · [鲁棒安全](#pacbf-077) · [多步策略](#pacbf-080) · [反例 124](Assumptions.md#pacbf-124) |
 | 目标更小或存在扰动时需要核验什么？ | [固定状态换目标](#pacbf-051) · [激活比较](#pacbf-058) · [最坏余量](#pacbf-053) · [反例 123](Assumptions.md#pacbf-123) |
+| 系数变号一定有首次触发时刻吗？ | [反例 150](Assumptions.md#sign-150) · [非零起步与触零](#evt-136) · [严格异号](#evt-138) · [七类事件](#evt-158) |
+| 多邻居能共用同一决策吗？ | [共同搜索样本](#evt-141) · [向量决策](#evt-146) · [标量判据](#evt-149) |
+| 邻居提前触发如何传递安全？ | [截断](#evt-150) · [时间覆盖](#evt-161) · [一阶](#evt-165) · [高阶](#evt-166) · [同一自车](#evt-168) |
 | 每段严格起步就能排除 Zeno 吗？ | [反例 149](Assumptions.md#event-zeno-149) · [时间覆盖充要条件](#evt-110) · [一阶](#evt-113)和[高阶](#evt-114)可变裕量 |
 | 换指令后如何保证单智能体连续多段安全？ | [高阶重启](#evt-124) · [低层衔接](#evt-122) · [一阶多段](#evt-118) · [高阶活动段](#evt-131) · [高阶多段](#evt-132) |
 | 如果最后不再触发怎么办？ | [一阶永久保持](#evt-116) · [一阶有限事件](#evt-119) · [高阶永久保持](#evt-128) · [高阶有限事件](#evt-133) |
@@ -18541,6 +18546,500 @@ import ILeanSafeAutonomyCBF
 | 数学结论 | 未来整个半轴的物理输出非负。 |
 | Lean 声明 | [`SafeAutonomyCBF.EventDriven.theorem72_tail`](../ILeanSafeAutonomyCBF/EventDriven/HighSequence.lean#L85) |
 | 适用限制 | 若初始时即永久保持，直接使用高阶永久保持结论。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="multi-agent"></a>
+
+## 第 7 章 · 第 7.2.3 节多智能体扩展
+
+<a id="evt-134"></a>
+
+### EVT-134 · 非零起步后的零点改变三值符号
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Zero changes the sign of a nonzero reference |
+| 来源 | [第 7 章 · 第七类事件的符号语义（项目推论）](Chapter7Coverage.md#sign723) |
+| 数学假设 | 初值非零，观测值为零。 |
+| 数学结论 | 三值符号与初始符号不同。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.SignEvent.changed_of_zero`](../ILeanSafeAutonomyCBF/EventDriven/SignEvent.lean#L35) |
+| 适用限制 | 不要求穿越零点。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-135"></a>
+
+### EVT-135 · 连续系数变号必经零点
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Continuous sign change requires a zero |
+| 来源 | [第 7 章 · 第七类事件的符号语义（项目推论）](Chapter7Coverage.md#sign723) |
+| 数学假设 | 系数在闭段连续，初值非零，正延迟终点的符号与初值不同。 |
+| 数学结论 | 左开右闭区间内存在零点。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.SignEvent.zero_by_changed`](../ILeanSafeAutonomyCBF/EventDriven/SignEvent.lean#L41) |
+| 适用限制 | 该点未必是终点。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-136"></a>
+
+### EVT-136 · 首次三值符号变化等价于首次零点
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | First sign change iff first zero |
+| 来源 | [第 7 章 · 第七类事件的符号语义（项目推论）](Chapter7Coverage.md#sign723) |
+| 数学假设 | 系数在闭段连续且起点非零。 |
+| 数学结论 | 首次符号变化与首次触零的时刻判据等价。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.SignEvent.first_iff_zero`](../ILeanSafeAutonomyCBF/EventDriven/SignEvent.lean#L56) |
+| 适用限制 | 零起步时可能失效，触零后必须重新判断。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-137"></a>
+
+### EVT-137 · 非零初值下首次变号或全程同号
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | First sign change or permanent sign agreement |
+| 来源 | [第 7 章 · 第七类事件的符号语义（项目推论）](Chapter7Coverage.md#sign723) |
+| 数学假设 | 给定未来半轴上连续的标量系数，起点非零。 |
+| 数学结论 | 存在唯一首次符号变化，或未来符号一直与初始相同。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.SignEvent.first_or_forever`](../ILeanSafeAutonomyCBF/EventDriven/SignEvent.lean#L75) |
+| 适用限制 | 不能推出重置后各列均非零。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-138"></a>
+
+### EVT-138 · 连续系数的严格异号没有首个正时刻
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Strict sign reversal has no first time |
+| 来源 | [第 7 章 · 第七类事件的符号语义（项目推论）](Chapter7Coverage.md#sign723) |
+| 数学假设 | 系数在起止时刻之间连续。 |
+| 数学结论 | 不存在严格异号且此前不曾严格异号的正延迟终点。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.SignEvent.not_first_opposite`](../ILeanSafeAutonomyCBF/EventDriven/SignEvent.lean#L98) |
+| 适用限制 | 严格异号集合仍可能非空。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-139"></a>
+
+### EVT-139 · 系数触零的延迟下界
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Dwell bound for a zero contact |
+| 来源 | [第 7 章 · 第七类事件的符号语义（项目推论）](Chapter7Coverage.md#sign723) |
+| 数学假设 | 起点绝对值有下界，变化由正增长常数控制，终点不早于起点且系数为零。 |
+| 数学结论 | 持续时间至少为初始幅值下界除以增长常数。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.SignEvent.dwell_le`](../ILeanSafeAutonomyCBF/EventDriven/SignEvent.lean#L109) |
+| 适用限制 | 严格正时间界需正裕量。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-140"></a>
+
+### EVT-140 · 六块成对搜索域与重排后的搜索域等价
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Six-block pair domain equivalence |
+| 来源 | [第 7 章 · 式 (7.32) 与共享自车状态（项目推论）](Chapter7Coverage.md#domain723) |
+| 数学假设 | 自车与邻居各提供模型状态、状态误差和速差。 |
+| 数学结论 | 按物理量重排后属于成对搜索域，当且仅当原两组三元组满足式 (7.32) 的成对条件。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.packPair_mem_iff`](../ILeanSafeAutonomyCBF/EventDriven/PairDomain.lean#L58) |
+| 适用限制 | 屏障在重建的物理状态上取值。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-141"></a>
+
+### EVT-141 · 联合搜索域非空的共同自车样本判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Joint domain nonemptiness via a common ego sample |
+| 来源 | [第 7 章 · 式 (7.32) 与共享自车状态（项目推论）](Chapter7Coverage.md#domain723) |
+| 数学假设 | 共享同一个自车盒，给定逐邻居的盒与安全函数。 |
+| 数学结论 | 联合域非空当且仅当存在一个合法自车样本，使每个邻居各有一个相容样本。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.jointPoints_nonempty_iff`](../ILeanSafeAutonomyCBF/EventDriven/PairDomain.lean#L75) |
+| 适用限制 | 各对单独非空不够。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-142"></a>
+
+### EVT-142 · 安全中心给出联合域见证
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Safe centers witness joint domain membership |
+| 来源 | [第 7 章 · 式 (7.32) 与共享自车状态（项目推论）](Chapter7Coverage.md#domain723) |
+| 数学假设 | 每个中心的零状态误差和零速差样本合法，中心成对安全。 |
+| 数学结论 | 全体中心样本同时属于联合域。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.jointPoints_sync`](../ILeanSafeAutonomyCBF/EventDriven/PairDomain.lean#L86) |
+| 适用限制 | 未声称实际重置后的速差为零。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-143"></a>
+
+### EVT-143 · 有限完整坐标下的单体样本紧性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Compact single-agent sample box |
+| 来源 | [第 7 章 · 式 (7.32) 与共享自车状态（项目推论）](Chapter7Coverage.md#domain723) |
+| 数学假设 | 有限坐标由连续线性等价给出，模型状态域闭。 |
+| 数学结论 | 模型状态、状态误差和速差组成的三元组集合紧。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.AgentBox.samples_compact`](../ILeanSafeAutonomyCBF/EventDriven/PairDomain.lean#L93) |
+| 适用限制 | 紧性不保证非空。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-144"></a>
+
+### EVT-144 · 成对安全搜索域紧性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Compact pair search domain |
+| 来源 | [第 7 章 · 式 (7.32) 与共享自车状态（项目推论）](Chapter7Coverage.md#domain723) |
+| 数学假设 | 两个三元组样本集都紧，成对屏障连续。 |
+| 数学结论 | 重排后的成对搜索域紧。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.pairCell_compact`](../ILeanSafeAutonomyCBF/EventDriven/PairDomain.lean#L103) |
+| 适用限制 | 极值存在还需非空和目标函数连续等条件。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-145"></a>
+
+### EVT-145 · 共享自车样本的联合搜索域紧性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Compact joint search domain |
+| 来源 | [第 7 章 · 式 (7.32) 与共享自车状态（项目推论）](Chapter7Coverage.md#domain723) |
+| 数学假设 | 自车及各邻居样本集紧，每个成对屏障连续。 |
+| 数学结论 | 共同自车三元组与整族邻居样本的联合域紧。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.jointPoints_compact`](../ILeanSafeAutonomyCBF/EventDriven/PairDomain.lean#L127) |
+| 适用限制 | 采用乘积拓扑，未保证联合域非空。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-146"></a>
+
+### EVT-146 · 共享输入的鲁棒行与两端辅助约束等价
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Common input feasibility via two endpoint inequalities |
+| 来源 | [第 7 章 · 多行联合可行性（项目推论）](Chapter7Coverage.md#joint723) |
+| 数学假设 | 输入通道有限，各行每个系数下界不大于上界。 |
+| 数学结论 | 联合可行当且仅当存在一个允许输入及逐行辅助变量使所有两端约束成立。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.joint_rows_lift_iff`](../ILeanSafeAutonomyCBF/EventDriven/JointControl.lean#L36) |
+| 适用限制 | 允许每行不同的辅助量，物理决策必须相同。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-147"></a>
+
+### EVT-147 · 共同输入保证联合样本的每条模型不等式
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Simultaneous model inequalities at joint samples |
+| 来源 | [第 7 章 · 多行联合可行性（项目推论）](Chapter7Coverage.md#joint723) |
+| 数学假设 | 逐对有有效下界，样本属于联合域，指令相同且满足全部鲁棒行。 |
+| 数学结论 | 每个邻居的模型 CBF 表达式均非负。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Bound.joint_value`](../ILeanSafeAutonomyCBF/EventDriven/JointControl.lean#L56) |
+| 适用限制 | 逐点结论，未假定整段都在联合安全域。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-148"></a>
+
+### EVT-148 · 标量共同控制的端点判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Endpoint tests for a scalar common input |
+| 来源 | [第 7 章 · 多行联合可行性（项目推论）](Chapter7Coverage.md#joint723) |
+| 数学假设 | 每行系数上下界有序，给定标量输入及执行器区间。 |
+| 数学结论 | 输入可行等价于零端点常数检验通过并且满足全部上下界。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.mem_scalar_rows_iff`](../ILeanSafeAutonomyCBF/EventDriven/JointControl.lean#L99) |
+| 适用限制 | 两个端点均需检查，包含跨零情形。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-149"></a>
+
+### EVT-149 · 有界标量输入的联合可行充要条件
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Exact joint feasibility with bounded scalar input |
+| 来源 | [第 7 章 · 多行联合可行性（项目推论）](Chapter7Coverage.md#joint723) |
+| 数学假设 | 执行器区间有实数端点，每行系数界有序。 |
+| 数学结论 | 零端点对应常数非负，且任一下界均不超过任一上界，当且仅当存在共同输入。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.scalar_rows_feasible_iff`](../ILeanSafeAutonomyCBF/EventDriven/JointControl.lean#L125) |
+| 适用限制 | 适用于所给鲁棒行，不能外推成闭环递归可行。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-150"></a>
+
+### EVT-150 · 共同首次事件对每个局部段的截断
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Local truncation at the common first event |
+| 来源 | [第 7 章 · 共同触发时刻（项目推论）](Chapter7Coverage.md#race723) |
+| 数学假设 | 全局触发是局部事件并集或附加事件，给定首次时刻。 |
+| 数学结论 | 每个局部事件在该时刻首次发生，或到该时刻仍未发生。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.FirstAfter.cut`](../ILeanSafeAutonomyCBF/EventDriven/Race.lean#L27) |
+| 适用限制 | 允许并发触发，不要求每对都触界。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-151"></a>
+
+### EVT-151 · 共同首次触发必有局部或附加原因
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Witness for the first common event |
+| 来源 | [第 7 章 · 共同触发时刻（项目推论）](Chapter7Coverage.md#race723) |
+| 数学假设 | 给定并集的首个正延迟触发。 |
+| 数学结论 | 至少一个局部事件首次发生，或附加事件首次发生。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.FirstAfter.winner`](../ILeanSafeAutonomyCBF/EventDriven/Race.lean#L38) |
+| 适用限制 | 原因可以不唯一。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-152"></a>
+
+### EVT-152 · 有限族局部首次时刻的合并
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | First event of a finite union |
+| 来源 | [第 7 章 · 共同触发时刻（项目推论）](Chapter7Coverage.md#race723) |
+| 数学假设 | 族有限，各事件要么有首次正时刻，要么以后从不发生。 |
+| 数学结论 | 并集也有首次正时刻或永不发生。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.next_union`](../ILeanSafeAutonomyCBF/EventDriven/Race.lean#L55) |
+| 适用限制 | 无穷族的正触发时刻可能向起点聚积。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-153"></a>
+
+### EVT-153 · 合并局部事件族与附加事件
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Finite event family with an extra guard |
+| 来源 | [第 7 章 · 共同触发时刻（项目推论）](Chapter7Coverage.md#race723) |
+| 数学假设 | 局部族有限，每个局部事件与附加事件均有首个正时刻或始终沉默。 |
+| 数学结论 | 全局更新有首个正时刻或始终沉默。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.next_race`](../ILeanSafeAutonomyCBF/EventDriven/Race.lean#L75) |
+| 适用限制 | 缺少最小元的非空事件集不满足假设。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-154"></a>
+
+### EVT-154 · 覆盖全部触发原因的驻留时间判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Dwell estimates for every possible event cause |
+| 来源 | [第 7 章 · 共同触发时刻（项目推论）](Chapter7Coverage.md#race723) |
+| 数学假设 | 共同时间表由逐段首次事件产生，每个可能触发原因均服从该段时长下界，下界部分和趋正无穷。 |
+| 数学结论 | 共同时间表覆盖起点以后的整个半轴。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.race_covers`](../ILeanSafeAutonomyCBF/EventDriven/Race.lean#L97) |
+| 适用限制 | 只控制部分原因不能调用。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-155"></a>
+
+### EVT-155 · 成对监测等价于双方触界的析取
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Pair monitoring as a disjunction of contacts |
+| 来源 | [第 7 章 · 七类事件与排除聚积（项目推论）](Chapter7Coverage.md#seven723) |
+| 数学假设 | 将双方的误差、速差与位移坐标组成不交和。 |
+| 数学结论 | 成对坐标触界等价于至少一方触界。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Monitor.pair_hit`](../ILeanSafeAutonomyCBF/EventDriven/Seven.lean#L33) |
+| 适用限制 | 不含输入列事件。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-156"></a>
+
+### EVT-156 · 七类事件与成对监测加符号事件等价
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Seven event families as pair contacts and sign guards |
+| 来源 | [第 7 章 · 七类事件与排除聚积（项目推论）](Chapter7Coverage.md#seven723) |
+| 数学假设 | 邻居族非空，共用同一个自车监测器。 |
+| 数学结论 | 全局七类事件等价于成对监测器任一触界或任一所选列变号。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.seven_eq_race`](../ILeanSafeAutonomyCBF/EventDriven/Seven.lean#L46) |
+| 适用限制 | 空邻居族仍须单独保留自车事件。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-157"></a>
+
+### EVT-157 · 有限输入列的首次符号事件
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | First sign event over finitely many columns |
+| 来源 | [第 7 章 · 七类事件与排除聚积（项目推论）](Chapter7Coverage.md#seven723) |
+| 数学假设 | 所监测列有限、各列在给定半轴连续且起点非零。 |
+| 数学结论 | 存在首次正延迟符号变化或以后无符号变化。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.switches_next`](../ILeanSafeAutonomyCBF/EventDriven/Seven.lean#L58) |
+| 适用限制 | 列可以不对应全部输入方向。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-158"></a>
+
+### EVT-158 · 七类事件的首次触发或永久无事件
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | First update or silence for all seven event families |
+| 来源 | [第 7 章 · 七类事件与排除聚积（项目推论）](Chapter7Coverage.md#seven723) |
+| 数学假设 | 坐标、邻居和符号列有限，给定连续的未来监测迹，盒内严格起步，列初值均非零。 |
+| 数学结论 | 全局首次正延迟更新存在，或未来再无更新。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.seven_next`](../ILeanSafeAutonomyCBF/EventDriven/Seven.lean#L74) |
+| 适用限制 | 该二分不证明半轴轨迹存在。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-159"></a>
+
+### EVT-159 · 多列首次符号变化的驻留时间
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Dwell time for the earliest column sign change |
+| 来源 | [第 7 章 · 七类事件与排除聚积（项目推论）](Chapter7Coverage.md#seven723) |
+| 数学假设 | 各列满足连续性、共同正初值裕量和正增长界，给定首次列触发。 |
+| 数学结论 | 段长至少是共同裕量除以增长常数。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.ColumnDwell.dwell_le`](../ILeanSafeAutonomyCBF/EventDriven/Seven.lean#L98) |
+| 适用限制 | 不涉及误差与位移监测。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-160"></a>
+
+### EVT-160 · 七类事件的共同驻留时间下界
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Common dwell bound for the seven events |
+| 来源 | [第 7 章 · 七类事件与排除聚积（项目推论）](Chapter7Coverage.md#seven723) |
+| 数学假设 | 自车、邻居、符号列满足同一正裕量和正增长界，给定共同首次事件。 |
+| 数学结论 | 实际保持时长至少为裕量与增长常数的比值。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.seven_dwell`](../ILeanSafeAutonomyCBF/EventDriven/Seven.lean#L108) |
+| 适用限制 | 须逐段重验，允许同时触发。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-161"></a>
+
+### EVT-161 · 七类事件的非 Zeno 充分条件
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Full coverage for seven event families |
+| 来源 | [第 7 章 · 七类事件与排除聚积（项目推论）](Chapter7Coverage.md#seven723) |
+| 数学假设 | 逐段验证七类事件驻留条件，正裕量除以正增长常数的部分和趋正无穷。 |
+| 数学结论 | 事件时间表覆盖整个未来半轴。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.seven_covers`](../ILeanSafeAutonomyCBF/EventDriven/Seven.lean#L121) |
+| 适用限制 | 假定已经给出无限多个有限保持段。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-162"></a>
+
+### EVT-162 · 高阶成对事件和符号事件的时间覆盖
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Time coverage for higher order pairs and sign guards |
+| 来源 | [第 7 章 · 七类事件与排除聚积（项目推论）](Chapter7Coverage.md#seven723) |
+| 数学假设 | 各对含最高阶导数的监测与所选列有逐段正裕量和正增长界，全局首触且驻留下界之和发散。 |
+| 数学结论 | 共同时间表覆盖整个未来半轴。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.high_race_covers`](../ILeanSafeAutonomyCBF/EventDriven/Seven.lean#L134) |
+| 适用限制 | 仅有一阶监测时不能自动控制高阶导数。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-163"></a>
+
+### EVT-163 · 一阶多智能体共同保持段安全
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | First-order safety on a common hold |
+| 来源 | [第 7 章 · 多智能体安全性（项目推广定理）](Chapter7Coverage.md#safety723) |
+| 数学假设 | 每对有一阶保持证书，使用同一物理输入，首端安全，末端为全局首次事件。 |
+| 数学结论 | 整个闭段所有输出与同一指令下的 CBF 残差非负。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.multi_low_hold`](../ILeanSafeAutonomyCBF/EventDriven/MultiSafety.lean#L31) |
+| 适用限制 | 在模型化系统中，成对轨迹须取自同一实际执行。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-164"></a>
+
+### EVT-164 · 高阶多智能体共同保持段安全
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Higher-order safety on a common hold |
+| 来源 | [第 7 章 · 多智能体安全性（项目推广定理）](Chapter7Coverage.md#safety723) |
+| 数学假设 | 每对阶数大于一，逐对有共同输入下的高阶证书、低层安全初值及共同首次事件。 |
+| 数学结论 | 同一指令给出各对共同解，整段零至末级物理层非负。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.multi_high_hold`](../ILeanSafeAutonomyCBF/EventDriven/MultiSafety.lean#L48) |
+| 适用限制 | 每对导数都在本段计算，提前截断的对象也要有证书。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-165"></a>
+
+### EVT-165 · 一阶多智能体多段条件安全
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Multi-agent first-order safety across holds |
+| 来源 | [第 7 章 · 多智能体安全性（项目推广定理）](Chapter7Coverage.md#safety723) |
+| 数学假设 | 每段共同指令与逐对一阶证书成立，首段输出安全，逐段全局首触，目标时间集有覆盖。 |
+| 数学结论 | 已覆盖时间集上全部成对安全函数同时非负。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.multi_low`](../ILeanSafeAutonomyCBF/EventDriven/MultiSafety.lean#L70) |
+| 适用限制 | 不推出下一次求解一定成功。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-166"></a>
+
+### EVT-166 · 高阶多智能体多段条件安全
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Multi-agent higher-order safety across holds |
+| 来源 | [第 7 章 · 多智能体安全性（项目推广定理）](Chapter7Coverage.md#safety723) |
+| 数学假设 | 各对高阶证书、共同指令、全局首次事件、首段物理低层安全、逐次低层衔接及时间覆盖成立。 |
+| 数学结论 | 目标时间集上每对真实输出均非负。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.multi_high`](../ILeanSafeAutonomyCBF/EventDriven/MultiSafety.lean#L83) |
+| 适用限制 | 低层传递须逐对验证，未要求各对的阶数相同。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-167"></a>
+
+### EVT-167 · 自车偏导输入列与成对输入列的识别
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Ego partial input column equals the pair column |
+| 来源 | [第 7 章 · 同一自车轨迹上的七类事件（项目推论）](Chapter7Coverage.md#safety723) |
+| 数学假设 | 成对模型的指定输入方向在邻居分量为零。 |
+| 数学结论 | 对自车方向的微分值等于重建实际状态时鲁棒行使用的该列。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.LowPiece.egoColumn_eq`](../ILeanSafeAutonomyCBF/EventDriven/Network.lean#L35) |
+| 适用限制 | 若邻居也受这一输入直接作用，须核验完整列。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-168"></a>
+
+### EVT-168 · 七类事件下的全时覆盖和共同安全
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Full coverage and safety for the seven events |
+| 来源 | [第 7 章 · 同一自车轨迹上的七类事件（项目推广定理）](Chapter7Coverage.md#safety723) |
+| 数学假设 | 非空邻居族、同一自车轨迹与输入、逐对一阶证书及首段安全，监测分解、全局首触、各盒及各列的驻留下界与发散条件成立。 |
+| 数学结论 | 时间表覆盖整个未来半轴且全部成对输出同时非负。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.seven_low`](../ILeanSafeAutonomyCBF/EventDriven/Network.lean#L46) |
+| 适用限制 | 给定同步更新的执行，不推出联合决策存在、最优性或异步安全。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
 <a id="maintenance"></a>

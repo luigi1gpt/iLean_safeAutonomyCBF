@@ -2,6 +2,13 @@
 
 ## 未发布
 
+### 第 7.2.3 节 · 多智能体事件触发控制
+
+- 基于 [`9110843`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/9110843de01a96118153f5dcc092fa95f9442686) 形式化[式 (7.32)](docs/Chapter7Coverage.md#domain723)，证明共享自车样本的联合域非空判据、[共同输入的两端约束与标量充要条件](docs/Chapter7Coverage.md#joint723)。
+- 登记[反例 150](docs/Assumptions.md#sign-150)，区分三值符号变化、严格异号与首次触零。证明[全局首次触发和排除 Zeno 的充分条件](docs/Chapter7Coverage.md#seven723)。
+- 证明一阶与高阶[多智能体安全推广定理](docs/Chapter7Coverage.md#safety723)。[独立下游](docs/LibraryUsage.md#multi-agent)验证共同输入、提前截断和同时触发。
+- 增加 7 个主库模块、[35 条公开结论](docs/TheoremIndex.md#multi-agent)、3 个测试模块及 1 个下游模块。[路线](docs/BookMap.md#step-11)补列第 7.3 节待办，完成 6 / 7 项。项目版本不变。
+
 ### 单智能体事件触发控制 · 多段安全与时间覆盖
 
 - 基于 [`81f3fd5`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/81f3fd534599edfd83ec961361b69d9f3303346d) 证明[定理 7.1 与 7.2 的多段条件版](docs/Chapter7Coverage.md#multi-hold)。支持有限闭前缀、任意已覆盖时间集和永久保持，分开核实物理低层衔接和重置后的监测裕量。

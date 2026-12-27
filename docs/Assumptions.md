@@ -1,6 +1,6 @@
 # 数学假设与反例清单
 
-[反例 149 · 严格起步仍会聚积](#event-zeno-149) · [多段条件](Chapter7Coverage.md#multi-hold) · [反例 148 · 混合评价点](#mixed-evaluation-148) · [定理 7.2 单段版](Chapter7Coverage.md#safety722) · [反例 147 · 鲁棒行仍会漏触发](#robust-trigger-147) · [定理 7.1 单段版](Chapter7Coverage.md#safety721) · [反例 146 · 触发等号](#vector-trigger-146) · [重置条件](Chapter7Coverage.md#reset721) · [假设 7.1 与式 (7.1)](Chapter7Coverage.md) · [反例 145 · 坐标匹配与输入抵消](#coordinate-145) · [模型匹配的补充条件](Chapter7Coverage.md#matching)
+[反例 150 · 变号无首次时刻](#sign-150) · [多智能体七类事件](Chapter7Coverage.md#seven723) · [反例 149 · 严格起步仍会聚积](#event-zeno-149) · [多段条件](Chapter7Coverage.md#multi-hold) · [反例 148 · 混合评价点](#mixed-evaluation-148) · [定理 7.2 单段版](Chapter7Coverage.md#safety722) · [反例 147 · 鲁棒行仍会漏触发](#robust-trigger-147) · [定理 7.1 单段版](Chapter7Coverage.md#safety721) · [反例 146 · 触发等号](#vector-trigger-146) · [重置条件](Chapter7Coverage.md#reset721) · [假设 7.1 与式 (7.1)](Chapter7Coverage.md) · [反例 145 · 坐标匹配与输入抵消](#coordinate-145) · [模型匹配的补充条件](Chapter7Coverage.md#matching)
 
 [PACBF](Chapter6Coverage.md) · [118 辅助罚权高阶初值](#pacbf-118) · [零权与切换](Chapter6Coverage.md#weights) · [上确界与实际控制](Chapter6Coverage.md#selection) · [119 有限触零](#pacbf-119) · [120 全时比值无界](#pacbf-120) · [121 主链初值与恢复](#pacbf-121) · [122 激活与后继](#pacbf-122) · [123 目标敏感性](#pacbf-123) · [124 保持制动力越界](#pacbf-124) · [125 RACBF 辅助链初值](#racbf-125) · [126 逐点最优与时域可行](#racbf-126) · [127 罚权预算与投影次序](#adaptive-127) · [128 安全与联合可行](#racbf-128) · [129 固定增益证书的检验域](#pacbf-129) · [130 两种激活与后继失效](#pacbf-130) · [131 最优命令的保持失效](#pacbf-131) · [132 RACBF 辅助硬行失效](#racbf-132) · [133 增广过程投影](#pacbf-133) · [134 RACBF 有限时间逃逸](#racbf-134) · [135 持续饱和与后继](#pacbf-135) · [136 零误差与振荡](#pacbf-136) · [137 不可微的误差平方](#racbf-137) · [138 负通道与无下界](#pacbf-138) · [139 唯一最优与反馈正则性](#racbf-139) · [140 执行分支遗漏](#pacbf-140) · [141 实际辅助指令](#pacbf-141) · [142 零斜率与辅助输入上限](#adaptive-142) · [143 双链严格合格与冻结无解](#racbf-143) · [144 起点合格与后继无解](#racbf-144)
 
@@ -4798,6 +4798,43 @@ $$
 **适用范围。** 上述指令是可行选择。[零指令](../Tests/Counterexamples/EventZeno.lean#L312)同样通过硬约束且输入范数平方更小，比较未计 CLF 松弛，不能判定完整 QP 最优性。按起点补零、以后取旧段末速差样本的约定，式 (7.20) 的累积修正第二分量在第 $n+1$ 次事件为 $n+1$，与本例的零漂移修正[不相容](../Tests/Counterexamples/EventZeno.lean#L344)。本例未反驳指定累积补偿或特定最优选解算法的非 Zeno 性。
 
 **补充条件。** 可要求统一正裕量与统一增长上界，或要求[各段可证驻留下界的部分和发散](Chapter7Coverage.md#dwell-multi)。单独要求每段间隔严格为正无法排除聚积。
+
+<a id="sign-150"></a>
+
+## 反例 150 · 从零出发的输入列使第七类事件没有首次时刻
+
+**待检验命题。** 第 7.2.3 节在前六类盒约束以外加入控制系数的符号事件。若把变号解释为当前三值符号与段首三值符号不同，在连续监测、严格盒裕量和安全输出一阶的条件下，只要未来存在事件，能否保证有首个正延迟的全局更新？
+
+**真实执行。** 取两台二维积分器及其精确模型，受控智能体与邻居都从各自当前状态开始保持。分别施加常输入 $(1,0)$ 和 $(0,0)$，得到
+
+$$
+x(t)=(t,2),\qquad y(t)=(0,0),\qquad
+b(x,y)=(x_1-y_1)^2+(x_2-y_2)^2-1.
+$$
+
+[坐标匹配](../Tests/Counterexamples/SignEvent.lean#L56)、[自车执行](../Tests/Counterexamples/SignEvent.lean#L74)及[邻居执行](../Tests/Counterexamples/SignEvent.lean#L81)均已验证。平方距离按两个坐标显式相加，避免把 Lean 乘积空间的默认范数当作欧氏范数。固定邻居在原点，安全输出在 $x_2>0$ 上具有[相对阶一](../Tests/Counterexamples/SignEvent.lean#L103)。取 $\alpha=\mathrm{id}$ 后有
+
+$$
+b=t^2+3>0,\qquad \dot b+b=(t+1)^2+2>0.
+$$
+
+**触发时刻。** 误差、速差、位移的各坐标半径均为 1。两方的误差与速差都为零，只有自车第一坐标位移会在 $t=1$ 首次触界，见[前六类事件](../Tests/Counterexamples/SignEvent.lean#L144)。安全函数对自车的微分作用于两列单位输入方向，得到[完整系数行](../Tests/Counterexamples/SignEvent.lean#L97)
+
+$$
+(c_1(t),c_2(t))=(2t,4).
+$$
+
+整行从未消失，第一列却在段首为零。对任意 $t>0$，$\operatorname{sgn}(c_1(t))=1\ne 0=\operatorname{sgn}(c_1(0))$。因此任意候选首个时刻 $t$ 之前还有一个事件时刻 $t/2$。第七类事件的时刻集合为 $(0,+\infty)$，下确界 0 不属于该集合。
+
+**Lean 结论。** [汇总定理](../Tests/Counterexamples/SignEvent.lean#L163)验证了动力学、相对阶、实际安全与七类事件无首个正时刻。[全局接口对照](../Tests/Counterexamples/SignEvent.lean#L220)复用同一组轨迹，去掉符号监测后首个盒事件恢复为 1。此处故障发生在选择第一个更新时刻时，与[反例 149](#event-zeno-149)中每段都存在首个正时刻、无穷多个时刻在有限时间聚积的机制不同。
+
+**修正选择。**
+
+- 如果控制方法依赖系数保持同号，可在重置后检验所有被监测列初值非零，并在首次触零时更新。[触零等价性](TheoremIndex.md#evt-136)包含相切而未穿过的情形。下一段若仍从零起步，必须重新处理该列。
+- 如果采用[全域两端约束](TheoremIndex.md#evt-146)，证明不依赖列在段内保持符号，可以只监测证明真正用到的列。省去某列之前需保留它对鲁棒不等式的贡献。
+- 若改为与段首严格异号，连续列 $2(t-1)$ 的严格异号集合为 $(1,+\infty)$，仍没有最小元。三值符号在 1 首次改变。[对照测试](../Tests/Counterexamples/SignEvent.lean#L197)与[同时触发测试](../Tests/Counterexamples/SignEvent.lean#L234)分别验证两种语义及触零与盒事件并发的处理。
+
+**适用范围。** 反例针对[第七类事件](Chapter7Coverage.md#sign723)的一种精确定义。未断言原书唯一采用这种读法，也未为该例断言给定 QP 最优性或全部搜索域上的鲁棒约束成立。实际安全与事件选择是否有定义是两项不同的性质。
 
 ## 更新规则
 
