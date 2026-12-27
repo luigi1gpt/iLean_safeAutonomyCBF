@@ -1,6 +1,6 @@
 # 数学假设与反例清单
 
-[反例 148 · 混合评价点](#mixed-evaluation-148) · [定理 7.2 单段版](Chapter7Coverage.md#safety722) · [反例 147 · 鲁棒行仍会漏触发](#robust-trigger-147) · [定理 7.1 单段版](Chapter7Coverage.md#safety721) · [反例 146 · 触发等号](#vector-trigger-146) · [重置条件](Chapter7Coverage.md#reset721) · [假设 7.1 与式 (7.1)](Chapter7Coverage.md) · [反例 145 · 坐标匹配与输入抵消](#coordinate-145) · [模型匹配的补充条件](Chapter7Coverage.md#matching)
+[反例 149 · 严格起步仍会聚积](#event-zeno-149) · [多段条件](Chapter7Coverage.md#multi-hold) · [反例 148 · 混合评价点](#mixed-evaluation-148) · [定理 7.2 单段版](Chapter7Coverage.md#safety722) · [反例 147 · 鲁棒行仍会漏触发](#robust-trigger-147) · [定理 7.1 单段版](Chapter7Coverage.md#safety721) · [反例 146 · 触发等号](#vector-trigger-146) · [重置条件](Chapter7Coverage.md#reset721) · [假设 7.1 与式 (7.1)](Chapter7Coverage.md) · [反例 145 · 坐标匹配与输入抵消](#coordinate-145) · [模型匹配的补充条件](Chapter7Coverage.md#matching)
 
 [PACBF](Chapter6Coverage.md) · [118 辅助罚权高阶初值](#pacbf-118) · [零权与切换](Chapter6Coverage.md#weights) · [上确界与实际控制](Chapter6Coverage.md#selection) · [119 有限触零](#pacbf-119) · [120 全时比值无界](#pacbf-120) · [121 主链初值与恢复](#pacbf-121) · [122 激活与后继](#pacbf-122) · [123 目标敏感性](#pacbf-123) · [124 保持制动力越界](#pacbf-124) · [125 RACBF 辅助链初值](#racbf-125) · [126 逐点最优与时域可行](#racbf-126) · [127 罚权预算与投影次序](#adaptive-127) · [128 安全与联合可行](#racbf-128) · [129 固定增益证书的检验域](#pacbf-129) · [130 两种激活与后继失效](#pacbf-130) · [131 最优命令的保持失效](#pacbf-131) · [132 RACBF 辅助硬行失效](#racbf-132) · [133 增广过程投影](#pacbf-133) · [134 RACBF 有限时间逃逸](#racbf-134) · [135 持续饱和与后继](#pacbf-135) · [136 零误差与振荡](#pacbf-136) · [137 不可微的误差平方](#racbf-137) · [138 负通道与无下界](#pacbf-138) · [139 唯一最优与反馈正则性](#racbf-139) · [140 执行分支遗漏](#pacbf-140) · [141 实际辅助指令](#pacbf-141) · [142 零斜率与辅助输入上限](#adaptive-142) · [143 双链严格合格与冻结无解](#racbf-143) · [144 起点合格与后继无解](#racbf-144)
 
@@ -4754,6 +4754,50 @@ $$
 [三列比较](../Tests/Counterexamples/MixedEvaluation.lean#L413)同时验证该点属于候选搜索域。第三列对应的递推已经失配，不能把它解释成真实系统的输入系数。
 
 **修正与限度。** 先核对[低层递推](TheoremIndex.md#evt-066)和[真实链](TheoremIndex.md#evt-068)，再计算[完整末行](TheoremIndex.md#evt-080)。若使用冻结列，应补验[系数识别条件](TheoremIndex.md#evt-081)。本例只反驳由同阶推出混合点直接消项及无条件换列的推理。两条轨迹均安全，不能据此断定[定理 7.2 的安全结论](Chapter7Coverage.md#safety722)为假。
+
+<a id="event-zeno-149"></a>
+
+## 反例 149 · 每次严格起步，安全事件仍可在有限时间聚积
+
+**被检验的推断。** 若每次同步后监测量都严格在界内，所选保持指令满足鲁棒行，且每段在首次触界时结束，是否一定有 $t_n\to+\infty$？[反例 53](#accumulation-53)已经给出不覆盖终点的采样表。本例进一步验证[真实系统与模型的共同执行](../Tests/Counterexamples/EventZeno.lean#L150)，并证明每个时刻确实由监测规则首次触发。
+
+**系统和初值。** 两个状态、两个输入，$u\in[-1,1]^2$，真实与模型均从 $(0,3)$ 出发。令 $b(x)=x_2$，$\alpha=\mathrm{id}$。所有分量的误差、速差和模型位移阈值均为 1。
+
+$$
+\dot x=(1+u_1,x_1+2u_2),\qquad
+\dot y=(1+u_1,u_2).
+$$
+
+[两侧坐标和指定输出都为一阶](../Tests/Counterexamples/EventZeno.lean#L57)。记 $a_n=1-2^{-n}$，$\Delta_n=(1-a_n)/2$，故 $a_0=0$、$a_{n+1}=a_n+\Delta_n$。在第 $n$ 段同步 $y(a_n)=x(a_n)$，保持 $u_n=(0,\Delta_n)$。实际控制序列也可按当前时刻算出，无需在控制律中读取下次触发时刻。
+
+**逐段解。** 令 $s=t-a_n$ 及 $h_n=3+a_n+[1-(1-a_n)^2]/6$。[轨迹](../Tests/Counterexamples/EventZeno.lean#L106)为
+
+$$
+x_n(t)=(t,h_n+s+s^2/2),\qquad
+y_n(t)=(t,h_n+\Delta_n s).
+$$
+
+在 $s=\Delta_n$ 时有 $h_{n+1}=h_n+\Delta_n+\Delta_n^2/2$，所以[真实状态在相邻段衔接](../Tests/Counterexamples/EventZeno.lean#L120)。[模型重置](../Tests/Counterexamples/EventZeno.lean#L127)采用零漂移修正。真实轨迹满足[有界性](../Tests/Counterexamples/EventZeno.lean#L353)，$0\le x_1<1$、$3\le x_2<5$。
+
+**首次触界。** 第二速差分量满足
+
+$$
+\dot e_2(t)=t+\Delta_n=1-\Delta_n+s.
+$$
+
+故起点尚有正裕量 $\Delta_n$，在 $0\le s<\Delta_n$ 严格小于 1，到 $s=\Delta_n$ 恰好等于 1。[其他监测分量](../Tests/Counterexamples/EventZeno.lean#L166)在闭段上保持严格内点，因而[首次触界](../Tests/Counterexamples/EventZeno.lean#L207)恰在 $a_{n+1}$。这里每段都可用[同一增长常数 1](../Tests/Counterexamples/EventZeno.lean#L392)，却[不存在统一的严格正裕量](../Tests/Counterexamples/EventZeno.lean#L433)。
+
+**逐段安全。** [精确极值](../Tests/Counterexamples/EventZeno.lean#L244)给出漂移、比较和速差项下界 $0,h_n-2,-1$，输入列为 $(0,1)$。所选指令的[鲁棒行](../Tests/Counterexamples/EventZeno.lean#L283)为
+
+$$
+\rho_n=h_n-3+\Delta_n>0.
+$$
+
+[单段验证](../Tests/Counterexamples/EventZeno.lean#L291)给出真实输出与一阶残差非负。[汇总证明](../Tests/Counterexamples/EventZeno.lean#L368)同时给出 $a_n\to1$、覆盖 $[0,1)$、不覆盖 $[0,1]$ 和不覆盖 $[0,+\infty)$。[多段调用](../Tests/Counterexamples/EventZeno.lean#L486)在真实拼接轨迹上证明 $[0,1)$ 内安全。结论针对时间覆盖，未声称在 $t=1$ 发生碰撞，也没有证明极限时刻无法另行延拓。
+
+**适用范围。** 上述指令是可行选择。[零指令](../Tests/Counterexamples/EventZeno.lean#L312)同样通过硬约束且输入范数平方更小，比较未计 CLF 松弛，不能判定完整 QP 最优性。按起点补零、以后取旧段末速差样本的约定，式 (7.20) 的累积修正第二分量在第 $n+1$ 次事件为 $n+1$，与本例的零漂移修正[不相容](../Tests/Counterexamples/EventZeno.lean#L344)。本例未反驳指定累积补偿或特定最优选解算法的非 Zeno 性。
+
+**补充条件。** 可要求统一正裕量与统一增长上界，或要求[各段可证驻留下界的部分和发散](Chapter7Coverage.md#dwell-multi)。单独要求每段间隔严格为正无法排除聚积。
 
 ## 更新规则
 

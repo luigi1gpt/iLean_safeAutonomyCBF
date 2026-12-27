@@ -28,10 +28,13 @@ public import ILeanSafeAutonomyCBF.Dynamics.GlobalExistence
 public import ILeanSafeAutonomyCBF.Dynamics.LocalGrowth
 public import ILeanSafeAutonomyCBF.Dynamics.ModelMatching
 public import ILeanSafeAutonomyCBF.Dynamics.RelativeDegree
+public import ILeanSafeAutonomyCBF.EventDriven.Dwell
 public import ILeanSafeAutonomyCBF.EventDriven.Extrema
 public import ILeanSafeAutonomyCBF.EventDriven.HighExtrema
 public import ILeanSafeAutonomyCBF.EventDriven.HighProgram
 public import ILeanSafeAutonomyCBF.EventDriven.HighSafety
+public import ILeanSafeAutonomyCBF.EventDriven.HighSequence
+public import ILeanSafeAutonomyCBF.EventDriven.LowSequence
 public import ILeanSafeAutonomyCBF.EventDriven.Program
 public import ILeanSafeAutonomyCBF.EventDriven.Safety
 public import ILeanSafeAutonomyCBF.EventDriven.SecondOrder

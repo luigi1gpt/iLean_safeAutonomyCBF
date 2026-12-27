@@ -1265,3 +1265,37 @@ v0.7.0-dev	EVT-096	add	SafeAutonomyCBF.EventDriven.HighData.physical_iff	2013070
 v0.7.0-dev	EVT-097	add	SafeAutonomyCBF.EventDriven.HighBound.on_hold	15041536763920886430	经认证界下的高阶单段安全
 v0.7.0-dev	EVT-098	add	SafeAutonomyCBF.EventDriven.theorem72_on_hold	3891465988788948756	定理 7.2 的首次触界单段条件版
 v0.7.0-dev	EVT-099	add	SafeAutonomyCBF.EventDriven.theorem72_no_hit	16324634284738988497	高阶未触发有限时域安全
+v0.7.0-dev	EVT-100	add	SafeAutonomyCBF.EventDriven.through_piece	12137212200927379740	将随保持段变化的性质传至指定段
+v0.7.0-dev	EVT-101	add	SafeAutonomyCBF.EventDriven.through_prefix	319433781178589552	从分段性质得到闭前缀结论
+v0.7.0-dev	EVT-102	add	SafeAutonomyCBF.EventDriven.through_cover	10979658209798290417	已覆盖时间集上的逐段归纳
+v0.7.0-dev	EVT-103	add	SafeAutonomyCBF.EventDriven.through_tail	15616290494620447755	有限前缀接上永久保持
+v0.7.0-dev	EVT-104	add	SafeAutonomyCBF.EventDriven.FaceDwell.of_lipschitzOnWith	7629283209200765760	由 Lipschitz 界建立单个监测面的增长界
+v0.7.0-dev	EVT-105	add	SafeAutonomyCBF.EventDriven.FaceDwell.dwell_le	2341301922688329906	单个监测面达到阈值的时间下界
+v0.7.0-dev	EVT-106	add	SafeAutonomyCBF.EventDriven.Monitor.Dwell.inside	14050825072769839864	一阶统一裕量保证严格起步
+v0.7.0-dev	EVT-107	add	SafeAutonomyCBF.EventDriven.Monitor.Dwell.dwell_le	11341311673614499813	一阶首次触界驻留时间下界
+v0.7.0-dev	EVT-108	add	SafeAutonomyCBF.EventDriven.HighMonitor.Dwell.inside	11179475621730109131	高阶统一裕量保证严格起步
+v0.7.0-dev	EVT-109	add	SafeAutonomyCBF.EventDriven.HighMonitor.Dwell.dwell_le	6132831275583272131	高阶首次触界驻留时间下界
+v0.7.0-dev	EVT-110	add	SafeAutonomyCBF.EventDriven.covers_iff_duration_sum	3934117673304016549	覆盖半轴与实际段长部分和发散等价
+v0.7.0-dev	EVT-111	add	SafeAutonomyCBF.EventDriven.tendsto_of_dwell_sum	18296338359503593992	可变驻留时间下界排除有限聚积
+v0.7.0-dev	EVT-112	add	SafeAutonomyCBF.EventDriven.tendsto_of_uniform_dwell	16374982041350145594	统一正驻留时间排除有限聚积
+v0.7.0-dev	EVT-113	add	SafeAutonomyCBF.EventDriven.Monitor.inside_and_covers	18205121324400262734	一阶首次触界与变裕量覆盖判据
+v0.7.0-dev	EVT-114	add	SafeAutonomyCBF.EventDriven.HighMonitor.inside_and_covers	3816211574001476690	高阶首次触界与变裕量覆盖判据
+v0.7.0-dev	EVT-115	add	SafeAutonomyCBF.EventDriven.LowPiece.contact	9191199950891712074	可更新模型的一阶闭段结论
+v0.7.0-dev	EVT-116	add	SafeAutonomyCBF.EventDriven.LowPiece.forever	5986062934398564197	一阶永久无触界保持
+v0.7.0-dev	EVT-117	add	SafeAutonomyCBF.EventDriven.theorem71_prefix	5330484969864519244	定理 7.1 的有限事件前缀
+v0.7.0-dev	EVT-118	add	SafeAutonomyCBF.EventDriven.theorem71_multi	7572804270282406376	定理 7.1 的多保持区间条件版
+v0.7.0-dev	EVT-119	add	SafeAutonomyCBF.EventDriven.theorem71_tail	7601246199381349250	定理 7.1 的有限事件与永久末段
+v0.7.0-dev	EVT-120	add	SafeAutonomyCBF.EventDriven.LayerLink.transfer	15250176338334119791	受约束层的非负性跨段传递
+v0.7.0-dev	EVT-121	add	SafeAutonomyCBF.EventDriven.StateLayers.eq_on	6933773926342214496	真实递推的共同状态表示
+v0.7.0-dev	EVT-122	add	SafeAutonomyCBF.EventDriven.StateLayers.link	14382260652332326136	共同状态函数保证高阶换段衔接
+v0.7.0-dev	EVT-123	add	SafeAutonomyCBF.EventDriven.LayerLink.two	16018220741922087171	二阶真实输入阶保证低层衔接
+v0.7.0-dev	EVT-124	add	SafeAutonomyCBF.EventDriven.high_inside_reset_iff	12394777463926668312	同步后的高阶严格起步充要条件
+v0.7.0-dev	EVT-125	add	SafeAutonomyCBF.EventDriven.HighPiece.initial_iff	3710135155177040867	高阶初值的物理与增广表示等价
+v0.7.0-dev	EVT-126	add	SafeAutonomyCBF.EventDriven.HighPiece.on_closed	12370740554943846737	在原导数域上验证闭子段
+v0.7.0-dev	EVT-127	add	SafeAutonomyCBF.EventDriven.HighPiece.contact	17730047008671649866	高阶触界闭段上的物理全链非负
+v0.7.0-dev	EVT-128	add	SafeAutonomyCBF.EventDriven.HighPiece.forever	8466063970948755438	高阶永久无触界保持
+v0.7.0-dev	EVT-129	add	SafeAutonomyCBF.EventDriven.theorem72_piece	11867212956164618539	高阶前缀指定段的真实全链非负
+v0.7.0-dev	EVT-130	add	SafeAutonomyCBF.EventDriven.theorem72_prefix	8518885234044616276	定理 7.2 的有限闭前缀
+v0.7.0-dev	EVT-131	add	SafeAutonomyCBF.EventDriven.theorem72_active	2508180989044224658	活动保持段的真实全链安全性
+v0.7.0-dev	EVT-132	add	SafeAutonomyCBF.EventDriven.theorem72_multi	6348576603355482895	定理 7.2 的多保持区间条件版
+v0.7.0-dev	EVT-133	add	SafeAutonomyCBF.EventDriven.theorem72_tail	9623932784607285163	定理 7.2 的有限事件与永久末段

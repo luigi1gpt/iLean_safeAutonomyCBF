@@ -1,6 +1,6 @@
 # CBF 理论库的使用方式与最终定位
 
-**[快速安装 v0.6.0](#public-dependency)** · [锁定标签和示例](#chapter6-snapshot) · [下游构建与重放](#downstream-examples) · [第 7.1 节](#model-matching) · [第 7.2.1 节基础部分](#event-hold) · [定理 7.1 单段版](#robust-hold) · [定理 7.2 单段版](#high-hold)
+**[快速安装 v0.6.0](#public-dependency)** · [锁定标签和示例](#chapter6-snapshot) · [下游构建与重放](#downstream-examples) · [第 7.1 节](#model-matching) · [第 7.2.1 节基础部分](#event-hold) · [定理 7.1 单段版](#robust-hold) · [定理 7.2 单段版](#high-hold) · [多段安全](#multi-hold)
 
 **[v0.5.0 正式版](Release.md#v0-5-0)**　[第 5.1 节 · 从学习参数到执行验证](#learning) · [采样评分与罚权](#score-evidence) · [实验记录与计数](#experiment-evidence) · [公式与适用条件](Chapter5Coverage.md) · [状态标签与定理 5.1](#certified-region) · [反例 82–87](Assumptions.md#fit-82) · [反例 88–91](Assumptions.md#initial-88) · [式 (5.22) 与图 5.5](#augmented) · [反例 92–96](Assumptions.md#augmented-92) · [第 5.2.6 节 · 多步可行性与目标触达](#composite) · [反例 97–101](Assumptions.md#horizon-97) · [回放选择与反例 102](#replay-choice) · [单步判定与反例 103](#regular-depth) · [停止指标与反例 104](#stopping-rate) · [增广保持与反例 105](#augmented-hold) · [首次激活评分与反例 106](#score-derivative) · [算法 1 与反例 107](#search-priority) · [幂增益与反例 108](#power-regularity) · [全局解、二阶重启与反例 109](#global-restarts) · [连续分类与反例 110](#continuous-labels) · [多行物理计划与反例 111](#joint-restarts) · [两轮反馈与反例 112](#feedback-rounds) · [平移复用与反例 113](#translated-replay) · [共同输入与反例 114](#opposed-rows) · [制动损失与反例 115](#braking-loss)。复现第 5 章发布时的结果，请固定[正式标签 `v0.5.0`](#public-dependency)。需要复现审查过程时可选用[复审快照](#chapter5-snapshot)。
 
@@ -12,7 +12,7 @@
 
 ## 目前可以使用哪些成果
 
-**[第 7 章开发版](Chapter7Coverage.md)**　[模型匹配](#model-matching)见 [MDL-001 至 MDL-011](TheoremIndex.md#model-matching)，[触发与重置](#event-hold)见 [EVT-001 至 EVT-027](TheoremIndex.md#event-driven)，[单段安全与鲁棒约束](#robust-hold)见 [EVT-028 至 EVT-059](TheoremIndex.md#robust-hold)。[高阶事件约束](#high-hold)见 [EVT-060 至 EVT-099](TheoremIndex.md#high-hold)。本地开发版共 220 个专题模块、1266 条公开定理与引理、148 个编号反例和 66 个下游模块。
+**[第 7 章开发版](Chapter7Coverage.md)**　[模型匹配](#model-matching)见 [MDL-001 至 MDL-011](TheoremIndex.md#model-matching)，[触发与重置](#event-hold)见 [EVT-001 至 EVT-027](TheoremIndex.md#event-driven)，[单段安全与鲁棒约束](#robust-hold)见 [EVT-028 至 EVT-059](TheoremIndex.md#robust-hold)。[高阶事件约束](#high-hold)见 [EVT-060 至 EVT-099](TheoremIndex.md#high-hold)。[单智能体多段安全与时间覆盖](#multi-hold)见 [EVT-100 至 EVT-133](TheoremIndex.md#multi-hold)。本地开发版共 226 个专题模块、1300 条公开定理与引理、149 个编号反例和 68 个下游模块。
 
 **[v0.6.0 正式版](Release.md#v0-6-0)**　[第 6 章](Chapter6Coverage.md)收录定义 6.1 与定理 6.1 的条件版、[定理 6.2 的条件版](#pacbf-strict)、[定理 6.3 的条件版](#pacbf-qp)及[第 6.2.3 节 ACC 案例](#pacbf-acc)。第 6.3 节已完成 [RACBF 定义 6.2 与定理 6.4 的条件版](#racbf)、[第 6.3.1 节的 RACBF 优化](#racbf-qp)、[第 6.3.2 节的比较](#adaptive-comparison)和[第 6.3.3 节的巡航控制](#racbf-acc)。该版共 198 个专题模块、1156 条公开定理与引理、144 个编号反例及 60 个独立下游模块。参见[标签引用与复审快照](#chapter6-snapshot)、[两种投影的比较](#ada-004-call)、[后继重求解](#racbf-exit)、[全域冻结门槛](#racbf-threshold)、[零斜率边界](#adaptive-boundary)、[实际执行](#execution)、[最优反馈正则性](#racbf-feedback)、[冻结最优解](#pacbf-attainment)、[辅助跟踪](#tracking-convergence)、[目标切换](#pacbf-retarget)、[全时安全解](#adaptive-existence)、 [PACBF 物理安全投影](#pacbf-process)、[PACBF 保持裕量](#pacbf-hold)与 [RACBF 共同辅助输入](#racbf-hold)。
 
@@ -3552,6 +3552,33 @@ lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.Hi
 lake -d integration/Downstream --keep-toolchain --no-cache env leanchecker --verbose IntegralDemo.HighModel
 lake -d integration/Downstream --keep-toolchain --no-cache env leanchecker --verbose IntegralDemo.HighExtrema
 lake -d integration/Downstream --keep-toolchain --no-cache env leanchecker --verbose IntegralDemo.HighHold
+```
+
+<a id="multi-hold"></a>
+
+#### 从逐段证书得到目标时间域上的安全性
+
+本地开发版使用 `import ILeanSafeAutonomyCBF`，打开 `SafeAutonomyCBF.EventDriven` 与 `SafeAutonomyCBF.SampledData`。先固定真实轨迹和安全输出，再按实际执行选择接口。以下调用均不需要预先假设每个事件点安全。
+
+| 需要证明的结论 | 一阶 | 高阶 |
+| --- | --- | --- |
+| 已完成的有限闭前缀 | [`theorem71_prefix`](TheoremIndex.md#evt-117) 取事件数 $N$ | [`theorem72_prefix`](TheoremIndex.md#evt-130) 取末段下标 $N$，共 $N+1$ 段 |
+| 无限段覆盖集合 $I$ 上的输出安全 | [`theorem71_multi`](TheoremIndex.md#evt-118) | [`theorem72_multi`](TheoremIndex.md#evt-132) |
+| 覆盖半轴时，按切换后的新指令读取当前段的全部物理层 | 可在指定闭段用 [`LowPiece.contact`](TheoremIndex.md#evt-115) | [`theorem72_active`](TheoremIndex.md#evt-131) |
+| 有限次事件后永久保持 | [`theorem71_tail`](TheoremIndex.md#evt-119)，允许零次事件 | [`theorem72_tail`](TheoremIndex.md#evt-133)，零次事件直接用 [`HighPiece.forever`](TheoremIndex.md#evt-128) |
+
+1. **按段准备执行证据。** 为该段实际采用的模型与指令构造 `LowPiece` 或 `HighPiece`，另外证明该段末端是 `FirstAfter`。在每次重置后按新输入验算监测量。高阶情形可用 [`high_inside_reset_iff`](TheoremIndex.md#evt-124) 将检查化为各阶导数不等式。
+2. **传递安全初值。** 一阶只提供首段初值。高阶给出首段 $0\le i<m$ 各层非负，并提供 `LayerLink`。若用同一组状态函数表示物理低层，可用 [`StateLayers.link`](TheoremIndex.md#evt-122)。二阶还可直接用 [`LayerLink.two`](TheoremIndex.md#evt-123)。无需令切换前后的末行残差相等。
+3. **选择时间域。** 对无限段，传入 `τ.Covers I`。要覆盖半轴，可用 [`Monitor.inside_and_covers`](TheoremIndex.md#evt-113) 或 [`HighMonitor.inside_and_covers`](TheoremIndex.md#evt-114) 证明驻留时间下界之和发散。若事件终止，须为剩余半轴提供同一保持指令的执行证书和无后续触界证明。
+
+**可运行示例。** [一阶积分器](../integration/Downstream/IntegralDemo/EventSequence.lean#L55)以 $u=1$ 沿 $x(t)=t$ 运动，模型每移动一个单位触发。用[统一裕量与增长界](../integration/Downstream/IntegralDemo/EventSequence.lean#L128)证明覆盖，得到[持续运动安全](../integration/Downstream/IntegralDemo/EventSequence.lean#L171)。若在第三次触发后改用 $u=0$，[永久保持](../integration/Downstream/IntegralDemo/EventSequence.lean#L211)给出 $x(t)=\min(t,3)$ 的全时安全。
+
+[二阶积分器](../integration/Downstream/IntegralDemo/HighSequence.lean#L40)沿 $(t,1)$ 匀速运动，每隔 $1/2$ 触发。先验证[物理状态层](../integration/Downstream/IntegralDemo/HighSequence.lean#L111)、[换段衔接](../integration/Downstream/IntegralDemo/HighSequence.lean#L123)和[严格重启](../integration/Downstream/IntegralDemo/HighSequence.lean#L134)，再分别证明[输出安全](../integration/Downstream/IntegralDemo/HighSequence.lean#L169)与[活动段全部物理层非负](../integration/Downstream/IntegralDemo/HighSequence.lean#L177)。另有[从起点静止](../integration/Downstream/IntegralDemo/HighSequence.lean#L241)的无事件分支。
+
+```powershell
+lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.EventSequence IntegralDemo.HighSequence
+lake -d integration/Downstream --keep-toolchain --no-cache env leanchecker --verbose IntegralDemo.EventSequence
+lake -d integration/Downstream --keep-toolchain --no-cache env leanchecker --verbose IntegralDemo.HighSequence
 ```
 
 <a id="downstream-examples"></a>

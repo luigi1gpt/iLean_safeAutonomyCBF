@@ -2,6 +2,12 @@
 
 ## 未发布
 
+### 单智能体事件触发控制 · 多段安全与时间覆盖
+
+- 基于 [`81f3fd5`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/81f3fd534599edfd83ec961361b69d9f3303346d) 证明[定理 7.1 与 7.2 的多段条件版](docs/Chapter7Coverage.md#multi-hold)。支持有限闭前缀、任意已覆盖时间集和永久保持，分开核实物理低层衔接和重置后的监测裕量。
+- [反例 149](docs/Assumptions.md#event-zeno-149)验证严格起步、逐段安全与有限时间事件聚积可同时成立。新增[时间覆盖判据和驻留下界](docs/Chapter7Coverage.md#dwell-multi)，验证谐和间隔、最高阶负向触界及重置时的导数条件。
+- 增加 6 个主库模块、[34 条公开结论](docs/TheoremIndex.md#multi-hold)、3 个测试模块和 [2 个独立下游模块](docs/LibraryUsage.md#multi-hold)。[第 7 章路线](docs/BookMap.md#step-11)将单智能体多段证明与多智能体扩展分开验收，完成 5 / 6 项。版本仍为 `v0.6.0`。
+
 ### 第 7.2.2 节 · 定理 7.2 的单保持区间版
 
 - 基于 [`92c93f0`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/92c93f086bbad41006b284c89641549c8703e954) 核查[式 (7.21)–(7.31)](docs/Chapter7Coverage.md#high-hold)。[反例 148](docs/Assumptions.md#mixed-evaluation-148)显示输出同阶不足以保证混合点消项。新增二阶完整展开、一般阶递推一致性及冻结列识别条件。
