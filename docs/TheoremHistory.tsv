@@ -1334,3 +1334,27 @@ v0.7.0-dev	EVT-165	add	SafeAutonomyCBF.EventDriven.multi_low	1218786956422695404
 v0.7.0-dev	EVT-166	add	SafeAutonomyCBF.EventDriven.multi_high	12114430774158945457	高阶多智能体多段条件安全
 v0.7.0-dev	EVT-167	add	SafeAutonomyCBF.EventDriven.LowPiece.egoColumn_eq	11116099684463878046	自车偏导输入列与成对输入列的识别
 v0.7.0-dev	EVT-168	add	SafeAutonomyCBF.EventDriven.seven_low	17862545437691029471	七类事件下的全时覆盖和共同安全
+v0.7.0-dev	EVT-169	add	SafeAutonomyCBF.EventDriven.Gap.real_accel	9815467737397311039	真实车距速率的导数
+v0.7.0-dev	EVT-170	add	SafeAutonomyCBF.EventDriven.Gap.corrected_row	8025601729439069528	式 (7.36) 的时变修正
+v0.7.0-dev	EVT-171	add	SafeAutonomyCBF.EventDriven.Gap.error_accel_iff	9906630498647306702	车距加速度重构的充要条件
+v0.7.0-dev	EVT-172	add	SafeAutonomyCBF.EventDriven.Gap.Follows.gap_deriv	17013485547015202708	重构车距的一阶导数
+v0.7.0-dev	EVT-173	add	SafeAutonomyCBF.EventDriven.Gap.Follows.rate_deriv	6421426088591154073	冻结偏移下的车距二阶导数
+v0.7.0-dev	EVT-174	add	SafeAutonomyCBF.EventDriven.Gap.Follows.safe	11540101796365799554	车距两层的闭段安全
+v0.7.0-dev	EVT-175	add	SafeAutonomyCBF.EventDriven.GapReset.Data.residual	12102668418357229578	任意校正后的双通道残差
+v0.7.0-dev	EVT-176	add	SafeAutonomyCBF.EventDriven.GapReset.Data.zero_iff	12508941420067454211	重置后两阶误差清零判据
+v0.7.0-dev	EVT-177	add	SafeAutonomyCBF.EventDriven.GapReset.Data.cumulative	10710628278190045285	累计更新留下的历史项
+v0.7.0-dev	EVT-178	add	SafeAutonomyCBF.EventDriven.GapReset.Data.cumulative_inside_iff	12491883022649790219	累计更新的严格再入判据
+v0.7.0-dev	EVT-179	add	SafeAutonomyCBF.EventDriven.GapReset.Data.increment	3106641082484754766	单次增量后的剩余误差
+v0.7.0-dev	EVT-180	add	SafeAutonomyCBF.EventDriven.GapReset.Data.synced_inside_iff	7671003777452456373	同步速度后换力的严格再入
+v0.7.0-dev	EVT-181	add	SafeAutonomyCBF.EventDriven.GapReset.Data.synced_all_iff	309812341636999285	全允许力区间的重启判据
+v0.7.0-dev	EVT-182	add	SafeAutonomyCBF.EventDriven.Gap.quadratic_minimum	861498355430176927	二次阻力下的最坏速度
+v0.7.0-dev	EVT-183	add	SafeAutonomyCBF.EventDriven.Gap.Minimum.robust_iff	17156375064094393895	五维独立盒的鲁棒行判据
+v0.7.0-dev	EVT-184	add	SafeAutonomyCBF.EventDriven.Gap.Decision.cap_iff	17976768275604755924	鲁棒行给出的力上限
+v0.7.0-dev	EVT-185	add	SafeAutonomyCBF.EventDriven.Gap.Decision.hard_iff	2021868931524291681	物理力和鲁棒行的联合约束
+v0.7.0-dev	EVT-186	add	SafeAutonomyCBF.EventDriven.Gap.Decision.feasible_iff	14580576781279587314	冻结可行性的最小力判据
+v0.7.0-dev	EVT-187	add	SafeAutonomyCBF.EventDriven.Gap.Decision.quadratic	910257830096311820	冻结车距问题的二次规划表示
+v0.7.0-dev	EVT-188	add	SafeAutonomyCBF.EventDriven.Gap.Decision.unique_iff	10389899818515820495	冻结最优解唯一性的充要条件
+v0.7.0-dev	EVT-189	add	SafeAutonomyCBF.EventDriven.Gap.Guard.contains	7115874984061329397	传感器裕量推出全段在盒
+v0.7.0-dev	EVT-190	add	SafeAutonomyCBF.EventDriven.Gap.Decision.safe_hold	11940377081023129493	采样监测下的单段物理安全
+v0.7.0-dev	EVT-191	add	SafeAutonomyCBF.EventDriven.Gap.Decision.Reserve.feasible	18304657746010730595	制动裕量推出冻结可行
+v0.7.0-dev	EVT-192	add	SafeAutonomyCBF.EventDriven.Gap.Execution.recursive	5875744582839798207	有限多段递归可行与采样间安全

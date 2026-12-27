@@ -30,6 +30,8 @@ public import ILeanSafeAutonomyCBF.Dynamics.ModelMatching
 public import ILeanSafeAutonomyCBF.Dynamics.RelativeDegree
 public import ILeanSafeAutonomyCBF.EventDriven.Dwell
 public import ILeanSafeAutonomyCBF.EventDriven.Extrema
+public import ILeanSafeAutonomyCBF.EventDriven.GapHold
+public import ILeanSafeAutonomyCBF.EventDriven.GapReset
 public import ILeanSafeAutonomyCBF.EventDriven.HighExtrema
 public import ILeanSafeAutonomyCBF.EventDriven.HighProgram
 public import ILeanSafeAutonomyCBF.EventDriven.HighSafety

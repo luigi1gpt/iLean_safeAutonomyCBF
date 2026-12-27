@@ -1,8 +1,8 @@
 # 第 7 章逐式核查 · 未知动力学与事件触发控制
 
-[路线 11](BookMap.md#step-11) · [第 7.2.3 节](#multi-agent) · [反例 150](Assumptions.md#sign-150) · [共同输入](#joint723) · [安全推广](#safety723) · [本批复验](#verify723) · [多段安全](#multi-hold) · [反例 149](Assumptions.md#event-zeno-149) · [单智能体多段复验](#verify-multi) · [第 7.2.2 节](#high-hold) · [反例 148](Assumptions.md#mixed-evaluation-148) · [定理 7.2](#safety722) · [高阶单段复验](#verify722) · [一阶单段安全](#safety721) · [反例 147](Assumptions.md#robust-trigger-147) · [备注 7.1](#row721) · [事件优化](#program721) · [一阶复验](#verify-robust721) · [第 7.2.1 节](#event721) · [反例 146](Assumptions.md#vector-trigger-146) · [重置](#reset721) · [基础复验](#verify721) · [相对阶接口](Architecture.md#model-matching) · [反例 145](Assumptions.md#coordinate-145) · [独立下游](LibraryUsage.md#model-matching) · [复验方法](#verification) · [维护规则](#update)
+[路线 11](BookMap.md#step-11) · [第 7.3 节](#acc73) · [反例 151](Assumptions.md#acc-sampling-151) · [重置](#reset73) · [鲁棒优化](#program73) · [采样安全](#hold73) · [图 7.2](#figure73) · [复验](#verify73) · [第 7.2.3 节](#multi-agent) · [反例 150](Assumptions.md#sign-150) · [共同输入](#joint723) · [安全推广](#safety723) · [本批复验](#verify723) · [多段安全](#multi-hold) · [反例 149](Assumptions.md#event-zeno-149) · [单智能体多段复验](#verify-multi) · [第 7.2.2 节](#high-hold) · [反例 148](Assumptions.md#mixed-evaluation-148) · [定理 7.2](#safety722) · [高阶单段复验](#verify722) · [一阶单段安全](#safety721) · [反例 147](Assumptions.md#robust-trigger-147) · [备注 7.1](#row721) · [事件优化](#program721) · [一阶复验](#verify-robust721) · [第 7.2.1 节](#event721) · [反例 146](Assumptions.md#vector-trigger-146) · [重置](#reset721) · [基础复验](#verify721) · [相对阶接口](Architecture.md#model-matching) · [反例 145](Assumptions.md#coordinate-145) · [独立下游](LibraryUsage.md#model-matching) · [复验方法](#verification) · [维护规则](#update)
 
-**当前范围**　以 [v0.6.0](Release.md#v0-6-0) 为稳定基线，本批从 [`9110843`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/9110843de01a96118153f5dcc092fa95f9442686) 开始。第 7 章已完成 6 / 7 项，累计 179 条主库结论。本批新增 [35 条](TheoremIndex.md#multi-agent)，包括[七类事件](#seven723)、[联合可行性判据](#joint723)与[一阶、高阶多智能体安全推广](#safety723)。第 7.3 节尚未开展。
+**当前范围**　以 [v0.6.0](Release.md#v0-6-0) 为稳定基线，本批从 [`c052d84`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/c052d84363842d36c8ec7bd4ad23f9545c2e9dcf) 开始。第 7 章已完成 7 / 7 项，累计 203 条主库结论。本批新增 [24 条](TheoremIndex.md#unknown-acc)，涵盖车距的两阶导数、式 (7.37) 的校正残差、鲁棒力界与采样安全。
 
 ## 第 7.1 节 · 真实系统与仿射模型
 
@@ -749,7 +749,7 @@ $$
 \qquad \forall t\ge t_0,\ \forall i,\ b_i(x(t),y_i(t))\ge0 .
 $$
 
-**边界。** 所有多段结论均要求给定可执行的共同解和相应的时间条件。没有从一次可行推出递归可行、每次重置后均有正裕量、指定 QP 的最优性或无条件排除 Zeno。若全局永久无事件，应另证余下半轴的所有成对保持解及无触界，再逐对用[永久保持接口](#multi-hold)。本批未处理异步局部重置、测量误差和时延。第 7.3 节仅补入路线待办。
+**边界。** 所有多段结论均要求给定可执行的共同解和相应的时间条件。没有从一次可行推出递归可行、每次重置后均有正裕量、指定 QP 的最优性或无条件排除 Zeno。若全局永久无事件，应另证余下半轴的所有成对保持解及无触界，再逐对用[永久保持接口](#multi-hold)。本批未处理异步局部重置、测量误差和时延。未知车辆动力学的单车案例见[第 7.3 节](#acc73)。
 
 <a id="verify723"></a>
 
@@ -762,6 +762,164 @@ lake -d integration/Downstream --keep-toolchain --no-cache env leanchecker --ver
 ```
 
 [独立下游算例](LibraryUsage.md#multi-agent)给出了两邻居提前截断和高阶同时触发两种调用。
+
+<a id="acc73"></a>
+
+## 第 7.3 节 · 未知车辆动力学下的自适应巡航控制
+
+书页 106–108，PDF 第 122–124 页，参照书页 49 表 4.1。验收对象是式 (7.33)–(7.37)、图 7.2 及定理 7.2 在 ACC 上的应用。书中本节没有新增编号定理。下列 24 条主库结论为项目推导，优先检验的[反例 151](Assumptions.md#acc-sampling-151)已独立登记。
+
+| 要回答的问题 | 证据与结论 |
+| --- | --- |
+| 真实车距和名义车距是否同阶？ | [模型与导数](#row73)区分固定参数计算与含时轨迹。 |
+| 状态同步后能否把误差导数也设为零？ | [重置审查](#reset73)分离历史残差、速度重新求值和换力。 |
+| 何时存在唯一的当前决策？ | [冻结问题](#program73)给出五维独立盒的充要判据。 |
+| 连续监测与离散读数分别能证明什么？ | [保持段与递归可行性](#hold73)给出不同的执行证书和正反边界。 |
+| 如何解释仿真？ | [图 7.2](#figure73)逐项核查单位、初值、信号幅值和经验统计。 |
+
+<a id="row73"></a>
+
+### 式 (7.33)–(7.36) · 物理车距及导数
+
+记 $b=z-l_p$、$q=\dot b$、$\bar b=\bar z-l_p$。式 (7.35) 按闭约束 $b\ge0$ 处理，允许恰好等于安全距离。控制量 $u$ 是力，$M>0$。两个系统共用质量、恒定前车速度和同一力。其[阻力系数可以不同](../Examples/UnknownACC.lean#L40)。
+
+$$
+\begin{aligned}
+\dot v &= \sigma_1+\sigma_3u/M-F_r(v)/M, &q&=\sigma_2+v_p-v,\\
+\dot{\bar v}&=h_1-F_n(\bar v)/M+u/M, &\dot{\bar b}&=h_2+v_p-\bar v.
+\end{aligned}
+$$
+
+**相对阶。** 对固定扰动值，[实际车距](../Examples/UnknownACC.lean#L108)二阶的充要条件为 $\sigma_3\ne0$，控制系数为 $-\sigma_3/M$。[自适应模型的控制系数](../Examples/UnknownACC.lean#L138)为 $-1/M$。在 $\sigma_3\in[0.9,1]$ 时[同阶](../Examples/UnknownACC.lean#L160)，但输入增益可以不同。连续控制仿射模型使用正速分支的光滑延拓，[与带符号阻力的等式](../Examples/UnknownACC.lean#L58)只在验证正速度后使用。过零时不能沿用该等式。
+
+**时变扰动。** 由[真实轨迹](../Examples/UnknownACC.lean#L169)和 [EVT-169](TheoremIndex.md#evt-169)，
+
+$$
+\dot q=\dot\sigma_2-\sigma_1-\sigma_3u/M+F_r(v)/M .
+$$
+
+$\sigma_2(t)=\min(2,|t-1|)$ [连续有界却在 1 不可微](../Tests/GapRegularity.lean#L31)。当车速可微时，[车距速率仍有尖点](../Tests/GapRegularity.lean#L48)。即使要求光滑，$\sin(r(t-1))$ [在 1 处的导数可为任意实数](../Tests/GapRegularity.lean#L22)。取值范围或单时刻分布均不能代替轨迹正则性。若采用跳变路径，须另行提供分段导数和跳变处低层安全的传递证据。
+
+**式 (7.36)。** 记 $e=z-\bar z$、$r=\dot e$、$d=\ddot e$。原书左端为
+
+$$
+R=-h_1+F_n(\bar v)/M-u/M+d+2(h_2+v_p-\bar v+r)+\bar b+e .
+$$
+
+在 $h_2$ 可微且段内导数唯一时，实际末行是 $R+\dot h_2$，见 [EVT-170](TheoremIndex.md#evt-170) 和[模型导数](../Examples/UnknownACC.lean#L181)。故逐点照用原式需要该点 $\dot h_2=0$，保持段内冻结偏移满足此条件。重置点使用各自段内的单侧导数。冻结时 [EVT-171](TheoremIndex.md#evt-171) 给出精确误差条件
+
+$$
+d=\dot\sigma_2-\sigma_1+h_1+\frac{F_r(v)-F_n(\bar v)}{M}
+  +\frac{(1-\sigma_3)u}{M}.
+$$
+
+误差加速度本身可依赖当前力。固定误差盒进行鲁棒优化后，仍须检查所选力引出的真实误差落在盒中。
+
+**从方程到物理安全。** [共同解](../Examples/ACCGapTrace.lean#L95)给出[标量导数证书](../Examples/ACCGapTrace.lean#L104)。[物理车距](../Examples/ACCGapTrace.lean#L76)、[速率](../Examples/ACCGapTrace.lean#L81)和[完整末行](../Examples/ACCGapTrace.lean#L86)与该证书相符。[EVT-172](TheoremIndex.md#evt-172) 和 [EVT-173](TheoremIndex.md#evt-173) 核对前两阶导数。若起点 $b,\psi_1=q+b$ 均非负，且全段 $R\ge0$，依次对 $\dot\psi_1=R-\psi_1$ 和 $\dot b=\psi_1-b$ 比较，得[两层闭段安全](TheoremIndex.md#evt-174)。这里全段下界来自包含全部盒点的估计，无需先假定未来安全。
+
+<a id="reset73"></a>
+
+### 式 (7.37) · 同步与两通道校正
+
+按原式用负号更新 $h_1$，正号更新 $h_2$。以 $D=(r,d)$ 表示[当前误差导数对](../Examples/ACCGapTrace.lean#L70)，校正量 $\delta$ 实施为 $(h_1-\delta_2,h_2+\delta_1)$。设旧模型求值速度为 $y$，同步到真实速度 $v$，旧力 $u^-$ 切换到 $u^+$。假设切换两侧的实际速度、扰动及 $\dot\sigma_2$ 等物理数据一致，两个偏移各自在一侧保持常值。[EVT-175](TheoremIndex.md#evt-175) 与 [EVT-176](TheoremIndex.md#evt-176) 给出
+
+$$
+D^+=D^--\delta+J,\qquad
+J=\left(v-y,\frac{F_n(y)-F_n(v)+(1-\sigma_3)(u^+-u^-)}M\right).
+$$
+
+| 选择 | 可核查的后果 |
+| --- | --- |
+| 每次给旧偏移叠加从 0 至 $k$ 的历史和，当前项等于 $D^-$ | 余项为 $J-\sum_{i<k} D_i$ [EVT-177](TheoremIndex.md#evt-177)。[EVT-178](TheoremIndex.md#evt-178) 分别检查两项的绝对值严格小于半径。 |
+| 只校正本次创新 | 剩余恰为 $J$ [EVT-179](TheoremIndex.md#evt-179)。这是一种替代更新律。 |
+| 在同步后的速度重新算一次创新并换力 | [EVT-180](TheoremIndex.md#evt-180) 要求 $\nu_{2,1}>0$ 且 $\lvert1-\sigma_3\rvert\lvert u^+-u^-\rvert<M\nu_{2,2}$。需要允许整个新力区间时，按[最远端点判据](TheoremIndex.md#evt-181)检验。 |
+
+[累计测试](../Tests/GapReset.lean#L47)中，本次创新已为零，重用历史仍会使新导数对变成 $(-1,0.001)$。[改变评价点](../Tests/GapReset.lean#L59)留下 $(1,-31/6600)$。取 $M=1650,\sigma_3=0.9$ 时，力从 0 变到 1650 N 的[误差恰达 0.1](../Tests/GapReset.lean#L73)。按表 4.1 的力界、旧力 0 和一阶半径 1，覆盖所有允许新力需且只需[二阶半径严格大于 0.3924](../Tests/GapReset.lean#L83)。这些是重置计算，未声称这组离散数据由某个最优闭环产生。若实际增益未知，在线使用上界还需要该界对全体可能增益成立。
+
+<a id="program73"></a>
+
+### 冻结 QP · 五维独立盒上的联合可行性
+
+式 (7.36) 的实际读数取 $(\bar v,\bar b,e,r,d)$，中心为 $(v_0,b_0,0,0,0)$，半径为 $(s_v,s_z,w,\nu,\mu)$。这里 $w=w_2,\nu=\nu_{2,1},\mu=\nu_{2,2}$。在整个独立盒上取最坏情况，包含可能无法由模型实现的组合，也没有先截去不安全点。由此得到的条件对该盒精确，对带物理相关性的可达集可能保守。
+
+令 $v_*$ 最小化 $F_n(v)/M-2v$。对速度区间内的正二次系数阻力，顶点 $(2M-g_1)/(2g_2)$ 截到区间即为解 [EVT-182](TheoremIndex.md#evt-182)。[正速证书](../Examples/ACCGapTrace.lean#L147)保证含符号律在该盒上适用。令 $P_*=(v_*,b_0-s_z,-w,-\nu,-\mu)$。末行在其余四项单调，且最坏点本身属于盒。故 [EVT-183](TheoremIndex.md#evt-183) 和 [EVT-184](TheoremIndex.md#evt-184) 给出
+
+$$
+\forall P\in B,\ R(P,u)\ge0
+\quad\Longleftrightarrow\quad
+R(P_*,u)\ge0
+\quad\Longleftrightarrow\quad u\le M R(P_*,0).
+$$
+
+[EVT-185](TheoremIndex.md#evt-185) 将力上限与物理力区间求交。[EVT-186](TheoremIndex.md#evt-186) 证明当前问题可行当且仅当 $R(P_*,u_{\min})\ge0$。跟踪行只约束自由松弛量的下界，不能松弛安全行。所用[速度跟踪行](../Examples/UnknownACC.lean#L81)和代价为
+
+$$
+\begin{aligned}
+2(v_0-v_d)(h_1-F_n(v_0)/M+u/M)+\epsilon(v_0-v_d)^2 &\le \delta,\\
+J(u,\delta)&=((u-F_{\mathrm{ref}})/M)^2+p\delta^2 .
+\end{aligned}
+$$
+
+[EVT-187](TheoremIndex.md#evt-187) 证明这是二次规划。[EVT-188](TheoremIndex.md#evt-188) 在 $p>0$ 下证明可行与存在唯一最优对等价。原书[积分代价](../Examples/UnknownACC.lean#L68)使用真实阻力，受扰动时其被积函数未必等于[物理加速度](../Examples/UnknownACC.lean#L74)的平方。冻结决策显式传入参考力。在线用名义阻力代替未知真实阻力通常会改变最优决策。这里没有声称求得原轨迹积分问题的最优解。
+
+<a id="hold73"></a>
+
+### 连续触发、离散监测及有限步递归可行性
+
+**连续监测。** [二阶正例](../Examples/ACCEventHold.lean#L57)选 $M=1,v_p=2,l_p=1$，两组阻力系数分别为 $(1,1,1)$、$(1/2,1,3/2)$。取 $\sigma=(3/20,0,19/20)$、$u=3$、$h_1=h_2=0$，力界为 $[-10,10]$。两系统均有[真实执行](../Examples/ACCEventHold.lean#L150) $(v,z)=(1,6+t)$。半径均为 $1/20$，每段在 [0.05 秒后首次触及车距盒面](../Examples/ACCEventHold.lean#L194)。保守鲁棒行的[余量为 1](../Examples/ACCEventHold.lean#L201)。从[高阶保持段](../Examples/ACCEventHold.lean#L205)与[物理低层衔接](../Examples/ACCEventHold.lean#L241)直接调用定理 7.2 的[单段](../Examples/ACCEventHold.lean#L252)、[有限前缀](../Examples/ACCEventHold.lean#L257)与[多段条件版](../Examples/ACCEventHold.lean#L265)，得到整个非负半轴上 $z\ge1$。
+
+**第零项有影响。** 正例在零时刻固定初始偏移并选首力 3，历史的第零项补零，从首次真实触界开始更新。[每个正事件的创新均为零](../Examples/ACCEventHold.lean#L292)。若在零时刻把虚拟旧力 0 代入并立即校正，再选 3，[新二阶误差为 3/20](../Examples/ACCEventHold.lean#L306)，超过半径 $1/20$。二者的初始化条件必须分开。
+
+**采样监测。** [反例 151](Assumptions.md#acc-sampling-151)给出满足扰动幅值限制的真实解。两个端点均通过检测且起点最优，保持中途仍出盒、越界。连续观测下的数学首次触界不一定出现在采样网格上。
+
+[EVT-189](TheoremIndex.md#evt-189) 的一个可操作修正是对五个通道分别预留裕量。令 $y_i$ 为相对当前中心的实际监测量，$\hat y_i$ 为测得值，$\rho_i$ 为半径。每个实际时刻 $t$ 有段内样本 $s\le t$，$t-s\le\Delta$。若量测误差至多 $\eta_i$，变化量不超过 $L_i(t-s)$，要求
+
+$$
+|\hat y_i(s)|+\eta_i+L_i\Delta\le\rho_i.
+$$
+
+于是三角不等式保证 $t$ 时仍在盒中。重置后要按新模型和新力重新检查。20 Hz 的理想等间隔覆盖取 $\Delta=0.05$ 秒，有延迟时须计入实际最大年龄。对 $d=\ddot e$ 也要有变化估计，不能只给 $|d|$ 的采样值。证书允许上界恰好取等，若要从严格内部重新启动首次触界机制，需另验严格性。[EVT-190](TheoremIndex.md#evt-190) 将覆盖证书与同一硬可行力的执行连接，[实际车辆推论](../Examples/ACCGapTrace.lean#L124)给出力界以及整段 $z\ge l_p,\psi_1\ge0$。
+
+**递归可行的充分条件。** 每次同步取 $b_0=b$，真实速率 $q\ge-C$，并要求 $h_2+v_p-v_0\ge q-\nu$。下面的预算使最小力的最坏残差非负 [EVT-191](TheoremIndex.md#evt-191)。
+
+$$
+-h_1+F_n(v_*)/M-u_{\min}/M
+\ \ge\ C+s_z+w+2s_v+4\nu+\mu .
+$$
+
+事实上，$2q+b=(q+b)+q\ge-C$。最坏速度和两次速率误差分别耗用 $2s_v$ 和 $4\nu$。这给出可独立检查的制动条件。预算本身需在每个决策点验证，包括终点。它是充分条件，精确判据仍为最小力测试。
+
+[EVT-192](TheoremIndex.md#evt-192) 从首段两层初值出发归纳。当前问题一旦可行，求解器应返回最优决策，实际执行要符合该力的导数关系和采样证书。各段给出相同的物理余量与速率。由单段安全得到终点的两层非负，再由下一点的预算得到新的可行性。结论包括前 $N$ 段的最优执行、闭区间安全和 $N+1$ 个决策点上的唯一最优对。终点不需要额外保持段。没有假设每次 QP 已经可行，也不从动力学幅值界自动产生这些证书。
+
+- **独立正例。** [下游项目](LibraryUsage.md#unknown-acc)沿用连续正例的参数，跟踪目标取 1，参考力为 3。证明每段起点的一个样本及变化界足够覆盖本段。[600 段验证](../integration/Downstream/IntegralDemo/UnknownACC.lean#L108)给出 30 秒连续两层安全，终点也能求解。该时域与原图相同，参数为项目自选。
+- **后继边界回归。** 另取 $M=1000,v=2,v_p=1$、力界 $[-10,10]$ N，真实及名义阻力系数为 $(2,1/2,1)$ 与 $(1,1,1)$，五个半径都取 $1/20$。[可行充要条件](../Tests/GapSuccessor.lean#L75)为 $b\ge2.3327475$。从 $b_0=2.3497475$ 出发，唯一零代价最优力为 7 N。[实际轨迹](../Tests/GapSuccessor.lean#L109)以速率 $-1$ 缩小车距，0.05 秒后[首触](../Tests/GapSuccessor.lean#L174)，全段两层安全。[重置时误差导数清零](../Tests/GapSuccessor.lean#L197)，但余量已减至 $2.2997475$，新鲁棒力上限为 $-43$ N，低于最小允许力 $-10$ N。[后继检验](../Tests/GapSuccessor.lean#L236)说明本段最优且安全仍不足以保证所选全盒 QP 递归可行。它不说明下一段物理上必然无法制动。
+
+<a id="figure73"></a>
+
+### 图 7.2 · 物理量、初值与统计范围
+
+核查 PDF 第 124 页图 7.2 和第 65 页表 4.1。式 (7.33) 的三个随机量按正文分别取区间 $[-0.2,0.2]$ m/s²、$[-2,2]$ m/s 和 $[0.9,1]$ 上的均匀分布。Lean 使用这些界限作路径条件，不指定随机过程。标准事件监测采样率 20 Hz，时间驱动比较步长 0.1 秒。采样次数、实际触发次数和 QP 成功求解次数需要分开。
+
+| 图示与文字 | 可核实的内容 | 限制 |
+| --- | --- | --- |
+| 图 7.2a 上图，速度 | 表 4.1 给定初始速度 6 m/s。[车速比较](../Tests/GapFigure.lean#L75)只需速度连续且各时刻的右导数满足真实方程和输入、扰动界。由 $v(t)\le 6+4.124t$ 得 [2 秒时至多 14.248 m/s](../Tests/GapFigure.lean#L90)。 | 图中 2 秒处多条曲线已接近 24 m/s。该读图与上述条件有冲突，需核实初态、时间原点、单位和输入设置。 |
+| 图 7.2a 下图，归一化输入 | 表 4.1 给出 $M=1650$ kg、$c_a=c_d=0.4$、$g=9.81$ m/s²。[力界](../Tests/GapFigure.lean#L23)等价于 $\lvert u/M\rvert\le3.924$ m/s²。 | 蓝线有峰值看起来越过绝对值 5 的刻度。如果按标出的 $u/M$ 读图，则[这样的值与力界不相容](../Tests/GapFigure.lean#L29)。$u/M$、扣除阻力后的加速度及实际受扰加速度有区别。 |
+| 图 7.2b，车距余量及第一层 | 表 4.1 初始距离 100 m，安全距离 10 m，前车速度 13.89 m/s。由扰动界得[初始两层](../Tests/GapFigure.lean#L36) $b=90$，$\psi_1\in[95.89,99.89]$。 | 两个纵坐标的显示范围都截去了相应初值。图中蓝线是事件驱动，红、绿为不带与带同步的时间驱动。曲线及局部放大图不能证明连续时间或所有初态的前向不变性。 |
+
+**实验结论。** 图 7.2a 还用洋红色表示较低不确定性。正文报告不确定性降低一个数量级后控制较平滑，事件驱动相对时间驱动的 QP 数量约减少 50%，将前两个扰动范围加倍后在 20 Hz、100 Hz 下事件数约增加 23%。这些是原书 MATLAB 运行的经验结果，包括单次求解小于 0.01 秒的报告。书页未提供足以确定轨迹与统计量的扰动样本、名义参数和五项半径、全部求解日志或绘图程序。本次不复现随机仿真，也未把这些近似比例、运行时间或读图坐标当作 Lean 定理。
+
+<a id="verify73"></a>
+
+### 第 7.3 节复验
+
+```powershell
+lake --no-cache build Examples.UnknownACC Examples.ACCGapTrace Examples.ACCEventHold
+lake --no-cache build Tests.Counterexamples.InterSampleACC Tests.GapRegularity Tests.GapReset Tests.GapSuccessor Tests.GapFigure
+lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.UnknownACC
+lake -d integration/Downstream --keep-toolchain --no-cache env leanchecker --verbose IntegralDemo.UnknownACC
+```
+
+全库验证见 [README](../README.md#本地验证)。第 7 章路线按七项验收，系统性审查单列。项目版本仍为 0.6.0。
 
 <a id="update"></a>
 

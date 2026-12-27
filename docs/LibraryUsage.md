@@ -12,7 +12,7 @@
 
 ## 目前可以使用哪些成果
 
-**[第 7 章开发版](Chapter7Coverage.md)**　[模型匹配](#model-matching)见 [MDL-001 至 MDL-011](TheoremIndex.md#model-matching)，[触发与重置](#event-hold)见 [EVT-001 至 EVT-027](TheoremIndex.md#event-driven)，[单段安全与鲁棒约束](#robust-hold)见 [EVT-028 至 EVT-059](TheoremIndex.md#robust-hold)。[高阶事件约束](#high-hold)见 [EVT-060 至 EVT-099](TheoremIndex.md#high-hold)。[单智能体多段安全与时间覆盖](#multi-hold)见 [EVT-100 至 EVT-133](TheoremIndex.md#multi-hold)。[多智能体扩展](#multi-agent)见 [EVT-134 至 EVT-168](TheoremIndex.md#multi-agent)。本地开发版共 233 个专题模块、1335 条公开定理与引理、150 个编号反例和 69 个下游模块。
+**[第 7 章开发版](Chapter7Coverage.md)**　[模型匹配](#model-matching)见 [MDL-001 至 MDL-011](TheoremIndex.md#model-matching)，[触发与重置](#event-hold)见 [EVT-001 至 EVT-027](TheoremIndex.md#event-driven)，[单段安全与鲁棒约束](#robust-hold)见 [EVT-028 至 EVT-059](TheoremIndex.md#robust-hold)。[高阶事件约束](#high-hold)见 [EVT-060 至 EVT-099](TheoremIndex.md#high-hold)。[单智能体多段安全与时间覆盖](#multi-hold)见 [EVT-100 至 EVT-133](TheoremIndex.md#multi-hold)。[多智能体扩展](#multi-agent)见 [EVT-134 至 EVT-168](TheoremIndex.md#multi-agent)。[未知动力学 ACC](#unknown-acc)见 [EVT-169 至 EVT-192](TheoremIndex.md#unknown-acc)。本地开发版共 237 个专题模块、1359 条公开定理与引理、151 个编号反例和 70 个下游模块。
 
 **[v0.6.0 正式版](Release.md#v0-6-0)**　[第 6 章](Chapter6Coverage.md)收录定义 6.1 与定理 6.1 的条件版、[定理 6.2 的条件版](#pacbf-strict)、[定理 6.3 的条件版](#pacbf-qp)及[第 6.2.3 节 ACC 案例](#pacbf-acc)。第 6.3 节已完成 [RACBF 定义 6.2 与定理 6.4 的条件版](#racbf)、[第 6.3.1 节的 RACBF 优化](#racbf-qp)、[第 6.3.2 节的比较](#adaptive-comparison)和[第 6.3.3 节的巡航控制](#racbf-acc)。该版共 198 个专题模块、1156 条公开定理与引理、144 个编号反例及 60 个独立下游模块。参见[标签引用与复审快照](#chapter6-snapshot)、[两种投影的比较](#ada-004-call)、[后继重求解](#racbf-exit)、[全域冻结门槛](#racbf-threshold)、[零斜率边界](#adaptive-boundary)、[实际执行](#execution)、[最优反馈正则性](#racbf-feedback)、[冻结最优解](#pacbf-attainment)、[辅助跟踪](#tracking-convergence)、[目标切换](#pacbf-retarget)、[全时安全解](#adaptive-existence)、 [PACBF 物理安全投影](#pacbf-process)、[PACBF 保持裕量](#pacbf-hold)与 [RACBF 共同辅助输入](#racbf-hold)。
 
@@ -3603,6 +3603,39 @@ lake -d integration/Downstream --keep-toolchain --no-cache env leanchecker --ver
 ```powershell
 lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.MultiAgent
 lake -d integration/Downstream --keep-toolchain --no-cache env leanchecker --verbose IntegralDemo.MultiAgent
+```
+
+<a id="unknown-acc"></a>
+
+#### 第 7.3 节 · 从车距读数到采样间安全
+
+本地开发版使用 `import ILeanSafeAutonomyCBF`。下列接口属于 `SafeAutonomyCBF.EventDriven.Gap`，双通道重置单列在 `SafeAutonomyCBF.EventDriven.GapReset`。正式标签 `v0.6.0` 不包含这些接口。
+
+| 已掌握的数据 | 调用方式 | 应先核对 |
+| --- | --- | --- |
+| 真实和名义车辆的同一段解 | 对照[从车辆方程构造的读数](../Examples/ACCGapTrace.lean#L56)，提供 `Follows` | `Reading.z` 存名义车距减安全距离，`Reading.e` 存真实与名义车距之差。误差的速率和加速度分开提供。 |
+| 名义速度区间及阻力系数 | [quadratic_minimum](TheoremIndex.md#evt-182) 计算最坏速度，再构造 [Decision](../ILeanSafeAutonomyCBF/EventDriven/GapProgram.lean#L97) | 二次正支必须覆盖整个速度区间。指定跟踪目标、松弛罚权和参考力。 |
+| 冻结决策 | [feasible_iff](TheoremIndex.md#evt-186) 检验最小力，[unique_iff](TheoremIndex.md#evt-188) 获取最优解唯一存在 | 使用力而非加速度作为输入，检查实际执行同一力。 |
+| 同步前后力与创新 | [同步速度后换力](TheoremIndex.md#evt-180)或[累加校正](TheoremIndex.md#evt-178) | 先确定历史求和约定及导数在何处求值，再核对新误差。 |
+| 采样值和量测、变化界 | 构造 [Guard](../ILeanSafeAutonomyCBF/EventDriven/GapHold.lean#L41)，调用 [safe_hold](TheoremIndex.md#evt-190) | 对所有实际时刻要有足够近的已知样本，五通道逐个验裕量。 |
+| 多段及下一次求解 | [Execution.recursive](TheoremIndex.md#evt-192) 对任意有限段数使用归纳 | 终点仍需独立的制动预算。只验证首步不能排除[后继失效](../Tests/GapSuccessor.lean#L236)。 |
+
+**独立下游。** [该文件](../integration/Downstream/IntegralDemo/UnknownACC.lean)只导入总入口及 Mathlib。示例中的真实与名义阻力不同，在车速 1 时用同一物理力 3 保持恒速，车距每秒增大 1。先验[重启](../integration/Downstream/IntegralDemo/UnknownACC.lean#L36)和[最坏速度](../integration/Downstream/IntegralDemo/UnknownACC.lean#L43)，再证[最优对](../integration/Downstream/IntegralDemo/UnknownACC.lean#L55)为 $(3,0)$。每段只有一个起点读数。车距变化率界为 1，其他通道为零，[0.05 秒的裕量](../integration/Downstream/IntegralDemo/UnknownACC.lean#L79)在右端恰好用完。
+
+```lean
+import all IntegralDemo.UnknownACC
+
+open IntegralDemo.UnknownACC
+
+example : (Q 600).qp.HasUniqueOptimum :=
+  (thirty_seconds.1 600 le_rfl).2
+```
+
+这里用 `import all` 读取下游示例模块的私有声明，主库仍通过公开入口使用。这段调用取出第 600 个保持段结束后的新决策。完整的[执行条件](../integration/Downstream/IntegralDemo/UnknownACC.lean#L99)与[三项返回值](../integration/Downstream/IntegralDemo/UnknownACC.lean#L108)还包括全部已执行决策的最优性和整段两层安全性。若应用需要连续监测的首次事件，请另参阅[定理 7.2 的车辆实例](../Examples/ACCEventHold.lean#L257)。车辆案例保存在项目的 Examples 目录，主库不导入它们。
+
+```powershell
+lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.UnknownACC
+lake -d integration/Downstream --keep-toolchain --no-cache env leanchecker --verbose IntegralDemo.UnknownACC
 ```
 
 <a id="downstream-examples"></a>

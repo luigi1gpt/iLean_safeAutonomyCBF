@@ -1,6 +1,6 @@
 # 数学假设与反例清单
 
-[反例 150 · 变号无首次时刻](#sign-150) · [多智能体七类事件](Chapter7Coverage.md#seven723) · [反例 149 · 严格起步仍会聚积](#event-zeno-149) · [多段条件](Chapter7Coverage.md#multi-hold) · [反例 148 · 混合评价点](#mixed-evaluation-148) · [定理 7.2 单段版](Chapter7Coverage.md#safety722) · [反例 147 · 鲁棒行仍会漏触发](#robust-trigger-147) · [定理 7.1 单段版](Chapter7Coverage.md#safety721) · [反例 146 · 触发等号](#vector-trigger-146) · [重置条件](Chapter7Coverage.md#reset721) · [假设 7.1 与式 (7.1)](Chapter7Coverage.md) · [反例 145 · 坐标匹配与输入抵消](#coordinate-145) · [模型匹配的补充条件](Chapter7Coverage.md#matching)
+[反例 151 · 20 Hz 漏检](#acc-sampling-151) · [未知车辆 ACC](Chapter7Coverage.md#acc73) · [反例 150 · 变号无首次时刻](#sign-150) · [多智能体七类事件](Chapter7Coverage.md#seven723) · [反例 149 · 严格起步仍会聚积](#event-zeno-149) · [多段条件](Chapter7Coverage.md#multi-hold) · [反例 148 · 混合评价点](#mixed-evaluation-148) · [定理 7.2 单段版](Chapter7Coverage.md#safety722) · [反例 147 · 鲁棒行仍会漏触发](#robust-trigger-147) · [定理 7.1 单段版](Chapter7Coverage.md#safety721) · [反例 146 · 触发等号](#vector-trigger-146) · [重置条件](Chapter7Coverage.md#reset721) · [假设 7.1 与式 (7.1)](Chapter7Coverage.md) · [反例 145 · 坐标匹配与输入抵消](#coordinate-145) · [模型匹配的补充条件](Chapter7Coverage.md#matching)
 
 [PACBF](Chapter6Coverage.md) · [118 辅助罚权高阶初值](#pacbf-118) · [零权与切换](Chapter6Coverage.md#weights) · [上确界与实际控制](Chapter6Coverage.md#selection) · [119 有限触零](#pacbf-119) · [120 全时比值无界](#pacbf-120) · [121 主链初值与恢复](#pacbf-121) · [122 激活与后继](#pacbf-122) · [123 目标敏感性](#pacbf-123) · [124 保持制动力越界](#pacbf-124) · [125 RACBF 辅助链初值](#racbf-125) · [126 逐点最优与时域可行](#racbf-126) · [127 罚权预算与投影次序](#adaptive-127) · [128 安全与联合可行](#racbf-128) · [129 固定增益证书的检验域](#pacbf-129) · [130 两种激活与后继失效](#pacbf-130) · [131 最优命令的保持失效](#pacbf-131) · [132 RACBF 辅助硬行失效](#racbf-132) · [133 增广过程投影](#pacbf-133) · [134 RACBF 有限时间逃逸](#racbf-134) · [135 持续饱和与后继](#pacbf-135) · [136 零误差与振荡](#pacbf-136) · [137 不可微的误差平方](#racbf-137) · [138 负通道与无下界](#pacbf-138) · [139 唯一最优与反馈正则性](#racbf-139) · [140 执行分支遗漏](#pacbf-140) · [141 实际辅助指令](#pacbf-141) · [142 零斜率与辅助输入上限](#adaptive-142) · [143 双链严格合格与冻结无解](#racbf-143) · [144 起点合格与后继无解](#racbf-144)
 
@@ -4835,6 +4835,39 @@ $$
 - 若改为与段首严格异号，连续列 $2(t-1)$ 的严格异号集合为 $(1,+\infty)$，仍没有最小元。三值符号在 1 首次改变。[对照测试](../Tests/Counterexamples/SignEvent.lean#L197)与[同时触发测试](../Tests/Counterexamples/SignEvent.lean#L234)分别验证两种语义及触零与盒事件并发的处理。
 
 **适用范围。** 反例针对[第七类事件](Chapter7Coverage.md#sign723)的一种精确定义。未断言原书唯一采用这种读法，也未为该例断言给定 QP 最优性或全部搜索域上的鲁棒约束成立。实际安全与事件选择是否有定义是两项不同的性质。
+
+<a id="acc-sampling-151"></a>
+
+## 反例 151 · 20 Hz 相邻样点均合格，真实车距在中间越界
+
+**待检验推断。** 在[第 7.3 节](Chapter7Coverage.md#acc73)的确定性扰动幅值范围内，起点执行全盒鲁棒 QP 的唯一最优力，两个采样点的误差及前两阶导数都为零，且车距的三个 HOCBF 量均严格为正。这些条件能否保证中间所有时刻也安全？[Lean 汇总证明](../Tests/Counterexamples/InterSampleACC.lean#L333)给出否定答案。
+
+**轨迹与动力学。** 沿用[表 4.1](../Examples/ACCTable.lean#L16)的质量、力界、阻力、前车速度、安全距离和跟踪参数。自选初态为 $(13.89,10.0025)$，偏移均为零。令 $t\in[0,1/20]$，$s=20t$，$w=s(1-s)$，取
+
+$$
+b(t)=\frac1{400}-\frac8{25}w^3,\qquad
+v(t)=\bar v(t)=v_p,\qquad z(t)=10+b(t),\qquad \bar z(t)=10+\frac1{400}.
+$$
+
+选 $\sigma_1=0,\ \sigma_2=\dot b,\ \sigma_3=1$。由于 $0\le w\le1/4$ 且 $|1-2s|\le1$，有 $|\sigma_2|=\frac{96}{5}w^2|1-2s|\le6/5<2$，见[整段证明](../Tests/Counterexamples/InterSampleACC.lean#L61)。名义阻力系数 $(13.99,4,1/4)$ 与真实系数 $(0.1,5,1/4)$ 不同，却在 $v_p$ 处同为 $u=117.783025$ N。该恒力同时产生[真实轨迹](../Tests/Counterexamples/InterSampleACC.lean#L91)和[模型轨迹](../Tests/Counterexamples/InterSampleACC.lean#L98)，且满足力界。
+
+**为何确实是最优力。** 采用[第 7 章覆盖表中的独立盒问题](Chapter7Coverage.md#program73)。取 $s_v=w_2=\nu_{2,1}=\nu_{2,2}=10^{-4}$，各用对应物理单位。名义车距半径取
+
+$$
+s_z=\frac{19}{10000}+\frac{437801}{660000000000}.
+$$
+
+这是为检验命题而选的[见证参数](../Tests/Counterexamples/InterSampleACC.lean#L212)，使[鲁棒力上限](../Tests/Counterexamples/InterSampleACC.lean#L264)恰等于上述恒力。目标速度仍为 24，跟踪率为 10，松弛罚权为 1，成本参考力在该状态等于真实阻力。更小的力会提高跟踪所需松弛并增加力偏差。Lean 验证了[全盒非负](../Tests/Counterexamples/InterSampleACC.lean#L272)和[唯一最优对](../Tests/Counterexamples/InterSampleACC.lean#L315)，对应松弛量为 1022.121。若五个半径都取 $10^{-4}$，同一力的[角点行严格为正](../Tests/Counterexamples/InterSampleACC.lean#L227)，不在该组半径下声称同样的最优性。
+
+| 时刻 | 真实安全余量 $b$ | 关键事实 |
+| --- | --- | --- |
+| 0 和 50 ms | $1/400$ m | [三个误差通道清零](../Tests/Counterexamples/InterSampleACC.lean#L140)，两模型状态重合，三层都严格为正 |
+| 12.5 ms | $1/2560$ m | 车距仍安全，[真实末行已降为 $-24767/2560$](../Tests/Counterexamples/InterSampleACC.lean#L132)，实际读数已出盒 |
+| 25 ms | $-1/400$ m | [车距低于安全距离 2.5 mm](../Tests/Counterexamples/InterSampleACC.lean#L143)，此刻 $\dot b=0$，$\ddot b=48$ |
+
+**失效环节。** 起点鲁棒约束只对指定盒内的量成立。[两端在盒](../Tests/Counterexamples/InterSampleACC.lean#L321)无法推出中途在盒。对完全相同的候选轨迹，若改为连续监测，则[首次触界](../Tests/Counterexamples/InterSampleACC.lean#L185)发生在 $0<t<1/80$，截至该时刻三层都严格为正。其后若换力，原候选轨迹未必继续成立。
+
+**范围与补充条件。** 这是一条满足幅值限制的确定性路径，未指定随机过程的时间相关性，也未估计违反概率。它不否定定理 7.2 的条件版、图 7.2 的特定运行或带[采样裕量](Chapter7Coverage.md#hold73)的策略。还需分别核查重启后的误差、保持段内的变化以及下一次 QP 是否可行。
 
 ## 更新规则
 

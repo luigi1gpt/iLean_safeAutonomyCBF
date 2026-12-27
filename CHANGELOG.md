@@ -2,6 +2,13 @@
 
 ## 未发布
 
+### 第 7.3 节 · 未知车辆动力学下的 ACC
+
+- 从 [`c052d84`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/c052d84363842d36c8ec7bd4ad23f9545c2e9dcf) 开始。[两侧车辆方程](docs/Chapter7Coverage.md#row73)接入二阶车距，核对式 (7.36) 的时变项和[式 (7.37) 的历史补偿](docs/Chapter7Coverage.md#reset73)。
+- [反例 151](docs/Assumptions.md#acc-sampling-151)验证 20 Hz 样点可以漏掉采样间越界。证明[独立盒上的冻结可行判据与唯一最优性](docs/Chapter7Coverage.md#program73)，给出[制动预算下的有限步递归可行性](docs/Chapter7Coverage.md#hold73)及后继失效边界。
+- 调用定理 7.2 验证车辆的连续触发正例，在[独立下游](docs/LibraryUsage.md#unknown-acc)验证 600 段执行及终点求解。对[图 7.2](docs/Chapter7Coverage.md#figure73)按表 4.1 的参数作条件核查。
+- 新增 4 个主库模块、[24 条公开定理与引理](docs/TheoremIndex.md#unknown-acc)、3 个示例模块、5 个测试模块和 1 个下游模块。[第 7 章路线](docs/BookMap.md#step-11)完成 7 / 7 项，项目版本保持 0.6.0。
+
 ### 第 7.2.3 节 · 多智能体事件触发控制
 
 - 基于 [`9110843`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/9110843de01a96118153f5dcc092fa95f9442686) 形式化[式 (7.32)](docs/Chapter7Coverage.md#domain723)，证明共享自车样本的联合域非空判据、[共同输入的两端约束与标量充要条件](docs/Chapter7Coverage.md#joint723)。
