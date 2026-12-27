@@ -2,6 +2,12 @@
 
 ## 未发布
 
+### 第 7.2.1 节基础部分 · 首次触界与模型重置
+
+- 新增 [`EventDriven` 四个模块](docs/Architecture.md#event-hold)，覆盖式 (7.2)–(7.6)、(7.9)–(7.11)、(7.18)–(7.20)，另用第 2 章接口[核对 (7.7)–(7.8)](docs/Chapter7Coverage.md#objective721)。
+- [反例 146](docs/Assumptions.md#vector-trigger-146)区分分量触界与整组向量等号。证明首次触界存在的条件、事件前后的单段误差界和新速差严格达标的充要条件，检验累计漂移修正的历史余项。
+- 新增 [EVT-001 至 EVT-027](docs/TheoremIndex.md#event-driven)、5 个测试模块和 [1 个独立下游算例](integration/Downstream/IntegralDemo/EventHold.lean)。[路线 11](docs/BookMap.md#step-11)完成 2 / 4。项目版本保持 `0.6.0`，未证明定理 7.1–7.2。
+
 ### 第 7.1 节 · 未知动力学与仿射模型
 
 - 以 `v0.6.0` 为稳定基线，增加[假设 7.1 和式 (7.1)](docs/Chapter7Coverage.md)的形式化。证明一般输入阶与仿射相对阶的衔接、模型输入行充要条件及两项迁移充分条件。
