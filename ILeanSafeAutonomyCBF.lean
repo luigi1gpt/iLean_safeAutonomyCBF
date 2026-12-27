@@ -34,7 +34,9 @@ public import ILeanSafeAutonomyCBF.EventDriven.HighExtrema
 public import ILeanSafeAutonomyCBF.EventDriven.HighProgram
 public import ILeanSafeAutonomyCBF.EventDriven.HighSafety
 public import ILeanSafeAutonomyCBF.EventDriven.HighSequence
+public import ILeanSafeAutonomyCBF.EventDriven.JointControl
 public import ILeanSafeAutonomyCBF.EventDriven.LowSequence
+public import ILeanSafeAutonomyCBF.EventDriven.Network
 public import ILeanSafeAutonomyCBF.EventDriven.Program
 public import ILeanSafeAutonomyCBF.EventDriven.Safety
 public import ILeanSafeAutonomyCBF.EventDriven.SecondOrder

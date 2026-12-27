@@ -1,6 +1,6 @@
 # CBF 理论库的使用方式与最终定位
 
-**[快速安装 v0.6.0](#public-dependency)** · [锁定标签和示例](#chapter6-snapshot) · [下游构建与重放](#downstream-examples) · [第 7.1 节](#model-matching) · [第 7.2.1 节基础部分](#event-hold) · [定理 7.1 单段版](#robust-hold) · [定理 7.2 单段版](#high-hold) · [多段安全](#multi-hold)
+**[快速安装 v0.6.0](#public-dependency)** · [锁定标签和示例](#chapter6-snapshot) · [下游构建与重放](#downstream-examples) · [第 7.1 节](#model-matching) · [第 7.2.1 节基础部分](#event-hold) · [定理 7.1 单段版](#robust-hold) · [定理 7.2 单段版](#high-hold) · [多段安全](#multi-hold) · [多智能体](#multi-agent)
 
 **[v0.5.0 正式版](Release.md#v0-5-0)**　[第 5.1 节 · 从学习参数到执行验证](#learning) · [采样评分与罚权](#score-evidence) · [实验记录与计数](#experiment-evidence) · [公式与适用条件](Chapter5Coverage.md) · [状态标签与定理 5.1](#certified-region) · [反例 82–87](Assumptions.md#fit-82) · [反例 88–91](Assumptions.md#initial-88) · [式 (5.22) 与图 5.5](#augmented) · [反例 92–96](Assumptions.md#augmented-92) · [第 5.2.6 节 · 多步可行性与目标触达](#composite) · [反例 97–101](Assumptions.md#horizon-97) · [回放选择与反例 102](#replay-choice) · [单步判定与反例 103](#regular-depth) · [停止指标与反例 104](#stopping-rate) · [增广保持与反例 105](#augmented-hold) · [首次激活评分与反例 106](#score-derivative) · [算法 1 与反例 107](#search-priority) · [幂增益与反例 108](#power-regularity) · [全局解、二阶重启与反例 109](#global-restarts) · [连续分类与反例 110](#continuous-labels) · [多行物理计划与反例 111](#joint-restarts) · [两轮反馈与反例 112](#feedback-rounds) · [平移复用与反例 113](#translated-replay) · [共同输入与反例 114](#opposed-rows) · [制动损失与反例 115](#braking-loss)。复现第 5 章发布时的结果，请固定[正式标签 `v0.5.0`](#public-dependency)。需要复现审查过程时可选用[复审快照](#chapter5-snapshot)。
 
@@ -12,7 +12,7 @@
 
 ## 目前可以使用哪些成果
 
-**[第 7 章开发版](Chapter7Coverage.md)**　[模型匹配](#model-matching)见 [MDL-001 至 MDL-011](TheoremIndex.md#model-matching)，[触发与重置](#event-hold)见 [EVT-001 至 EVT-027](TheoremIndex.md#event-driven)，[单段安全与鲁棒约束](#robust-hold)见 [EVT-028 至 EVT-059](TheoremIndex.md#robust-hold)。[高阶事件约束](#high-hold)见 [EVT-060 至 EVT-099](TheoremIndex.md#high-hold)。[单智能体多段安全与时间覆盖](#multi-hold)见 [EVT-100 至 EVT-133](TheoremIndex.md#multi-hold)。本地开发版共 226 个专题模块、1300 条公开定理与引理、149 个编号反例和 68 个下游模块。
+**[第 7 章开发版](Chapter7Coverage.md)**　[模型匹配](#model-matching)见 [MDL-001 至 MDL-011](TheoremIndex.md#model-matching)，[触发与重置](#event-hold)见 [EVT-001 至 EVT-027](TheoremIndex.md#event-driven)，[单段安全与鲁棒约束](#robust-hold)见 [EVT-028 至 EVT-059](TheoremIndex.md#robust-hold)。[高阶事件约束](#high-hold)见 [EVT-060 至 EVT-099](TheoremIndex.md#high-hold)。[单智能体多段安全与时间覆盖](#multi-hold)见 [EVT-100 至 EVT-133](TheoremIndex.md#multi-hold)。[多智能体扩展](#multi-agent)见 [EVT-134 至 EVT-168](TheoremIndex.md#multi-agent)。本地开发版共 233 个专题模块、1335 条公开定理与引理、150 个编号反例和 69 个下游模块。
 
 **[v0.6.0 正式版](Release.md#v0-6-0)**　[第 6 章](Chapter6Coverage.md)收录定义 6.1 与定理 6.1 的条件版、[定理 6.2 的条件版](#pacbf-strict)、[定理 6.3 的条件版](#pacbf-qp)及[第 6.2.3 节 ACC 案例](#pacbf-acc)。第 6.3 节已完成 [RACBF 定义 6.2 与定理 6.4 的条件版](#racbf)、[第 6.3.1 节的 RACBF 优化](#racbf-qp)、[第 6.3.2 节的比较](#adaptive-comparison)和[第 6.3.3 节的巡航控制](#racbf-acc)。该版共 198 个专题模块、1156 条公开定理与引理、144 个编号反例及 60 个独立下游模块。参见[标签引用与复审快照](#chapter6-snapshot)、[两种投影的比较](#ada-004-call)、[后继重求解](#racbf-exit)、[全域冻结门槛](#racbf-threshold)、[零斜率边界](#adaptive-boundary)、[实际执行](#execution)、[最优反馈正则性](#racbf-feedback)、[冻结最优解](#pacbf-attainment)、[辅助跟踪](#tracking-convergence)、[目标切换](#pacbf-retarget)、[全时安全解](#adaptive-existence)、 [PACBF 物理安全投影](#pacbf-process)、[PACBF 保持裕量](#pacbf-hold)与 [RACBF 共同辅助输入](#racbf-hold)。
 
@@ -3579,6 +3579,30 @@ lake -d integration/Downstream --keep-toolchain --no-cache env leanchecker --ver
 lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.EventSequence IntegralDemo.HighSequence
 lake -d integration/Downstream --keep-toolchain --no-cache env leanchecker --verbose IntegralDemo.EventSequence
 lake -d integration/Downstream --keep-toolchain --no-cache env leanchecker --verbose IntegralDemo.HighSequence
+```
+
+<a id="multi-agent"></a>
+
+#### 第 7.2.3 节 · 验证一条共同控制指令
+
+本地开发版可通过 `import ILeanSafeAutonomyCBF` 使用下列 `SafeAutonomyCBF.EventDriven` 接口。正式标签 `v0.6.0` 不含第 7 章。完整调用集中在[多智能体下游模块](../integration/Downstream/IntegralDemo/MultiAgent.lean)，其高阶部分复用同一客户端的[双积分器示例](../integration/Downstream/IntegralDemo/HighSequence.lean)。
+
+| 已有证据或需要检查的问题 | 推荐接口 |
+| --- | --- |
+| 各方模型、误差和速差盒 | 用 `AgentBox` 构造 `pairCell` 和 `jointPoints`。先用 [`jointPoints_nonempty_iff`](TheoremIndex.md#evt-141) 核实自车样本能否共用。 |
+| 不同邻居给出不同的输入条件 | 先建 `pairInputs`。向量输入用 [`joint_rows_lift_iff`](TheoremIndex.md#evt-146)，标量区间用 [`scalar_rows_feasible_iff`](TheoremIndex.md#evt-149)。 |
+| 需要从多个监测器选时间 | `seven` 合并全部事件。[`seven_next`](TheoremIndex.md#evt-158) 要求被监测列非零起步、各方严格在盒内且监测连续。零起步风险见[反例 150](Assumptions.md#sign-150)。 |
+| 已知所有对的实际指令及共同首触 | 提供 `LowPiece` 或 `HighPiece`，用 [`multi_low_hold`](TheoremIndex.md#evt-163) 或 [`multi_high_hold`](TheoremIndex.md#evt-164)。未先触发的邻居不必另找一个虚拟触界。 |
+| 需要覆盖一个给定时间集 | 将 `τ.Covers I` 和逐段证书交给 [`multi_low`](TheoremIndex.md#evt-165) 或 [`multi_high`](TheoremIndex.md#evt-166)。高阶分支须为每对核实初始低层和切换衔接。 |
+| 一阶系统，同一自车状态并已知各段变化上界 | [`seven_low`](TheoremIndex.md#evt-168) 同时返回时间覆盖和共同安全，两项分别从结果的 `.1` 和 `.2` 读取。 |
+
+**一阶示例。** [两对实际状态](../integration/Downstream/IntegralDemo/MultiAgent.lean#L43)分别为 $(t,-3-t)$ 和 $(t,-2)$，安全函数为 $x-y-1$。先验证[联合域非空](../integration/Downstream/IntegralDemo/MultiAgent.lean#L66)与[共同指令 1](../integration/Downstream/IntegralDemo/MultiAgent.lean#L108)。移动邻居的位移每 1 秒触界，静止邻居与自车这一对若继续保持则在 2 秒后触界，因此每次都[提前结束](../integration/Downstream/IntegralDemo/MultiAgent.lean#L187)。实际输入列恒为 1。将[共用自车监测](../integration/Downstream/IntegralDemo/MultiAgent.lean#L266)、[七类事件的首个时刻](../integration/Downstream/IntegralDemo/MultiAgent.lean#L286)和 $\eta=1/2,L=1$ 送入[全时定理](../integration/Downstream/IntegralDemo/MultiAgent.lean#L300)，也可将[覆盖证明](../integration/Downstream/IntegralDemo/MultiAgent.lean#L245)单独交给[一阶多段定理](../integration/Downstream/IntegralDemo/MultiAgent.lean#L312)。
+
+**二阶示例。** 自车沿 $x=t$ 运动，两名邻居静止在 $-1,-2$。取[相对安全余量和速度](../integration/Downstream/IntegralDemo/MultiAgent.lean#L340)为状态，两条轨迹为 $(t,1)$ 与 $(t+1,1)$，共同加速度为 0。两对每隔 $1/2$ 秒[同时触界](../integration/Downstream/IntegralDemo/MultiAgent.lean#L408)。先用 $\eta=1/4,L=1$ 给出[共同时间覆盖](../integration/Downstream/IntegralDemo/MultiAgent.lean#L449)，再验证[物理低层衔接](../integration/Downstream/IntegralDemo/MultiAgent.lean#L470)并调用[高阶多段定理](../integration/Downstream/IntegralDemo/MultiAgent.lean#L480)。两个示例都证明所有 $t\ge0$ 的两条间距约束，均未要求所选指令是某个目标函数的最优解。
+
+```powershell
+lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.MultiAgent
+lake -d integration/Downstream --keep-toolchain --no-cache env leanchecker --verbose IntegralDemo.MultiAgent
 ```
 
 <a id="downstream-examples"></a>

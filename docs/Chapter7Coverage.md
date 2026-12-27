@@ -1,8 +1,8 @@
 # 第 7 章逐式核查 · 未知动力学与事件触发控制
 
-[路线 11](BookMap.md#step-11) · [多段安全](#multi-hold) · [反例 149](Assumptions.md#event-zeno-149) · [本批复验](#verify-multi) · [第 7.2.2 节](#high-hold) · [反例 148](Assumptions.md#mixed-evaluation-148) · [定理 7.2](#safety722) · [高阶单段复验](#verify722) · [一阶单段安全](#safety721) · [反例 147](Assumptions.md#robust-trigger-147) · [备注 7.1](#row721) · [事件优化](#program721) · [一阶复验](#verify-robust721) · [第 7.2.1 节](#event721) · [反例 146](Assumptions.md#vector-trigger-146) · [重置](#reset721) · [基础复验](#verify721) · [相对阶接口](Architecture.md#model-matching) · [反例 145](Assumptions.md#coordinate-145) · [独立下游](LibraryUsage.md#model-matching) · [复验方法](#verification) · [维护规则](#update)
+[路线 11](BookMap.md#step-11) · [第 7.2.3 节](#multi-agent) · [反例 150](Assumptions.md#sign-150) · [共同输入](#joint723) · [安全推广](#safety723) · [本批复验](#verify723) · [多段安全](#multi-hold) · [反例 149](Assumptions.md#event-zeno-149) · [单智能体多段复验](#verify-multi) · [第 7.2.2 节](#high-hold) · [反例 148](Assumptions.md#mixed-evaluation-148) · [定理 7.2](#safety722) · [高阶单段复验](#verify722) · [一阶单段安全](#safety721) · [反例 147](Assumptions.md#robust-trigger-147) · [备注 7.1](#row721) · [事件优化](#program721) · [一阶复验](#verify-robust721) · [第 7.2.1 节](#event721) · [反例 146](Assumptions.md#vector-trigger-146) · [重置](#reset721) · [基础复验](#verify721) · [相对阶接口](Architecture.md#model-matching) · [反例 145](Assumptions.md#coordinate-145) · [独立下游](LibraryUsage.md#model-matching) · [复验方法](#verification) · [维护规则](#update)
 
-**当前范围**　以 [v0.6.0](Release.md#v0-6-0) 为稳定基线，本批从 [`81f3fd5`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/81f3fd534599edfd83ec961361b69d9f3303346d) 开始。第 7 章已完成 5 / 6 项，累计 144 条主库结论。本批新增 [34 条](TheoremIndex.md#multi-hold)，将[定理 7.1](#sequence71)和[定理 7.2](#sequence72)推广到单智能体多保持区间，区分已覆盖时间集上的安全性、无穷事件的时间覆盖和永久保持。未进入第 7.2.3 节。
+**当前范围**　以 [v0.6.0](Release.md#v0-6-0) 为稳定基线，本批从 [`9110843`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/9110843de01a96118153f5dcc092fa95f9442686) 开始。第 7 章已完成 6 / 7 项，累计 179 条主库结论。本批新增 [35 条](TheoremIndex.md#multi-agent)，包括[七类事件](#seven723)、[联合可行性判据](#joint723)与[一阶、高阶多智能体安全推广](#safety723)。第 7.3 节尚未开展。
 
 ## 第 7.1 节 · 真实系统与仿射模型
 
@@ -606,7 +606,7 @@ $$
 - [EVT-132](TheoremIndex.md#evt-132) 对任意已覆盖的时间集证明物理输出非负。若半轴被覆盖，[EVT-131](TheoremIndex.md#evt-131) 对活动段进一步证明每个 $0\le i\le m$ 的物理层都非负。切换时旧段有自己的闭段结论，活动段的残差使用新指令，无需在切换点求双侧导数。
 - 若从起点即永久保持，用 [EVT-128](TheoremIndex.md#evt-128)。若有限次事件后永久保持，用 [EVT-133](TheoremIndex.md#evt-133) 在最后事件另证从旧段到半轴末段的低层衔接，再得到整个半轴输出安全。
 
-**结论的量词。** 这些结果对每条满足证书的给定执行成立。未从单次 QP 可行推出后继指令一定存在，未证明任意重置律都满足裕量、全时解存在或无条件排除 Zeno。反例 149 也没有验证原书指定的累积补偿和最优选择。下一项多智能体扩展尚未开展。
+**结论的量词。** 这些结果对每条满足证书的给定执行成立。未从单次 QP 可行推出后继指令一定存在，未证明任意重置律都满足裕量、全时解存在或无条件排除 Zeno。反例 149 也没有验证原书指定的累积补偿和最优选择。多智能体推广另见[第 7.2.3 节](#multi-agent)。
 
 <a id="verify-multi"></a>
 
@@ -618,6 +618,150 @@ lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.Ev
 ```
 
 [独立下游](LibraryUsage.md#multi-hold)包含一阶持续触发、三次触发后保持、二阶周期触发和静止永久保持四种执行。
+
+<a id="multi-agent"></a>
+
+## 第 7.2.3 节 · 多智能体系统中的事件触发控制
+
+书页 105–106，PDF 第 121–122 页。原书给出式 (7.32) 和七类事件，并提出可建立与定理 7.1 或 7.2 类似的结果。以下安全结论按**项目推广定理**登记。采用一个受控智能体、一族邻居和一个公共更新时钟。每次事件后同步重新选取共同指令与各对证书。邻居可以有各自的动态，所有成对模型都必须与同一次真实执行相容。
+
+| 原书内容 | 本批核查 | 关键限制 |
+| --- | --- | --- |
+| 式 (7.32) | [成对域与联合域](#domain723) | 同一自车样本必须适配所有邻居。 |
+| Event 1–6 | [分量触界和首个全局时刻](#race723) | 某对先触发，其他对只需保持到提前截断的终点。 |
+| Event 7 | [符号语义](#sign723)与[反例 150](Assumptions.md#sign-150) | 初值为零时，三值符号变化集合可能无最小元。 |
+| 共同决策 | [鲁棒硬约束](#joint723) | 逐对能选输入无法保证存在共同输入。 |
+| 参考定理 7.1、7.2 的推广 | [一阶与高阶安全](#safety723)和[全局时间覆盖](#seven723) | 需要实际执行、正确的成对递推和每次更新后的新证书。 |
+
+<a id="sign723"></a>
+
+### 第七类事件的三种读法
+
+在保持段起点 $a$，对于邻居 $i$ 与控制通道 $j$，监测
+
+$$
+c_{ij}(t)=D_x b_i(x(t),y_i(t))\,g_j(\bar x(t)).
+$$
+
+这里 $x,y_i$ 表示双方真实状态，$\bar x$ 表示自车模型状态。比较对象为**系数的符号**。原书另提到式 (7.6) 中输入项的符号，固定指令在保持段内部不变，切换处按新指令重验输入界。
+
+| 约定 | 触发条件 | 结果 |
+| --- | --- | --- |
+| 三值符号变化 | $\operatorname{sgn} c(t)\ne\operatorname{sgn} c(a)$ | 包括零与非零之间的变化，见[反例 150](Assumptions.md#sign-150)。 |
+| 严格异号 | $c(a)c(t)<0$ | 连续时无法给出首个严格异号的正延迟时刻。 |
+| 首次触零 | $c(t)=0$ | 连续且非零起步时，与三值符号的首次变化等价。 |
+
+若 $c(a)\ne0$，到达零点即改变符号 [EVT-134](TheoremIndex.md#evt-134)，连续系数一旦变号必在此之前或当时触零 [EVT-135](TheoremIndex.md#evt-135)。因此两个首次判据等价 [EVT-136](TheoremIndex.md#evt-136)，给定一条连续未来迹即可得到唯一首次变化或全程同号的二分 [EVT-137](TheoremIndex.md#evt-137)。严格异号是开条件 [EVT-138](TheoremIndex.md#evt-138)，发生时已有更早的正延迟异号时刻。若初始绝对值至少为 $\eta>0$ 且变化受 $L>0$ 控制，首次触零需要至少 $\eta/L$ 时间 [EVT-139](TheoremIndex.md#evt-139)。
+
+**重启时的处理。** 刚刚触零的列可能在下一段仍从零出发。再次使用非零起步定理之前应检查新模型、新方向和新监测列。若全搜索域两端约束已对两种符号给出证明，可将不需要符号保持的列从事件族中移除，仍保留对应安全约束。未证明任意零起步都可立即重启。
+
+<a id="domain723"></a>
+
+### 式 (7.32) 的六块变量与量词
+
+每个智能体保留一组三元组 $p=(\bar x,e_x,\dot e_x)$ 或 $q_i=(\bar y_i,e_i,\dot e_i)$，由模型状态盒、误差盒和速差盒决定各自的样本集 $A,B_i$。定义
+
+$$
+S_i=\{(p,q_i)\in A\times B_i :
+  b_i(\bar x+e_x,\bar y_i+e_i)\ge0\},\qquad
+S=\{(p,(q_i)_i):p\in A,\ \forall i,\ (p,q_i)\in S_i\}.
+$$
+
+当每个状态都有 $n$ 个实坐标时，式 (7.32) 的 $6n$ 个坐标对应一对智能体。若有 $r$ 个邻居并显式保留各自的数据，合并后有 $3n(1+r)$ 个坐标，自车只出现一次。[EVT-140](TheoremIndex.md#evt-140) 把一对的六块重排成三个成对变量，等价地复用一阶 `Cell.points`。高阶监测另须纳入从二阶到指定阶的误差导数和相应安全层。
+
+[EVT-141](TheoremIndex.md#evt-141) 给出 $S\ne\varnothing$ 的精确条件 $\exists p\in A,\ \forall i,\ \exists q_i,\ (p,q_i)\in S_i$。先逐对选自车点再合并可能失败。[两侧位置要求](../Tests/PairControl.lean#L164)分别允许 $x\ge1$ 与 $x\le-1$，却没有公共自车位置。若中心安全且零误差、零速差样本合法，[EVT-142](TheoremIndex.md#evt-142) 直接给出联合域见证。这个构造没有断言实际测得的速差为零。
+
+完整有限坐标及闭状态域保证三元组域紧 [EVT-143](TheoremIndex.md#evt-143)。配合屏障连续性，成对搜索域 [EVT-144](TheoremIndex.md#evt-144) 和联合域 [EVT-145](TheoremIndex.md#evt-145) 也紧。极值存在仍需核查非空性和目标连续性。
+
+<a id="joint723"></a>
+
+### 所有邻居共用一个输入
+
+令第 $i$ 行的非输入部分下界为 $j_i$，输入系数区间为 $[\ell_{ik},h_{ik}]$。同一条控制向量 $u\in D$ 需满足
+
+$$
+\forall i,\qquad j_i+\sum_k \min(\ell_{ik}u_k,h_{ik}u_k)\ge0.
+$$
+
+假设每个端点对满足 $\ell_{ik}\le h_{ik}$。[EVT-146](TheoremIndex.md#evt-146) 将上述鲁棒行化为联合线性约束。允许输入集 $D$ 可以是任意集合，仍需单独检验 $u\in D$。可对每行每列分别选择 $r_{ik}\le\ell_{ik}u_k$、$r_{ik}\le h_{ik}u_k$，并要求 $j_i+\sum_k r_{ik}\ge0$。只有辅助变量可以逐行选择。[EVT-147](TheoremIndex.md#evt-147) 在联合样本与有效成对界下推出同一指令满足每条模型不等式。这是给定点的结论，不能以整段未来已经安全作为证明前提。
+
+对有界标量输入 $u\in[a,z]$，把 $a$ 放入下界集合、$z$ 放入上界集合。对每行的两个端点 $c$ 分别处理。若 $c>0$，把 $-j_i/c$ 放入下界集合。若 $c<0$，把它放入上界集合。若 $c=0$，检查 $j_i\ge0$。[EVT-148](TheoremIndex.md#evt-148) 给出固定输入的等价判据。[EVT-149](TheoremIndex.md#evt-149) 证明**存在共同输入当且仅当所有零端点通过常数检查，且每个下界都不超过每个上界**。充分性取下界集合的上确界。这个判据包括空邻居族、零系数及区间跨零的情形。
+
+**双邻居检验。** 自车位于 0，邻居分别位于 $-1,1$。令 $d_i=\pm1$，$b_i=d_i(x-y_i)-1$，邻居模型速度为 $d_i v$，双方速差半径均为 $1/8$。由[成对下界](../Tests/PairControl.lean#L66)与[共同输入判据](../Tests/PairControl.lean#L84)得到
+
+$$
+u\in[-1,1],\qquad v+\tfrac14\le u\le -(v+\tfrac14).
+$$
+
+[联合可行的精确门槛](../Tests/PairControl.lean#L92)为 $v\le-1/4$，限于该例的鲁棒行。取 $v=1/2$ 时，[两行分别可行](../Tests/PairControl.lean#L101)，同时满足却需要 $u\ge3/4$ 与 $u\le-3/4$。取 $v=-1/2$ 时，[共同输入区间](../Tests/PairControl.lean#L112)为 $[-1/4,1/4]$，其中 [0 同时满足两条模型行](../Tests/PairControl.lean#L123)。未由此推断后续所有决策均可行。
+
+<a id="race723"></a>
+
+### 提前截断与同时触发
+
+`race P Q` 定义为 $(\exists i,\ P_i(t))\lor Q(t)$，其中局部事件为 $P_i$，附加事件为 $Q$。令 $b$ 是从 $a$ 起的全局首次时刻。对每个局部事件，恰有两种情况 [EVT-150](TheoremIndex.md#evt-150)。
+
+1. 在 $b$ 首次触发。按原来的首次触界定理处理，右端点使用旧指令。
+2. 在 $(a,b]$ 内始终没有发生。此时由新的全局决策截断原来的保持段，不能假设局部量在 $b$ 取等。
+
+[EVT-151](TheoremIndex.md#evt-151) 保证至少一种原因在 $b$ 首次发生，允许并发。若每个局部原因各有首个正时刻或以后不发生，可在有限族中只对有事件者取最小值 [EVT-152](TheoremIndex.md#evt-152)，并与附加事件合并 [EVT-153](TheoremIndex.md#evt-153)。空族不产生虚拟事件。只要所有可能先发生的原因都给出时长下界，且这些逐段下界的部分和趋正无穷，就能得到半轴覆盖 [EVT-154](TheoremIndex.md#evt-154)。
+
+<a id="seven723"></a>
+
+### 七类事件与公共时间覆盖
+
+| 事件 | 本项目判断的触发量 |
+| --- | --- |
+| 1、2、3 | 自车的状态误差、速差、模型相对本段起点的位移。 |
+| 4、5、6 | 任一邻居的状态误差、速差、模型相对本段起点的位移。 |
+| 7 | 任一被监测的输入系数相对于本段起点的三值符号发生变化。 |
+
+前六类对每个坐标分别判断是否接触相应盒面。依照式 (7.32) 中的模型状态盒解释事件 3 和 6，真实状态由模型状态与误差重建。按连续时间精确首触解释原文中“即将违反”的描述，不含传感器采样延迟。
+
+[EVT-155](TheoremIndex.md#evt-155) 拆解成对坐标监测。[EVT-156](TheoremIndex.md#evt-156) 在至少有一个邻居时把七类事件写成成对监测并集加符号事件。若没有邻居，`seven` 仍保留[自车监测](../Tests/GlobalEvent.lean#L78)。连续的有限列族非零起步时，第七类事件满足首次存在或永不发生的二分 [EVT-157](TheoremIndex.md#evt-157)。在同样的列连续和非零起步条件下，若各方的盒监测量连续、严格在盒内起步，且邻居和坐标均有限，则全局事件也满足该二分 [EVT-158](TheoremIndex.md#evt-158)。这些结论要求给定未来迹。
+
+对第 $n$ 段，设盒内裕量与每个被监测列的初始绝对值都至少为 $\eta_n>0$。要求每一监测量 $f$ 满足 $|f(t)-f(t_n)|\le L_n(t-t_n)$，$L_n>0$，且列连续。符号事件单独触发时，[EVT-159](TheoremIndex.md#evt-159) 给出驻留下界。合并其他原因得到 [EVT-160](TheoremIndex.md#evt-160)。于是对于无限多个有限保持段，
+
+$$
+t_{n+1}-t_n\ge\frac{\eta_n}{L_n},\qquad
+\sum_{n=0}^{N-1}\frac{\eta_n}{L_n}\longrightarrow+\infty
+\ \Longrightarrow\ t_N\longrightarrow+\infty.
+$$
+
+[EVT-161](TheoremIndex.md#evt-161) 证明七类事件的半轴覆盖。若各对具有不同高阶相对阶 $m_i$，必须把相应误差监测扩充至 $m_i$ 阶，并对所用附加列提供同样的证据 [EVT-162](TheoremIndex.md#evt-162)。[一阶](../Tests/GlobalEvent.lean#L64)与[高阶](../Tests/GlobalEvent.lean#L71)监测测试让所有盒面保持沉默，只有列触零产生周期更新。此处验证的是触发逻辑，未将任意逐段重设的标量列解释为真实动力学。
+
+<a id="safety723"></a>
+
+### 多智能体安全推广定理
+
+**给定执行。** 每对使用同一物理系统在本对上的轨迹表示。对于每个保持段，所有成对证书实现同一物理指令 $u_n$，并满足各自的单段条件。将全局事件作为该段终点。允许不同模型、成对安全函数和增益，更新后必须重新检查。结论涵盖受控智能体与每个纳入约束的邻居，不自动涵盖邻居之间的碰撞约束。
+
+- [EVT-163](TheoremIndex.md#evt-163) 证明一阶共同闭段上每个真实安全输出及同一指令下的 CBF 残差均非负。对先触发者用 `LowPiece.contact`，对未触发者用 `Bound.no_hit`。
+- [EVT-164](TheoremIndex.md#evt-164) 证明高阶共同闭段上每对共用指令的执行和第 0 至 $m_i$ 层物理不等式。要求各 $m_i>1$、每对有高阶递推一致性及严格性证据、首端所有低层非负。对未触发者用 `HighMonitor.inside_of_no_hit` 与 `HighPiece.on_closed` 保留截断终点。
+- [EVT-165](TheoremIndex.md#evt-165) 与 [EVT-166](TheoremIndex.md#evt-166) 在共同时间表上逐段归纳。前者传递输出非负，后者逐对借助 [`LayerLink`](../ILeanSafeAutonomyCBF/EventDriven/Restart.lean#L24) 传递 $0\le k<m_i$ 的低层。末级残差可以随指令改变。对于任意被覆盖的时域 $I$，得到 $\forall t\in I,\ \forall i,\ b_i(x(t),y_i(t))\ge0$。
+
+**同一自车的七类触发。** 通用定理允许每对使用成对状态或等价的相对状态表示。直接使用成对物理状态时，`LowPiece.egoColumn` 在真实点把屏障微分作用于自车输入方向和零邻居方向。若模型该列在邻居分量为零，[EVT-167](TheoremIndex.md#evt-167) 将此值与鲁棒行的完整成对输入列识别。只有独立驱动邻居等满足这一要求的模型才能直接使用该识别。
+
+[EVT-168](TheoremIndex.md#evt-168) 显式使用同一条自车轨迹 $x$、逐邻居轨迹 $y_i$、可拆成公共自车监测与逐邻居监测的证书和真实偏导列。给定非空邻居族、共同指令、首段各对安全、每段首次七类事件和上述裕量与发散条件，同时得到
+
+$$
+[t_0,+\infty)\subseteq\bigcup_n[t_n,t_{n+1}],
+\qquad \forall t\ge t_0,\ \forall i,\ b_i(x(t),y_i(t))\ge0 .
+$$
+
+**边界。** 所有多段结论均要求给定可执行的共同解和相应的时间条件。没有从一次可行推出递归可行、每次重置后均有正裕量、指定 QP 的最优性或无条件排除 Zeno。若全局永久无事件，应另证余下半轴的所有成对保持解及无触界，再逐对用[永久保持接口](#multi-hold)。本批未处理异步局部重置、测量误差和时延。第 7.3 节仅补入路线待办。
+
+<a id="verify723"></a>
+
+### 复验多智能体推广
+
+```powershell
+lake --no-cache build Tests.Counterexamples.SignEvent Tests.PairControl Tests.GlobalEvent
+lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.MultiAgent
+lake -d integration/Downstream --keep-toolchain --no-cache env leanchecker --verbose IntegralDemo.MultiAgent
+```
+
+[独立下游算例](LibraryUsage.md#multi-agent)给出了两邻居提前截断和高阶同时触发两种调用。
 
 <a id="update"></a>
 
