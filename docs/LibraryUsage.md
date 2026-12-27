@@ -1,6 +1,6 @@
 # CBF 理论库的使用方式与最终定位
 
-**[快速安装 v0.6.0](#public-dependency)** · [锁定标签和示例](#chapter6-snapshot) · [下游构建与重放](#downstream-examples) · [第 7.1 节](#model-matching) · [第 7.2.1 节基础部分](#event-hold)
+**[快速安装 v0.6.0](#public-dependency)** · [锁定标签和示例](#chapter6-snapshot) · [下游构建与重放](#downstream-examples) · [第 7.1 节](#model-matching) · [第 7.2.1 节基础部分](#event-hold) · [定理 7.1 单段版](#robust-hold)
 
 **[v0.5.0 正式版](Release.md#v0-5-0)**　[第 5.1 节 · 从学习参数到执行验证](#learning) · [采样评分与罚权](#score-evidence) · [实验记录与计数](#experiment-evidence) · [公式与适用条件](Chapter5Coverage.md) · [状态标签与定理 5.1](#certified-region) · [反例 82–87](Assumptions.md#fit-82) · [反例 88–91](Assumptions.md#initial-88) · [式 (5.22) 与图 5.5](#augmented) · [反例 92–96](Assumptions.md#augmented-92) · [第 5.2.6 节 · 多步可行性与目标触达](#composite) · [反例 97–101](Assumptions.md#horizon-97) · [回放选择与反例 102](#replay-choice) · [单步判定与反例 103](#regular-depth) · [停止指标与反例 104](#stopping-rate) · [增广保持与反例 105](#augmented-hold) · [首次激活评分与反例 106](#score-derivative) · [算法 1 与反例 107](#search-priority) · [幂增益与反例 108](#power-regularity) · [全局解、二阶重启与反例 109](#global-restarts) · [连续分类与反例 110](#continuous-labels) · [多行物理计划与反例 111](#joint-restarts) · [两轮反馈与反例 112](#feedback-rounds) · [平移复用与反例 113](#translated-replay) · [共同输入与反例 114](#opposed-rows) · [制动损失与反例 115](#braking-loss)。复现第 5 章发布时的结果，请固定[正式标签 `v0.5.0`](#public-dependency)。需要复现审查过程时可选用[复审快照](#chapter5-snapshot)。
 
@@ -12,7 +12,7 @@
 
 ## 目前可以使用哪些成果
 
-**[第 7 章开发版](Chapter7Coverage.md)**　[模型匹配](#model-matching)见 [MDL-001 至 MDL-011](TheoremIndex.md#model-matching)，[单个事件区间](#event-hold)见 [EVT-001 至 EVT-027](TheoremIndex.md#event-driven)。本地开发版共 204 个专题模块、1194 条公开定理与引理、146 个编号反例和 62 个下游模块。
+**[第 7 章开发版](Chapter7Coverage.md)**　[模型匹配](#model-matching)见 [MDL-001 至 MDL-011](TheoremIndex.md#model-matching)，[触发与重置](#event-hold)见 [EVT-001 至 EVT-027](TheoremIndex.md#event-driven)，[单段安全与鲁棒约束](#robust-hold)见 [EVT-028 至 EVT-059](TheoremIndex.md#robust-hold)。本地开发版共 211 个专题模块、1226 条公开定理与引理、147 个编号反例和 63 个下游模块。
 
 **[v0.6.0 正式版](Release.md#v0-6-0)**　[第 6 章](Chapter6Coverage.md)收录定义 6.1 与定理 6.1 的条件版、[定理 6.2 的条件版](#pacbf-strict)、[定理 6.3 的条件版](#pacbf-qp)及[第 6.2.3 节 ACC 案例](#pacbf-acc)。第 6.3 节已完成 [RACBF 定义 6.2 与定理 6.4 的条件版](#racbf)、[第 6.3.1 节的 RACBF 优化](#racbf-qp)、[第 6.3.2 节的比较](#adaptive-comparison)和[第 6.3.3 节的巡航控制](#racbf-acc)。该版共 198 个专题模块、1156 条公开定理与引理、144 个编号反例及 60 个独立下游模块。参见[标签引用与复审快照](#chapter6-snapshot)、[两种投影的比较](#ada-004-call)、[后继重求解](#racbf-exit)、[全域冻结门槛](#racbf-threshold)、[零斜率边界](#adaptive-boundary)、[实际执行](#execution)、[最优反馈正则性](#racbf-feedback)、[冻结最优解](#pacbf-attainment)、[辅助跟踪](#tracking-convergence)、[目标切换](#pacbf-retarget)、[全时安全解](#adaptive-existence)、 [PACBF 物理安全投影](#pacbf-process)、[PACBF 保持裕量](#pacbf-hold)与 [RACBF 共同辅助输入](#racbf-hold)。
 
@@ -3503,6 +3503,31 @@ example {ι : Type*} [Finite ι] {M : Monitor ι} {a T : ℝ}
 ```
 
 **两条实际分支**　[下游模型](../integration/Downstream/IntegralDemo/EventHold.lean#L19)从同一次重置出发。选 $u=1$ 时，先证明[首次触界时刻](../integration/Downstream/IntegralDemo/EventHold.lean#L74)，再调用 [`bounds_after_reset`](TheoremIndex.md#evt-027) 核实[实际误差导数界](../integration/Downstream/IntegralDemo/EventHold.lean#L92)。选 $u=0$ 时，调用 [`first_or_forever`](TheoremIndex.md#evt-015) 处理[永久无触界](../integration/Downstream/IntegralDemo/EventHold.lean#L105)。如果解仅给到某个有限终点，则用 [`inside_of_no_hit`](TheoremIndex.md#evt-013)，不能推断终点之后的行为。
+
+<a id="robust-hold"></a>
+
+## 第 7.2.1 节 · 如何调用单段安全定理
+
+使用含本批修改的本地开发版。仅需 `import ILeanSafeAutonomyCBF`。在命名空间 `SafeAutonomyCBF.EventDriven` 下，按已经掌握的证据选择接口。
+
+| 手头的证据 | 调用入口 |
+| --- | --- |
+| 精确分项极值、非负鲁棒行和任一分量首次触界 | [`theorem71_on_hold`](TheoremIndex.md#evt-051) |
+| 只掌握有效的保守下界，或使用备注 7.1 的联合极值 | [`Bound.on_hold`](TheoremIndex.md#evt-050)，输入整段闭界和半开段严格速差界。精确证书可用 [`Exact.separate`](TheoremIndex.md#evt-039) 或 [`Exact.joint`](TheoremIndex.md#evt-040) 转换。 |
+| 已知有限时域内没有触界 | [`Bound.no_hit`](TheoremIndex.md#evt-052) |
+| 要求模型 CLF 约束沿整段成立 | [`Program.feasibleOn_iff`](TheoremIndex.md#evt-059) 用同一个辅助量，逐时核对变化的模型状态及松弛。 |
+| 求解器输出辅助变量 | [`Program.lifted_feasible_iff`](TheoremIndex.md#evt-055) 消去辅助量，随后以 [`Program.feasible_iff`](TheoremIndex.md#evt-053) 提取非负鲁棒行。 |
+
+[独立下游文件](../integration/Downstream/IntegralDemo/RobustHold.lean)构造 $\dot x=\dot y=u$，取 $u=1$，$x(t)=y(t)=t$。令 $b=\alpha_1=\mathrm{id}$，三组半径均为 1，安全输出在初始时刻为零。该例依次验证[输出匹配](../integration/Downstream/IntegralDemo/RobustHold.lean#L40)、[共同执行](../integration/Downstream/IntegralDemo/RobustHold.lean#L49)、[首次触界](../integration/Downstream/IntegralDemo/RobustHold.lean#L57)与[精确极值](../integration/Downstream/IntegralDemo/RobustHold.lean#L64)。由于速差项最低为 $-1$，而输入项为 1，式 (7.16) 恰取等号。
+
+[实际调用](../integration/Downstream/IntegralDemo/RobustHold.lean#L96)的结果是一个合取。给定 `ht : t ∈ Icc (0 : ℝ) 1`，`(confirmed t ht).1` 得 $0\le t$，`(confirmed t ht).2` 得 $0\le 1+t$。后者验证真实一阶 CBF 表达式。右端点仍使用旧指令，下一次重置需重新确认所有证据。
+
+```powershell
+lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.RobustHold
+lake -d integration/Downstream --keep-toolchain --no-cache env leanchecker --verbose IntegralDemo.RobustHold
+```
+
+若从优化问题出发，要把同一模型、同一极值域、同一时刻和实际执行输入连接起来。点决策最优性本身不能提供首次触界、执行解或重置裕量，见[逐式核查](Chapter7Coverage.md#program721)。
 
 <a id="downstream-examples"></a>
 

@@ -293,11 +293,12 @@
 
 架构阶段 5 · PDF 第 111–124 页 · 复用 7、8，可与 10 并行
 
-**进度 2 / 4**　已验收[模型匹配](Chapter7Coverage.md#matching)与[第 7.2.1 节的触发和重置基础](Chapter7Coverage.md#event721)。第二项只证明单个保持段内的监测界。真实安全性及多段覆盖另行验收。
+**进度 3 / 5**　已验收[模型匹配](Chapter7Coverage.md#matching)、[触发与重置](Chapter7Coverage.md#event721)和[一阶鲁棒行与单段安全](Chapter7Coverage.md#robust721)。原清单将两条安全定理合为一项。为分别显示证明进度，现把定理 7.1 和定理 7.2 拆为两项。
 
 - [x] 假设 7.1 与式 (7.1)。验证[已知坐标表](../ILeanSafeAutonomyCBF/Dynamics/ModelMatching.lean#L26)、[共同输入](../ILeanSafeAutonomyCBF/Dynamics/ModelMatching.lean#L133)、[同阶判据](../ILeanSafeAutonomyCBF/Dynamics/ModelMatching.lean#L62)、[反例 145](Assumptions.md#coordinate-145)、[非仿射正例](../Examples/UnknownPlant.lean#L95)与[独立下游](../integration/Downstream/IntegralDemo/ModelMatching.lean#L125)。
 - [x] 第 7.2.1 节基础部分。核对[误差导数和 CBF 展开](../ILeanSafeAutonomyCBF/EventDriven/Error.lean#L78)、[积分目标](../Tests/EventObjective.lean#L27)及[松弛行](../Tests/EventObjective.lean#L57)。验证[反例 146](Assumptions.md#vector-trigger-146)、[首次触界](../ILeanSafeAutonomyCBF/EventDriven/Trigger.lean#L111)、[无后继](../ILeanSafeAutonomyCBF/EventDriven/Trigger.lean#L177)、[重置充要条件](../ILeanSafeAutonomyCBF/EventDriven/Reset.lean#L81)、[整段误差界](../ILeanSafeAutonomyCBF/EventDriven/Hold.lean#L94)与[独立下游](../integration/Downstream/IntegralDemo/EventHold.lean#L92)。
-- [ ] 先核查第 7.2.1 节式 (7.12)–(7.17) 的极值和输入符号，尝试证明定理 7.1。随后另行研究定理 7.2 的高阶区间安全证书。
+- [x] 第 7.2.1 节式 (7.12)–(7.17) 与定理 7.1 单段条件版。核对[反例 147](Assumptions.md#robust-trigger-147)、[极值存在](Chapter7Coverage.md#extrema721)、[输入符号](Chapter7Coverage.md#sign721)和[事件求解](Chapter7Coverage.md#program721)。以[零点论证](Chapter7Coverage.md#boundary721)证明[单段安全](../ILeanSafeAutonomyCBF/EventDriven/Safety.lean#L77)，验证[备注 7.1](Chapter7Coverage.md#row721)与[独立下游](../integration/Downstream/IntegralDemo/RobustHold.lean#L96)。
+- [ ] 研究第 7.2.2 节高相对阶约束下的区间安全条件，另行核查定理 7.2。
 - [ ] 证明事件序列覆盖目标时间域，处理有限时间聚积和不再触发的情形，再检验多智能体扩展。
 
 ## 第 8–10 章 · 最优控制与应用

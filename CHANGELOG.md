@@ -2,6 +2,13 @@
 
 ## 未发布
 
+### 第 7.2.1 节 · 定理 7.1 的单保持区间版
+
+- 基于 [`fd0194c`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/fd0194c97056bb222e812ad1520c461c8581d1b3) 形式化[式 (7.12)–(7.17)](docs/Chapter7Coverage.md#robust721)，证明极值存在的充分条件、输入符号的线性处理方式和备注 7.1 中两种下界相等的充要条件。
+- [反例 147](docs/Assumptions.md#robust-trigger-147)验证精确鲁棒行与整组触界并用时仍可失安。[单段条件版](docs/TheoremIndex.md#evt-051)以任一分量首次触界为终点，先证零点严格内指，再证闭段安全。另证[无触发的有限段](docs/TheoremIndex.md#evt-052)。
+- 对同一保持段定义[轨迹可行性及积分最优性](docs/Chapter7Coverage.md#program721)，检验事件起点的 CLF 行和沿轨迹的时变松弛。
+- 新增 [EVT-028 至 EVT-059](docs/TheoremIndex.md#robust-hold)、7 个专题模块、8 个测试模块和[独立下游正例](integration/Downstream/IntegralDemo/RobustHold.lean)。[路线 11](docs/BookMap.md#step-11)将两条安全定理拆开验收，进度 3 / 5。版本仍为 `0.6.0`，未进入第 7.2.2 节或定理 7.2。
+
 ### 第 7.2.1 节基础部分 · 首次触界与模型重置
 
 - 新增 [`EventDriven` 四个模块](docs/Architecture.md#event-hold)，覆盖式 (7.2)–(7.6)、(7.9)–(7.11)、(7.18)–(7.20)，另用第 2 章接口[核对 (7.7)–(7.8)](docs/Chapter7Coverage.md#objective721)。

@@ -4,7 +4,9 @@
 
 每条主库公开具名定理或引理都有独立编号。按下表选择要证明的结论，也可用 Ctrl+F 搜索中文、英文、编号或 Lean 名称。条目中的完整声明名链接到源码对应行，复制名称即可在 Lean 中查询。
 
-**[第 7.2.1 节基础部分](Chapter7Coverage.md#event721) · 开发版**　新增 [EVT-001 至 EVT-027](#event-driven)，主库累计 1194 条。查阅[误差与一阶约束](#evt-006)、[首次触界](#evt-011)、[无后继情形](#evt-015)、[漂移修正](#evt-020)和[重置后整段误差界](#evt-027)。
+**[第 7.2.1 节 · 定理 7.1 单段版](Chapter7Coverage.md#safety721) · 开发版**　新增 [EVT-028 至 EVT-059](#robust-hold)，主库累计 1226 条。可直接查阅[单段安全](#evt-051)、[备注 7.1](#evt-042)、[线性提升](#evt-036)和[单点最优的适用范围](#evt-058)。
+
+**[第 7.2.1 节基础部分](Chapter7Coverage.md#event721)**　[EVT-001 至 EVT-027](#event-driven)。查阅[误差与一阶约束](#evt-006)、[首次触界](#evt-011)、[无后继情形](#evt-015)、[漂移修正](#evt-020)和[重置后整段误差界](#evt-027)。
 
 **[第 7.1 节 · 模型匹配](Chapter7Coverage.md)**　该节收录 11 条。查阅[真实系统的一般输入阶](#mdl-001)、[与定义 3.1 的等价性](#mdl-005)、[假设 7.1](#mdl-006)、[逐行充要条件](#mdl-008)、[速度集合](#mdl-009)、[仿射输入像](#mdl-010)及[共同输入](#mdl-011)。[反例 145](Assumptions.md#coordinate-145)说明为什么需要单独验证安全输出。
 
@@ -39,6 +41,8 @@
 | 当前 PACBF-QP 能否求解，下一步能否继续？ | [可行判据](#pacbf-050) · [取到最优解](#pacbf-052) · [递归可行](#pacbf-059) · [保持段端点](#pacbf-061) · [反例 122](Assumptions.md#pacbf-122) |
 | ACC 在制动力下降或出现扰动后还能保持安全吗？ | [整段力界](#pacbf-066) · [有限时间恢复](#pacbf-070) · [鲁棒安全](#pacbf-077) · [多步策略](#pacbf-080) · [反例 124](Assumptions.md#pacbf-124) |
 | 目标更小或存在扰动时需要核验什么？ | [固定状态换目标](#pacbf-051) · [激活比较](#pacbf-058) · [最坏余量](#pacbf-053) · [反例 123](Assumptions.md#pacbf-123) |
+| 定理 7.1 在什么条件下成立？ | [速差内点](#evt-046) · [避免预设整段安全](#evt-047) · [首次分量触界](#evt-051) · [无触发](#evt-052) · [反例 147](Assumptions.md#robust-trigger-147) |
+| 如何处理未知输入符号和极值保守性？ | [消去符号分支](#evt-036) · [共同极小点](#evt-042) · [最优解投影](#evt-056) |
 | 真实状态误差如何进入一阶 CBF？ | [重建输出](#evt-002) · [实际误差导数](#evt-004) · [不等式等价](#evt-006) |
 | 何时需要重新求解？ | [首次触界](#evt-012) · [为何不能等到整组同时触界](Assumptions.md#vector-trigger-146) · [事件不存在时](#evt-015) |
 | 如何避免新控制导致初始速差越界？ | [充要条件](#evt-020) · [全部新输入](#evt-022) · [单段验证](#evt-027) |
@@ -17032,6 +17036,458 @@ import ILeanSafeAutonomyCBF
 | 数学结论 | 从重置后直到下一次重置前的闭段，在所选坐标上满足式 (7.9)–(7.11)，包括实际误差导数界。 |
 | Lean 声明 | [`SafeAutonomyCBF.EventDriven.bounds_after_reset`](../ILeanSafeAutonomyCBF/EventDriven/Hold.lean#L94) |
 | 适用限制 | 全状态结论需完整坐标族。未推导安全性、QP 可行性或多段时间覆盖。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="robust-hold"></a>
+
+## 第 7.2.1 节 · 鲁棒约束与单保持区间安全
+
+<a id="evt-028"></a>
+
+### EVT-028 · 扩展极值域的投影
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Projection of the extended search domain |
+| 来源 | [第 7.2.1 节 · 式 (7.12)–(7.15)（项目推论）](Chapter7Coverage.md#extrema721) |
+| 数学假设 | 各速差半径非负。 |
+| 数学结论 | 存在容许速差的模型状态与误差对，恰为模型盒、误差盒与重构安全约束的交集。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Cell.project_iff`](../ILeanSafeAutonomyCBF/EventDriven/Extrema.lean#L21) |
+| 适用限制 | 只消去独立速差，不证明实际轨迹在域内。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-029"></a>
+
+### EVT-029 · 安全重置给出非空搜索域
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Nonempty search domain after a safe reset |
+| 来源 | [第 7.2.1 节 · 式 (7.12)–(7.15)（项目推论）](Chapter7Coverage.md#extrema721) |
+| 数学假设 | 中心在环境域内且安全，三组半径非负。 |
+| 数学结论 | 中心配零误差和零速差给出搜索点。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Cell.points_nonempty`](../ILeanSafeAutonomyCBF/EventDriven/Extrema.lean#L29) |
+| 适用限制 | 该点不必由实际保持输入实现。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-030"></a>
+
+### EVT-030 · 全坐标下安全搜索域的紧性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Compact safe domain in full coordinates |
+| 来源 | [第 7.2.1 节 · 式 (7.12)–(7.15)（项目推论）](Chapter7Coverage.md#extrema721) |
+| 数学假设 | 有限坐标构成连续线性等价，环境域闭，输出连续。 |
+| 数学结论 | 模型盒、两种误差盒和重构安全约束的交集紧。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Cell.points_compact`](../ILeanSafeAutonomyCBF/EventDriven/Extrema.lean#L41) |
+| 适用限制 | 不要求环境域本身有界，不自动保证非空。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-031"></a>
+
+### EVT-031 · 分项极值与联合极小值存在
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Attainment of separate and joint extrema |
+| 来源 | [第 7.2.1 节 · 式 (7.12)–(7.15)（项目推论）](Chapter7Coverage.md#extrema721) |
+| 数学假设 | 搜索域非空且紧，输出为一阶连续可微，比较函数在非负半轴连续，模型为库内控制仿射系统。 |
+| 数学结论 | 同时存在四类分项界和备注 7.1 的联合最小值。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Exact.exists_with_joint`](../ILeanSafeAutonomyCBF/EventDriven/Extrema.lean#L65) |
+| 适用限制 | 不要求所有极值在同一点达到，也未提供数值算法。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-032"></a>
+
+### EVT-032 · 零输入的最坏乘积
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Worst product at zero input |
+| 来源 | [第 7.2.1 节 · 式 (7.15)–(7.16)（项目推论）](Chapter7Coverage.md#sign721) |
+| 数学假设 | 给定两个实端点。 |
+| 数学结论 | 零输入下分量贡献为零。 |
+| Lean 声明 | [`SafeAutonomyCBF.Robust.signedTerm_zero`](../ILeanSafeAutonomyCBF/Robust/Bounds.lean#L23) |
+| 适用限制 | 不决定其他通道的符号。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-033"></a>
+
+### EVT-033 · 按输入符号取端点的下界
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Endpoint lower bound by input sign |
+| 来源 | [第 7.2.1 节 · 式 (7.15)–(7.16)（项目推论）](Chapter7Coverage.md#sign721) |
+| 数学假设 | 真实系数位于两个端点之间。 |
+| 数学结论 | 非负输入取下端点，负输入取上端点，所得乘积不超过实际乘积。 |
+| Lean 声明 | [`SafeAutonomyCBF.Robust.signedTerm_le`](../ILeanSafeAutonomyCBF/Robust/Bounds.lean#L27) |
+| 适用限制 | 允许系数变号。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-034"></a>
+
+### EVT-034 · 符号分支等于两端乘积的最小值
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Minimum of the two endpoint products |
+| 来源 | [第 7.2.1 节 · 式 (7.15)–(7.16)（项目推论）](Chapter7Coverage.md#sign721) |
+| 数学假设 | 下端点不大于上端点。 |
+| 数学结论 | 符号分支等于两个端点乘积的较小者。 |
+| Lean 声明 | [`SafeAutonomyCBF.Robust.signedTerm_eq_min`](../ILeanSafeAutonomyCBF/Robust/Bounds.lean#L35) |
+| 适用限制 | 端点相同或输入为零时允许并列。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-035"></a>
+
+### EVT-035 · 多输入行逐项下界
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Componentwise lower bound on a finite input row |
+| 来源 | [第 7.2.1 节 · 式 (7.15)–(7.16)（项目推论）](Chapter7Coverage.md#sign721) |
+| 数学假设 | 标量常数与有限个系数各有有效界。 |
+| 数学结论 | 鲁棒行不超过给定实际行。 |
+| Lean 声明 | [`SafeAutonomyCBF.Robust.robustRow_le`](../ILeanSafeAutonomyCBF/Robust/Bounds.lean#L50) |
+| 适用限制 | 各项最坏值未必共同实现。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-036"></a>
+
+### EVT-036 · 鲁棒行的线性提升等价
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Linear lift of a robust row |
+| 来源 | [第 7.2.1 节 · 式 (7.15)–(7.16)（项目推论）](Chapter7Coverage.md#sign721) |
+| 数学假设 | 有限输入族的各对端点有序。 |
+| 数学结论 | 行非负当且仅当存在同时受两端乘积上界约束、总和达标的辅助变量。 |
+| Lean 声明 | [`SafeAutonomyCBF.Robust.robustRow_nonneg_iff`](../ILeanSafeAutonomyCBF/Robust/Bounds.lean#L62) |
+| 适用限制 | 两端固定时才是输入和辅助量的线性不等式。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-037"></a>
+
+### EVT-037 · 独立系数盒上的全称判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Universal criterion on a coefficient box |
+| 来源 | [第 7.2.1 节 · 式 (7.15)–(7.16)（项目推论）](Chapter7Coverage.md#sign721) |
+| 数学假设 | 有限个有序区间组成直积。 |
+| 数学结论 | 鲁棒行非负等价于任取盒中系数时原行均非负。 |
+| Lean 声明 | [`SafeAutonomyCBF.Robust.robustRow_nonneg_iff_forall`](../ILeanSafeAutonomyCBF/Robust/Bounds.lean#L75) |
+| 适用限制 | 对耦合系数的可达子集通常只有充分性。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-038"></a>
+
+### EVT-038 · 精确列界的顺序
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Ordering of exact column bounds |
+| 来源 | [第 7.2.1 节 · 式 (7.16) 与备注 7.1（项目推论）](Chapter7Coverage.md#row721) |
+| 数学假设 | 给定同一搜索域上的完整精确极值证书 `Exact`。 |
+| 数学结论 | 每列下界均不大于上界。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Exact.ordered`](../ILeanSafeAutonomyCBF/EventDriven/RobustRow.lean#L30) |
+| 适用限制 | 不要求列系数恒号。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-039"></a>
+
+### EVT-039 · 分项极值给出有效证书
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Certificate from separate minima |
+| 来源 | [第 7.2.1 节 · 式 (7.16) 与备注 7.1（项目推论）](Chapter7Coverage.md#row721) |
+| 数学假设 | 四类极值符合原搜索域。 |
+| 数学结论 | 前三项下界之和与列端点组成有效的逐点证书。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Exact.separate`](../ILeanSafeAutonomyCBF/EventDriven/RobustRow.lean#L34) |
+| 适用限制 | 未断言分项和达到联合最小值。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-040"></a>
+
+### EVT-040 · 联合极值给出有效证书
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Certificate from a joint minimum |
+| 来源 | [第 7.2.1 节 · 式 (7.16) 与备注 7.1（项目推论）](Chapter7Coverage.md#row721) |
+| 数学假设 | 给定完整的 `Exact` 证书及同域上前三项之和的最小值。 |
+| 数学结论 | 以联合值替换分项和仍给出有效证书。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Exact.joint`](../ILeanSafeAutonomyCBF/EventDriven/RobustRow.lean#L42) |
+| 适用限制 | 保留逐列极值。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-041"></a>
+
+### EVT-041 · 分项最小值之和不超过联合最小值
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Sum of minima versus minimum of a sum |
+| 来源 | [第 7.2.1 节 · 式 (7.16) 与备注 7.1（项目推论）](Chapter7Coverage.md#row721) |
+| 数学假设 | 给定完整的 `Exact` 证书，分项与联合极值在同一域取得。 |
+| 数学结论 | 联合下界至少与分项下界一样大。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Exact.sum_le_joint`](../ILeanSafeAutonomyCBF/EventDriven/RobustRow.lean#L47) |
+| 适用限制 | 允许相等。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-042"></a>
+
+### EVT-042 · 联合与分项界相等的充要条件
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Common minimizer criterion |
+| 来源 | [第 7.2.1 节 · 式 (7.16) 与备注 7.1（项目推论）](Chapter7Coverage.md#row721) |
+| 数学假设 | 给定完整的 `Exact` 证书与同域的联合最小值。 |
+| 数学结论 | 两界相等当且仅当漂移、比较项和速差贡献有共同极小点。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Exact.sum_eq_joint_iff`](../ILeanSafeAutonomyCBF/EventDriven/RobustRow.lean#L53) |
+| 适用限制 | 不涉及输入列的极值点。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-043"></a>
+
+### EVT-043 · 合并最小化不缩小可行输入集
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Dominance of the joint robust row |
+| 来源 | [第 7.2.1 节 · 式 (7.16) 与备注 7.1（项目推论）](Chapter7Coverage.md#row721) |
+| 数学假设 | 给定完整的 `Exact` 证书与同域的联合最小值，对同一有限控制向量比较两行。 |
+| 数学结论 | 分项行逐点不超过合并行，故原可行输入均保留。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Exact.row_le_joint`](../ILeanSafeAutonomyCBF/EventDriven/RobustRow.lean#L73) |
+| 适用限制 | 不能据此推出严格扩大。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-044"></a>
+
+### EVT-044 · 模型约束的方向展开
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Coordinate expansion of the model constraint |
+| 来源 | [第 7.2.1 节 · 式 (7.16) 与备注 7.1（项目推论）](Chapter7Coverage.md#row721) |
+| 数学假设 | 实际命令为有限方向线性组合。 |
+| 数学结论 | 式 (7.6) 等于三项之和加各输入列乘积之和。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Cell.expand`](../ILeanSafeAutonomyCBF/EventDriven/RobustRow.lean#L79) |
+| 适用限制 | 不要求方向张成整个输入空间。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-045"></a>
+
+### EVT-045 · 搜索域上鲁棒行控制真实表达式
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Robust lower bound on the search domain |
+| 来源 | [第 7.2.1 节 · 式 (7.16) 与备注 7.1（项目推论）](Chapter7Coverage.md#row721) |
+| 数学假设 | 给定逐点证书和属于搜索域的三元组。 |
+| 数学结论 | 鲁棒行不超过式 (7.6) 左端。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Bound.row_le`](../ILeanSafeAutonomyCBF/EventDriven/RobustRow.lean#L89) |
+| 适用限制 | 搜索域已经包含安全条件，不能单独推出不变性。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-046"></a>
+
+### EVT-046 · 速差严格在盒内时的严格下界
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Strict row bound at an interior velocity error |
+| 来源 | [第 7.2.1 节 · 式 (7.16) 与备注 7.1（项目推论）](Chapter7Coverage.md#row721) |
+| 数学假设 | 在搜索域内，有限个速差分量严格达标，输出微分非零，证书覆盖整个闭速差盒。 |
+| 数学结论 | 鲁棒行严格小于该点式 (7.6) 的左端。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Bound.row_lt`](../ILeanSafeAutonomyCBF/EventDriven/RobustRow.lean#L97) |
+| 适用限制 | 只在速差内点使用，未要求鲁棒行严格为正。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-047"></a>
+
+### EVT-047 · 由零点严格内指推出闭段非负
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Closed interval safety by strict inward derivatives |
+| 来源 | [第 7.2.1 节 · 定理 7.1 的边界论证（项目推论）](Chapter7Coverage.md#boundary721) |
+| 数学假设 | 实值轨迹在闭段连续，起点非负，半开段内每个零点有严格正的段内导数。 |
+| 数学结论 | 整条闭段非负，含右端点。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.nonneg_of_strict_boundary`](../ILeanSafeAutonomyCBF/EventDriven/StrictBoundary.lean#L26) |
+| 适用限制 | 只要求零点导数，不把非严格条件代入此结论。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-048"></a>
+
+### EVT-048 · 非零线性泛函在盒内部严格高于下界
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Strict lower bound for a nonzero functional in a box |
+| 来源 | [第 7.2.1 节 · 定理 7.1 的边界论证（项目推论）](Chapter7Coverage.md#boundary721) |
+| 数学假设 | 有限个连续线性测量定义闭盒，泛函非零，点严格在盒内。 |
+| 数学结论 | 该点函数值严格大于任一全盒下界。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.strict_of_box_lower_bound`](../ILeanSafeAutonomyCBF/EventDriven/StrictBoundary.lean#L57) |
+| 适用限制 | 无需坐标完备或极值取到。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-049"></a>
+
+### EVT-049 · 一阶输出微分非零
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Nonzero differential of a degree one output |
+| 来源 | [第 7.2.1 节 · 定理 7.1（项目推论）](Chapter7Coverage.md#safety721) |
+| 数学假设 | 真实输出在指定域的输入相对阶为一。 |
+| 数学结论 | 域内每点的输出微分非零。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.differential_ne_zero`](../ILeanSafeAutonomyCBF/EventDriven/Safety.lean#L30) |
+| 适用限制 | 坐标阶数不能代替输出阶数。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-050"></a>
+
+### EVT-050 · 给定监测界的单段安全性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Single hold safety under monitored bounds |
+| 来源 | [第 7.2.1 节 · 定理 7.1（项目推论）](Chapter7Coverage.md#safety721) |
+| 数学假设 | 共同保持解、驻域、安全起点、中心一致、真实输出一阶且比较函数在零点为零。有效行非负，监测量满足闭界，速差在右端点前严格达标。 |
+| 数学结论 | 闭段上真实输出和真实一阶 CBF 表达式均非负。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Bound.on_hold`](../ILeanSafeAutonomyCBF/EventDriven/Safety.lean#L39) |
+| 适用限制 | 分项或合并证书均可用，不预设整段安全。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-051"></a>
+
+### EVT-051 · 定理 7.1 的首次分量触界单段版
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Theorem 7.1 on one component-triggered hold |
+| 来源 | [第 7.2.1 节 · 定理 7.1（条件修正版）](Chapter7Coverage.md#safety721) |
+| 数学假设 | 精确极值和非负鲁棒行，安全起点，中心一致，输出同为一阶，比较函数在零点为零。给定驻域共同保持解与连续真实速度，三组量严格起步，终点为任一分量首次触界。 |
+| 数学结论 | 从起点至旧指令的闭段终点，真实输出及真实一阶 CBF 表达式非负。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.theorem71_on_hold`](../ILeanSafeAutonomyCBF/EventDriven/Safety.lean#L77) |
+| 适用限制 | 条件修正版，未证明整向量等号版本、下一次可行性或全时覆盖。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-052"></a>
+
+### EVT-052 · 无触发时的有限时域安全
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Safety on a finite hold without a hit |
+| 来源 | [第 7.2.1 节 · 定理 7.1（项目推论）](Chapter7Coverage.md#safety721) |
+| 数学假设 | 有效行非负，共同保持解驻域且真实速度连续，安全起点、中心一致、真实一阶输出、比较函数零点条件，严格起步且至终点均无触界。 |
+| 数学结论 | 所给闭段内真实输出及真实一阶 CBF 表达式非负。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Bound.no_hit`](../ILeanSafeAutonomyCBF/EventDriven/Safety.lean#L90) |
+| 适用限制 | 不延长给定解的时间域。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-053"></a>
+
+### EVT-053 · 事件决策的三条可行条件
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Three constraints of an event decision |
+| 来源 | [第 7.2.1 节 · 式 (7.17)（项目推论）](Chapter7Coverage.md#program721) |
+| 数学假设 | 给定事件数据、输入坐标和实数松弛，模型输入集等于输入盒。 |
+| 数学结论 | 可行当且仅当实际输入合规、鲁棒行非负、模型 CLF 行不超过松弛。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Program.feasible_iff`](../ILeanSafeAutonomyCBF/EventDriven/Program.lean#L76) |
+| 适用限制 | 在指定模型状态核对 CLF。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-054"></a>
+
+### EVT-054 · 事件问题可行等价于硬约束有解
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Hard feasibility of the relaxed event problem |
+| 来源 | [第 7.2.1 节 · 式 (7.17)（项目推论）](Chapter7Coverage.md#program721) |
+| 数学假设 | 同一事件数据，CLF 松弛可自由选择。 |
+| 数学结论 | 问题可行当且仅当有同一输入满足输入盒和鲁棒行。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Program.isFeasible_iff`](../ILeanSafeAutonomyCBF/EventDriven/Program.lean#L83) |
+| 适用限制 | 不推出后继可行或最优解存在。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-055"></a>
+
+### EVT-055 · 提升后的可行决策投影
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Projection of lifted feasible decisions |
+| 来源 | [第 7.2.1 节 · 式 (7.17)（项目推论）](Chapter7Coverage.md#program721) |
+| 数学假设 | 有序列界、固定输入坐标和 CLF 松弛。 |
+| 数学结论 | 可取辅助量使提升问题可行，当且仅当原决策可行。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Program.lifted_feasible_iff`](../ILeanSafeAutonomyCBF/EventDriven/Program.lean#L88) |
+| 适用限制 | 不再附加辅助量约束。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-056"></a>
+
+### EVT-056 · 提升后的最优决策投影
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Projection of lifted optimal decisions |
+| 来源 | [第 7.2.1 节 · 式 (7.17)（项目推论）](Chapter7Coverage.md#program721) |
+| 数学假设 | 有序列界，辅助量不计入目标，原物理输入与松弛成本不变。 |
+| 数学结论 | 原决策最优当且仅当存在提升后的最优决策投影至该点。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Program.lifted_optimal_iff`](../ILeanSafeAutonomyCBF/EventDriven/Program.lean#L99) |
+| 适用限制 | 不保证存在或唯一性。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-057"></a>
+
+### EVT-057 · 常值控制与松弛的积分代价
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Integral cost of a constant decision |
+| 来源 | [第 7.2.1 节 · 式 (7.17)（项目推论）](Chapter7Coverage.md#program721) |
+| 数学假设 | 在给定时长内保持相同输入和相同松弛。 |
+| 数学结论 | 被积函数可积，代价等于时长乘单点目标。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Program.integral_const`](../ILeanSafeAutonomyCBF/EventDriven/Program.lean#L114) |
+| 适用限制 | 成本采用物理输入范数。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-058"></a>
+
+### EVT-058 · 同长冻结问题的单点与积分最优等价
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Optimality for constant decisions over a fixed duration |
+| 来源 | [第 7.2.1 节 · 式 (7.17)（项目推论）](Chapter7Coverage.md#program721) |
+| 数学假设 | 比较所有满足同一事件约束的常值决策，时长相同且严格为正。 |
+| 数学结论 | 单点最优等价于可行且该决策的积分代价最小。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Program.optimal_iff_const_integral`](../ILeanSafeAutonomyCBF/EventDriven/Program.lean#L123) |
+| 适用限制 | 不推出事件时长随输入变化时的全局 OCP 最优性。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-059"></a>
+
+### EVT-059 · 单保持段轨迹可行性的统一提升
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | A common lift for trajectory feasibility over a single hold |
+| 来源 | [第 7.2.1 节 · 式 (7.17)（项目推论）](Chapter7Coverage.md#program721) |
+| 数学假设 | 给定正时长、匹配的初始状态与同一常值输入下的共同解，使用固定的数值包络、有序列界、固定模型和时变松弛。 |
+| 数学结论 | 单段轨迹可行当且仅当存在同一个辅助向量，使沿模型状态更新后的提升决策在每一时刻均可行。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Program.feasibleOn_iff`](../ILeanSafeAutonomyCBF/EventDriven/Program.lean#L155) |
+| 适用限制 | 不以初始 CLF 合规代替段内检查。未假定重构状态安全或最优解存在。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
 <a id="maintenance"></a>
