@@ -1,6 +1,6 @@
 # 数学假设与反例清单
 
-[反例 146 · 触发等号](#vector-trigger-146) · [重置条件](Chapter7Coverage.md#reset721) · [假设 7.1 与式 (7.1)](Chapter7Coverage.md) · [反例 145 · 坐标匹配与输入抵消](#coordinate-145) · [模型匹配的补充条件](Chapter7Coverage.md#matching)
+[反例 147 · 鲁棒行仍会漏触发](#robust-trigger-147) · [定理 7.1 单段版](Chapter7Coverage.md#safety721) · [反例 146 · 触发等号](#vector-trigger-146) · [重置条件](Chapter7Coverage.md#reset721) · [假设 7.1 与式 (7.1)](Chapter7Coverage.md) · [反例 145 · 坐标匹配与输入抵消](#coordinate-145) · [模型匹配的补充条件](Chapter7Coverage.md#matching)
 
 [PACBF](Chapter6Coverage.md) · [118 辅助罚权高阶初值](#pacbf-118) · [零权与切换](Chapter6Coverage.md#weights) · [上确界与实际控制](Chapter6Coverage.md#selection) · [119 有限触零](#pacbf-119) · [120 全时比值无界](#pacbf-120) · [121 主链初值与恢复](#pacbf-121) · [122 激活与后继](#pacbf-122) · [123 目标敏感性](#pacbf-123) · [124 保持制动力越界](#pacbf-124) · [125 RACBF 辅助链初值](#racbf-125) · [126 逐点最优与时域可行](#racbf-126) · [127 罚权预算与投影次序](#adaptive-127) · [128 安全与联合可行](#racbf-128) · [129 固定增益证书的检验域](#pacbf-129) · [130 两种激活与后继失效](#pacbf-130) · [131 最优命令的保持失效](#pacbf-131) · [132 RACBF 辅助硬行失效](#racbf-132) · [133 增广过程投影](#pacbf-133) · [134 RACBF 有限时间逃逸](#racbf-134) · [135 持续饱和与后继](#pacbf-135) · [136 零误差与振荡](#pacbf-136) · [137 不可微的误差平方](#racbf-137) · [138 负通道与无下界](#pacbf-138) · [139 唯一最优与反馈正则性](#racbf-139) · [140 执行分支遗漏](#pacbf-140) · [141 实际辅助指令](#pacbf-141) · [142 零斜率与辅助输入上限](#adaptive-142) · [143 双链严格合格与冻结无解](#racbf-143) · [144 起点合格与后继无解](#racbf-144)
 
@@ -4690,6 +4690,34 @@ $$
 在 $t\ge 0$ 上，[三组闭界成立当且仅当 $t\le 1/2$](../Tests/Counterexamples/VectorTrigger.lean#L181)，[真实输出非负当且仅当 $t\le 1$](../Tests/Counterexamples/VectorTrigger.lean#L96)。[汇总证明 `counterexample146`](../Tests/Counterexamples/VectorTrigger.lean#L193)比较同一保持输入下的触发规则。若在 $1/2$ 已重新求解，后续轨迹可能改变。此处未检验式 (7.16) 或定理 7.1 的全部假设，未断言修正后的闭环仍会失守。
 
 **修正条件**　任一通道的任一分量触界即触发。在严格起步和段内连续的条件下，[首次触界前严格达标，终点满足闭界](TheoremIndex.md#evt-011)。重置后以新指令复查[速差条件](TheoremIndex.md#evt-020)。没有后继事件时须明确执行段的时间域，见[无触界情形](TheoremIndex.md#evt-015)。
+
+<a id="robust-trigger-147"></a>
+
+## 反例 147 · 已满足鲁棒行，等待整组触界仍可失安
+
+**被否定的推断**　把式 (7.18) 读作任一整组向量同时取等号，即使真实系统和模型都有一阶 HOCBF、满足输出匹配、精确计算式 (7.12)–(7.15) 且保持输入满足式 (7.16)，仍能保证下一事件前的真实安全。此处检验的是这一种读法下的单个保持段。原书对分量界的文字也支持另一种读法，见[修正版定理](Chapter7Coverage.md#safety721)。
+
+**为何要加强反例 146。** 保留相同的监测轨迹，改用下列[真实系统](../Tests/Counterexamples/RobustVectorTrigger.lean#L29)和[模型](../Tests/Counterexamples/RobustVectorTrigger.lean#L42)，两侧输入集均为 $[-2,2]$，$b(z)=z_1$，$\alpha_1(r)=r$，初态均为零。
+
+$$
+\dot x=\bigl(u-2x_2+(u-1)x_2^2,\ u\bigr),\qquad
+\dot y=(u,u).
+$$
+
+第一坐标的输入系数为 $1+x_2^2>0$，第二坐标为 1，两个系统的[坐标相对阶](../Tests/Counterexamples/RobustVectorTrigger.lean#L73)和[输出相对阶](../Tests/Counterexamples/RobustVectorTrigger.lean#L85)均为一。取 $u=2$，真实输出导数为 $(x_2-1)^2+1$，模型输出导数为 2，因此在整个安全半空间均有可行见证。已分别验证[真实系统 HOCBF](../Tests/Counterexamples/RobustVectorTrigger.lean#L119)与[模型 HOCBF](../Tests/Counterexamples/RobustVectorTrigger.lean#L126)。这说明有安全控制可选，下面实际执行的是另一个输入。
+
+**在起点求解。** 设 $w=\nu=(1,1)$，$s=(2,2)$，$X=\mathbb R^2$。取 $y=e=0$、$d=(-1,0)$，在同一点实现漂移下界 0、比较项下界 0、速差贡献下界 $-1$、输入系数上下界 1 和 1。见[精确极值证书](../Tests/Counterexamples/RobustVectorTrigger.lean#L165)。式 (7.16) [化为](../Tests/Counterexamples/RobustVectorTrigger.lean#L199) $u-1\ge0$。选 $u=1$，等号成立，且在输入盒与这条硬约束下[平方控制量最小](../Tests/Counterexamples/RobustVectorTrigger.lean#L204)。未据此断言包含 CLF 松弛的完整式 (7.17) 也选取该输入。备注 7.1 的联合下界[同为 $-1$](../Tests/RobustHold.lean#L58)。
+
+**在旧输入下继续执行。** [共同解](../Tests/Counterexamples/RobustVectorTrigger.lean#L143)为 $x(t)=(t-t^2,t)$，$y(t)=(t,t)$，对应的[监测轨迹](../Tests/Counterexamples/RobustVectorTrigger.lean#L147)与反例 146 相同。误差和速差分别为 $(-t^2,0)$ 和 $(-2t,0)$。[真实一阶 CBF 表达式](../Tests/RobustHold.lean#L88)是 $1-t-t^2$。
+
+| 时刻 | 已验证的现象 |
+| --- | --- |
+| $t=1/2$ | 速差第一分量达到下界，首次分量触界。直到这个时刻真实输出和真实 CBF 表达式均非负。 |
+| $t=1$ | 输出回到零，模型状态和状态误差还在各自闭盒内，但第一分量速差为 $-2$，式 (7.6) 左端为 $-1$，见[边界失效](../Tests/Counterexamples/RobustVectorTrigger.lean#L214)。 |
+| $1<t<2$ | 真实输出为负，模型输出为正，整组等号尚未出现。 |
+| $t=2$ | 模型位移两分量同时触界，整组读法首次触发。 |
+
+[汇总证明 `counterexample147`](../Tests/Counterexamples/RobustVectorTrigger.lean#L230)同时给出两种首次时间及失安区间。**修正条件**是在新指令下严格起步并连续监测，任一分量触界即结束旧段，使用[零点处的严格比较](Chapter7Coverage.md#boundary721)补齐安全论证。直接调用修正版验证了[首次触界段](../Tests/RobustHold.lean#L48)和[更短的无触界段](../Tests/RobustHold.lean#L78)。若在 $1/2$ 重置并更换输入，之后的轨迹需重新分析。
 
 ## 更新规则
 
