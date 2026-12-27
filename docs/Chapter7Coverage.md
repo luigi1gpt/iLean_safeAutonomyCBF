@@ -1,8 +1,8 @@
 # 第 7 章逐式核查 · 未知动力学与事件触发控制
 
-[路线 11](BookMap.md#step-11) · [单段安全](#safety721) · [反例 147](Assumptions.md#robust-trigger-147) · [备注 7.1](#row721) · [事件优化](#program721) · [本批复验](#verify-robust721) · [第 7.2.1 节](#event721) · [反例 146](Assumptions.md#vector-trigger-146) · [重置](#reset721) · [基础复验](#verify721) · [相对阶接口](Architecture.md#model-matching) · [反例 145](Assumptions.md#coordinate-145) · [独立下游](LibraryUsage.md#model-matching) · [复验方法](#verification) · [维护规则](#update)
+[路线 11](BookMap.md#step-11) · [第 7.2.2 节](#high-hold) · [反例 148](Assumptions.md#mixed-evaluation-148) · [定理 7.2](#safety722) · [本批复验](#verify722) · [一阶单段安全](#safety721) · [反例 147](Assumptions.md#robust-trigger-147) · [备注 7.1](#row721) · [事件优化](#program721) · [一阶复验](#verify-robust721) · [第 7.2.1 节](#event721) · [反例 146](Assumptions.md#vector-trigger-146) · [重置](#reset721) · [基础复验](#verify721) · [相对阶接口](Architecture.md#model-matching) · [反例 145](Assumptions.md#coordinate-145) · [独立下游](LibraryUsage.md#model-matching) · [复验方法](#verification) · [维护规则](#update)
 
-**当前范围**　以 [v0.6.0](Release.md#v0-6-0) 为稳定基线，本批从 [`fd0194c`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/fd0194c97056bb222e812ad1520c461c8581d1b3) 开始。第 7 章累计 70 条主库结论，本批新增 32 条，已证明[定理 7.1 的单保持区间条件版](#robust721)。未进入第 7.2.2 节和定理 7.2。
+**当前范围**　以 [v0.6.0](Release.md#v0-6-0) 为稳定基线，本批从 [`92c93f0`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/92c93f086bbad41006b284c89641549c8703e954) 开始。第 7 章已完成 4 / 5 项，累计 110 条主库结论，本批新增 [40 条](TheoremIndex.md#high-hold)。已证明[定理 7.1](#robust721)和[定理 7.2](#safety722)各自的单保持区间条件版。未进入第 7.2.3 节。
 
 ## 第 7.1 节 · 真实系统与仿射模型
 
@@ -374,6 +374,137 @@ lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.Ro
 ```
 
 [下游正例](../integration/Downstream/IntegralDemo/RobustHold.lean#L96)仅导入总入口，直接调用修正版。另以本地路径建立空白 Lake 客户端，复用已锁定的依赖检出，单独生成依赖清单并构建、重放该模块。开发工作区与正式标签 `v0.6.0` 的可用接口不同。
+
+<a id="high-hold"></a>
+
+## 第 7.2.2 节 · 高相对阶约束与定理 7.2
+
+书页 103–105，PDF 第 119–121 页，止于定理 7.2 后的同步说明。令 $x$ 为真实状态，$y$ 为模型状态，$e=x-y$，$m>1$。**本节验证了单个保持区间上的条件修正版。** [反例 148](Assumptions.md#mixed-evaluation-148)表明，仅由两侧相对阶相同无法直接导出式 (7.21) 所需的混合点消项。为避免把错误的展开送进优化器，先建立真实递推与候选层的联系，再在完整输入列上取界。
+
+| 原书 | 本次核查的结果 | 证据 |
+| --- | --- | --- |
+| (7.21) | 二阶完整展开及任意阶递推。冻结误差的形式另验系数。 | [链式法则](#chain722) · [输入列](#row722) |
+| (7.22)、(7.31) | 按阶、按分量监测，终点取旧段导数。 | [严格起步与首次触界](#trigger722) |
+| (7.23)–(7.28) | 交集非空、紧性、极值存在各有独立条件。 | [联合域](#extrema722) |
+| (7.29) | 按指令符号选取列端点，证明下界与严格改善。 | [保守性算例](#row722) |
+| (7.30) | 分开处理冻结点态问题、固定时长常决策和沿段约束。 | [可行与取优](#program722) |
+| 定理 7.2 | 已有共同解上，从所有低层初值推出整段真实高阶安全，含终点。 | [证明](#safety722) · [下游复验](LibraryUsage.md#high-hold) |
+
+<a id="chain722"></a>
+
+### 式 (7.21) · 先确定究竟在对谁求导
+
+令 $v=\dot y$、$w=\dot e$、$A=\ddot y$、$d=\ddot e$。所有输出微分都在 $x=y+e$ 处评价。二阶求导给出
+
+$$
+\begin{aligned}
+\ddot b(x(t))={}&Db(x)A+D^2b(x)[v,v]+Db(x)d\\
+ &+D^2b(x)[v,w]+D^2b(x)[w,v]+D^2b(x)[w,w].
+\end{aligned}
+$$
+
+[EVT-060](TheoremIndex.md#evt-060) 展开双线性项，[EVT-061](TheoremIndex.md#evt-061) 对重构速率求导，[EVT-062](TheoremIndex.md#evt-062) 识别二阶时间导数，[EVT-063](TheoremIndex.md#evt-063) 代入共同保持解。模型加速度为 $D_y F_a(y,u)F_a(y,u)$，其中 $F_a(y,u)=f_a(y)+g_a(y)u$。固定输入并不使混合项自动消失。
+
+- 若把式 (7.21)、(7.26) 的记号按普通空间高阶偏导理解，二阶时 $D^2b$ 是双线性映射，单独给出 $\ddot e$ 无法得到标量。最高阶误差项在二阶公式中为 $Db(x)\ddot e$。[线性输出](../Tests/SecondOrder.lean#L50)的二阶空间微分为零，真实输出加速度仍为 2。
+- [平方输出测试](../Tests/SecondOrder.lean#L80)取 $y=e=t$，$b(z)=z^2$。两个混合项各贡献 2，完整结果为 8。若将原书记号理解为对沿轨迹求导的简写，仍要交代这些项归入何处。
+- [混合评价点测试](../Tests/Counterexamples/MixedEvaluation.lean#L413)区分 $Db(y)g_a(y)$ 与 $Db(x)g_a(y)$。误差速率本身也可能依赖输入。即使完整求和后抵消，先单独删去一项仍可能改变结果。
+
+**一般阶的构造。** 在同一时间域 $T$ 上存放 [模型与误差序列](../ILeanSafeAutonomyCBF/EventDriven/HighJet.lean#L21) $z=(y,e_0,\ldots,e_{m-1})$，其中 $e_0=e$，$e_i=e^{(i)}$，另记 $d=e^{(m)}$。令 $V_0$ 为模型漂移与误差移位，$V_u$ 仅将模型输入写入第一栏，$Jd$ 仅将 $d$ 写入末槽。由 [EVT-064](TheoremIndex.md#evt-064) 和 [EVT-065](TheoremIndex.md#evt-065)，
+
+$$
+\dot z=V_0(z)+V_u(z,u)+Jd=(f_a(y)+g_a(y)u,e_1,\ldots,e_{m-1},d).
+$$
+
+对拟用的可微层 $H_i$，要求 $H_0(z)=b(y+e_0)$ 且在每个实际时刻、每个 $i+1<m$ 有
+
+$$
+H_{i+1}(z)=DH_i(z)\dot z+\alpha_{i+1}(H_i(z)).
+$$
+
+[`Consistent`](../ILeanSafeAutonomyCBF/EventDriven/HighJet.lean#L82)只检查根、可微性和低层等式，不含非负性。Lean 中 `P.α i` 对应数学记号 $\alpha_{i+1}$。用纯漂移生成低层时，可逐层验证 $DH_i(z)(V_u+Jd)=0$，见 [EVT-066](TheoremIndex.md#evt-066)。若验证失败，应改用含缺失项的层并重新验等式，或限制适用域。[EVT-067](TheoremIndex.md#evt-067) 在共同解上证明导数链，[EVT-068](TheoremIndex.md#evt-068) 用归纳法证明从第零层至末行，计算值逐一等于从 $b\circ x$ 直接求段内导数得到的物理递推。此方法没有把任意阶冻结公式视为已知恒等式。
+
+<a id="trigger722"></a>
+
+### 式 (7.22)、(7.31) · 哪个分量先触界
+
+监测 $|c_j e|\le w_j$、$|c_j e^{(k)}|\le v_{k,j}$（$1\le k\le m$）和 $|c_j(y-y(a))|\le s_j$。取任一分量首次触界，不等整组同时取等。零阶单列，正阶包含最高阶。对同一保持段的观测量，[EVT-074](TheoremIndex.md#evt-074) 由模型连续和误差 $C^m$ 得到连续性，[EVT-075](TheoremIndex.md#evt-075) 和 [EVT-076](TheoremIndex.md#evt-076) 分别展开严格界与闭界，后者要求模型状态留在环境域。
+
+[EVT-069](TheoremIndex.md#evt-069)、[EVT-070](TheoremIndex.md#evt-070) 给出严格内点的直接推论。起步严格且在 $b_*$ 首次触界，[EVT-071](TheoremIndex.md#evt-071) 给出 $[a,b_*)$ 严格界和 $[a,b_*]$ 闭界。若有限时域内没有触界，用 [EVT-072](TheoremIndex.md#evt-072)。若已给出整个未来的连续信号且分量有限，[EVT-073](TheoremIndex.md#evt-073) 给出唯一首次事件或永远严格在内的二分。重置状态使 $e(a)=0$ 时，仍须用新指令核实各阶初始裕量。
+
+[三次误差测试](../Tests/HighTrigger.lean#L72)取 $e=t^3$，半径 $w=2,\ v_1=v_2=6$。在 $t=1$ 仅二阶触界，低阶仍严格在内。[截短](../Tests/HighTrigger.lean#L89)和[静止](../Tests/HighTrigger.lean#L101)覆盖无触发情形。
+
+<a id="extrema722"></a>
+
+### 式 (7.23)–(7.28) · 在什么集合上求极值
+
+[`P.points`](../ILeanSafeAutonomyCBF/EventDriven/HighJet.lean#L73)存放 $(z,d)$，包含模型盒、零至最高阶误差闭盒和所有 $H_i(z)\ge0$（$i<m$）。后者依赖低阶误差槽。把导数槽作为独立候选量容许保守外包，不要求每一点都能够由同一输入实现。只有在沿解核实递推一致性后，这组不等式才对应真实高阶交集。
+
+[EVT-077](TheoremIndex.md#evt-077) 在中心属于环境域、零误差序列通过所有低层约束且半径非负时给出非空见证。[EVT-078](TheoremIndex.md#evt-078) 要求模型盒和每个误差盒紧、各层连续，用有限乘积与闭约束证明交集紧。仅测量部分坐标不足以自动保证紧性。[EVT-079](TheoremIndex.md#evt-079) 还要求四个标量函数及每一输入列在域上连续，才得到 [`HighExact`](../ILeanSafeAutonomyCBF/EventDriven/HighJet.lean#L114) 的极值存在性。数值采样的极小值没有自动获得全域下界的资格。
+
+<a id="row722"></a>
+
+### 式 (7.24)–(7.29) · 完整末行与保守性
+
+令 $L=DH_{m-1}(z)$，$b_{e_0}(y)=b(y+e_0)$，$q_i$ 为输入方向。下表列出构造事件行时实际使用的函数。
+
+| 式号 | 取界对象 | 解释 |
+| --- | --- | --- |
+| (7.24) | $F=L_{f_a}^m b_{e_0}(y)$ | 冻结误差的漂移项 |
+| (7.25) | $K=\alpha_m(H_{m-1}(z))$ | 最后一层比较函数 |
+| (7.26) | $N=L(Jd)$ | 最高误差导数贡献 |
+| (7.27) | $O=L(V_0)-F$ | 保留移位和低层比较函数求导等贡献 |
+| (7.28) | $G_i=L(V_u(z,q_i))$ | 实际输入列，分别取下界与上界 |
+
+[EVT-080](TheoremIndex.md#evt-080) 证明末行恒为 $F+O+K+N+\sum_i G_i u_i$。若另证 $L\circ J=Db(x)$ 且每个 $G_i$ 等于冻结列 $L_{g_a q_i}L_{f_a}^{m-1}b_{e_0}(y)$，可用 [EVT-081](TheoremIndex.md#evt-081) 恢复修正的冻结形式。这个等式只识别末行，低层检验仍不可少。
+
+[EVT-082](TheoremIndex.md#evt-082) 将四项极小值和列界组合成 `HighBound`。对输入符号未知的情形，用两个端点乘积的较小值。零指令下两者都是零。式 (7.29) 的认证形式为
+
+$$
+\rho(u)=F_{\min}+O_{\min}+K_{\min}+N_{\min}
++\sum_i \min\{G_i^- u_i,G_i^+ u_i\}\ge0.
+$$
+
+[EVT-087](TheoremIndex.md#evt-087) 对域内点保证 $\rho(u)\le H_m$。这里不要求列在域上同号。若最高阶误差严格在盒内且 $L\circ J\ne0$，[EVT-088](TheoremIndex.md#evt-088) 固定其余量，沿使泛函下降的方向小幅扰动 $d$，得到 $\rho(u)<H_m$。这一步利用了最高阶闭盒与低层安全约束的独立性。
+
+[EVT-083](TheoremIndex.md#evt-083) 可用四项之和的联合最小值替换分项和。[EVT-084](TheoremIndex.md#evt-084)、[EVT-085](TheoremIndex.md#evt-085)、[EVT-086](TheoremIndex.md#evt-086) 证明联合行逐点不小于分项行，两标量下界相等当且仅当四项存在共同极小点。
+
+**严格差距。** [二阶阻尼系统](../Tests/HighJoint.lean#L45)取 $\dot y=(v,-2v+u)$，$y=(2,v)$，$-1\le v\le1$，误差各槽为零。四项 $F,O,K,N$ 依次为 $-2v,v,2+v,0$。[分项取界](../Tests/HighJoint.lean#L112)得到 $-2$，[联合取界](../Tests/HighJoint.lean#L148)得到 $2$。通过[一致性](../Tests/HighJoint.lean#L161)和[冻结展开](../Tests/HighJoint.lean#L180)后，末行为 $2+u$。分项行要求 $u\ge2$，联合行只要求 $u\ge-2$，故[零输入被分项行排除](../Tests/HighJoint.lean#L206)。该比较限于事件点。
+
+<a id="program722"></a>
+
+### 式 (7.30) · 何时可行，何时有最优解
+
+[EVT-089](TheoremIndex.md#evt-089) 证明列界有序。[事件程序](../ILeanSafeAutonomyCBF/EventDriven/HighProgram.lean#L34)把余项下界计入漂移常数一次，沿用式 (7.17) 的输入盒、模型 CLF 松弛和代价 $\|u_{\rm phys}\|^2+p\delta^2$，$p>0$。用辅助变量分别限制在两端乘积之下，可以同时求解指令和符号相关的行。[EVT-090](TheoremIndex.md#evt-090) 证明提升前后有最优解等价。
+
+- 自由松弛下，[EVT-092](TheoremIndex.md#evt-092) 把点态可行性化为同一指令通过输入盒与鲁棒行。若输入盒在指令空间的原像紧，[EVT-091](TheoremIndex.md#evt-091) 证明可行即取优。若合成指令后再取盒坐标能逐项还原原指令，[EVT-093](TheoremIndex.md#evt-093) 直接得到有最优解的充要条件。
+- [双积分器测试](../Tests/HighProgram.lean#L107)取状态 $(b_0,-b_0)$，$b_0\ge0$，输入盒 $[-2,2]$。余项为 $-b_0$，可行及取优当且仅当 $b_0\le2$。零半径搜索域只用于隔离余项，不能用于证明严格起步。
+- 原式含时间积分。对同一正时长和冻结约束下的常决策，复用[积分比较](TheoremIndex.md#evt-058)。若按实际模型轨迹逐时实施 CLF，须验证[整段可行性](TheoremIndex.md#evt-059)。一般赋范空间未必给出二次目标。这里没有证明变时长、多事件动态优化问题的全局最优性。
+
+<a id="safety722"></a>
+
+### 定理 7.2 · 单保持区间的条件修正版
+
+**结论。** 给定正时长共同保持解，在下述条件下，[EVT-098](TheoremIndex.md#evt-098) 推出任意 $t\in[a,b_*]$ 均有 $b(x(t))\ge0$、各受约束层非负、末级残差非负。$b_*$ 为首次触界，终点采用旧段单侧导数。[EVT-096](TheoremIndex.md#evt-096) 将后两项合并为对真实输出递推的 $0\le i\le m$ 全部不等式。
+
+1. 真实系统与模型执行同一允许常输入，模型状态留在环境域，中心为 $y(a)$。误差沿段为 $C^m$，逐点核实根、可微性和所有低层递推。相对阶用于构造及审查候选层，安全证明直接使用这些等式。
+2. 起点全部 $m$ 个受约束层非负。各比较函数在负半轴非正，末比较函数在零点取零。只检查 $b$ 和最后一层会漏掉中间初值。[三阶测试](../Tests/HighBoundary.lean#L52)有 $\psi_0=t^2-t,\ \psi_1=t^2+t-1,\ \psi_2=t^2+3t$，末行严格正，但 $\psi_1(0)=-1$，$\psi_0(1/2)=-1/4$。
+3. 有限观测与输入方向、各监测量严格起步、精确极值证书及非负鲁棒行。首次触界前最高阶误差系数非零。若已有全域有效界和整段监测证据，可改用 [EVT-097](TheoremIndex.md#evt-097)，鲁棒行严格为正时允许系数退化。若在指定有限段上没有触界，用 [EVT-099](TheoremIndex.md#evt-099)。
+
+**为何没有预设安全。** 在当前安全点，[EVT-095](TheoremIndex.md#evt-095) 才把闭监测界和当前各层非负合成为搜索域成员关系。在半开段，若最高受约束层此时为零，则严格改善给出它的右导数严格为正。若该层为正，连续性即可保证右邻域非负。[EVT-094](TheoremIndex.md#evt-094) 在这个小区间上逐层向下应用标量比较，再用闭性和局部右延续覆盖整个闭段。此后重新应用末行下界，即使终点发生触界，也得到非严格的末行结论。严格改善是本证明采用的充分条件，未断言为唯一途径。
+
+此结论没有证明任意给定输入均存在共同解，也没有保证重置后可行、事件不聚积或多段覆盖。反例 148 限定了原证明可以使用的消项步骤，两条轨迹保持安全，不能据此断言定理 7.2 的安全结论为假。
+
+<a id="verify722"></a>
+
+### 复验高阶接口
+
+```powershell
+lake --no-cache build Tests.Counterexamples.MixedEvaluation Tests.SecondOrder
+lake --no-cache build Tests.HighBoundary Tests.HighTrigger Tests.HighProgram Tests.HighJoint
+lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.HighHold
+```
+
+[双积分器下游](LibraryUsage.md#high-hold)从总入口核实实际递推、精确极值和首次触界，并对[任意提前截止时刻](../integration/Downstream/IntegralDemo/HighHold.lean#L145) $0<c<1/2$ 证明 $[0,c]$ 上真实零至二阶递推非负。独立客户端可重放这三个模块。
 
 <a id="update"></a>
 

@@ -148,6 +148,7 @@ python -B scripts/test_evidence.py -v
 | 严格正性与参数选择的量词是否一致？ | 说明哪些初值严格、哪些非负，固定控制与辅助历史，区分逐点、闭段与全时选权。用[反例 119–121](Assumptions.md#pacbf-119)核查罚权上界和高阶初值。宣称能实现动态罚权时须给出同一轨迹的导数及执行证据，见[例 6.2](Chapter6Coverage.md#sacc62)。 |
 | 坐标表能否推出安全函数同阶？ | 分列真实坐标表、模型坐标表和指定输出。核查两侧状态域与低阶输入抵消，注明比较输入是环境空间还是允许集合。见[第 7.1 节](Chapter7Coverage.md#matching)与[反例 145](Assumptions.md#coordinate-145)。 |
 | 极值比较是否提前使用了待证安全性？ | 核对[搜索域](Chapter7Coverage.md#extrema721)中哪些约束由监测提供。若含重构状态安全，说明如何在未假设全段安全时启动比较。参照[零点论证](Chapter7Coverage.md#boundary721)和[反例 147](Assumptions.md#robust-trigger-147)。 |
+| 高阶导数中的消项和换列是否有效？ | 写明混合评价点、最高阶误差系数与低层递推，逐项核对真实链。参照[反例 148](Assumptions.md#mixed-evaluation-148)和[冻结形式的条件](TheoremIndex.md#evt-081)。所有低层初值、各阶误差界与端点的单侧导数要在同一保持段上核实。 |
 | 何时可以把鲁棒约束送入求解器？ | 区分精确极值、全域有效界和样本估计。检查未知符号的[双端约束](Chapter7Coverage.md#sign721)、[提升前后目标与可行域](Chapter7Coverage.md#program721)、保持时长和已验证输入的实际执行。 |
 | 事件触发能保证哪些量，覆盖到何时？ | 分清[任一分量与整组等号](Assumptions.md#vector-trigger-146)，检查初始严格裕量、段内连续性、首次时刻是否存在、无后继时的解域，以及[重置前后](Chapter7Coverage.md#reset721)各自的状态和指令。对监测界、真实安全、多段覆盖分别给证据。 |
 | 冻结程序与轨迹优化是否使用同一决策和约束？ | 核对时变盒、所有辅助行、末权重和自由松弛量。记录归一化尺度及权重如何换算，另查[目标二次性和积分最优性](Chapter6Coverage.md#objective63)。 |

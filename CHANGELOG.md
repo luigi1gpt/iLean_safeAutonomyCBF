@@ -2,6 +2,12 @@
 
 ## 未发布
 
+### 第 7.2.2 节 · 定理 7.2 的单保持区间版
+
+- 基于 [`92c93f0`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/92c93f086bbad41006b284c89641549c8703e954) 核查[式 (7.21)–(7.31)](docs/Chapter7Coverage.md#high-hold)。[反例 148](docs/Assumptions.md#mixed-evaluation-148)显示输出同阶不足以保证混合点消项。新增二阶完整展开、一般阶递推一致性及冻结列识别条件。
+- [单段条件版](docs/TheoremIndex.md#evt-098)由各层初值、有效极值和首次分量触界等条件证明闭段安全。补充[无触界分支](docs/TheoremIndex.md#evt-099)、[点态取优条件](docs/TheoremIndex.md#evt-093)和[联合取界的严格改善](Tests/HighJoint.lean#L206)。
+- 新增 [EVT-060 至 EVT-099](docs/TheoremIndex.md#high-hold)、9 个专题模块、6 个测试模块和[3 个下游模块](docs/LibraryUsage.md#high-hold)。第 7 章路线达到 4 / 5。保留 `v0.6.0` 为稳定基线。
+
 ### 第 7.2.1 节 · 定理 7.1 的单保持区间版
 
 - 基于 [`fd0194c`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/fd0194c97056bb222e812ad1520c461c8581d1b3) 形式化[式 (7.12)–(7.17)](docs/Chapter7Coverage.md#robust721)，证明极值存在的充分条件、输入符号的线性处理方式和备注 7.1 中两种下界相等的充要条件。
