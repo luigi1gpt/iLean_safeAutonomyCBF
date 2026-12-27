@@ -4,7 +4,9 @@
 
 每条主库公开具名定理或引理都有独立编号。按下表选择要证明的结论，也可用 Ctrl+F 搜索中文、英文、编号或 Lean 名称。条目中的完整声明名链接到源码对应行，复制名称即可在 Lean 中查询。
 
-**[第 7.2.2 节 · 定理 7.2 单段版](Chapter7Coverage.md#high-hold) · 开发版**　新增 [EVT-060 至 EVT-099](#high-hold)，主库累计 1266 条。参见[二阶求导](#evt-063)、[真实递推](#evt-068)、[冻结列检验](#evt-081)和[单段安全](#evt-098)。
+**[单智能体多段安全与时间覆盖](Chapter7Coverage.md#multi-hold) · 开发版**　新增 [EVT-100 至 EVT-133](#multi-hold)，主库累计 1300 条。参见[反例 149](Assumptions.md#event-zeno-149)、[非 Zeno 条件](#evt-113)、[定理 7.1](#evt-118)、[定理 7.2](#evt-132)与[永久末段](#evt-133)。
+
+**[第 7.2.2 节 · 定理 7.2 单段版](Chapter7Coverage.md#high-hold)**　[EVT-060 至 EVT-099](#high-hold)。参见[二阶求导](#evt-063)、[真实递推](#evt-068)、[冻结列检验](#evt-081)和[单段安全](#evt-098)。
 
 **[第 7.2.1 节 · 定理 7.1 单段版](Chapter7Coverage.md#safety721)**　[EVT-028 至 EVT-059](#robust-hold)。可直接查阅[单段安全](#evt-051)、[备注 7.1](#evt-042)、[线性提升](#evt-036)和[单点最优的适用范围](#evt-058)。
 
@@ -43,6 +45,9 @@
 | 当前 PACBF-QP 能否求解，下一步能否继续？ | [可行判据](#pacbf-050) · [取到最优解](#pacbf-052) · [递归可行](#pacbf-059) · [保持段端点](#pacbf-061) · [反例 122](Assumptions.md#pacbf-122) |
 | ACC 在制动力下降或出现扰动后还能保持安全吗？ | [整段力界](#pacbf-066) · [有限时间恢复](#pacbf-070) · [鲁棒安全](#pacbf-077) · [多步策略](#pacbf-080) · [反例 124](Assumptions.md#pacbf-124) |
 | 目标更小或存在扰动时需要核验什么？ | [固定状态换目标](#pacbf-051) · [激活比较](#pacbf-058) · [最坏余量](#pacbf-053) · [反例 123](Assumptions.md#pacbf-123) |
+| 每段严格起步就能排除 Zeno 吗？ | [反例 149](Assumptions.md#event-zeno-149) · [时间覆盖充要条件](#evt-110) · [一阶](#evt-113)和[高阶](#evt-114)可变裕量 |
+| 换指令后如何保证单智能体连续多段安全？ | [高阶重启](#evt-124) · [低层衔接](#evt-122) · [一阶多段](#evt-118) · [高阶活动段](#evt-131) · [高阶多段](#evt-132) |
+| 如果最后不再触发怎么办？ | [一阶永久保持](#evt-116) · [一阶有限事件](#evt-119) · [高阶永久保持](#evt-128) · [高阶有限事件](#evt-133) |
 | 两侧输出同阶就能在混合评价点消项吗？ | [反例 148](Assumptions.md#mixed-evaluation-148) · [低层一致性](#evt-066) · [实际输入列](#evt-080) |
 | 如何从高阶鲁棒行证明区间安全？ | [监测](#evt-071) · [极值](#evt-079) · [点态取优](#evt-093) · [边界延续](#evt-094) · [首次触界](#evt-098) · [无触界](#evt-099) |
 | 定理 7.1 在什么条件下成立？ | [速差内点](#evt-046) · [避免预设整段安全](#evt-047) · [首次分量触界](#evt-051) · [无触发](#evt-052) · [反例 147](Assumptions.md#robust-trigger-147) |
@@ -18056,6 +18061,486 @@ import ILeanSafeAutonomyCBF
 | 数学结论 | 给定闭段内真实输出、受约束层和末行非负。 |
 | Lean 声明 | [`SafeAutonomyCBF.EventDriven.theorem72_no_hit`](../ILeanSafeAutonomyCBF/EventDriven/HighSafety.lean#L128) |
 | 适用限制 | 无须构造虚拟事件，结论限于给定解域。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="multi-hold"></a>
+
+## 第 7 章 · 单智能体多段安全与时间覆盖
+
+<a id="evt-100"></a>
+
+### EVT-100 · 将随保持段变化的性质传至指定段
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Propagation of a segment dependent predicate |
+| 来源 | [第 7 章 · 有限前缀与时间覆盖（项目推论）](Chapter7Coverage.md#coverage-clock) |
+| 数学假设 | 首段起点满足性质，至指定段为止各段内可保持，各相邻端点可传递。 |
+| 数学结论 | 指定段的整个闭区间满足该段性质。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.through_piece`](../ILeanSafeAutonomyCBF/EventDriven/Coverage.lean#L25) |
+| 适用限制 | 相邻段可以有不同的导数和谓词。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-101"></a>
+
+### EVT-101 · 从分段性质得到闭前缀结论
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Common conclusion on a closed prefix |
+| 来源 | [第 7 章 · 有限前缀与时间覆盖（项目推论）](Chapter7Coverage.md#coverage-clock) |
+| 数学假设 | 各段局部保持、切换传递、初值及各段均可推出同一时间命题。 |
+| 数学结论 | 从起点到给定最后一个事件的闭区间均满足结论。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.through_prefix`](../ILeanSafeAutonomyCBF/EventDriven/Coverage.lean#L38) |
+| 适用限制 | 最后端点用旧段，不需后继证书。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-102"></a>
+
+### EVT-102 · 已覆盖时间集上的逐段归纳
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Induction on a covered time domain |
+| 来源 | [第 7 章 · 有限前缀与时间覆盖（项目推论）](Chapter7Coverage.md#coverage-clock) |
+| 数学假设 | 各段保持、相邻传递，初值成立且各段可推出公共结论，目标域有覆盖。 |
+| 数学结论 | 公共结论在目标域逐点成立。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.through_cover`](../ILeanSafeAutonomyCBF/EventDriven/Coverage.lean#L49) |
+| 适用限制 | 严格递增本身无法给出半轴覆盖。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-103"></a>
+
+### EVT-103 · 有限前缀接上永久保持
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Joining a finite prefix to a permanent hold |
+| 来源 | [第 7 章 · 有限前缀与时间覆盖（项目推论）](Chapter7Coverage.md#coverage-clock) |
+| 数学假设 | 同一时间命题在闭前缀与从其右端开始的半轴上均成立。 |
+| 数学结论 | 整个未来半轴上命题成立。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.through_tail`](../ILeanSafeAutonomyCBF/EventDriven/Coverage.lean#L61) |
+| 适用限制 | 需另证末段解及其保持性质。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-104"></a>
+
+### EVT-104 · 由 Lipschitz 界建立单个监测面的增长界
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Face growth bound from Lipschitz continuity |
+| 来源 | [第 7 章 · 首次触界与非 Zeno 条件（项目推论）](Chapter7Coverage.md#dwell-multi) |
+| 数学假设 | 起点读数距阈值有指定裕量，监测量在闭段上 Lipschitz 连续。 |
+| 数学结论 | 起点裕量及相对起点的线性变化界同时成立。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.FaceDwell.of_lipschitzOnWith`](../ILeanSafeAutonomyCBF/EventDriven/Dwell.lean#L32) |
+| 适用限制 | 仅涉及一个监测分量。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-105"></a>
+
+### EVT-105 · 单个监测面达到阈值的时间下界
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Minimum time to reach one monitored face |
+| 来源 | [第 7 章 · 首次触界与非 Zeno 条件（项目推论）](Chapter7Coverage.md#dwell-multi) |
+| 数学假设 | 终点不早于起点。给定裕量和变化上界，增长常数严格为正，终点达到阈值。 |
+| 数学结论 | 段长至少为裕量除以增长常数。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.FaceDwell.dwell_le`](../ILeanSafeAutonomyCBF/EventDriven/Dwell.lean#L40) |
+| 适用限制 | 得到严格正下界还需正裕量。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-106"></a>
+
+### EVT-106 · 一阶统一裕量保证严格起步
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Strict initial interior for first order observations |
+| 来源 | [第 7 章 · 首次触界与非 Zeno 条件（项目推论）](Chapter7Coverage.md#dwell-multi) |
+| 数学假设 | 所有一阶监测面有共同正裕量并满足增长界。 |
+| 数学结论 | 起点误差、速差及位移严格在界内。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Monitor.Dwell.inside`](../ILeanSafeAutonomyCBF/EventDriven/Dwell.lean#L56) |
+| 适用限制 | 只涉及当前段。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-107"></a>
+
+### EVT-107 · 一阶首次触界驻留时间下界
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | First order interevent time bound |
+| 来源 | [第 7 章 · 首次触界与非 Zeno 条件（项目推论）](Chapter7Coverage.md#dwell-multi) |
+| 数学假设 | 全部分量满足裕量与增长界，增长常数为正，终点是首次触界。 |
+| 数学结论 | 实际事件间隔至少为裕量除以增长常数。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Monitor.Dwell.dwell_le`](../ILeanSafeAutonomyCBF/EventDriven/Dwell.lean#L61) |
+| 适用限制 | 一段的下界不能直接推广至整列。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-108"></a>
+
+### EVT-108 · 高阶统一裕量保证严格起步
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Strict initial interior for high order observations |
+| 来源 | [第 7 章 · 首次触界与非 Zeno 条件（项目推论）](Chapter7Coverage.md#dwell-multi) |
+| 数学假设 | 所有高阶监测面有共同正裕量并满足增长界。 |
+| 数学结论 | 零阶至最高阶误差与位移的起点严格在界内。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.HighMonitor.Dwell.inside`](../ILeanSafeAutonomyCBF/EventDriven/Dwell.lean#L80) |
+| 适用限制 | 不负责验证高阶物理初值。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-109"></a>
+
+### EVT-109 · 高阶首次触界驻留时间下界
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | High order interevent time bound |
+| 来源 | [第 7 章 · 首次触界与非 Zeno 条件（项目推论）](Chapter7Coverage.md#dwell-multi) |
+| 数学假设 | 含各阶误差的全体监测面满足增长界和裕量，增长常数为正，终点首次触界。 |
+| 数学结论 | 实际间隔至少为裕量除以增长常数。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.HighMonitor.Dwell.dwell_le`](../ILeanSafeAutonomyCBF/EventDriven/Dwell.lean#L85) |
+| 适用限制 | 须包括所有可能触发的分量。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-110"></a>
+
+### EVT-110 · 覆盖半轴与实际段长部分和发散等价
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Full time coverage iff elapsed durations diverge |
+| 来源 | [第 7 章 · 首次触界与非 Zeno 条件（项目推论）](Chapter7Coverage.md#dwell-multi) |
+| 数学假设 | 给定严格递增的无穷事件序列，每个事件时刻均为有限实数。 |
+| 数学结论 | 覆盖从首时刻起的半轴当且仅当实际段长的部分和趋正无穷。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.covers_iff_duration_sum`](../ILeanSafeAutonomyCBF/EventDriven/Dwell.lean#L96) |
+| 适用限制 | 有限次触发后永久保持应另行处理。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-111"></a>
+
+### EVT-111 · 可变驻留时间下界排除有限聚积
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Divergent dwell lower bounds exclude accumulation |
+| 来源 | [第 7 章 · 首次触界与非 Zeno 条件（项目推论）](Chapter7Coverage.md#dwell-multi) |
+| 数学假设 | 逐段时长有下界且该下界的部分和趋正无穷。 |
+| 数学结论 | 事件时刻趋正无穷。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.tendsto_of_dwell_sum`](../ILeanSafeAutonomyCBF/EventDriven/Dwell.lean#L105) |
+| 适用限制 | 下界之和发散是充分条件。下界之和有限不能判定是否聚积。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-112"></a>
+
+### EVT-112 · 统一正驻留时间排除有限聚积
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Uniform positive dwell implies divergent ticks |
+| 来源 | [第 7 章 · 首次触界与非 Zeno 条件（项目推论）](Chapter7Coverage.md#dwell-multi) |
+| 数学假设 | 所有事件间隔有同一严格正下界。 |
+| 数学结论 | 事件时刻趋正无穷。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.tendsto_of_uniform_dwell`](../ILeanSafeAutonomyCBF/EventDriven/Dwell.lean#L113) |
+| 适用限制 | 允许更一般的非统一下界。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-113"></a>
+
+### EVT-113 · 一阶首次触界与变裕量覆盖判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Variable margin coverage for first order events |
+| 来源 | [第 7 章 · 首次触界与非 Zeno 条件（项目推论）](Chapter7Coverage.md#dwell-multi) |
+| 数学假设 | 每段有首次触界和正裕量、正增长界，裕量除以增长常数的部分和发散。 |
+| 数学结论 | 每段严格起步且所有闭段覆盖半轴。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Monitor.inside_and_covers`](../ILeanSafeAutonomyCBF/EventDriven/Dwell.lean#L122) |
+| 适用限制 | 还需检验真实输入和安全证书。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-114"></a>
+
+### EVT-114 · 高阶首次触界与变裕量覆盖判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Variable margin coverage for high order events |
+| 来源 | [第 7 章 · 首次触界与非 Zeno 条件（项目推论）](Chapter7Coverage.md#dwell-multi) |
+| 数学假设 | 逐段首次触界，全部监测量共同满足正裕量及正增长界，各段比值的部分和发散。 |
+| 数学结论 | 每段监测严格起步且闭段覆盖半轴。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.HighMonitor.inside_and_covers`](../ILeanSafeAutonomyCBF/EventDriven/Dwell.lean#L133) |
+| 适用限制 | 高阶安全层的衔接需独立检验。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-115"></a>
+
+### EVT-115 · 可更新模型的一阶闭段结论
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | First contact with a refreshed first order model |
+| 来源 | [第 7 章 · 定理 7.1 的分段执行（项目推论）](Chapter7Coverage.md#sequence71) |
+| 数学假设 | 一阶保持段证书、起点输出非负、任一分量首次触界。 |
+| 数学结论 | 该闭段上真实输出和当前输入下的 CBF 残差非负。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.LowPiece.contact`](../ILeanSafeAutonomyCBF/EventDriven/LowSequence.lean#L53) |
+| 适用限制 | 端点仅使用该段指令。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-116"></a>
+
+### EVT-116 · 一阶永久无触界保持
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Permanent first order hold without contact |
+| 来源 | [第 7 章 · 定理 7.1 的分段执行（项目推论）](Chapter7Coverage.md#sequence71) |
+| 数学假设 | 同一条指令在整个未来半轴上有一阶保持证书，起点输出非负且之后无触界。 |
+| 数学结论 | 该半轴真实输出非负。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.LowPiece.forever`](../ILeanSafeAutonomyCBF/EventDriven/LowSequence.lean#L63) |
+| 适用限制 | 给定全时保持解，未证明其存在。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-117"></a>
+
+### EVT-117 · 定理 7.1 的有限事件前缀
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Theorem 7.1 on a finite event prefix |
+| 来源 | [第 7 章 · 定理 7.1 的分段执行（项目推论）](Chapter7Coverage.md#sequence71) |
+| 数学假设 | 同一物理轨迹、输出及其安全初值，前 N 段各有一阶证书和首次触界。 |
+| 数学结论 | 首时刻至第 N 次事件的闭前缀输出非负，包含零次事件。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.theorem71_prefix`](../ILeanSafeAutonomyCBF/EventDriven/LowSequence.lean#L78) |
+| 适用限制 | 不要求之后仍可求解。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-118"></a>
+
+### EVT-118 · 定理 7.1 的多保持区间条件版
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Conditional Theorem 7.1 across event holds |
+| 来源 | [第 7 章 · 定理 7.1 的分段执行（条件修正版）](Chapter7Coverage.md#sequence71) |
+| 数学假设 | 同一物理轨迹和输出，逐段共同解、有效界、可行保持指令、严格起步及首次触界，起点安全，目标时间集有覆盖。 |
+| 数学结论 | 真实输出在整个指定时间集非负。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.theorem71_multi`](../ILeanSafeAutonomyCBF/EventDriven/LowSequence.lean#L93) |
+| 适用限制 | 不保证下一指令存在，也不能越过未覆盖的聚积时刻。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-119"></a>
+
+### EVT-119 · 定理 7.1 的有限事件与永久末段
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Theorem 7.1 with a permanent final hold |
+| 来源 | [第 7 章 · 定理 7.1 的分段执行（条件修正版）](Chapter7Coverage.md#sequence71) |
+| 数学假设 | 有限事件前缀与安全初值，最后一次事件后有固定指令的一阶保持证书，之后无触界。 |
+| 数学结论 | 未来整个半轴真实输出非负。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.theorem71_tail`](../ILeanSafeAutonomyCBF/EventDriven/LowSequence.lean#L102) |
+| 适用限制 | 永久末段须有覆盖整个剩余半轴的共同解。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-120"></a>
+
+### EVT-120 · 受约束层的非负性跨段传递
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Transfer of constrained level nonnegativity |
+| 来源 | [第 7 章 · 高阶重启与换段条件（项目推论）](Chapter7Coverage.md#restart-multi) |
+| 数学假设 | 每个低层新段值不低于旧段值，旧段各低层非负。 |
+| 数学结论 | 新段起点全部受约束层非负。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.LayerLink.transfer`](../ILeanSafeAutonomyCBF/EventDriven/Restart.lean#L27) |
+| 适用限制 | 逐层不下降为充分条件，未约束末级残差。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-121"></a>
+
+### EVT-121 · 真实递推的共同状态表示
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | State representation of physical levels |
+| 来源 | [第 7 章 · 高阶重启与换段条件（项目推论）](Chapter7Coverage.md#restart-multi) |
+| 数学假设 | 状态函数给出可微低层递推，输入无关等式成立，给定驻域真实解与唯一微分域。 |
+| 数学结论 | 低于输入阶的真实递推等于相应状态函数沿解的取值。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.StateLayers.eq_on`](../ILeanSafeAutonomyCBF/EventDriven/Restart.lean#L46) |
+| 适用限制 | 只要求生成下一个受约束层所需的可微性。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-122"></a>
+
+### EVT-122 · 共同状态函数保证高阶换段衔接
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Common state functions link adjacent holds |
+| 来源 | [第 7 章 · 高阶重启与换段条件（项目推论）](Chapter7Coverage.md#restart-multi) |
+| 数学假设 | 两段共享真实轨迹和切换状态、共同状态函数与增益，满足两侧解及域条件。 |
+| 数学结论 | 切换处全部低层可传递。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.StateLayers.link`](../ILeanSafeAutonomyCBF/EventDriven/Restart.lean#L62) |
+| 适用限制 | 不要求新旧模型相同，也未给出新段监测裕量。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-123"></a>
+
+### EVT-123 · 二阶真实输入阶保证低层衔接
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Second input degree implies a physical level link |
+| 来源 | [第 7 章 · 高阶重启与换段条件（项目推论）](Chapter7Coverage.md#restart-multi) |
+| 数学假设 | 真实输出输入阶为二，同一真实轨迹分别在两个唯一微分域求解，切换点属于两域且增益相同。 |
+| 数学结论 | 真实输出和第一层可直接跨段传递。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.LayerLink.two`](../ILeanSafeAutonomyCBF/EventDriven/Restart.lean#L74) |
+| 适用限制 | 输入相关的二阶残差可以跳变。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-124"></a>
+
+### EVT-124 · 同步后的高阶严格起步充要条件
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Strict high order restart after state synchronization |
+| 来源 | [第 7 章 · 高阶重启与换段条件（项目推论）](Chapter7Coverage.md#restart-multi) |
+| 数学假设 | 正阶、模型重置、实际新段共同解与唯一微分域，状态和位移阈值为正。 |
+| 数学结论 | 严格起步等价于新输入下的速差严格合规且二至最高阶误差导数逐项严格合规。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.high_inside_reset_iff`](../ILeanSafeAutonomyCBF/EventDriven/Restart.lean#L90) |
+| 适用限制 | 只同步状态或校正速差仍可能触及高阶界。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-125"></a>
+
+### EVT-125 · 高阶初值的物理与增广表示等价
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Physical and lifted initial conditions agree |
+| 来源 | [第 7 章 · 高阶保持段的物理递推（项目推论）](Chapter7Coverage.md#sequence72) |
+| 数学假设 | 阶数为正，有高阶保持段证书，起点在唯一微分域内。 |
+| 数学结论 | 起点增广安全等价于真实输出各受约束层非负。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.HighPiece.initial_iff`](../ILeanSafeAutonomyCBF/EventDriven/HighPiece.lean#L49) |
+| 适用限制 | 不包含最高阶残差。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-126"></a>
+
+### EVT-126 · 在原导数域上验证闭子段
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | High order safety on a closed restriction |
+| 来源 | [第 7 章 · 高阶保持段的物理递推（项目推论）](Chapter7Coverage.md#sequence72) |
+| 数学假设 | 阶数大于一，有高阶证书、正时长闭前缀、原域导数唯一、物理低层初值合规，半开段严格监测且闭段在界内。 |
+| 数学结论 | 以原域计算的真实零至末级递推在该前缀上非负。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.HighPiece.on_closed`](../ILeanSafeAutonomyCBF/EventDriven/HighPiece.lean#L62) |
+| 适用限制 | 只能在同一保持解上限制时间域。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-127"></a>
+
+### EVT-127 · 高阶触界闭段上的物理全链非负
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | All physical inequalities through high order contact |
+| 来源 | [第 7 章 · 高阶保持段的物理递推（项目推论）](Chapter7Coverage.md#sequence72) |
+| 数学假设 | 阶数大于一，闭段证书、首次触界与初始低层非负。 |
+| 数学结论 | 整个闭段的真实输出、低层和末行均非负。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.HighPiece.contact`](../ILeanSafeAutonomyCBF/EventDriven/HighPiece.lean#L107) |
+| 适用限制 | 使用旧段的单侧导数。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-128"></a>
+
+### EVT-128 · 高阶永久无触界保持
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Permanent high order hold without contact |
+| 来源 | [第 7 章 · 高阶保持段的物理递推（项目推论）](Chapter7Coverage.md#sequence72) |
+| 数学假设 | 阶数大于一，整个未来半轴上的高阶证书、物理低层初值非负且此后无触界。 |
+| 数学结论 | 在同一半轴上计算的零至末级递推处处非负。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.HighPiece.forever`](../ILeanSafeAutonomyCBF/EventDriven/HighPiece.lean#L118) |
+| 适用限制 | 须有实际的全时共同保持解。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-129"></a>
+
+### EVT-129 · 高阶前缀指定段的真实全链非负
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Physical levels on the final piece of a prefix |
+| 来源 | [第 7 章 · 定理 7.2 的分段执行（项目推论）](Chapter7Coverage.md#sequence72) |
+| 数学假设 | 阶数大于一，前 $N+1$ 段各有高阶证书和首次触界，首段低层初值非负，切换满足层间传递条件。 |
+| 数学结论 | 在编号 N 的闭段上真实零至末级递推非负。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.theorem72_piece`](../ILeanSafeAutonomyCBF/EventDriven/HighSequence.lean#L26) |
+| 适用限制 | 从零编号，不要求再有后继。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-130"></a>
+
+### EVT-130 · 定理 7.2 的有限闭前缀
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Theorem 7.2 on a finite closed prefix |
+| 来源 | [第 7 章 · 定理 7.2 的分段执行（项目推论）](Chapter7Coverage.md#sequence72) |
+| 数学假设 | 阶数大于一，非空有限前缀的每段都有高阶证书和首次触界，首段低层初值及段间衔接合规。 |
+| 数学结论 | 真实输出在整个闭前缀非负。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.theorem72_prefix`](../ILeanSafeAutonomyCBF/EventDriven/HighSequence.lean#L43) |
+| 适用限制 | 不声称任意多次重启都可行。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-131"></a>
+
+### EVT-131 · 活动保持段的真实全链安全性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | All physical levels of the active event hold |
+| 来源 | [第 7 章 · 定理 7.2 的分段执行（项目推论）](Chapter7Coverage.md#sequence72) |
+| 数学假设 | 阶数大于一，有逐段证书、首次触界、低层初值与切换衔接，时钟覆盖首时刻后的半轴。 |
+| 数学结论 | 每一时刻按活动段的导数求值，零至末级递推全部非负。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.theorem72_active`](../ILeanSafeAutonomyCBF/EventDriven/HighSequence.lean#L58) |
+| 适用限制 | 切换时选择新段，未要求跨切换点双侧可微。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-132"></a>
+
+### EVT-132 · 定理 7.2 的多保持区间条件版
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Conditional Theorem 7.2 across event holds |
+| 来源 | [第 7 章 · 定理 7.2 的分段执行（条件修正版）](Chapter7Coverage.md#sequence72) |
+| 数学假设 | 阶数大于一，有逐段共同解、有效界与递推、严格起步及首次触界，首段低层初值合规，切换层衔接且目标域被覆盖。 |
+| 数学结论 | 真实输出在全部指定时刻非负。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.theorem72_multi`](../ILeanSafeAutonomyCBF/EventDriven/HighSequence.lean#L71) |
+| 适用限制 | 仅对给定执行成立，未证明全时解存在或递归可行。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-133"></a>
+
+### EVT-133 · 定理 7.2 的有限事件与永久末段
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Theorem 7.2 with a permanent final hold |
+| 来源 | [第 7 章 · 定理 7.2 的分段执行（条件修正版）](Chapter7Coverage.md#sequence72) |
+| 数学假设 | 阶数大于一，非空有限前缀合规，最后重启的低层可传递，末段有完整半轴证书且无后继触界。 |
+| 数学结论 | 未来整个半轴的物理输出非负。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.theorem72_tail`](../ILeanSafeAutonomyCBF/EventDriven/HighSequence.lean#L85) |
+| 适用限制 | 若初始时即永久保持，直接使用高阶永久保持结论。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
 <a id="maintenance"></a>

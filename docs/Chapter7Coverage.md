@@ -1,8 +1,8 @@
 # 第 7 章逐式核查 · 未知动力学与事件触发控制
 
-[路线 11](BookMap.md#step-11) · [第 7.2.2 节](#high-hold) · [反例 148](Assumptions.md#mixed-evaluation-148) · [定理 7.2](#safety722) · [本批复验](#verify722) · [一阶单段安全](#safety721) · [反例 147](Assumptions.md#robust-trigger-147) · [备注 7.1](#row721) · [事件优化](#program721) · [一阶复验](#verify-robust721) · [第 7.2.1 节](#event721) · [反例 146](Assumptions.md#vector-trigger-146) · [重置](#reset721) · [基础复验](#verify721) · [相对阶接口](Architecture.md#model-matching) · [反例 145](Assumptions.md#coordinate-145) · [独立下游](LibraryUsage.md#model-matching) · [复验方法](#verification) · [维护规则](#update)
+[路线 11](BookMap.md#step-11) · [多段安全](#multi-hold) · [反例 149](Assumptions.md#event-zeno-149) · [本批复验](#verify-multi) · [第 7.2.2 节](#high-hold) · [反例 148](Assumptions.md#mixed-evaluation-148) · [定理 7.2](#safety722) · [高阶单段复验](#verify722) · [一阶单段安全](#safety721) · [反例 147](Assumptions.md#robust-trigger-147) · [备注 7.1](#row721) · [事件优化](#program721) · [一阶复验](#verify-robust721) · [第 7.2.1 节](#event721) · [反例 146](Assumptions.md#vector-trigger-146) · [重置](#reset721) · [基础复验](#verify721) · [相对阶接口](Architecture.md#model-matching) · [反例 145](Assumptions.md#coordinate-145) · [独立下游](LibraryUsage.md#model-matching) · [复验方法](#verification) · [维护规则](#update)
 
-**当前范围**　以 [v0.6.0](Release.md#v0-6-0) 为稳定基线，本批从 [`92c93f0`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/92c93f086bbad41006b284c89641549c8703e954) 开始。第 7 章已完成 4 / 5 项，累计 110 条主库结论，本批新增 [40 条](TheoremIndex.md#high-hold)。已证明[定理 7.1](#robust721)和[定理 7.2](#safety722)各自的单保持区间条件版。未进入第 7.2.3 节。
+**当前范围**　以 [v0.6.0](Release.md#v0-6-0) 为稳定基线，本批从 [`81f3fd5`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/81f3fd534599edfd83ec961361b69d9f3303346d) 开始。第 7 章已完成 5 / 6 项，累计 144 条主库结论。本批新增 [34 条](TheoremIndex.md#multi-hold)，将[定理 7.1](#sequence71)和[定理 7.2](#sequence72)推广到单智能体多保持区间，区分已覆盖时间集上的安全性、无穷事件的时间覆盖和永久保持。未进入第 7.2.3 节。
 
 ## 第 7.1 节 · 真实系统与仿射模型
 
@@ -110,7 +110,7 @@ lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.Mo
 | (7.9)–(7.11) | [误差界与状态盒](#hold721) | 位移界与驻域条件分别检查。 |
 | (7.12)–(7.17)、备注 7.1、定理 7.1 | [极值](#extrema721)、[符号选择](#sign721)、[保守性](#row721)、[事件优化](#program721)与[区间安全](#safety721) | [补齐边界论证](#boundary721)，保留给定共同解和分量触界条件。 |
 | (7.18) | [两种等号语义](#trigger721)与[反例 146](Assumptions.md#vector-trigger-146) | 监测连续时间的精确首次触界。 |
-| (7.19)–(7.20)、算法 1 | [状态同步、漂移修正与新输入](#reset721)及[单段调用](#hold721) | 未形式化求解器、带容差的事件检测、测量不确定性或多段无聚积。 |
+| (7.19)–(7.20)、算法 1 | [状态同步、漂移修正与新输入](#reset721)及[单段调用](#hold721) | 未形式化求解器、带容差的事件检测、测量不确定性。[排除聚积的条件](#dwell-multi)另证。 |
 
 <a id="error721"></a>
 
@@ -505,6 +505,119 @@ lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.Hi
 ```
 
 [双积分器下游](LibraryUsage.md#high-hold)从总入口核实实际递推、精确极值和首次触界，并对[任意提前截止时刻](../integration/Downstream/IntegralDemo/HighHold.lean#L145) $0<c<1/2$ 证明 $[0,c]$ 上真实零至二阶递推非负。独立客户端可重放这三个模块。
+
+<a id="multi-hold"></a>
+
+## 单智能体多段安全与时间覆盖
+
+本批接续[定理 7.1](#safety721)与[定理 7.2](#safety722)的单段条件版。目标分为两步。先证明已执行各段的安全性，再证明这些段是否覆盖所关心的每个时刻。即使每段都安全、每次都能重置到严格内点，第二步仍可能失败，见[反例 149](Assumptions.md#event-zeno-149)。
+
+| 执行方式 | 实际可用的结论 | 还要检查的证据 |
+| --- | --- | --- |
+| 有限个已完成的保持段 | 闭前缀安全，包含最后一次触发时刻 | 各段共同执行、首次触界，必要的低层衔接 |
+| 无穷多个有限保持段 | 每个已覆盖时刻安全 | 若目标是整个半轴，再证事件时刻趋正无穷 |
+| 最后一次触发后永久保持 | 有限前缀与余下半轴均安全 | 用最后的固定指令给出余下半轴的共同解、证书与无触界证明 |
+| 事件在有限时间聚积 | 仅凭逐段证明能得到极限以前的结论 | 极限处延拓及此后的执行需额外证明 |
+
+<a id="coverage-clock"></a>
+
+### 怎样从闭段证明拼接结论
+
+复用采样时钟 [`Schedule`](../ILeanSafeAutonomyCBF/SampledData/Schedule.lean) 和[有限前缀覆盖](../ILeanSafeAutonomyCBF/SampledData/IntervalSafety.lean#L22)。给定一条真实轨迹 $x$，在每个 $J_n=[t_n,t_{n+1}]$ 上独立验证同一真实系统和该段模型共享指令。相邻段在同一真实状态换段。也可先拼接逐段解，再用 `IsExecution.solution_stitch` 得到每个闭段的解证明。模型、指令和误差导数可以在切换处改变。
+
+对依赖当前段的性质 $S_n(t)$，假设它从段首传到整段，且旧段终点的 $S_n(t_{n+1})$ 能推出新段起点的 $S_{n+1}(t_{n+1})$。[EVT-100](TheoremIndex.md#evt-100) 逐段归纳到指定段。[EVT-101](TheoremIndex.md#evt-101) 使用所有段都能推出的同一命题得到闭前缀结论。[EVT-102](TheoremIndex.md#evt-102) 将归纳应用于任意有覆盖见证的时间集。所有有限前缀只要求实际用到的段有证书，时钟后续取值不代表另有可行执行。[EVT-103](TheoremIndex.md#evt-103) 把闭前缀接到永久保持的尾段上。
+
+<a id="dwell-multi"></a>
+
+### 首次触界何时排除 Zeno
+
+把任一观测分量写成 $f$，阈值为 $r$，第 $n$ 段起点与终点为 $a,b$。对本段所有可能触发的分量，要求同一对 $\eta_n,L_n>0$ 满足
+
+$$
+|f(a)|+\eta_n\le r,\qquad
+|f(t)-f(a)|\le L_n(t-a)\quad(a\le t\le b).
+$$
+
+[EVT-104](TheoremIndex.md#evt-104) 说明段内 Lipschitz 界足够。实际只需要相对本段起点的变化界，不要求跨切换点连续。若 $|f(b)|=r$，由三角不等式得到 $\eta_n\le L_n(b-a)$，这就是 [EVT-105](TheoremIndex.md#evt-105)。对一阶监测，[EVT-106](TheoremIndex.md#evt-106)、[EVT-107](TheoremIndex.md#evt-107) 分别给出严格起步和驻留下界。高阶情形 [EVT-108](TheoremIndex.md#evt-108)、[EVT-109](TheoremIndex.md#evt-109) 同时检查位移及零至最高阶误差。仅知道最高阶误差的幅值上界，并不能控制其变化速度。
+
+对于严格递增且每一项均有限的无限时钟，[EVT-110](TheoremIndex.md#evt-110) 给出精确判据
+
+$$
+[t_0,+\infty)\subseteq\bigcup_{n\ge0}J_n
+\quad\Longleftrightarrow\quad
+\sum_{n=0}^{N-1}(t_{n+1}-t_n)\longrightarrow+\infty
+\quad\Longleftrightarrow\quad t_N\longrightarrow+\infty.
+$$
+
+[EVT-111](TheoremIndex.md#evt-111) 允许用任意可证的下界序列代替实际段长来给出充分条件。[EVT-112](TheoremIndex.md#evt-112) 处理统一正下界。特别地，起步裕量统一为至少 $\eta>0$、各段增长常数至多为 $L>0$ 时，$t_{n+1}-t_n\ge\eta/L$。[EVT-113](TheoremIndex.md#evt-113)、[EVT-114](TheoremIndex.md#evt-114) 把一阶或高阶实际首次触界和逐段证据直接接到时间覆盖，只要求
+
+$$
+\sum_{n=0}^{N-1}\frac{\eta_n}{L_n}\longrightarrow+\infty.
+$$
+
+用于比较的下界可以偏小，其部分和收敛不能反推出 Zeno。
+
+| 样本 | 间隔 | 验证边界 |
+| --- | --- | --- |
+| [反例 149](../Tests/Counterexamples/EventZeno.lean#L368) | $2^{-(n+1)}$ | 有界真实轨迹、严格正鲁棒行、逐段首次触界，却只覆盖 $[0,1)$ |
+| [谐和间隔](../Tests/EventDwell.lean#L74) | $1/(n+1)$ | 监测与时钟正例，间隔趋零且无统一正下界，仍覆盖半轴 |
+| [二阶负向触界](../Tests/EventDwell.lean#L130) | $1/2$ | $e=-t^3/3$，$e''=-2t$，仅最高阶在负向触界，$\eta=1,L=2$ 的下界取等 |
+
+<a id="sequence71"></a>
+
+### 定理 7.1 · 多保持区间条件版
+
+[`LowPiece`](../ILeanSafeAutonomyCBF/EventDriven/LowSequence.lean)保留每段各自的模型、域、搜索界、控制及监测数据。给定同一真实轨迹和输出，证书要求新指令可执行、通过鲁棒行、共同解驻域、真实速度连续和监测严格起步等。初始输出非负另行提供。这样，后续段的初始安全由归纳得到。
+
+[EVT-115](TheoremIndex.md#evt-115) 在当前闭段使用有效全域下界，证明输出及当前指令的一阶残差非负。[EVT-117](TheoremIndex.md#evt-117) 归纳至前 $N$ 次触发，包含 $N=0$ 的初始时刻。[EVT-118](TheoremIndex.md#evt-118) 对任意有覆盖见证的 $I$ 给出
+
+$$
+b(x(t_0))\ge0\quad\Longrightarrow\quad
+\forall t\in I,\ b(x(t))\ge0.
+$$
+
+若最后一次事件后永久不触发，[EVT-116](TheoremIndex.md#evt-116) 将同一个半轴解限制至每个所需闭段，应用无触界定理。[EVT-119](TheoremIndex.md#evt-119) 再接上有限前缀。没有找到下一次事件并不能代替“整个余下半轴有解且无触界”。
+
+<a id="restart-multi"></a>
+
+### 切换处怎样核查高阶初值与监测裕量
+
+**物理低层。** 记 $h=b\circ x$，按各段自身的导数域计算
+
+$$
+\psi_0^J=h,\qquad
+\psi_{i+1}^J=D_J\psi_i^J+\alpha_{i+1}(\psi_i^J).
+$$
+
+这里按书中习惯把第一个增益记作 $\alpha_1$，对应 Lean 的 `α 0`。对每次换段，可采用的充分条件为 $\psi_i^{J_n}(t_{n+1})\le\psi_i^{J_{n+1}}(t_{n+1})$，$0\le i<m$。[EVT-120](TheoremIndex.md#evt-120) 传递旧段的非负性。这个条件允许低层上跳，也强于只要求新值非负。末级残差不在这一条件中。
+
+- [EVT-121](TheoremIndex.md#evt-121)、[EVT-122](TheoremIndex.md#evt-122) 提供一般阶的证明路径。若存在同一组状态函数 $\Phi_i$，$\Phi_0=b$，对 $i+1<m$ 满足 $D\Phi_i(z)F(z,u)+\alpha_{i+1}(\Phi_i(z))=\Phi_{i+1}(z)$，且具有所需可微性，则各段物理低层都等于 $\Phi_i(x)$，切换时相等。
+- 二阶情形 [EVT-123](TheoremIndex.md#evt-123) 可直接从真实输出输入阶为 2 和两侧驻域解推出衔接。输入可跳变。[标量切换测试](../Tests/EventRestart.lean#L176)把一阶系统的输入从 1 换到 $-2$，状态连续但第一层值从 2 变至 $-1$。这个例子检验仅凭状态连续传递导数的风险，不满足二阶输入阶前提。
+
+**监测裕量。** [EVT-124](TheoremIndex.md#evt-124) 证明，在状态同步、状态与位移半径为正并有新段解时，严格起步等价于新指令下的速差及二至最高阶误差导数逐项严格在界内。可先用[一阶重置判据](../ILeanSafeAutonomyCBF/EventDriven/Reset.lean#L81)检验速差。[三维重置测试](../Tests/EventRestart.lean#L138)中 $x=(t^3/3,t^2,t)$、$y=(0,0,t)$，起点状态和速差均为零，二阶误差为 $(0,2,0)$。相应半径为 2 时起点已触界，大于 2 时才严格起步。起点触界不等同于一次正延迟的首次事件。
+
+<a id="sequence72"></a>
+
+### 定理 7.2 · 多保持区间条件版
+
+[`HighPiece`](../ILeanSafeAutonomyCBF/EventDriven/HighPiece.lean)在多段定理中共用物理输出、增益和阶数 $m>1$，逐段核实模型、实际输入、误差光滑性、递推一致性、有效界、严格起步及边界严格改善等单段条件。[EVT-125](TheoremIndex.md#evt-125) 证明物理低层初值和增广安全等价。[EVT-126](TheoremIndex.md#evt-126) 限制到闭子段时逐阶核对误差导数，保证新终点也对应同一保持解。[EVT-127](TheoremIndex.md#evt-127) 在首次触界的闭段上给出零至末级全部物理不等式。
+
+- [EVT-129](TheoremIndex.md#evt-129) 从首段低层初值和换段衔接归纳到任意指定段，包括该段的末行非负。[EVT-130](TheoremIndex.md#evt-130) 得到非空有限闭前缀的真实输出安全。
+- [EVT-132](TheoremIndex.md#evt-132) 对任意已覆盖的时间集证明物理输出非负。若半轴被覆盖，[EVT-131](TheoremIndex.md#evt-131) 对活动段进一步证明每个 $0\le i\le m$ 的物理层都非负。切换时旧段有自己的闭段结论，活动段的残差使用新指令，无需在切换点求双侧导数。
+- 若从起点即永久保持，用 [EVT-128](TheoremIndex.md#evt-128)。若有限次事件后永久保持，用 [EVT-133](TheoremIndex.md#evt-133) 在最后事件另证从旧段到半轴末段的低层衔接，再得到整个半轴输出安全。
+
+**结论的量词。** 这些结果对每条满足证书的给定执行成立。未从单次 QP 可行推出后继指令一定存在，未证明任意重置律都满足裕量、全时解存在或无条件排除 Zeno。反例 149 也没有验证原书指定的累积补偿和最优选择。下一项多智能体扩展尚未开展。
+
+<a id="verify-multi"></a>
+
+### 复验单智能体的多段接口
+
+```powershell
+lake --no-cache build Tests.Counterexamples.EventZeno Tests.EventDwell Tests.EventRestart
+lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.EventSequence IntegralDemo.HighSequence
+```
+
+[独立下游](LibraryUsage.md#multi-hold)包含一阶持续触发、三次触发后保持、二阶周期触发和静止永久保持四种执行。
 
 <a id="update"></a>
 
