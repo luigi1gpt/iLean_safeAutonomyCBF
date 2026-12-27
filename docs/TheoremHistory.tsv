@@ -1155,3 +1155,14 @@ v0.6.0-dev	RACBF-090	add	SafeAutonomyCBF.RACBF.Gap.margin_upper	1131040958055871
 v0.6.0-dev	RACBF-091	add	SafeAutonomyCBF.RACBF.Gap.margin_lower_on	17472317534784576158	闭保持段上的余量下界
 v0.6.0-dev	RACBF-092	add	SafeAutonomyCBF.RACBF.Gap.step_failure	6311625044178626403	余量损失导致后继不可行
 v0.6.0-dev	RACBF-093	add	SafeAutonomyCBF.RACBF.Gap.step_feasible	9884450638442346008	初始余量足以保证终点重求解
+v0.7.0-dev	MDL-001	add	SafeAutonomyCBF.ModelMatching.HasInputDegreeOn.unique	645125117380813859	输入首次出现的阶唯一
+v0.7.0-dev	MDL-002	add	SafeAutonomyCBF.ModelMatching.HasInputDegreeOn.iteratedDerivWithin_eq	9974361445820708702	真实输出低阶导数等于参考链
+v0.7.0-dev	MDL-003	add	SafeAutonomyCBF.ModelMatching.HasInputDegreeOn.iteratedDerivWithin_leading	1931264916765685744	真实输出首个含输入的导数
+v0.7.0-dev	MDL-004	add	SafeAutonomyCBF.ModelMatching.chain_field	11885655454876171409	仿射参考链化为漂移链
+v0.7.0-dev	MDL-005	add	SafeAutonomyCBF.ModelMatching.hasInputDegreeOn_field_iff	9710310167380594984	仿射场上的两种相对阶证书等价
+v0.7.0-dev	MDL-006	add	SafeAutonomyCBF.ModelMatching.KnownCoordinateDegrees.unique	3358022320339969193	固定坐标系的已知阶数表唯一
+v0.7.0-dev	MDL-007	add	SafeAutonomyCBF.ModelMatching.CoordinatesMatch.output	6717815182258366232	从坐标表取出安全输出证书
+v0.7.0-dev	MDL-008	add	SafeAutonomyCBF.ModelMatching.matches_iff_rows	14545582650402901377	安全输出同阶的模型输入行判据
+v0.7.0-dev	MDL-009	add	SafeAutonomyCBF.ModelMatching.of_velocity_range	1934715928698434973	按速度集合迁移输出相对阶
+v0.7.0-dev	MDL-010	add	SafeAutonomyCBF.ModelMatching.of_same_drift	18195251899379827314	相同漂移和输入像保证同阶
+v0.7.0-dev	MDL-011	add	SafeAutonomyCBF.ModelMatching.MatchesOutput.leading_on	4400839334597074070	共同输入下真实输出与模型输出的高阶导数

@@ -4,7 +4,9 @@
 
 每条主库公开具名定理或引理都有独立编号。按下表选择要证明的结论，也可用 Ctrl+F 搜索中文、英文、编号或 Lean 名称。条目中的完整声明名链接到源码对应行，复制名称即可在 Lean 中查询。
 
-**[v0.6.0 正式版](Release.md#v0-6-0) · [定义 6.1–6.2 和定理 6.1–6.4 的条件版](Chapter6Coverage.md)**　全库 1156 条公开定理与引理。查阅 [PACBF 证书](#pacbf-001)、[受限域与沿解安全](#pacbf-082)、[严格保持与选权](#pacbf-017)、[目标归一化](#pacbf-033)、[辅助行与跟踪](#pacbf-042)、[逐点可行判据](#pacbf-050)、[物理安全过程投影](#pacbf-105)、[全时解存在](#dyn-027)、[PACBF 全时安全](#pacbf-107)、[持续饱和与目标切换](#pacbf-112)、[四阶跟踪](#pacbf-117)、[冻结最优解存在](#pacbf-127)、[最优反馈正则性](#racbf-079)、[执行分支覆盖](#ada-035)、[硬指令一致性](#pacbf-133)、[零斜率消元](#ada-037)、[辅助限幅与包含方向](#ada-043)、[全域冻结门槛](#racbf-087)、[严格合格域](#racbf-088)、[后继不可行](#racbf-092)、[初始余量](#racbf-093)、[RACBF 沿解软行](#racbf-074)、[RACBF 全时安全](#racbf-073)、[递归可行性](#pacbf-059)、[两种激活与首次采样](#pacbf-088)、[一步与有限步充要条件](#pacbf-093)、[真实保持段](#pacbf-095)、[保持段安全](#pacbf-061)、[时变力界](#pacbf-062)、[保持裕量与受扰安全](#pacbf-097)、[RACBF](#racbf-001)及[第 6.3.1 节的优化问题](#racbf-032)。 第 6.3.2 节见[两类方法比较](#ada-001)及[混合模型](#ada-023)。第 6.3.3 节见[受扰安全](#racbf-056)与[同增益消元](#racbf-060)及[两行联合保持](#racbf-064)。
+**[第 7.1 节 · 模型匹配](Chapter7Coverage.md) · 开发版**　新增 11 条，主库累计 1167 条。查阅[真实系统的一般输入阶](#mdl-001)、[与定义 3.1 的等价性](#mdl-005)、[假设 7.1](#mdl-006)、[逐行充要条件](#mdl-008)、[速度集合](#mdl-009)、[仿射输入像](#mdl-010)及[共同输入](#mdl-011)。[反例 145](Assumptions.md#coordinate-145)说明为什么需要单独验证安全输出。
+
+**[v0.6.0 正式版](Release.md#v0-6-0) · [定义 6.1–6.2 和定理 6.1–6.4 的条件版](Chapter6Coverage.md)**　该版本含 1156 条公开定理与引理。查阅 [PACBF 证书](#pacbf-001)、[受限域与沿解安全](#pacbf-082)、[严格保持与选权](#pacbf-017)、[目标归一化](#pacbf-033)、[辅助行与跟踪](#pacbf-042)、[逐点可行判据](#pacbf-050)、[物理安全过程投影](#pacbf-105)、[全时解存在](#dyn-027)、[PACBF 全时安全](#pacbf-107)、[持续饱和与目标切换](#pacbf-112)、[四阶跟踪](#pacbf-117)、[冻结最优解存在](#pacbf-127)、[最优反馈正则性](#racbf-079)、[执行分支覆盖](#ada-035)、[硬指令一致性](#pacbf-133)、[零斜率消元](#ada-037)、[辅助限幅与包含方向](#ada-043)、[全域冻结门槛](#racbf-087)、[严格合格域](#racbf-088)、[后继不可行](#racbf-092)、[初始余量](#racbf-093)、[RACBF 沿解软行](#racbf-074)、[RACBF 全时安全](#racbf-073)、[递归可行性](#pacbf-059)、[两种激活与首次采样](#pacbf-088)、[一步与有限步充要条件](#pacbf-093)、[真实保持段](#pacbf-095)、[保持段安全](#pacbf-061)、[时变力界](#pacbf-062)、[保持裕量与受扰安全](#pacbf-097)、[RACBF](#racbf-001)及[第 6.3.1 节的优化问题](#racbf-032)。 第 6.3.2 节见[两类方法比较](#ada-001)及[混合模型](#ada-023)。第 6.3.3 节见[受扰安全](#racbf-056)与[同增益消元](#racbf-060)及[两行联合保持](#racbf-064)。
 
 **[v0.5.0 正式版](Release.md#v0-5-0) · [第 5 章](Chapter5Coverage.md)**　该版共 883 条公开定理与引理。相对 `v0.4.0` 新增 304 条。[最终复审修订](Chapter5Remediation.md#final-review)补充了适用条件，保留 `9a9d00c` 的 Lean 声明及编号历史。P3-02 澄清[给定试验的评分](#learn-038)，新增[首次下标](#learn-261)、[合法前缀](#learn-263)、[离线验收](#learn-265)及[固定罚权比较](#learn-269)。P2-10 新增[制动时机与位移损失](#sd-046)、[严格落后的判据](#sd-050)和[损失上界](#sd-052)。P2-09 新增[单行最大值](#con-036)、[联合最大最小值](#con-037)、[冲突区间](#con-041)与[制动界判据](#con-043)。P2-08 新增[学习行判据](#learn-245)、[最优窗口](#learn-253)、[选解相容](#learn-255)与[反馈批次](#learn-260)。P2-07 新增[两轮首停](#learn-232)、[样本保证](#learn-237)、[有限覆盖](#learn-240)及[稠密推广](#learn-242)。P2-06 新增[物理行编码](#ocp-035)、[剩余时长](#feas-124)、[分段速度匹配](#feas-128)及[共同重启](#feas-131)。P2-05 新增[特征闭包判据](#learn-226)、[全域闭性](#learn-227)、[相对闭性](#learn-228)及[正则分类的必要条件](#learn-231)。P2-04 新增[域内解存在性](#feas-120)、[实际重启](#learn-218)与[闭段拼接](#learn-219)。P2-03 新增[幂增益光滑性](#learn-205)、[递推阶数](#learn-206)和[实际导数解释](#learn-216)。P2-02 新增[回放诊断](#learn-179)、[回退门槛](#learn-186)和[算法 1 严格运行](#learn-193)。P2-01 新增[网格评分](#learn-172)、[横截事件导数](#learn-175)和[精确方向最优化的条件](#learn-169)。P1-04 新增[已执行窗口的安全证书](#learn-159)与[多步执行的存在性](#learn-163)。P1-03 新增[两种失败率的精确界](#learn-145)、[停止保证](#learn-149)和[模型存在条件](#learn-153)。P1-02 新增[单步判定充要条件](#learn-135)、[失效条件](#learn-136)和[负记录判据](#learn-138)。第 5 章 P1-01 新增[选解规则与回放证据](#learn-117)、[记录唯一性](#learn-121)、[存在性](#learn-126)及[正负判据](#learn-128)。另有[复合障碍](#learn-106)、[完整保持窗口](#learn-108)、[学习行保留](#learn-110)、[静止陷阱与进展条件](#learn-113)。另见[增广可行性](#learn-074)、[反馈训练](#learn-082)、[实际求解标签](#learn-092)、[泛化与迁移](#learn-097)。前序工作包括[状态标签](#learn-042)、[定义 5.2](#learn-054)、[式 (5.21)](#learn-062)及[定理 5.1 条件版](#learn-067)。第 5.1 节对应 LEARN-001–041。可从[首次激活](#learn-012)、[分类结果转移](#learn-019)、[有限搜索](#learn-034)和[返回轨迹安全](#learn-041)查起。
 
@@ -16291,8 +16293,6 @@ import ILeanSafeAutonomyCBF
 | 适用限制 | 给出充分条件，未证明有界性必要。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
-<a id="maintenance"></a>
-
 <a id="ada-031"></a>
 
 ### ADA-031 · 沿实际前缀传播局部条件
@@ -16489,12 +16489,172 @@ import ILeanSafeAutonomyCBF
 | 适用限制 | 以物理盒左端为比较点。与匹配较小参考区间的临界值不同。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
+<a id="model-matching"></a>
+
+## 未知动力学与安全输出匹配
+
+<a id="mdl-001"></a>
+
+### MDL-001 · 输入首次出现的阶唯一
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Uniqueness of input degree |
+| 来源 | [第 7.1 节 · 假设 7.1 与真实动力学（项目推论）](Chapter7Coverage.md#coordinates) |
+| 数学假设 | 对同一真实场、输出与非空域有两个输入阶证书。 |
+| 数学结论 | 两个阶数相等。 |
+| Lean 声明 | [`SafeAutonomyCBF.ModelMatching.HasInputDegreeOn.unique`](../ILeanSafeAutonomyCBF/Dynamics/InputDegree.lean#L53) |
+| 适用限制 | 结构输入依赖按整个输入空间检验。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="mdl-002"></a>
+
+### MDL-002 · 真实输出低阶导数等于参考链
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Lower derivatives of the plant output |
+| 来源 | [第 7.1 节 · 假设 7.1 与真实动力学（项目推论）](Chapter7Coverage.md#coordinates) |
+| 数学假设 | 真实场有 $m$ 阶证书，给定解在时间集上驻域，时间集具有唯一导数，$i<m$。 |
+| 数学结论 | 输出的第 $i$ 阶域内时间导数在该时间集上等于参考链第 $i$ 项沿解的值。 |
+| Lean 声明 | [`SafeAutonomyCBF.ModelMatching.HasInputDegreeOn.iteratedDerivWithin_eq`](../ILeanSafeAutonomyCBF/Dynamics/InputDegree.lean#L67) |
+| 适用限制 | 仅在给定解上成立，无需假定控制可微。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="mdl-003"></a>
+
+### MDL-003 · 真实输出首个含输入的导数
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Leading derivative along a plant solution |
+| 来源 | [第 7.1 节 · 假设 7.1 与真实动力学（项目推论）](Chapter7Coverage.md#coordinates) |
+| 数学假设 | 给定 $m$ 阶证书及驻域解，时间集具有唯一导数，所取时刻属于该集。 |
+| 数学结论 | 第 $m$ 阶导数等于参考链第 $m-1$ 项沿实际输入对应速度的方向导数。 |
+| Lean 声明 | [`SafeAutonomyCBF.ModelMatching.HasInputDegreeOn.iteratedDerivWithin_leading`](../ILeanSafeAutonomyCBF/Dynamics/InputDegree.lean#L84) |
+| 适用限制 | 未要求这一输入使该导数非零。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="mdl-004"></a>
+
+### MDL-004 · 仿射参考链化为漂移链
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Affine reference chain equals drift iterates |
+| 来源 | [第 7.1 节 · 假设 7.1 与真实动力学（项目推论）](Chapter7Coverage.md#coordinates) |
+| 数学假设 | 取控制仿射场、实值输出和任意自然数阶。 |
+| 数学结论 | 零输入参考链逐项等于漂移 Lie 导数迭代。 |
+| Lean 声明 | [`SafeAutonomyCBF.ModelMatching.chain_field`](../ILeanSafeAutonomyCBF/Dynamics/InputDegree.lean#L106) |
+| 适用限制 | 函数恒等式。用作时间导数仍需可微性与解。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="mdl-005"></a>
+
+### MDL-005 · 仿射场上的两种相对阶证书等价
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Input degree agrees with affine relative degree |
+| 来源 | [第 7.1 节 · 假设 7.1 与真实动力学（项目推论）](Chapter7Coverage.md#coordinates) |
+| 数学假设 | 真实场为控制仿射场，固定输出、域和阶数。 |
+| 数学结论 | 一般输入阶证书等价于定义 3.1 的结构相对阶证书。 |
+| Lean 声明 | [`SafeAutonomyCBF.ModelMatching.hasInputDegreeOn_field_iff`](../ILeanSafeAutonomyCBF/Dynamics/InputDegree.lean#L121) |
+| 适用限制 | 两个证书都在环境输入空间中比较控制作用。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="mdl-006"></a>
+
+### MDL-006 · 固定坐标系的已知阶数表唯一
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Uniqueness of a coordinate degree table |
+| 来源 | [第 7.1 节 · 假设 7.1 与真实动力学（项目推论）](Chapter7Coverage.md#coordinates) |
+| 数学假设 | 同一真实场、完整坐标系和域满足两份假设 7.1 证书。 |
+| 数学结论 | 两个给定的阶数函数逐项相等。 |
+| Lean 声明 | [`SafeAutonomyCBF.ModelMatching.KnownCoordinateDegrees.unique`](../ILeanSafeAutonomyCBF/Dynamics/ModelMatching.lean#L37) |
+| 适用限制 | 唯一性不提供从观测估计阶数的算法。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="mdl-007"></a>
+
+### MDL-007 · 从坐标表取出安全输出证书
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Matching for a coordinate output |
+| 来源 | [第 7.1 节 · 安全函数同阶判据（项目推论）](Chapter7Coverage.md#matching) |
+| 数学假设 | 给定真实场及模型的坐标匹配证书，选择一个坐标。 |
+| 数学结论 | 该坐标作为输出时，两侧共同相对阶等于表中对应项。 |
+| Lean 声明 | [`SafeAutonomyCBF.ModelMatching.CoordinatesMatch.output`](../ILeanSafeAutonomyCBF/Dynamics/ModelMatching.lean#L56) |
+| 适用限制 | 一般组合输出须另验，见[反例 145](Assumptions.md#coordinate-145)。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="mdl-008"></a>
+
+### MDL-008 · 安全输出同阶的模型输入行判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Exact model row test for a known output degree |
+| 来源 | [第 7.1 节 · 安全函数同阶判据（项目推论）](Chapter7Coverage.md#matching) |
+| 数学假设 | 已知真实输出为 $m$ 阶，模型域非空，模型前 $m$ 个漂移迭代项（从零阶起）逐点可微。 |
+| 数学结论 | 同阶当且仅当模型各点的前 $m$ 个输入行中恰有第 $m$ 行非零。 |
+| Lean 声明 | [`SafeAutonomyCBF.ModelMatching.matches_iff_rows`](../ILeanSafeAutonomyCBF/Dynamics/ModelMatching.lean#L62) |
+| 适用限制 | 真实域和模型域可以不同，需给出指定安全输出本身的真实阶数。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="mdl-009"></a>
+
+### MDL-009 · 按速度集合迁移输出相对阶
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Degree transfer by equality of velocity ranges |
+| 来源 | [第 7.1 节 · 安全函数同阶判据（项目推论）](Chapter7Coverage.md#matching) |
+| 数学假设 | 真实输出已有阶证书，零输入速度场在全空间相等，两侧速度集合在共同域逐点相等。 |
+| 数学结论 | 模型对同一输出有相同阶数。 |
+| Lean 声明 | [`SafeAutonomyCBF.ModelMatching.of_velocity_range`](../ILeanSafeAutonomyCBF/Dynamics/ModelMatching.lean#L81) |
+| 适用限制 | 充分条件。速度集合遍历全部输入，两侧实现某个速度的控制可不同。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="mdl-010"></a>
+
+### MDL-010 · 相同漂移和输入像保证同阶
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Equal drifts and input images preserve degree |
+| 来源 | [第 7.1 节 · 安全函数同阶判据（项目推论）](Chapter7Coverage.md#matching) |
+| 数学假设 | 两个仿射系统漂移函数相等，增益的像在共同域逐点相等，真实侧已知输出阶数。 |
+| 数学结论 | 模型继承该阶数，得到双侧匹配证书。 |
+| Lean 声明 | [`SafeAutonomyCBF.ModelMatching.of_same_drift`](../ILeanSafeAutonomyCBF/Dynamics/ModelMatching.lean#L112) |
+| 适用限制 | 不保证受限输入下的可达速度集合相等或输入增益同号。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="mdl-011"></a>
+
+### MDL-011 · 共同输入下真实输出与模型输出的高阶导数
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Joint leading derivatives under one input signal |
+| 来源 | [第 7.1 节 · 式 (7.1) 与共同输入（项目推论）](Chapter7Coverage.md#joint) |
+| 数学假设 | 同阶输出证书、同一合法输入下的两条给定解、各自驻域、时间集具有唯一导数，时刻在集内。 |
+| 数学结论 | 真实输出和模型输出的第 $m$ 阶导数分别由真实速率及模型仿射表达式给出。 |
+| Lean 声明 | [`SafeAutonomyCBF.ModelMatching.MatchesOutput.leading_on`](../ILeanSafeAutonomyCBF/Dynamics/ModelMatching.lean#L141) |
+| 适用限制 | 两式使用同一时刻的输入，导数值可不同，参见[独立下游](LibraryUsage.md#model-matching)。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="maintenance"></a>
+
 ## 索引维护规则
 
 1. **确定范围。** 收录 `ILeanSafeAutonomyCBF` 主库中公开具名的定理和引理。定义与结构见[现有声明的归属](Architecture.md#migration)，示例和反例见[使用指南](LibraryUsage.md)和[假设清单](Assumptions.md)。私有证明、结构投影和 Lean 自动生成的辅助声明不单列。
 2. **分配编号。** 在对应主题内顺延编号，采用大写字母、短横线和至少三位数字。一个声明一个编号，原书同一命题的不同版本各有编号。新增主题可用新前缀。编号用于稳定引用，不替代原书编号。
 3. **登记与修订。** 复制同类条目的锚点、三级标题和表格，更新页首导航。锚点为编号的小写形式。改名或移动时保留编号，同步更新完整声明名和源码行链接。按[入库规则](TheoremAdmission.md#chapter-membership)独立维护[章节清单](TheoremChapters.tsv)，跨章归属逐章记录。删除或合并时移除旧条目和失效链接，在[变更记录](#history)中注明去向，已使用编号不再分配。
-4. **验收。** 按[定理入库流程](TheoremAdmission.md#verify)运行 `lake test`、内核重放和下游验证。自动检查核对声明覆盖、编号与声明唯一性、锚点、条目字段、源码位置、总入口可见性和编号历史。遇到漏登或行号变化时，检查输出会给出应填写的 Lean 声明行。由研究者复核名称、来源、假设、结论、适用限制与验证状态。涉及原书进度时同步[验收清单](BookMap.md#update)。对[第 3 章](Chapter3Coverage.md#update)、[第 4 章](Chapter4Coverage.md#penalty)、[第 5 章](Chapter5Coverage.md#online)和[第 6 章](Chapter6Coverage.md#update)，在“来源”栏分别链接每个适用小节，确保各节都有该编号的回链。运行[文档与架构检查](TheoremAdmission.md#evidence-checks)，逐项复核结果。
+4. **验收。** 按[定理入库流程](TheoremAdmission.md#verify)运行 `lake test`、内核重放和下游验证。自动检查核对声明覆盖、编号与声明唯一性、锚点、条目字段、源码位置、总入口可见性和编号历史。遇到漏登或行号变化时，检查输出会给出应填写的 Lean 声明行。由研究者复核名称、来源、假设、结论、适用限制与验证状态。涉及原书进度时同步[验收清单](BookMap.md#update)。对[第 3 章](Chapter3Coverage.md#update)、[第 4 章](Chapter4Coverage.md#penalty)、[第 5 章](Chapter5Coverage.md#online)、[第 6 章](Chapter6Coverage.md#update)和[第 7 章](Chapter7Coverage.md#update)，在“来源”栏分别链接每个适用小节，确保各节都有该编号的回链。运行[文档与架构检查](TheoremAdmission.md#evidence-checks)，逐项复核结果。
 
 <a id="history"></a>
 

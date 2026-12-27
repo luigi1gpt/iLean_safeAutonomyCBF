@@ -1,5 +1,13 @@
 # 版本记录
 
+## 未发布
+
+### 第 7.1 节 · 未知动力学与仿射模型
+
+- 以 `v0.6.0` 为稳定基线，增加[假设 7.1 和式 (7.1)](docs/Chapter7Coverage.md)的形式化。证明一般输入阶与仿射相对阶的衔接、模型输入行充要条件及两项迁移充分条件。
+- [反例 145](docs/Assumptions.md#coordinate-145)验证坐标阶数全部相同但安全输出阶数不同，给出该参数族的精确匹配条件。新增[非仿射正例](Examples/UnknownPlant.lean)和[独立下游](integration/Downstream/IntegralDemo/ModelMatching.lean)。
+- 新增 2 个主库模块、11 条公开定理与引理、1 个编号反例和 1 个下游模块。项目版本保持 `0.6.0`。`v0.7.0-dev` 仅用于追加编号历史。将[路线 11](docs/BookMap.md#step-11)的首项拆分后完成 1 / 4。
+
 ## v0.6.0 · 2026-12-27
 
 **第 6 章 · 自适应控制障碍函数**　[GitHub Release](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/releases/tag/v0.6.0) · [发布验证记录](docs/Release.md#v0-6-0) · [最终复审报告](docs/第6章_最终复审与版本发布条件核查_271b703.pdf) · [逐式核查](docs/Chapter6Coverage.md) · [复用说明](docs/LibraryUsage.md#chapter6-snapshot)

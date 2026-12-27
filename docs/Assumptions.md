@@ -1,5 +1,7 @@
 # 数学假设与反例清单
 
+[假设 7.1 与式 (7.1)](Chapter7Coverage.md) · [反例 145 · 坐标匹配与输入抵消](#coordinate-145) · [模型匹配的补充条件](Chapter7Coverage.md#matching)
+
 [PACBF](Chapter6Coverage.md) · [118 辅助罚权高阶初值](#pacbf-118) · [零权与切换](Chapter6Coverage.md#weights) · [上确界与实际控制](Chapter6Coverage.md#selection) · [119 有限触零](#pacbf-119) · [120 全时比值无界](#pacbf-120) · [121 主链初值与恢复](#pacbf-121) · [122 激活与后继](#pacbf-122) · [123 目标敏感性](#pacbf-123) · [124 保持制动力越界](#pacbf-124) · [125 RACBF 辅助链初值](#racbf-125) · [126 逐点最优与时域可行](#racbf-126) · [127 罚权预算与投影次序](#adaptive-127) · [128 安全与联合可行](#racbf-128) · [129 固定增益证书的检验域](#pacbf-129) · [130 两种激活与后继失效](#pacbf-130) · [131 最优命令的保持失效](#pacbf-131) · [132 RACBF 辅助硬行失效](#racbf-132) · [133 增广过程投影](#pacbf-133) · [134 RACBF 有限时间逃逸](#racbf-134) · [135 持续饱和与后继](#pacbf-135) · [136 零误差与振荡](#pacbf-136) · [137 不可微的误差平方](#racbf-137) · [138 负通道与无下界](#pacbf-138) · [139 唯一最优与反馈正则性](#racbf-139) · [140 执行分支遗漏](#pacbf-140) · [141 实际辅助指令](#pacbf-141) · [142 零斜率与辅助输入上限](#adaptive-142) · [143 双链严格合格与冻结无解](#racbf-143) · [144 起点合格与后继无解](#racbf-144)
 
 [双圆盘机器人](Chapter5Coverage.md#composite) · [97 有限窗口](#horizon-97) · [98 相对阶](#tangent-98) · [99 投影](#projection-99) · [100 局部陷阱](#stationary-100) · [101 学习行](#conservative-101) · [102 选解与记录](#choice-102) · [103 规则障碍与单步误收](#depth-103) · [104 首停与全批失败](#rate-104) · [105 增广最优保持](#hold-105) · [106 首触评分跳跃](#score-106) · [107 零估计与停止优先级](#priority-107) · [108 合法幂次与非光滑层](#power-108) · [114 双盘冲突](#pair-114) · [115 六秒行程损失](#cap-115) · [116 评分与最优回放](#score-116) · [117 准确率与优化表现](#table-117)
@@ -4641,6 +4643,25 @@ $$
 **推论边界**　[反例 132](#racbf-132)中原指令失效仍可重选。[反例 143](#racbf-143)中起点已不可行。本例起点有解，终点无解，且全段物理安全。一个允许扰动足以否定鲁棒重启保证。未证明这个另选的初态可由原书初态沿最优轨迹到达。
 
 **补充条件**　[导数下界和初始余量](TheoremIndex.md#racbf-093)可保证终点有解。进一步限制到[可延续子域](Chapter6Coverage.md#racbf-exit)并使用备用反馈，可得所有允许扰动下的任意有限步保证。另见[下游复验](LibraryUsage.md#racbf-exit)。
+
+<a id="coordinate-145"></a>
+
+## 反例 145 · 坐标的相对阶全部匹配，安全函数的相对阶仍不同
+
+**被否定的推断**　已知真实系统每个状态分量的相对阶，且仿射模型的各对应分量相对阶全部相同，就能推出任意指定安全函数也同阶。[假设 7.1](Chapter7Coverage.md#coordinates)只要求其中的真实侧。原书第 7.1 节第 1 步另提出安全约束同阶这一建模目标。
+
+在 $\mathbb R^2$ 上令 $\dot z_1=z_2+au,\ \dot z_2=u$，允许所有实数输入，取 $b(z)=z_1-z_2$。在同一输入下有 $\dot b=z_2+(a-1)u$。
+
+| 量 | 真实系统 $a=1$ | 仿射模型 $a=2$ |
+| --- | --- | --- |
+| 两个坐标的阶 | $(1,1)$ | $(1,1)$ |
+| 安全函数的一阶导数 | $x_2$ | $\bar x_2+u$ |
+| 首次出现输入 | $\ddot b=u$ | $\dot b=\bar x_2+u$ |
+| 安全函数的阶 | 2 | 1 |
+
+[坐标证书](../Tests/Counterexamples/CoordinateDegree.lean#L124)包含真实侧已知的完整坐标表和模型侧的逐项验证。[沿解导数](../Tests/Counterexamples/CoordinateDegree.lean#L90)只要求给定两条解、相同的输入和时间集导数唯一。[`counterexample145`](../Tests/Counterexamples/CoordinateDegree.lean#L144)排除任何共同阶数，不依赖某条采样轨迹。
+
+**精确修正**　在上述族中，第二个输入系数固定为 1。要与真实输出同阶，必须消去一阶行 $a-1$，故 $a=1$。此时二阶行等于 1，条件也充分。见[充要条件](../Tests/Counterexamples/CoordinateDegree.lean#L154)。对其他系统可用[逐行判据](TheoremIndex.md#mdl-008)或[速度集合条件](TheoremIndex.md#mdl-009)。[一、二阶正例](../Tests/UnknownPlant.lean#L17)说明非仿射真实场也可能匹配。
 
 ## 更新规则
 
