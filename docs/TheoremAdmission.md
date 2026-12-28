@@ -151,6 +151,10 @@ python -B scripts/test_evidence.py -v
 | 高阶导数中的消项和换列是否有效？ | 写明混合评价点、最高阶误差系数与低层递推，逐项核对真实链。参照[反例 148](Assumptions.md#mixed-evaluation-148)和[冻结形式的条件](TheoremIndex.md#evt-081)。所有低层初值、各阶误差界与端点的单侧导数要在同一保持段上核实。 |
 | 何时可以把鲁棒约束送入求解器？ | 区分精确极值、全域有效界和样本估计。检查未知符号的[双端约束](Chapter7Coverage.md#sign721)、[提升前后目标与可行域](Chapter7Coverage.md#program721)、保持时长和已验证输入的实际执行。 |
 | 多对约束能否由同一条控制指令执行？ | 核对[共同自车状态和联合输入](Chapter7Coverage.md#joint723)的量词。分别验证某对先触发、并发触发及未触发对提前结束的情形。凡使用[第七类事件](Chapter7Coverage.md#sign723)，明确零点语义、重启条件和符号列驻留时间。书中仅给推广思路时，按项目推广定理登记。 |
+| ACC 冻结最优力能否真正换入？ | 记录旧力、同步方式和历史创新。对[闭窗口修正](Chapter7Coverage.md#gap-margin)分别核对非空、取优、严格重启、五通道变化界和下一次制动力预算。明确最后一个有解的决策点与最后一个已执行的保持段。见[反例 156](Assumptions.md#force-jump-156)。 |
+| 事件安全能否扩展到任意未来时刻？ | 分别记录首次触界、端点相接、后继存在与[时钟发散依据](Chapter7Coverage.md#full-execution)。区分[有界状态下的事件聚积](Assumptions.md#optimal-zeno-154)与[完整状态有限时间逃逸](Assumptions.md#fixed-escape-155)。有限次触发需证明末段永久保持。引用全时结论时写明经典解或分段解及切换点导数约定。 |
+| 低层递推和搜索域是否依赖候选指令？ | 区分[固定层消项与逐指令选层](Chapter7Coverage.md#high-uniform)。单独核验独立盒的覆盖、实际递推以及所选输入对应的初值。参照[反例 153](Assumptions.md#moving-search-153)、[公共界的保守性](../Tests/HighOuterBox.lean)和[非零误差下游正例](LibraryUsage.md#high-uniform)。 |
+| 原问题有解能否保证新指令严格入盒？ | 检查换指令后的速差，区分[严格重启、闭裕量问题的取优和实际保持](Chapter7Coverage.md#restart-program)。核查[反例 152](Assumptions.md#restart-conflict-152)、开集不取优测试和[独立下游正例](LibraryUsage.md#restart-program)。 |
 | 采样传感器是否检测到真实首次触界？ | 分开登记连续首触和[离散采样裕量](Chapter7Coverage.md#hold73)，检查最高阶误差的变化界、样本年龄、同步前后的力、闭段安全与后继可行性。参照[反例 151](Assumptions.md#acc-sampling-151)。图表读数与[参数条件下的证明](Chapter7Coverage.md#figure73)分开记录。 |
 | 单段结论能否传到整个时间域？ | 对每段核实同一真实轨迹下的实际指令与首次触界，区分模型重置、[物理低层衔接](Chapter7Coverage.md#restart-multi)和新段监测裕量。给出[有限闭前缀、无穷事件的覆盖证据或末段永久保持](Chapter7Coverage.md#multi-hold)。检查[反例 149](Assumptions.md#event-zeno-149)，不得仅凭逐段正时长排除有限时间聚积。 |
 | 事件触发能保证哪些量，覆盖到何时？ | 分清[任一分量与整组等号](Assumptions.md#vector-trigger-146)，检查初始严格裕量、段内连续性、首次时刻是否存在、无后继时的解域，以及[重置前后](Chapter7Coverage.md#reset721)各自的状态和指令。对监测界、真实安全、多段覆盖分别给证据。 |

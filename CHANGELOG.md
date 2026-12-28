@@ -2,6 +2,27 @@
 
 ## 未发布
 
+### 第 7 章 · P1-04 闭裕量换力与四项 P1 联合验收
+
+- [P1-04](docs/Chapter7Remediation.md#p1-04) 新增 [GapMargin](ILeanSafeAutonomyCBF/EventDriven/GapMargin.lean) 和 [GapContinuation](ILeanSafeAutonomyCBF/EventDriven/GapContinuation.lean)。[EVT-237 至 EVT-253](docs/TheoremIndex.md#gap-margin) 证明修正 QP 可行和唯一取优的判据，按窗口内可用制动力与五通道增长界保证有限步递归可行和段内安全。
+- [反例 156](docs/Assumptions.md#force-jump-156)验证原最优力换入后监测越界、严格开约束下最优解不存在，以及闭裕量修正的保守性。[独立下游](docs/LibraryUsage.md#gap-margin)验证 600 段执行与 601 个决策点。四项 P1 合计新增 61 条公开结论和反例 152–156，项目版本保持 `0.6.0`。
+
+### 第 7 章 · P1-03 排除 Zeno 与全时执行
+
+- [P1-03](docs/Chapter7Remediation.md#p1-03) 在 `5dd4287` 基线上保留 P1-01 和 P1-02，新增 [Execution](ILeanSafeAutonomyCBF/EventDriven/Execution.lean) 和 [FullSafety](ILeanSafeAutonomyCBF/EventDriven/FullSafety.lean)，登记 [EVT-219 至 EVT-236](docs/TheoremIndex.md#full-execution)。证明有限时域间隔判据、逐段物理解的拼接和从局部后继规则构造全时执行的充分条件。
+- 独立登记[反例 154](docs/Assumptions.md#optimal-zeno-154)和[反例 155](docs/Assumptions.md#fixed-escape-155)，区分重启裕量消失与有限时间逃逸。补充[调和间隔测试](Tests/FullExecution.lean)和[两个独立下游正例](docs/LibraryUsage.md#full-execution)。项目版本保持 `0.6.0`。
+
+### 第 7 章 · P1-02 高阶递推一致性
+
+- [P1-02](docs/Chapter7Remediation.md#p1-02)沿用 `5dd4287` 检查点并保留 P1-01。新增 [`EventDriven.HighUniform`](ILeanSafeAutonomyCBF/EventDriven/HighUniform.lean)，从[候选输入与监测盒上的统一条件](docs/TheoremIndex.md#high-uniform)推出实际保持段上的低层递推一致性。[`EventDriven.HighFamily`](ILeanSafeAutonomyCBF/EventDriven/HighFamily.lean)为依赖输入的递推族给出统一取界的充分条件。两模块共新增 16 条公开结论。
+- [反例 153](docs/Assumptions.md#moving-search-153)说明补回混合项后，安全搜索域可能随输入改变。[二阶独立下游](docs/LibraryUsage.md#high-uniform)在加速度偏差为 $1/8$ 时验证鲁棒行值 $3/2$，并调用定理 7.2 证明闭段安全。
+
+### 第 7 章 · 只读审查与 P1-01
+
+- [只读审查报告](docs/第7章_未知动力学与事件触发控制理论库只读审查报告_67cc49b.pdf)审查 `67cc49b`，经 [PR #76](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/pull/76) 合入 [`5dd4287`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/5dd428768dcd14cb20d9eb6e067c9b5e578a2045)。[主分支验证](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/52220553085)通过。该检查点只新增报告。
+- [P1-01](docs/Chapter7Remediation.md#p1-01)在[一阶冻结决策](docs/Chapter7Coverage.md#restart-program)中加入重启裕量，保留原有硬约束和松弛目标。新增主库模块 `EventDriven.RestartProgram` 和 10 条公开结论。
+- [反例 152](docs/Assumptions.md#restart-conflict-152)验证有唯一最优解的冻结 QP 也可能没有允许重启的输入。[独立下游](integration/Downstream/IntegralDemo/Restart.lean)验证一族真实增益下的安全保持。项目版本仍为 0.6.0。
+
 ### 第 7.3 节 · 未知车辆动力学下的 ACC
 
 - 从 [`c052d84`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/c052d84363842d36c8ec7bd4ad23f9545c2e9dcf) 开始。[两侧车辆方程](docs/Chapter7Coverage.md#row73)接入二阶车距，核对式 (7.36) 的时变项和[式 (7.37) 的历史补偿](docs/Chapter7Coverage.md#reset73)。

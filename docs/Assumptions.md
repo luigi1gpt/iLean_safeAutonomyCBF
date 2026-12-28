@@ -1,6 +1,6 @@
 # 数学假设与反例清单
 
-[反例 151 · 20 Hz 漏检](#acc-sampling-151) · [未知车辆 ACC](Chapter7Coverage.md#acc73) · [反例 150 · 变号无首次时刻](#sign-150) · [多智能体七类事件](Chapter7Coverage.md#seven723) · [反例 149 · 严格起步仍会聚积](#event-zeno-149) · [多段条件](Chapter7Coverage.md#multi-hold) · [反例 148 · 混合评价点](#mixed-evaluation-148) · [定理 7.2 单段版](Chapter7Coverage.md#safety722) · [反例 147 · 鲁棒行仍会漏触发](#robust-trigger-147) · [定理 7.1 单段版](Chapter7Coverage.md#safety721) · [反例 146 · 触发等号](#vector-trigger-146) · [重置条件](Chapter7Coverage.md#reset721) · [假设 7.1 与式 (7.1)](Chapter7Coverage.md) · [反例 145 · 坐标匹配与输入抵消](#coordinate-145) · [模型匹配的补充条件](Chapter7Coverage.md#matching)
+[反例 156 · ACC 最优换力越界](#force-jump-156) · [闭裕量修正](Chapter7Coverage.md#gap-margin) · [反例 154 · 有界状态下的 Zeno](#optimal-zeno-154) · [反例 155 · 固定模型的有限逃逸](#fixed-escape-155) · [全时执行判据](Chapter7Coverage.md#full-execution) · [反例 153 · 指令改变搜索域](#moving-search-153) · [高阶递推一致性](Chapter7Coverage.md#high-uniform) · [反例 152 · 换指令后速差越界](#restart-conflict-152) · [严格重启判据](Chapter7Coverage.md#restart-program) · [反例 151 · 20 Hz 漏检](#acc-sampling-151) · [未知车辆 ACC](Chapter7Coverage.md#acc73) · [反例 150 · 变号无首次时刻](#sign-150) · [多智能体七类事件](Chapter7Coverage.md#seven723) · [反例 149 · 严格起步仍会聚积](#event-zeno-149) · [多段条件](Chapter7Coverage.md#multi-hold) · [反例 148 · 混合评价点](#mixed-evaluation-148) · [定理 7.2 单段版](Chapter7Coverage.md#safety722) · [反例 147 · 鲁棒行仍会漏触发](#robust-trigger-147) · [定理 7.1 单段版](Chapter7Coverage.md#safety721) · [反例 146 · 触发等号](#vector-trigger-146) · [重置条件](Chapter7Coverage.md#reset721) · [假设 7.1 与式 (7.1)](Chapter7Coverage.md) · [反例 145 · 坐标匹配与输入抵消](#coordinate-145) · [模型匹配的补充条件](Chapter7Coverage.md#matching)
 
 [PACBF](Chapter6Coverage.md) · [118 辅助罚权高阶初值](#pacbf-118) · [零权与切换](Chapter6Coverage.md#weights) · [上确界与实际控制](Chapter6Coverage.md#selection) · [119 有限触零](#pacbf-119) · [120 全时比值无界](#pacbf-120) · [121 主链初值与恢复](#pacbf-121) · [122 激活与后继](#pacbf-122) · [123 目标敏感性](#pacbf-123) · [124 保持制动力越界](#pacbf-124) · [125 RACBF 辅助链初值](#racbf-125) · [126 逐点最优与时域可行](#racbf-126) · [127 罚权预算与投影次序](#adaptive-127) · [128 安全与联合可行](#racbf-128) · [129 固定增益证书的检验域](#pacbf-129) · [130 两种激活与后继失效](#pacbf-130) · [131 最优命令的保持失效](#pacbf-131) · [132 RACBF 辅助硬行失效](#racbf-132) · [133 增广过程投影](#pacbf-133) · [134 RACBF 有限时间逃逸](#racbf-134) · [135 持续饱和与后继](#pacbf-135) · [136 零误差与振荡](#pacbf-136) · [137 不可微的误差平方](#racbf-137) · [138 负通道与无下界](#pacbf-138) · [139 唯一最优与反馈正则性](#racbf-139) · [140 执行分支遗漏](#pacbf-140) · [141 实际辅助指令](#pacbf-141) · [142 零斜率与辅助输入上限](#adaptive-142) · [143 双链严格合格与冻结无解](#racbf-143) · [144 起点合格与后继无解](#racbf-144)
 
@@ -4868,6 +4868,143 @@ $$
 **失效环节。** 起点鲁棒约束只对指定盒内的量成立。[两端在盒](../Tests/Counterexamples/InterSampleACC.lean#L321)无法推出中途在盒。对完全相同的候选轨迹，若改为连续监测，则[首次触界](../Tests/Counterexamples/InterSampleACC.lean#L185)发生在 $0<t<1/80$，截至该时刻三层都严格为正。其后若换力，原候选轨迹未必继续成立。
 
 **范围与补充条件。** 这是一条满足幅值限制的确定性路径，未指定随机过程的时间相关性，也未估计违反概率。它不否定定理 7.2 的条件版、图 7.2 的特定运行或带[采样裕量](Chapter7Coverage.md#hold73)的策略。还需分别核查重启后的误差、保持段内的变化以及下一次 QP 是否可行。
+
+<a id="restart-conflict-152"></a>
+
+## 反例 152 · 冻结问题唯一最优，所有可行指令均无法严格重启
+
+**待检验推断。** 在算法 1 中，状态同步、旧指令速差为零并且冻结问题有唯一最优解，能否推出新指令作用后严格入盒？[Lean 汇总证明](../Tests/Counterexamples/RestartConflict.lean#L236)给出否定答案，失败甚至发生在标量情形，与向量触发等号的解释无关。
+
+**共同假设。** 真实系统 $\dot x=-u$、模型 $\dot y=u$，共享 $[-2,2]$。取 $b=\alpha=\mathrm{id}$，两侧坐标与安全输出相对阶均为一，并分别满足 CBF 与一阶 HOCBF 条件。起点、模型中心、目标、旧指令、历史读数与累计漂移校正均为零，三个阈值、CLF 系数和松弛罚权均为 1。
+
+| 核查环节 | 解析结果 | Lean 证据 |
+| --- | --- | --- |
+| 式 (7.12)–(7.16) | 漂移、比较、速差项下界分别为 $0,0,-1$，输入列上下界均为 $1$。各极值可在同一点取到，硬可行集为 $[1,2]$。 | [精确极值](../Tests/Counterexamples/RestartConflict.lean#L109) · [硬可行集](../Tests/Counterexamples/RestartConflict.lean#L139) |
+| 式 (7.17) 的冻结决策 | 在 $\delta\ge0$ 下最小化 $u^2+\delta^2$，唯一最优对为 $(1,0)$。 | [最优解唯一](../Tests/Counterexamples/RestartConflict.lean#L158) |
+| 切换后的速差 | $\dot e=-2u$，严格重启要求 $-1/2<u<1/2$。任何硬可行指令均有 $\lvert\dot e\rvert\ge2>1$，连闭界也不能满足。 | [全体越界](../Tests/Counterexamples/RestartConflict.lean#L174) · [开区间](../Tests/Counterexamples/RestartConflict.lean#L180) |
+| 若仍保持至首次等号 | 执行 $u=1$ 得 $x=-t,\ y=t$，速差幅值恒为 2。状态误差在 $t=1/2$ 首次取到阈值，模型位移在 $t=1$ 才取到阈值。整个 $(0,1/2)$ 已失安。 | [共同解](../Tests/Counterexamples/RestartConflict.lean#L193) · [首次触界](../Tests/Counterexamples/RestartConflict.lean#L216) |
+
+**结论边界。** 该例否定由原冻结可行性自动推得严格起步的推断。[定理 7.1 的单段版本](TheoremIndex.md#evt-051)明确要求起点严格入盒，故不受影响。对本例，任何可靠上界与非负裕量组合都会[拒绝所有候选](../Tests/RestartProgram.lean#L22)。此时需停止下发或单独证明备用策略。参见[整改条件](Chapter7Coverage.md#restart-program)与[增益同向的正例](LibraryUsage.md#restart-program)。
+
+<a id="moving-search-153"></a>
+
+## 反例 153 · 补回混合输入项后，安全搜索域随指令改变
+
+**待检验推断。** 在式 (7.21) 中修正低层递推后，式 (7.23) 的安全搜索域能否仍由同一固定集合精确表示，供式 (7.24)–(7.28) 对所有指令统一取极值？[Lean 汇总证明](../Tests/Counterexamples/MovingSearch.lean#L124)排除了这种一般推断。
+
+**系统与误差。** 沿用[反例 148](#mixed-evaluation-148)的真实场、模型和单位半径监测盒。对 $u\in[-1,1]$，两侧向量场取
+
+$$
+F(x,u)=((1-2u)x_2,u+1/2),\qquad A(y,u)=((1-2u)y_2,u).
+$$
+
+输出 $b(z)=z_1+z_2^2$ 在两侧相对阶均为二。记 $x=y+e$，取恒等增益。模型输入列在 $y$ 评价，输出微分在 $y+e$ 评价。[输入贡献](../Tests/Counterexamples/MovingSearch.lean#L34)为 $2e_2u$，故完整第一层为
+
+$$
+H_1^u=y_2+\dot e_1+2(y_2+e_2)\dot e_2+b(y+e)+2e_2u.
+$$
+
+[修正后递推](../Tests/Counterexamples/MovingSearch.lean#L41)对每个固定指令、每个扩展状态和每个最高阶误差导数都满足 `Consistent`。取独立搜索盒中的[见证点](../Tests/Counterexamples/MovingSearch.lean#L26)
+
+$$
+y=(-1/4,1/4),\qquad e=(0,1/4),\qquad \dot e=\ddot e=(0,0).
+$$
+
+此时 $H_0=0$，原漂移第一层等于 $1/4$。故此点[属于原搜索域](../Tests/Counterexamples/MovingSearch.lean#L71)。修正后 $H_1^u=1/4+u/2$，[成员关系等价于](../Tests/Counterexamples/MovingSearch.lean#L90) $u\ge-1/2$。在阈值处第一层为零，仍属于闭安全域。
+
+| 允许的指令 | 完整第一层 | 属于修正后的搜索域 |
+| ---: | ---: | --- |
+| $-1$ | $-1/4$ | 否 |
+| $-1/2$ | $0$ | 是 |
+| $1$ | $3/4$ | 是 |
+
+**结论边界。** [同一个集合无法精确表示所有搜索域](../Tests/Counterexamples/MovingSearch.lean#L106)。对这对真实场和模型，实际必须满足 $\dot e_2=(u+1/2)-u=1/2$，与见证点的零读数[直接矛盾](../Tests/Counterexamples/MovingSearch.lean#L116)。因此这个见证不能来自这对系统的真实共同执行。它检验了独立盒中的集合关系，未展示失安轨迹，也没有证明不同搜索域的每个极值都不同。
+
+**补充条件。** 固定漂移递推在本例中[只对零输入统一有效](../Tests/HighUniform.lean#L37)。修正递推后仍然[存在覆盖全部输入的共同界](../Tests/HighUniform.lean#L130)，但这些界构成的鲁棒行能否由某个输入满足，需要另证。见[两条修正路线](Chapter7Coverage.md#high-uniform)。
+
+<a id="optimal-zeno-154"></a>
+
+## 反例 154 · 状态有界、累计校正与逐段最优仍允许 Zeno
+
+**待检验推断。** 采用分量首次触界，若每次状态同步、按式 (7.20) 累计更新漂移、冻结 QP 有唯一最优解，且最优指令严格重启，事件能否覆盖任意未来时刻？[Lean 汇总证明](../Tests/Counterexamples/OptimalZeno.lean#L98)给出否定答案。与[反例 149](#event-zeno-149)相比，这里另外验证了累计创新和含松弛的完整优化问题。
+
+**设置。** 真实场 $F=(4u,u)$，$u\in[1,2]$，初态为原点，安全输出 $b=x_2$，比较函数为恒等函数。两坐标的误差、速差、模型位移阈值分别为 $4,1,4$。令 $t_n=1-2^{-n}$，$h_n=t_{n+1}-t_n=2^{-n-1}$。模型每段从真实状态重新出发，允许更新输入增益，段内固定为
+
+$$
+\dot y_1=c_n+[4-c_n-\sigma_n(1+y_2-t_{n+1})]u,\qquad \dot y_2=u .
+$$
+
+| $n\bmod 4$ | 0 | 1 | 2 | 3 |
+| --- | ---: | ---: | ---: | ---: |
+| $\sigma_n$ | 1 | −1 | −1 | 1 |
+| $c_n$ | 0 | 1 | 1 | 0 |
+| 截至第 $n$ 段末的第一分量累计创新 | 1 | 0 | −1 | 0 |
+
+初始样本补零，后续在旧指令下读段末速差。第一分量读数为 $\sigma_n$，第二分量为零。[累计和](../Tests/Counterexamples/OptimalZenoHold.lean#L107)等于漂移增量 $c_{n+1}-c_n$，故[每次重置](../Tests/Counterexamples/OptimalZenoHold.lean#L121)均满足更新关系。模型第二坐标限制在 $[0,1]$，坐标与输出[相对阶均匹配](../Tests/Counterexamples/OptimalZenoModel.lean#L135)。
+
+**最优解与触界。** [分项精确极值](../Tests/Counterexamples/OptimalZenoQP.lean#L21)给出鲁棒行 $u-1$。松弛 CLF 行使用到原点的欧氏距离平方，衰减系数和罚权均可取任意正数。在同步点，约束所需的最小非负松弛随输入不减，输入代价严格递增，故[完整决策唯一最优](../Tests/Counterexamples/OptimalZeno.lean#L92)，物理输入为 $1$。这不要求无松弛时原点可稳定。
+
+此时 $x(t)=(4t,t)$，$y_2=t$。真实与模型状态范数均小于 5。第一速差是 $\sigma_n(1+t-t_{n+1})$，幅值从 $1-h_n$ 增长到 1。模型位移和误差均未抢先触界，故[首次触界](../Tests/Counterexamples/OptimalZenoHold.lean#L197)恰在 $t_{n+1}$。各监测量[相对段首的增长界](../Tests/Counterexamples/OptimalZenoHold.lean#L204)可统一取 5，但[正裕量不能统一](../Tests/Counterexamples/OptimalZenoHold.lean#L241)。
+
+**结论边界。** 事件时钟覆盖 $[0,1)$ 且漏掉 1，定理 7.1 的多段条件版仍保证已覆盖时刻安全。物理轨迹本身可按同一公式延长。本例允许段间改增益，未判定固定增益且状态有界的情形。见[固定模型的独立反例](#fixed-escape-155)和[全时执行的充分条件](Chapter7Coverage.md#full-execution)。
+
+<a id="fixed-escape-155"></a>
+
+## 反例 155 · 固定精确模型与统一重启裕量仍允许有限时间逃逸
+
+**待检验推断。** 真实场与模型固定且完全相同，若所有段均有统一正重启裕量，逐段安全且最优，能否保证全时可执行？[Lean 汇总证明](../Tests/Counterexamples/FixedEscape.lean#L197)验证了固定模型下的独立失败机制。
+
+**动力学。** 取 $u\in[0,1]$，两侧系统均为
+
+$$
+\dot p=v,\qquad \dot v=u,\qquad \dot r=r^2+u,\qquad (p,v,r)(0)=(2,0,1).
+$$
+
+安全输出为 $p$，相对阶二，两层比较函数均取恒等。误差、各阶误差导数与模型位移阈值均取 $1/8$，仅第三坐标的位移阈值取 1。目标为 $(2,0,0)$，采用欧氏平方距离、单位衰减系数和单位罚权。在同步点 $(2,0,r)$，[高阶精确界](../Tests/Counterexamples/FixedEscapeModel.lean#L195)给出鲁棒行 $u+9/8$。[松弛行残差](../Tests/Counterexamples/FixedEscapeModel.lean#L244)为 $2r^3+r^2+2ru$。对 $r\ge0$，[唯一最优决策](../Tests/Counterexamples/FixedEscapeModel.lean#L279)是 $(0,2r^3+r^2)$。
+
+**为什么仍会聚积。** 在 $[0,1)$ 上，$p=2$、$v=0$、$r(t)=1/(1-t)$。模型与真实轨迹一致，创新恒为零，各物理安全层均为 2。令 $t_n=n/(n+1)$，则 $r(t_n)=n+1$。每次由第三坐标位移达到 1 首次触发。各段均可用[同一裕量](../Tests/Counterexamples/FixedEscape.lean#L104)，但
+
+$$
+t_{n+1}-t_n=\frac{1}{(n+1)(n+2)},\qquad L_n^{\min}=(n+1)(n+2).
+$$
+
+这里 $L_n^{\min}$ 是[相对段首的增长界下限](../Tests/Counterexamples/FixedEscape.lean#L135)，由终点位移除以段长得到，段内也可达到该估计。它不表示任意两点之间的 Lipschitz 常数。与[反例 154](#optimal-zeno-154)中正裕量消失的机制不同，此处增长界趋于无穷。
+
+**结论边界。** 输出在 $[0,1)$ 上[始终安全](../Tests/Counterexamples/FixedEscape.lean#L184)，完整状态[不能连续延长到 1](../Tests/Counterexamples/FixedEscapePath.lean#L102)。甚至允许更换输入时，由 $\dot r\ge r^2$ 得 $r\ge1$ 和 $(1/r)'\le-1$。因此对每个 $b\ge0$，存在允许输入与从给定初态出发的 $[0,b]$ 经典解[当且仅当 $b<1$](../Tests/Counterexamples/FixedEscapePath.lean#L178)。这是局部 Lipschitz 场，未否定全局增长约束下的延拓定理。输出安全、逐段可行和[全时执行](Chapter7Coverage.md#full-execution)应分别检验。
+
+<a id="force-jump-156"></a>
+
+## 反例 156 · 两次 ACC 求解均有唯一最优对，第二次换力后无法严格重启
+
+**待检验推断。** 审查报告第 9 页追问，在式 (7.36)–(7.37) 中，若两次均满足原制动预算、车距约束可行且冻结 QP 唯一取优，第二个最优力是否必然满足下一保持段的监测条件？[Lean 汇总证明](../Tests/Counterexamples/ForceJump.lean#L143)给出否定答案。它检验的是新力能否实际执行，与单纯检验采样点读数的问题有别。
+
+**第一段。** 质量为 1，初速 1，前车速度 2，力界 $[-10,10]$。正速区的真实、名义阻力分别为 $1+v+v^2$ 与 $1/2+v+3v^2/2$。安全距离取 1，初始车距余量 $b_0=237/800$。模型车距位移半径为 2，其余四个半径均为 $1/20$。两层比较函数取恒等，跟踪目标 2，参考力 3，CLF 衰减系数 5，罚权 1。零时旧力和初始偏移均为零。在 $[0,2]$ 取
+
+$$
+\sigma_1(t)=3t/40,\qquad \sigma_2(t)=0,\qquad \sigma_3(t)=1-t/40.
+$$
+
+[实际轨迹](../Tests/Counterexamples/ForceJumpPath.lean#L63)在力 3 下有真实速度与模型速度恒为 1，余量为 $b_0+t$。在 $t=2$，模型车距位移[首次达到 2](../Tests/Counterexamples/ForceJumpPath.lean#L110)。零时用旧力 0，段末用旧力 3，两次创新均为零。按原式累计，[两次更新后的偏移也均为零](../Tests/Counterexamples/ForceJumpPath.lean#L147)。
+
+**两次求解。** [最坏速度](../Tests/Counterexamples/ForceJumpQP.lean#L47)为 $19/20$，名义阻力为 $2243/800$。以当前车距余量 $b$ 为中心，力上限为 $b-b_0+3$。取 $C=0$ 时原制动预算两侧为 $2.4$ 和 $12.80375$。令 $a=u-3$，消去松弛后的代价为 $a^2+\max(0,5-2a)^2$。
+
+| 决策时刻 | 硬力区间 | [唯一最优对](../Tests/Counterexamples/ForceJumpOpt.lean#L64) | 换力后的二阶误差幅值 | 阈值 |
+| --- | --- | --- | ---: | ---: |
+| $0$ | $[-10,3]$ | $(3,5)$ | $0$ | $1/20$ |
+| $2$ | $[-10,5]$ | $(5,1)$ | $1/10$ | $1/20$ |
+
+[首段满足 EVT-192](../Tests/Counterexamples/ForceJump.lean#L116)。在第二次决策点，同步状态、保留更新后的偏移并施加力 $u$，两阶导数读数精确为 $(0,(u-3)/20)$。换力至 5 后立即越界，[任意正段长都不能满足原两段执行条件](../Tests/Counterexamples/ForceJump.lean#L127)。把扰动在 2 秒后保持为端点值，[局部解存在](../Tests/Counterexamples/ForceJumpFlow.lean#L64)，并可在一个正时长区间上[持续违反二阶误差界](../Tests/Counterexamples/ForceJumpFlow.lean#L125)。这说明监测证书失效，未推出碰撞。
+
+**开约束与闭裕量。** 严格重启[当且仅当 $2<u<4$](../Tests/Counterexamples/ForceJumpPath.lean#L174)。保留 3 可行，代价在该开区间内严格递减，[下确界为 10](../Tests/Counterexamples/ForceJumpOpt.lean#L93)，[没有最优解](../Tests/Counterexamples/ForceJumpOpt.lean#L109)。直接闭合为 $[2,4]$ 则取到 $(4,3)$，但二阶误差幅值[恰好等于阈值](../Tests/Counterexamples/ForceJump.lean#L80)。
+
+在本例零基线下，设闭窗口为 $\lvert u-3\rvert\le\rho$，预留二阶误差裕量 $1/40$。对 $0\le\rho\le1$，[唯一最优对](../Tests/Counterexamples/ForceJumpOpt.lean#L127)为 $(3+\rho,5-2\rho)$，严格重启当且仅当 $\rho<1$。
+
+| 可用增益信息 | 半径 | 修正最优对 | 代价 |
+| --- | ---: | --- | ---: |
+| [当前增益 $19/20$](../Tests/Counterexamples/ForceJump.lean#L37) | $1/2$ | $(7/2,4)$ | $65/4$ |
+| [增益属于 $[9/10,1]$](../Tests/Counterexamples/ForceJump.lean#L45) | $1/4$ | $(13/4,9/2)$ | $325/16$ |
+
+第二行只对零基线下的换力项取全范围界。若累计历史引入新的残差，须另给基线预算。两种修正力与保留旧力 3 均有[局部安全保持段](../Tests/Counterexamples/ForceJumpFlow.lean#L213)，该段时长依赖实际增长界。见[一般修正条件](Chapter7Coverage.md#gap-margin)和[另设参数的周期采样正例](LibraryUsage.md#gap-margin)。
 
 ## 更新规则
 

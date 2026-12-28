@@ -1,8 +1,10 @@
 # 第 7 章逐式核查 · 未知动力学与事件触发控制
 
-[路线 11](BookMap.md#step-11) · [第 7.3 节](#acc73) · [反例 151](Assumptions.md#acc-sampling-151) · [重置](#reset73) · [鲁棒优化](#program73) · [采样安全](#hold73) · [图 7.2](#figure73) · [复验](#verify73) · [第 7.2.3 节](#multi-agent) · [反例 150](Assumptions.md#sign-150) · [共同输入](#joint723) · [安全推广](#safety723) · [本批复验](#verify723) · [多段安全](#multi-hold) · [反例 149](Assumptions.md#event-zeno-149) · [单智能体多段复验](#verify-multi) · [第 7.2.2 节](#high-hold) · [反例 148](Assumptions.md#mixed-evaluation-148) · [定理 7.2](#safety722) · [高阶单段复验](#verify722) · [一阶单段安全](#safety721) · [反例 147](Assumptions.md#robust-trigger-147) · [备注 7.1](#row721) · [事件优化](#program721) · [一阶复验](#verify-robust721) · [第 7.2.1 节](#event721) · [反例 146](Assumptions.md#vector-trigger-146) · [重置](#reset721) · [基础复验](#verify721) · [相对阶接口](Architecture.md#model-matching) · [反例 145](Assumptions.md#coordinate-145) · [独立下游](LibraryUsage.md#model-matching) · [复验方法](#verification) · [维护规则](#update)
+[路线 11](BookMap.md#step-11) · [P1-04 ACC 闭裕量](#gap-margin) · [反例 156](Assumptions.md#force-jump-156) · [P1-03 全时执行](#full-execution) · [反例 154](Assumptions.md#optimal-zeno-154) · [反例 155](Assumptions.md#fixed-escape-155) · [P1-02 高阶一致性](#high-uniform) · [反例 153](Assumptions.md#moving-search-153) · [整改台账](Chapter7Remediation.md) · [P1-01 严格重启](#restart-program) · [反例 152](Assumptions.md#restart-conflict-152) · [第 7.3 节](#acc73) · [反例 151](Assumptions.md#acc-sampling-151) · [重置](#reset73) · [鲁棒优化](#program73) · [采样安全](#hold73) · [图 7.2](#figure73) · [复验](#verify73) · [第 7.2.3 节](#multi-agent) · [反例 150](Assumptions.md#sign-150) · [共同输入](#joint723) · [安全推广](#safety723) · [本批复验](#verify723) · [多段安全](#multi-hold) · [反例 149](Assumptions.md#event-zeno-149) · [单智能体多段复验](#verify-multi) · [第 7.2.2 节](#high-hold) · [反例 148](Assumptions.md#mixed-evaluation-148) · [定理 7.2](#safety722) · [高阶单段复验](#verify722) · [一阶单段安全](#safety721) · [反例 147](Assumptions.md#robust-trigger-147) · [备注 7.1](#row721) · [事件优化](#program721) · [一阶复验](#verify-robust721) · [第 7.2.1 节](#event721) · [反例 146](Assumptions.md#vector-trigger-146) · [重置](#reset721) · [基础复验](#verify721) · [相对阶接口](Architecture.md#model-matching) · [反例 145](Assumptions.md#coordinate-145) · [独立下游](LibraryUsage.md#model-matching) · [复验方法](#verification) · [维护规则](#update)
 
-**当前范围**　以 [v0.6.0](Release.md#v0-6-0) 为稳定基线，本批从 [`c052d84`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/c052d84363842d36c8ec7bd4ad23f9545c2e9dcf) 开始。第 7 章已完成 7 / 7 项，累计 203 条主库结论。本批新增 [24 条](TheoremIndex.md#unknown-acc)，涵盖车距的两阶导数、式 (7.37) 的校正残差、鲁棒力界与采样安全。
+**当前范围**　以 [v0.6.0](Release.md#v0-6-0) 为稳定基线。第 7 章已完成 7 / 7 项，累计 264 条主库结论。审查整改从 [`5dd4287`](Chapter7Remediation.md#checkpoint) 开始，P1-01 新增 [10 条结论](TheoremIndex.md#restart-program)，P1-02 新增 [16 条结论](TheoremIndex.md#high-uniform)，P1-03 新增 [18 条结论](TheoremIndex.md#full-execution)，P1-04 新增 [17 条结论](TheoremIndex.md#gap-margin)。
+
+**第 7.3 节批次**　从 [`c052d84`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/c052d84363842d36c8ec7bd4ad23f9545c2e9dcf) 开始，新增 [24 条](TheoremIndex.md#unknown-acc)，涵盖车距的两阶导数、式 (7.37) 的校正残差、鲁棒力界与采样安全。
 
 ## 第 7.1 节 · 真实系统与仿射模型
 
@@ -920,6 +922,251 @@ lake -d integration/Downstream --keep-toolchain --no-cache env leanchecker --ver
 ```
 
 全库验证见 [README](../README.md#本地验证)。第 7 章路线按七项验收，系统性审查单列。项目版本仍为 0.6.0。
+
+<a id="restart-program"></a>
+
+## P1-01 · 第 7.2.1 节算法 1 的严格重启
+
+[反例 152](Assumptions.md#restart-conflict-152)给出完整的冻结最优解与共同轨迹。重置时状态同步，旧指令速差为零，式 (7.16) 的可行输入为 $[1,2]$，但切换后严格速差界要求 $-1/2<u<1/2$。两者没有共同输入。若按旧流程继续保持最优指令，安全性会早于第一次等号失效。[EVT-051](TheoremIndex.md#evt-051) 明确要求起点严格入盒，仍然成立。
+
+### 为同一个输入求解
+
+在同步点 $q$，用 $u$ 表示输入坐标，$v$ 表示其物理指令。记原硬可行集为 $H$，$F$ 为真实场，$A^+$ 为重置后的模型场。监测坐标 $c_i$ 对应的真实速差幅值为
+
+$$
+r_i(v)=\left|c_i\big(F(q,v)-A^+(q,v)\big)\right|.
+$$
+
+`CanRestart` 要求存在同一个 $u\in H$ 满足所有 $r_i(v)<\nu_i$。实用筛选可以用有证明的上界 $G_i(v)$ 代替真实值，加入
+
+$$
+u\in H,\qquad G_i(v)+\eta\le\nu_i\quad(\forall i),\qquad \eta>0.
+$$
+
+[主库实现](../ILeanSafeAutonomyCBF/EventDriven/RestartProgram.lean)保留了式 (7.17) 冻结点的目标、松弛与原鲁棒约束。对固定裕量求解，不把裕量作为新的优化变量。
+
+| 决策问题 | Lean 结论 |
+| --- | --- |
+| 给定决策能否通过？ | [EVT-193](TheoremIndex.md#evt-193) 分解为原可行对及所有速差裕量不等式。 |
+| 是否有任意一个可行对？ | [EVT-194](TheoremIndex.md#evt-194) 消去自由松弛，输入域、鲁棒行和裕量约束必须有共同输入。 |
+| 原最优指令能否复用？ | 若该对通过筛选，[EVT-195](TheoremIndex.md#evt-195) 保证仍然最优。若该对被拒，需重新判断交集。 |
+| 闭约束下能否取到最优值？ | [EVT-196](TheoremIndex.md#evt-196) 要求输入盒在决策坐标下的原像紧、每个估计连续。此时可行等价于有最优解。 |
+| 重启本身何时可行？ | 监测族有限，取 $G_i=r_i$ 时，[EVT-197](TheoremIndex.md#evt-197) 证明严格可行等价于存在某个正裕量使闭约束可行。空族也成立。再加上述紧性和连续性，[EVT-198](TheoremIndex.md#evt-198) 将右侧换为存在某个正裕量使闭问题有最优解。 |
+
+### 为什么需要区分严格入盒和闭约束取优
+
+[取优回归](../Tests/RestartProgram.lean#L48)仅更换真实场为 $\dot x=2u-2$，模型仍为 $\dot y=u$。严格重启要求 $\lvert u-2\rvert<1$，硬可行集缩为 $(1,2]$。任何可行对均可用 $((1+u)/2,0)$ 严格降低代价，因而[可行却无最优解](../Tests/RestartProgram.lean#L75)。若令 $\eta=0$，原最优对仍会通过，但恰在阈值上。对任意 $0<\eta\le1$，[闭约束最优对](../Tests/RestartProgram.lean#L98)为 $(1+\eta,0)$。
+
+**未知场与保守性。** [EVT-199](TheoremIndex.md#evt-199) 把校正后的旧残差与切换失配分别取投影绝对值后相加，用其上界认证新指令的速差。这个上界必须在原硬可行集上成立。由[EVT-200](TheoremIndex.md#evt-200)，通过正裕量筛选即可严格重启。反向一般不成立，例如[完全匹配的模型](../Tests/RestartProgram.lean#L35)速差为零，但取常数估计 1、阈值 1 时任何正裕量都被拒绝。一般连续上界也未必保留 QP 结构。
+
+### 从返回的指令到真实轨迹
+
+[EVT-201](TheoremIndex.md#evt-201) 用返回的可行对、正裕量、可靠上界、同步重置和正误差及位移阈值，推出换指令后起点严格入盒。[EVT-202](TheoremIndex.md#evt-202) 再接入原单段定理。需另给精确极值、中心一致、比较函数零点、相对阶匹配、安全初值、驻域、真实速度连续、该指令的共同执行及首次触界。结论是闭保持段上真实安全函数和一阶 CBF 表达式均非负。见[独立下游验证](LibraryUsage.md#restart-program)。
+
+**执行边界。** 交集为空时，不能凭旧最优解继续下发。备用控制、下一决策点可行性及排除事件聚积需要各自的证明。本次未改变原积分问题，也未把单段结论外推至整条闭环。
+
+```sh
+lake --no-cache build Tests.Counterexamples.RestartConflict Tests.RestartProgram
+lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.Restart
+```
+
+<a id="high-uniform"></a>
+
+## P1-02 · 如何在选取输入之前验证高阶递推
+
+原书第 103–105 页，PDF 第 119–121 页。先核对式 (7.21) 中实际微分的评价点，再核对式 (7.22)–(7.28) 中的取界范围，最后才将式 (7.29)–(7.30) 的冻结决策用于保持段。这里补足[点态可行判据](TheoremIndex.md#evt-092)与[单段定理](TheoremIndex.md#evt-098)之间的递推条件。原条件版定理继续保留。
+
+### 先区分监测盒和安全搜索域
+
+将模型状态与低阶误差组成 $z=(y,e,\ldots,e^{(m-1)})$，将最高阶误差导数记为 $d=e^{(m)}$。令 $B$ 表示 `monitorBox`，仅要求模型状态在指定域与位移盒内，且所有误差及导数满足闭界。令 $S$ 表示 `points`。两者满足
+
+$$
+S=\{(z,d)\in B:\ \forall i<m,\ H_i(z)\ge0\}.
+$$
+
+[EVT-203](TheoremIndex.md#evt-203) 给出精确分解。[EVT-204](TheoremIndex.md#evt-204) 从驻域、中心一致与监测闭界推出实际数据属于 $B$。若预先只在 $S$ 上证明一致性，直接套用 EVT-098 时就缺少整个保持段属于 $S$ 的依据。改在 $B$ 上核验递推可以避免提前假设未来各层安全。
+
+### 路线一 · 低层不依赖待求指令
+
+令 $D$ 为候选物理指令集。`UniformOn D` 要求对每个 $v\in D$ 和每个 $(z,d)\in B$，重建输出、低层可微性与真实递推均成立。对纯漂移递推，记 $V_0$ 为模型漂移与误差移位，$V_u$ 为输入方向，$Jd$ 为最高阶误差注入。需要验证
+
+$$
+\begin{aligned}
+H_{i+1}(z)&=DH_i(z)[V_0(z)]+\alpha_i(H_i(z)),\\
+DH_i(z)[V_u(z,v)+Jd]&=0,\qquad i+1<m .
+\end{aligned}
+$$
+
+| 结论 | 数学作用 |
+| --- | --- |
+| [EVT-205](TheoremIndex.md#evt-205) | 只需核对 $0,\dots,m-1$ 层与漂移递推一致及其可微性。末行另算。 |
+| [EVT-206](TheoremIndex.md#evt-206) | 在漂移递推前提下，统一一致性等价于盒内每个候选的遗漏项之和为零。 |
+| [EVT-207](TheoremIndex.md#evt-207) | 固定 $z,v$ 后，独立盒允许将 $d$ 换成零。先证输入项为零，再相减得到最高阶误差项为零。分项消去与合并消去在此等价。 |
+| [EVT-208](TheoremIndex.md#evt-208) | 若 $D$ 包含在有限输入方向生成的像内，逐列消去输入项并验证最高误差项即可。无需可逆坐标或线性无关。 |
+| [EVT-209](TheoremIndex.md#evt-209) | 对给定共同解，用误差光滑性、严格起步和首次触界导出整段监测闭界，再将全盒证明应用到同一新指令和每个实际时刻。 |
+| [EVT-210](TheoremIndex.md#evt-210) | 若认证集覆盖冻结硬可行集的物理指令像，给定可行对即可提取同一鲁棒行与递推一致性，直接调用定理 7.2 的单段版。 |
+
+在一条给定轨迹上 $d$ 可能由动力学决定。分项消去对单条轨迹未必必要。[反例 148](Assumptions.md#mixed-evaluation-148)验证实际递推缺项。对同一模型，[全盒回归](../Tests/HighUniform.lean#L37)进一步证明纯漂移层在 $D$ 上统一一致当且仅当 $D\subseteq\{0\}$。
+
+### 路线二 · 低层依赖待求指令
+
+[反例 153](Assumptions.md#moving-search-153)给出 $H_1^v=1/4+v/2$ 的独立盒见证，成员条件为 $v\ge-1/2$。真实执行的误差速率与见证不相容，故不能将它用作失安轨迹。令 `forInput` 只替换层函数 $H^v$，在计算微分时保持 $v$ 固定。
+
+| 结论 | 数学作用 |
+| --- | --- |
+| [EVT-211](TheoremIndex.md#evt-211) | 每个精确域 $S_v$ 都是公共监测盒与该指令的逐层非负集合之交。 |
+| [EVT-212](TheoremIndex.md#evt-212) | 单一集合能同时精确表示所有 $S_v$ 当且仅当任意两个允许输入在每个盒内点对低层安全的判定相同。相同集合仍不足以保证被取界的函数相同。 |
+| [EVT-213](TheoremIndex.md#evt-213) | 对非空紧乘积域 $U\times B$，四个标量项及每个输入列联合连续即可得到共同的分项界。已对[反例 153 的修正族](../Tests/HighUniform.lean#L130)实际应用。 |
+| [EVT-214](TheoremIndex.md#evt-214) | 将 `CommonBound` 限制到任一允许指令的安全域，得到 `HighBound`，无需在该域内取到界。 |
+| [EVT-215](TheoremIndex.md#evt-215) | 将输入坐标合成为物理指令。按同一指令选层和执行时，公共鲁棒行在整个监测盒上不超过真实展开末行。 |
+| [EVT-216](TheoremIndex.md#evt-216) | 对同一指令，公共行不大于逐指令精确分项行。负输入坐标使用列上界，比较时相应反向。 |
+| [EVT-217](TheoremIndex.md#evt-217) | 允许自由 CLF 松弛时，公共界冻结问题有解等价于存在满足输入限制与公共行的同一输入。 |
+| [EVT-218](TheoremIndex.md#evt-218) | 每个允许指令的对应层在盒内对该指令一致时，用可行对确定实际层，核对该层的初值和共同执行，通过 `HighBound.on_hold` 得到闭段安全。 |
+
+**保守性边界。** [双积分器测试](../Tests/HighOuterBox.lean#L28)让所有指令共用同一组正确递推。中心为零，输入区间 $[-2,2]$，位移、误差及二阶误差半径均为 $1/4$，一阶误差半径为 1。两种取界方式各有共同的极值点。
+
+| 域 | 比较项下界 | 余项下界 | 最高误差项下界 | 鲁棒行 | 允许输入 |
+| --- | ---: | ---: | ---: | --- | --- |
+| 安全域 $S$ | $0$ | $-1/2$ | $-1/4$ | $u-3/4$ | $[3/4,2]$ |
+| 独立盒 $B$ | $-7/4$ | $-5/4$ | $-1/4$ | $u-13/4$ | 空集 |
+
+[精确问题可行](../Tests/HighOuterBox.lean#L202)。放大后的盒中多出一个[低层不安全的点](../Tests/HighOuterBox.lean#L123)，在这个点即使用最大输入，末行也只有 $-5/4$。由全盒上界比较可得[任何覆盖整个盒的共同界均无可行指令](../Tests/HighOuterBox.lean#L211)。因此全盒验证递推与全盒计算鲁棒界应分开选择。固定层能通过消项判据时，可以继续在较小的安全域上取界。
+
+**安全结论的范围。** 两条路线都要求阶数大于一、有限监测、所选指令对应的实际共同解、模型驻域与中心一致、误差足阶光滑、各层初值非负、比较函数的符号与零点条件、严格起步和首次触界。精确路线另要求半开段内最高阶系数非零。公共界路线也允许在对应时刻用严格正鲁棒行代替这一项。结论覆盖首次触界的旧指令端点，未保证下一次求解或全时覆盖。见[非零误差正例及下游调用](LibraryUsage.md#high-uniform)。
+
+<a id="full-execution"></a>
+
+## P1-03 · 事件能否一直触发下去，且真实解始终存在？
+
+原书式 (7.18)–(7.20) 与定理 7.1、7.2 的多段解释涉及两个独立问题。第一，从当前状态出发，下一段解、输入和更新后的状态能否继续满足执行条件？第二，若每次确实都有下一段，任意未来时刻是否都在这些段里？单段安全与严格重启都不能单独回答这两个问题。
+
+### 两种机制在同一时刻失效
+
+沿用逐分量首次触界。旧指令负责闭段终点读数，新指令须在重置后重新验证。下表两例都满足相对阶匹配、精确分项界、含松弛的冻结最优性、状态同步和累计漂移关系，在 $[0,1)$ 内满足相应多段安全定理。
+
+| 性质 | [反例 154](Assumptions.md#optimal-zeno-154) | [反例 155](Assumptions.md#fixed-escape-155) |
+| --- | --- | --- |
+| 更新方式 | 漂移按累计创新更新，输入增益可随段改变 | 真实场与固定模型相同，创新恒为零 |
+| 唯一最优物理输入 | $1$ | $0$ |
+| 首次触界 | 第一分量速差达到阈值 | 第三分量模型位移达到阈值 |
+| 段长 | $2^{-n-1}$ | $1/((n+1)(n+2))$ |
+| 重启裕量 | 至多为本段时长，趋于零 | 统一取 $1/8$ |
+| 各观测量相对段首的增长界 | 统一取 5 | 至少为 $(n+1)(n+2)$ |
+| $t=1$ 的问题 | 时钟不覆盖 1，物理轨迹可延长 | 时钟不覆盖 1，完整状态无连续延拓 |
+
+因此，单靠严格内点不足以推出共同正裕量，单靠共同正裕量也无法排除增长界发散。对反例 155，[更换任意允许输入后闭区间经典解的存在范围](../Tests/Counterexamples/FixedEscapePath.lean#L178)仍严格限于 $b<1$。这个量词针对 $[0,b]$ 上单条经典解。原最优轨迹的不可连续延拓则直接排除了在其后接续的可能。
+
+### 如何检查时钟
+
+令 $f$ 是任一监测分量，$r$ 为其阈值。若段首有 $\lvert f(t_n^+)\rvert+\eta_n\le r$，且整段满足 $\lvert f(t)-f(t_n^+)\rvert\le L_n(t-t_n)$，则在触界分量上以反三角不等式得到
+
+$$
+t_{n+1}-t_n\ge\eta_n/L_n,\qquad \eta_n>0,\quad L_n>0 .
+$$
+
+估计只比较本段读数与段首读数。需要验证真实监测量沿时间的增长，误差导数的幅值界与它的变化界应分开处理。可直接复用[已有驻留时间结果](#multi-hold)。以下判据中，只有第一条是对严格递增无限时钟的等价刻画。
+
+| 定理 | 内容 |
+| --- | --- |
+| [EVT-219](TheoremIndex.md#evt-219) | $t_n\to+\infty$ 当且仅当每个有限 $T$ 都有 $\delta_T>0$，使所有满足 $t_n\le T$ 的段都有 $t_{n+1}-t_n\ge\delta_T$。正向取有限前缀最小间隔。反向若全序列有上界，在该上界处可取统一正下界，产生矛盾。 |
+| [EVT-220](TheoremIndex.md#evt-220) | 对一阶监测，在 $T$ 前开始的段共享正裕量与正增长上界即足够。最后一段的增长估计须延伸至其触界时刻。 |
+| [EVT-221](TheoremIndex.md#evt-221) | 高阶监测须包括误差的一至最高阶各个导数及模型位移。 |
+
+若能直接证明 $\sum_n\eta_n/L_n$ 的部分和趋于无穷，也可避免寻找全局统一常数。[实际间隔为调和项的检验](../Tests/FullExecution.lean#L40)排除了统一正下界，而[反例 149 的时钟](../Tests/FullExecution.lean#L106)连有限时域条件也不满足。某组估计的和有限，并不能据此认定实际段长可求和。
+
+### 如何检查执行
+
+[Execution](../ILeanSafeAutonomyCBF/EventDriven/Execution.lean) 允许每段使用独立轨迹。`FullExecution` 保存真实闭段解与物理端点相接、时钟趋于无穷和拼接输出安全。求解器最优性或模型重置可作为附加关系保留。
+
+| 定理 | 可直接使用的结论 |
+| --- | --- |
+| [EVT-222](TheoremIndex.md#evt-222) · [EVT-223](TheoremIndex.md#evt-223) · [EVT-224](TheoremIndex.md#evt-224) | 覆盖从初时起的射线，物理状态连续，在每个有限闭时域上有界。 |
+| [EVT-225](TheoremIndex.md#evt-225) · [EVT-226](TheoremIndex.md#evt-226) | 在左闭右开段上满足实际保持输入的动力学。每个前向时刻都有活动段、相应段内导数与安全输出。切换时允许两侧导数不同。 |
+| [EVT-227](TheoremIndex.md#evt-227) | 已有段解时，从安全初值、逐段传播、端点相接和时钟发散得到全时执行。 |
+| [EVT-228](TheoremIndex.md#evt-228) | 未给定时钟时，在每个就绪安全状态选择后继、输入及实际安全解。用端点安全递归构造下一状态，再用发散的时长下界之和保证覆盖。保留用户定义的后继关系。 |
+
+[FullSafety](../ILeanSafeAutonomyCBF/EventDriven/FullSafety.lean) 把上述结论接到原书的单段安全条件上。
+
+| 可用信息 | 一阶 | 高阶 |
+| --- | --- | --- |
+| 每个有限时域的间隔下界 | [EVT-229](TheoremIndex.md#evt-229) | [EVT-234](TheoremIndex.md#evt-234) |
+| 共同正裕量和共同有限正增长界 | [EVT-230](TheoremIndex.md#evt-230) | [EVT-235](TheoremIndex.md#evt-235) |
+| 逐段裕量与增长界之比的和发散 | [EVT-231](TheoremIndex.md#evt-231) | [EVT-236](TheoremIndex.md#evt-236) |
+
+- **仅给一阶局部规则时**，[EVT-232](TheoremIndex.md#evt-232) 从就绪安全初态出发，每步要求相接的 `LowPiece`、后继就绪、首次触界、监测界与指定关系。由单段定理推导安全，不预设未来轨迹或事件序列。证明给出存在性，并不保证任意选择都符合规则。
+- **给定高阶分段解时**，[EVT-233](TheoremIndex.md#evt-233) 先在旧段末到新段首传递 $i<m$ 的层非负性，再在各自导数域上逐段证明 $0\le i\le m$ 各层非负。物理端点相接另行核验。高阶拼接定理仍需每段证书及首次触界，不能由冻结 QP 推出后继必然存在。
+- **事件只有有限次时**，沿用 [一阶永久保持](../ILeanSafeAutonomyCBF/EventDriven/LowSequence.lean)和[高阶永久保持](../ILeanSafeAutonomyCBF/EventDriven/HighSequence.lean)。末段须有实际全射线解且不再触发。一次未观测到触界不足以保证末段存在。
+
+[独立下游调用](LibraryUsage.md#full-execution)分别检验从一阶局部规则生成全时执行，以及二阶给定解的统一界与变下界两种证明。
+
+<a id="gap-margin"></a>
+
+## P1-04 · 从 ACC 最优换力到采样间安全
+
+[反例 156](Assumptions.md#force-jump-156)分开检验了式 (7.36) 的冻结可行性、式 (7.37) 的更新与换力后的实际读数。原最优力从 3 变成 5 时，二阶误差幅值从 0 跳到 $1/10$，超过 $1/20$ 的阈值。两次求解均有唯一最优对，首段可调用 [EVT-192](TheoremIndex.md#evt-192)。[第二段执行条件不成立](../Tests/Counterexamples/ForceJump.lean#L127)，所以该例不反驳 EVT-192。以下修正方案和证明为项目补充。
+
+### 先检查闭窗口是否保留可行力
+
+记 $u_-$ 为上一段实际施加的力，$\rho$ 为换力半径，$c$ 为车距鲁棒行给出的力上限。设置
+
+$$
+\ell=\max(u_{\min},u_--\rho),\qquad h=\min(u_{\max},u_-+\rho),\qquad
+U_\rho=[\ell,\min(h,c)] .
+$$
+
+只替换硬力区间，保留原努力代价、跟踪行、CLF 松弛及罚权。直接要求严格重启可能产生开区间，反例中下确界 10 无法取到。仅把开区间闭合也不够，最优力 4 正好触界。
+
+| 结论 | 用法 |
+| --- | --- |
+| [EVT-237](TheoremIndex.md#evt-237) · [EVT-238](TheoremIndex.md#evt-238) | 新硬域和可行对均为原约束加 $\lvert u-u_-\rvert\le\rho$。 |
+| [EVT-239](TheoremIndex.md#evt-239) | 非空的充要条件为 $\ell\le h$ 且最坏车距行在 $\ell$ 处非负。用松弛吸收跟踪残差，再利用鲁棒行对力单调递减。 |
+| [EVT-240](TheoremIndex.md#evt-240) · [EVT-241](TheoremIndex.md#evt-241) | 若旧力仍满足本次硬约束且半径非负，至少有一个可行对。若本次原最优力已经在窗口内，原最优对可直接保留。 |
+| [EVT-242](TheoremIndex.md#evt-242) · [EVT-243](TheoremIndex.md#evt-243) | 窗口固定后仍为二次规划。正质量、正罚权下，修正问题可行当且仅当力与松弛的最优对存在且唯一。 |
+
+将原制动预算中 $u_{\min}$ 换成 $\ell$，同时要求 $\ell\le h$，得到 [EVT-244](TheoremIndex.md#evt-244)。沿用原符号，$v_*$ 为最坏名义速度，$s_z,s_v,w,\nu,\mu$ 是五个监测半径。同步与速率失配条件仍按 [EVT-191](TheoremIndex.md#evt-191) 检查。
+
+$$
+C+s_z+w+2s_v+4\nu+\mu\ \le\
+-h_1+\frac{F_n(v_*)-\ell}{M}.
+$$
+
+该不等式结合 $q+b\ge0$ 和 $q\ge-C$ 推出修正下端的鲁棒行非负。[窗口与原硬域分离的测试](../Tests/GapMargin.lean#L24)表明原预算本身不足。另一方面，反例 156 在 2 秒处取半径 $1/2$ 仍可行，却[不存在非负 $C$ 通过该修正预算](../Tests/Counterexamples/ForceJumpOpt.lean#L153)。可先做精确非空检验，避免把充分条件误作必要条件。
+
+### 更新后再评估旧力基线
+
+设 $r_0,d_0$ 是新模型同步并完成偏移更新以后，用旧力重新计算的车距误差一、二阶导数。换力时
+
+$$
+r^+=r_0,\qquad d^+=d_0+\frac{1-\sigma_3}{M}(u-u_-).
+$$
+
+| 结论 | 条件与范围 |
+| --- | --- |
+| [EVT-245](TheoremIndex.md#evt-245) | 在同步速度上用旧力做一次创新校正时，$d_0=0$。对于 $\rho\ge0$，整个对称窗口满足 $\lvert d^+\rvert+\eta\le\mu$ 当且仅当 $\lvert1-\sigma_3\rvert\rho\le M(\mu-\eta)$。端点给出必要性。[增益匹配](../Tests/GapMargin.lean#L66)时无需除以零。 |
+| [EVT-246](TheoremIndex.md#evt-246) | 任意偏移更新下，若 $\lvert d_0\rvert\le D$ 且 $\lvert1-\sigma_3\rvert/M\le K$，则 $\lvert d^+\rvert\le D+K\lvert u-u_-\rvert$。 |
+| [EVT-247](TheoremIndex.md#evt-247) | 累计校正时，$D$ 须覆盖旧模型速度与同步速度的名义阻力差除以质量后，减去此前二阶创新和的残差。见[非零历史测试](../Tests/GapMargin.lean#L77)。 |
+| [EVT-248](TheoremIndex.md#evt-248) | 若 $\lvert r_0\rvert<\nu$ 且 $D+K\rho<\mu$，每个修正可行对都保证两阶误差导数严格重启。[半单位窗口](../Tests/GapMargin.lean#L45)直接调用此结论。 |
+
+若增益未知，应使用经验证的上界。完整对称窗口与原硬域相交后，最远端点可能已被排除，此时全窗界可能偏保守。
+
+### 同一力还须满足保持条件
+
+给定段长 $\Delta$，`HoldBudget` 使用一次精确段首读数。对名义速度位移、名义车距位移、车距误差及其一、二阶导数五个信号 $f_i$，要求对实际执行力建立
+
+$$
+\lvert f_i(t)-f_i(t_k)\rvert\le L_i(t-t_k),\qquad L_i\ge0 .
+$$
+
+二阶通道要求 $D+K\rho+L_d\Delta\le\mu$，其余四个通道要求 $\lvert f_i(t_k)\rvert+L_i\Delta\le R_i$。严格起步条件另行保留。仅有扰动幅值界不能自动给出这些变化界。
+
+| 结论 | 证明中的作用 |
+| --- | --- |
+| [EVT-249](TheoremIndex.md#evt-249) · [EVT-250](TheoremIndex.md#evt-250) | 用实际换力界推出段首二阶读数上界与两阶严格起步。 |
+| [EVT-251](TheoremIndex.md#evt-251) | 由 `HoldBudget.guard` 构造原 `Guard`，再用同一可行力的 `Follows` 解和两个非负初值，得到闭段内 $b\ge0$ 且 $q+b\ge0$。 |
+| [EVT-252](TheoremIndex.md#evt-252) | 各决策点满足修正预算，可行时按修正问题求优，所选力有保持解及增长界，各段真实余量和速率一致。用两层安全传播归纳得到 $N+1$ 点可行且最优对唯一、前 $N$ 段按最优力执行并安全。 |
+| [EVT-253](TheoremIndex.md#evt-253) | 逐段核对旧力等于上一段实际施加的力，给出实际跳变量界和两阶误差导数严格重启。首段取指定的旧力。 |
+
+这里未从冻结求解自动推出局部解和变化界，未要求第 $N+1$ 段执行，也未推出无限时间覆盖。带噪声、多采样点的证明可继续使用 `Guard` 的原接口。[独立下游](LibraryUsage.md#gap-margin)在另设参数下给出 600 段实例。
 
 <a id="update"></a>
 
