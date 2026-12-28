@@ -10,9 +10,21 @@
 
 定理索引按研究问题组织，可按中英文名称、稳定编号或 Lean 声明名检索。常用入口包括[定理 2.1 的状态反馈版](docs/TheoremIndex.md#cbf-001)、[定理 2.2 的状态反馈版](docs/TheoremIndex.md#clf-001)和[交集不变性](docs/TheoremIndex.md#inv-002)。
 
-## 当前开发进度 · 第 7.3 节未知车辆动力学下的 ACC
+## 当前开发进度 · 第 7 章审查整改
 
-**[式 (7.33)–(7.37) 与图 7.2](docs/Chapter7Coverage.md#acc73)**　稳定版本仍为 `v0.6.0`。本批基于 [`c052d84`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/c052d84363842d36c8ec7bd4ad23f9545c2e9dcf)，开发版共 **237 个专题模块、1359 条公开定理与引理、151 个编号反例**。第 7 章路线已完成 7 / 7 项，新增 [24 条公开结论](docs/TheoremIndex.md#unknown-acc)。下一步先做第 7 章只读审查。下面的自动路线表按全书顺序指向第一个未勾选项目。
+[第 7 章只读审查报告](docs/第7章_未知动力学与事件触发控制理论库只读审查报告_67cc49b.pdf)已随 [PR #76](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/pull/76) 合入主分支。[检查点 `5dd4287` 的验证](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/52220553085)通过。[本章路线](docs/BookMap.md#step-11)已完成 **7 / 7**，[整改进度](docs/Chapter7Remediation.md)为 **4 / 18**，四项 P1 均已完成。开发版共 **244 个专题模块、1420 条公开定理与引理、156 个编号反例**。稳定版本仍为 `v0.6.0`。
+
+**[P1-04 · 最优换力后能否继续安全执行？](docs/Chapter7Remediation.md#p1-04)**　[反例 156](docs/Assumptions.md#force-jump-156)中，力从 3 换至 5，车距误差的二阶导数幅值达到阈值的两倍。直接要求严格重启后，跟踪问题有下确界却没有最优解。[闭裕量方案](docs/Chapter7Coverage.md#gap-margin)限制换力幅度，保留原代价，并按窗口内可用的制动力核验递归可行性。[独立下游](docs/LibraryUsage.md#gap-margin)用另设参数验证了 600 段采样间安全。
+
+**[P1-03 · 每段都安全，能否一直执行？](docs/Chapter7Remediation.md#p1-03)**　[反例 154](docs/Assumptions.md#optimal-zeno-154)的状态有界，各段输入唯一最优，但重启裕量逐渐消失。[反例 155](docs/Assumptions.md#fixed-escape-155)的模型完全准确，重启裕量统一为 $1/8$，但内部状态在 $t=1$ 逃逸。两者的事件都在有限时间内聚积。[全时执行判据](docs/Chapter7Coverage.md#full-execution)把时钟覆盖与真实解的接续分开证明。见[一阶与二阶下游正例](docs/LibraryUsage.md#full-execution)。
+
+**[P1-02 · 换一个输入，安全搜索域会变吗？](docs/Chapter7Remediation.md#p1-02)**　[反例 153](docs/Assumptions.md#moving-search-153)中，同一候选点的完整第一层为 $1/4+u/2$。取 $u=1$ 时该点在搜索域内，取 $u=-1$ 时在域外。先对[候选输入和监测盒统一核验低层递推](docs/Chapter7Coverage.md#high-uniform)，可为实际保持段提供定理 7.2 所需的一致性证明。[二阶正例](docs/LibraryUsage.md#high-uniform)验证了存在加速度偏差时直到首次触界的安全性。
+
+**[P1-01 · 冻结 QP 的最优指令能否直接执行？](docs/Chapter7Remediation.md#p1-01)**　[反例 152](docs/Assumptions.md#restart-conflict-152)中，唯一最优指令为 1，换指令后速差幅值为 2，已经超过阈值 1。应在求解时[为新指令的速差预留裕量](docs/Chapter7Coverage.md#restart-program)，再核对单段安全条件。[下游正例](integration/Downstream/IntegralDemo/Restart.lean)验证真实增益在 $[3/4,5/4]$ 时，同一指令可安全保持到首次触界。
+
+### 第 7.3 节未知车辆动力学下的 ACC
+
+[式 (7.33)–(7.37) 与图 7.2](docs/Chapter7Coverage.md#acc73)对应 [24 条公开结论](docs/TheoremIndex.md#unknown-acc)。
 
 **20 Hz 测量能否保证连续车距安全？**　[反例 151](docs/Assumptions.md#acc-sampling-151)中，冻结 QP 的唯一最优力在两个采样点均通过检查，25 毫秒时的真实安全余量却为 −2.5 毫米。若连续监测，首次触界会早于 12.5 毫秒。[单段安全定理](docs/TheoremIndex.md#evt-190)要求为量测误差和两次观测间的变化预留裕量。
 
@@ -335,7 +347,7 @@ rev = "v0.6.0"
 
 ## 形式化路线
 
-全书路线已完成 **12 / 15** 项。[第 2 章](docs/Chapter2Coverage.md#decisions)已验收 **19 / 19**，[第 3 章](docs/Chapter3Coverage.md#decisions)已验收 **7 / 7**，[第 4 章](docs/Chapter4Coverage.md)已验收 **3 / 3**，[第 5 章](docs/Chapter5Coverage.md)已完成 **4 / 4**。[第 6 章](docs/Chapter6Coverage.md)已完成 **8 / 8**，其中[定理 6.3](docs/Chapter6Coverage.md#theorem63)按有限步条件版验收，[定理 6.4](docs/Chapter6Coverage.md#racbf-safety)区分主链不变性和物理安全。[理论比较](docs/Chapter6Coverage.md#projection632)与[RACBF 的 ACC 案例](docs/Chapter6Coverage.md#acc633)均已完成。第 6 章只读审查已完成，[整改进度](docs/Chapter6Remediation.md)为 **17 / 17**，[第 7 章](docs/Chapter7Coverage.md)已完成 **7 / 7**，包括模型匹配、触发与重置、[一阶单段安全](docs/Chapter7Coverage.md#robust721)、[高阶单段安全](docs/Chapter7Coverage.md#high-hold)、[单智能体多段安全与时间覆盖](docs/Chapter7Coverage.md#multi-hold)、[多智能体扩展](docs/Chapter7Coverage.md#multi-agent)和[未知车辆动力学 ACC](docs/Chapter7Coverage.md#acc73)。全书路线和审查整改分别计数，[第 4 章整改](docs/Chapter4Remediation.md)为 **15 / 15**，[第 5 章整改](docs/Chapter5Remediation.md)为 **17 / 17**。
+全书路线已完成 **12 / 15** 项。[第 2 章](docs/Chapter2Coverage.md#decisions)已验收 **19 / 19**，[第 3 章](docs/Chapter3Coverage.md#decisions)已验收 **7 / 7**，[第 4 章](docs/Chapter4Coverage.md)已验收 **3 / 3**，[第 5 章](docs/Chapter5Coverage.md)已完成 **4 / 4**。[第 6 章](docs/Chapter6Coverage.md)已完成 **8 / 8**，其中[定理 6.3](docs/Chapter6Coverage.md#theorem63)按有限步条件版验收，[定理 6.4](docs/Chapter6Coverage.md#racbf-safety)区分主链不变性和物理安全。[理论比较](docs/Chapter6Coverage.md#projection632)与[RACBF 的 ACC 案例](docs/Chapter6Coverage.md#acc633)均已完成。第 6 章只读审查已完成，[整改进度](docs/Chapter6Remediation.md)为 **17 / 17**，[第 7 章](docs/Chapter7Coverage.md)已完成 **7 / 7**，包括模型匹配、触发与重置、[一阶单段安全](docs/Chapter7Coverage.md#robust721)、[高阶单段安全](docs/Chapter7Coverage.md#high-hold)、[单智能体多段安全与时间覆盖](docs/Chapter7Coverage.md#multi-hold)、[多智能体扩展](docs/Chapter7Coverage.md#multi-agent)和[未知车辆动力学 ACC](docs/Chapter7Coverage.md#acc73)。[第 7 章整改](docs/Chapter7Remediation.md)已完成 **2 / 18**。全书路线和审查整改分别计数，[第 4 章整改](docs/Chapter4Remediation.md)为 **15 / 15**，[第 5 章整改](docs/Chapter5Remediation.md)为 **17 / 17**。
 
 <details>
 <summary>展开全书路线。表内“下一步”指首个未完成的理论主题。`v0.6.0` 已覆盖至第 6.3.3 节。</summary>
@@ -396,12 +408,12 @@ rev = "v0.6.0"
 
 [完整架构设计方案](docs/Architecture.md)说明模块依赖和七阶段路线。[当前开发版](docs/Architecture.md#multi-agent)在共同执行、监测和重置接口之上，用 `Robust.Bounds` 处理输入符号，用 `EventDriven` 连接成对与联合搜索域、事件决策、单段安全、换段衔接与共同时间覆盖。式 (2.20) 的有限时域安全性与[采样执行](docs/Architecture.md#sampled)共用[任意起点的区间安全判据](docs/TheoremIndex.md#cbf-006)。式 (2.21) 的逐点最优性、[连续反馈下的跟踪](docs/Architecture.md#relaxed)和保持期间的安全性各有独立条件。
 
-使用 `import ILeanSafeAutonomyCBF` 即可访问主库的全部公开声明，命名空间为 `SafeAutonomyCBF`。[总入口](ILeanSafeAutonomyCBF.lean)直接公开导入以下 119 个模块，传递覆盖[全部 237 个专题模块](docs/Architecture.md#modules)。`RACBF.Gap` 提供二阶双链安全、扰动预算与力界投影。`AdaptiveComparison` 命名空间提供输入投影、轨迹接受、最优执行迁移、维数比较与混合模型。`Synthesis.RelaxationFeasibility` 导出 RACBF 逐点优化和递归定理。`Adaptive.RelaxationTracking` 与 `Adaptive.RelaxationNoise` 处理辅助跟踪和受扰保持。`Adaptive.Relaxation` 和 `Adaptive.RelaxationInput` 导出 RACBF 的安全与联合输入接口。`Synthesis.AdaptiveHoldMargin` 经 `Synthesis.DisturbedHold` 导出鲁棒保持与裕量判据。`Dynamics.LocalGrowth` 提供分时间窗延拓、线性增长和紧集判据。`Adaptive.Existence` 将全时解存在性与两类自适应障碍证书结合。`Synthesis.AdaptiveRetarget` 提供目标迁移与任意切换判据。`Synthesis.AdaptiveProcess` 导出增广过程的联合解、实际输入与物理安全投影。`Synthesis.AdaptiveFeasibility` 导出时变盒、跟踪、目标、冻结程序与递归定理。`Adaptive.Strict` 导出增广系统与严格保持，`Adaptive.ConstantChain` 导出高阶标量选权。`Learning.Replay` 导出第 5.1 节的五个基础模块。`Learning.ScoreEvidence` 提供指定分数的首次取等、执行见证和固定罚权比较。`Learning.Generalization` 提供有限覆盖与原始问题的平移复用。`Learning.TranslatedReplay` 经 `Learning.FeedbackTranslation` 导出增广决策、最优回放及反馈批次的平移判据。`Learning.RegularDepth` 提供单步可靠性判据，经 `Learning.ReplayChoice` 导出选解和标签判据，经 `Learning.Horizon` 导出完整窗口和进展判据，经 `Learning.FeedbackReplay` 导出增广 QP、反馈训练和分类区域。`Learning.StoppingRate` 导出失败率换算、统计报告与停止判据。`Learning.FeedbackGuarantee` 提取实际替换，限定首停保证的范围。`Learning.AugmentedMargin` 用共同输入余量或闭性验证目标域。`Learning.AugmentedHold` 导出增广最优保持的安全证书与存在性定理。`Learning.ScoreDerivative` 和 `Learning.TransverseEvent` 给出网格与连续首触评分的可微条件。`Learning.ReplayDiagnosis` 和 `Learning.SearchPriority` 给出回放诊断和严格运行规则。`Learning.PowerSmooth`、`Learning.PowerChain` 和 `Learning.RowDerivative` 给出幂次判据、逐层正则性和沿解的真实变化率。`Learning.GlobalRestarts` 提供可行初态上的解存在判据和两条全局重启定理。`Learning.ContinuousLabels` 给出连续精确分类的充要条件，`Learning.ClosedRegion` 从正则性证书推出接受域的闭性。`Feasibility.RowBridge` 导出多行物理计划、标量编码和固定时域重启接口。`Constraints.OpposedRows` 给出两条硬约束转向系数相反时的共同可行条件。`SampledData.BrakingLoss` 提供有限步制动下的位移损失公式和界。
+使用 `import ILeanSafeAutonomyCBF` 即可访问主库的全部公开声明，命名空间为 `SafeAutonomyCBF`。[总入口](ILeanSafeAutonomyCBF.lean)直接公开导入以下 126 个模块，传递覆盖[全部 244 个专题模块](docs/Architecture.md#modules)。`EventDriven.Execution` 定义全时物理执行，`EventDriven.FullSafety` 将各段触界证书用于真实解的拼接。`EventDriven.HighUniform` 将监测盒上的统一递推条件用于高阶保持段，`EventDriven.HighFamily` 为依赖输入的递推族提供共同界。`EventDriven.RestartProgram` 将带重启裕量的冻结决策接入定理 7.1 的单段条件版。`RACBF.Gap` 提供二阶双链安全、扰动预算与力界投影。`AdaptiveComparison` 命名空间提供输入投影、轨迹接受、最优执行迁移、维数比较与混合模型。`Synthesis.RelaxationFeasibility` 导出 RACBF 逐点优化和递归定理。`Adaptive.RelaxationTracking` 与 `Adaptive.RelaxationNoise` 处理辅助跟踪和受扰保持。`Adaptive.Relaxation` 和 `Adaptive.RelaxationInput` 导出 RACBF 的安全与联合输入接口。`Synthesis.AdaptiveHoldMargin` 经 `Synthesis.DisturbedHold` 导出鲁棒保持与裕量判据。`Dynamics.LocalGrowth` 提供分时间窗延拓、线性增长和紧集判据。`Adaptive.Existence` 将全时解存在性与两类自适应障碍证书结合。`Synthesis.AdaptiveRetarget` 提供目标迁移与任意切换判据。`Synthesis.AdaptiveProcess` 导出增广过程的联合解、实际输入与物理安全投影。`Synthesis.AdaptiveFeasibility` 导出时变盒、跟踪、目标、冻结程序与递归定理。`Adaptive.Strict` 导出增广系统与严格保持，`Adaptive.ConstantChain` 导出高阶标量选权。`Learning.Replay` 导出第 5.1 节的五个基础模块。`Learning.ScoreEvidence` 提供指定分数的首次取等、执行见证和固定罚权比较。`Learning.Generalization` 提供有限覆盖与原始问题的平移复用。`Learning.TranslatedReplay` 经 `Learning.FeedbackTranslation` 导出增广决策、最优回放及反馈批次的平移判据。`Learning.RegularDepth` 提供单步可靠性判据，经 `Learning.ReplayChoice` 导出选解和标签判据，经 `Learning.Horizon` 导出完整窗口和进展判据，经 `Learning.FeedbackReplay` 导出增广 QP、反馈训练和分类区域。`Learning.StoppingRate` 导出失败率换算、统计报告与停止判据。`Learning.FeedbackGuarantee` 提取实际替换，限定首停保证的范围。`Learning.AugmentedMargin` 用共同输入余量或闭性验证目标域。`Learning.AugmentedHold` 导出增广最优保持的安全证书与存在性定理。`Learning.ScoreDerivative` 和 `Learning.TransverseEvent` 给出网格与连续首触评分的可微条件。`Learning.ReplayDiagnosis` 和 `Learning.SearchPriority` 给出回放诊断和严格运行规则。`Learning.PowerSmooth`、`Learning.PowerChain` 和 `Learning.RowDerivative` 给出幂次判据、逐层正则性和沿解的真实变化率。`Learning.GlobalRestarts` 提供可行初态上的解存在判据和两条全局重启定理。`Learning.ContinuousLabels` 给出连续精确分类的充要条件，`Learning.ClosedRegion` 从正则性证书推出接受域的闭性。`Feasibility.RowBridge` 导出多行物理计划、标量编码和固定时域重启接口。`Constraints.OpposedRows` 给出两条硬约束转向系数相反时的共同可行条件。`SampledData.BrakingLoss` 提供有限步制动下的位移损失公式和界。
 
 `v0.4.0` 比 `v0.3.0` 多 19 个直接导入，分别是 `CBF.Restricted`、`Constraints.SymmetricBox`、`Feasibility.CandidateDomain`、`Feasibility.Comparison`、`Feasibility.FiniteHorizon`、`Feasibility.LowerBound`、`Feasibility.Positive`、`Feasibility.SecondOrder`、`OptimalControl.CostShift`、`OptimalControl.SquaredEffort`、`Optimization.RelaxedInterval`、`SampledData.StoppingMargin`、`SampledData.TrackingError`、`Synthesis.DirectResidual`、`Synthesis.FeasibilityQP`、`Synthesis.HeldEndpoint`、`Synthesis.HeldFeasibility`、`Synthesis.HighOrderFeasibility` 和 `Synthesis.HOCBFMargin`。
 
 <details>
-<summary>展开 119 个模块的导入语句</summary>
+<summary>展开 126 个模块的导入语句</summary>
 
 ```lean
 import ILeanSafeAutonomyCBF.Adaptive.ComparisonTrajectory
@@ -433,17 +445,24 @@ import ILeanSafeAutonomyCBF.Dynamics.LocalGrowth
 import ILeanSafeAutonomyCBF.Dynamics.ModelMatching
 import ILeanSafeAutonomyCBF.Dynamics.RelativeDegree
 import ILeanSafeAutonomyCBF.EventDriven.Dwell
+import ILeanSafeAutonomyCBF.EventDriven.Execution
 import ILeanSafeAutonomyCBF.EventDriven.Extrema
+import ILeanSafeAutonomyCBF.EventDriven.FullSafety
+import ILeanSafeAutonomyCBF.EventDriven.GapContinuation
 import ILeanSafeAutonomyCBF.EventDriven.GapHold
+import ILeanSafeAutonomyCBF.EventDriven.GapMargin
 import ILeanSafeAutonomyCBF.EventDriven.GapReset
 import ILeanSafeAutonomyCBF.EventDriven.HighExtrema
+import ILeanSafeAutonomyCBF.EventDriven.HighFamily
 import ILeanSafeAutonomyCBF.EventDriven.HighProgram
 import ILeanSafeAutonomyCBF.EventDriven.HighSafety
 import ILeanSafeAutonomyCBF.EventDriven.HighSequence
+import ILeanSafeAutonomyCBF.EventDriven.HighUniform
 import ILeanSafeAutonomyCBF.EventDriven.JointControl
 import ILeanSafeAutonomyCBF.EventDriven.LowSequence
 import ILeanSafeAutonomyCBF.EventDriven.Network
 import ILeanSafeAutonomyCBF.EventDriven.Program
+import ILeanSafeAutonomyCBF.EventDriven.RestartProgram
 import ILeanSafeAutonomyCBF.EventDriven.Safety
 import ILeanSafeAutonomyCBF.EventDriven.SecondOrder
 import ILeanSafeAutonomyCBF.Feasibility.CandidateDomain
@@ -595,12 +614,14 @@ python -B scripts/test_evidence.py -v
 - [`IntegralDemo.FiniteHorizon`](integration/Downstream/IntegralDemo/FiniteHorizon.lean) 检验末段只剩半秒时的后继求解、多个允许输入和无后继的情况。
 - [`IntegralDemo.ParameterSearch`](integration/Downstream/IntegralDemo/ParameterSearch.lean) 验证有限搜索返回的可执行性和逐段安全。
 
-这里验证本地路径依赖。开发版有 70 个下游模块。第 7 章包括[模型匹配](integration/Downstream/IntegralDemo/ModelMatching.lean)、[重置后的触发分支](integration/Downstream/IntegralDemo/EventHold.lean)、[一阶单段安全](integration/Downstream/IntegralDemo/RobustHold.lean#L96)、[高阶单段安全](integration/Downstream/IntegralDemo/HighHold.lean#L134)、[一阶多段与永久保持](integration/Downstream/IntegralDemo/EventSequence.lean#L171)、[高阶多段与活动段](integration/Downstream/IntegralDemo/HighSequence.lean#L169)、[多智能体共同安全](integration/Downstream/IntegralDemo/MultiAgent.lean#L300)和[未知动力学 ACC](integration/Downstream/IntegralDemo/UnknownACC.lean#L108)。[`v0.6.0` 的 60 个下游模块](docs/Release.md#v0-6-0)也已按正式标签独立构建并重放。第 6 章新增的 24 个模块包括[相等投影](integration/Downstream/IntegralDemo/AdaptiveProjection.lean)、[后继可行性](integration/Downstream/IntegralDemo/RACBFExit.lean)、[冻结门槛](integration/Downstream/IntegralDemo/RACBFThreshold.lean)、[高阶边界](integration/Downstream/IntegralDemo/AdaptiveBoundary.lean)、[真实分支](integration/Downstream/IntegralDemo/PACBFExecution.lean)、[最优反馈](integration/Downstream/IntegralDemo/RACBFFeedback.lean)、[冻结最优解](integration/Downstream/IntegralDemo/AdaptiveAttainment.lean)、[实际跟踪行](integration/Downstream/IntegralDemo/TrackingConvergence.lean)、[四阶收敛](integration/Downstream/IntegralDemo/FourthTracking.lean)、[目标切换](integration/Downstream/IntegralDemo/PACBFRetarget.lean)、[全时安全解的独立检验](integration/Downstream/IntegralDemo/AdaptiveExistence.lean)、[二阶物理安全投影](integration/Downstream/IntegralDemo/PACBFProcess.lean)、[跨时刻共同输入](integration/Downstream/IntegralDemo/RACBFHold.lean)、[保持裕量的独立检验](integration/Downstream/IntegralDemo/PACBFHold.lean)、[PACBF](integration/Downstream/IntegralDemo/PACBF.lean)、[二阶受限域证书](integration/Downstream/IntegralDemo/PACBFSafeDomain.lean)、[采样激活与递归](integration/Downstream/IntegralDemo/PACBFSampled.lean)、[严格保持和选权](integration/Downstream/IntegralDemo/PACBFStrict.lean)、[采样可行性](integration/Downstream/IntegralDemo/AdaptiveQP.lean)、[双扰动轨迹](integration/Downstream/IntegralDemo/AdaptiveCruise.lean)、[RACBF](integration/Downstream/IntegralDemo/RACBF.lean)、[时域最优实例](integration/Downstream/IntegralDemo/RelaxationQP.lean)、[一阶轨迹和混合执行](integration/Downstream/IntegralDemo/AdaptiveComparison.lean)与[二阶车辆间距](integration/Downstream/IntegralDemo/RelaxationGap.lean)。`v0.5.0` 的 [36 个下游模块](docs/Release.md#v0-5-0)覆盖第 2–5 章。使用 Git 依赖时，请按[下游示例配置](docs/LibraryUsage.md#downstream-examples)同时固定主库和示例的版本。`v0.4.0` 包含其中 16 个模块，`v0.3.0` 包含其中 5 个。
+这里验证本地路径依赖。开发版有 78 个下游模块。第 7 章包括[ACC 闭裕量与递归可行性](integration/Downstream/IntegralDemo/GapMargin.lean)、[从初值构造全时执行](integration/Downstream/IntegralDemo/FullExecution.lean)、[二阶全时安全](integration/Downstream/IntegralDemo/FullExecutionHigh.lean)、[模型匹配](integration/Downstream/IntegralDemo/ModelMatching.lean)、[重置后的触发分支](integration/Downstream/IntegralDemo/EventHold.lean)、[换指令后的重启裕量](integration/Downstream/IntegralDemo/Restart.lean)、[一阶单段安全](integration/Downstream/IntegralDemo/RobustHold.lean#L96)、[高阶单段安全](integration/Downstream/IntegralDemo/HighHold.lean#L134)、[非零误差下的高阶单段安全](integration/Downstream/IntegralDemo/BiasedHigh.lean)、[一阶多段与永久保持](integration/Downstream/IntegralDemo/EventSequence.lean#L171)、[高阶多段与活动段](integration/Downstream/IntegralDemo/HighSequence.lean#L169)、[多智能体共同安全](integration/Downstream/IntegralDemo/MultiAgent.lean#L300)和[未知动力学 ACC](integration/Downstream/IntegralDemo/UnknownACC.lean#L108)。[`v0.6.0` 的 60 个下游模块](docs/Release.md#v0-6-0)也已按正式标签独立构建并重放。第 6 章新增的 24 个模块包括[相等投影](integration/Downstream/IntegralDemo/AdaptiveProjection.lean)、[后继可行性](integration/Downstream/IntegralDemo/RACBFExit.lean)、[冻结门槛](integration/Downstream/IntegralDemo/RACBFThreshold.lean)、[高阶边界](integration/Downstream/IntegralDemo/AdaptiveBoundary.lean)、[真实分支](integration/Downstream/IntegralDemo/PACBFExecution.lean)、[最优反馈](integration/Downstream/IntegralDemo/RACBFFeedback.lean)、[冻结最优解](integration/Downstream/IntegralDemo/AdaptiveAttainment.lean)、[实际跟踪行](integration/Downstream/IntegralDemo/TrackingConvergence.lean)、[四阶收敛](integration/Downstream/IntegralDemo/FourthTracking.lean)、[目标切换](integration/Downstream/IntegralDemo/PACBFRetarget.lean)、[全时安全解的独立检验](integration/Downstream/IntegralDemo/AdaptiveExistence.lean)、[二阶物理安全投影](integration/Downstream/IntegralDemo/PACBFProcess.lean)、[跨时刻共同输入](integration/Downstream/IntegralDemo/RACBFHold.lean)、[保持裕量的独立检验](integration/Downstream/IntegralDemo/PACBFHold.lean)、[PACBF](integration/Downstream/IntegralDemo/PACBF.lean)、[二阶受限域证书](integration/Downstream/IntegralDemo/PACBFSafeDomain.lean)、[采样激活与递归](integration/Downstream/IntegralDemo/PACBFSampled.lean)、[严格保持和选权](integration/Downstream/IntegralDemo/PACBFStrict.lean)、[采样可行性](integration/Downstream/IntegralDemo/AdaptiveQP.lean)、[双扰动轨迹](integration/Downstream/IntegralDemo/AdaptiveCruise.lean)、[RACBF](integration/Downstream/IntegralDemo/RACBF.lean)、[时域最优实例](integration/Downstream/IntegralDemo/RelaxationQP.lean)、[一阶轨迹和混合执行](integration/Downstream/IntegralDemo/AdaptiveComparison.lean)与[二阶车辆间距](integration/Downstream/IntegralDemo/RelaxationGap.lean)。`v0.5.0` 的 [36 个下游模块](docs/Release.md#v0-5-0)覆盖第 2–5 章。使用 Git 依赖时，请按[下游示例配置](docs/LibraryUsage.md#downstream-examples)同时固定主库和示例的版本。`v0.4.0` 包含其中 16 个模块，`v0.3.0` 包含其中 5 个。
 
 ### 示例和回归测试
 
 | 想核对的内容 | 可运行的文件 |
 | --- | --- |
+| 低层递推会改变安全搜索域吗 | [反例 153](Tests/Counterexamples/MovingSearch.lean)核验输入改变时同一候选点的成员关系。[接口回归](Tests/HighUniform.lean)与[独立下游](docs/LibraryUsage.md#high-uniform)检验统一条件的用法。 |
+| 冻结最优指令能否满足严格重启条件 | [输入冲突](Tests/Counterexamples/RestartConflict.lean)与[重启裕量测试](Tests/RestartProgram.lean)核对式 (7.16) 和新速差约束能否由同一指令满足。 |
 | 高阶可行性条件如何失效 | [相对阶退化](Tests/Counterexamples/HighOrderDegree.lean)、[候选控制模型](Tests/Counterexamples/HighOrderPlant.lean)与[失去可行性的闭环解](Tests/Counterexamples/HighOrderCandidate.lean)。 |
 | 怎样验证选定控制和多条约束 | [二阶控制对照](Tests/HighOrderControl.lean)、[式 (4.27) 的调用](Tests/HighOrderFeasibility.lean)与[注 4.1 的共同输入判据](Tests/HighOrderFamily.lean)。 |
 | 高阶初值与辅助状态有界性 | [初值正例](Tests/AuxiliaryInitial.lean#L104)、[能量界与越界](Tests/StateBoundedness.lean#L50)、[内部状态无界](Tests/AuxiliaryBoundedness.lean#L121)及[该模型的精确判据](Tests/AuxiliaryBoundedness.lean#L91)。 |
@@ -706,6 +727,8 @@ python -B scripts/test_evidence.py -v
 | 第 6.3.1 节 · RACBF 优化 | `RACBF.Design.point`、`Design.projected_iff`、`Design.unique_optimum`、`Design.recursive_of_buffered`、`RACBF.physical_of_reserve` | [式 (6.33)](ILeanSafeAutonomyCBF/Synthesis/RelaxationQP.lean) · [保持与递归](ILeanSafeAutonomyCBF/Synthesis/RelaxationFeasibility.lean) · [使用示例](docs/LibraryUsage.md#racbf-qp) |
 | 第 6.3.3 节 · RACBF-ACC | `RACBF.Gap.safe_on`、`box_iff`、`strict_iff`、`exists_jointHold_iff` | [整段共同输入](docs/LibraryUsage.md#racbf-hold) · [反例 132](docs/Assumptions.md#racbf-132) · [安全与递归](docs/Chapter6Coverage.md#execution633) · [反例 128](docs/Assumptions.md#racbf-128) · [使用示例](docs/LibraryUsage.md#racbf-acc) |
 | 第 6.3.2 节 · 两种自适应方法的比较 | `AdaptiveComparison.comparison`、`finite_comparison`、`Sampled.all_transfer`、`dimension_order`、`Hybrid.safe_on` | [比较条件](docs/Chapter6Coverage.md#projection632) · [反例 127](docs/Assumptions.md#adaptive-127) · [使用示例](docs/LibraryUsage.md#adaptive-comparison) |
+| 第 7.2.2 节 · 高阶递推一致性 | `HighData.monitorBox`、`HighData.UniformOn`、`HighData.UniformOn.on_hold` | [统一条件](ILeanSafeAutonomyCBF/EventDriven/HighUniform.lean) · [递推族共同界](ILeanSafeAutonomyCBF/EventDriven/HighFamily.lean) · [定理索引](docs/TheoremIndex.md#high-uniform) |
+| 第 7.2.1 节 · 算法 1 的重启条件 | `Program.CanRestart`、`Program.guarded`、`Program.guarded_safe_on_hold` | [带裕量的冻结决策](ILeanSafeAutonomyCBF/EventDriven/RestartProgram.lean) · [条件与适用范围](docs/Chapter7Coverage.md#restart-program) |
 
 ### 定义中的约定
 

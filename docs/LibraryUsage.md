@@ -1,6 +1,6 @@
 # CBF 理论库的使用方式与最终定位
 
-**[快速安装 v0.6.0](#public-dependency)** · [锁定标签和示例](#chapter6-snapshot) · [下游构建与重放](#downstream-examples) · [第 7.1 节](#model-matching) · [第 7.2.1 节基础部分](#event-hold) · [定理 7.1 单段版](#robust-hold) · [定理 7.2 单段版](#high-hold) · [多段安全](#multi-hold) · [多智能体](#multi-agent)
+**[快速安装 v0.6.0](#public-dependency)** · [锁定标签和示例](#chapter6-snapshot) · [下游构建与重放](#downstream-examples) · [第 7.1 节](#model-matching) · [第 7.2.1 节基础部分](#event-hold) · [定理 7.1 单段版](#robust-hold) · [定理 7.2 单段版](#high-hold) · [多段安全](#multi-hold) · [全时执行](#full-execution) · [ACC 闭裕量](#gap-margin) · [多智能体](#multi-agent)
 
 **[v0.5.0 正式版](Release.md#v0-5-0)**　[第 5.1 节 · 从学习参数到执行验证](#learning) · [采样评分与罚权](#score-evidence) · [实验记录与计数](#experiment-evidence) · [公式与适用条件](Chapter5Coverage.md) · [状态标签与定理 5.1](#certified-region) · [反例 82–87](Assumptions.md#fit-82) · [反例 88–91](Assumptions.md#initial-88) · [式 (5.22) 与图 5.5](#augmented) · [反例 92–96](Assumptions.md#augmented-92) · [第 5.2.6 节 · 多步可行性与目标触达](#composite) · [反例 97–101](Assumptions.md#horizon-97) · [回放选择与反例 102](#replay-choice) · [单步判定与反例 103](#regular-depth) · [停止指标与反例 104](#stopping-rate) · [增广保持与反例 105](#augmented-hold) · [首次激活评分与反例 106](#score-derivative) · [算法 1 与反例 107](#search-priority) · [幂增益与反例 108](#power-regularity) · [全局解、二阶重启与反例 109](#global-restarts) · [连续分类与反例 110](#continuous-labels) · [多行物理计划与反例 111](#joint-restarts) · [两轮反馈与反例 112](#feedback-rounds) · [平移复用与反例 113](#translated-replay) · [共同输入与反例 114](#opposed-rows) · [制动损失与反例 115](#braking-loss)。复现第 5 章发布时的结果，请固定[正式标签 `v0.5.0`](#public-dependency)。需要复现审查过程时可选用[复审快照](#chapter5-snapshot)。
 
@@ -12,7 +12,7 @@
 
 ## 目前可以使用哪些成果
 
-**[第 7 章开发版](Chapter7Coverage.md)**　[模型匹配](#model-matching)见 [MDL-001 至 MDL-011](TheoremIndex.md#model-matching)，[触发与重置](#event-hold)见 [EVT-001 至 EVT-027](TheoremIndex.md#event-driven)，[单段安全与鲁棒约束](#robust-hold)见 [EVT-028 至 EVT-059](TheoremIndex.md#robust-hold)。[高阶事件约束](#high-hold)见 [EVT-060 至 EVT-099](TheoremIndex.md#high-hold)。[单智能体多段安全与时间覆盖](#multi-hold)见 [EVT-100 至 EVT-133](TheoremIndex.md#multi-hold)。[多智能体扩展](#multi-agent)见 [EVT-134 至 EVT-168](TheoremIndex.md#multi-agent)。[未知动力学 ACC](#unknown-acc)见 [EVT-169 至 EVT-192](TheoremIndex.md#unknown-acc)。本地开发版共 237 个专题模块、1359 条公开定理与引理、151 个编号反例和 70 个下游模块。
+**[第 7 章开发版](Chapter7Coverage.md)**　[模型匹配](#model-matching)见 [MDL-001 至 MDL-011](TheoremIndex.md#model-matching)，[触发与重置](#event-hold)见 [EVT-001 至 EVT-027](TheoremIndex.md#event-driven)，[单段安全与鲁棒约束](#robust-hold)见 [EVT-028 至 EVT-059](TheoremIndex.md#robust-hold)。[高阶事件约束](#high-hold)见 [EVT-060 至 EVT-099](TheoremIndex.md#high-hold)。[单智能体多段安全与时间覆盖](#multi-hold)见 [EVT-100 至 EVT-133](TheoremIndex.md#multi-hold)。[多智能体扩展](#multi-agent)见 [EVT-134 至 EVT-168](TheoremIndex.md#multi-agent)。[未知动力学 ACC](#unknown-acc)见 [EVT-169 至 EVT-192](TheoremIndex.md#unknown-acc)。[严格重启](#restart-program)见 [EVT-193 至 EVT-202](TheoremIndex.md#restart-program)。[高阶递推一致性](#high-uniform)见 [EVT-203 至 EVT-218](TheoremIndex.md#high-uniform)。[排除 Zeno 与全时执行](#full-execution)见 [EVT-219 至 EVT-236](TheoremIndex.md#full-execution)。[ACC 换力与递归可行性](#gap-margin)见 [EVT-237 至 EVT-253](TheoremIndex.md#gap-margin)。本地开发版共 244 个专题模块、1420 条公开定理与引理、156 个编号反例和 78 个下游模块。
 
 **[v0.6.0 正式版](Release.md#v0-6-0)**　[第 6 章](Chapter6Coverage.md)收录定义 6.1 与定理 6.1 的条件版、[定理 6.2 的条件版](#pacbf-strict)、[定理 6.3 的条件版](#pacbf-qp)及[第 6.2.3 节 ACC 案例](#pacbf-acc)。第 6.3 节已完成 [RACBF 定义 6.2 与定理 6.4 的条件版](#racbf)、[第 6.3.1 节的 RACBF 优化](#racbf-qp)、[第 6.3.2 节的比较](#adaptive-comparison)和[第 6.3.3 节的巡航控制](#racbf-acc)。该版共 198 个专题模块、1156 条公开定理与引理、144 个编号反例及 60 个独立下游模块。参见[标签引用与复审快照](#chapter6-snapshot)、[两种投影的比较](#ada-004-call)、[后继重求解](#racbf-exit)、[全域冻结门槛](#racbf-threshold)、[零斜率边界](#adaptive-boundary)、[实际执行](#execution)、[最优反馈正则性](#racbf-feedback)、[冻结最优解](#pacbf-attainment)、[辅助跟踪](#tracking-convergence)、[目标切换](#pacbf-retarget)、[全时安全解](#adaptive-existence)、 [PACBF 物理安全投影](#pacbf-process)、[PACBF 保持裕量](#pacbf-hold)与 [RACBF 共同辅助输入](#racbf-hold)。
 
@@ -3636,6 +3636,115 @@ example : (Q 600).qp.HasUniqueOptimum :=
 ```powershell
 lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.UnknownACC
 lake -d integration/Downstream --keep-toolchain --no-cache env leanchecker --verbose IntegralDemo.UnknownACC
+```
+
+<a id="restart-program"></a>
+
+#### 算法 1 · 用可验证的速差上界决定能否换指令
+
+从开发版导入 `ILeanSafeAutonomyCBF` 或 `ILeanSafeAutonomyCBF.EventDriven.RestartProgram`。完整调用见[独立项目](../integration/Downstream/IntegralDemo/Restart.lean)。稳定标签 `v0.6.0` 尚不含此接口。
+
+1. 给定冻结问题 `Q` 和监测盒 `C`。若只研究真实场的严格重启可行性，可用 `Q.canRestart_iff`。对实际未知系统，先证明 `Q.Certifies C F G`。下游正例取 $\dot x=ku,\ \dot y=u$，$3/4\le k\le5/4$ 且 $\lvert u\rvert\le2$。由 $\lvert(k-1)u\rvert\le1/2$，调用 [`certifies_of_reset` 的下游调用](../integration/Downstream/IntegralDemo/Restart.lean#L156) 得到与未知 $k$ 无关的常数上界。
+2. 取 $\eta=1/2$，阈值 1。使用 `Q.guarded C G η`，通过 [`guarded_optimal_of_optimal` 的下游调用](../integration/Downstream/IntegralDemo/Restart.lean#L167) 复用原最优解。此例[唯一最优对](../integration/Downstream/IntegralDemo/Restart.lean#L171)仍为 $(1,0)$。若原最优对不通过，检查新问题是否有共同输入。若没有，不应直接下发原指令。
+3. 以同一指令构造 $x(t)=kt,\ y(t)=t$。实际速差幅值至多 $1/4$，状态误差至多 $t/4$，首次触界是 $t=1$ 时模型位移达到 1。[`guarded_safe_on_hold` 的调用](../integration/Downstream/IntegralDemo/Restart.lean#L179)证明整个 $[0,1]$ 上 $0\le kt$ 且 $0\le k+kt$。同文件还[直接调用单段定理](../integration/Downstream/IntegralDemo/Restart.lean#L144)作对照。
+
+```sh
+lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.Restart
+lake -d integration/Downstream --keep-toolchain --no-cache env leanchecker --verbose IntegralDemo.Restart
+```
+
+[反例 152](Assumptions.md#restart-conflict-152)展示输入方向相反时的空交集。[闭裕量取优条件](Chapter7Coverage.md#restart-program)还解释了为什么直接用严格不等式求最优解可能失败。
+
+<a id="high-uniform"></a>
+
+#### 高阶单段安全 · 在求解前验证递推
+
+开发版可导入 `ILeanSafeAutonomyCBF.EventDriven.HighFamily` 或总入口。只使用固定层时，也可单独导入 `ILeanSafeAutonomyCBF.EventDriven.HighUniform`。稳定标签 `v0.6.0` 尚不含这些接口。
+
+**二阶正例。** [独立下游](../integration/Downstream/IntegralDemo/BiasedHigh.lean)使用位置输出和恒等增益。模型加速度为 $u$，真实加速度为 $u+1/8$。两侧初态和目标均为 $(3,0)$，输入区间取 $[-1,1]$，CLF 系数和松弛罚权均取 1。共同保持 $u=0$ 时
+
+$$
+y(t)=(3,0),\qquad x(t)=(3+t^2/16,t/8),\qquad
+e(t)=(t^2/16,t/8).
+$$
+
+误差在每个正时刻非零。位置误差的一阶导数半径为 $1/8$，其余监测半径均为 $1/4$。在 $t=1$ 前所有通道严格入盒，$\dot e_1(1)=1/8$ 首次触界。以下调用在独立 Lake 项目内完成。
+
+| 调用顺序 | 需要提供的证据 | 实际结果 |
+| --- | --- | --- |
+| 1. 固定层与极值 | [模型及阈值](../integration/Downstream/IntegralDemo/BiasedHighExtrema.lean#L23)，[独立盒上的界](../integration/Downstream/IntegralDemo/BiasedHighExtrema.lean#L52)与[极值见证](../integration/Downstream/IntegralDemo/BiasedHighExtrema.lean#L65) | 漂移、比较、余项、最高误差项下界为 $0,17/8,-3/8,-1/4$，输入列为 1，故行值为 $u+3/2$。 |
+| 2. 验证全部输入 | [逐列消去输入与最高误差项](../integration/Downstream/IntegralDemo/BiasedHigh.lean#L174) | 得到 `Q.UniformOn univ`，不依赖待选输入。 |
+| 3. 转入实际轨迹 | [共同解](../integration/Downstream/IntegralDemo/BiasedHigh.lean#L79)、[首次触界](../integration/Downstream/IntegralDemo/BiasedHigh.lean#L152)及 [`UniformOn.on_hold` 的调用](../integration/Downstream/IntegralDemo/BiasedHigh.lean#L189) | 得到实际闭段一致性，直接[调用 EVT-098](../integration/Downstream/IntegralDemo/BiasedHigh.lean#L196)。 |
+| 4. 从优化结果调用 | [原冻结最优对](../integration/Downstream/IntegralDemo/BiasedHigh.lean#L237)的可行性与硬约束集上的统一证明 | [EVT-210 的调用](../integration/Downstream/IntegralDemo/BiasedHigh.lean#L245)证明最优对 $(0,0)$ 所执行的指令安全。 |
+| 5. 用公共界复查 | [将比较项下界降到 $11/8$](../integration/Downstream/IntegralDemo/BiasedHigh.lean#L258)，令各指令共用相同层函数 | 鲁棒行变为 $u+3/4$，[排除原有指令 $-1$](../integration/Downstream/IntegralDemo/BiasedHigh.lean#L282)，仍以 $(0,0)$ 取优并[调用 EVT-218](../integration/Downstream/IntegralDemo/BiasedHigh.lean#L304)。 |
+
+[物理层验证](../integration/Downstream/IntegralDemo/BiasedHigh.lean#L205)覆盖 $[0,1]$ 上的第 0、1、2 层。[实际末行](../integration/Downstream/IntegralDemo/BiasedHigh.lean#L215)为 $3+t^2/16+t/4+1/8$。它和零输入下的认证下界 $3/2$ 含义不同。
+
+如果低层随指令变化，使用 `P.forInput L v`。先验证每个 $v$ 对其自身层的一致性，再给出共同界与所选层的初值。见[反例 153 的递推族](../Tests/HighUniform.lean#L59)及[扩大搜索域后可行性消失的测试](../Tests/HighOuterBox.lean#L211)。
+
+```sh
+lake --no-cache build Tests.HighUniform Tests.HighOuterBox Tests.Counterexamples.MovingSearch
+lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.BiasedHigh
+```
+
+<a id="full-execution"></a>
+
+### 如何从事件控制器得到一条全时执行
+
+以下接口在本地开发版中。独立 Lake 项目通过 `import ILeanSafeAutonomyCBF` 引用主库，`v0.6.0` 标签不含本节接口。
+
+| 已掌握的数据 | 选择的接口 |
+| --- | --- |
+| 有初态以及从每个就绪安全状态走一步的构造 | [exists_fullExecution](TheoremIndex.md#evt-228) 要求给出安全段解。一阶证书可用 [exists_low_full_of_step](TheoremIndex.md#evt-232) 从首次触界推导本段安全。 |
+| 已有每段真实解与事件证书 | 物理端点须相接。按已知的[时长下界](Chapter7Coverage.md#full-execution)选用 `low_full_of_uniform`、`low_full_of_sum` 或 `low_full_of_localDwell`。二阶及以上另证层传递，使用同名的 `high_` 系列。 |
+| 只有每次求解器返回的最优值 | 核对实际指令、可行解、重启和首次触界，再检验时间覆盖。参见[反例 154](Assumptions.md#optimal-zeno-154)与[反例 155](Assumptions.md#fixed-escape-155)。 |
+
+**一阶，从初始状态构造。** [独立调用](../integration/Downstream/IntegralDemo/FullExecution.lean#L302)给定任意 $a_0\ge0$，初时与初态同为 $a_0$。真实场和模型都是 $\dot x=u$，物理输入属于 $[1,2]$，输出为恒等函数，三个阈值均为 1。从当前同步点 $a$ 开始，鲁棒行是 $u-1+\max(0,a-2)$。原问题的[唯一最优决策](../integration/Downstream/IntegralDemo/FullExecution.lean#L159)为 $(1,2a+a^2)$，附加单位重启裕量后[仍然最优](../integration/Downstream/IntegralDemo/FullExecution.lean#L175)。令 $x(t)=y(t)=t$，速差为零，模型位移在 $a+1$ 首次触界。每步可用 $\eta=L=1$。
+
+[后继关系 Step](../integration/Downstream/IntegralDemo/FullExecution.lean#L291)保留同步、累计校正、精确界、最优解、共同轨迹和段末创新。将该关系交给 `exists_low_full_of_step`，只需构造下一次更新，不预先给出无限时钟。另有[给定时钟的调用](../integration/Downstream/IntegralDemo/FullExecution.lean#L263)，可直接读取 [活动段上的导数](../integration/Downstream/IntegralDemo/FullExecution.lean#L278)。
+
+**二阶，复用已验证的分段解。** [二阶下游](../integration/Downstream/IntegralDemo/FullExecutionHigh.lean#L45)复用[双积分器](../integration/Downstream/IntegralDemo/HighSequence.lean)，真实与模型状态均为 $(t,1)$，输入为零，位置位移每 $1/2$ 秒触发。误差及其一、二阶导数为零。先用统一监测裕量 $1/4$、增长界 1，再将证明所用裕量减小到 $1/[4(n+1)]$。后者[趋于零](../integration/Downstream/IntegralDemo/FullExecutionHigh.lean#L62)，但总和发散，[仍可证明全时执行](../integration/Downstream/IntegralDemo/FullExecutionHigh.lean#L72)。这两个证明使用同一个实际周期。
+
+另有[调和时钟测试](../Tests/FullExecution.lean#L77)，积分器第 $n$ 段使用 $u_n=n+1$，位移达到 1 即触发。实际段长恰为 $1/(n+1)$，不存在统一正下界。此例允许输入无界，仅检验监测、时间与物理拼接。
+
+拿到 `h : FullExecution τ F g u x` 后，`h.active ht` 给出活动半开段、实际指令下的段内导数和安全结论。`h.continuous` 与 `h.bounded_prefix T` 分别给出轨迹连续性和任意给定有限时域上的范数界。全时安全未包含输入最优性，需从指定的后继关系另取。
+
+从项目根目录复验两个下游调用。
+
+```sh
+lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.FullExecution IntegralDemo.FullExecutionHigh
+lake -d integration/Downstream --keep-toolchain --no-cache env leanchecker --verbose IntegralDemo.FullExecution
+lake -d integration/Downstream --keep-toolchain --no-cache env leanchecker --verbose IntegralDemo.FullExecutionHigh
+```
+
+<a id="gap-margin"></a>
+
+### ACC 闭裕量与 600 段独立下游验证
+
+采用本地开发版的 `SafeAutonomyCBF.EventDriven.Gap`。`v0.6.0` 不含本节。建立车距决策 `Q` 后，`Q.limited old radius` 给出限制相邻力之差的闭窗口问题。
+
+1. 使用 `Q.limited_iff` 判断非空，用 `Q.limited_unique_iff` 取得唯一最优对。若只掌握预算，可以使用 `WindowReserve.feasible`。窗口内能施加的最小力可能比原力下限大，须重新核算制动能力。
+2. 用 `GapReset.Data.limited_restart` 检查新指令。累计更新时以更新后的状态和旧力重新计算基线，或用 `cumulative_bound` 从历史创新估算。
+3. 给同一个力构造 `Follows` 和 `HoldBudget` 后，调用 `Decision.limited_safe_hold`。有多段数据时使用 `LimitedExecution.recursive` 和 `LimitedExecution.restarts`。见[条件与适用范围](Chapter7Coverage.md#gap-margin)。
+
+**独立正例。** 为逐项验证，另设单位质量、前车速度 2、初速 1、初始余量 5、两侧常阻力 3。取 $\sigma_1=3/20$、$\sigma_2=0$、$\sigma_3=19/20$，五个半径均为 $1/20$，周期 $1/20$ 秒。这是项目自设的周期采样算例，与[反例 156](Assumptions.md#force-jump-156)的非线性阻力不同。没有假设这些采样时刻恰为首次触界，也没有复现原书的随机仿真。
+
+| 复用环节 | 可复核结果 |
+| --- | --- |
+| [物理解与误差](../integration/Downstream/IntegralDemo/GapMarginPath.lean#L82) | 前 599 段维持力 3。最后一段令 $s$ 为段内时间，真实速度 $1+19s/40$，名义速度 $1+s/2$，车距误差 $s^2/80$。 |
+| [修正求解](../integration/Downstream/IntegralDemo/GapMarginDecision.lean#L104) | 最后一段把参考力从 3 改为 4，原最优对 $(4,0)$ 被半径 $1/2$ 的窗口排除。修正最优对为 $(7/2,0)$。 |
+| [五个增长界](../integration/Downstream/IntegralDemo/GapMargin.lean#L42) | 最后一段速度、车距、误差及两阶误差导数的界依次为 $1/2,1,1/1600,1/40,0$。实际二阶误差为 $1/40$。 |
+| [有限步执行](../integration/Downstream/IntegralDemo/GapMargin.lean#L111) | 对任意有限个匀速段接一次非零换力，给出修正预算、求解与保持证明。旧力取上一段实际输入。 |
+| [600 段结论](../integration/Downstream/IntegralDemo/GapMargin.lean#L169) | 共 601 个决策点可行且各有唯一最优对。前 600 个保持段均取优，段首两阶监测严格合格，$[0,30]$ 内两层物理安全量非负。 |
+| [终点更新](../integration/Downstream/IntegralDemo/GapMarginPath.lean#L138) | 累计创新为 $(1/800,1/40)$，新偏移为 $(-1/40,1/800)$。仅在终点把窗口半径改为 $19/20$。[终点最优对](../integration/Downstream/IntegralDemo/GapMargin.lean#L147)存在，且[任意终点可行对](../integration/Downstream/IntegralDemo/GapMarginDecision.lean#L114)都满足两阶严格重启。未执行第 601 段。 |
+
+从仓库根目录复验。
+
+```sh
+lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.GapMargin
+lake -d integration/Downstream --keep-toolchain --no-cache env leanchecker --verbose IntegralDemo.GapMarginPath
+lake -d integration/Downstream --keep-toolchain --no-cache env leanchecker --verbose IntegralDemo.GapMarginDecision
+lake -d integration/Downstream --keep-toolchain --no-cache env leanchecker --verbose IntegralDemo.GapMargin
 ```
 
 <a id="downstream-examples"></a>
