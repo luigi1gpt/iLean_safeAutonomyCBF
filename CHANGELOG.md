@@ -2,6 +2,28 @@
 
 ## 未发布
 
+### 第 7 章 · P2-04 历史补偿与重启
+
+- [DriftHistory](ILeanSafeAutonomyCBF/EventDriven/DriftHistory.lean) 新增 [EVT-277 至 EVT-289](docs/TheoremIndex.md#drift-history)，比较式 (7.20) 的完整历史累加、固定基准重构与单次增量，证明重复计入的偏差及严格重启条件。
+- [反例 160](docs/Assumptions.md#drift-160) 使用真实事件轨迹和唯一最优输入，区分第二次失去严格裕量与继续执行后第三次越界。[两种修正](Tests/DriftCorrection.lean#L87)都在各自的实际时钟上验证。第 11 次触发由位移提前引起。
+- [独立下游](docs/LibraryUsage.md#drift-history)验证非零基准、异号速差与指令切换。完成[第 7 章 P2-01 至 P2-04 联合验收](docs/Chapter7Remediation.md#p2-first)，纳入反例 157–160。项目版本保持 `0.6.0`。
+
+### 第 7 章 · P2-03 冻结目标与原始最优性
+
+- [ObjectiveTransfer](ILeanSafeAutonomyCBF/EventDriven/ObjectiveTransfer.lean) 新增 [EVT-266 至 EVT-276](docs/TheoremIndex.md#objective-transfer)。给出代价分解、排序反转和全体竞争者的最优性判据，以及从冻结点或实际保持段向原始 OCP 迁移最优性的充分条件。
+- [反例 159](docs/Assumptions.md#objective-159) 验证模型完全准确且全段无事件时的代价反序。另证[保持同一输入、改变松弛](Tests/ObjectiveTransfer.lean#L101)能降低事件积分代价。保留同一冻结约束和同一正时长下的 EVT-058。
+- [独立下游](docs/LibraryUsage.md#objective-transfer)把 CLF 系数改为 $5/4$，证明控制 $1/2$ 对含时变控制的原始可行域达到全局最优值 $1/2$。见 [P2-03 验收](docs/Chapter7Remediation.md#p2-03)。
+
+### 第 7 章 · P2-02 模型 CLF 约束与沿解导数
+
+- [ModelCLF](ILeanSafeAutonomyCBF/EventDriven/ModelCLF.lean) 保留原有 `Program.point` 和 `FeasibleOn` 的代数定义。[EVT-254 至 EVT-265](docs/TheoremIndex.md#model-clf) 在逐点可微或实内积条件下证明事件起点和闭保持段的沿解等价性，并单独给出输入代价二次性的充分条件。
+- [反例 158](docs/Assumptions.md#max-norm-158)验证最大范数下两种最小松弛量的差异。[一般赋范空间正例](Tests/ModelCLF.lean)验证轨迹避开不可微点时的精确条件。[独立下游](docs/LibraryUsage.md#model-clf)核对实际模型解、两个端点和目标点，并调用第 2 章的函数值估计。详见 [P2-02 验收](docs/Chapter7Remediation.md#p2-02)。
+
+### 第 7 章 · P2-01 受限输入与边界可行性
+
+- [审查整改](docs/Chapter7Remediation.md#p2-01)以 `ae8081a` 为基线，保留原相对阶接口。[MDL-012 至 MDL-022](docs/TheoremIndex.md#boundary-transfer)给出受限速度像、最大速率和同一指令的迁移条件，并在共同执行下证明沿解导数的迁移。
+- [反例 157](docs/Assumptions.md#restricted-cubic-157)验证允许输入限幅后，真实系统可能失去全部边界可行输入。[测试](Tests/BoundaryTransfer.lean)覆盖指令反向、上确界不取到和误差裕量取等。[独立下游](docs/LibraryUsage.md#boundary-transfer)验证保守模型、指令集合真包含和同一常指令下的两条实际解。
+
 ### 第 7 章 · P1-04 闭裕量换力与四项 P1 联合验收
 
 - [P1-04](docs/Chapter7Remediation.md#p1-04) 新增 [GapMargin](ILeanSafeAutonomyCBF/EventDriven/GapMargin.lean) 和 [GapContinuation](ILeanSafeAutonomyCBF/EventDriven/GapContinuation.lean)。[EVT-237 至 EVT-253](docs/TheoremIndex.md#gap-margin) 证明修正 QP 可行和唯一取优的判据，按窗口内可用制动力与五通道增长界保证有限步递归可行和段内安全。

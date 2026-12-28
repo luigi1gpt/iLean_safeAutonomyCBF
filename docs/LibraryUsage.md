@@ -1,6 +1,6 @@
 # CBF 理论库的使用方式与最终定位
 
-**[快速安装 v0.6.0](#public-dependency)** · [锁定标签和示例](#chapter6-snapshot) · [下游构建与重放](#downstream-examples) · [第 7.1 节](#model-matching) · [第 7.2.1 节基础部分](#event-hold) · [定理 7.1 单段版](#robust-hold) · [定理 7.2 单段版](#high-hold) · [多段安全](#multi-hold) · [全时执行](#full-execution) · [ACC 闭裕量](#gap-margin) · [多智能体](#multi-agent)
+**[快速安装 v0.6.0](#public-dependency)** · [锁定标签和示例](#chapter6-snapshot) · [下游构建与重放](#downstream-examples) · [第 7.1 节](#model-matching) · [受限输入迁移](#boundary-transfer) · [第 7.2.1 节基础部分](#event-hold) · [模型 CLF](#model-clf) · [目标排序与最优性](#objective-transfer) · [漂移更新](#drift-history) · [定理 7.1 单段版](#robust-hold) · [定理 7.2 单段版](#high-hold) · [多段安全](#multi-hold) · [全时执行](#full-execution) · [ACC 闭裕量](#gap-margin) · [多智能体](#multi-agent)
 
 **[v0.5.0 正式版](Release.md#v0-5-0)**　[第 5.1 节 · 从学习参数到执行验证](#learning) · [采样评分与罚权](#score-evidence) · [实验记录与计数](#experiment-evidence) · [公式与适用条件](Chapter5Coverage.md) · [状态标签与定理 5.1](#certified-region) · [反例 82–87](Assumptions.md#fit-82) · [反例 88–91](Assumptions.md#initial-88) · [式 (5.22) 与图 5.5](#augmented) · [反例 92–96](Assumptions.md#augmented-92) · [第 5.2.6 节 · 多步可行性与目标触达](#composite) · [反例 97–101](Assumptions.md#horizon-97) · [回放选择与反例 102](#replay-choice) · [单步判定与反例 103](#regular-depth) · [停止指标与反例 104](#stopping-rate) · [增广保持与反例 105](#augmented-hold) · [首次激活评分与反例 106](#score-derivative) · [算法 1 与反例 107](#search-priority) · [幂增益与反例 108](#power-regularity) · [全局解、二阶重启与反例 109](#global-restarts) · [连续分类与反例 110](#continuous-labels) · [多行物理计划与反例 111](#joint-restarts) · [两轮反馈与反例 112](#feedback-rounds) · [平移复用与反例 113](#translated-replay) · [共同输入与反例 114](#opposed-rows) · [制动损失与反例 115](#braking-loss)。复现第 5 章发布时的结果，请固定[正式标签 `v0.5.0`](#public-dependency)。需要复现审查过程时可选用[复审快照](#chapter5-snapshot)。
 
@@ -12,7 +12,7 @@
 
 ## 目前可以使用哪些成果
 
-**[第 7 章开发版](Chapter7Coverage.md)**　[模型匹配](#model-matching)见 [MDL-001 至 MDL-011](TheoremIndex.md#model-matching)，[触发与重置](#event-hold)见 [EVT-001 至 EVT-027](TheoremIndex.md#event-driven)，[单段安全与鲁棒约束](#robust-hold)见 [EVT-028 至 EVT-059](TheoremIndex.md#robust-hold)。[高阶事件约束](#high-hold)见 [EVT-060 至 EVT-099](TheoremIndex.md#high-hold)。[单智能体多段安全与时间覆盖](#multi-hold)见 [EVT-100 至 EVT-133](TheoremIndex.md#multi-hold)。[多智能体扩展](#multi-agent)见 [EVT-134 至 EVT-168](TheoremIndex.md#multi-agent)。[未知动力学 ACC](#unknown-acc)见 [EVT-169 至 EVT-192](TheoremIndex.md#unknown-acc)。[严格重启](#restart-program)见 [EVT-193 至 EVT-202](TheoremIndex.md#restart-program)。[高阶递推一致性](#high-uniform)见 [EVT-203 至 EVT-218](TheoremIndex.md#high-uniform)。[排除 Zeno 与全时执行](#full-execution)见 [EVT-219 至 EVT-236](TheoremIndex.md#full-execution)。[ACC 换力与递归可行性](#gap-margin)见 [EVT-237 至 EVT-253](TheoremIndex.md#gap-margin)。本地开发版共 244 个专题模块、1420 条公开定理与引理、156 个编号反例和 78 个下游模块。
+**[第 7 章开发版](Chapter7Coverage.md)**　[模型匹配](#model-matching)见 [MDL-001 至 MDL-011](TheoremIndex.md#model-matching)，[受限输入](#boundary-transfer)见 [MDL-012 至 MDL-022](TheoremIndex.md#boundary-transfer)，[触发与重置](#event-hold)见 [EVT-001 至 EVT-027](TheoremIndex.md#event-driven)，[单段安全与鲁棒约束](#robust-hold)见 [EVT-028 至 EVT-059](TheoremIndex.md#robust-hold)。[高阶事件约束](#high-hold)见 [EVT-060 至 EVT-099](TheoremIndex.md#high-hold)。[单智能体多段安全与时间覆盖](#multi-hold)见 [EVT-100 至 EVT-133](TheoremIndex.md#multi-hold)。[多智能体扩展](#multi-agent)见 [EVT-134 至 EVT-168](TheoremIndex.md#multi-agent)。[未知动力学 ACC](#unknown-acc)见 [EVT-169 至 EVT-192](TheoremIndex.md#unknown-acc)。[严格重启](#restart-program)见 [EVT-193 至 EVT-202](TheoremIndex.md#restart-program)。[高阶递推一致性](#high-uniform)见 [EVT-203 至 EVT-218](TheoremIndex.md#high-uniform)。[排除 Zeno 与全时执行](#full-execution)见 [EVT-219 至 EVT-236](TheoremIndex.md#full-execution)。[ACC 换力与递归可行性](#gap-margin)见 [EVT-237 至 EVT-253](TheoremIndex.md#gap-margin)。[模型 CLF 与事件代价](#model-clf)见 [EVT-254 至 EVT-265](TheoremIndex.md#model-clf)。[目标排序与最优性](#objective-transfer)见 [EVT-266 至 EVT-276](TheoremIndex.md#objective-transfer)。[漂移更新](#drift-history)见 [EVT-277 至 EVT-289](TheoremIndex.md#drift-history)。本地开发版共 248 个专题模块、1467 条公开定理与引理、160 个编号反例和 82 个下游模块。
 
 **[v0.6.0 正式版](Release.md#v0-6-0)**　[第 6 章](Chapter6Coverage.md)收录定义 6.1 与定理 6.1 的条件版、[定理 6.2 的条件版](#pacbf-strict)、[定理 6.3 的条件版](#pacbf-qp)及[第 6.2.3 节 ACC 案例](#pacbf-acc)。第 6.3 节已完成 [RACBF 定义 6.2 与定理 6.4 的条件版](#racbf)、[第 6.3.1 节的 RACBF 优化](#racbf-qp)、[第 6.3.2 节的比较](#adaptive-comparison)和[第 6.3.3 节的巡航控制](#racbf-acc)。该版共 198 个专题模块、1156 条公开定理与引理、144 个编号反例及 60 个独立下游模块。参见[标签引用与复审快照](#chapter6-snapshot)、[两种投影的比较](#ada-004-call)、[后继重求解](#racbf-exit)、[全域冻结门槛](#racbf-threshold)、[零斜率边界](#adaptive-boundary)、[实际执行](#execution)、[最优反馈正则性](#racbf-feedback)、[冻结最优解](#pacbf-attainment)、[辅助跟踪](#tracking-convergence)、[目标切换](#pacbf-retarget)、[全时安全解](#adaptive-existence)、 [PACBF 物理安全投影](#pacbf-process)、[PACBF 保持裕量](#pacbf-hold)与 [RACBF 共同辅助输入](#racbf-hold)。
 
@@ -3470,6 +3470,211 @@ example {E U : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 ```
 
 独立下游对[速度](../integration/Downstream/IntegralDemo/ModelMatching.lean#L70)和[位置](../integration/Downstream/IntegralDemo/ModelMatching.lean#L74)分别调用这一判据，再用 [`leading_on`](TheoremIndex.md#mdl-011) 将证书应用于同一输入驱动的两条轨迹。输出同为二阶时，[实际二阶导数](../integration/Downstream/IntegralDemo/ModelMatching.lean#L125)仍可一正一负。
+
+<a id="boundary-transfer"></a>
+
+## 第 7.1 节 · 受限输入下怎样复用模型的可行性证明
+
+在本地开发版导入 `ILeanSafeAutonomyCBF`，打开 `SafeAutonomyCBF.ModelMatching`。根据控制器是否保留原指令来选择[迁移定理](TheoremIndex.md#boundary-transfer)。
+
+- **可以重选。** 在同一点已知受限速度像包含时，用 `boundary_nonempty_of_velocity_subset`。只比较输出方向时，可用 `boundary_nonempty_of_rate_dominance`，或者在真实输入集非空紧、场对输入连续、模型速率有上界时使用 `boundary_nonempty_of_compact`。后者还需要两侧上确界的次序和模型可行见证。
+- **必须执行原指令。** 用 `boundaryInputs_subset_of_rate` 证明模型通过的每条指令也通过真实侧，再把当前指令的成员证明交给这个包含关系。已有速度失配界时，可改用 `mem_boundaryInputs_of_margin` 核查单条指令。若需要导数结论，再将两条解及可微性证据交给 `IsJointRunOn.boundary_deriv`。
+
+下例仅用总入口，允许真实状态和模型状态不同。参数 `hu` 代表控制器实际选出的指令。
+
+```lean
+import ILeanSafeAutonomyCBF
+
+open Set SafeAutonomyCBF.ModelMatching
+
+example {F G : ℝ → ℝ → ℝ} {S T : Set ℝ} {x y u : ℝ}
+    (hadm : S ⊆ T)
+    (h : ∀ v ∈ boundaryInputs G id y S, rate G id y v ≤ rate F id x v)
+    (hu : u ∈ boundaryInputs G id y S) :
+    u ∈ boundaryInputs F id x T :=
+  boundaryInputs_subset_of_rate hadm h hu
+```
+
+[独立下游](../integration/Downstream/IntegralDemo/BoundaryTransfer.lean)采用与[反例 157](Assumptions.md#restricted-cubic-157)相同的模型 $G=u-1/4$ 和输入界 $[-1/2,1/2]$，另设真实场 $F=2u-1/4$。输出取恒等函数，初值均为零。
+
+1. [模型通过区间](../integration/Downstream/IntegralDemo/BoundaryTransfer.lean#L37)为 $[1/4,1/2]$，[真实通过区间](../integration/Downstream/IntegralDemo/BoundaryTransfer.lean#L45)为 $[1/8,1/2]$。仅在模型区间上比较速率即可证明[真包含](../integration/Downstream/IntegralDemo/BoundaryTransfer.lean#L55)。负输入处比较方向相反。
+2. [常指令联合解](../integration/Downstream/IntegralDemo/BoundaryTransfer.lean#L71)对任意允许常指令成立。进一步限制到模型通过区间，便能对每个 $t\ge0$ 使用[沿解导数迁移](../integration/Downstream/IntegralDemo/BoundaryTransfer.lean#L85)。
+3. [取最小模型指令 $u=1/4$](../integration/Downstream/IntegralDemo/BoundaryTransfer.lean#L99)，有 $y(t)=0$、$x(t)=t/4\ge0$。全时非负来自该例的显式解。一般系统的单点速率检验只说明当前边界行通过。
+
+在仓库根目录可单独构建并重放这个下游模块。
+
+```powershell
+lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.BoundaryTransfer
+lake -d integration/Downstream --keep-toolchain --no-cache env leanchecker --verbose IntegralDemo.BoundaryTransfer
+```
+
+<a id="drift-history"></a>
+
+## 第 7.2.1 节 · 如何选择漂移更新与检查重启
+
+使用[开发版总入口](../ILeanSafeAutonomyCBF.lean)。`b` 是更新前的固定基线，`d 1` 起是逐次观测的速差。比较同一份样本时，`incremental` 只加本次速差，`rebuild` 从基线重算，二者逐步相等。若复用从下标零开始的 `driftSum`，要显式提供 `d 0 = 0`。下例还检查在第 $k$ 步将整个历史再加到上次漂移上的 `cumulative` 是否碰巧得到相同结果。
+
+```lean
+import ILeanSafeAutonomyCBF
+
+open SafeAutonomyCBF.EventDriven SafeAutonomyCBF.EventDriven.DriftHistory
+
+example {E : Type*} [NormedAddCommGroup E] (b : E) (d : ℕ → E)
+    (h₀ : d 0 = 0) (k : ℕ) :
+    incremental b d k = b + driftSum d k := by
+  rw [incremental_eq_rebuild, rebuild_eq_driftSum b h₀]
+
+example {E : Type*} [NormedAddCommGroup E] (b : E) (d : ℕ → E) (k : ℕ) :
+    cumulative b d k = rebuild b d k ↔
+      (∑ i ∈ Finset.range k, driftSum d i) = 0 :=
+  cumulative_eq_rebuild_iff b d k
+```
+
+**接入实际轨迹。** 对状态相关的漂移，先在旧模型的重置前状态、新模型的重置后状态分别核实漂移值，再用 [EVT-283 至 EVT-285](TheoremIndex.md#evt-283) 构造 `IsModelReset`。若保留指令且增益项一致，`innovation_zero` 给出零速差。若换指令，用 `innovation_strict` 验证各坐标的失配严格小于阈值，另查状态误差与模型位移。改变漂移可能改变下次事件与样本，不能把一种实现的时刻表直接交给另一种。见[反例 160](Assumptions.md#drift-160)和[逐式核查](Chapter7Coverage.md#drift-history)。
+
+**独立下游复验。** [标量系统](../integration/Downstream/IntegralDemo/DriftHistory.lean#L23)取实际速度 $2+2u$、模型速度 $a+u$，初始漂移 $2$，输入 $[-1,1]$。状态误差、速差和位移半径依次为 $2,5/4,3$，每段都用从零开始的局部时间。
+
+| 核对点 | 可直接复用的证据 |
+| --- | --- |
+| 两次触发 | 指令依次为 $1,0$，两段均在第 1 秒[首次触及位移面](../integration/Downstream/IntegralDemo/DriftHistory.lean#L73)。重置前的实际与模型状态对为 $(4,3),(6,7)$，[读数](../integration/Downstream/IntegralDemo/DriftHistory.lean#L81)为 $+1,-1$。 |
+| 比较三种规则 | [漂移序列](../integration/Downstream/IntegralDemo/DriftHistory.lean#L86)分别为 $2→3→3$ 和两组 $2→3→2$。两种修正都给出[第二次重置](../integration/Downstream/IntegralDemo/DriftHistory.lean#L103)的证明。 |
+| 保持或切换指令 | 第二次重置后保留 $0$ 时修正速差为零，切换至 $-1/2$ 时为 $-1/2$，[仍严格在盒内](../integration/Downstream/IntegralDemo/DriftHistory.lean#L123)。同样切换时重复累加得到 $-3/2$，[超出闭界](../integration/Downstream/IntegralDemo/DriftHistory.lean#L145)。 |
+| 下一段 | 修正模型有[共同解](../integration/Downstream/IntegralDemo/DriftHistory.lean#L138)，[下一次首次接触](../integration/Downstream/IntegralDemo/DriftHistory.lean#L168)发生在 2 秒后。 |
+
+```sh
+lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.DriftHistory
+lake -d integration/Downstream --keep-toolchain --no-cache env leanchecker --verbose IntegralDemo.DriftHistory
+```
+
+<a id="objective-transfer"></a>
+
+## 第 7.2.1 节 · 如何从事件求解结果证明原始 OCP 最优性
+
+[判据与量词](Chapter7Coverage.md#objective-transfer) · [主库](../ILeanSafeAutonomyCBF/EventDriven/ObjectiveTransfer.lean) · [反例 159](Assumptions.md#objective-159) · [独立下游](../integration/Downstream/IntegralDemo/ObjectiveTransfer.lean)
+
+先确定希望比较的决策范围。把一条轨迹的原始终端罚项减去松弛积分罚项，得到 `Q.penaltyGap P x δ`。当原始运行代价为平方范数时，可以直接比较各轨迹的罚项差。
+
+| 已有证据 | 使用接口 | 注意事项 |
+| --- | --- | --- |
+| 冻结最优且能执行整个保持段 | `Q.const_hold_le_of_optimal` | 仅比较同程序、同初态、同长的常值决策对。 |
+| 两组原始和事件代价可积 | `Q.ocp_le_iff_gap`、`Q.ocp_reverse_iff_gap` | 逐组使用实际终点。相同罚项差可直接用 `Q.ocp_le_iff_of_gap_eq`。 |
+| 已为所有原始竞争者选取可比较的松弛 | `Q.ocp_isOptimal_iff_gap` | 竞争者覆盖原始可行且运行代价可积的全部经典解。 |
+| 可从原始竞争者构造带代价下界的冻结可行对 | `Q.ocp_isOptimal_of_lower_bound` | 检查候选原始可行、可积，并验证下界在候选处取到。 |
+| 已证实际保持段对可变松弛最优 | `Q.ocp_isOptimal_of_hold_bound` | 下界改用完整保持段的积分代价，不能直接用起点最优代替。 |
+
+**最小调用片段。** 只需导入总入口。下面用 `cover` 表示构造竞争决策的证明，用 `ht` 表示候选恰好达到下界。
+
+```lean
+import ILeanSafeAutonomyCBF
+
+open SafeAutonomyCBF SafeAutonomyCBF.EventDriven
+
+example {E U κ ι : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup U] [NormedSpace ℝ U] [Fintype κ]
+    (P : OCP E U ι) (Q : Program E U κ) {x : ℝ → E} {u : ℝ → U}
+    {z : (κ → ℝ) × ℝ} {a c : ℝ} (ha : 0 < a) (ho : Q.point.IsOptimal z)
+    (hx : P.Feasible x u) (hi : P.CostIntegrable u)
+    (ht : P.cost x u = a * Q.point.cost z + c)
+    (cover : ∀ y v, P.Feasible y v → P.CostIntegrable v →
+      ∃ w, Q.point.Feasible w ∧ a * Q.point.cost w + c ≤ P.cost y v) :
+    P.IsOptimal x u :=
+  Q.ocp_isOptimal_of_lower_bound ha ho hx hi ht.le cover
+```
+
+**具体正例。** 沿用反例 159 的[原问题](../integration/Downstream/IntegralDemo/ObjectiveTransfer.lean#L34)，只把[事件程序](../integration/Downstream/IntegralDemo/ObjectiveTransfer.lean#L49)的 CLF 衰减系数从 $1$ 改为 $5/4$。冻结最优对为 $(1/2,1/4)$，点代价为 $5/16$。分别证明[冻结最优](../integration/Downstream/IntegralDemo/ObjectiveTransfer.lean#L93)、[原始执行可行](../integration/Downstream/IntegralDemo/ObjectiveTransfer.lean#L102)、[整段 CLF 可行](../integration/Downstream/IntegralDemo/ObjectiveTransfer.lean#L112)和[候选取等](../integration/Downstream/IntegralDemo/ObjectiveTransfer.lean#L125)。核心工作是构造 `cover`。
+
+1. 对任意可行且运行代价可积的原始轨迹 $z$ 和控制 $v$，令 $m=z(1)$。由中值定理和输入界得 [$m\in[-1,1]$](../integration/Downstream/IntegralDemo/ObjectiveTransfer.lean#L137)。
+2. 令 $g(t)=2mz(t)-m^2t$。由 $(v(t)-m)^2\ge0$ 得 $g'(t)\le v(t)^2$。应用[积分估计](../integration/Downstream/IntegralDemo/ObjectiveTransfer.lean#L146)得到 $m^2=g(1)-g(0)\le\int_0^1 v(t)^2\,dt$。证明未额外假设控制连续。
+3. 选择[冻结可行对](../integration/Downstream/IntegralDemo/ObjectiveTransfer.lean#L80) $w=(m,5/4-2m)$。松弛允许为负，且在冻结 CLF 行上取等。这个决策仅用于比较，无须让原始控制在整段取常值。[下界证明](../integration/Downstream/IntegralDemo/ObjectiveTransfer.lean#L171)给出
+
+$$
+\frac25 j(w)+\frac38
+=\frac25\left(m^2+\left(\frac54-2m\right)^2\right)+\frac38
+=m^2+(1-m)^2\le J(z,v).
+$$
+
+候选 $u=1/2$ 对应 $m=1/2$，原始代价和下界都等于 $1/2$。[调用迁移定理](../integration/Downstream/IntegralDemo/ObjectiveTransfer.lean#L184)即得[原始全局最优性](../integration/Downstream/IntegralDemo/ObjectiveTransfer.lean#L188)。这个正例依赖给定系统、时域和目标，不把 $5/4$ 当作通用调参规则，也不推出常松弛在允许时变松弛的事件问题中最优。
+
+在项目根目录复验独立客户端。
+
+```powershell
+lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.ObjectiveTransfer
+lake -d integration/Downstream --keep-toolchain --no-cache env leanchecker --verbose IntegralDemo.ObjectiveTransfer
+```
+
+**如何确认反例中的 B 也是原始全局最优解。** 上面的独立下游只依赖总入口和 Mathlib。另在本仓库内做一次交叉核验，下列片段同时查看两份测试的局部定义。前两条等式由 `rfl` 验证原问题相同、事件程序只改变了衰减系数。于是下游的原问题最优性证明可以直接用在反例的 B 上。B 在反例中的松弛为 $0$，下游选用 $1/4$，两者物理控制相同，原始目标不含松弛。
+
+```lean
+module
+import all IntegralDemo.ObjectiveTransfer
+import all Tests.Counterexamples.ObjectiveReversal
+import Mathlib.Tactic.NormNum
+
+open Counterexamples.ObjectiveReversal
+
+example : IntegralDemo.ObjectiveTransfer.P = P := rfl
+
+example : IntegralDemo.ObjectiveTransfer.Q =
+    {Q with ε := 5/4, ε_pos := by norm_num} := rfl
+
+theorem competitor_B : P.IsOptimal (path (1 / 2)) (fun _ ↦ 1 / 2) :=
+  IntegralDemo.ObjectiveTransfer.original_optimum
+
+#print axioms competitor_B
+#print axioms IntegralDemo.ObjectiveTransfer.optima
+```
+
+这段交叉核验依赖本地构建的测试模块，只用于核查数据一致性。复验时在仓库根目录将片段保存为 `tmp/Compare.lean`，先构建 `Checks` 和上面的独立客户端，再运行
+
+```powershell
+lake -d integration/Downstream --keep-toolchain --no-cache env lean (Resolve-Path -LiteralPath tmp/Compare.lean).Path
+```
+
+<a id="model-clf"></a>
+
+## 第 7.2.1 节 · 如何把式 (7.8) 的代数约束换成模型轨迹上的导数约束
+
+[主库接口](../ILeanSafeAutonomyCBF/EventDriven/ModelCLF.lean) · [条件与证明](Chapter7Coverage.md#model-clf) · [反例 158](Assumptions.md#max-norm-158) · [独立下游源码](../integration/Downstream/IntegralDemo/ModelCLF.lean)
+
+先给出共同输入下的解 `run`。真实轨迹为 $x$，模型轨迹为 $y$。下列接口计算 $V\circ y$ 的导数。要得到真实系统的衰减估计，还需单独证明相应的迁移条件。
+
+| 用途 | 方案 A · 实内积状态空间，$V(z)=\lVert z-K\rVert^2$ | 方案 B · 一般实赋范状态空间 |
+| --- | --- | --- |
+| 轨迹上一点 | `run.relaxed_iff_inner ht hd K ε d` | `run.relaxed_iff_of_differentiableAt ht hd hV ε d`，允许一般 $V$ |
+| 事件决策 | `Q.feasible_iff_deriv_inner hT hy run d` | `Q.feasible_iff_deriv_of_differentiableAt hT hy run hV₀ d` |
+| 闭保持段 | `Q.feasibleOn_iff_deriv_inner hT hx hy run` | `Q.feasibleOn_iff_deriv_of_differentiableAt hT hx hy run hV` |
+
+两条事件接口都使用固定指令、正时长 `hT` 和模型起点等式 `hy`。闭段接口还核对真实起点 `hx`。方案 B 在事件决策时验证起点可微，在闭段上验证每个访问点可微。[最大范数正例](../Tests/ModelCLF.lean#L71)通过坐标严格占优取得此证据，得到[首尾松弛界 $8$ 与 $15$](../Tests/ModelCLF.lean#L112)。
+
+下面的片段只需导入总入口。`ht` 表示考察时刻属于时间集，`hd` 保证该处的时间导数唯一。若只需 `HasDerivWithinAt`，调用 `run.hasDerivWithinAt_model ht hV` 即可。
+
+```lean
+import ILeanSafeAutonomyCBF
+
+open Set SafeAutonomyCBF SafeAutonomyCBF.ModelMatching
+
+example {E U : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup U] [NormedSpace ℝ U]
+    {F : E → U → E} {A : ControlAffineSystem E U}
+    {u : ℝ → U} {x y : ℝ → E} {I : Set ℝ} {t : ℝ} {V : E → ℝ}
+    (run : IsJointRunOn F A u x y I) (ht : t ∈ I)
+    (hd : UniqueDiffWithinAt ℝ I t) (hV : DifferentiableAt ℝ V (y t)) (ε d : ℝ) :
+    A.clfValue V ε (y t) (u t) ≤ d ↔ derivWithin (V ∘ y) I t + ε * V (y t) ≤ d :=
+  run.relaxed_iff_of_differentiableAt ht hd hV ε d
+```
+
+**独立下游如何使用方案 A。** [标量模型和真实系统](../integration/Downstream/IntegralDemo/ModelCLF.lean#L56)在 $[0,2]$ 共享指令 $1$。模型 $y(t)=t$，真实轨迹 $x(t)=2t$，取 $K=1$ 和 $\epsilon=3$。模型在 $t=1$ 穿过目标，平方误差在 $0,1,2$ 的[导数依次为 $-2,0,2$](../integration/Downstream/IntegralDemo/ModelCLF.lean#L83)。
+
+- [事件决策](../integration/Downstream/IntegralDemo/ModelCLF.lean#L92)的最小松弛为 $1$。[整段可行](../integration/Downstream/IntegralDemo/ModelCLF.lean#L100)要求对每个 $t$ 都有 $\delta(t)\ge (3t-1)(t-1)$。[仿射松弛 $1+2t$](../integration/Downstream/IntegralDemo/ModelCLF.lean#L109)可行，若使用常数，则[最小值为 $5$](../integration/Downstream/IntegralDemo/ModelCLF.lean#L115)。
+- 由 `h : Q.FeasibleOn …` 得到 `h.model_relaxedAlong`，再调用第 2 章的 `value_le`。[子区间估计](../integration/Downstream/IntegralDemo/ModelCLF.lean#L135)对任意 $0\le a\le t\le 2$ 使用上界 $1+2t$。
+- 如需[二次代价](../integration/Downstream/IntegralDemo/ModelCLF.lean#L128)，单独验证物理输入空间的内积结构，再用 `Q.quadratic_cost_inner` 或 `Q.lifted_quadratic_cost_inner`。这一步不涉及状态空间的内积结构。约束的仿射表示仍需另验。
+
+在仓库根目录运行以下命令即可复验当前开发版。
+
+```powershell
+lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.ModelCLF
+lake -d integration/Downstream --keep-toolchain --no-cache env leanchecker --verbose IntegralDemo.ModelCLF
+```
 
 <a id="event-hold"></a>
 

@@ -24,10 +24,12 @@ public import ILeanSafeAutonomyCBF.Constraints.JointFeasibility
 public import ILeanSafeAutonomyCBF.Constraints.OpposedRows
 public import ILeanSafeAutonomyCBF.Constraints.ScalarBounds
 public import ILeanSafeAutonomyCBF.Constraints.SymmetricBox
+public import ILeanSafeAutonomyCBF.Dynamics.BoundaryTransfer
 public import ILeanSafeAutonomyCBF.Dynamics.GlobalExistence
 public import ILeanSafeAutonomyCBF.Dynamics.LocalGrowth
 public import ILeanSafeAutonomyCBF.Dynamics.ModelMatching
 public import ILeanSafeAutonomyCBF.Dynamics.RelativeDegree
+public import ILeanSafeAutonomyCBF.EventDriven.DriftHistory
 public import ILeanSafeAutonomyCBF.EventDriven.Dwell
 public import ILeanSafeAutonomyCBF.EventDriven.Execution
 public import ILeanSafeAutonomyCBF.EventDriven.Extrema
@@ -44,7 +46,9 @@ public import ILeanSafeAutonomyCBF.EventDriven.HighSequence
 public import ILeanSafeAutonomyCBF.EventDriven.HighUniform
 public import ILeanSafeAutonomyCBF.EventDriven.JointControl
 public import ILeanSafeAutonomyCBF.EventDriven.LowSequence
+public import ILeanSafeAutonomyCBF.EventDriven.ModelCLF
 public import ILeanSafeAutonomyCBF.EventDriven.Network
+public import ILeanSafeAutonomyCBF.EventDriven.ObjectiveTransfer
 public import ILeanSafeAutonomyCBF.EventDriven.Program
 public import ILeanSafeAutonomyCBF.EventDriven.RestartProgram
 public import ILeanSafeAutonomyCBF.EventDriven.Safety

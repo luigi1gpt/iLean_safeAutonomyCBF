@@ -293,10 +293,10 @@
 
 架构阶段 5 · PDF 第 111–124 页 · 复用 7、8，可与 10 并行
 
-**进度 7 / 7**　已验收[模型匹配](Chapter7Coverage.md#matching)、[触发与重置](Chapter7Coverage.md#event721)、[一阶单段安全](Chapter7Coverage.md#robust721)、[高阶单段安全](Chapter7Coverage.md#high-hold)、[单智能体多段安全与时间覆盖](Chapter7Coverage.md#multi-hold)、[多智能体扩展](Chapter7Coverage.md#multi-agent)和[未知车辆动力学 ACC](Chapter7Coverage.md#acc73)。定理 7.1、7.2 按条件版计，多智能体结论按项目推广定理登记。[第 7 章只读审查报告](第7章_未知动力学与事件触发控制理论库只读审查报告_67cc49b.pdf)已归档。[审查整改](Chapter7Remediation.md)另计，完成 **4 / 18**，其中 P1 已完成 **4 / 4**。
+**进度 7 / 7**　已验收[模型匹配](Chapter7Coverage.md#matching)、[触发与重置](Chapter7Coverage.md#event721)、[一阶单段安全](Chapter7Coverage.md#robust721)、[高阶单段安全](Chapter7Coverage.md#high-hold)、[单智能体多段安全与时间覆盖](Chapter7Coverage.md#multi-hold)、[多智能体扩展](Chapter7Coverage.md#multi-agent)和[未知车辆动力学 ACC](Chapter7Coverage.md#acc73)。定理 7.1、7.2 按条件版计，多智能体结论按项目推广定理登记。[第 7 章只读审查报告](第7章_未知动力学与事件触发控制理论库只读审查报告_67cc49b.pdf)已归档。[审查整改](Chapter7Remediation.md)另计，完成 **8 / 18**，其中 P1 已完成 **4 / 4**，P2 已完成 **4 / 11**。
 
 - [x] 假设 7.1 与式 (7.1)。验证[已知坐标表](../ILeanSafeAutonomyCBF/Dynamics/ModelMatching.lean#L26)、[共同输入](../ILeanSafeAutonomyCBF/Dynamics/ModelMatching.lean#L133)、[同阶判据](../ILeanSafeAutonomyCBF/Dynamics/ModelMatching.lean#L62)、[反例 145](Assumptions.md#coordinate-145)、[非仿射正例](../Examples/UnknownPlant.lean#L95)与[独立下游](../integration/Downstream/IntegralDemo/ModelMatching.lean#L125)。
-- [x] 第 7.2.1 节基础部分。核对[误差导数和 CBF 展开](../ILeanSafeAutonomyCBF/EventDriven/Error.lean#L78)、[积分目标](../Tests/EventObjective.lean#L27)及[松弛行](../Tests/EventObjective.lean#L57)。验证[反例 146](Assumptions.md#vector-trigger-146)、[首次触界](../ILeanSafeAutonomyCBF/EventDriven/Trigger.lean#L111)、[无后继](../ILeanSafeAutonomyCBF/EventDriven/Trigger.lean#L177)、[重置充要条件](../ILeanSafeAutonomyCBF/EventDriven/Reset.lean#L81)、[整段误差界](../ILeanSafeAutonomyCBF/EventDriven/Hold.lean#L94)与[独立下游](../integration/Downstream/IntegralDemo/EventHold.lean#L92)。
+- [x] 第 7.2.1 节基础部分。核对[误差导数和 CBF 展开](../ILeanSafeAutonomyCBF/EventDriven/Error.lean#L78)、[积分目标](../Tests/EventObjective.lean#L27)及[松弛行](../Tests/EventObjective.lean#L54)。验证[反例 146](Assumptions.md#vector-trigger-146)、[首次触界](../ILeanSafeAutonomyCBF/EventDriven/Trigger.lean#L111)、[无后继](../ILeanSafeAutonomyCBF/EventDriven/Trigger.lean#L177)、[重置充要条件](../ILeanSafeAutonomyCBF/EventDriven/Reset.lean#L81)、[整段误差界](../ILeanSafeAutonomyCBF/EventDriven/Hold.lean#L94)与[独立下游](../integration/Downstream/IntegralDemo/EventHold.lean#L92)。
 - [x] 第 7.2.1 节式 (7.12)–(7.17) 与定理 7.1 单段条件版。核对[反例 147](Assumptions.md#robust-trigger-147)、[极值存在](Chapter7Coverage.md#extrema721)、[输入符号](Chapter7Coverage.md#sign721)和[事件求解](Chapter7Coverage.md#program721)。以[零点论证](Chapter7Coverage.md#boundary721)证明[单段安全](../ILeanSafeAutonomyCBF/EventDriven/Safety.lean#L77)，验证[备注 7.1](Chapter7Coverage.md#row721)与[独立下游](../integration/Downstream/IntegralDemo/RobustHold.lean#L96)。
 - [x] 第 7.2.2 节式 (7.21)–(7.31) 与定理 7.2 单段条件版。验证[反例 148](Assumptions.md#mixed-evaluation-148)、[真实高阶递推](Chapter7Coverage.md#chain722)、[极值与输入列](Chapter7Coverage.md#row722)、[冻结优化](Chapter7Coverage.md#program722)和[首次触界](Chapter7Coverage.md#trigger722)。证明[高阶闭段安全](../ILeanSafeAutonomyCBF/EventDriven/HighSafety.lean#L106)，核验[独立下游](../integration/Downstream/IntegralDemo/HighHold.lean#L134)。
 - [x] 证明[定理 7.1](../ILeanSafeAutonomyCBF/EventDriven/LowSequence.lean#L93)和[定理 7.2](../ILeanSafeAutonomyCBF/EventDriven/HighSequence.lean#L71)的单智能体多段条件版，处理闭前缀、[排除聚积的条件](Chapter7Coverage.md#dwell-multi)和永久保持，验证[反例 149](Assumptions.md#event-zeno-149)。
@@ -310,6 +310,14 @@
 **[P1-03 · 排除 Zeno 与全时执行](Chapter7Remediation.md#p1-03)**　[反例 154](Assumptions.md#optimal-zeno-154)和[反例 155](Assumptions.md#fixed-escape-155)分别检验有界状态下的事件聚积和固定模型下的有限时间逃逸。[EVT-219 至 EVT-236](TheoremIndex.md#full-execution)给出[时间覆盖与解的延拓条件](Chapter7Coverage.md#full-execution)。[独立下游](LibraryUsage.md#full-execution)验证一阶局部后继构造与二阶分段拼接。
 
 **[P1-04 · 最优换力与递归可行性](Chapter7Remediation.md#p1-04)**　[反例 156](Assumptions.md#force-jump-156)说明两次冻结求解可行且唯一取优仍可能在第二次换力时越界。[EVT-237 至 EVT-253](TheoremIndex.md#gap-margin)给出[闭窗口与保持段预算](Chapter7Coverage.md#gap-margin)的充分条件。[独立下游](LibraryUsage.md#gap-margin)用 20 Hz 周期采样验证 30 秒安全。
+
+**[P2-01 · 第 7.1 节的受限输入](Chapter7Remediation.md#p2-01)**　[反例 157](Assumptions.md#restricted-cubic-157)在相同相对阶和相同全空间速度像下分离边界可行性。[MDL-012 至 MDL-022](TheoremIndex.md#boundary-transfer)分别验证[改选输入与沿用原指令](Chapter7Coverage.md#boundary-transfer)的条件。[保守模型](LibraryUsage.md#boundary-transfer)给出从零初值出发的同输入联合解。
+
+**[P2-02 · 第 7.2.1 节的模型 CLF](Chapter7Remediation.md#p2-02)**　[反例 158](Assumptions.md#max-norm-158)验证最大范数下式 (7.8) 的代数行可能低估起点所需松弛。[EVT-254 至 EVT-265](TheoremIndex.md#model-clf)区分[状态函数可微性与输入代价二次性](Chapter7Coverage.md#model-clf)。[下游模型](LibraryUsage.md#model-clf)在段内穿过目标，起点最小松弛为 1，整段最小常松弛为 5。
+
+**[P2-03 · 第 7.2.1 节的最优性迁移](Chapter7Remediation.md#p2-03)**　[反例 159](Assumptions.md#objective-159)验证冻结点和原始 OCP 对两个全段可行决策给出相反排序。[EVT-266 至 EVT-276](TheoremIndex.md#objective-transfer)给出[排序与迁移条件](Chapter7Coverage.md#objective-transfer)。[下游正例](LibraryUsage.md#objective-transfer)通过终点和能量界覆盖时变竞争者。
+
+**[P2-04 · 历史补偿与重启](Chapter7Remediation.md#p2-04)**　[反例 160](Assumptions.md#drift-160)验证最优指令不变时也会出现速差触界和越界。[EVT-277 至 EVT-289](TheoremIndex.md#drift-history)给出[三种更新的比较和重启判据](Chapter7Coverage.md#drift-history)。[独立下游](LibraryUsage.md#drift-history)核查切换指令。见[P2-01 至 P2-04 联合验收](Chapter7Remediation.md#p2-first)。
 
 ## 第 8–10 章 · 最优控制与应用
 

@@ -12,7 +12,15 @@
 
 ## 当前开发进度 · 第 7 章审查整改
 
-[第 7 章只读审查报告](docs/第7章_未知动力学与事件触发控制理论库只读审查报告_67cc49b.pdf)已随 [PR #76](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/pull/76) 合入主分支。[检查点 `5dd4287` 的验证](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/52220553085)通过。[本章路线](docs/BookMap.md#step-11)已完成 **7 / 7**，[整改进度](docs/Chapter7Remediation.md)为 **4 / 18**，四项 P1 均已完成。开发版共 **244 个专题模块、1420 条公开定理与引理、156 个编号反例**。稳定版本仍为 `v0.6.0`。
+[第 7 章只读审查报告](docs/第7章_未知动力学与事件触发控制理论库只读审查报告_67cc49b.pdf)已随 [PR #76](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/pull/76) 合入主分支。[检查点 `5dd4287` 的验证](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/52220553085)通过。[本章路线](docs/BookMap.md#step-11)已完成 **7 / 7**，[整改进度](docs/Chapter7Remediation.md)为 **8 / 18**。四项 P1 已随 [PR #77](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/pull/77) 合入主分支，[`ae8081a` 的验证](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/52302473225)通过。[P2-01 至 P2-04 联合验收](docs/Chapter7Remediation.md#p2-first)完成。开发版共 **248 个专题模块、1467 条公开定理与引理、160 个编号反例**。稳定版本仍为 `v0.6.0`。
+
+**[P2-04 · 为何同步后仍会重复补偿？](docs/Chapter7Remediation.md#p2-04)**　[反例 160](docs/Assumptions.md#drift-160)中，最优指令保持为 $1$，第二次更新后速差落在边界，继续按下一次等号触发则第三次更新后越界。[固定基准重构和单次增量](docs/Chapter7Coverage.md#drift-history)都能在本例恢复严格重启。修正后的第 11 个间隔为 $10/11$。另见[独立下游的切换指令](docs/LibraryUsage.md#drift-history)。
+
+**[P2-03 · 冻结问题的最优指令也使原始代价最小吗？](docs/Chapter7Remediation.md#p2-03)**　[反例 159](docs/Assumptions.md#objective-159)中，两条轨迹均安全且整段无事件。冻结最优控制 $2/5$ 的原始代价为 $13/25$，高于控制 $1/2$ 的 $1/2$。见[代价排序判据](docs/Chapter7Coverage.md#objective-transfer)和[独立下游正例](docs/LibraryUsage.md#objective-transfer)。正例只改 CLF 衰减系数，用全体可行且代价可积的原始控制作比较。
+
+**[P2-02 · 模型 CLF 约束何时等价于沿解不等式？](docs/Chapter7Remediation.md#p2-02)**　[反例 158](docs/Assumptions.md#max-norm-158)中，最大范数平方在起点不可微。代数行允许松弛量 1，模型右导数却要求至少 3。[两种修正](docs/Chapter7Coverage.md#model-clf)分别利用实内积结构和轨迹所经状态的逐点可微性。[独立下游](docs/LibraryUsage.md#model-clf)验证穿过目标的模型解，复用第 2 章的松弛下降估计。
+
+**[P2-01 · 模型有安全输入，真实系统也有吗？](docs/Chapter7Remediation.md#p2-01)**　[反例 157](docs/Assumptions.md#restricted-cubic-157)中，两侧输出同为一阶，模型在边界能达到 $1/4$，真实侧最高只有 $-1/8$。[受限输入迁移判据](docs/Chapter7Coverage.md#boundary-transfer)分开处理允许重选输入和必须使用同一指令的情形。[独立下游](docs/LibraryUsage.md#boundary-transfer)验证保守模型接受的每条指令均通过真实边界检验。
 
 **[P1-04 · 最优换力后能否继续安全执行？](docs/Chapter7Remediation.md#p1-04)**　[反例 156](docs/Assumptions.md#force-jump-156)中，力从 3 换至 5，车距误差的二阶导数幅值达到阈值的两倍。直接要求严格重启后，跟踪问题有下确界却没有最优解。[闭裕量方案](docs/Chapter7Coverage.md#gap-margin)限制换力幅度，保留原代价，并按窗口内可用的制动力核验递归可行性。[独立下游](docs/LibraryUsage.md#gap-margin)用另设参数验证了 600 段采样间安全。
 
@@ -408,12 +416,12 @@ rev = "v0.6.0"
 
 [完整架构设计方案](docs/Architecture.md)说明模块依赖和七阶段路线。[当前开发版](docs/Architecture.md#multi-agent)在共同执行、监测和重置接口之上，用 `Robust.Bounds` 处理输入符号，用 `EventDriven` 连接成对与联合搜索域、事件决策、单段安全、换段衔接与共同时间覆盖。式 (2.20) 的有限时域安全性与[采样执行](docs/Architecture.md#sampled)共用[任意起点的区间安全判据](docs/TheoremIndex.md#cbf-006)。式 (2.21) 的逐点最优性、[连续反馈下的跟踪](docs/Architecture.md#relaxed)和保持期间的安全性各有独立条件。
 
-使用 `import ILeanSafeAutonomyCBF` 即可访问主库的全部公开声明，命名空间为 `SafeAutonomyCBF`。[总入口](ILeanSafeAutonomyCBF.lean)直接公开导入以下 126 个模块，传递覆盖[全部 244 个专题模块](docs/Architecture.md#modules)。`EventDriven.Execution` 定义全时物理执行，`EventDriven.FullSafety` 将各段触界证书用于真实解的拼接。`EventDriven.HighUniform` 将监测盒上的统一递推条件用于高阶保持段，`EventDriven.HighFamily` 为依赖输入的递推族提供共同界。`EventDriven.RestartProgram` 将带重启裕量的冻结决策接入定理 7.1 的单段条件版。`RACBF.Gap` 提供二阶双链安全、扰动预算与力界投影。`AdaptiveComparison` 命名空间提供输入投影、轨迹接受、最优执行迁移、维数比较与混合模型。`Synthesis.RelaxationFeasibility` 导出 RACBF 逐点优化和递归定理。`Adaptive.RelaxationTracking` 与 `Adaptive.RelaxationNoise` 处理辅助跟踪和受扰保持。`Adaptive.Relaxation` 和 `Adaptive.RelaxationInput` 导出 RACBF 的安全与联合输入接口。`Synthesis.AdaptiveHoldMargin` 经 `Synthesis.DisturbedHold` 导出鲁棒保持与裕量判据。`Dynamics.LocalGrowth` 提供分时间窗延拓、线性增长和紧集判据。`Adaptive.Existence` 将全时解存在性与两类自适应障碍证书结合。`Synthesis.AdaptiveRetarget` 提供目标迁移与任意切换判据。`Synthesis.AdaptiveProcess` 导出增广过程的联合解、实际输入与物理安全投影。`Synthesis.AdaptiveFeasibility` 导出时变盒、跟踪、目标、冻结程序与递归定理。`Adaptive.Strict` 导出增广系统与严格保持，`Adaptive.ConstantChain` 导出高阶标量选权。`Learning.Replay` 导出第 5.1 节的五个基础模块。`Learning.ScoreEvidence` 提供指定分数的首次取等、执行见证和固定罚权比较。`Learning.Generalization` 提供有限覆盖与原始问题的平移复用。`Learning.TranslatedReplay` 经 `Learning.FeedbackTranslation` 导出增广决策、最优回放及反馈批次的平移判据。`Learning.RegularDepth` 提供单步可靠性判据，经 `Learning.ReplayChoice` 导出选解和标签判据，经 `Learning.Horizon` 导出完整窗口和进展判据，经 `Learning.FeedbackReplay` 导出增广 QP、反馈训练和分类区域。`Learning.StoppingRate` 导出失败率换算、统计报告与停止判据。`Learning.FeedbackGuarantee` 提取实际替换，限定首停保证的范围。`Learning.AugmentedMargin` 用共同输入余量或闭性验证目标域。`Learning.AugmentedHold` 导出增广最优保持的安全证书与存在性定理。`Learning.ScoreDerivative` 和 `Learning.TransverseEvent` 给出网格与连续首触评分的可微条件。`Learning.ReplayDiagnosis` 和 `Learning.SearchPriority` 给出回放诊断和严格运行规则。`Learning.PowerSmooth`、`Learning.PowerChain` 和 `Learning.RowDerivative` 给出幂次判据、逐层正则性和沿解的真实变化率。`Learning.GlobalRestarts` 提供可行初态上的解存在判据和两条全局重启定理。`Learning.ContinuousLabels` 给出连续精确分类的充要条件，`Learning.ClosedRegion` 从正则性证书推出接受域的闭性。`Feasibility.RowBridge` 导出多行物理计划、标量编码和固定时域重启接口。`Constraints.OpposedRows` 给出两条硬约束转向系数相反时的共同可行条件。`SampledData.BrakingLoss` 提供有限步制动下的位移损失公式和界。
+使用 `import ILeanSafeAutonomyCBF` 即可访问主库的全部公开声明，命名空间为 `SafeAutonomyCBF`。[总入口](ILeanSafeAutonomyCBF.lean)直接公开导入以下 130 个模块，传递覆盖[全部 248 个专题模块](docs/Architecture.md#modules)。`EventDriven.DriftHistory` 区分三种漂移更新规则，给出重启时的速差判据。`EventDriven.ObjectiveTransfer` 提供冻结决策、保持段与原始代价的比较判据。`EventDriven.ModelCLF` 将模型的 CLF 行与沿解导数联系起来。`Dynamics.BoundaryTransfer` 提供受限输入下的边界可行性判据。`EventDriven.Execution` 定义全时物理执行，`EventDriven.FullSafety` 将各段触界证书用于真实解的拼接。`EventDriven.HighUniform` 将监测盒上的统一递推条件用于高阶保持段，`EventDriven.HighFamily` 为依赖输入的递推族提供共同界。`EventDriven.RestartProgram` 将带重启裕量的冻结决策接入定理 7.1 的单段条件版。`RACBF.Gap` 提供二阶双链安全、扰动预算与力界投影。`AdaptiveComparison` 命名空间提供输入投影、轨迹接受、最优执行迁移、维数比较与混合模型。`Synthesis.RelaxationFeasibility` 导出 RACBF 逐点优化和递归定理。`Adaptive.RelaxationTracking` 与 `Adaptive.RelaxationNoise` 处理辅助跟踪和受扰保持。`Adaptive.Relaxation` 和 `Adaptive.RelaxationInput` 导出 RACBF 的安全与联合输入接口。`Synthesis.AdaptiveHoldMargin` 经 `Synthesis.DisturbedHold` 导出鲁棒保持与裕量判据。`Dynamics.LocalGrowth` 提供分时间窗延拓、线性增长和紧集判据。`Adaptive.Existence` 将全时解存在性与两类自适应障碍证书结合。`Synthesis.AdaptiveRetarget` 提供目标迁移与任意切换判据。`Synthesis.AdaptiveProcess` 导出增广过程的联合解、实际输入与物理安全投影。`Synthesis.AdaptiveFeasibility` 导出时变盒、跟踪、目标、冻结程序与递归定理。`Adaptive.Strict` 导出增广系统与严格保持，`Adaptive.ConstantChain` 导出高阶标量选权。`Learning.Replay` 导出第 5.1 节的五个基础模块。`Learning.ScoreEvidence` 提供指定分数的首次取等、执行见证和固定罚权比较。`Learning.Generalization` 提供有限覆盖与原始问题的平移复用。`Learning.TranslatedReplay` 经 `Learning.FeedbackTranslation` 导出增广决策、最优回放及反馈批次的平移判据。`Learning.RegularDepth` 提供单步可靠性判据，经 `Learning.ReplayChoice` 导出选解和标签判据，经 `Learning.Horizon` 导出完整窗口和进展判据，经 `Learning.FeedbackReplay` 导出增广 QP、反馈训练和分类区域。`Learning.StoppingRate` 导出失败率换算、统计报告与停止判据。`Learning.FeedbackGuarantee` 提取实际替换，限定首停保证的范围。`Learning.AugmentedMargin` 用共同输入余量或闭性验证目标域。`Learning.AugmentedHold` 导出增广最优保持的安全证书与存在性定理。`Learning.ScoreDerivative` 和 `Learning.TransverseEvent` 给出网格与连续首触评分的可微条件。`Learning.ReplayDiagnosis` 和 `Learning.SearchPriority` 给出回放诊断和严格运行规则。`Learning.PowerSmooth`、`Learning.PowerChain` 和 `Learning.RowDerivative` 给出幂次判据、逐层正则性和沿解的真实变化率。`Learning.GlobalRestarts` 提供可行初态上的解存在判据和两条全局重启定理。`Learning.ContinuousLabels` 给出连续精确分类的充要条件，`Learning.ClosedRegion` 从正则性证书推出接受域的闭性。`Feasibility.RowBridge` 导出多行物理计划、标量编码和固定时域重启接口。`Constraints.OpposedRows` 给出两条硬约束转向系数相反时的共同可行条件。`SampledData.BrakingLoss` 提供有限步制动下的位移损失公式和界。
 
 `v0.4.0` 比 `v0.3.0` 多 19 个直接导入，分别是 `CBF.Restricted`、`Constraints.SymmetricBox`、`Feasibility.CandidateDomain`、`Feasibility.Comparison`、`Feasibility.FiniteHorizon`、`Feasibility.LowerBound`、`Feasibility.Positive`、`Feasibility.SecondOrder`、`OptimalControl.CostShift`、`OptimalControl.SquaredEffort`、`Optimization.RelaxedInterval`、`SampledData.StoppingMargin`、`SampledData.TrackingError`、`Synthesis.DirectResidual`、`Synthesis.FeasibilityQP`、`Synthesis.HeldEndpoint`、`Synthesis.HeldFeasibility`、`Synthesis.HighOrderFeasibility` 和 `Synthesis.HOCBFMargin`。
 
 <details>
-<summary>展开 126 个模块的导入语句</summary>
+<summary>展开 130 个模块的导入语句</summary>
 
 ```lean
 import ILeanSafeAutonomyCBF.Adaptive.ComparisonTrajectory
@@ -440,10 +448,12 @@ import ILeanSafeAutonomyCBF.Constraints.JointFeasibility
 import ILeanSafeAutonomyCBF.Constraints.OpposedRows
 import ILeanSafeAutonomyCBF.Constraints.ScalarBounds
 import ILeanSafeAutonomyCBF.Constraints.SymmetricBox
+import ILeanSafeAutonomyCBF.Dynamics.BoundaryTransfer
 import ILeanSafeAutonomyCBF.Dynamics.GlobalExistence
 import ILeanSafeAutonomyCBF.Dynamics.LocalGrowth
 import ILeanSafeAutonomyCBF.Dynamics.ModelMatching
 import ILeanSafeAutonomyCBF.Dynamics.RelativeDegree
+import ILeanSafeAutonomyCBF.EventDriven.DriftHistory
 import ILeanSafeAutonomyCBF.EventDriven.Dwell
 import ILeanSafeAutonomyCBF.EventDriven.Execution
 import ILeanSafeAutonomyCBF.EventDriven.Extrema
@@ -460,7 +470,9 @@ import ILeanSafeAutonomyCBF.EventDriven.HighSequence
 import ILeanSafeAutonomyCBF.EventDriven.HighUniform
 import ILeanSafeAutonomyCBF.EventDriven.JointControl
 import ILeanSafeAutonomyCBF.EventDriven.LowSequence
+import ILeanSafeAutonomyCBF.EventDriven.ModelCLF
 import ILeanSafeAutonomyCBF.EventDriven.Network
+import ILeanSafeAutonomyCBF.EventDriven.ObjectiveTransfer
 import ILeanSafeAutonomyCBF.EventDriven.Program
 import ILeanSafeAutonomyCBF.EventDriven.RestartProgram
 import ILeanSafeAutonomyCBF.EventDriven.Safety

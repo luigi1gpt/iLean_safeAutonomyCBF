@@ -1,6 +1,6 @@
 # 第 7 章只读审查整改台账
 
-[只读审查报告](第7章_未知动力学与事件触发控制理论库只读审查报告_67cc49b.pdf) · [路线 11](BookMap.md#step-11) · [逐式核查](Chapter7Coverage.md) · [P1-01 验收](#p1-01) · [P1-02 验收](#p1-02) · [P1-03 验收](#p1-03) · [P1-04 验收](#p1-04) · [P1 联合验收](#p1-joint) · [稳定版 v0.6.0](Release.md#v0-6-0)
+[只读审查报告](第7章_未知动力学与事件触发控制理论库只读审查报告_67cc49b.pdf) · [路线 11](BookMap.md#step-11) · [逐式核查](Chapter7Coverage.md) · [P1-01 验收](#p1-01) · [P1-02 验收](#p1-02) · [P1-03 验收](#p1-03) · [P1-04 验收](#p1-04) · [P1 联合验收](#p1-joint) · [P2-01 验收](#p2-01) · [P2-02 验收](#p2-02) · [P2-03 验收](#p2-03) · [P2-04 验收](#p2-04) · [P2-01 至 P2-04 联合验收](#p2-first) · [稳定版 v0.6.0](Release.md#v0-6-0)
 
 <a id="checkpoint"></a>
 
@@ -12,11 +12,11 @@
 | --- | ---: | ---: | ---: |
 | P0 | 0 | 0 | 0 |
 | P1 | 4 | [4](#p1-joint) | 0 |
-| P2 | 11 | 0 | 11 |
+| P2 | 11 | [4](#p2-first) | 7 |
 | P3 | 3 | 0 | 3 |
-| **合计** | **18** | **4** | **14** |
+| **合计** | **18** | **8** | **10** |
 
-整改进度 **4 / 18** 与本章路线 **7 / 7** 分开统计。四项 P1 通过同一个合并请求同步。项目版本保持 `0.6.0`。
+整改进度 **8 / 18** 与本章路线 **7 / 7** 分开统计。四项 P1 已随 [PR #77](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/pull/77) 合入 [`ae8081a`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/ae8081a28f586c768ff773f38b611ffbcd4ed993)，[主分支验证](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/52302473225)通过。[P2-01 至 P2-04](#p2-first) 已完成本地联合验收。项目版本保持 `0.6.0`。
 
 <a id="p1-01"></a>
 
@@ -229,3 +229,110 @@ python -B scripts/test_evidence.py -v
 ```
 
 主库与测试可用 `lake --no-cache env leanchecker --verbose <模块>` 逐个重放。主库模块是 `ILeanSafeAutonomyCBF.EventDriven.GapMargin`、`ILeanSafeAutonomyCBF.EventDriven.GapContinuation`。测试为 `Tests.GapMargin` 以及 `Tests.Counterexamples` 下的 `ForceJumpQP`、`ForceJumpOpt`、`ForceJumpPath`、`ForceJumpFlow` 与 `ForceJump`。下游命令见[使用说明](LibraryUsage.md#gap-margin)。
+
+<a id="p2-01"></a>
+
+## P2-01 · 受限输入下的边界可行性迁移
+
+**本地验收。** 基线 `ae8081a`。审查报告第 10 页指出，输出同阶和受限边界控制能力须分别验证。[反例 157](Assumptions.md#restricted-cubic-157)证实这一限制。原有同阶定理的类型、证明和编号全部保留。[补充判据](Chapter7Coverage.md#boundary-transfer)按项目推论登记。
+
+| 步骤 | 验收证据 |
+| --- | --- |
+| 1. 复核假设 7.1 与式 (7.1) | [坐标表](Chapter7Coverage.md#coordinates)、[MDL-009](TheoremIndex.md#mdl-009) 与 [MDL-010](TheoremIndex.md#mdl-010) 按环境空间讨论阶。式 (7.1) 的[共同执行](Chapter7Coverage.md#joint)要求同一条允许指令。 |
+| 2. 定义受限对象 | [主库](../ILeanSafeAutonomyCBF/Dynamics/BoundaryTransfer.lean)分别定义 `velocitySet`、`rateSet` 和 `boundaryInputs`，并[核对第 2 章的仿射边界输入集](../Tests/BoundaryTransfer.lean#L126)。 |
+| 3. 验证并登记反例 | [汇总证明](../Tests/Counterexamples/RestrictedCubic.lean#L109)给出同阶证书与两个实际最大速率。模型最大值 $1/4$，真实最大值 $-1/8$。 |
+| 4. 允许重选输入 | [受限速度像包含](TheoremIndex.md#mdl-014)给出真实见证。[反向输入](../Tests/BoundaryTransfer.lean#L40)说明两像相等仍可能没有共同指令。 |
+| 5. 只比较输出方向 | [速率支配](TheoremIndex.md#mdl-013)允许两侧评价点不同。[不可达端点](../Tests/BoundaryTransfer.lean#L63)和[紧集正例](../Tests/BoundaryTransfer.lean#L84)检验上确界与最大值的区别。 |
+| 6. 检验原指令 | 证明[指令包含的充要条件](TheoremIndex.md#mdl-019)、[逐指令速率比较](TheoremIndex.md#mdl-020)、[误差裕量](TheoremIndex.md#mdl-021)及[共同执行下的导数迁移](TheoremIndex.md#mdl-022)。[等号测试](../Tests/BoundaryTransfer.lean#L109)验证预留 $1/8$ 刚好满足真实约束。 |
+| 7. 独立下游与回归 | [保守模型](LibraryUsage.md#boundary-transfer)证明输入集真包含，显式给出两条解，最小模型指令使真实输出为 $t/4$。主库、示例、测试与独立下游全部构建通过。 |
+| 8. 证据维护 | [MDL-012 至 MDL-022](TheoremIndex.md#boundary-transfer)共 11 条。更新[路线](BookMap.md#step-11)、[架构](Architecture.md#model-matching)、[入库标准](TheoremAdmission.md#chapter-membership)、章节清单和编号历史。 |
+
+本地公理审计覆盖 764 个模块、19,417 个声明（含自动生成项），总入口与索引核对 1,431 条公开定理和引理，其中第 7 章 275 条。新增 11 条公开结论和反例 157 的公理依赖仅含 `propext`、`Classical.choice` 与 `Quot.sound`。
+
+Lean 内核重放通过。按源文件逐一比对重放清单，主库含总入口 246 个模块、示例 142 个、测试 376 个，独立下游 79 个，共 843 个模块，无遗漏或重复。[调用示例](LibraryUsage.md#boundary-transfer)中的 Lean 片段也已单独编译。
+
+见[本节复验命令](Chapter7Coverage.md#verification)及[独立下游重放](LibraryUsage.md#boundary-transfer)。一般迁移结论限于指定状态或给定解的当前导数。由此推断整个保持段安全还需要段内证据。
+
+<a id="p2-02"></a>
+
+## P2-02 · 式 (7.8) 的可微性与事件代价
+
+**本地验收。** 以 `ae8081a` 为基线，保留 P2-01 的本地成果。本项对应只读审查报告第 10 页。原有 `Program.point` 和 `FeasibleOn` 继续提供代数接口。[新模块](../ILeanSafeAutonomyCBF/EventDriven/ModelCLF.lean)给出把模型代数约束解释为微分不等式的两种充分条件。结论限于给定模型解，不自动推出真实系统收敛。
+
+| 步骤 | 验收证据 |
+| --- | --- |
+| 1. 复核式 (7.8) | [逐式核查](Chapter7Coverage.md#model-clf)区分事件起点与闭保持段、状态空间与物理输入空间。[原测试](../Tests/EventObjective.lean#L54)保留原有声明并改为直接复用主库。 |
+| 2. 构造共同解 | 在乘积最大范数下，指令 $1$ 满足输入盒和硬约束。[真实轨迹和模型轨迹](../Tests/Counterexamples/MaxNormCLF.lean#L67)均为 $(1+t,1-t)$，消除了模型误差的影响。 |
+| 3. 验证不可微 | 直线延拓的平方误差在零点左右导数不同，由链式法则反推[状态函数不可微](../Tests/Counterexamples/MaxNormCLF.lean#L112)，故 `fderiv` 按约定返回零。 |
+| 4. 登记反例 | [反例 158](Assumptions.md#max-norm-158)在起点的代数门槛为 $1$，右导数为 $2$，微分门槛为 $3$。[汇总证明](../Tests/Counterexamples/MaxNormCLF.lean#L171)还给出使整段代数约束成立、起点微分约束失败的跳变松弛。 |
+| 5. 方案 B | [沿解链式法则](TheoremIndex.md#evt-255)只需候选函数在当前模型状态可微。[起点](TheoremIndex.md#evt-259)和[闭段](TheoremIndex.md#evt-260)判据分别核对起点和沿途可微性。 |
+| 6. 方案 A 与 QP 范围 | [实内积状态空间](TheoremIndex.md#evt-254)保证固定目标平方误差全局连续可微，覆盖到达目标的时刻。[原代价](TheoremIndex.md#evt-264)和[提升代价](TheoremIndex.md#evt-265)的二次性单独使用物理输入内积。[最大范数输入测试](../Tests/ModelCLF.lean#L123)排除一般范数下的无条件二次性。 |
+| 7. 正例和独立复用 | [方案 B 正例](../Tests/ModelCLF.lean#L112)首尾精确松弛为 $8$ 和 $15$。[方案 A 下游](LibraryUsage.md#model-clf)穿过目标，起点门槛为 $1$，整段最小常松弛为 $5$，并复用第 2 章的[子区间估计](../integration/Downstream/IntegralDemo/ModelCLF.lean#L135)。 |
+| 8. 证据维护 | [EVT-254 至 EVT-265](TheoremIndex.md#model-clf)共 12 条，均为项目推论。同步[路线](BookMap.md#step-11)、[架构](Architecture.md)、[入库标准](TheoremAdmission.md#chapter-membership)、章节清单、反例导航与编号历史。 |
+
+主库、示例、测试与独立下游构建通过，[使用指南](LibraryUsage.md#model-clf)的 Lean 片段已单独编译。本地公理审计覆盖 767 个模块、19,518 个声明（含自动生成项）。总入口、定理索引和编号历史核对 1,443 条公开定理与引理，其中第 7 章 287 条。新增 12 条公开结论和反例 158 的公理依赖仅含 `propext`、`Classical.choice` 与 `Quot.sound`。
+
+Lean 内核重放通过。按源文件逐一比对重放清单，主库含总入口 247 个模块、示例 142 个、测试 378 个、独立下游 80 个，共 847 个模块，无遗漏或重复。另在独立下游环境只用主库总入口及 Mathlib 编译方案 B 的通用调用片段和最大范数正例，均通过。P2-01 新增的四个 Lean 源文件与本次开始时的哈希一致。
+
+文档证据检查与 21 组故障测试通过。第 7 章整改完成 6 / 18 项，原书章节路线仍为 7 / 7 项。
+
+复验见[第 7 章验证命令](Chapter7Coverage.md#verification)及[独立下游命令](LibraryUsage.md#model-clf)。P2-01 至 P2-04 联合验收后再同步 GitHub。
+
+<a id="p2-03"></a>
+
+## P2-03 · 冻结代价排序与原始最优性迁移
+
+**本地验收。** 整改基线 `ae8081a`，保留 P2-01 和 P2-02 的本地成果。只读审查报告第 11 页的反序构造已验证。即使两条轨迹都满足原始约束和整段事件约束，模型完全准确，也不能仅凭冻结点最优推出原始最优。区分四种竞争集合，见[逐式核查](Chapter7Coverage.md#objective-transfer)。
+
+| 步骤 | 验收证据 |
+| --- | --- |
+| 1. 复核目标与可行域 | 式 (2.17)–(2.19) 使用[原始终端罚项和安全条件](../ILeanSafeAutonomyCBF/OptimalControl/Problem.lean#L47)，式 (2.20)、(7.7)–(7.8) 和 (7.17) 使用松弛罚项。原有 [EVT-057](TheoremIndex.md#evt-057) 和 [EVT-058](TheoremIndex.md#evt-058) 均保留。 |
+| 2. 固定同一系统与数据 | [原问题](../Tests/Counterexamples/ObjectiveReversal.lean#L37)与[事件程序](../Tests/Counterexamples/ObjectiveReversal.lean#L52)使用同一标量积分器，初态 $0$，目标与时长均为 $1$。[共同解](../Tests/Counterexamples/ObjectiveReversal.lean#L75)为 $x(t)=y(t)=ut$。 |
+| 3. 核对全段可行性和事件 | 证明[两组决策全段可行](../Tests/Counterexamples/ObjectiveReversal.lean#L115)、[三个监测量严格在盒内](../Tests/ObjectiveMonitor.lean#L39)及[闭段无事件](../Tests/ObjectiveMonitor.lean#L58)。证明[极值证书](../Tests/ObjectiveMonitor.lean#L76)和[硬行裕量](../Tests/ObjectiveMonitor.lean#L111)。 |
+| 4. 唯一性与比较域 | 用[平方差下界](../Tests/Counterexamples/ObjectiveReversal.lean#L149)证明 $(2/5,1/5)$ 是[唯一冻结最优对](../Tests/Counterexamples/ObjectiveReversal.lean#L161)，并[比较全段可行的常值决策](../Tests/ObjectiveTransfer.lean#L25)。 |
+| 5. 独立登记反例 | [反例 159](Assumptions.md#objective-159)中，事件积分 $1/5<1/4$，原始代价 $13/25>1/2$。[同指令时变松弛](../Tests/ObjectiveTransfer.lean#L90)还将前者降至 $13/75$，说明允许时变松弛时常值最优对可能失效。 |
+| 6. 排序与迁移条件 | 证明[严格反序门槛](TheoremIndex.md#evt-272)、[等罚项差下排序等价](TheoremIndex.md#evt-273)及[原始最优性充要判据](TheoremIndex.md#evt-274)。分别从[冻结点](TheoremIndex.md#evt-275)和[实际保持段](TheoremIndex.md#evt-276)给出覆盖全体原始竞争者的下界证书。 |
+| 7. 正例及独立下游 | [等罚项差正例](../Tests/ObjectiveTransfer.lean#L65)和[实际保持段正例](../Tests/ObjectiveTransfer.lean#L136)直接复用主库。[独立下游](LibraryUsage.md#objective-transfer)把衰减系数改为 $5/4$，通过[能量下界](../integration/Downstream/IntegralDemo/ObjectiveTransfer.lean#L146)证明控制 $1/2$ 在包括时变控制的原始问题上全局最优，代价为 $1/2$。 |
+| 8. 证据维护 | 新增 [EVT-266 至 EVT-276](TheoremIndex.md#objective-transfer) 共 11 条项目推论。同步[路线](BookMap.md#step-11)、[架构](Architecture.md#modules)、[入库标准](TheoremAdmission.md#chapter-membership)、定理索引、章节清单、编号历史与版本记录。 |
+
+主库、测试、示例和独立下游均构建通过。公理审计覆盖 771 个模块、19,647 个声明（含自动生成项）。总入口、索引与编号历史核对 1,454 条公开定理与引理，其中第 7 章 298 条。
+
+Lean 内核重放通过。按源文件核对，主库含总入口 248 个模块、示例 142 个、测试 381 个、独立下游 81 个，共 852 个模块，无遗漏或重复。新增 11 条公开结论、反例 159、监测和正例的关键声明仅使用 `propext`、`Classical.choice` 和 `Quot.sound`。除总入口新增导入外，P2-01 和 P2-02 已有的 Lean 源文件均与开始时的哈希一致。
+
+[指南中的两个片段](LibraryUsage.md#objective-transfer)单独编译通过。交叉核验确认独立下游与反例的原始 OCP 定义相同，事件程序只更改 CLF 衰减系数，B 的物理控制达到原始全局最小值 $1/2$。文档证据检查与 21 组故障测试通过。整改累计 7 / 18 项，其中 P2 完成 3 / 11 项。
+
+复验见[本节验证命令](Chapter7Coverage.md#verify-robust721)和[独立下游调用](LibraryUsage.md#objective-transfer)。本批仍按 P2-01 至 P2-04 联合验收后统一同步，项目版本保持 `0.6.0`。
+
+<a id="p2-04"></a>
+
+## P2-04 · 漂移的历史累加与事件重启
+
+**本地验收。** 以 `ae8081a` 为基线，保留 P2-01 至 P2-03。式 (7.20) 若在上次已经更新的漂移上反复加入全部历史速差，即使测量准确且最优指令保持不变，也可能在第二次重置时失去严格重启裕量。[反例 160](Assumptions.md#drift-160)针对这一读法。若每次从固定基准重构，结论不同。
+
+| 步骤 | 验收证据 |
+| --- | --- |
+| 1. 核对原式与更新次序 | [式 (7.18)–(7.20) 与算法 1](Chapter7Coverage.md#drift-history)中，取重置前的速差作为本次观测，区分旧漂移、初始基准和第零项。沿用原有 `IsModelReset`。 |
+| 2. 形式化三种规则 | [重复累加、基准重构和单次增量](../ILeanSafeAutonomyCBF/EventDriven/DriftHistory.lean#L31)。证明[两种修正逐项相同](TheoremIndex.md#evt-278)、[重复计入的精确差值](TheoremIndex.md#evt-280)以及[单次](TheoremIndex.md#evt-281)和[所有步](TheoremIndex.md#evt-282)相等的充要条件。 |
+| 3. 对齐系统与监测 | [真实系统和模型](../Tests/DriftPlant.lean#L31)在同一物理指令下生成[共同解](../Tests/DriftPlant.lean#L119)。证明[速差是实际误差的导数](../Tests/DriftPlant.lean#L134)。 |
+| 4. 验证求解与首次事件 | [唯一最优对](../Tests/DriftOptimum.lean#L103)给出物理指令 $1$。[旧模型的首次接触](../Tests/DriftClock.lean#L102)和[实际样本](../Tests/Counterexamples/DriftReplay.lean#L39)分别从轨迹求出。 |
+| 5. 独立登记反例 | [反例 160 的联合结论](../Tests/Counterexamples/DriftReplay.lean#L130)给出重置后第一坐标速差 $0,-1,-2$。$t=2$ 时仍在闭盒内，但已不严格。此处若继续搜索正延迟首次等号，在 $t=4$ 重置后才超出闭盒。实际安全函数始终非负。 |
+| 6. 两种修正 | [重置判据](TheoremIndex.md#evt-286)区分历史项和换指令失配。[修正执行](../Tests/DriftCorrection.lean#L87)按每段的实际首次接触取样，证明两种修正均得到零速差和严格重启。前十次间隔为 $1$，第十一次[由位移先触发](../Tests/DriftCorrection.lean#L116)，间隔为 $10/11$。 |
+| 7. 独立下游 | [变指令正反例与指南片段](LibraryUsage.md#drift-history)仅使用公开入口。实际样本为 $+1,-1$，切换后两种修正的速差均为 $-1/2$，重复累加则为 $-3/2$，超出半径 $5/4$。 |
+| 8. 同步证据与验收 | 新增 [EVT-277 至 EVT-289](TheoremIndex.md#drift-history)，同步章节归属、类型历史、反例导航、[逐式核查](Chapter7Coverage.md#drift-history)及[路线](BookMap.md#step-11)。见[本批联合验收](#p2-first)。 |
+
+<a id="p2-first"></a>
+
+## P2-01 至 P2-04 联合验收
+
+基线 [`ae8081a`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/ae8081a28f586c768ff773f38b611ffbcd4ed993)。四项新增 4 个公开专题模块、47 条公开结论、4 个独立编号反例和 4 个独立下游模块。接入 P2-04 前后，前三项的 14 份 Lean 实现、测试和下游文件逐一比对 SHA-256，内容相同。总入口只追加新模块导入，定理历史和章节归属保留原有记录。
+
+| 整改项 | 公开结论 | 反例 | 独立下游 |
+| --- | --- | --- | --- |
+| [P2-01](#p2-01) | [MDL-012 至 MDL-022](TheoremIndex.md#boundary-transfer) · 11 条 | [157](Assumptions.md#restricted-cubic-157) | [受限边界控制](LibraryUsage.md#boundary-transfer) |
+| [P2-02](#p2-02) | [EVT-254 至 EVT-265](TheoremIndex.md#model-clf) · 12 条 | [158](Assumptions.md#max-norm-158) | [模型 CLF](LibraryUsage.md#model-clf) |
+| [P2-03](#p2-03) | [EVT-266 至 EVT-276](TheoremIndex.md#objective-transfer) · 11 条 | [159](Assumptions.md#objective-159) | [代价与最优性](LibraryUsage.md#objective-transfer) |
+| [P2-04](#p2-04) | [EVT-277 至 EVT-289](TheoremIndex.md#drift-history) · 13 条 | [160](Assumptions.md#drift-160) | [漂移更新与重启](LibraryUsage.md#drift-history) |
+
+**验证范围。** 主库、`Checks` 和独立下游均通过构建。以 `ae8081a` 为历史基线执行 `lake test`，公理审计覆盖 777 个模块、19,902 条声明（含自动生成），定理索引、公开入口与历史检查均覆盖 1,467 条公开定理和引理，其中第 7 章 311 条。另检查新增 13 条公开结论及反例、最优性、阈值与修正执行等 5 个测试结论的公理依赖，均在 `propext`、`Classical.choice`、`Quot.sound` 范围内。
+
+**复验。** [全库与独立下游](LibraryUsage.md#downstream-examples)的内核重放共 859 个不同模块，含总入口及主库 249 个、示例 142 个、测试 386 个、下游 82 个。按文件清单逐项核对重放结果。路线、文档证据和 21 组故障测试通过。整改累计 8 / 18 项，P2 完成 4 / 11 项。项目版本保持 `0.6.0`。

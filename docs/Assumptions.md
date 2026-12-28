@@ -1,6 +1,6 @@
 # 数学假设与反例清单
 
-[反例 156 · ACC 最优换力越界](#force-jump-156) · [闭裕量修正](Chapter7Coverage.md#gap-margin) · [反例 154 · 有界状态下的 Zeno](#optimal-zeno-154) · [反例 155 · 固定模型的有限逃逸](#fixed-escape-155) · [全时执行判据](Chapter7Coverage.md#full-execution) · [反例 153 · 指令改变搜索域](#moving-search-153) · [高阶递推一致性](Chapter7Coverage.md#high-uniform) · [反例 152 · 换指令后速差越界](#restart-conflict-152) · [严格重启判据](Chapter7Coverage.md#restart-program) · [反例 151 · 20 Hz 漏检](#acc-sampling-151) · [未知车辆 ACC](Chapter7Coverage.md#acc73) · [反例 150 · 变号无首次时刻](#sign-150) · [多智能体七类事件](Chapter7Coverage.md#seven723) · [反例 149 · 严格起步仍会聚积](#event-zeno-149) · [多段条件](Chapter7Coverage.md#multi-hold) · [反例 148 · 混合评价点](#mixed-evaluation-148) · [定理 7.2 单段版](Chapter7Coverage.md#safety722) · [反例 147 · 鲁棒行仍会漏触发](#robust-trigger-147) · [定理 7.1 单段版](Chapter7Coverage.md#safety721) · [反例 146 · 触发等号](#vector-trigger-146) · [重置条件](Chapter7Coverage.md#reset721) · [假设 7.1 与式 (7.1)](Chapter7Coverage.md) · [反例 145 · 坐标匹配与输入抵消](#coordinate-145) · [模型匹配的补充条件](Chapter7Coverage.md#matching)
+[反例 160 · 历史补偿破坏严格重启](#drift-160) · [漂移修正条件](Chapter7Coverage.md#drift-history) · [反例 159 · 冻结最优指令使原始代价更高](#objective-159) · [目标排序与最优性迁移](Chapter7Coverage.md#objective-transfer) · [反例 158 · 最大范数下模型 CLF 松弛不足](#max-norm-158) · [模型 CLF 修正](Chapter7Coverage.md#model-clf) · [反例 157 · 受限输入下同阶但真实边界不可行](#restricted-cubic-157) · [边界可行性迁移](Chapter7Coverage.md#boundary-transfer) · [反例 156 · ACC 最优换力越界](#force-jump-156) · [闭裕量修正](Chapter7Coverage.md#gap-margin) · [反例 154 · 有界状态下的 Zeno](#optimal-zeno-154) · [反例 155 · 固定模型的有限逃逸](#fixed-escape-155) · [全时执行判据](Chapter7Coverage.md#full-execution) · [反例 153 · 指令改变搜索域](#moving-search-153) · [高阶递推一致性](Chapter7Coverage.md#high-uniform) · [反例 152 · 换指令后速差越界](#restart-conflict-152) · [严格重启判据](Chapter7Coverage.md#restart-program) · [反例 151 · 20 Hz 漏检](#acc-sampling-151) · [未知车辆 ACC](Chapter7Coverage.md#acc73) · [反例 150 · 变号无首次时刻](#sign-150) · [多智能体七类事件](Chapter7Coverage.md#seven723) · [反例 149 · 严格起步仍会聚积](#event-zeno-149) · [多段条件](Chapter7Coverage.md#multi-hold) · [反例 148 · 混合评价点](#mixed-evaluation-148) · [定理 7.2 单段版](Chapter7Coverage.md#safety722) · [反例 147 · 鲁棒行仍会漏触发](#robust-trigger-147) · [定理 7.1 单段版](Chapter7Coverage.md#safety721) · [反例 146 · 触发等号](#vector-trigger-146) · [重置条件](Chapter7Coverage.md#reset721) · [假设 7.1 与式 (7.1)](Chapter7Coverage.md) · [反例 145 · 坐标匹配与输入抵消](#coordinate-145) · [模型匹配的补充条件](Chapter7Coverage.md#matching)
 
 [PACBF](Chapter6Coverage.md) · [118 辅助罚权高阶初值](#pacbf-118) · [零权与切换](Chapter6Coverage.md#weights) · [上确界与实际控制](Chapter6Coverage.md#selection) · [119 有限触零](#pacbf-119) · [120 全时比值无界](#pacbf-120) · [121 主链初值与恢复](#pacbf-121) · [122 激活与后继](#pacbf-122) · [123 目标敏感性](#pacbf-123) · [124 保持制动力越界](#pacbf-124) · [125 RACBF 辅助链初值](#racbf-125) · [126 逐点最优与时域可行](#racbf-126) · [127 罚权预算与投影次序](#adaptive-127) · [128 安全与联合可行](#racbf-128) · [129 固定增益证书的检验域](#pacbf-129) · [130 两种激活与后继失效](#pacbf-130) · [131 最优命令的保持失效](#pacbf-131) · [132 RACBF 辅助硬行失效](#racbf-132) · [133 增广过程投影](#pacbf-133) · [134 RACBF 有限时间逃逸](#racbf-134) · [135 持续饱和与后继](#pacbf-135) · [136 零误差与振荡](#pacbf-136) · [137 不可微的误差平方](#racbf-137) · [138 负通道与无下界](#pacbf-138) · [139 唯一最优与反馈正则性](#racbf-139) · [140 执行分支遗漏](#pacbf-140) · [141 实际辅助指令](#pacbf-141) · [142 零斜率与辅助输入上限](#adaptive-142) · [143 双链严格合格与冻结无解](#racbf-143) · [144 起点合格与后继无解](#racbf-144)
 
@@ -5005,6 +5005,116 @@ $$
 | [增益属于 $[9/10,1]$](../Tests/Counterexamples/ForceJump.lean#L45) | $1/4$ | $(13/4,9/2)$ | $325/16$ |
 
 第二行只对零基线下的换力项取全范围界。若累计历史引入新的残差，须另给基线预算。两种修正力与保留旧力 3 均有[局部安全保持段](../Tests/Counterexamples/ForceJumpFlow.lean#L213)，该段时长依赖实际增长界。见[一般修正条件](Chapter7Coverage.md#gap-margin)和[另设参数的周期采样正例](LibraryUsage.md#gap-margin)。
+
+<a id="restricted-cubic-157"></a>
+
+## 反例 157 · 相对阶和全空间速度像均相同，受限输入下真实边界仍不可行
+
+**待检验推断。** 第 7.1 节按 [MDL-009](TheoremIndex.md#mdl-009) 得到输出同阶后，模型在物理输入界内有一条边界可行指令，能否推出真实系统也有这样的指令？[Lean 汇总证明](../Tests/Counterexamples/RestrictedCubic.lean#L109)给出否定答案，连允许真实侧重选输入也不够。
+
+**共同条件。** 取 $b(z)=z$，安全集为非负半轴，评价点 $x=y=0$。两侧允许输入均为 $U=[-1/2,1/2]$，真实速度和模型速度为
+
+$$
+F(x,u)=u^3-\tfrac14,\qquad G(y,u)=u-\tfrac14.
+$$
+
+两场的[零输入值](../Tests/Counterexamples/RestrictedCubic.lean#L35)均为 $-1/4$。允许任意实输入时，[三次映射](../Tests/Counterexamples/RestrictedCubic.lean#L38)和[仿射映射](../Tests/Counterexamples/RestrictedCubic.lean#L51)的速度像均为 $\mathbb R$。真实侧[一阶证书](../Tests/Counterexamples/RestrictedCubic.lean#L55)与上述条件共同给出[输出同阶](../Tests/Counterexamples/RestrictedCubic.lean#L67)。
+
+**加入限幅。** 因为 $Db(0)=1$，边界检验就是速度非负。两个输入律都单调递增，最大速率均在同一个端点 $u=1/2$ 取得。
+
+| 系统 | 最大输出速率 | 满足边界条件的允许输入 |
+| --- | ---: | --- |
+| 仿射模型 | [$1/4$](../Tests/Counterexamples/RestrictedCubic.lean#L81) | [闭区间](../Tests/Counterexamples/RestrictedCubic.lean#L88) $[1/4,1/2]$ |
+| 真实系统 | [$-1/8$](../Tests/Counterexamples/RestrictedCubic.lean#L73) | [空集](../Tests/Counterexamples/RestrictedCubic.lean#L94) |
+
+因此模型的受限速度像[不包含于真实侧的受限速度像](../Tests/Counterexamples/RestrictedCubic.lean#L100)。失效发生在把结构上的同阶推到受限可行性的环节。原相对阶定理仍可使用。
+
+**修正与对照。** [迁移判据](Chapter7Coverage.md#boundary-transfer)分别核对是否允许换指令、速率上确界能否取到以及是否满足同一指令的误差预算。[下游正例](LibraryUsage.md#boundary-transfer)保留模型和输入区间，另取真实速度 $2u-1/4$，验证模型的全部可行指令均能通过真实边界检验。见 [P2-01 验收](Chapter7Remediation.md#p2-01)。
+
+<a id="max-norm-158"></a>
+
+## 反例 158 · 最大范数平方不可微时，模型 CLF 代数行低估起点松弛
+
+[Lean 汇总证明](../Tests/Counterexamples/MaxNormCLF.lean#L171) · [式 (7.8) 的两种修正](Chapter7Coverage.md#model-clf) · [P2-02 验收](Chapter7Remediation.md#p2-02)
+
+**待检验的推论。** 在任意实赋范状态空间中，仅凭 `Program.point` 的可行性，能否用同一个松弛量保证式 (7.8) 沿模型轨迹的右导数不等式？进一步，`FeasibleOn` 是否自动给出闭保持段上逐点的微分不等式？
+
+**构造。** 使用 Lean 默认的乘积最大范数。令 $K=0$，$\epsilon=p=1$，$V(z)=\max(z_1^2,z_2^2)$。真实系统与模型均为 $\dot z=(u,-u)$，指令 $u=1$ 同时满足输入界 $[-2,2]$ 和硬约束 $u-1\ge 0$。[共同解](../Tests/Counterexamples/MaxNormCLF.lean#L67)为 $x(t)=y(t)=(1+t,1-t)$，保持段为 $[0,1]$。
+
+沿这条直线延拓到整个实轴有 [$V(y(t))=(1+|t|)^2$](../Tests/Counterexamples/MaxNormCLF.lean#L75)。在零点，左导数为 $-2$，右导数为 $2$。若 $V$ 在 $(1,1)$ 处可微，链式法则将给出双侧导数，产生矛盾。因此 [`fderiv` 在此返回零算子](../Tests/Counterexamples/MaxNormCLF.lean#L115)。这是 Mathlib 对不可微情形的约定。
+
+| 起点检验 | 导数项 | 加上 $\epsilon V(y(0))=1$ 后的精确条件 |
+| --- | ---: | --- |
+| [代数行](../Tests/Counterexamples/MaxNormCLF.lean#L127) | $0$ | $\delta(0)\ge 1$ |
+| [保持段右导数](../Tests/Counterexamples/MaxNormCLF.lean#L132) | $2$ | $\delta(0)\ge 3$ |
+
+**保持段检验。** 取 $\delta(0)=1$，在 $0<t\le 1$ 时取 [$\delta(t)=2(1+t)+(1+t)^2$](../Tests/Counterexamples/MaxNormCLF.lean#L154)。正时间内第一坐标的绝对值严格占优，代数行与微分行一致。原接口允许松弛在起点跳变，故[整段代数检验通过](../Tests/Counterexamples/MaxNormCLF.lean#L163)，微分行在起点仍差 $2$。该见证使用变松弛，不能解读为常数 $1$ 在整段可行。
+
+**适用范围。** 此例排除了将式 (7.8) 的导数解释无条件推广到任意赋范空间的做法。欧氏平方范数满足方案 A 的假设。[最大范数正例](../Tests/ModelCLF.lean#L103)验证方案 B 只需在模型访问的状态处可微。[独立下游](LibraryUsage.md#model-clf)另验模型穿越目标的时刻。
+
+<a id="objective-159"></a>
+
+## 反例 159 · 两组全段可行决策的代价排序反转
+
+[Lean 汇总证明](../Tests/Counterexamples/ObjectiveReversal.lean#L202) · [监测与极值](../Tests/ObjectiveMonitor.lean#L58) · [最优性迁移条件](Chapter7Coverage.md#objective-transfer) · [P2-03 验收](Chapter7Remediation.md#p2-03)
+
+**待检验的推论。** 取相同的初态、动力学、时间区间和目标。若式 (7.17) 的冻结点最优决策能执行至终点，沿途所有约束均成立，是否保证其物理控制也使式 (2.17) 的原始代价最小？
+
+**构造。** 令 $\dot x=\dot y=u$，$x(0)=y(0)=0$，$T=K=1$，$u\in[-1,1]$，$b(z)=z+10$，取恒等增益。原始运行代价为控制平方，终端权重、松弛罚权和 CLF 衰减系数均为 $1$。对每个常指令都使用[同一对真实和模型解](../Tests/Counterexamples/ObjectiveReversal.lean#L75) $x(t)=y(t)=ut$。
+
+- 三个监测半径均为 $1$。状态误差和速差恒为零，两组指令下 $0\le ut\le 1/2$，包括终点在内均未触界。[包络极值](../Tests/ObjectiveMonitor.lean#L76)给出硬约束 $7+u\ge0$，在输入盒上[至少有 $6$ 的裕量](../Tests/ObjectiveMonitor.lean#L111)。
+- 原始安全函数满足 $b(x(t))\ge 10$。对照[原始可行与可积性](../Tests/Counterexamples/ObjectiveReversal.lean#L87)、[CLF 左端](../Tests/Counterexamples/ObjectiveReversal.lean#L97)及[整段可行](../Tests/Counterexamples/ObjectiveReversal.lean#L115)，两组常松弛均覆盖 $(1-ut)(1-2u-ut)$ 在 $[0,1]$ 上的全部值。
+
+| 决策 | $(u,d)$ | 冻结点代价与单位时长事件积分 $u^2+d^2$ | 原始代价 $u^2+(1-u)^2$ | 罚项差 $\Delta$ |
+| --- | --- | ---: | ---: | ---: |
+| A | $(2/5,1/5)$ | $1/5$ | $13/25$ | $8/25$ |
+| B | $(1/2,0)$ | $1/4$ | $1/2$ | $1/4$ |
+
+**为何 A 唯一最优。** [冻结约束](../Tests/Counterexamples/ObjectiveReversal.lean#L106)要求 $2u+d\ge1$。对任意可行点，
+
+$$
+u^2+d^2-\tfrac15
+=(u-\tfrac25)^2+(d-\tfrac15)^2+\tfrac25(2u+d-1).
+$$
+
+右侧各项非负，等号只在 A 取得。[唯一性证明](../Tests/Counterexamples/ObjectiveReversal.lean#L161)覆盖整个实数松弛域。A 在事件积分中节省 $1/20$，但相对 B 的罚项差多出 $7/100$，故原始代价反而高出 $1/50$。由[严格反序](../Tests/Counterexamples/ObjectiveReversal.lean#L185)和 B 的原始可行性立即得到 [A 在原问题中非最优](../Tests/Counterexamples/ObjectiveReversal.lean#L195)。证明反序只需要一个更便宜的竞争者。[下游交叉核验](LibraryUsage.md#objective-transfer)还证明 B 的物理控制 $1/2$ 达到了同一原问题的全局最小值。
+
+**再放开松弛。** 保持 A 的物理指令与轨迹，取 $\delta(t)=(1-t)/5$。它在起点仍为 $1/5$，[全段可行](../Tests/ObjectiveTransfer.lean#L77)，[精确积分](../Tests/ObjectiveTransfer.lean#L90)为 $13/75<1/5$。故 A 作为一对常值决策也[不满足允许时变松弛的 `IsOptimalOn`](../Tests/ObjectiveTransfer.lean#L101)。这一步没有证明所有使用控制 $2/5$ 的松弛方案都次优。
+
+**边界。** 同一冻结约束和相同正时长的[积分等价](TheoremIndex.md#evt-058)仍然成立。这里排除的是无条件的跨目标最优性迁移，未否定 CBF 安全保证。另见[等罚项差正例](../Tests/ObjectiveTransfer.lean#L65)和[覆盖全体原始竞争者的下游正例](LibraryUsage.md#objective-transfer)。
+
+<a id="drift-160"></a>
+
+## 反例 160 · 同一最优指令下，重复加入历史速差会破坏严格重启
+
+[Lean 汇总证明](../Tests/Counterexamples/DriftReplay.lean#L130) · [三种更新规则](Chapter7Coverage.md#drift-history) · [两种修正](../Tests/DriftCorrection.lean#L87) · [P2-04 验收](Chapter7Remediation.md#p2-04)
+
+**待检验的推论。** 式 (7.19) 让模型状态在事件时刻与真实状态一致。若按式 (7.20) 把包含本次在内的全部历史速差加到上次漂移上，即使物理指令和增益保持不变，是否每次都能从速差盒内部重新启动？
+
+**系统。** 在实二维欧氏空间取[真实系统与模型](../Tests/DriftPlant.lean#L31)
+
+$$
+\dot x=(x_2+u,u),\qquad \dot y=(a+u,u),\qquad
+x(0)=y(0)=(0,0),\quad a_0=0,\quad 1\le u\le2 .
+$$
+
+安全函数 $b(x)=x_2$，增益取恒等函数，CLF 目标为原点，衰减系数和松弛罚权都为 $1$。两个坐标的状态误差、速差与模型位移半径依次为 $10,1,10$。[坐标](../Tests/DriftPlant.lean#L140)和[安全输出](../Tests/DriftPlant.lean#L169)的相对阶均匹配。鲁棒硬行为 $u-1\ge0$，所有相关冻结点的[唯一最优物理指令](../Tests/DriftOptimum.lean#L116)都是 $1$。
+
+真实轨迹为 $x(t)=(t^2/2+t,t)$。若本段在 $s$ 同步并固定漂移 $a$，则模型为 $y(t)=x(s)+(t-s)(a+1,1)$。在段末读取旧段的第一分量速差 $d=t-a$，第二分量始终为零。用[误差的段内导数](../Tests/Counterexamples/DriftReplay.lean#L76)核对每个读数，避免对重置跳点求跨段导数。
+
+**更新记录。** 初始时刻记为索引零，明确置 $d_0=0$。正索引按更新次数编号。下表只列第一分量，三个读数均来自实际旧段。
+
+| 更新时刻 | 旧漂移 | 本次速差 | 加入的完整历史和 | 新漂移 | 新速差 | 重启检查 |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| $1$ | $0$ | $1$ | $1$ | $1$ | $0$ | 严格在盒内 |
+| $2$ | $1$ | $1$ | $2$ | $3$ | $-1$ | 首次失去严格裕量，仍在闭盒内 |
+| $4$ | $3$ | $1$ | $3$ | $6$ | $-2$ | 仅在下述继续搜索的解释下，首次越出闭盒 |
+
+[实际样本](../Tests/Counterexamples/DriftReplay.lean#L44)、[每次补偿量](../Tests/Counterexamples/DriftReplay.lean#L48)、[漂移递推](../Tests/Counterexamples/DriftReplay.lean#L56)和[共同解、首次触界与重置](../Tests/Counterexamples/DriftReplay.lean#L83)使用同一时钟。三段内每个坐标的[状态误差绝对值至多 $1/2$，模型位移绝对值至多 $8$](../Tests/DriftClock.lean#L121)，这两个通道都未提前触发。
+
+**首次失效在 $t=2$。** [第二次重置](../Tests/Counterexamples/DriftReplay.lean#L123)后已不能调用要求严格内点的保持段定理。若仍按式 (7.18) 只搜索严格晚于段首的下一次等号，速差 $t-3$ 在 $2<t<4$ 时[回到内点](../Tests/DriftClock.lean#L82)，到 $t=4$ 首次再取等。[第三段的闭界](../Tests/DriftClock.lean#L111)由显式表达式另证。第三次重置后的速差为 $-2$，[连闭界也不满足](../Tests/DriftClock.lean#L95)。
+
+真实输出始终为 [$x_2(t)=t\ge0$](../Tests/DriftPlant.lean#L74)。反例排除了上述累计规则自动保证重启的推论，没有给出物理安全性失效的轨迹。改用[单次增量或固定基准重构](Chapter7Coverage.md#drift-history)后重新生成时钟。另见[异号样本与切换指令](LibraryUsage.md#drift-history)。
 
 ## 更新规则
 
