@@ -1,15 +1,15 @@
 module
 
-import ILeanSafeAutonomyCBF.Dynamics.ModelMatching
+import ILeanSafeAutonomyCBF.EventDriven.ModelCLF
 import ILeanSafeAutonomyCBF.OptimalControl.CBF
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import Mathlib.Analysis.Calculus.Deriv.Comp
-import Mathlib.Analysis.InnerProductSpace.LinearMap
 
 /-! # Objective and model-side relaxed CLF in (7.7) and (7.8)
 
 Only the cost and the model's CLF row come from Chapter 2 here. The plant is
 allowed to be non-affine and its barrier constraint is a separate requirement.
+
+Keep the original test statements as clients of the public model-side
+chain rule, with an arbitrary norm on the physical input space.
 -/
 
 open Set MeasureTheory SafeAutonomyCBF SafeAutonomyCBF.ModelMatching
@@ -46,11 +46,8 @@ theorem candidate (D : P.CBFData) (h : D.form = innerSL ℝ) :
   rfl
 
 /-- The squared norm remains differentiable at the target itself. -/
-theorem smooth (K : E) : ContDiff ℝ 1 (V K) := by
-  have he : ContDiff ℝ 1 (fun z : E ↦ z - K) := contDiff_id.sub contDiff_const
-  rw [show V K = fun z ↦ innerSL ℝ (z - K) (z - K) from
-    funext fun z ↦ (real_inner_self_eq_norm_sq (z - K)).symm]
-  exact ((innerSL ℝ (E := E)).contDiff.comp he).clm_apply he
+theorem smooth (K : E) : ContDiff ℝ 1 (V K) :=
+  EventDriven.trackingSq_contDiff K
 
 /-- The derivative in (7.8) is taken along the model trajectory on the
 current segment. This equivalence imposes no condition on the plant's CLF. -/
@@ -59,11 +56,8 @@ theorem relaxed_iff {F : E → U → E} {A : ControlAffineSystem E U}
     (run : IsJointRunOn F A u x y T) (hT : UniqueDiffOn ℝ T) (ht : t ∈ T)
     (K : E) (ε : ℝ) (δ : ℝ → ℝ) :
     A.clfValue (V K) ε (y t) (u t) ≤ δ t ↔
-      derivWithin (V K ∘ y) T t + ε * V K (y t) ≤ δ t := by
-  have hd := ((smooth K).differentiable one_ne_zero (y t)).hasFDerivAt
-  rw [(hd.comp_hasDerivWithinAt t (run.model t ht)).derivWithin (hT t ht),
-    closedLoop, map_add]
-  rfl
+      derivWithin (V K ∘ y) T t + ε * V K (y t) ≤ δ t :=
+  run.relaxed_iff_inner ht (hT t ht) K ε (δ t)
 
 end
 

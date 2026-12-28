@@ -147,6 +147,10 @@ python -B scripts/test_evidence.py -v
 | PACBF 证书在哪个集合上逐点检验？ | 写明主链与辅助链的状态域、固定或可改选的增益和末权量词。从受限域扩展到主链交集时，须补证差集上的上确界条件。沿解安全须独立给出实际执行证据，不能先假设轨迹始终在安全集内。见[反例 129](Assumptions.md#pacbf-129)及[二阶调用](LibraryUsage.md#pacbf-safe-domain)。 |
 | 严格正性与参数选择的量词是否一致？ | 说明哪些初值严格、哪些非负，固定控制与辅助历史，区分逐点、闭段与全时选权。用[反例 119–121](Assumptions.md#pacbf-119)核查罚权上界和高阶初值。宣称能实现动态罚权时须给出同一轨迹的导数及执行证据，见[例 6.2](Chapter6Coverage.md#sacc62)。 |
 | 坐标表能否推出安全函数同阶？ | 分列真实坐标表、模型坐标表和指定输出。核查两侧状态域与低阶输入抵消，注明比较输入是环境空间还是允许集合。见[第 7.1 节](Chapter7Coverage.md#matching)与[反例 145](Assumptions.md#coordinate-145)。 |
+| 模型可行能否迁移到真实系统？ | 列出双方允许输入集、评价点和输出。区分存在另一指令、同一指令通过以及沿实际解的结论。仅由上确界非负推断可行时，应核对上确界为零时的取到性。核对[反例 157](Assumptions.md#restricted-cubic-157)、[受限输入判据](Chapter7Coverage.md#boundary-transfer)及[保守模型](LibraryUsage.md#boundary-transfer)。
+| 模型的 CLF 代数行能否解释为沿解不等式？ | 写明输出的可微点、实际模型解、同一指令与时间集。核对[逐点可微或内积条件](Chapter7Coverage.md#model-clf)，闭段两端使用单侧导数。用[反例 158](Assumptions.md#max-norm-158)区分不可微点处的零算子与右导数。另验物理输入代价的二次性和约束的仿射表示。
+| 事件优化的最优性在哪个集合上成立？ | 分开核查冻结点、全段常松弛、全段时变松弛与原始 OCP。明确时长、运行代价、终端项、松弛罚项和可积性。用[反例 159](Assumptions.md#objective-159)检查排序，向原问题迁移时按[下界判据](TheoremIndex.md#evt-275)或[罚项差判据](TheoremIndex.md#evt-274)覆盖每个原始竞争者。 |
+| 漂移更新是否重复使用了历史速差？ | 核对基准、零号样本、旧段测量和新指令。用[三种规则](Chapter7Coverage.md#drift-history)区分同一样本列的恒等式与实际闭环重放。要求分别核验严格重启、闭盒及首次正延迟触界，修正后重新计算时钟。见[反例 160](Assumptions.md#drift-160)。 |
 | 极值比较是否提前使用了待证安全性？ | 核对[搜索域](Chapter7Coverage.md#extrema721)中哪些约束由监测提供。若含重构状态安全，说明如何在未假设全段安全时启动比较。参照[零点论证](Chapter7Coverage.md#boundary721)和[反例 147](Assumptions.md#robust-trigger-147)。 |
 | 高阶导数中的消项和换列是否有效？ | 写明混合评价点、最高阶误差系数与低层递推，逐项核对真实链。参照[反例 148](Assumptions.md#mixed-evaluation-148)和[冻结形式的条件](TheoremIndex.md#evt-081)。所有低层初值、各阶误差界与端点的单侧导数要在同一保持段上核实。 |
 | 何时可以把鲁棒约束送入求解器？ | 区分精确极值、全域有效界和样本估计。检查未知符号的[双端约束](Chapter7Coverage.md#sign721)、[提升前后目标与可行域](Chapter7Coverage.md#program721)、保持时长和已验证输入的实际执行。 |

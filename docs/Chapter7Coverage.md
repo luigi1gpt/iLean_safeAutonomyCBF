@@ -1,20 +1,21 @@
 # 第 7 章逐式核查 · 未知动力学与事件触发控制
 
-[路线 11](BookMap.md#step-11) · [P1-04 ACC 闭裕量](#gap-margin) · [反例 156](Assumptions.md#force-jump-156) · [P1-03 全时执行](#full-execution) · [反例 154](Assumptions.md#optimal-zeno-154) · [反例 155](Assumptions.md#fixed-escape-155) · [P1-02 高阶一致性](#high-uniform) · [反例 153](Assumptions.md#moving-search-153) · [整改台账](Chapter7Remediation.md) · [P1-01 严格重启](#restart-program) · [反例 152](Assumptions.md#restart-conflict-152) · [第 7.3 节](#acc73) · [反例 151](Assumptions.md#acc-sampling-151) · [重置](#reset73) · [鲁棒优化](#program73) · [采样安全](#hold73) · [图 7.2](#figure73) · [复验](#verify73) · [第 7.2.3 节](#multi-agent) · [反例 150](Assumptions.md#sign-150) · [共同输入](#joint723) · [安全推广](#safety723) · [本批复验](#verify723) · [多段安全](#multi-hold) · [反例 149](Assumptions.md#event-zeno-149) · [单智能体多段复验](#verify-multi) · [第 7.2.2 节](#high-hold) · [反例 148](Assumptions.md#mixed-evaluation-148) · [定理 7.2](#safety722) · [高阶单段复验](#verify722) · [一阶单段安全](#safety721) · [反例 147](Assumptions.md#robust-trigger-147) · [备注 7.1](#row721) · [事件优化](#program721) · [一阶复验](#verify-robust721) · [第 7.2.1 节](#event721) · [反例 146](Assumptions.md#vector-trigger-146) · [重置](#reset721) · [基础复验](#verify721) · [相对阶接口](Architecture.md#model-matching) · [反例 145](Assumptions.md#coordinate-145) · [独立下游](LibraryUsage.md#model-matching) · [复验方法](#verification) · [维护规则](#update)
+[路线 11](BookMap.md#step-11) · [P2-04 漂移更新](#drift-history) · [反例 160](Assumptions.md#drift-160) · [P2-03 目标排序](#objective-transfer) · [反例 159](Assumptions.md#objective-159) · [P2-02 模型 CLF](#model-clf) · [反例 158](Assumptions.md#max-norm-158) · [P2-01 边界可行性](#boundary-transfer) · [反例 157](Assumptions.md#restricted-cubic-157) · [P1-04 ACC 闭裕量](#gap-margin) · [反例 156](Assumptions.md#force-jump-156) · [P1-03 全时执行](#full-execution) · [反例 154](Assumptions.md#optimal-zeno-154) · [反例 155](Assumptions.md#fixed-escape-155) · [P1-02 高阶一致性](#high-uniform) · [反例 153](Assumptions.md#moving-search-153) · [整改台账](Chapter7Remediation.md) · [P1-01 严格重启](#restart-program) · [反例 152](Assumptions.md#restart-conflict-152) · [第 7.3 节](#acc73) · [反例 151](Assumptions.md#acc-sampling-151) · [重置](#reset73) · [鲁棒优化](#program73) · [采样安全](#hold73) · [图 7.2](#figure73) · [复验](#verify73) · [第 7.2.3 节](#multi-agent) · [反例 150](Assumptions.md#sign-150) · [共同输入](#joint723) · [安全推广](#safety723) · [本批复验](#verify723) · [多段安全](#multi-hold) · [反例 149](Assumptions.md#event-zeno-149) · [单智能体多段复验](#verify-multi) · [第 7.2.2 节](#high-hold) · [反例 148](Assumptions.md#mixed-evaluation-148) · [定理 7.2](#safety722) · [高阶单段复验](#verify722) · [一阶单段安全](#safety721) · [反例 147](Assumptions.md#robust-trigger-147) · [备注 7.1](#row721) · [事件优化](#program721) · [一阶复验](#verify-robust721) · [第 7.2.1 节](#event721) · [反例 146](Assumptions.md#vector-trigger-146) · [重置](#reset721) · [基础复验](#verify721) · [相对阶接口](Architecture.md#model-matching) · [反例 145](Assumptions.md#coordinate-145) · [独立下游](LibraryUsage.md#model-matching) · [复验方法](#verification) · [维护规则](#update)
 
-**当前范围**　以 [v0.6.0](Release.md#v0-6-0) 为稳定基线。第 7 章已完成 7 / 7 项，累计 264 条主库结论。审查整改从 [`5dd4287`](Chapter7Remediation.md#checkpoint) 开始，P1-01 新增 [10 条结论](TheoremIndex.md#restart-program)，P1-02 新增 [16 条结论](TheoremIndex.md#high-uniform)，P1-03 新增 [18 条结论](TheoremIndex.md#full-execution)，P1-04 新增 [17 条结论](TheoremIndex.md#gap-margin)。
+**当前范围**　以 [v0.6.0](Release.md#v0-6-0) 为稳定基线。第 7 章已完成 7 / 7 项，累计 311 条主库结论。[P2-04](Chapter7Remediation.md#p2-04) 新增 [13 条漂移更新结论](TheoremIndex.md#drift-history)。[P2-03](Chapter7Remediation.md#p2-03) 新增 [11 条目标排序与最优性结论](TheoremIndex.md#objective-transfer)。[P2-02](Chapter7Remediation.md#p2-02) 新增 [12 条模型 CLF 与代价结论](TheoremIndex.md#model-clf)。[P2-01](Chapter7Remediation.md#p2-01) 以 `ae8081a` 为基线，新增 [11 条受限输入判据](TheoremIndex.md#boundary-transfer)。审查整改从 [`5dd4287`](Chapter7Remediation.md#checkpoint) 开始，P1-01 新增 [10 条结论](TheoremIndex.md#restart-program)，P1-02 新增 [16 条结论](TheoremIndex.md#high-uniform)，P1-03 新增 [18 条结论](TheoremIndex.md#full-execution)，P1-04 新增 [17 条结论](TheoremIndex.md#gap-margin)。
 
 **第 7.3 节批次**　从 [`c052d84`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/c052d84363842d36c8ec7bd4ad23f9545c2e9dcf) 开始，新增 [24 条](TheoremIndex.md#unknown-acc)，涵盖车距的两阶导数、式 (7.37) 的校正残差、鲁棒力界与采样安全。
 
 ## 第 7.1 节 · 真实系统与仿射模型
 
-书页 95–96，PDF 第 111–112 页。该批基于 [`3ba2c29`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/3ba2c2923894f302b22d65ed81d0e0575258a650)，收录 11 条主库结论。
+书页 95–96，PDF 第 111–112 页。该批基于 [`3ba2c29`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/3ba2c2923894f302b22d65ed81d0e0575258a650)，首批收录 11 条主库结论。加上本次[受限输入补充](#boundary-transfer)，第 7.1 节共 22 条。
 
 | 原书对象 | 本次处理 | 证明边界 |
 | --- | --- | --- |
 | 假设 7.1 及脚注 | [真实系统的坐标相对阶表](#coordinates) | 表是外部给定的数据。验证它对真实动力学成立，不从传感器数据识别阶数。 |
 | OCP-U | [核查目标和约束](#ocpu) | 本节仅明确数学任务，未构造最优控制器。 |
 | 式 (7.1) 与第 1 步 | [仿射模型及共同输入](#joint) · [安全函数匹配](#matching) | 仿射性只施加于模型。坐标表相同不足以保证安全输出同阶。 |
+| 式 (7.1) 及物理输入界 | [受限输入与边界速率](#boundary-transfer) | 同阶、可行输入存在及原指令可执行须分别检验。 |
 | 第 2–4 步 | [一阶误差展开、触发与重置](#event721)已推进 | [单段安全](#safety721)和[冻结问题的最优性](#program721)已分别核对。 |
 
 <a id="coordinates"></a>
@@ -79,6 +80,54 @@ $$
 
 **独立下游**　取 $\dot p=v,\ \dot v=a u$，允许输入 $0\le u\le1$。真实侧 $a=1$，模型侧 $a=-2$。初态均为零并取 $u=1$，两条路径分别为 $(t^2/2,t)$ 和 $(-t^2,-2t)$。[共同执行](../integration/Downstream/IntegralDemo/ModelMatching.lean#L120)及[导数结论](../integration/Downstream/IntegralDemo/ModelMatching.lean#L125)覆盖 $t\ge0$。位置均为二阶，实际加速度却分别为 $1$ 和 $-2$。因此同阶不能用作误差界或轨迹相等的证明。
 
+<a id="boundary-transfer"></a>
+
+## P2-01 · 模型的边界可行性怎样迁移到真实系统
+
+[只读审查](第7章_未知动力学与事件触发控制理论库只读审查报告_67cc49b.pdf)第 10 页要求核对输入界。[MDL-009](TheoremIndex.md#mdl-009) 与 [MDL-010](TheoremIndex.md#mdl-010) 处理结构上的相对阶。书页 95 的假设 7.1 给定真实系统的各坐标阶数。书页 96 第 1 步另要求模型匹配安全约束的相对阶，该页末段又明确将每次求解得到的同一指令施加于两侧。把环境输入空间换成允许集合后，能达到的速度可能改变。[反例 157](Assumptions.md#restricted-cubic-157)在同一个闭区间上给出符号相反的两个最大速率。
+
+### 先固定输入集和评价点
+
+记真实场为 $F$，模型场为 $G$，两侧允许集分别为 $T,S$。对任一场及其指定状态，定义[受限速度像](../ILeanSafeAutonomyCBF/Dynamics/BoundaryTransfer.lean#L28)、[输出速率像](../ILeanSafeAutonomyCBF/Dynamics/BoundaryTransfer.lean#L31)和[边界输入集](../ILeanSafeAutonomyCBF/Dynamics/BoundaryTransfer.lean#L35)。
+
+$$
+V_F(x,T)=\{F(x,u):u\in T\},\qquad
+R_F(x,T)=\{Db(x)[v]:v\in V_F(x,T)\},
+$$
+
+$$
+K_F(x,T)=\{u\in T:Db(x)[F(x,u)]\ge0\}.
+$$
+
+这些集合按 `fderiv` 的代数值定义。用于安全集 $b\ge0$ 的一阶边界检验时，需在相应点确认 $b=0$ 及可微性。对仿射模型，$b(z)=0$ 且 $\alpha(0)=0$ 时，$K_G$ [恰为第 2 章的 `safeInputs`](../Tests/BoundaryTransfer.lean#L126)。在内部点，完整 CBF 行还含增益项。高阶约束仍要验证对应的递推层。
+
+### 允许为真实系统重选输入
+
+目标为 $K_G(y,S)\ne\varnothing\Rightarrow K_F(x,T)\ne\varnothing$。两侧输入的类型都可以不同。
+
+| 判据 | 证明与适用范围 |
+| --- | --- |
+| [MDL-012](TheoremIndex.md#mdl-012) · [MDL-014](TheoremIndex.md#mdl-014) | 同一点 $z$ 上，若 $V_G(z,S)\subseteq V_F(z,T)$，对两侧使用相同的 $Db(z)$，速率像也包含。模型的非负速率在真实侧可达。 |
+| [MDL-013](TheoremIndex.md#mdl-013) | 可在不同状态比较。对每个 $r\in R_G(y,S)$，只需存在 $d\in R_F(x,T)$ 满足 $r\le d$。对模型可行输入的速率使用一次该条件即可。 |
+| [MDL-015](TheoremIndex.md#mdl-015) | $T$ 非空且 $R_F$ 有上界时，$K_F$ 非空当且仅当 $\sup R_F>0$ 或 $0\in R_F$。若所有速率均为负，则 0 是上界。若已有非负速率，它要么严格为正，要么正好见证零速率。 |
+| [MDL-016](TheoremIndex.md#mdl-016) · [MDL-017](TheoremIndex.md#mdl-017) | 已有最大元 $m$ 时只需检验 $m\ge0$。非空紧输入集上，若 $F(x,\cdot)$ 连续，则速率像为非空紧集，最大元存在。 |
+| [MDL-018](TheoremIndex.md#mdl-018) | 上一行的真实侧紧性与连续性成立、模型速率有上界，且 $\sup R_G\le\sup R_F$ 时，模型可行性迁移到真实侧。只用到模型的一条可行指令，不要求模型取到上确界。 |
+
+[紧集测试](../Tests/BoundaryTransfer.lean#L84)中，模型能达到负速度，真实速度集只有 $[0,1/2]$。虽然速度像不包含，最大速率比较 $1/4<1/2$ 仍有效。另一方面，若模型和真实速率集合分别为 $[-1,0]$ 与 $[-1,0)$，两者上确界都等于 0，只有模型通过。[缺失端点测试](../Tests/BoundaryTransfer.lean#L63)检验了这个等号情形。
+
+### 式 (7.1) 要求同一物理指令
+
+[反向输入测试](../Tests/BoundaryTransfer.lean#L40)取 $G=u-1/4$、$F=-u-1/4$ 和共同区间 $[-1/2,1/2]$。用 $u\mapsto -u$ 可复现相同速度，但是通过两侧检验的输入分别位于 $[1/4,1/2]$ 和 $[-1/2,-1/4]$。两个集合都非空，交集为空。
+
+| 判据 | 如何使用 |
+| --- | --- |
+| [MDL-019](TheoremIndex.md#mdl-019) | 沿用任一模型通过的指令，当且仅当每条这样的指令在真实侧允许且给出非负速率，即 $K_G(y,S)\subseteq K_F(x,T)$。求解时还须确认模型能选出指令。 |
+| [MDL-020](TheoremIndex.md#mdl-020) | 若 $S\subseteq T$，只在 $u\in K_G(y,S)$ 上比较 $Db(y)[G(y,u)]\le Db(x)[F(x,u)]$ 即可推出上述包含。[保守模型正例](LibraryUsage.md#boundary-transfer)验证了真包含。 |
+| [MDL-021](TheoremIndex.md#mdl-021) | 在同一点 $z$，对选定的 $u\in T$，若 $\lVert G(z,u)-F(z,u)\rVert\le\varepsilon$，且模型速率至少为 $\lVert Db(z)\rVert\varepsilon$，则算子范数估计保证真实速率非负。[误差取等测试](../Tests/BoundaryTransfer.lean#L109)中预留 $1/8$ 恰好足够。 |
+| [MDL-022](TheoremIndex.md#mdl-022) | 两条实际解满足 `IsJointRunOn`，当前时刻在时间集内且集合内导数唯一，输出在两个状态可微。把模型沿解导数非负与输入集包含结合，使用链式法则两次得到同一时刻真实沿解导数非负。 |
+
+这些命题按项目推论入库。反例针对只靠同阶就推断可行性的额外推断，原书后续步骤还使用误差状态及事件条件。单点导数非负本身不推出轨迹始终安全，也不证明 OCP-U 的可行性。[下游常指令正例](../integration/Downstream/IntegralDemo/BoundaryTransfer.lean#L99)另外构造了整条解。
+
 <a id="ocpu"></a>
 
 ## OCP-U 的核查范围
@@ -89,12 +138,12 @@ $$
 
 ## 如何单独复验第 7.1 节
 
-在开发工作区的根目录依次运行以下命令。第一条构建反例及参数族的充要条件，第二条检查非仿射正例和沿解导数，第三条在独立 Lake 项目中只通过主库总入口调用本节结果。
+在开发工作区的根目录依次运行以下命令。前两条复验同阶与受限输入的正反例，第三条在独立 Lake 项目中通过主库总入口调用本节结果。
 
 ```powershell
-lake --no-cache build Tests.Counterexamples.CoordinateDegree
-lake --no-cache build Tests.UnknownPlant
-lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.ModelMatching
+lake --no-cache build Tests.Counterexamples.CoordinateDegree Tests.UnknownPlant
+lake --no-cache build Tests.Counterexamples.RestrictedCubic Tests.BoundaryTransfer
+lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.ModelMatching IntegralDemo.BoundaryTransfer
 ```
 
 第 7.1 节开发时还在空白 Lake 项目中仅复制[下游算例](../integration/Downstream/IntegralDemo/ModelMatching.lean)，以本地路径引用开发工作区，重新生成依赖清单并完成构建与内核重放。正式标签 `v0.6.0` 不含第 7.1 节接口。复核历史结果和全部反例时，按[全库验证步骤](../README.md#本地验证)运行。
@@ -108,7 +157,7 @@ lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.Mo
 | 原书位置 | 已核查内容 | 本次边界 |
 | --- | --- | --- |
 | (7.2)–(7.6) | [状态重建、段内导数和 CBF 展开](#error721) | 需要已给定的共同解和实际速差。 |
-| (7.7)–(7.8) | [与第 2 章目标、松弛 CLF 行的对应](#objective721) | 核对积分及模型侧约束，未求解 QP。 |
+| (7.7)–(7.8) | [与第 2 章目标、松弛 CLF 行的对应](#objective721) | 核对积分及模型侧约束，补充[两种沿解判据](#model-clf)。 |
 | (7.9)–(7.11) | [误差界与状态盒](#hold721) | 位移界与驻域条件分别检查。 |
 | (7.12)–(7.17)、备注 7.1、定理 7.1 | [极值](#extrema721)、[符号选择](#sign721)、[保守性](#row721)、[事件优化](#program721)与[区间安全](#safety721) | [补齐边界论证](#boundary721)，保留给定共同解和分量触界条件。 |
 | (7.18) | [两种等号语义](#trigger721)与[反例 146](Assumptions.md#vector-trigger-146) | 监测连续时间的精确首次触界。 |
@@ -140,7 +189,60 @@ $$
 
 ### (7.7)–(7.8) · 目标与模型侧约束
 
-当原运行代价为控制范数的平方，[积分及可积性](../Tests/EventObjective.lean#L27)均与第 2 章已有接口一致。书中要求 $p>0$，这使[非零松弛严格增加瞬时代价](../Tests/EventObjective.lean#L35)。在实内积空间取恒等二次型，得到[目标函数](../Tests/EventObjective.lean#L42) $V(y)=\|y-K\|^2$，它在目标点也[连续可微](../Tests/EventObjective.lean#L49)。式 (7.8) 的 Lie 导数行在给定共同解且时间集具有唯一导数时等价于[模型轨迹的松弛微分不等式](../Tests/EventObjective.lean#L57)。此处不把模型的 CLF 性质转移到真实系统。
+当原运行代价为控制范数的平方，[积分及可积性](../Tests/EventObjective.lean#L27)均与第 2 章已有接口一致。书中要求 $p>0$，这使[非零松弛严格增加瞬时代价](../Tests/EventObjective.lean#L35)。在实内积空间取恒等二次型，得到[目标函数](../Tests/EventObjective.lean#L42) $V(y)=\|y-K\|^2$，它在目标点也[连续可微](../Tests/EventObjective.lean#L49)。式 (7.8) 的 Lie 导数行在给定共同解且时间集具有唯一导数时等价于[模型轨迹的松弛微分不等式](../Tests/EventObjective.lean#L54)。此处不把模型的 CLF 性质转移到真实系统。
+
+<a id="model-clf"></a>
+
+### P2-02 · 式 (7.8) 的模型导数和事件代价
+
+原书第 98 页（PDF 第 114 页）的 CLF 约束使用仿射模型的状态 $y=\bar x$、固定目标 $K$ 和 $V(z)=\lVert z-K\rVert^2$。模型输入取实际指令 $v(t)$。对给定时间集 $I$，要比较的两个量为
+
+$$
+\begin{aligned}
+A(t)&=L_{f_a}V(y(t))+L_{g_a}V(y(t))v(t)+\epsilon V(y(t)),\\
+D(t)&=(V\circ y)'_I(t)+\epsilon V(y(t)).
+\end{aligned}
+$$
+
+[`Program.point`](../ILeanSafeAutonomyCBF/EventDriven/Program.lean#L59) 在事件起点使用 $A(0)$。[`FeasibleOn`](../ILeanSafeAutonomyCBF/EventDriven/Program.lean#L134) 在同一条模型解上逐点使用 $A(t)$，并保持同一指令和鲁棒硬约束。[EVT-053](TheoremIndex.md#evt-053) 与 [EVT-059](TheoremIndex.md#evt-059) 的代数结论保留原假设。要用 $D(t)$ 替换 $A(t)$，还需说明沿解求导的依据。
+
+**失效点。** [`clfValue`](../ILeanSafeAutonomyCBF/CLF/Basic.lean#L24) 经 [Lie 导数](../ILeanSafeAutonomyCBF/Dynamics/LieDerivative.lean#L18)使用 `fderiv`。当 $V$ 在某状态不可微时，Mathlib 的 `fderiv_zero_of_not_differentiableAt` 给出零算子。此时轨迹的单侧导数仍可能非零。[反例 158](Assumptions.md#max-norm-158)中 $A(0)=1$，$D(0)=3$。这是一般赋范空间接口的适用边界，欧氏平方范数满足下述方案 A。
+
+**方案 B · 显式验证逐点可微。** 设实际模型路径满足 $y'=f_a(y)+g_a(y)v$。在 $t\in I$ 处，只需 $V$ 在 $y(t)$ 处 Fréchet 可微即可应用链式法则。再由微分的线性性得到
+
+$$
+(V\circ y)'_I(t)=DV(y(t))[f_a(y(t))+g_a(y(t))v(t)]
+=L_{f_a}V(y(t))+L_{g_a}V(y(t))v(t).
+$$
+
+| 结论 | 使用范围 |
+| --- | --- |
+| [EVT-255](TheoremIndex.md#evt-255) | 对给定共同解和候选函数 $V$ 证明 `HasDerivWithinAt`。此步不需要预先假定 CLF 下降。 |
+| [EVT-256](TheoremIndex.md#evt-256) · [EVT-257](TheoremIndex.md#evt-257) | 加上该时刻的 `UniqueDiffWithinAt`，得到 $A(t)=D(t)$，从而对每个松弛值有 $A(t)\le d\iff D(t)\le d$。 |
+| [EVT-259](TheoremIndex.md#evt-259) | 对正时长、常指令、模型起点与事件状态相符的共同解，在起点核对可微性，得到事件决策可行当且仅当鲁棒行非负且 $D(0)\le d$。共同解已经保证输入合法。 |
+| [EVT-260](TheoremIndex.md#evt-260) | 固定上述共同解且两侧初值相符，在模型经过的每个状态核对可微性。保持段可行当且仅当鲁棒行非负且每个 $t\in[0,T]$ 均有 $D(t)\le\delta(t)$。左端取右导数，右端取左导数。 |
+
+[一般赋范空间正例](../Tests/ModelCLF.lean#L48)仍用乘积最大范数，令 $y(t)=(2+t,1)$、$K=0$、$\epsilon=1$。在 $[0,1]$ 上，第一坐标绝对值严格较大，所以 $V$ 在每个访问点附近都等于第一坐标平方。[局部可微证明](../Tests/ModelCLF.lean#L71)足以推出[起点门槛 8](../Tests/ModelCLF.lean#L96)及[全段精确判据](../Tests/ModelCLF.lean#L103)
+
+$$
+\delta(t)\ \ge\ 2(2+t)+(2+t)^2,\qquad 0\le t\le1.
+$$
+
+取等时两端松弛分别为 8 和 15。无须证明 $V$ 在整个状态空间可微。
+
+**方案 A · 实内积状态空间。** [`trackingSq`](../ILeanSafeAutonomyCBF/EventDriven/ModelCLF.lean#L27) 可写成 $V(z)=\langle z-K,z-K\rangle$。连续双线性形式与仿射映射复合给出全局 $C^1$，目标点也包含在内。
+
+| 结论 | 使用范围 |
+| --- | --- |
+| [EVT-254](TheoremIndex.md#evt-254) · [EVT-258](TheoremIndex.md#evt-258) | 由内积结构自动提供可微性，得到式 (7.8) 的逐点等价性。[原测试](../Tests/EventObjective.lean#L54)现直接调用主库接口。 |
+| [EVT-261](TheoremIndex.md#evt-261) · [EVT-262](TheoremIndex.md#evt-262) | 保留共同解、时长及相应初值假设，分别得到事件决策判据和闭段判据。 |
+| [EVT-263](TheoremIndex.md#evt-263) | 把可行保持段的解、允许指令、正衰减率和松弛行交给第 2 章 [`RelaxedAlong`](../ILeanSafeAutonomyCBF/CLF/Relaxed.lean#L26)。给定子区间上的松弛上界即可调用函数值估计，见[下游验证](LibraryUsage.md#model-clf)。 |
+
+**输入代价另验。** 设物理输入空间为实内积空间，决策坐标为 $u$，则命令映射 $L(u)=\sum_i u_iq_i$ 是连续线性映射。把物理输入的内积拉回坐标空间，再加上 $p\delta^2$，由 [EVT-264](TheoremIndex.md#evt-264) 得到原代价的二次表示。提升后投影掉符号辅助变量，[EVT-265](TheoremIndex.md#evt-265) 仍给出二次目标。方向冗余时无需满秩，也不能据此断言严格凸性。称为标准 QP 还须验证约束的仿射表示。
+
+[交叉测试](../Tests/ModelCLF.lean#L118)在最大范数状态与标量输入下验证两种目标均为二次。若物理输入改用二维最大范数，[平方范数即使允许附加线性项和常数项也无二次表示](../Tests/ModelCLF.lean#L123)。该结果针对整个物理输入空间，若命令只落在一条直线上，仍可单独检验限制后的代价。
+
+两种修正均针对给定的模型解。实际系统的安全性、跟踪误差或后续解的存在性须另证。
 
 <a id="trigger721"></a>
 
@@ -200,6 +302,63 @@ $$
 
 [实解测试](../Tests/ModelReset.lean#L60)中 $F(x,u)=1+2u$，旧模型速度为 $u$。旧指令为零，旧速差为 1。在 $t=0$ 把模型状态从 $-2$ 同步到零并把漂移增至 1。若新指令为 2，则真实速度为 5，模型速度为 3，右侧速差为 2，超过 $3/2$。若[新指令改为 1](../Tests/ModelReset.lean#L73)，则满足该阈值。把阈值放宽到 3 时，可在求解前覆盖[全部允许输入](../Tests/ModelReset.lean#L82) $[0,2]$。两段的导数各在自己的闭段内计算。
 
+<a id="drift-history"></a>
+
+### P2-04 · 式 (7.20) 的历史速差应怎样计入漂移？
+
+[主库实现](../ILeanSafeAutonomyCBF/EventDriven/DriftHistory.lean) · [反例 160](Assumptions.md#drift-160) · [独立下游](LibraryUsage.md#drift-history) · [验收台账](Chapter7Remediation.md#p2-04)
+
+**更新时序。** 原书第 101–102 页（PDF 第 117–118 页）先测量，再按式 (7.19)–(7.20) 同步并调整模型，随后重新计算边界和求解 QP。下文以 $k$ 表示已经进行的更新次数，约定 $k=0$ 为初始状态。第 $k$ 个正索引样本 $d_k$ 取自事件前的旧模型与旧指令。令 $S_k=\sum_{i=0}^k d_i$。保留第零项为显式输入，在反例和下游中均取 $d_0=0$。
+
+**一、同一列样本上的三种规则。** 记基准漂移为 $b_0$。每行初始值都是 $b_0$。
+
+| 规则 | 第 $k$ 次更新后的值，$k\ge1$ | 应用到模型 |
+| --- | --- | --- |
+| [旧值加完整历史](../ILeanSafeAutonomyCBF/EventDriven/DriftHistory.lean#L31) | $A_k=A_{k-1}+S_k$ | [EVT-283](TheoremIndex.md#evt-283) 用完整前缀和构造重置。 |
+| [固定基准重构](../ILeanSafeAutonomyCBF/EventDriven/DriftHistory.lean#L36) | $B_k=b_0+\sum_{i=1}^k d_i$ | [EVT-284](TheoremIndex.md#evt-284) 用相邻重构值构造重置。 |
+| [单次增量](../ILeanSafeAutonomyCBF/EventDriven/DriftHistory.lean#L40) | $C_k=C_{k-1}+d_k$ | [EVT-285](TheoremIndex.md#evt-285) 用增量递推构造重置。 |
+
+由[重构的相邻差](TheoremIndex.md#evt-277)和[归纳等价性](TheoremIndex.md#evt-278)，对同一基准及相同样本有 $B_k=C_k$。当 $d_0=0$ 时，[EVT-279](TheoremIndex.md#evt-279) 还给出 $B_k=b_0+S_k$。三个重置接口均要核对旧模型在真实段末模型状态处的漂移与新模型在同步点处的漂移。若漂移依赖于状态，旧段末取值未必等于旧段起点的漂移值。
+
+[EVT-280](TheoremIndex.md#evt-280) 精确计算了重复加入历史项带来的差异
+
+$$
+A_k-C_k=\sum_{i=0}^{k-1} S_i.
+$$
+
+[EVT-281](TheoremIndex.md#evt-281) 表明在某一次更新相同只要求上式右边为零，正负项可以抵消。[EVT-282](TheoremIndex.md#evt-282) 表明若两种递推对所有索引都相同，则每个样本都为零，反向也成立。以上恒等式比较同一输入样本列，策略改变后必须从实际轨迹重新生成读数和事件时刻。
+
+**二、从重置到严格重启。** 记 $J$ 为 [EVT-018](TheoremIndex.md#evt-018) 中换指令与增益变化产生的失配。若 $d_k$ 为本次更新前真实速差，按完整历史累加后，第 $i$ 个坐标严格满足速差界的精确条件是
+
+$$
+\left|c_i\left(J-\sum_{j=0}^{k-1}d_j\right)\right|<\nu_i .
+$$
+
+[EVT-286](TheoremIndex.md#evt-286) 对实际选定的新指令给出上述全坐标充要判据。采用任一修正且满足漂移取值条件时，[EVT-287](TheoremIndex.md#evt-287) 给出新速差为 $J$。指令保持且两处增益对该指令的作用相同，[EVT-288](TheoremIndex.md#evt-288) 得到新速差为零；发生切换时，[EVT-289](TheoremIndex.md#evt-289) 要求失配严格小于各自阈值。结合状态同步、正状态误差半径及正模型位移半径，才得到[三组监测量严格重启](TheoremIndex.md#evt-025)。
+
+**三、用实际保持段检验。** [反例 160](Assumptions.md#drift-160) 取真实速度 $(x_2+u,u)$、模型速度 $(a+u,u)$，安全输出为 $x_2$。取 $u=1$ 时，记段首时间为 $s$，$\tau=t-s$。真实和模型状态在段首一致。最关键的三个第一分量为
+
+$$
+e_1(t)=\frac{\tau^2}{2}+(s-a)\tau,\qquad
+\dot e_1(t)=t-a,\qquad
+y_1(t)-y_1(s)=(a+1)\tau .
+$$
+
+第二分量状态误差与速差恒为零，位移为 $\tau$。[实际共同解](../Tests/DriftPlant.lean#L119)及[段内导数](../Tests/DriftPlant.lean#L134)给出读数依据。单次更新已有的代数样本没有要求读数来自真实事件，本次检验了[所有相关段的首次触界](../Tests/DriftClock.lean#L102)。
+
+- **冻结求解。** 在 $t,a\ge0$ 上，物理输入 $1\le u\le2$。在 $x(t)=(t^2/2+t,t)$ 同步，模型 CLF 左端为 $2((t^2/2+t)(a+u)+tu)+\lVert x(t)\rVert^2$。[松弛下界](../Tests/DriftOptimum.lean#L82)非负且随输入非减。输入平方严格递增，故取 $u=1$ 且取最小可行松弛，得到[唯一最优对](../Tests/DriftOptimum.lean#L103)。这只涉及每个事件点的冻结问题。
+- **鲁棒行。** $b=x_2$ 的漂移贡献为零，输入系数为 $1$，使用安全域上的比较下界 $0$ 与速差下界 $-1$，故硬行为 $u-1\ge0$。[下界](../Tests/DriftOptimum.lean#L142)始终有效。模型位移与状态误差半径均为 $10$，可共同把第二分量减到零的条件是 $t\le20$。因此在非负事件时间上，该组[极值精确当且仅当 $t\le20$](../Tests/DriftOptimum.lean#L152)。更晚的修正段使用有效的保守下界。
+- **累计方案。** 三次段末读数均为 $(1,0)$，漂移第一分量依次为 $0,1,3,6$。第二次更新在 $t=2$ 失去严格裕量。仅按严格晚于当前时刻的下一次等号继续搜索才会得到 $t=4$，随后新速差为 $-2$。安全输出始终为 $t$。
+- **修正方案。** 两种修正从自身的[段末样本](../Tests/DriftCorrection.lean#L27)递推。对每个事件索引 $k$，修正漂移第一分量为 $t_k$，同步后速差为零。[联合证明](../Tests/DriftCorrection.lean#L87)还给出最优物理指令、共同解、首个正延迟触界与新段严格内点。
+
+在修正后从 $s$ 出发的段中，$a=s$。速差第一分量在一秒后取等，位移第一分量在 $10/(s+1)$ 秒后取等。状态误差在此之前至多为 $1/2$。由[严格内点证明](../Tests/DriftClock.lean#L32)和[首次触界证明](../Tests/DriftClock.lean#L45)得到
+
+$$
+t_0=0,\qquad t_{k+1}=t_k+\min\left(1,\frac{10}{t_k+1}\right).
+$$
+
+因此[前十个间隔均为一秒](../Tests/DriftCorrection.lean#L106)。在 $s=9$ 开始的一段，[速差与位移同时触界](../Tests/DriftClock.lean#L64)。从 $s=10$ 开始，[第 11 次更新](../Tests/DriftCorrection.lean#L116)提前到 $10+10/11$，第一分量新样本为 $10/11$。这里未将有限前缀的单位间隔推广到全部后继事件。
+
 <a id="hold721"></a>
 
 ### (7.9)–(7.11) 与算法 1 · 从一次重置到下一次触界
@@ -224,9 +383,11 @@ $$
 从工作区根目录运行以下命令。第一条核查反例，第二条覆盖模型误差、目标、重置和触发边界，第三条仅从公共入口使用新增结果。完整验证另按[全库验证步骤](../README.md#本地验证)执行。
 
 ```powershell
-lake --no-cache build Tests.Counterexamples.VectorTrigger
-lake --no-cache build Tests.ModelError Tests.EventObjective Tests.ModelReset Tests.TriggerLimits
-lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.EventHold
+lake --no-cache build Tests.Counterexamples.VectorTrigger Tests.Counterexamples.MaxNormCLF
+lake --no-cache build Tests.ModelError Tests.EventObjective Tests.ModelCLF Tests.ModelReset Tests.TriggerLimits
+lake --no-cache build Tests.DriftPlant Tests.DriftOptimum Tests.DriftClock Tests.Counterexamples.DriftReplay Tests.DriftCorrection
+lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.DriftHistory
+lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.EventHold IntegralDemo.ModelCLF
 ```
 
 <a id="robust721"></a>
@@ -364,6 +525,55 @@ $$
 
 使用通常的有限维欧氏平方范数和仿射行时可按二次规划求解。一般赋范空间上的代价接口不自动提供二次性。使用者仍需确认方向能表示所需物理输入、模型 CLF 可微、极值证书适用于该段。事件处的 CLF 行无法单独保证整个保持段都合规。上述固定时域结论不推及事件时间随决策变化的多段动态最优控制。
 
+<a id="objective-transfer"></a>
+
+### P2-03 · 式 (7.17) 的最优解何时也使式 (2.17) 最小？
+
+[主库实现](../ILeanSafeAutonomyCBF/EventDriven/ObjectiveTransfer.lean) · [反例 159](Assumptions.md#objective-159) · [独立下游](LibraryUsage.md#objective-transfer) · [验收台账](Chapter7Remediation.md#p2-03)
+
+**先固定比较范围。** 原书第 14–15 页（PDF 第 31–32 页）的式 (2.17) 允许一般严格递增运行代价 $C$，将终端误差计入目标。式 (2.18)–(2.19) 给出状态和输入约束。式 (2.20) 改用松弛罚项和 CBF、CLF 行，原书已指出两问题一般不等价。第 98–99 页（PDF 第 114–115 页）式 (7.7) 和 (7.17) 均积分物理输入的平方范数及松弛罚项，后者换用鲁棒行 (7.16)。冻结代价是求解事件决策时使用的单点代价。
+
+| 比较对象 | 允许的竞争者 | 能推出的结论 |
+| --- | --- | --- |
+| [冻结点](../ILeanSafeAutonomyCBF/EventDriven/Program.lean#L59) | 同一组事件数据下满足冻结约束的决策 | 固定同一正时长且指令和松弛都为常值时，积分只乘以正因子 $T$，见 [EVT-058](TheoremIndex.md#evt-058)。 |
+| [全段可行](../ILeanSafeAutonomyCBF/EventDriven/Program.lean#L134)且松弛为常值 | 指令和松弛均恒定，模型 CLF 随状态更新 | [EVT-266](TheoremIndex.md#evt-266) 从闭段提取起点可行性。[EVT-267](TheoremIndex.md#evt-267) 表明冻结最优对若能全段执行，仍优于或等于每个全段可行常值对。 |
+| [单保持段最优](../ILeanSafeAutonomyCBF/EventDriven/Program.lean#L146) | 每个竞争者有各自的轨迹、常指令和时变松弛，要求可行且代价可积 | 前一行不够。反例 159 中[只改变松弛](../Tests/ObjectiveTransfer.lean#L101)便能把积分从 $1/5$ 降至 $13/75$。 |
+| [原始 OCP 最优](../ILeanSafeAutonomyCBF/OptimalControl/Problem.lean#L68) | 含时变输入的全部原始可行、运行代价可积的经典解 | 必须覆盖未必可由单保持段生成的竞争者，同时核查代价的变化。 |
+
+**一、罚项差控制排序。** 在同一原始时域 $[0,T]$ 上，记 $J$ 为原始代价，$I$ 为事件积分代价，$j$ 为冻结点代价。取 $C(r)=r^2$（$r\ge0$），记 $\lambda$ 为原始终端权重，$p$ 为松弛罚权。对同一物理输入 $u$ 和给定的原始轨迹 $x$ 定义[罚项差](../ILeanSafeAutonomyCBF/EventDriven/ObjectiveTransfer.lean#L56)
+
+$$
+\Delta(x,\delta)=\lambda\lVert x(T)-K\rVert^2-\int_0^T p\delta(t)^2\,dt.
+$$
+
+[EVT-269](TheoremIndex.md#evt-269) 从两侧运行项的可积性推出松弛罚项可积，得到 $J=I+\Delta$。当指令与松弛恒定时，[EVT-268](TheoremIndex.md#evt-268) 将积分罚项化为 $Tpd^2$，[EVT-270](TheoremIndex.md#evt-270) 得到 $J=Tj+\Delta$。这些是数值恒等式，是否来自可行轨迹要另行核查。
+
+对两个决策 A、B，[EVT-271](TheoremIndex.md#evt-271) 与 [EVT-272](TheoremIndex.md#evt-272) 给出精确分界
+
+$$
+\begin{aligned}
+J_A\le J_B&\iff\Delta_A-\Delta_B\le I_B-I_A,\\
+J_B<J_A&\iff I_B-I_A<\Delta_A-\Delta_B .
+\end{aligned}
+$$
+
+若 $I_A<I_B$，第二行就是反序条件。[反例 159 的直接计算](../Tests/ObjectiveTransfer.lean#L34)给出 $I_B-I_A=1/20$、$\Delta_A-\Delta_B=7/100$。两条路径使用完全准确的模型，[三项监测均未触发](../Tests/ObjectiveMonitor.lean#L58)，[分项取界](../Tests/ObjectiveMonitor.lean#L76)与[联合取界](../Tests/ObjectiveMonitor.lean#L101)也给出相同基项下界 $7$。因此这一差异可以单独由目标替换产生。
+
+反过来，[EVT-273](TheoremIndex.md#evt-273) 在两侧罚项差相等时保持排序。[对照正例](../Tests/ObjectiveTransfer.lean#L52)沿用相同系统，对于 $0\le u\le1/2$ 固定 $d=1-u$，整段可行且 $\Delta=0$。[排序等价](../Tests/ObjectiveTransfer.lean#L65)限于这样选取松弛的决策族，不能直接扩展到自由选择松弛的优化问题。
+
+**二、怎样证明原始最优性。** 有两条可复用的证明路线。
+
+1. [EVT-274](TheoremIndex.md#evt-274) 给出充要判据。先验证候选原始可行和代价可积，再给每一个原始可行、运行代价可积的竞争者指定一条使事件代价可积的松弛。逐个核查第一行的不等式即可。这里的松弛只辅助分解代价，无须满足 CLF 行。若要求每个竞争者先通过额外的事件约束，就可能缩小原可行域。
+2. [EVT-275](TheoremIndex.md#evt-275) 用一个统一下界处理冻结点。若 $z_*$ 是冻结最优对，固定 $a>0,c\in\mathbb R$，给每个原始竞争者 $(y,v)$ 构造一个冻结可行对 $w$，满足 $a\,j(w)+c\le J(y,v)$。再验证候选 $(x,u)$ 原始可行、可积且 $J(x,u)\le a\,j(z_*)+c$。于是
+
+$$
+J(x,u)\le a\,j(z_*)+c\le a\,j(w)+c\le J(y,v).
+$$
+
+竞争者可以随时间改变控制。[下游正例](LibraryUsage.md#objective-transfer)将其终点映射到冻结决策，并用能量界证明下界。该路线无需原始运行代价为平方，只要证明所需不等式。它也不自动保证最优指令可以执行整段，所以正例[单独验证闭段](../integration/Downstream/IntegralDemo/ObjectiveTransfer.lean#L112)。
+
+[EVT-276](TheoremIndex.md#evt-276) 对 `IsOptimalOn` 给出对应版本，比较对象换成可行且代价可积的实际保持段，允许不同的松弛轨迹。[起点即目标的正例](../Tests/ObjectiveTransfer.lean#L118)同时核验[从保持段迁移](../Tests/ObjectiveTransfer.lean#L136)与[全部竞争者的罚项差判据](../Tests/ObjectiveTransfer.lean#L155)。
+
 <a id="verify-robust721"></a>
 
 ### 复验修正版及反例
@@ -372,6 +582,8 @@ $$
 lake --no-cache build Tests.Counterexamples.RobustVectorTrigger Tests.RobustHold
 lake --no-cache build Tests.RobustExtrema Tests.JointExtrema Tests.StrictBoundary
 lake --no-cache build Tests.SignedBounds Tests.EventProgram Tests.EventHorizon
+lake --no-cache build Tests.Counterexamples.ObjectiveReversal Tests.ObjectiveMonitor Tests.ObjectiveTransfer
+lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.ObjectiveTransfer
 lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.RobustHold
 ```
 

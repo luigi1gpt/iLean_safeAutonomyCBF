@@ -4,7 +4,15 @@
 
 每条主库公开具名定理或引理都有独立编号。按下表选择要证明的结论，也可用 Ctrl+F 搜索中文、英文、编号或 Lean 名称。条目中的完整声明名链接到源码对应行，复制名称即可在 Lean 中查询。
 
-**[ACC 换力与闭裕量](Chapter7Coverage.md#gap-margin) · 开发版**　新增 [EVT-237 至 EVT-253](#gap-margin)，主库累计 1420 条。见[反例 156](Assumptions.md#force-jump-156)及[600 段下游验证](LibraryUsage.md#gap-margin)。
+**[三种漂移更新与严格重启](Chapter7Coverage.md#drift-history) · 开发版**　新增 [EVT-277 至 EVT-289](#drift-history)，主库累计 1467 条。见[反例 160](Assumptions.md#drift-160)、[两种修正的等价性](#evt-278)、[累计时的严格重启判据](#evt-286)及[下游切换正例](LibraryUsage.md#drift-history)。
+
+**[冻结最优性与原始 OCP](Chapter7Coverage.md#objective-transfer)**　[EVT-266 至 EVT-276](#objective-transfer)。见[反例 159](Assumptions.md#objective-159)、[严格反序判据](#evt-272)、[全部竞争者的最优性判据](#evt-274)与[独立下游](LibraryUsage.md#objective-transfer)。
+
+**[模型 CLF 的沿解解释](Chapter7Coverage.md#model-clf)**　[EVT-254 至 EVT-265](#model-clf)。见[反例 158](Assumptions.md#max-norm-158)、[逐点可微条件](#evt-257)、[内积空间保持段](#evt-262)与[下游调用](LibraryUsage.md#model-clf)。
+
+**[受限输入与边界可行性](Chapter7Coverage.md#boundary-transfer)**　[MDL-012 至 MDL-022](#boundary-transfer)。见[反例 157](Assumptions.md#restricted-cubic-157)、[改选输入](#mdl-014)和[同一指令的沿解检验](#mdl-022)。
+
+**[ACC 换力与闭裕量](Chapter7Coverage.md#gap-margin)**　[EVT-237 至 EVT-253](#gap-margin)。见[反例 156](Assumptions.md#force-jump-156)及[600 段下游验证](LibraryUsage.md#gap-margin)。
 
 **[事件时钟与全时执行](Chapter7Coverage.md#full-execution)**　[EVT-219 至 EVT-236](#full-execution)。见[反例 154](Assumptions.md#optimal-zeno-154)、[反例 155](Assumptions.md#fixed-escape-155)和[下游正例](LibraryUsage.md#full-execution)。
 
@@ -22,7 +30,7 @@
 
 **[第 7.2.1 节基础部分](Chapter7Coverage.md#event721)**　[EVT-001 至 EVT-027](#event-driven)。查阅[误差与一阶约束](#evt-006)、[首次触界](#evt-011)、[无后继情形](#evt-015)、[漂移修正](#evt-020)和[重置后整段误差界](#evt-027)。
 
-**[第 7.1 节 · 模型匹配](Chapter7Coverage.md)**　该节收录 11 条。查阅[真实系统的一般输入阶](#mdl-001)、[与定义 3.1 的等价性](#mdl-005)、[假设 7.1](#mdl-006)、[逐行充要条件](#mdl-008)、[速度集合](#mdl-009)、[仿射输入像](#mdl-010)及[共同输入](#mdl-011)。[反例 145](Assumptions.md#coordinate-145)说明为什么需要单独验证安全输出。
+**[第 7.1 节 · 模型匹配](Chapter7Coverage.md)**　该节收录 22 条。查阅[真实系统的一般输入阶](#mdl-001)、[与定义 3.1 的等价性](#mdl-005)、[假设 7.1](#mdl-006)、[逐行充要条件](#mdl-008)、[速度集合](#mdl-009)、[仿射输入像](#mdl-010)、[共同输入](#mdl-011)及[受限输入迁移](#boundary-transfer)。[反例 145](Assumptions.md#coordinate-145)说明为什么需要单独验证安全输出。
 
 **[v0.6.0 正式版](Release.md#v0-6-0) · [定义 6.1–6.2 和定理 6.1–6.4 的条件版](Chapter6Coverage.md)**　该版本含 1156 条公开定理与引理。查阅 [PACBF 证书](#pacbf-001)、[受限域与沿解安全](#pacbf-082)、[严格保持与选权](#pacbf-017)、[目标归一化](#pacbf-033)、[辅助行与跟踪](#pacbf-042)、[逐点可行判据](#pacbf-050)、[物理安全过程投影](#pacbf-105)、[全时解存在](#dyn-027)、[PACBF 全时安全](#pacbf-107)、[持续饱和与目标切换](#pacbf-112)、[四阶跟踪](#pacbf-117)、[冻结最优解存在](#pacbf-127)、[最优反馈正则性](#racbf-079)、[执行分支覆盖](#ada-035)、[硬指令一致性](#pacbf-133)、[零斜率消元](#ada-037)、[辅助限幅与包含方向](#ada-043)、[全域冻结门槛](#racbf-087)、[严格合格域](#racbf-088)、[后继不可行](#racbf-092)、[初始余量](#racbf-093)、[RACBF 沿解软行](#racbf-074)、[RACBF 全时安全](#racbf-073)、[递归可行性](#pacbf-059)、[两种激活与首次采样](#pacbf-088)、[一步与有限步充要条件](#pacbf-093)、[真实保持段](#pacbf-095)、[保持段安全](#pacbf-061)、[时变力界](#pacbf-062)、[保持裕量与受扰安全](#pacbf-097)、[RACBF](#racbf-001)及[第 6.3.1 节的优化问题](#racbf-032)。 第 6.3.2 节见[两类方法比较](#ada-001)及[混合模型](#ada-023)。第 6.3.3 节见[受扰安全](#racbf-056)与[同增益消元](#racbf-060)及[两行联合保持](#racbf-064)。
 
@@ -16683,6 +16691,164 @@ import ILeanSafeAutonomyCBF
 | 适用限制 | 两式使用同一时刻的输入，导数值可不同，参见[独立下游](LibraryUsage.md#model-matching)。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
+<a id="boundary-transfer"></a>
+
+## 第 7.1 节 · 受限输入下的边界可行性迁移
+
+<a id="mdl-012"></a>
+
+### MDL-012 · 受限速度像包含推出输出速率像包含
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Restricted velocity inclusion implies rate inclusion |
+| 来源 | [第 7.1 节 · 受限输入与边界可行性（项目推论）](Chapter7Coverage.md#boundary-transfer) |
+| 数学假设 | 在共同状态 $z$，模型在 $S$ 上的速度像包含于真实场在 $T$ 上的速度像。 |
+| 数学结论 | 对同一输出 $b$，模型速率像包含于真实速率像。 |
+| Lean 声明 | [`SafeAutonomyCBF.ModelMatching.rateSet_subset_of_velocity_subset`](../ILeanSafeAutonomyCBF/Dynamics/BoundaryTransfer.lean#L44) |
+| 适用限制 | 两侧使用同一线性泛函 $Db(z)$。解释为实际导数时需可微。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="mdl-013"></a>
+
+### MDL-013 · 输出速率逐值支配下的可行性迁移
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Boundary feasibility from attainable rate domination |
+| 来源 | [第 7.1 节 · 受限输入与边界可行性（项目推论）](Chapter7Coverage.md#boundary-transfer) |
+| 数学假设 | 对模型每个可达速率，真实侧都可达到不小于它的速率，且模型有边界可行输入。 |
+| 数学结论 | 真实侧存在满足非负速率约束的允许输入。 |
+| Lean 声明 | [`SafeAutonomyCBF.ModelMatching.boundary_nonempty_of_rate_dominance`](../ILeanSafeAutonomyCBF/Dynamics/BoundaryTransfer.lean#L52) |
+| 适用限制 | 两侧可在不同状态求值，见证输入可以不同。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="mdl-014"></a>
+
+### MDL-014 · 受限速度像包含下的可行性迁移
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Boundary feasibility by restricted velocity inclusion |
+| 来源 | [第 7.1 节 · 受限输入与边界可行性（项目推论）](Chapter7Coverage.md#boundary-transfer) |
+| 数学假设 | 在同一状态，模型受限速度像包含于真实受限速度像，模型有边界可行输入。 |
+| 数学结论 | 真实侧存在边界可行输入。 |
+| Lean 声明 | [`SafeAutonomyCBF.ModelMatching.boundary_nonempty_of_velocity_subset`](../ILeanSafeAutonomyCBF/Dynamics/BoundaryTransfer.lean#L60) |
+| 适用限制 | 区别于 [MDL-009](#mdl-009) 的环境空间。即使两像相同，[可行指令也可不相交](../Tests/BoundaryTransfer.lean#L40)。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="mdl-015"></a>
+
+### MDL-015 · 上确界与零速率的精确可行判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Exact boundary test by supremum and zero attainment |
+| 来源 | [第 7.1 节 · 受限输入与边界可行性（项目推论）](Chapter7Coverage.md#boundary-transfer) |
+| 数学假设 | 允许输入集非空，输出速率像在实数中有上界。 |
+| 数学结论 | 边界可行当且仅当速率上确界严格为正，或存在实际可达的零速率。 |
+| Lean 声明 | [`SafeAutonomyCBF.ModelMatching.boundary_nonempty_iff_sup`](../ILeanSafeAutonomyCBF/Dynamics/BoundaryTransfer.lean#L67) |
+| 适用限制 | 仅有上确界非负不够，见[缺失端点测试](../Tests/BoundaryTransfer.lean#L63)。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="mdl-016"></a>
+
+### MDL-016 · 最大输出速率的精确可行判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Boundary feasibility by a greatest rate |
+| 来源 | [第 7.1 节 · 受限输入与边界可行性（项目推论）](Chapter7Coverage.md#boundary-transfer) |
+| 数学假设 | 给定受限速率像的最大元 $m$，含达到该值的见证。 |
+| 数学结论 | 边界可行当且仅当 $0\le m$。 |
+| Lean 声明 | [`SafeAutonomyCBF.ModelMatching.boundary_nonempty_iff_max`](../ILeanSafeAutonomyCBF/Dynamics/BoundaryTransfer.lean#L84) |
+| 适用限制 | 不需要紧性，但最大元必须属于该像。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="mdl-017"></a>
+
+### MDL-017 · 紧输入集上的最大输出速率
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Attained maximum rate on compact inputs |
+| 来源 | [第 7.1 节 · 受限输入与边界可行性（项目推论）](Chapter7Coverage.md#boundary-transfer) |
+| 数学假设 | 允许输入集非空紧，固定状态处真实场对输入在该集合上连续。 |
+| 数学结论 | 受限输出速率像以其实数上确界为最大元。 |
+| Lean 声明 | [`SafeAutonomyCBF.ModelMatching.rateSet_isGreatest`](../ILeanSafeAutonomyCBF/Dynamics/BoundaryTransfer.lean#L95) |
+| 适用限制 | 无须假设输入仿射或输入集凸。仍需检验最大值的符号。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="mdl-018"></a>
+
+### MDL-018 · 紧集上的上确界比较与可行性迁移
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Boundary transfer by comparing suprema with compact plant inputs |
+| 来源 | [第 7.1 节 · 受限输入与边界可行性（项目推论）](Chapter7Coverage.md#boundary-transfer) |
+| 数学假设 | 真实允许集非空紧，真实速度关于输入连续。模型速率有上界，上确界不超过真实侧，模型有可行输入。 |
+| 数学结论 | 真实侧有可行输入，即使模型上确界不取到。 |
+| Lean 声明 | [`SafeAutonomyCBF.ModelMatching.boundary_nonempty_of_compact`](../ILeanSafeAutonomyCBF/Dynamics/BoundaryTransfer.lean#L104) |
+| 适用限制 | 结论允许改选输入。见[速度像不包含的正例](../Tests/BoundaryTransfer.lean#L84)。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="mdl-019"></a>
+
+### MDL-019 · 同一指令通过边界检验的充要条件
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Exact test for reuse of all boundary commands |
+| 来源 | [第 7.1 节 · 受限输入与边界可行性（项目推论）](Chapter7Coverage.md#boundary-transfer) |
+| 数学假设 | 模型与真实侧输入类型相同，允许集和评价状态可不同。 |
+| 数学结论 | 模型边界输入集包含于真实边界输入集，当且仅当每条模型通过的指令在真实侧合法且速率非负。 |
+| Lean 声明 | [`SafeAutonomyCBF.ModelMatching.boundaryInputs_subset_iff`](../ILeanSafeAutonomyCBF/Dynamics/BoundaryTransfer.lean#L119) |
+| 适用限制 | 若模型集合为空，包含关系仍成立。实际选取须另证非空。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="mdl-020"></a>
+
+### MDL-020 · 同一指令的输出速率比较
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Reuse by pointwise comparison on accepted commands |
+| 来源 | [第 7.1 节 · 受限输入与边界可行性（项目推论）](Chapter7Coverage.md#boundary-transfer) |
+| 数学假设 | 模型允许集包含于真实允许集，且在通过模型检验的每条指令上，真实速率不小于模型速率。 |
+| 数学结论 | 每条模型边界可行指令在真实侧也可直接使用。 |
+| Lean 声明 | [`SafeAutonomyCBF.ModelMatching.boundaryInputs_subset_of_rate`](../ILeanSafeAutonomyCBF/Dynamics/BoundaryTransfer.lean#L125) |
+| 适用限制 | 只给充分条件，无需比较模型拒绝的输入。见[保守模型](LibraryUsage.md#boundary-transfer)。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="mdl-021"></a>
+
+### MDL-021 · 速度误差预算下的单指令边界保证
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | A command margin for bounded velocity mismatch |
+| 来源 | [第 7.1 节 · 受限输入与边界可行性（项目推论）](Chapter7Coverage.md#boundary-transfer) |
+| 数学假设 | 同一状态与指令，真实侧允许该指令，速度差范数至多 $\varepsilon$，模型速率至少为输出微分的算子范数乘 $\varepsilon$。 |
+| 数学结论 | 该指令属于真实边界输入集。 |
+| Lean 声明 | [`SafeAutonomyCBF.ModelMatching.mem_boundaryInputs_of_margin`](../ILeanSafeAutonomyCBF/Dynamics/BoundaryTransfer.lean#L132) |
+| 适用限制 | 须给出该指令的实际失配界。[等号测试](../Tests/BoundaryTransfer.lean#L109)允许真实速率为零。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="mdl-022"></a>
+
+### MDL-022 · 共同输入下沿解非负导数的迁移
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Nonnegative derivative transfer along a joint run |
+| 来源 | [第 7.1 节 · 受限输入与边界可行性（项目推论）](Chapter7Coverage.md#boundary-transfer) |
+| 数学假设 | 给定式 (7.1) 的共同执行。在所考察时刻相对时间集的导数唯一，输出在两状态可微，模型边界输入集包含于真实侧，模型沿解导数非负。 |
+| 数学结论 | 真实输出在该时刻沿解的集合内导数非负。 |
+| Lean 声明 | [`SafeAutonomyCBF.ModelMatching.IsJointRunOn.boundary_deriv`](../ILeanSafeAutonomyCBF/Dynamics/BoundaryTransfer.lean#L144) |
+| 适用限制 | 两条解已给定。单点结论不保证后续前向不变性。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
 <a id="event-driven"></a>
 
 ## 第 7.2.1 节 · 误差、触发时刻与模型重置
@@ -20263,6 +20429,522 @@ import ILeanSafeAutonomyCBF
 | 数学结论 | 每个已执行段相对于前一实际力满足换力界，且两阶误差导数在新段首严格合格。 |
 | Lean 声明 | [`SafeAutonomyCBF.EventDriven.Gap.LimitedExecution.restarts`](../ILeanSafeAutonomyCBF/EventDriven/GapContinuation.lean#L154) |
 | 适用限制 | 初段使用给定旧力。终点没有额外执行段。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="model-clf"></a>
+
+## 第 7.2.1 节 · 模型 CLF 的沿解导数与事件代价
+
+<a id="evt-254"></a>
+
+### EVT-254 · 内积状态空间中平方跟踪误差连续可微
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Differentiability of squared tracking error |
+| 来源 | [第 7.2.1 节 · 式 (7.8) 的沿解解释与事件代价（项目推论）](Chapter7Coverage.md#model-clf) |
+| 数学假设 | 状态空间为实内积空间，目标 $K$ 固定。 |
+| 数学结论 | 函数 $z\mapsto\lVert z-K\rVert^2$ 为 $C^1$，包括 $z=K$。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.trackingSq_contDiff`](../ILeanSafeAutonomyCBF/EventDriven/ModelCLF.lean#L30) |
+| 适用限制 | 一般赋范空间要核对所访问状态处的可微性，见[反例 158](Assumptions.md#max-norm-158)。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-255"></a>
+
+### EVT-255 · 模型轨迹上的逐点链式法则
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Pointwise chain rule on the model trajectory |
+| 来源 | [第 7.2.1 节 · 式 (7.8) 的沿解解释与事件代价（项目推论）](Chapter7Coverage.md#model-clf) |
+| 数学假设 | 给定 `IsJointRunOn`，时刻在时间集内，$V$ 在当前模型状态 Fréchet 可微。 |
+| 数学结论 | 模型输出 $V\circ y$ 在时间集内具有导数 $L_fV+L_gV\,u$。 |
+| Lean 声明 | [`SafeAutonomyCBF.ModelMatching.IsJointRunOn.hasDerivWithinAt_model`](../ILeanSafeAutonomyCBF/EventDriven/ModelCLF.lean#L51) |
+| 适用限制 | 结论为 `HasDerivWithinAt`，无需预设导数唯一，也未假设下降。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-256"></a>
+
+### EVT-256 · 模型 CLF 代数值与沿解导数恒等式
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Algebraic CLF value and derivative on a model run |
+| 来源 | [第 7.2.1 节 · 式 (7.8) 的沿解解释与事件代价（项目推论）](Chapter7Coverage.md#model-clf) |
+| 数学假设 | 给定共同解，时刻属于时间集且集合内导数唯一，$V$ 在当前模型状态可微。 |
+| 数学结论 | `clfValue` 等于集合内模型输出导数加 $\epsilon V(y(t))$。 |
+| Lean 声明 | [`SafeAutonomyCBF.ModelMatching.IsJointRunOn.clfValue_eq_derivWithin`](../ILeanSafeAutonomyCBF/EventDriven/ModelCLF.lean#L59) |
+| 适用限制 | 只用模型轨迹计算 CLF。真实系统的 CLF 需另证。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-257"></a>
+
+### EVT-257 · 逐点可微条件下的模型松弛行等价
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Relaxed model row under pointwise differentiability |
+| 来源 | [第 7.2.1 节 · 式 (7.8) 的沿解解释与事件代价（项目推论）](Chapter7Coverage.md#model-clf) |
+| 数学假设 | 共同解、当前时刻在域内且导数唯一，候选函数在当前模型状态可微。 |
+| 数学结论 | 对任意给定衰减系数与松弛量，代数行通过当且仅当相应模型微分不等式通过。 |
+| Lean 声明 | [`SafeAutonomyCBF.ModelMatching.IsJointRunOn.relaxed_iff_of_differentiableAt`](../ILeanSafeAutonomyCBF/EventDriven/ModelCLF.lean#L66) |
+| 适用限制 | 不要求全空间光滑。仅沿某个方向存在右导数不足以替代状态可微性。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-258"></a>
+
+### EVT-258 · 内积空间模型的平方跟踪松弛行等价
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Relaxed squared tracking row in an inner product space |
+| 来源 | [第 7.2.1 节 · 式 (7.8) 的沿解解释与事件代价（项目推论）](Chapter7Coverage.md#model-clf) |
+| 数学假设 | 实内积状态空间，给定共同解，时刻在域内且集合内导数唯一，目标固定。 |
+| 数学结论 | 平方跟踪误差的式 (7.8) 与这一时刻沿模型解的松弛不等式等价。 |
+| Lean 声明 | [`SafeAutonomyCBF.ModelMatching.IsJointRunOn.relaxed_iff_inner`](../ILeanSafeAutonomyCBF/EventDriven/ModelCLF.lean#L75) |
+| 适用限制 | 输入空间可以只赋范。见[原测试调用](../Tests/EventObjective.lean#L54)。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-259"></a>
+
+### EVT-259 · 逐点可微条件下的事件决策判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Event decision at a differentiable starting state |
+| 来源 | [第 7.2.1 节 · 式 (7.8) 的沿解解释与事件代价（项目推论）](Chapter7Coverage.md#model-clf) |
+| 数学假设 | 给定正时长常指令联合解，模型起点为事件状态，平方跟踪误差在此点可微。 |
+| 数学结论 | 事件决策可行当且仅当鲁棒行非负且起点模型右导数松弛行通过。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Program.feasible_iff_deriv_of_differentiableAt`](../ILeanSafeAutonomyCBF/EventDriven/ModelCLF.lean#L100) |
+| 适用限制 | 指令合法性由共同解提供。起点通过不保证段内逐点通过。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-260"></a>
+
+### EVT-260 · 逐点可微条件下的闭保持段判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Closed-hold feasibility at differentiable visited states |
+| 来源 | [第 7.2.1 节 · 式 (7.8) 的沿解解释与事件代价（项目推论）](Chapter7Coverage.md#model-clf) |
+| 数学假设 | 正时长常指令联合解，初值相符，平方跟踪误差在模型访问的每个状态处可微。 |
+| 数学结论 | `FeasibleOn` 等价于固定鲁棒行非负及整个闭段逐点满足模型沿解松弛行。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Program.feasibleOn_iff_deriv_of_differentiableAt`](../ILeanSafeAutonomyCBF/EventDriven/ModelCLF.lean#L112) |
+| 适用限制 | 模型解须已给定，端点使用区间内导数。见[最大范数正例](../Tests/ModelCLF.lean#L103)。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-261"></a>
+
+### EVT-261 · 内积状态空间的事件决策判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Event decision with an inner product state norm |
+| 来源 | [第 7.2.1 节 · 式 (7.8) 的沿解解释与事件代价（项目推论）](Chapter7Coverage.md#model-clf) |
+| 数学假设 | 状态空间为实内积空间，正时长常指令联合解的模型起点与事件状态一致。 |
+| 数学结论 | 事件决策可行等价于鲁棒行与模型起点右导数松弛行同时通过。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Program.feasible_iff_deriv_inner`](../ILeanSafeAutonomyCBF/EventDriven/ModelCLF.lean#L128) |
+| 适用限制 | 只检验当前决策，见[下游起点判据](../integration/Downstream/IntegralDemo/ModelCLF.lean#L92)。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-262"></a>
+
+### EVT-262 · 内积状态空间的闭保持段判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Closed-hold feasibility with an inner product state norm |
+| 来源 | [第 7.2.1 节 · 式 (7.8) 的沿解解释与事件代价（项目推论）](Chapter7Coverage.md#model-clf) |
+| 数学假设 | 实内积状态空间，已知正时长常指令联合解和相符的两侧初值。 |
+| 数学结论 | 保持段可行等价于固定鲁棒行非负和模型微分不等式在全闭段成立。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Program.feasibleOn_iff_deriv_inner`](../ILeanSafeAutonomyCBF/EventDriven/ModelCLF.lean#L136) |
+| 适用限制 | 允许时变松弛。模型穿过目标时也可用，见[下游全段调用](../integration/Downstream/IntegralDemo/ModelCLF.lean#L100)。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-263"></a>
+
+### EVT-263 · 保持段可行性给出模型的松弛下降证书
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Model relaxed descent certificate from a feasible hold |
+| 来源 | [第 7.2.1 节 · 式 (7.8) 的沿解解释与事件代价（项目推论）](Chapter7Coverage.md#model-clf) |
+| 数学假设 | 实内积状态空间，事件问题有一份给定的 `FeasibleOn` 证书。 |
+| 数学结论 | 同一模型解、常指令和松弛函数满足第 2 章 `RelaxedAlong`，可在子区间调用误差估计。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Program.FeasibleOn.model_relaxedAlong`](../ILeanSafeAutonomyCBF/EventDriven/ModelCLF.lean#L145) |
+| 适用限制 | 由此估计的是模型误差。使用数值上界还须给出松弛预算，见[下游估计](../integration/Downstream/IntegralDemo/ModelCLF.lean#L135)。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-264"></a>
+
+### EVT-264 · 物理输入内积下事件代价的二次性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Quadratic event cost for a physical input inner product |
+| 来源 | [第 7.2.1 节 · 式 (7.8) 的沿解解释与事件代价（项目推论）](Chapter7Coverage.md#model-clf) |
+| 数学假设 | 物理输入空间为实内积空间，决策方向族有限。 |
+| 数学结论 | 平方指令代价与松弛罚项之和是坐标及松弛量的二次目标。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Program.quadratic_cost_inner`](../ILeanSafeAutonomyCBF/EventDriven/ModelCLF.lean#L153) |
+| 适用限制 | 不要求状态空间有内积。约束行是否仿射另验，见[最大范数输入测试](../Tests/ModelCLF.lean#L123)。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-265"></a>
+
+### EVT-265 · 引入符号辅助变量后保持二次目标
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Quadratic cost after sign lifting |
+| 来源 | [第 7.2.1 节 · 式 (7.8) 的沿解解释与事件代价（项目推论）](Chapter7Coverage.md#model-clf) |
+| 数学假设 | 物理输入空间为实内积空间，方向族有限，沿用 `Program.lifted` 的原代价。 |
+| 数学结论 | 投影掉符号辅助变量再计算原目标，仍得到二次目标。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Program.lifted_quadratic_cost_inner`](../ILeanSafeAutonomyCBF/EventDriven/ModelCLF.lean#L168) |
+| 适用限制 | 辅助变量不进入代价，未断言严格凸性或最优解唯一。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="objective-transfer"></a>
+
+## 第 7.2.1 节 · 冻结代价排序与原始最优性迁移
+
+<a id="evt-266"></a>
+
+### EVT-266 · 从闭段可行提取起点可行性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Initial feasibility of a feasible hold |
+| 来源 | [第 7.2.1 节 · 式 (7.17) 与式 (2.17) 的目标比较（项目推论）](Chapter7Coverage.md#objective-transfer) |
+| 数学假设 | 给定固定指令、正时长、真实与模型共同执行的 `FeasibleOn` 证据。 |
+| 数学结论 | 固定指令与起点松弛组成冻结问题的可行对。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Program.FeasibleOn.start_feasible`](../ILeanSafeAutonomyCBF/EventDriven/ObjectiveTransfer.lean#L30) |
+| 适用限制 | 松弛可随时间变化。反方向需要沿途逐点检查。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-267"></a>
+
+### EVT-267 · 冻结最优对在可行常值保持段中的比较
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Frozen optimum versus feasible constant holds |
+| 来源 | [第 7.2.1 节 · 式 (7.17) 与式 (2.17) 的目标比较（项目推论）](Chapter7Coverage.md#objective-transfer) |
+| 数学假设 | 冻结最优对在整个保持段可行，另一常值对在同一程序、动力学、初态和时长下也全段可行。 |
+| 数学结论 | 前者的事件积分代价不超过后者。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Program.const_hold_le_of_optimal`](../ILeanSafeAutonomyCBF/EventDriven/ObjectiveTransfer.lean#L41) |
+| 适用限制 | 允许轨迹随指令改变。结论不覆盖[时变松弛](../Tests/ObjectiveTransfer.lean#L101)。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-268"></a>
+
+### EVT-268 · 常值松弛下的罚项差
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Penalty gap for constant slack |
+| 来源 | [第 7.2.1 节 · 式 (7.17) 与式 (2.17) 的目标比较（项目推论）](Chapter7Coverage.md#objective-transfer) |
+| 数学假设 | 给定原问题 $P$、事件程序 $Q$、轨迹 $x$ 与常松弛 $d$。 |
+| 数学结论 | 罚项差为 $\lambda\lVert x(T)-K\rVert^2-Tpd^2$。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Program.penaltyGap_const`](../ILeanSafeAutonomyCBF/EventDriven/ObjectiveTransfer.lean#L60) |
+| 适用限制 | 终端权重与松弛罚权独立。此式不保证轨迹可行。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-269"></a>
+
+### EVT-269 · 原始代价与事件积分代价的精确分解
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Exact OCP and event cost decomposition |
+| 来源 | [第 7.2.1 节 · 式 (7.17) 与式 (2.17) 的目标比较（项目推论）](Chapter7Coverage.md#objective-transfer) |
+| 数学假设 | 非负半轴上 $C(r)=r^2$，同一控制的原始运行项和事件代价被积函数在 $[0,T]$ 上均可积。 |
+| 数学结论 | 原始代价等于事件积分代价加上终端罚项与松弛积分罚项之差 $\Delta$。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Program.ocp_cost_eq_integral_add_gap`](../ILeanSafeAutonomyCBF/EventDriven/ObjectiveTransfer.lean#L69) |
+| 适用限制 | 代价恒等式适用于时变松弛。可行性仍须分别验证。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-270"></a>
+
+### EVT-270 · 原始代价与冻结点代价的关系
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Original cost along a constant decision |
+| 来源 | [第 7.2.1 节 · 式 (7.17) 与式 (2.17) 的目标比较（项目推论）](Chapter7Coverage.md#objective-transfer) |
+| 数学假设 | 非负半轴上 $C(r)=r^2$，物理指令和松弛均为常值。 |
+| 数学结论 | $J_{\mathrm{OCP}}=T J_{\mathrm{point}}+\Delta$，其中 $T$ 是原始时长。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Program.ocp_cost_const`](../ILeanSafeAutonomyCBF/EventDriven/ObjectiveTransfer.lean#L84) |
+| 适用限制 | 使用原问题的终点状态。冻结时刻的状态不能直接替代终点。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-271"></a>
+
+### EVT-271 · 两个决策的代价排序判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Pairwise cost ordering criterion |
+| 来源 | [第 7.2.1 节 · 式 (7.17) 与式 (2.17) 的目标比较（项目推论）](Chapter7Coverage.md#objective-transfer) |
+| 数学假设 | 原始运行代价为平方范数，两组同长控制及其松弛满足两侧可积性。 |
+| 数学结论 | $J_A\le J_B$ 当且仅当 $\Delta_A-\Delta_B\le I_B-I_A$，其中 $I$ 为事件积分。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Program.ocp_le_iff_gap`](../ILeanSafeAutonomyCBF/EventDriven/ObjectiveTransfer.lean#L91) |
+| 适用限制 | 各决策使用自己的终点和松弛。不需要预先知道哪个决策较优。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-272"></a>
+
+### EVT-272 · 严格反序的罚项差门槛
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Strict reversal threshold |
+| 来源 | [第 7.2.1 节 · 式 (7.17) 与式 (2.17) 的目标比较（项目推论）](Chapter7Coverage.md#objective-transfer) |
+| 数学假设 | 同一原始时域，平方运行代价，两组代价分别可积。 |
+| 数学结论 | $J_B<J_A$ 当且仅当 $I_B-I_A<\Delta_A-\Delta_B$。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Program.ocp_reverse_iff_gap`](../ILeanSafeAutonomyCBF/EventDriven/ObjectiveTransfer.lean#L101) |
+| 适用限制 | 若还知道 $I_A<I_B$ 即得严格反序。见[反例 159](Assumptions.md#objective-159)。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-273"></a>
+
+### EVT-273 · 相同罚项差下的排序等价
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Ordering under equal penalty gaps |
+| 来源 | [第 7.2.1 节 · 式 (7.17) 与式 (2.17) 的目标比较（项目推论）](Chapter7Coverage.md#objective-transfer) |
+| 数学假设 | 平方运行代价，两组代价分别可积，且两组罚项差相等。 |
+| 数学结论 | $J_A\le J_B\iff I_A\le I_B$。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Program.ocp_le_iff_of_gap_eq`](../ILeanSafeAutonomyCBF/EventDriven/ObjectiveTransfer.lean#L109) |
+| 适用限制 | 无需松弛相同。见[随终端距离选择松弛的正例](../Tests/ObjectiveTransfer.lean#L65)。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-274"></a>
+
+### EVT-274 · 面向全部原始竞争者的最优性充要条件
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Full OCP optimality via penalty gaps |
+| 来源 | [第 7.2.1 节 · 式 (7.17) 与式 (2.17) 的目标比较（项目推论）](Chapter7Coverage.md#objective-transfer) |
+| 数学假设 | 平方运行代价。候选原始可行且两侧代价可积。给每个可行且运行代价可积的原始竞争者配备事件代价可积的松弛。 |
+| 数学结论 | 候选为原始最优解当且仅当对每个竞争者，其相对罚项差均不超过相应的事件代价优势。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Program.ocp_isOptimal_iff_gap`](../ILeanSafeAutonomyCBF/EventDriven/ObjectiveTransfer.lean#L118) |
+| 适用限制 | 松弛仅用于分解代价。不得排除无法执行冻结约束的原始竞争者。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-275"></a>
+
+### EVT-275 · 用冻结最小值的仿射下界迁移最优性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Transferring a frozen optimum via an affine lower bound |
+| 来源 | [第 7.2.1 节 · 式 (7.17) 与式 (2.17) 的目标比较（项目推论）](Chapter7Coverage.md#objective-transfer) |
+| 数学假设 | 冻结点最优，$a>0$。每个可行可积的原始竞争者都能匹配一个冻结可行对 $w$，使 $aJ_{\mathrm{point}}(w)+c$ 不超过其原始代价。候选原始可行可积且代价不超过同样缩放后的冻结最小值。 |
+| 数学结论 | 候选达到该下界，是原始 OCP 的最优解。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Program.ocp_isOptimal_of_lower_bound`](../ILeanSafeAutonomyCBF/EventDriven/ObjectiveTransfer.lean#L138) |
+| 适用限制 | 比较对可使用竞争轨迹的终点构造。控制的对应关系及整段执行另证，见[独立下游](LibraryUsage.md#objective-transfer)。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-276"></a>
+
+### EVT-276 · 用实际保持段的积分最小值迁移最优性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Transferring an actual hold optimum |
+| 来源 | [第 7.2.1 节 · 式 (7.17) 与式 (2.17) 的目标比较（项目推论）](Chapter7Coverage.md#objective-transfer) |
+| 数学假设 | 已知实际保持段在允许时变松弛时最优。每个可行可积的原始竞争者均有可行且代价可积的保持段提供统一正仿射下界。所选轨迹在原问题可行可积，且代价不超过该下界的最小值。 |
+| 数学结论 | 所选轨迹及其常值物理输入为原始 OCP 的最优解。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Program.ocp_isOptimal_of_hold_bound`](../ILeanSafeAutonomyCBF/EventDriven/ObjectiveTransfer.lean#L150) |
+| 适用限制 | 前提是 `IsOptimalOn`。仅有冻结点最优不够，见[保持段正例](../Tests/ObjectiveTransfer.lean#L136)。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="drift-history"></a>
+
+## 第 7.2.1 节 · 漂移更新与历史重复补偿
+
+<a id="evt-277"></a>
+
+### EVT-277 · 固定基准重构的单步差
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | One-step change of a reconstructed drift |
+| 来源 | [第 7.2.1 节 · 式 (7.19)–(7.20) 的历史补偿与重启（项目推论）](Chapter7Coverage.md#drift-history) |
+| 数学假设 | 固定漂移基准 $b$ 和样本序列 $d$，$k$ 为已更新次数。 |
+| 数学结论 | 从基准重构到第 $k+1$ 次的值等于第 $k$ 次的值加本次样本。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.DriftHistory.rebuild_succ`](../ILeanSafeAutonomyCBF/EventDriven/DriftHistory.lean#L45) |
+| 适用限制 | 求和只包含正索引。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-278"></a>
+
+### EVT-278 · 单次增量与固定基准重构等价
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Equivalence of incremental and baseline updates |
+| 来源 | [第 7.2.1 节 · 式 (7.19)–(7.20) 的历史补偿与重启（项目推论）](Chapter7Coverage.md#drift-history) |
+| 数学假设 | 两种更新使用同一初始基准和同一组正索引样本。 |
+| 数学结论 | 对任意更新次数，两种修正给出相同漂移值。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.DriftHistory.incremental_eq_rebuild`](../ILeanSafeAutonomyCBF/EventDriven/DriftHistory.lean#L50) |
+| 适用限制 | 重新执行后需核对事件时刻与样本，不能直接沿用累计方案的序列。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-279"></a>
+
+### EVT-279 · 零填充下的闭合求和表达式
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Reconstruction with a zero-padded inclusive sum |
+| 来源 | [第 7.2.1 节 · 式 (7.19)–(7.20) 的历史补偿与重启（项目推论）](Chapter7Coverage.md#drift-history) |
+| 数学假设 | 第零项明确给为零。 |
+| 数学结论 | 固定基准重构等于基准加上含本次在内的 `driftSum`。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.DriftHistory.rebuild_eq_driftSum`](../ILeanSafeAutonomyCBF/EventDriven/DriftHistory.lean#L57) |
+| 适用限制 | 第零项非零时不能直接套用。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-280"></a>
+
+### EVT-280 · 重复累计相对单次增量的偏差
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Excess drift from adding all previous prefixes |
+| 来源 | [第 7.2.1 节 · 式 (7.19)–(7.20) 的历史补偿与重启（项目推论）](Chapter7Coverage.md#drift-history) |
+| 数学假设 | 相同基准与序列，允许第零项非零。 |
+| 数学结论 | 累计方案与单次增量之差等于 $\sum_{i<k}\mathrm{driftSum}(d,i)$。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.DriftHistory.cumulative_sub_incremental`](../ILeanSafeAutonomyCBF/EventDriven/DriftHistory.lean#L66) |
+| 适用限制 | 结论比较相同样本序列，不要求样本同号。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-281"></a>
+
+### EVT-281 · 给定次数下累计与重构相同的充要条件
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Equality at a prescribed reset index |
+| 来源 | [第 7.2.1 节 · 式 (7.19)–(7.20) 的历史补偿与重启（项目推论）](Chapter7Coverage.md#drift-history) |
+| 数学假设 | 固定相同基准、样本和更新次数。 |
+| 数学结论 | 两者相等当且仅当此前所有前缀和的总和为零。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.DriftHistory.cumulative_eq_rebuild_iff`](../ILeanSafeAutonomyCBF/EventDriven/DriftHistory.lean#L77) |
+| 适用限制 | 某一步抵消不能推出其余步骤相同。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-282"></a>
+
+### EVT-282 · 所有次数下累计与增量相同的充要条件
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Equality of the two recurrences at every index |
+| 来源 | [第 7.2.1 节 · 式 (7.19)–(7.20) 的历史补偿与重启（项目推论）](Chapter7Coverage.md#drift-history) |
+| 数学假设 | 固定同一初始值和无限样本序列。 |
+| 数学结论 | 每一步重复累计与增量更新都相同，当且仅当包括第零项在内的所有样本都为零。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.DriftHistory.cumulative_eq_incremental_iff`](../ILeanSafeAutonomyCBF/EventDriven/DriftHistory.lean#L82) |
+| 适用限制 | 全称结论不能直接从有限条样本推出。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-283"></a>
+
+### EVT-283 · 累计递推对应的模型重置
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Reset from the repeated-prefix recurrence |
+| 来源 | [第 7.2.1 节 · 式 (7.19)–(7.20) 的历史补偿与重启（项目推论）](Chapter7Coverage.md#drift-history) |
+| 数学假设 | 旧模型在段末的漂移值和新模型在同步点的漂移值分别等于相邻两项累计值。 |
+| 数学结论 | 得到以本次完整前缀和为补偿的 `IsModelReset`。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.DriftHistory.cumulative_reset`](../ILeanSafeAutonomyCBF/EventDriven/DriftHistory.lean#L106) |
+| 适用限制 | 重置成立仍可能破坏严格重启，见[反例 160](Assumptions.md#drift-160)。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-284"></a>
+
+### EVT-284 · 固定基准重构对应的模型重置
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Reset from a fixed baseline |
+| 来源 | [第 7.2.1 节 · 式 (7.19)–(7.20) 的历史补偿与重启（项目推论）](Chapter7Coverage.md#drift-history) |
+| 数学假设 | 段末旧漂移和同步后的新漂移分别匹配相邻两次重构值。 |
+| 数学结论 | 在实际重置点，补偿量恰为当前正索引样本。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.DriftHistory.rebuild_reset`](../ILeanSafeAutonomyCBF/EventDriven/DriftHistory.lean#L112) |
+| 适用限制 | 对状态依赖漂移，须在两处分别验证取值。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-285"></a>
+
+### EVT-285 · 单次增量对应的模型重置
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Reset from the latest innovation |
+| 来源 | [第 7.2.1 节 · 式 (7.19)–(7.20) 的历史补偿与重启（项目推论）](Chapter7Coverage.md#drift-history) |
+| 数学假设 | 旧漂移与新漂移在对应状态匹配相邻增量递推值。 |
+| 数学结论 | 得到以最新样本为补偿的 `IsModelReset`。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.DriftHistory.incremental_reset`](../ILeanSafeAutonomyCBF/EventDriven/DriftHistory.lean#L117) |
+| 适用限制 | 样本是否确为更新前速差需另证。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-286"></a>
+
+### EVT-286 · 累计规则下严格速差重启的充要条件
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Strict rate restart under repeated corrections |
+| 来源 | [第 7.2.1 节 · 式 (7.19)–(7.20) 的历史补偿与重启（项目推论）](Chapter7Coverage.md#drift-history) |
+| 数学假设 | 已按完整前缀和同步，当前样本为原指令在旧模型上的段末速差，给定新指令、坐标与阈值。 |
+| 数学结论 | 逐坐标严格重启当且仅当换指令及增益失配减去全部旧样本和后严格落在速差盒内。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.IsModelReset.strict_sum_iff`](../ILeanSafeAutonomyCBF/EventDriven/DriftHistory.lean#L132) |
+| 适用限制 | 只刻画速差通道。其他监测量需另验。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-287"></a>
+
+### EVT-287 · 单次真实创新后的残余速差
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Residual after a single exact innovation |
+| 来源 | [第 7.2.1 节 · 式 (7.19)–(7.20) 的历史补偿与重启（项目推论）](Chapter7Coverage.md#drift-history) |
+| 数学假设 | 重置补偿等于真实系统与旧模型在旧指令下的速差。 |
+| 数学结论 | 新速差等于 `resetMismatch`。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.IsModelReset.innovation_residual`](../ILeanSafeAutonomyCBF/EventDriven/DriftHistory.lean#L141) |
+| 适用限制 | 换指令或改变增益值均可能产生非零残差。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-288"></a>
+
+### EVT-288 · 保留指令且增益作用一致时速差归零
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Zero residual under matching gain contributions |
+| 来源 | [第 7.2.1 节 · 式 (7.19)–(7.20) 的历史补偿与重启（项目推论）](Chapter7Coverage.md#drift-history) |
+| 数学假设 | 使用真实速差校正，指令不变，旧状态与同步状态处的增益对该指令作用相同。 |
+| 数学结论 | 新段起点的速差为零。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.IsModelReset.innovation_zero`](../ILeanSafeAutonomyCBF/EventDriven/DriftHistory.lean#L146) |
+| 适用限制 | 增益函数未改并不自动保证两处取值相同。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-289"></a>
+
+### EVT-289 · 指令切换下单次修正的严格重启
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Strict restart under a bounded command mismatch |
+| 来源 | [第 7.2.1 节 · 式 (7.19)–(7.20) 的历史补偿与重启（项目推论）](Chapter7Coverage.md#drift-history) |
+| 数学假设 | 使用真实速差修正，对实际新指令逐坐标核验失配严格小于速差阈值。 |
+| 数学结论 | 更新后的每个速差分量严格落在对应阈值内。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.IsModelReset.innovation_strict`](../ILeanSafeAutonomyCBF/EventDriven/DriftHistory.lean#L151) |
+| 适用限制 | 不能推出给定时长内始终不触界。见[独立下游](LibraryUsage.md#drift-history)。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
 <a id="maintenance"></a>
