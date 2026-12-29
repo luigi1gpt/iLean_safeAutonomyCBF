@@ -1,6 +1,6 @@
 # 第 7 章只读审查整改台账
 
-[只读审查报告](第7章_未知动力学与事件触发控制理论库只读审查报告_67cc49b.pdf) · [路线 11](BookMap.md#step-11) · [逐式核查](Chapter7Coverage.md) · [P1-01 验收](#p1-01) · [P1-02 验收](#p1-02) · [P1-03 验收](#p1-03) · [P1-04 验收](#p1-04) · [P1 联合验收](#p1-joint) · [P2-01 验收](#p2-01) · [P2-02 验收](#p2-02) · [P2-03 验收](#p2-03) · [P2-04 验收](#p2-04) · [P2-01 至 P2-04 联合验收](#p2-first) · [P2-05 验收](#p2-05) · [P2-06 验收](#p2-06) · [P2-07 验收](#p2-07) · [P2-08 验收](#p2-08) · [P2-09 验收](#p2-09) · [P2-05 至 P2-09 联合验收](#p2-second) · [稳定版 v0.6.0](Release.md#v0-6-0)
+[只读审查报告](第7章_未知动力学与事件触发控制理论库只读审查报告_67cc49b.pdf) · [路线 11](BookMap.md#step-11) · [逐式核查](Chapter7Coverage.md) · [P1-01 验收](#p1-01) · [P1-02 验收](#p1-02) · [P1-03 验收](#p1-03) · [P1-04 验收](#p1-04) · [P1 联合验收](#p1-joint) · [P2-01 验收](#p2-01) · [P2-02 验收](#p2-02) · [P2-03 验收](#p2-03) · [P2-04 验收](#p2-04) · [P2-01 至 P2-04 联合验收](#p2-first) · [P2-05 验收](#p2-05) · [P2-06 验收](#p2-06) · [P2-07 验收](#p2-07) · [P2-08 验收](#p2-08) · [P2-09 验收](#p2-09) · [P2-05 至 P2-09 联合验收](#p2-second) · [P2-10 验收](#p2-10) · [P2-11 验收](#p2-11) · [第四批联合验收](#p2-final) · [稳定版 v0.6.0](Release.md#v0-6-0)
 
 <a id="checkpoint"></a>
 
@@ -12,11 +12,11 @@
 | --- | ---: | ---: | ---: |
 | P0 | 0 | 0 | 0 |
 | P1 | 4 | [4](#p1-joint) | 0 |
-| P2 | 11 | [9](#p2-09) | 2 |
+| P2 | 11 | [11](#p2-11) | 0 |
 | P3 | 3 | 0 | 3 |
-| **合计** | **18** | **13** | **5** |
+| **合计** | **18** | **15** | **3** |
 
-整改进度 **13 / 18** 与本章路线 **7 / 7** 分开统计。四项 P1 已随 [PR #77](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/pull/77) 合入 [`ae8081a`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/ae8081a28f586c768ff773f38b611ffbcd4ed993)，[主分支验证](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/52302473225)通过。[P2-01 至 P2-04](#p2-first) 已合入 `b3a1f11`。[P2-05 至 P2-09](#p2-second) 已完成联合验收。项目版本保持 `0.6.0`。
+整改进度 **15 / 18** 与本章路线 **7 / 7** 分开统计。四项 P1 已随 [PR #77](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/pull/77) 合入 [`ae8081a`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/ae8081a28f586c768ff773f38b611ffbcd4ed993)，[主分支验证](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/52302473225)通过。[P2-01 至 P2-04](#p2-first) 已合入 `b3a1f11`。[P2-05 至 P2-09](#p2-second) 已随 [PR #79](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/pull/79) 合入 [`8fda2e9`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/8fda2e976e816a44f45287741997fee2ff3f1f5b)。[P2-10 与 P2-11](#p2-final) 已完成联合验收。项目版本保持 `0.6.0`。
 
 <a id="p1-01"></a>
 
@@ -469,3 +469,66 @@ Lean 内核重放通过。按源文件核对，主库含总入口 248 个模块�
 **内核重放。** [完整复验](Chapter7Coverage.md#verification)逐项核对主库含总入口 261 个模块、示例 142 个、测试 416 个、下游 87 个，共 906 个不同模块。测试分两批，第二批为 `HighPairHold` 和 `HighPairNetwork`。另建按路径引用工作区的独立 Lake 项目，复用锁定的依赖。五个新下游算例连同所需的示例依赖共 12 个模块，加上使用指南片段，均完成构建与重放，未重复计入总数。
 
 **文档与工程。** 形式化路线、证据链接、依赖图、21 组证据故障测试和 13 组发布检查脚本测试通过。第 7 章整改累计 13 / 18 项，其中 P2 已完成 9 / 11 项。本批截止 P2-09，版本仍为 `0.6.0`。
+
+**第三批合并记录。** [PR #79](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/pull/79) 已合入 [`8fda2e9`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/8fda2e976e816a44f45287741997fee2ff3f1f5b)。[工作分支](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/52513177144)、[合并请求](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/52513219994)和[主分支](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/52517924797)的 `build` 与 `release-check-tests` 均通过。这些运行只覆盖截至 P2-09 的提交。
+
+<a id="p2-10"></a>
+
+## P2-10 · 边缘分布、扰动正则性与切换层传递
+
+[报告第 14 页](第7章_未知动力学与事件触发控制理论库只读审查报告_67cc49b.pdf#page=14) · [逐式核查](Chapter7Coverage.md#gap-jump) · [反例 166](Assumptions.md#flip-166) · [定理索引](TheoremIndex.md#gap-jump) · [独立下游](LibraryUsage.md#gap-jump)
+
+本项以 `8fda2e9` 为整改基线。保留 [`Execution`](../ILeanSafeAutonomyCBF/EventDriven/GapHold.lean#L108) 与 [`LimitedExecution`](../ILeanSafeAutonomyCBF/EventDriven/GapContinuation.lean#L98) 的共同速率语义，另提供允许速率跳变的接口。
+
+| 步骤 | 结果 |
+| --- | --- |
+| 1. 核实原书和既有契约 | 书页 106 式 (7.33) 给出 $q=\sigma_2+v_p-v$，书页 108 指定扰动分布。已有[正则性边界](../Tests/GapRegularity.lean#L31)说明有界连续仍可在切换点不可微。 |
+| 2. 区分边缘分布与样本路径 | [同分布对照](../Tests/GapCoupling.lean#L52)比较同一抽样值保持不变与在固定时刻取反。两者逐时均匀，前者层传递的联合失败概率为零，后者达到上界 $1/4$。 |
+| 3. 独立登记反例 166 | [汇总证明](../Tests/Counterexamples/GapFlip.lean#L223)验证分布保持、路径有界、非零样本不连续及联合失败概率。切换前合格概率为 $3/4$，条件失败概率为[$1/3$](../Tests/Counterexamples/GapFlip.lean#L253)。[局部车辆轨迹](../Tests/Counterexamples/GapFlip.lean#L200)在切换前后各 $1/4$ 秒内均保有至少 $1/2$ 的车距余量。 |
+| 4. 连续路径修正 | [EVT-362 至 EVT-369](TheoremIndex.md#evt-362)由段内导数、共同端点和通道增长界支持原保持证书。[折线正例](../Tests/GapContinuous.lean#L175)验证切换点无需双侧可微，左右第一层同为 $43/2$。 |
+| 5. 显式跳变修正 | [EVT-370 至 EVT-375](TheoremIndex.md#evt-370)给出精确阈值、对称跳量界和切换前指数下界。核验[等号、超界及提前预算保守性](../Tests/GapJump.lean#L22)。 |
+| 6. 监测与重选力 | [EVT-376 至 EVT-381](TheoremIndex.md#evt-376)分解扰动增量，先按旧力获取右侧读数，再按新力检验严格重启。[局部测试](../Tests/GapResample.lean#L113)以半径 $1/2$ 选得最优力 $7/2$，保留加速度裕量 $1/40$。 |
+| 7. 递归、边界与回归 | [EVT-382 至 EVT-384](TheoremIndex.md#evt-382)给出原接口嵌入、有限段联合验收判据和段首预算。下游直接调用，核实[新算例 600 段](../integration/Downstream/IntegralDemo/GapNoise.lean#L191)、[原共同速率 600 段](../integration/Downstream/IntegralDemo/GapNoise.lean#L224)和[采样反例 151](../Tests/Counterexamples/InterSampleACC.lean#L333)。 |
+| 8. 入库与工程验证 | 新增 4 个专题模块、23 条公开结论、5 个测试模块及 1 个独立下游模块。同步更新总入口、定理索引和编号历史、章节归属、反例、形式化路线、架构、入库标准及使用说明。 |
+
+**适用边界。** 反例只为 $\sigma_2$ 指定一种时间耦合，概率针对给定切换状态的第一层。两条修正都要求实际保持段有相应的动力学和监测证据。正裕量针对重启时的两项误差导数。第 601 个决策点验证两层及重新求解，不要求第 601 段存在。
+
+**本地验收。** 全库构建及公理审计覆盖 828 个模块、21,534 条声明（含自动生成）。主库 1,562 条公开结论全部通过总入口、索引和相对 `8fda2e9` 的编号历史检查，其中第 7 章占 406 条。另查新增 23 条公开结论、55 条测试结论和 15 条下游结论的公理依赖，仅涉及 `propext`、`Classical.choice` 和 `Quot.sound`。
+
+[内核重放](Chapter7Coverage.md#verification)逐项核对主库含总入口 265 个模块、示例 142 个、测试 421 个及下游 88 个，共 916 个不同模块。测试首批 420 个，另行重放 `Tests.GapCoupling`。独立 Lake 工程按路径引用工作区，5 个下游模块及使用指南片段均完成构建与重放，未重复计数。文档证据、形式化路线、21 组证据故障测试及 13 组发布检查脚本测试通过。
+
+第 7 章整改在本项验收时累计 14 / 18，其中 P2 完成 10 / 11。后续见[第四批联合验收](#p2-final)。
+
+<a id="p2-11"></a>
+
+## P2-11 · 低速阻力、鲁棒力界和零速起步
+
+[报告第 15 页](第7章_未知动力学与事件触发控制理论库只读审查报告_67cc49b.pdf#page=15) · [逐式核查](Chapter7Coverage.md#speed-floor) · [反例 167](Assumptions.md#speed-167) · [反例 168](Assumptions.md#rest-168) · [下游用法](LibraryUsage.md#speed-floor)
+
+| 步骤 | 结果 |
+| --- | --- |
+| 1. 固定基线与模型 | 延续 `8fda2e9` 和 P2-10。核对原书式 (7.33)–(7.36)、[原阻力](../Examples/ACCResistance.lean#L58)和正速延拓，保留 `Real.sign 0 = 0`。 |
+| 2. 检验最小点 | [反例 167](../Tests/Counterexamples/SpeedInfimum.lean#L39)证明中心为正的跨零盒有下确界 $-1$，没有最小点。另验从左触零、从右触零、严格负速和正支恰取负侧极限。 |
+| 3. 检验零速保持 | [反例 168](../Tests/Counterexamples/NoRestSolution.lean#L94)证明 $u=1/2$ 允许且初距充足，真实场与自适应场却都没有正时长经典解。$u=0$ 有共同解。 |
+| 4. 严格正速路线 | [EVT-385 至 EVT-392](TheoremIndex.md#evt-385)建立整盒正速、阻力替换、真速误差和减速预算。[非恒速正例](../Tests/GapPositive.lean)验证两场和段内安全。 |
+| 5. 下确界路线 | [EVT-393 至 EVT-402](TheoremIndex.md#evt-393)建立跨零取得判据、完整鲁棒行下确界与精确力上界。任意可靠下界可给出保守保证。 |
+| 6. 求解与执行 | [EVT-403 至 EVT-411](TheoremIndex.md#evt-403)验证硬约束、代价、唯一最优性、给定解上的安全及原 QP 兼容。[EVT-412 至 EVT-414](TheoremIndex.md#evt-412)独立给出零速经典解平衡判据。 |
+| 7. 独立复用 | [GapEnvelope](../integration/Downstream/IntegralDemo/GapEnvelope.lean)只导入主库总入口和 Mathlib。相同车与代价下，余量中心 1 的最优对可执行，中心 2 的唯一最优力无法启动。 |
+| 8. 登记与回归 | [新增 30 条公开结论](TheoremIndex.md#speed-floor)和两个独立反例，更新假设、路线、架构、使用说明和入库要求。与 P2-10 一起核验。 |
+
+**适用范围。** 力界等价针对独立闭盒的非严格行。下界可靠性与动力学解的存在分别核验。平衡判据针对冻结的带符号场和含初始右导数的经典解，未扩展到微分包含。旧最小点决策、既有车辆模型和原轨迹回归均保留。
+
+<a id="p2-final"></a>
+
+## P2-10 与 P2-11 联合验收
+
+[基线 `8fda2e9`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/8fda2e976e816a44f45287741997fee2ff3f1f5b)之后，两项共增加 9 个主库专题模块、8 个测试模块、2 个独立下游模块、53 条公开结论及 3 个编号反例。第 7 章路线仍为 7 / 7，整改累计 15 / 18。四项 P1、十一项 P2 已完成，三项 P3 留待后续。项目版本仍为 `0.6.0`。
+
+| 验收对象 | 核验内容 |
+| --- | --- |
+| [P2-10](#p2-10) | [反例 166](Assumptions.md#flip-166)保持逐时均匀分布，层传递联合失败概率 $1/4$，条件概率 $1/3$。覆盖连续变化与显式跳变的修正、切换前后信息和[600 段执行](../integration/Downstream/IntegralDemo/GapNoise.lean)。 |
+| [P2-11](#p2-11) | [反例 167](Assumptions.md#speed-167)和[反例 168](Assumptions.md#rest-168)分别约束最小点和解存在性。[下游](../integration/Downstream/IntegralDemo/GapEnvelope.lean)检验精确力界、保守下界、静止正例及唯一最优力无解。 |
+| 既有行为 | 保留原 [600 段、30 秒正例](../integration/Downstream/IntegralDemo/UnknownACC.lean#L108)、[采样间越界反例 151](../Tests/Counterexamples/InterSampleACC.lean#L333)及原有闭裕量、换力和重启接口。 |
+| 构建与公理 | `lake --no-cache build Checks` 和相对 `8fda2e9` 的 `lake --no-cache test` 覆盖 836 个模块、21,773 条声明（含自动生成）。1,592 条公开结论全部通过总入口、索引与历史检查，其中第 7 章 436 条。两项新增的 53 条公开、77 条测试及 23 条下游具名结论另查公理依赖，仅涉及 `propext`、`Classical.choice`、`Quot.sound`。 |
+| [内核重放](Chapter7Coverage.md#verification) | 主库含总入口 270 个、示例 142 个、测试 424 个、独立下游 89 个，共 925 个不同模块。另建按路径依赖当前库的 Lake 工程，核验 6 个客户端和使用指南代码，未重复计入。 |
+| 文档与工程 | 反例 166–168 分别双向链接，EVT-362 至 EVT-414 逐条登记。核验路线、证据链接、21 组证据故障样本、13 组发布检查脚本测试及 Git 差异。发布检查脚本仅做回归，未启动版本发布。 |

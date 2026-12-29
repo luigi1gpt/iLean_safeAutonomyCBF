@@ -4,7 +4,11 @@
 
 每条主库公开具名定理或引理都有独立编号。按下表选择要证明的结论，也可用 Ctrl+F 搜索中文、英文、编号或 Lean 名称。条目中的完整声明名链接到源码对应行，复制名称即可在 Lean 中查询。
 
-**[高阶证书与共同自车](Chapter7Coverage.md#shared-ego) · 开发版**　新增 [EVT-344 至 EVT-361](#shared-ego)，主库累计 1539 条。见[反例 165](Assumptions.md#projection-165)、[相容性判据](#evt-347)、[真实动力学](#evt-357)与[直接成对坐标](#evt-361)。
+**[低速阻力与鲁棒力界](Chapter7Coverage.md#speed-floor) · 开发版**　新增 [EVT-385 至 EVT-414](#speed-floor)，主库累计 1592 条。见[反例 167](Assumptions.md#speed-167)、[反例 168](Assumptions.md#rest-168)、[力界等价式](#evt-402)与[起步判据](#evt-414)。
+
+**[扰动路径与切换层传递](Chapter7Coverage.md#gap-jump)**　[EVT-362 至 EVT-384](#gap-jump)。见[反例 166](Assumptions.md#flip-166)、[跳量判据](#evt-373)、[右侧重采样](#evt-381)和[递归可行性](#evt-383)。
+
+**[高阶证书与共同自车](Chapter7Coverage.md#shared-ego)**　[EVT-344 至 EVT-361](#shared-ego)。见[反例 165](Assumptions.md#projection-165)、[相容性判据](#evt-347)、[真实动力学](#evt-357)与[直接成对坐标](#evt-361)。
 
 **[第七类事件的触零重启](Chapter7Coverage.md#sign-restart)**　[EVT-330 至 EVT-343](#sign-restart)。见[反例 164](Assumptions.md#restart-164)、[选择性监测](#evt-342)和[迟滞监测](#evt-343)。
 
@@ -21983,6 +21987,756 @@ import ILeanSafeAutonomyCBF
 | 数学结论 | 公共时钟覆盖未来半轴，自车与每位邻居的真实安全输出均非负。 |
 | Lean 声明 | [`SafeAutonomyCBF.EventDriven.seven_high_pair`](../ILeanSafeAutonomyCBF/EventDriven/HighPair.lean#L75) |
 | 适用限制 | 监测完整输入列，允许输入作用于邻车。未证明后继优化可行性或邻车之间的安全。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="gap-jump"></a>
+
+## 第 7.3 节 · 扰动路径与切换层传递
+
+<a id="evt-362"></a>
+
+### EVT-362 · 物理车距变化率的段内导数
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Derivative of the physical gap rate |
+| 来源 | [第 7.3 节 · 扰动路径与切换层传递（项目补充定理）](Chapter7Coverage.md#gap-jump) |
+| 数学假设 | 扰动与车速在域内有导数见证及绝对值界，前车速度恒定。 |
+| 数学结论 | 式 (7.33) 给出 $q'=\sigma_2'-v'$。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Gap.RegularRate.deriv`](../ILeanSafeAutonomyCBF/EventDriven/GapRegular.lean#L39) |
+| 适用限制 | 端点用限制域导数，见证可依段而定。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-363"></a>
+
+### EVT-363 · 单段物理速率连续性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Continuity of the physical gap rate |
+| 来源 | [第 7.3 节 · 扰动路径与切换层传递（项目补充定理）](Chapter7Coverage.md#gap-jump) |
+| 数学假设 | 给定同段扰动和车速的 `RegularRate` 证书。 |
+| 数学结论 | 物理速率在该域连续。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Gap.RegularRate.continuous`](../ILeanSafeAutonomyCBF/EventDriven/GapRegular.lean#L43) |
+| 适用限制 | 两段的端点值是否一致须另核对。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-364"></a>
+
+### EVT-364 · 闭段物理速率的增长界
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Growth bound for the physical gap rate |
+| 来源 | [第 7.3 节 · 扰动路径与切换层传递（项目补充定理）](Chapter7Coverage.md#gap-jump) |
+| 数学假设 | 同一闭段上扰动和车速的导数分别受 $L_\sigma,L_v$ 控制，$s\le t$ 均在段内。 |
+| 数学结论 | 速率改变量的绝对值不超过 $(L_\sigma+L_v)(t-s)$。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Gap.RegularRate.change`](../ILeanSafeAutonomyCBF/EventDriven/GapRegular.lean#L47) |
+| 适用限制 | 不跨越跳变，不能仅凭幅值界推出。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-365"></a>
+
+### EVT-365 · 由误差读数还原真实速率
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Reconstruction of the rate from the error channel |
+| 来源 | [第 7.3 节 · 扰动路径与切换层传递（项目补充定理）](Chapter7Coverage.md#gap-jump) |
+| 数学假设 | 实际误差速率满足 `TracksRate` 的逐点关系。 |
+| 数学结论 | 模型速率加误差速率等于 $\sigma_2+v_p-v$。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Gap.TracksRate.rate`](../ILeanSafeAutonomyCBF/EventDriven/GapRegular.lean#L62) |
+| 适用限制 | 允许物理与名义速度不同。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-366"></a>
+
+### EVT-366 · 段内二阶导数与物理加速度一致
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Agreement of the reconstructed gap acceleration |
+| 来源 | [第 7.3 节 · 扰动路径与切换层传递（项目补充定理）](Chapter7Coverage.md#gap-jump) |
+| 数学假设 | 同域有 `RegularRate`、保持动力学及读数一致性，所考察点具有 `UniqueDiffWithinAt`。 |
+| 数学结论 | 模型二阶项加误差加速度等于 $\sigma_2'-v'$。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Gap.RegularRate.second`](../ILeanSafeAutonomyCBF/EventDriven/GapRegular.lean#L69) |
+| 适用限制 | 单点时域不能任意认定导数唯一。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-367"></a>
+
+### EVT-367 · 连续路径下的第一层传递
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | First-layer transfer with shared path values |
+| 来源 | [第 7.3 节 · 扰动路径与切换层传递（项目补充定理）](Chapter7Coverage.md#gap-jump) |
+| 数学假设 | 两相邻闭段均跟踪同一扰动和车速，前车速度相同，物理余量在公共端点相同。 |
+| 数学结论 | 两侧速率相等，恒等增益下的第一层也相等。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Gap.TracksRate.link`](../ILeanSafeAutonomyCBF/EventDriven/GapRegular.lean#L79) |
+| 适用限制 | 不要求两侧加速度相同。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-368"></a>
+
+### EVT-368 · 五个监测通道的段内导数
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Derivatives of the five monitoring signals |
+| 来源 | [第 7.3 节 · 扰动路径与切换层传递（项目补充定理）](Chapter7Coverage.md#gap-jump) |
+| 数学假设 | 有保持动力学和误差加速度的段内导数见证。 |
+| 数学结论 | 给出每个监测信号的 `monitorSlope` 导数。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Gap.Follows.slope`](../ILeanSafeAutonomyCBF/EventDriven/GapRegular.lean#L96) |
+| 适用限制 | 最后一个通道需要独立的导数信息。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-369"></a>
+
+### EVT-369 · 从通道导数推得监测增长界
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Monitoring growth from slope bounds |
+| 来源 | [第 7.3 节 · 扰动路径与切换层传递（项目补充定理）](Chapter7Coverage.md#gap-jump) |
+| 数学假设 | 同一闭段满足保持方程、误差加速度可微且五个通道各有导数绝对值界，$s\le t$ 均在段内。 |
+| 数学结论 | 每个通道的变化量绝对值不超过其斜率上界乘以时间差。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Gap.Follows.change`](../ILeanSafeAutonomyCBF/EventDriven/GapRegular.lean#L106) |
+| 适用限制 | 还要给起始裕量才能构成采样证书。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-370"></a>
+
+### EVT-370 · 切换时的物理速率跳量
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Physical rate jump at a switch |
+| 来源 | [第 7.3 节 · 扰动路径与切换层传递（项目补充定理）](Chapter7Coverage.md#gap-jump) |
+| 数学假设 | 两侧均按式 (7.33) 计算，前车与自车的速度各自不跳变。 |
+| 数学结论 | $q^+=q^-+\Delta\sigma_2$。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Gap.physical_rate_jump`](../ILeanSafeAutonomyCBF/EventDriven/GapJump.lean#L25) |
+| 适用限制 | 若车辆速度跳变须加入相应速度差。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-371"></a>
+
+### EVT-371 · 存在共同端点速率的充要条件
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Exact test for a common endpoint rate |
+| 来源 | [第 7.3 节 · 扰动路径与切换层传递（项目补充定理）](Chapter7Coverage.md#gap-jump) |
+| 数学假设 | 两侧速率满足 $q^+=q^-+\delta$。 |
+| 数学结论 | 存在代表两个端点的同一速率当且仅当 $\delta=0$。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Gap.shared_rate_iff`](../ILeanSafeAutonomyCBF/EventDriven/GapJump.lean#L31) |
+| 适用限制 | 仅检验速率相等，不保证整段正则性。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-372"></a>
+
+### EVT-372 · 第一层跳变公式
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | First-layer jump identity |
+| 来源 | [第 7.3 节 · 扰动路径与切换层传递（项目补充定理）](Chapter7Coverage.md#gap-jump) |
+| 数学假设 | 切换处共用物理余量 $b$，速率增量为 $\delta$，增益为恒等映射。 |
+| 数学结论 | $\psi_1^+=\psi_1^-+\delta$。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Gap.layer_jump`](../ILeanSafeAutonomyCBF/EventDriven/GapJump.lean#L40) |
+| 适用限制 | 不对跳变求导。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-373"></a>
+
+### EVT-373 · 单次跳变后第一层安全的充要条件
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Exact first-layer restart threshold |
+| 来源 | [第 7.3 节 · 扰动路径与切换层传递（项目补充定理）](Chapter7Coverage.md#gap-jump) |
+| 数学假设 | 两侧物理余量相同，速率跳量为 $\delta$。 |
+| 数学结论 | $q^++b\ge0$ 当且仅当 $\delta\ge-(q^-+b)$。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Gap.layer_jump_iff`](../ILeanSafeAutonomyCBF/EventDriven/GapJump.lean#L45) |
+| 适用限制 | 允许等号。不能由第一层为负推断已碰撞。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-374"></a>
+
+### EVT-374 · 对称跳量界下的鲁棒传递判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Worst-case first-layer transfer |
+| 来源 | [第 7.3 节 · 扰动路径与切换层传递（项目补充定理）](Chapter7Coverage.md#gap-jump) |
+| 数学假设 | 给定切换前速率和余量，跳量半径 $R\ge0$。 |
+| 数学结论 | 所有绝对值不超过 $R$ 的跳量均保住第一层当且仅当 $R\le q^-+b$。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Gap.all_jumps_iff`](../ILeanSafeAutonomyCBF/EventDriven/GapJump.lean#L51) |
+| 适用限制 | 最坏跳量为 $-R$，实际允许集更小时可能保守。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-375"></a>
+
+### EVT-375 · 切换前第一层的指数下界
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Incoming layer floor over a hold |
+| 来源 | [第 7.3 节 · 扰动路径与切换层传递（项目补充定理）](Chapter7Coverage.md#gap-jump) |
+| 数学假设 | 非反向闭段 $[a,t]$ 满足保持方程，实际整段高阶残差非负。 |
+| 数学结论 | $\psi_1(t)\ge e^{-(t-a)}\psi_1(a)$。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Gap.Follows.layer_floor`](../ILeanSafeAutonomyCBF/EventDriven/GapJump.lean#L61) |
+| 适用限制 | 这是保持段内的下界，未扣除跳变损失。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-376"></a>
+
+### EVT-376 · 跳变后的误差导数分解
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Post-switch error decomposition |
+| 来源 | [第 7.3 节 · 扰动路径与切换层传递（项目补充定理）](Chapter7Coverage.md#gap-jump) |
+| 数学假设 | 物理状态、质量和阻力规律共用，给出两侧扰动数据、校正量、更新前模型速度和新旧力。 |
+| 数学结论 | 右读数等于旧读数减校正量，再加同力扰动增量与新侧同步及换力失配。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.GapReset.Data.jump_residual`](../ILeanSafeAutonomyCBF/EventDriven/GapResample.lean#L42) |
+| 适用限制 | 两侧分别使用本段的扰动导数。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-377"></a>
+
+### EVT-377 · 沿用旧读数的严格重启判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Strict restart test for a stale innovation |
+| 来源 | [第 7.3 节 · 扰动路径与切换层传递（项目补充定理）](Chapter7Coverage.md#gap-jump) |
+| 数学假设 | 按旧侧单次创新更新，模型速度同步到物理速度。 |
+| 数学结论 | 严格入盒等价于速率跳量加速度同步偏差、加速度读数增量加新侧失配分别严格小于对应半径，均取绝对值。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.GapReset.Data.stale_inside_iff`](../ILeanSafeAutonomyCBF/EventDriven/GapResample.lean#L50) |
+| 适用限制 | 单次创新不等同历史累计校正。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-378"></a>
+
+### EVT-378 · 补偿扰动增量与右侧重采样等价
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Equivalence of compensation and right-side resampling |
+| 来源 | [第 7.3 节 · 扰动路径与切换层传递（项目补充定理）](Chapter7Coverage.md#gap-jump) |
+| 数学假设 | 固定旧力和同步速度，在同一模型偏置上计算。 |
+| 数学结论 | 同步旧读数加同力跳量后校正等同使用右读数校正。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.GapReset.Data.resample_eq`](../ILeanSafeAutonomyCBF/EventDriven/GapResample.lean#L63) |
+| 适用限制 | 需获得右侧信息或等价的增量。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-379"></a>
+
+### EVT-379 · 右侧重构的物理一致性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Physical consistency after resampling |
+| 来源 | [第 7.3 节 · 扰动路径与切换层传递（项目补充定理）](Chapter7Coverage.md#gap-jump) |
+| 数学假设 | 同步状态，先用旧力重采样，再给定新力与物理余量。 |
+| 数学结论 | 更新后的模型和读数还原右侧余量、速率及物理二阶项。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.GapReset.Data.resampled_physics`](../ILeanSafeAutonomyCBF/EventDriven/GapResample.lean#L84) |
+| 适用限制 | 只在切换点计算，未给出整段解。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-380"></a>
+
+### EVT-380 · 重采样后全力窗的裕量判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Uniform acceleration margin after resampling |
+| 来源 | [第 7.3 节 · 扰动路径与切换层传递（项目补充定理）](Chapter7Coverage.md#gap-jump) |
+| 数学假设 | 同步并用旧力重采样，换力半径 $R\ge0$，给定阈值 $\mu$ 和裕量 $\eta$。 |
+| 数学结论 | 全窗加速度误差绝对值加裕量不超过阈值，当且仅当 $\lvert1-\sigma_3^+\rvert R\le M(\mu-\eta)$。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.GapReset.Data.resampled_margin_iff`](../ILeanSafeAutonomyCBF/EventDriven/GapResample.lean#L98) |
+| 适用限制 | 涉及新侧输入增益，未断言整个力窗均满足 QP。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-381"></a>
+
+### EVT-381 · 重采样后可行力的严格重启
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Strict restart of a feasible resampled force |
+| 来源 | [第 7.3 节 · 扰动路径与切换层传递（项目补充定理）](Chapter7Coverage.md#gap-jump) |
+| 数学假设 | 新决策满足非负半径的闭力窗问题，速率半径及裕量为正，满足全窗加速度预算。 |
+| 数学结论 | 两项导数均严格入盒，且加速度通道保留指定裕量。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.GapReset.Data.resampled_restart`](../ILeanSafeAutonomyCBF/EventDriven/GapResample.lean#L108) |
+| 适用限制 | 使用实际系统时须使决策模型与右侧数据一致。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-382"></a>
+
+### EVT-382 · 共同速率执行的零跳量嵌入
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Embedding of a shared-rate execution |
+| 来源 | [第 7.3 节 · 扰动路径与切换层传递（项目补充定理）](Chapter7Coverage.md#gap-jump) |
+| 数学假设 | 提供原有 `LimitedExecution` 证书。 |
+| 数学结论 | 取各段同一速率与零跳量得到 `JumpExecution`。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Gap.LimitedExecution.no_jump`](../ILeanSafeAutonomyCBF/EventDriven/GapSwitch.lean#L45) |
+| 适用限制 | 保留原力窗、轨迹和优化器。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-383"></a>
+
+### EVT-383 · 含跳变的有限段联合验收判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Finite-horizon certification with rate jumps |
+| 来源 | [第 7.3 节 · 扰动路径与切换层传递（项目补充定理）](Chapter7Coverage.md#gap-jump) |
+| 数学假设 | 给定 `JumpExecution` 的逐点制动预算、可行才求优、最优才执行、保持及读数证书、相邻实际力和跳量关系，初始两层非负。 |
+| 数学结论 | 全套 `Certified` 结论等价于每次向下跳变量均由左侧第一层覆盖，含末点右迹。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Gap.JumpExecution.recursive_iff`](../ILeanSafeAutonomyCBF/EventDriven/GapSwitch.lean#L82) |
+| 适用限制 | 必要性针对包含右侧第一层非负的联合结论。仅就 QP 可行性或物理余量而言没有此必要性。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-384"></a>
+
+### EVT-384 · 由段首预算保证含跳变的递归可行性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Recursive feasibility from a pre-switch loss bound |
+| 来源 | [第 7.3 节 · 扰动路径与切换层传递（项目补充定理）](Chapter7Coverage.md#gap-jump) |
+| 数学假设 | 同一执行契约和初值。各段跳量至少为 $-L_i$，且 $L_i$ 不超过按段长折减的段首第一层。 |
+| 数学结论 | 所有决策点可行且最优对唯一，各段执行最优力，两项误差导数在重启时严格入盒。段内两层安全，整个有限时域余量非负。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Gap.JumpExecution.of_jump_bound`](../ILeanSafeAutonomyCBF/EventDriven/GapSwitch.lean#L128) |
+| 适用限制 | 有限时域充分条件，仍需新段预算和保持证书。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="speed-floor"></a>
+
+## 第 7.3 节 · 低速阻力与鲁棒力界
+
+<a id="evt-385"></a>
+
+### EVT-385 · 速度盒全正的判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Positive speed box criterion |
+| 来源 | [第 7.3 节 · 低速阻力与鲁棒力界（项目补充定理）](Chapter7Coverage.md#speed-floor) |
+| 数学假设 | 闭速度盒 $I=[v_c-s_v,v_c+s_v]$，半径非负。 |
+| 数学结论 | 盒内每个速度严格正当且仅当 $v_c-s_v>0$。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Gap.Box.positive_iff`](../ILeanSafeAutonomyCBF/EventDriven/GapPositive.lean#L27) |
+| 适用限制 | 只判断给定盒，不控制真车速度。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-386"></a>
+
+### EVT-386 · 带符号阻力与正速多项式的一致域
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Agreement with the positive speed polynomial |
+| 来源 | [第 7.3 节 · 低速阻力与鲁棒力界（项目补充定理）](Chapter7Coverage.md#speed-floor) |
+| 数学假设 | 静摩擦系数 $c_0\ne0$，两式的一次和二次项相同。 |
+| 数学结论 | 盒上两式处处相等当且仅当左端严格为正。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Gap.signed_quadratic_iff`](../ILeanSafeAutonomyCBF/EventDriven/GapPositive.lean#L34) |
+| 适用限制 | 零点采用 $\operatorname{sgn}(0)=0$。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-387"></a>
+
+### EVT-387 · 正速盒上的带符号阻力最小点
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Signed drag minimum on a positive box |
+| 来源 | [第 7.3 节 · 低速阻力与鲁棒力界（项目补充定理）](Chapter7Coverage.md#speed-floor) |
+| 数学假设 | 盒左端为正，盒上阻力为带符号二次式，二次系数 $c_2>0$，质量 $M>0$。 |
+| 数学结论 | 将 $(2M-c_1)/(2c_2)$ 截至速度盒，得到归一化速度项的最小点。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Gap.signed_quadratic_minimum`](../ILeanSafeAutonomyCBF/EventDriven/GapPositive.lean#L52) |
+| 适用限制 | 最小化的是阻力除以质量再减两倍速度。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-388"></a>
+
+### EVT-388 · 监测证书给出的模型速度范围
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Model speed from a guard |
+| 来源 | [第 7.3 节 · 低速阻力与鲁棒力界（项目补充定理）](Chapter7Coverage.md#speed-floor) |
+| 数学假设 | 监测覆盖集合 $T$，$t\in T$。 |
+| 数学结论 | 该时刻的模型速度属于监测盒。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Gap.Guard.model_speed_mem`](../ILeanSafeAutonomyCBF/EventDriven/GapPositive.lean#L58) |
+| 适用限制 | 真实速度另需误差或动力学证据。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-389"></a>
+
+### EVT-389 · 沿监测轨迹替换阻力
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Replacing drag on a monitored trace |
+| 来源 | [第 7.3 节 · 低速阻力与鲁棒力界（项目补充定理）](Chapter7Coverage.md#speed-floor) |
+| 数学假设 | 给定保持解、监测证书和速度盒上逐点相等的两种阻力。 |
+| 数学结论 | 原读数在同一保持力下仍满足替换阻力后的保持方程。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Gap.Follows.replace_drag`](../ILeanSafeAutonomyCBF/EventDriven/GapPositive.lean#L64) |
+| 适用限制 | 不推断盒外相等或新解存在。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-390"></a>
+
+### EVT-390 · 模型与真车的正速误差裕量
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Positive speeds from a tracking margin |
+| 来源 | [第 7.3 节 · 低速阻力与鲁棒力界（项目补充定理）](Chapter7Coverage.md#speed-floor) |
+| 数学假设 | 监测覆盖，速度绝对误差由非负 $\varepsilon$ 控制，且 $\varepsilon<v_c-s_v$。 |
+| 数学结论 | 覆盖时刻模型与真实速度都严格为正。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Gap.Guard.positive_speeds`](../ILeanSafeAutonomyCBF/EventDriven/GapPositive.lean#L71) |
+| 适用限制 | 车距误差不能单独提供所需的速度界。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-391"></a>
+
+### EVT-391 · 按减速度界估计速度下界
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Speed floor from a derivative bound |
+| 来源 | [第 7.3 节 · 低速阻力与鲁棒力界（项目补充定理）](Chapter7Coverage.md#speed-floor) |
+| 数学假设 | 闭段上给定速度导数，处处不小于 $-D$。 |
+| 数学结论 | 段内 $v(t)\ge v(a)-D(t-a)$。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Gap.speed_floor`](../ILeanSafeAutonomyCBF/EventDriven/GapPositive.lean#L79) |
+| 适用限制 | 按段应用，无跨切换可微假设。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-392"></a>
+
+### EVT-392 · 按段首裕量保证真实正速
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Positive speed from a braking budget |
+| 来源 | [第 7.3 节 · 低速阻力与鲁棒力界（项目补充定理）](Chapter7Coverage.md#speed-floor) |
+| 数学假设 | 闭段速度导数不小于 $-D$，$D\ge0$，且 $D(b-a)<v(a)$。 |
+| 数学结论 | 保持段内速度严格为正。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Gap.speed_pos_of_deceleration`](../ILeanSafeAutonomyCBF/EventDriven/GapPositive.lean#L94) |
+| 适用限制 | 等号最多提供非负下界。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-393"></a>
+
+### EVT-393 · 跨零速度项的精确下确界
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Infimum of a signed crossing profile |
+| 来源 | [第 7.3 节 · 低速阻力与鲁棒力界（项目补充定理）](Chapter7Coverage.md#speed-floor) |
+| 数学假设 | 盒左端负、右端非负。速度项为 $c\operatorname{sgn}v-dv+kv^2$，$c,k>0$、$d\ge0$。 |
+| 数学结论 | 令 $r=\min(v_c+s_v,d/(2k))$、$R=c-dr+kr^2$，下确界为 $\min(-c,R)$。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Gap.CrossingDrag.isGLB`](../ILeanSafeAutonomyCBF/EventDriven/GapInfimum.lean#L103) |
+| 适用限制 | $R$ 来自正支的连续延拓。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-394"></a>
+
+### EVT-394 · 跨零速度盒上的最小点见证
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Attaining speed on the positive branch |
+| 来源 | [第 7.3 节 · 低速阻力与鲁棒力界（项目补充定理）](Chapter7Coverage.md#speed-floor) |
+| 数学假设 | 满足跨零速度项条件且 $R\le-c$。 |
+| 数学结论 | 截断顶点 $r$ 取得全盒最小值。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Gap.CrossingDrag.minimum_at`](../ILeanSafeAutonomyCBF/EventDriven/GapInfimum.lean#L116) |
+| 适用限制 | 包含正支最低值等于负侧极限的情形。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-395"></a>
+
+### EVT-395 · 跨零盒最小点存在判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Attainment criterion on a crossing box |
+| 来源 | [第 7.3 节 · 低速阻力与鲁棒力界（项目补充定理）](Chapter7Coverage.md#speed-floor) |
+| 数学假设 | 速度盒与系数满足 `CrossingDrag`。 |
+| 数学结论 | 存在满足 `Minimum` 的速度当且仅当 $R\le-c$。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Gap.CrossingDrag.minimum_iff`](../ILeanSafeAutonomyCBF/EventDriven/GapInfimum.lean#L123) |
+| 适用限制 | 不能从闭盒紧性直接断言取到下确界。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-396"></a>
+
+### EVT-396 · 单位系数跨零速度项不取下确界
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Unattained infimum for unit signed drag |
+| 来源 | [第 7.3 节 · 低速阻力与鲁棒力界（项目补充定理）](Chapter7Coverage.md#speed-floor) |
+| 数学假设 | 左端负、右端非负，速度项为 $\operatorname{sgn}v-v+v^2$。 |
+| 数学结论 | 下确界为 $-1$，且不存在最小点。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Gap.unit_signed_infimum`](../ILeanSafeAutonomyCBF/EventDriven/GapInfimum.lean#L135) |
+| 适用限制 | 左端恰为零时不适用。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-397"></a>
+
+### EVT-397 · 最小点提供精确下确界
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Infimum from a minimum witness |
+| 来源 | [第 7.3 节 · 低速阻力与鲁棒力界（项目补充定理）](Chapter7Coverage.md#speed-floor) |
+| 数学假设 | 有速度项的盒内最小点见证。 |
+| 数学结论 | 该点函数值是速度项像集的下确界。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Gap.Minimum.isGLB`](../ILeanSafeAutonomyCBF/EventDriven/GapFloor.lean#L33) |
+| 适用限制 | 反向需要下确界可达。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-398"></a>
+
+### EVT-398 · 固定速度下的最坏角点属于盒
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Membership of the worst corner |
+| 来源 | [第 7.3 节 · 低速阻力与鲁棒力界（项目补充定理）](Chapter7Coverage.md#speed-floor) |
+| 数学假设 | 速度属于闭速度盒，其他半径非负。 |
+| 数学结论 | 其余四项取下端时的读数属于独立盒。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Gap.Box.contains_corner`](../ILeanSafeAutonomyCBF/EventDriven/GapFloor.lean#L40) |
+| 适用限制 | 不推断物理轨迹能经过该角点。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-399"></a>
+
+### EVT-399 · 鲁棒行任意下界的等价判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Characterization of robust row bounds |
+| 来源 | [第 7.3 节 · 低速阻力与鲁棒力界（项目补充定理）](Chapter7Coverage.md#speed-floor) |
+| 数学假设 | 质量 $M>0$，读数取独立盒，记四项偏置为 $C$。 |
+| 数学结论 | 整行处处至少为 $c$ 当且仅当 $c+u/M-C$ 是速度项下界。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Gap.row_bound_iff`](../ILeanSafeAutonomyCBF/EventDriven/GapFloor.lean#L49) |
+| 适用限制 | 依赖四个下端可同时取到。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-400"></a>
+
+### EVT-400 · 速度项下界向整行传递
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Lifting a speed lower bound |
+| 来源 | [第 7.3 节 · 低速阻力与鲁棒力界（项目补充定理）](Chapter7Coverage.md#speed-floor) |
+| 数学假设 | $L$ 是速度项下界。 |
+| 数学结论 | 每个盒内读数的鲁棒行至少为 $L+C-u/M$。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Gap.row_of_lower`](../ILeanSafeAutonomyCBF/EventDriven/GapFloor.lean#L69) |
+| 适用限制 | 一般下界可能保守。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-401"></a>
+
+### EVT-401 · 鲁棒行的精确下确界
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Exact infimum of the robust row |
+| 来源 | [第 7.3 节 · 低速阻力与鲁棒力界（项目补充定理）](Chapter7Coverage.md#speed-floor) |
+| 数学假设 | $L$ 是速度项下确界，读数取独立盒。 |
+| 数学结论 | 整行下确界为 $L+C-u/M$。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Gap.row_isGLB`](../ILeanSafeAutonomyCBF/EventDriven/GapFloor.lean#L77) |
+| 适用限制 | 不要求取到下确界。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-402"></a>
+
+### EVT-402 · 鲁棒行非负与力上界等价
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Robust force limit via an infimum |
+| 来源 | [第 7.3 节 · 低速阻力与鲁棒力界（项目补充定理）](Chapter7Coverage.md#speed-floor) |
+| 数学假设 | 质量为正且已知速度项的精确下确界 $L$。 |
+| 数学结论 | 全盒鲁棒行非负当且仅当 $u\le M(L+C)$。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Gap.robust_iff_glb`](../ILeanSafeAutonomyCBF/EventDriven/GapFloor.lean#L87) |
+| 适用限制 | 约束为非严格不等式。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-403"></a>
+
+### EVT-403 · 力上限对速度下界的灵敏度
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Change in force cap |
+| 来源 | [第 7.3 节 · 低速阻力与鲁棒力界（项目补充定理）](Chapter7Coverage.md#speed-floor) |
+| 数学假设 | 同一盒与模型，两个速度项参数 $K,L$。 |
+| 数学结论 | 两力上限之差为 $(K-L)M$。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Gap.FloorDecision.cap_sub`](../ILeanSafeAutonomyCBF/EventDriven/GapFloorProgram.lean#L50) |
+| 适用限制 | 尚未截入物理力区间。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-404"></a>
+
+### EVT-404 · 硬约束集对速度下界的单调性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Monotonicity of the hard force set |
+| 来源 | [第 7.3 节 · 低速阻力与鲁棒力界（项目补充定理）](Chapter7Coverage.md#speed-floor) |
+| 数学假设 | 同一决策数据，$L\le K$。 |
+| 数学结论 | 使用 $L$ 的硬可行集包含于使用 $K$ 的集合。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Gap.FloorDecision.hard_mono`](../ILeanSafeAutonomyCBF/EventDriven/GapFloorProgram.lean#L54) |
+| 适用限制 | 不保证严格包含。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-405"></a>
+
+### EVT-405 · 下界型力约束的可靠性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Soundness of a lower bound force constraint |
+| 来源 | [第 7.3 节 · 低速阻力与鲁棒力界（项目补充定理）](Chapter7Coverage.md#speed-floor) |
+| 数学假设 | $L$ 是速度项下界，力满足相应 QP 硬约束。 |
+| 数学结论 | 全盒鲁棒行非负。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Gap.FloorDecision.robust`](../ILeanSafeAutonomyCBF/EventDriven/GapFloorProgram.lean#L59) |
+| 适用限制 | 单向保证，尚需执行条件。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-406"></a>
+
+### EVT-406 · 精确下确界型硬约束的充要条件
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Exact hard constraint via the infimum |
+| 来源 | [第 7.3 节 · 低速阻力与鲁棒力界（项目补充定理）](Chapter7Coverage.md#speed-floor) |
+| 数学假设 | $L$ 是给定独立盒上速度项的下确界。 |
+| 数学结论 | 硬约束等价于物理力区间与全盒鲁棒行非负同时成立。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Gap.FloorDecision.hard_iff`](../ILeanSafeAutonomyCBF/EventDriven/GapFloorProgram.lean#L65) |
+| 适用限制 | 不附加存在最小速度的要求。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-407"></a>
+
+### EVT-407 · 下界型松弛 QP 可行判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Feasibility of the lower bound QP |
+| 来源 | [第 7.3 节 · 低速阻力与鲁棒力界（项目补充定理）](Chapter7Coverage.md#speed-floor) |
+| 数学假设 | 物理力界有序，CLF 松弛无上界。 |
+| 数学结论 | 给定参数的 QP 可行当且仅当物理力下限不超过相应力上限。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Gap.FloorDecision.feasible_iff`](../ILeanSafeAutonomyCBF/EventDriven/GapFloorProgram.lean#L73) |
+| 适用限制 | 参数可靠性另查。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-408"></a>
+
+### EVT-408 · 下界型问题的二次规划表示
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Quadratic form of the lower bound program |
+| 来源 | [第 7.3 节 · 低速阻力与鲁棒力界（项目补充定理）](Chapter7Coverage.md#speed-floor) |
+| 数学假设 | 冻结模型和决策数据，给定数值参数。 |
+| 数学结论 | 目标与三条仿射约束构成二次规划。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Gap.FloorDecision.quadratic`](../ILeanSafeAutonomyCBF/EventDriven/GapFloorProgram.lean#L83) |
+| 适用限制 | 不涉及求解算法。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-409"></a>
+
+### EVT-409 · 下界型 QP 的唯一最优性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Unique optimum for the lower bound program |
+| 来源 | [第 7.3 节 · 低速阻力与鲁棒力界（项目补充定理）](Chapter7Coverage.md#speed-floor) |
+| 数学假设 | 正质量、正松弛罚权、闭力区间截断。 |
+| 数学结论 | 力和松弛量组成的唯一最优对存在当且仅当问题可行。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Gap.FloorDecision.unique_iff`](../ILeanSafeAutonomyCBF/EventDriven/GapFloorProgram.lean#L89) |
+| 适用限制 | 点态最优性不蕴含经典保持解存在。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-410"></a>
+
+### EVT-410 · 下界型力的单段安全
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Safety on a hold with a lower bound |
+| 来源 | [第 7.3 节 · 低速阻力与鲁棒力界（项目补充定理）](Chapter7Coverage.md#speed-floor) |
+| 数学假设 | 有效速度下界、同一力的保持解及监测证书、硬约束和两层初值非负。 |
+| 数学结论 | 闭保持段上车距余量及第一层均非负。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Gap.FloorDecision.safe_hold`](../ILeanSafeAutonomyCBF/EventDriven/GapFloorProgram.lean#L98) |
+| 适用限制 | 不从可行性推出解存在或无限次重启。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-411"></a>
+
+### EVT-411 · 最小点接口与下界接口的兼容性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Compatibility with the minimum based program |
+| 来源 | [第 7.3 节 · 低速阻力与鲁棒力界（项目补充定理）](Chapter7Coverage.md#speed-floor) |
+| 数学假设 | 原决策包含一个速度最小点。 |
+| 数学结论 | 以该点的速度项值构造新 QP，得到与原问题相等的 `PointProblem`。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Gap.Decision.asFloor_qp`](../ILeanSafeAutonomyCBF/EventDriven/GapFloorProgram.lean#L111) |
+| 适用限制 | 包括残差、代价与硬约束，未改动力学。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-412"></a>
+
+### EVT-412 · 零速起步的平衡必要条件
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Necessary balance at rest |
+| 来源 | [第 7.3 节 · 低速阻力与鲁棒力界（项目补充定理）](Chapter7Coverage.md#speed-floor) |
+| 数学假设 | $a<b$，$c>0$，$g$ 在零点连续，$\dot v=g(v)-c\operatorname{sgn}v$ 在含左端的半开段上有零速初解。 |
+| 数学结论 | 必有 $g(0)=0$。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Gap.signed_rest_balance`](../ILeanSafeAutonomyCBF/EventDriven/GapRest.lean#L33) |
+| 适用限制 | 需方程在初始右导数处也成立。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-413"></a>
+
+### EVT-413 · 零初速标量经典解存在判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Classical scalar existence from rest |
+| 来源 | [第 7.3 节 · 低速阻力与鲁棒力界（项目补充定理）](Chapter7Coverage.md#speed-floor) |
+| 数学假设 | 正长闭段，$c>0$，冻结场中 $g$ 在零点连续。 |
+| 数学结论 | 带符号阻力的标量方程存在零初速经典解当且仅当 $g(0)=0$。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Gap.signed_rest_iff`](../ILeanSafeAutonomyCBF/EventDriven/GapRest.lean#L77) |
+| 适用限制 | 充分性取静止解，不主张唯一性。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-414"></a>
+
+### EVT-414 · 零初速速度与车距联立解存在判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Classical speed and gap existence from rest |
+| 来源 | [第 7.3 节 · 低速阻力与鲁棒力界（项目补充定理）](Chapter7Coverage.md#speed-floor) |
+| 数学假设 | 同一冻结速度场，加上 $\dot z=q-v$，常量 $q$ 与初距给定。 |
+| 数学结论 | 正长闭段存在该初值的二维经典解当且仅当 $g(0)=0$。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Gap.signed_gap_rest_iff`](../ILeanSafeAutonomyCBF/EventDriven/GapRest.lean#L91) |
+| 适用限制 | 不涵盖微分包含或仅几乎处处满足方程的解。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
 <a id="maintenance"></a>

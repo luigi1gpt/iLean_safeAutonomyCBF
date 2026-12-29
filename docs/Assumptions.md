@@ -1,6 +1,6 @@
 # 数学假设与反例清单
 
-[反例 165 · 共同自车投影](#projection-165) · [高阶投影](Chapter7Coverage.md#shared-ego) · [反例 164 · 触零后重启](#restart-164) · [两种修正](Chapter7Coverage.md#sign-restart) · [反例 163 · 一般层的严格改善](#flat-163) · [规范递推](Chapter7Coverage.md#highest-tower) · [反例 162 · 允许迟检](#late-162) · [提前触发](Chapter7Coverage.md#sample-guard) · [反例 161 · 事件 2 驻留下界](#rate-161) · [时间变化界](Chapter7Coverage.md#rate-dwell) · [反例 160 · 历史补偿破坏严格重启](#drift-160) · [漂移修正条件](Chapter7Coverage.md#drift-history) · [反例 159 · 冻结最优指令使原始代价更高](#objective-159) · [目标排序与最优性迁移](Chapter7Coverage.md#objective-transfer) · [反例 158 · 最大范数下模型 CLF 松弛不足](#max-norm-158) · [模型 CLF 修正](Chapter7Coverage.md#model-clf) · [反例 157 · 受限输入下同阶但真实边界不可行](#restricted-cubic-157) · [边界可行性迁移](Chapter7Coverage.md#boundary-transfer) · [反例 156 · ACC 最优换力越界](#force-jump-156) · [闭裕量修正](Chapter7Coverage.md#gap-margin) · [反例 154 · 有界状态下的 Zeno](#optimal-zeno-154) · [反例 155 · 固定模型的有限逃逸](#fixed-escape-155) · [全时执行判据](Chapter7Coverage.md#full-execution) · [反例 153 · 指令改变搜索域](#moving-search-153) · [高阶递推一致性](Chapter7Coverage.md#high-uniform) · [反例 152 · 换指令后速差越界](#restart-conflict-152) · [严格重启判据](Chapter7Coverage.md#restart-program) · [反例 151 · 20 Hz 漏检](#acc-sampling-151) · [未知车辆 ACC](Chapter7Coverage.md#acc73) · [反例 150 · 变号无首次时刻](#sign-150) · [多智能体七类事件](Chapter7Coverage.md#seven723) · [反例 149 · 严格起步仍会聚积](#event-zeno-149) · [多段条件](Chapter7Coverage.md#multi-hold) · [反例 148 · 混合评价点](#mixed-evaluation-148) · [定理 7.2 单段版](Chapter7Coverage.md#safety722) · [反例 147 · 鲁棒行仍会漏触发](#robust-trigger-147) · [定理 7.1 单段版](Chapter7Coverage.md#safety721) · [反例 146 · 触发等号](#vector-trigger-146) · [重置条件](Chapter7Coverage.md#reset721) · [假设 7.1 与式 (7.1)](Chapter7Coverage.md) · [反例 145 · 坐标匹配与输入抵消](#coordinate-145) · [模型匹配的补充条件](Chapter7Coverage.md#matching)
+[反例 168 · 静止起步](#rest-168) · [反例 167 · 无最小点](#speed-167) · [低速修正](Chapter7Coverage.md#speed-floor) · [反例 166 · 均匀扰动与层传递](#flip-166) · [两种修正](Chapter7Coverage.md#gap-jump) · [反例 165 · 共同自车投影](#projection-165) · [高阶投影](Chapter7Coverage.md#shared-ego) · [反例 164 · 触零后重启](#restart-164) · [两种修正](Chapter7Coverage.md#sign-restart) · [反例 163 · 一般层的严格改善](#flat-163) · [规范递推](Chapter7Coverage.md#highest-tower) · [反例 162 · 允许迟检](#late-162) · [提前触发](Chapter7Coverage.md#sample-guard) · [反例 161 · 事件 2 驻留下界](#rate-161) · [时间变化界](Chapter7Coverage.md#rate-dwell) · [反例 160 · 历史补偿破坏严格重启](#drift-160) · [漂移修正条件](Chapter7Coverage.md#drift-history) · [反例 159 · 冻结最优指令使原始代价更高](#objective-159) · [目标排序与最优性迁移](Chapter7Coverage.md#objective-transfer) · [反例 158 · 最大范数下模型 CLF 松弛不足](#max-norm-158) · [模型 CLF 修正](Chapter7Coverage.md#model-clf) · [反例 157 · 受限输入下同阶但真实边界不可行](#restricted-cubic-157) · [边界可行性迁移](Chapter7Coverage.md#boundary-transfer) · [反例 156 · ACC 最优换力越界](#force-jump-156) · [闭裕量修正](Chapter7Coverage.md#gap-margin) · [反例 154 · 有界状态下的 Zeno](#optimal-zeno-154) · [反例 155 · 固定模型的有限逃逸](#fixed-escape-155) · [全时执行判据](Chapter7Coverage.md#full-execution) · [反例 153 · 指令改变搜索域](#moving-search-153) · [高阶递推一致性](Chapter7Coverage.md#high-uniform) · [反例 152 · 换指令后速差越界](#restart-conflict-152) · [严格重启判据](Chapter7Coverage.md#restart-program) · [反例 151 · 20 Hz 漏检](#acc-sampling-151) · [未知车辆 ACC](Chapter7Coverage.md#acc73) · [反例 150 · 变号无首次时刻](#sign-150) · [多智能体七类事件](Chapter7Coverage.md#seven723) · [反例 149 · 严格起步仍会聚积](#event-zeno-149) · [多段条件](Chapter7Coverage.md#multi-hold) · [反例 148 · 混合评价点](#mixed-evaluation-148) · [定理 7.2 单段版](Chapter7Coverage.md#safety722) · [反例 147 · 鲁棒行仍会漏触发](#robust-trigger-147) · [定理 7.1 单段版](Chapter7Coverage.md#safety721) · [反例 146 · 触发等号](#vector-trigger-146) · [重置条件](Chapter7Coverage.md#reset721) · [假设 7.1 与式 (7.1)](Chapter7Coverage.md) · [反例 145 · 坐标匹配与输入抵消](#coordinate-145) · [模型匹配的补充条件](Chapter7Coverage.md#matching)
 
 [PACBF](Chapter6Coverage.md) · [118 辅助罚权高阶初值](#pacbf-118) · [零权与切换](Chapter6Coverage.md#weights) · [上确界与实际控制](Chapter6Coverage.md#selection) · [119 有限触零](#pacbf-119) · [120 全时比值无界](#pacbf-120) · [121 主链初值与恢复](#pacbf-121) · [122 激活与后继](#pacbf-122) · [123 目标敏感性](#pacbf-123) · [124 保持制动力越界](#pacbf-124) · [125 RACBF 辅助链初值](#racbf-125) · [126 逐点最优与时域可行](#racbf-126) · [127 罚权预算与投影次序](#adaptive-127) · [128 安全与联合可行](#racbf-128) · [129 固定增益证书的检验域](#pacbf-129) · [130 两种激活与后继失效](#pacbf-130) · [131 最优命令的保持失效](#pacbf-131) · [132 RACBF 辅助硬行失效](#racbf-132) · [133 增广过程投影](#pacbf-133) · [134 RACBF 有限时间逃逸](#racbf-134) · [135 持续饱和与后继](#pacbf-135) · [136 零误差与振荡](#pacbf-136) · [137 不可微的误差平方](#racbf-137) · [138 负通道与无下界](#pacbf-138) · [139 唯一最优与反馈正则性](#racbf-139) · [140 执行分支遗漏](#pacbf-140) · [141 实际辅助指令](#pacbf-141) · [142 零斜率与辅助输入上限](#adaptive-142) · [143 双链严格合格与冻结无解](#racbf-143) · [144 起点合格与后继无解](#racbf-144)
 
@@ -5270,6 +5270,70 @@ $$
 | [共同还原](../Tests/Counterexamples/IncompatiblePairs.lean#L67) | $d_1+y_1=(4,0)$，$d_2+y_2=(5,0)$。任意非空时域上都不可能有共同的 $z$，一个时刻已经足以排除。 |
 
 **结论范围。** 这排除了从逐对证书直接推出物理相容性的解释。它不否定逐对安全定理，也没有展示碰撞。把第二份相对位置改为 3 就能[还原同一辆静止自车](../Tests/RelativeChecks.lean#L22)。若只核对位置，仍可能漏掉速度冲突。若要求给定的物理动力学，还需[检查重构轨迹的微分方程](TheoremIndex.md#evt-350)。
+
+<a id="flip-166"></a>
+
+## 反例 166 · 每个时刻均匀分布，切换时第一层仍可失效
+
+[Lean 汇总证明](../Tests/Counterexamples/GapFlip.lean#L223) · [真实局部轨迹](../Tests/Counterexamples/GapFlip.lean#L200) · [两种修正](Chapter7Coverage.md#gap-jump) · [独立下游](LibraryUsage.md#gap-jump) · [P2-10 验收](Chapter7Remediation.md#p2-10)
+
+**要检验的推论。** 原书第 7.3 节在书页 108 指定 $\sigma_2(t)$ 在 $[-2,2]$ 上均匀分布。逐时分布只约束每个固定时刻的随机变量。它能否保证车距速率在切换时有共同端点值，或至少把旧段第一层非负性传给新段？
+
+**同一次抽样。** 在 $[-2,2]$ 的归一化勒贝格测度下抽取一次 $U$。固定切换时刻 $s$，取
+
+$$
+\sigma_2(t)=
+\begin{cases}
+ U,&t<s,\\
+ -U,&t\ge s.
+\end{cases}
+$$
+
+[取反保持均匀分布](../Tests/Counterexamples/GapFlip.lean#L44)。[每个固定时刻](../Tests/Counterexamples/GapFlip.lean#L59)的边缘分布相同，几乎处处整条路径的幅值都不超过 2。切换处左极限为 $U$，右值为 $-U$。除 $U=0$ 外，[路径不连续](../Tests/Counterexamples/GapFlip.lean#L79)。
+
+**切换状态。** 取车距余量 $b=1$、$v=v_p=1$，恒等增益下 $\psi_1=q+b$。由式 (7.33) 得 $q^-=U$、$q^+=-U$，因此 $\Delta q=-2U$。当 $U=3/2$，左右第一层分别为 $5/2$ 和 $-1/2$。当 $U=1$，右侧恰为零，仍满足闭安全条件。参见[等号与失败样本](../Tests/Counterexamples/GapFlip.lean#L173)及[共同速率排除证明](../Tests/Counterexamples/GapFlip.lean#L178)。
+
+| 事件 | 对应样本 | Lean 验证 |
+| --- | --- | --- |
+| 切换前第一层非负 | $1+U\ge0$，即 $U\ge-1$ | [概率 $3/4$](../Tests/Counterexamples/GapFlip.lean#L242) |
+| 切换前非负且切换后为负 | $1+U\ge0$ 且 $1-U<0$，即 $U>1$ | [联合概率 $1/4$](../Tests/Counterexamples/GapFlip.lean#L98) |
+| 已知切换前第一层非负，切换后为负 | 在 $[-1,2]$ 内取 $(1,2]$ | [条件概率 $1/3$](../Tests/Counterexamples/GapFlip.lean#L253) |
+
+**概率由时间上的关联方式决定。** 若整条路径保持 $\sigma_2(t)=U$，各固定时刻的分布完全相同，联合失败概率却为零。[两种过程的对照](../Tests/GapCoupling.lean#L52)给出两个端点。在这里固定的切换状态下，联合失败事件包含于右侧扰动小于 $-1$ 的事件。只要右侧扰动均匀，其概率就[至多为 $1/4$](../Tests/GapCoupling.lean#L28)，上述取反过程达到该上界。
+
+**物理可实现性与限制。** 在局部轨迹中，质量、三个阻力系数和最小车距取 1，$\sigma_1=0,\ \sigma_3=1$，恒力 3 恰好抵消速度 1 时的阻力。两段都满足[真实车辆方程](../Tests/Counterexamples/GapFlip.lean#L136)。旧段使用左极限延拓至端点，新段使用右值。分别取 $b(t)=1+(t-s)U$ 和 $b(t)=1-(t-s)U$，两侧各 $1/4$ 秒均有 $b(t)\ge1/2$。在失败样本上，旧段第一层全程严格为正。
+
+该构造单独检验 $\sigma_2$ 的分布假设，其他扰动在局部例中固定。它没有指定三种噪声的完整联合模型，也没有计算闭环到达该状态的概率。这里的 $1/4$ 和 $1/3$ 都不能解释为碰撞率。原有 [EVT-192](TheoremIndex.md#evt-192) 和 [EVT-252](TheoremIndex.md#evt-252) 假定公共物理速率，不能把本例的两个单侧值当成该公共速率。
+
+<a id="speed-167"></a>
+
+## 反例 167 · 速度中心严格为正，闭盒内仍无最小点
+
+[Lean 汇总证明](../Tests/Counterexamples/SpeedInfimum.lean#L39) · [边界样本](../Tests/Counterexamples/SpeedInfimum.lean#L61) · [两种修正](Chapter7Coverage.md#speed-floor) · [判据](TheoremIndex.md#evt-395) · [P2-11 验收](Chapter7Remediation.md#p2-11)
+
+**被否定的推论。** 中心速度为正，速度盒紧，因此带符号阻力的速度项能提供 `Gap.Minimum`。
+
+**构造。** 在第 7.3 节的归一化算例中，质量和三个阻力系数均为 1。取中心 $1/40$、半径 $1/20$。盒为 $[-1/40,3/40]$，速度项为 $f(v)=\operatorname{sgn}(v)-v+v^2$。当 $v<0$ 时，$f(v)=-1-v+v^2>-1$，沿负半轴趋近零时趋于 $-1$。零点值为 0，正支为 $(v-1/2)^2+3/4$。因此 $-1$ 是下确界，盒内没有任何点取到它。
+
+**影响范围。** 这组模型和盒无法填入旧 `Decision` 的最小点字段。该事实本身不能判定鲁棒控制集合为空。若只从右侧触零，单位系数时可在零点取最小值，但正速多项式仍不能覆盖零点。系数变化后，跨零盒也可能在正支取到最低值。见[下确界与取得判据](Chapter7Coverage.md#speed-floor)及[可执行的下游正例](LibraryUsage.md#speed-floor)。
+
+<a id="rest-168"></a>
+
+## 反例 168 · 输入允许且初距充足，零速仍无正时长经典解
+
+[Lean 汇总证明](../Tests/Counterexamples/NoRestSolution.lean#L94) · [初始右导数](../Tests/Counterexamples/NoRestSolution.lean#L52) · [平衡正例](../Tests/Counterexamples/NoRestSolution.lean#L104) · [两种修正](Chapter7Coverage.md#speed-floor) · [判据](TheoremIndex.md#evt-414) · [P2-11 验收](Chapter7Remediation.md#p2-11)
+
+**被否定的推论。** 物理输入允许且初始车距满足要求，就可以从静止状态按原带符号阻力经典地执行一段。
+
+**构造与矛盾。** 质量、阻力系数、前车速度和最小车距均为 1。实际扰动取 $(0,0,1)$，模型偏置为零，初始速度和车距为 $(0,2)$，恒力 $u=1/2$ 在允许区间内。真实场与自适应场相同。若在 $[0,T]$ 上有解，$T>0$，则
+
+$$
+v'(t)=1/2-\operatorname{sgn}(v(t))-v(t)-v(t)^2,\qquad v(0)=0.
+$$
+
+由初始右导数 $1/2$，足够小的正时间内速度严格为正。此时导数小于 $-1/2$，对从零到该时间的区间用中值定理却得到负速度，矛盾。整个论证不要求导数连续。正速公式的光滑延拓给出的零点加速度为 $-1/2$，[与原式相差 1](../Tests/Counterexamples/NoRestSolution.lean#L82)。
+
+**限制与修正。** 零力时两场都有静止跟车解，车距随前车前进而增大。对于冻结的连续驱动项，见[平衡判据](Chapter7Coverage.md#speed-floor)。本例要求初始右导数满足微分方程，未讨论微分包含、仅几乎处处成立的方程或更换零速阻力律。[下游加强验证](../integration/Downstream/IntegralDemo/GapEnvelope.lean#L118)另取模型车距余量 2，证明唯一最优力也可能缺少保持解。
 
 ## 更新规则
 

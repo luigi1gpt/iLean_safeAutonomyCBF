@@ -293,7 +293,7 @@
 
 架构阶段 5 · PDF 第 111–124 页 · 复用 7、8，可与 10 并行
 
-**进度 7 / 7**　已验收[模型匹配](Chapter7Coverage.md#matching)、[触发与重置](Chapter7Coverage.md#event721)、[一阶单段安全](Chapter7Coverage.md#robust721)、[高阶单段安全](Chapter7Coverage.md#high-hold)、[单智能体多段安全与时间覆盖](Chapter7Coverage.md#multi-hold)、[多智能体扩展](Chapter7Coverage.md#multi-agent)和[未知车辆动力学 ACC](Chapter7Coverage.md#acc73)。定理 7.1、7.2 按条件版计，多智能体结论按项目推广定理登记。[第 7 章只读审查报告](第7章_未知动力学与事件触发控制理论库只读审查报告_67cc49b.pdf)已归档。[审查整改](Chapter7Remediation.md)另计，完成 **13 / 18**，其中 P1 已完成 **4 / 4**，P2 已完成 **9 / 11**。
+**进度 7 / 7**　已验收[模型匹配](Chapter7Coverage.md#matching)、[触发与重置](Chapter7Coverage.md#event721)、[一阶单段安全](Chapter7Coverage.md#robust721)、[高阶单段安全](Chapter7Coverage.md#high-hold)、[单智能体多段安全与时间覆盖](Chapter7Coverage.md#multi-hold)、[多智能体扩展](Chapter7Coverage.md#multi-agent)和[未知车辆动力学 ACC](Chapter7Coverage.md#acc73)。定理 7.1、7.2 按条件版计，多智能体结论按项目推广定理登记。[第 7 章只读审查报告](第7章_未知动力学与事件触发控制理论库只读审查报告_67cc49b.pdf)已归档。[审查整改](Chapter7Remediation.md)另计，完成 **15 / 18**，其中 P1 已完成 **4 / 4**，P2 已完成 **11 / 11**。
 
 - [x] 假设 7.1 与式 (7.1)。验证[已知坐标表](../ILeanSafeAutonomyCBF/Dynamics/ModelMatching.lean#L26)、[共同输入](../ILeanSafeAutonomyCBF/Dynamics/ModelMatching.lean#L133)、[同阶判据](../ILeanSafeAutonomyCBF/Dynamics/ModelMatching.lean#L62)、[反例 145](Assumptions.md#coordinate-145)、[非仿射正例](../Examples/UnknownPlant.lean#L95)与[独立下游](../integration/Downstream/IntegralDemo/ModelMatching.lean#L125)。
 - [x] 第 7.2.1 节基础部分。核对[误差导数和 CBF 展开](../ILeanSafeAutonomyCBF/EventDriven/Error.lean#L78)、[积分目标](../Tests/EventObjective.lean#L27)及[松弛行](../Tests/EventObjective.lean#L54)。验证[反例 146](Assumptions.md#vector-trigger-146)、[首次触界](../ILeanSafeAutonomyCBF/EventDriven/Trigger.lean#L111)、[无后继](../ILeanSafeAutonomyCBF/EventDriven/Trigger.lean#L177)、[重置充要条件](../ILeanSafeAutonomyCBF/EventDriven/Reset.lean#L81)、[整段误差界](../ILeanSafeAutonomyCBF/EventDriven/Hold.lean#L94)与[独立下游](../integration/Downstream/IntegralDemo/EventHold.lean#L92)。
@@ -328,6 +328,10 @@
 **[P2-08 · 第七类事件首次触零后的重启](Chapter7Remediation.md#p2-08)**　[反例 164](Assumptions.md#restart-164)验证非零起步、触零与同步后无最早事件。[EVT-330 至 EVT-343](TheoremIndex.md#sign-restart)给出[选择性符号监测和迟滞监测](Chapter7Coverage.md#sign-restart)的安全条件，[独立下游](LibraryUsage.md#sign-restart)复用两种多段结论。
 
 **[P2-09 · 高阶成对证书与共同自车](Chapter7Remediation.md#p2-09)**　[反例 165](Assumptions.md#projection-165)排除仅靠共同指令保证物理相容的推论。[EVT-344 至 EVT-361](TheoremIndex.md#shared-ego)给出[重构、输入方向及高阶安全](Chapter7Coverage.md#shared-ego)的判据。见[双邻车调用](LibraryUsage.md#shared-ego)与[P2-05 至 P2-09 联合验收](Chapter7Remediation.md#p2-second)。
+
+**[P2-10 · 扰动路径与切换层传递](Chapter7Remediation.md#p2-10)**　[反例 166](Assumptions.md#flip-166)用均匀扰动取反验证第一层传递失效。[EVT-362 至 EVT-384](TheoremIndex.md#gap-jump)分别给出[连续路径与跳变修正](Chapter7Coverage.md#gap-jump)。[独立下游](LibraryUsage.md#gap-jump)在 600 段执行中检查扰动跳变、重采样、重选力及两侧安全。
+
+**[P2-11 · 低速阻力与经典解](Chapter7Remediation.md#p2-11)**　[反例 167](Assumptions.md#speed-167)核验最小点，[反例 168](Assumptions.md#rest-168)核验静止起步。[EVT-385 至 EVT-414](TheoremIndex.md#speed-floor)覆盖[正速与下确界两种方案](Chapter7Coverage.md#speed-floor)。[独立下游](LibraryUsage.md#speed-floor)区分可求解与可执行。[第四批联合验收](Chapter7Remediation.md#p2-final)覆盖两项及原 600 段回归。
 
 ## 第 8–10 章 · 最优控制与应用
 

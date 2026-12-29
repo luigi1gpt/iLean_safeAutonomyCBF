@@ -1,8 +1,8 @@
 # 第 7 章逐式核查 · 未知动力学与事件触发控制
 
-[P2-09 高阶共同自车](#shared-ego) · [反例 165](Assumptions.md#projection-165) · [路线 11](BookMap.md#step-11) · [P2-08 触零重启](#sign-restart) · [反例 164](Assumptions.md#restart-164) · [P2-07 严格改善](#highest-tower) · [反例 163](Assumptions.md#flat-163) · [P2-06 提前触发](#sample-guard) · [反例 162](Assumptions.md#late-162) · [P2-05 事件 2 驻留时间](#rate-dwell) · [反例 161](Assumptions.md#rate-161) · [P2-04 漂移更新](#drift-history) · [反例 160](Assumptions.md#drift-160) · [P2-03 目标排序](#objective-transfer) · [反例 159](Assumptions.md#objective-159) · [P2-02 模型 CLF](#model-clf) · [反例 158](Assumptions.md#max-norm-158) · [P2-01 边界可行性](#boundary-transfer) · [反例 157](Assumptions.md#restricted-cubic-157) · [P1-04 ACC 闭裕量](#gap-margin) · [反例 156](Assumptions.md#force-jump-156) · [P1-03 全时执行](#full-execution) · [反例 154](Assumptions.md#optimal-zeno-154) · [反例 155](Assumptions.md#fixed-escape-155) · [P1-02 高阶一致性](#high-uniform) · [反例 153](Assumptions.md#moving-search-153) · [整改台账](Chapter7Remediation.md) · [P1-01 严格重启](#restart-program) · [反例 152](Assumptions.md#restart-conflict-152) · [第 7.3 节](#acc73) · [反例 151](Assumptions.md#acc-sampling-151) · [重置](#reset73) · [鲁棒优化](#program73) · [采样安全](#hold73) · [图 7.2](#figure73) · [复验](#verify73) · [第 7.2.3 节](#multi-agent) · [反例 150](Assumptions.md#sign-150) · [共同输入](#joint723) · [安全推广](#safety723) · [本批复验](#verify723) · [多段安全](#multi-hold) · [反例 149](Assumptions.md#event-zeno-149) · [单智能体多段复验](#verify-multi) · [第 7.2.2 节](#high-hold) · [反例 148](Assumptions.md#mixed-evaluation-148) · [定理 7.2](#safety722) · [高阶单段复验](#verify722) · [一阶单段安全](#safety721) · [反例 147](Assumptions.md#robust-trigger-147) · [备注 7.1](#row721) · [事件优化](#program721) · [一阶复验](#verify-robust721) · [第 7.2.1 节](#event721) · [反例 146](Assumptions.md#vector-trigger-146) · [重置](#reset721) · [基础复验](#verify721) · [相对阶接口](Architecture.md#model-matching) · [反例 145](Assumptions.md#coordinate-145) · [独立下游](LibraryUsage.md#model-matching) · [复验方法](#verification) · [维护规则](#update)
+[P2-11 低速阻力](#speed-floor) · [反例 167](Assumptions.md#speed-167) · [反例 168](Assumptions.md#rest-168) · [P2-10 扰动切换](#gap-jump) · [反例 166](Assumptions.md#flip-166) · [P2-09 高阶共同自车](#shared-ego) · [反例 165](Assumptions.md#projection-165) · [路线 11](BookMap.md#step-11) · [P2-08 触零重启](#sign-restart) · [反例 164](Assumptions.md#restart-164) · [P2-07 严格改善](#highest-tower) · [反例 163](Assumptions.md#flat-163) · [P2-06 提前触发](#sample-guard) · [反例 162](Assumptions.md#late-162) · [P2-05 事件 2 驻留时间](#rate-dwell) · [反例 161](Assumptions.md#rate-161) · [P2-04 漂移更新](#drift-history) · [反例 160](Assumptions.md#drift-160) · [P2-03 目标排序](#objective-transfer) · [反例 159](Assumptions.md#objective-159) · [P2-02 模型 CLF](#model-clf) · [反例 158](Assumptions.md#max-norm-158) · [P2-01 边界可行性](#boundary-transfer) · [反例 157](Assumptions.md#restricted-cubic-157) · [P1-04 ACC 闭裕量](#gap-margin) · [反例 156](Assumptions.md#force-jump-156) · [P1-03 全时执行](#full-execution) · [反例 154](Assumptions.md#optimal-zeno-154) · [反例 155](Assumptions.md#fixed-escape-155) · [P1-02 高阶一致性](#high-uniform) · [反例 153](Assumptions.md#moving-search-153) · [整改台账](Chapter7Remediation.md) · [P1-01 严格重启](#restart-program) · [反例 152](Assumptions.md#restart-conflict-152) · [第 7.3 节](#acc73) · [反例 151](Assumptions.md#acc-sampling-151) · [重置](#reset73) · [鲁棒优化](#program73) · [采样安全](#hold73) · [图 7.2](#figure73) · [复验](#verify73) · [第 7.2.3 节](#multi-agent) · [反例 150](Assumptions.md#sign-150) · [共同输入](#joint723) · [安全推广](#safety723) · [本批复验](#verify723) · [多段安全](#multi-hold) · [反例 149](Assumptions.md#event-zeno-149) · [单智能体多段复验](#verify-multi) · [第 7.2.2 节](#high-hold) · [反例 148](Assumptions.md#mixed-evaluation-148) · [定理 7.2](#safety722) · [高阶单段复验](#verify722) · [一阶单段安全](#safety721) · [反例 147](Assumptions.md#robust-trigger-147) · [备注 7.1](#row721) · [事件优化](#program721) · [一阶复验](#verify-robust721) · [第 7.2.1 节](#event721) · [反例 146](Assumptions.md#vector-trigger-146) · [重置](#reset721) · [基础复验](#verify721) · [相对阶接口](Architecture.md#model-matching) · [反例 145](Assumptions.md#coordinate-145) · [独立下游](LibraryUsage.md#model-matching) · [复验方法](#verification) · [维护规则](#update)
 
-**当前范围**　以 [v0.6.0](Release.md#v0-6-0) 为稳定基线。第 7 章已完成 7 / 7 项，累计 383 条主库结论。[P2-09](Chapter7Remediation.md#p2-09) 新增 [18 条相容性、输入方向与高阶安全结论](TheoremIndex.md#shared-ego)。[P2-08](Chapter7Remediation.md#p2-08) 新增 [14 条符号监测与重启结论](TheoremIndex.md#sign-restart)。[P2-07](Chapter7Remediation.md#p2-07) 新增 [13 条局部相对阶与规范层结论](TheoremIndex.md#highest-tower)。[P2-06](Chapter7Remediation.md#p2-06) 新增 [18 条提前触发与采样监测结论](TheoremIndex.md#sample-guard)。[P2-05](Chapter7Remediation.md#p2-05) 新增 [9 条驻留时间结论](TheoremIndex.md#rate-dwell)。[P2-04](Chapter7Remediation.md#p2-04) 新增 [13 条漂移更新结论](TheoremIndex.md#drift-history)。[P2-03](Chapter7Remediation.md#p2-03) 新增 [11 条目标排序与最优性结论](TheoremIndex.md#objective-transfer)。[P2-02](Chapter7Remediation.md#p2-02) 新增 [12 条模型 CLF 与代价结论](TheoremIndex.md#model-clf)。[P2-01](Chapter7Remediation.md#p2-01) 以 `ae8081a` 为基线，新增 [11 条受限输入判据](TheoremIndex.md#boundary-transfer)。审查整改从 [`5dd4287`](Chapter7Remediation.md#checkpoint) 开始，P1-01 新增 [10 条结论](TheoremIndex.md#restart-program)，P1-02 新增 [16 条结论](TheoremIndex.md#high-uniform)，P1-03 新增 [18 条结论](TheoremIndex.md#full-execution)，P1-04 新增 [17 条结论](TheoremIndex.md#gap-margin)。
+**当前范围**　以 [v0.6.0](Release.md#v0-6-0) 为稳定基线。第 7 章已完成 7 / 7 项，累计 436 条主库结论。[P2-11](Chapter7Remediation.md#p2-11) 新增 [30 条低速阻力、鲁棒力界与解存在结论](TheoremIndex.md#speed-floor)。[P2-10](Chapter7Remediation.md#p2-10) 新增 [23 条扰动路径与层传递结论](TheoremIndex.md#gap-jump)。[P2-09](Chapter7Remediation.md#p2-09) 新增 [18 条相容性、输入方向与高阶安全结论](TheoremIndex.md#shared-ego)。[P2-08](Chapter7Remediation.md#p2-08) 新增 [14 条符号监测与重启结论](TheoremIndex.md#sign-restart)。[P2-07](Chapter7Remediation.md#p2-07) 新增 [13 条局部相对阶与规范层结论](TheoremIndex.md#highest-tower)。[P2-06](Chapter7Remediation.md#p2-06) 新增 [18 条提前触发与采样监测结论](TheoremIndex.md#sample-guard)。[P2-05](Chapter7Remediation.md#p2-05) 新增 [9 条驻留时间结论](TheoremIndex.md#rate-dwell)。[P2-04](Chapter7Remediation.md#p2-04) 新增 [13 条漂移更新结论](TheoremIndex.md#drift-history)。[P2-03](Chapter7Remediation.md#p2-03) 新增 [11 条目标排序与最优性结论](TheoremIndex.md#objective-transfer)。[P2-02](Chapter7Remediation.md#p2-02) 新增 [12 条模型 CLF 与代价结论](TheoremIndex.md#model-clf)。[P2-01](Chapter7Remediation.md#p2-01) 以 `ae8081a` 为基线，新增 [11 条受限输入判据](TheoremIndex.md#boundary-transfer)。审查整改从 [`5dd4287`](Chapter7Remediation.md#checkpoint) 开始，P1-01 新增 [10 条结论](TheoremIndex.md#restart-program)，P1-02 新增 [16 条结论](TheoremIndex.md#high-uniform)，P1-03 新增 [18 条结论](TheoremIndex.md#full-execution)，P1-04 新增 [17 条结论](TheoremIndex.md#gap-margin)。
 
 **第 7.3 节批次**　从 [`c052d84`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/c052d84363842d36c8ec7bd4ad23f9545c2e9dcf) 开始，新增 [24 条](TheoremIndex.md#unknown-acc)，涵盖车距的两阶导数、式 (7.37) 的校正残差、鲁棒力界与采样安全。
 
@@ -1243,6 +1243,7 @@ lake -d integration/Downstream --keep-toolchain --no-cache env leanchecker --ver
 | 真实车距和名义车距是否同阶？ | [模型与导数](#row73)区分固定参数计算与含时轨迹。 |
 | 状态同步后能否把误差导数也设为零？ | [重置审查](#reset73)分离历史残差、速度重新求值和换力。 |
 | 何时存在唯一的当前决策？ | [冻结问题](#program73)给出五维独立盒的充要判据。 |
+| 速度盒触及零时能否使用原 QP？ | [低速阻力与鲁棒力界](#speed-floor)分开检验最小点、力约束与经典解。 |
 | 连续监测与离散读数分别能证明什么？ | [保持段与递归可行性](#hold73)给出不同的执行证书和正反边界。 |
 | 如何解释仿真？ | [图 7.2](#figure73)逐项核查单位、初值、信号幅值和经验统计。 |
 
@@ -1363,11 +1364,129 @@ $$
 - **独立正例。** [下游项目](LibraryUsage.md#unknown-acc)沿用连续正例的参数，跟踪目标取 1，参考力为 3。证明每段起点的一个样本及变化界足够覆盖本段。[600 段验证](../integration/Downstream/IntegralDemo/UnknownACC.lean#L108)给出 30 秒连续两层安全，终点也能求解。该时域与原图相同，参数为项目自选。
 - **后继边界回归。** 另取 $M=1000,v=2,v_p=1$、力界 $[-10,10]$ N，真实及名义阻力系数为 $(2,1/2,1)$ 与 $(1,1,1)$，五个半径都取 $1/20$。[可行充要条件](../Tests/GapSuccessor.lean#L75)为 $b\ge2.3327475$。从 $b_0=2.3497475$ 出发，唯一零代价最优力为 7 N。[实际轨迹](../Tests/GapSuccessor.lean#L109)以速率 $-1$ 缩小车距，0.05 秒后[首触](../Tests/GapSuccessor.lean#L174)，全段两层安全。[重置时误差导数清零](../Tests/GapSuccessor.lean#L197)，但余量已减至 $2.2997475$，新鲁棒力上限为 $-43$ N，低于最小允许力 $-10$ N。[后继检验](../Tests/GapSuccessor.lean#L236)说明本段最优且安全仍不足以保证所选全盒 QP 递归可行。它不说明下一段物理上必然无法制动。
 
+<a id="gap-jump"></a>
+
+### P2-10 · 扰动路径与切换层传递
+
+[反例 166](Assumptions.md#flip-166) · [23 条公开结论](TheoremIndex.md#gap-jump) · [独立下游](LibraryUsage.md#gap-jump) · [验收台账](Chapter7Remediation.md#p2-10)
+
+书页 106 式 (7.33) 与书页 108 的扰动分布回答了两个不同的问题。前者给出车距余量 $b$ 的变化率 $q=\sigma_2+v_p-v$。后者规定固定时刻的取值分布，未指定不同时间的抽样关系。对恒等增益，令 $\psi_1=q+b$。每段使用本段的端点导数，先检查两侧 $\psi_1$ 如何衔接，再求解和认证新段。
+
+#### 同一分布，不同的切换结果
+
+反例 166 只抽取一次 $U\sim\mathcal U[-2,2]$，在切换时刻 $s$ 把 $U$ 改为 $-U$。[Lean 证明](../Tests/Counterexamples/GapFlip.lean#L223)覆盖同分布、几乎处处全路径有界以及非零样本在切换处不连续。在 $b(s)=1,\ v=v_p$ 时，切换前后第一层分别是 $1+U$ 和 $1-U$。联合事件 $\{\psi_1^-\ge0,\ \psi_1^+<0\}=\{U>1\}$ 的概率为 $1/4$。切换前合格的概率为 $3/4$，因此[条件概率为 $1/3$](../Tests/Counterexamples/GapFlip.lean#L253)。
+
+若始终使用同一常值 $U$，各时刻分布相同而联合失败概率为零。[对照证明](../Tests/GapCoupling.lean#L52)与[上界](../Tests/GapCoupling.lean#L28)说明，取反过程在这个固定状态下达到可能的最大联合失败概率。旧段和新段各有[真实车辆解](../Tests/Counterexamples/GapFlip.lean#L200)，切换前后各 $1/4$ 秒内余量均不小于 $1/2$。这一检验既不要求独立重抽，也不把层传递失败当作碰撞。
+
+#### 路线 A · 共用端点值，逐段控制增长
+
+- [EVT-362](TheoremIndex.md#evt-362)、[EVT-363](TheoremIndex.md#evt-363) 和 [EVT-364](TheoremIndex.md#evt-364) 从段内导数及界得到连续的 $q$、$q'=\sigma_2'-v'$，以及 $s\le t$ 时的估计 $\lvert q(t)-q(s)\rvert\le(L_\sigma+L_v)(t-s)$。前车速度固定。相邻段可有不同的单侧导数。
+- 由误差速率读数 $r=\sigma_2-h_2+\bar v-v$，[EVT-365](TheoremIndex.md#evt-365) 还原物理速率。[EVT-366](TheoremIndex.md#evt-366) 还需保持方程和限制域导数唯一性来识别真实二阶项。[EVT-367](TheoremIndex.md#evt-367) 在相邻段共用端点车速、扰动、前车速度和余量时传递第一层，允许模型同步和换力。
+- [EVT-368](TheoremIndex.md#evt-368) 和 [EVT-369](TheoremIndex.md#evt-369) 把五个监测量的导数界转成变化界。前四个来自保持方程，误差加速度的变化另需控制。[`Follows.guard`](../ILeanSafeAutonomyCBF/EventDriven/GapRegular.lean#L120) 以一次准确起始采样与逐通道预算构造原有 `Guard`。含噪采样仍要另计测量误差。
+- [连续正例](../Tests/GapContinuous.lean#L43)取 $\sigma_2(t)=\min(t,2-t)$，在 $[0,2]$ 内分别使用斜率 $1$ 和 $-1$。切换点 $t=1$ 处速率不可微，旧侧误差速率触界，新侧同步后为零，$b=41/2,\ q=1$。左右第一层均为 $43/2$。[两段安全](../Tests/GapContinuous.lean#L175)直接调用 `Decision.safe_hold`，不需要跨切换点求导。
+
+#### 路线 B · 分开记录左右速率
+
+保持实际车速、前车速度及余量在切换处连续，令 $\delta=\sigma_2^+-\sigma_2^-$。[EVT-370](TheoremIndex.md#evt-370) 给出 $q^+=q^-+\delta$。[EVT-371](TheoremIndex.md#evt-371) 说明公共速率恰好要求 $\delta=0$。[EVT-372](TheoremIndex.md#evt-372) 与 [EVT-373](TheoremIndex.md#evt-373) 进一步给出
+
+$$
+\psi_1^+=\psi_1^-+\delta,\qquad
+\psi_1^+\ge0\quad\Longleftrightarrow\quad\delta\ge-\psi_1^-.
+$$
+
+若只知道 $\lvert\delta\rvert\le R$，由 [EVT-374](TheoremIndex.md#evt-374)，所有允许跳量均安全当且仅当 $R\le\psi_1^-$。若本段从 $a$ 持续到 $s$，实际鲁棒行使 $\dot\psi_1+\psi_1\ge0$，则 [EVT-375](TheoremIndex.md#evt-375) 给出
+
+$$
+\psi_1(s^-)\ge e^{-(s-a)}\psi_1(a^+).
+$$
+
+当已知段长或其上界时，可用这个下界提前为负跳变留出余量。[精确等号和超界](../Tests/GapJump.lean#L22)验证闭阈值。若单位时间内第一层恒为 1，精确判据可以承受下降 1，指数下界只有 $e^{-1}$。[该正例](../Tests/GapJump.lean#L44)说明提前估计可能偏保守。
+
+#### 跳变后如何重算读数和控制力
+
+在切换处保留同一质量 $M$、车速和阻力规律，允许 $\sigma_1,\sigma_2,\sigma_3$ 及 $\dot\sigma_2$ 的单侧值改变。以旧力 $u^-$ 评价误差导数对，扰动变化造成的增量为
+
+$$
+J(u^-)=\left(\Delta\sigma_2,\
+\Delta\dot\sigma_2-\Delta\sigma_1-\Delta\sigma_3\,u^-/M\right).
+$$
+
+1. [EVT-376](TheoremIndex.md#evt-376) 将新侧读数分解为旧侧读数减校正量，加 $J(u^-)$ 及按新侧增益计算的同步和换力失配。[EVT-377](TheoremIndex.md#evt-377) 给出继续使用旧侧单次创新时严格入盒的精确判据。
+2. [EVT-378](TheoremIndex.md#evt-378) 先同步速度，仍取旧力，用右侧读数更新偏置，等价于给同步旧读数补上 $J(u^-)$。此处须能取得右侧信息。[EVT-379](TheoremIndex.md#evt-379) 再用新力还原物理速率和二阶项。整个过程没有对跳跃求导。
+3. 设换力半径为 $R_u\ge0$，加速度阈值为 $\mu$。[EVT-380](TheoremIndex.md#evt-380) 证明全窗留出裕量 $\eta$ 的充要条件为 $\lvert1-\sigma_3^+\rvert R_u\le M(\mu-\eta)$。[EVT-381](TheoremIndex.md#evt-381) 在 $\eta>0$、速率半径为正时保证窗内可行决策的两项误差导数严格入盒。实际调用时仍需使用新盒与新模型求解，验证该选择的保持解和增长界。
+
+[重采样测试](../Tests/GapResample.lean#L23)中第一层从 7 降至 6，沿用旧读数却无法严格重启。重采样后，原最优力 4 使加速度误差恰好触界。限制换力半径为 $1/2$ 后，[新最优力](../Tests/GapResample.lean#L89)为 $7/2$，保留[裕量 $1/40$](../Tests/GapResample.lean#L113)。这是一次切换检验，下面另给完整执行。
+
+#### 有限段递归与终点
+
+[EVT-382](TheoremIndex.md#evt-382) 将原共同速率执行嵌入零跳量情形。新的 [`JumpExecution`](../ILeanSafeAutonomyCBF/EventDriven/GapSwitch.lean#L25) 使用共同物理余量和每段自己的速率 $q_i$。要求每个新决策点按右侧速率核算制动预算，问题可行时求优，所得最优力有相应的执行、增长与监测证书。下一力窗以实际旧力为中心，且显式核对两侧速率差。
+
+[EVT-383](TheoremIndex.md#evt-383) 从初始两层非负出发，先用右侧预算推出当前问题可行，再以保持证书传播到左侧终点，最后用跳量判据传给下一段。每次满足精确跳量判据，等价于包含两侧第一层安全的整套 `Certified` 结论。反向仅使用右侧第一层非负，不能推广为单独保证 QP 可行或无碰撞的必要条件。
+
+[EVT-384](TheoremIndex.md#evt-384) 用每段已知的最大向下损失和段首指数估计替代精确终点检验。[独立下游](../integration/Downstream/IntegralDemo/GapNoise.lean#L191)证明 600 段按最优力执行、601 个决策点均有唯一最优对，且 30 秒内物理余量非负。各实际执行段开始时两项误差导数严格入盒。末点右迹只需两层非负与重新求解可行，未要求再执行一段。另行回归[原 600 段执行](../integration/Downstream/IntegralDemo/GapNoise.lean#L224)和[采样反例 151](../Tests/Counterexamples/InterSampleACC.lean#L333)。
+
+```powershell
+lake --no-cache build Tests.Counterexamples.GapFlip Tests.GapCoupling Tests.GapContinuous Tests.GapJump Tests.GapResample
+lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.GapNoise IntegralDemo.UnknownACC
+```
+
+<a id="speed-floor"></a>
+
+## 第 7.3 节 · 低速阻力与鲁棒力界
+
+[反例 167](Assumptions.md#speed-167) · [反例 168](Assumptions.md#rest-168) · [定理索引](TheoremIndex.md#speed-floor) · [下游用法](LibraryUsage.md#speed-floor) · [P2-11 验收](Chapter7Remediation.md#p2-11)
+
+原书第 106–108 页的式 (7.33)–(7.36) 涉及带符号阻力。库内[原阻力与正速延拓](../Examples/ACCResistance.lean#L58)分别在零点给出 $0$ 与 $c_0$。[车辆模型桥接](../Examples/UnknownACC.lean#L58)只在正速条件下替换阻力。下述两条路线和零速存在判据属于项目补充。算例采用归一化参数，保留 $\operatorname{sgn}(0)=0$。
+
+### 路线 A · 在严格正速域内使用原最小点接口
+
+设 $I=[v_c-s_v,v_c+s_v]$。[EVT-385](TheoremIndex.md#evt-385) 给出全盒正速的充要条件 $v_c-s_v>0$。对 $c_0\ne0$，[EVT-386](TheoremIndex.md#evt-386) 证明这也是带符号阻力与正速多项式在整个盒上一致的充要条件。此时 $c_2>0$，[EVT-387](TheoremIndex.md#evt-387) 将 $(2M-c_1)/(2c_2)$ 截到 $I$，直接给出旧 `Minimum` 见证。中心为正而左端为零仍不能替换。
+
+监测覆盖把名义速度限制在 $I$（[EVT-388](TheoremIndex.md#evt-388)），相同的盒内阻力可以沿给定保持解替换（[EVT-389](TheoremIndex.md#evt-389)）。真车速度另需满足以下任一组充分条件。
+
+- [EVT-390](TheoremIndex.md#evt-390) 要求速度跟踪误差至多为 $\varepsilon$ 且 $0\le\varepsilon<v_c-s_v$。同一时刻两种速度都严格为正。
+- [EVT-391](TheoremIndex.md#evt-391) 和 [EVT-392](TheoremIndex.md#evt-392) 直接使用真实速度导数下界 $\dot v\ge-D$。若 $D\ge0$ 且段首 $v(a)>D(b-a)$，则全段 $v(t)\ge v(a)-D(t-a)>0$。
+
+[非恒速执行](../Tests/GapPositive.lean#L75)在 $[0,1]$ 上令真速为 $1-t/25$、模型速度为 1、两车距读数均为 6，施力 3。逐项验证两场、扰动范围、监测、两种正速证书、硬约束与两层安全。原 [600 段正速算例](../integration/Downstream/IntegralDemo/UnknownACC.lean#L108)仍按原接口运行。
+
+### 路线 B · 直接约束速度项的下界
+
+写 $f(v)=F_n(v)/M-2v$。对左端为负、右端 $U\ge0$ 的盒，若 $f(v)=c\operatorname{sgn}(v)-dv+kv^2$ 且 $c,k>0,\ d\ge0$，令
+
+$$
+r=\min\{U,d/(2k)\},\qquad R=c-dr+kr^2.
+$$
+
+负支靠近零时从上方逼近 $-c$，零点实际取值为 0。$R$ 是正支连续延拓的最低值。[EVT-393](TheoremIndex.md#evt-393) 证明 $\inf_I f=\min\{-c,R\}$。[EVT-394](TheoremIndex.md#evt-394) 和 [EVT-395](TheoremIndex.md#evt-395) 给出最小点存在的充要条件 $R\le-c$，成立时可选 $r$。即使 $r=0$，公式仍有效，因为此时 $R=c>-c$，不会错误地选取零点。[EVT-396](TheoremIndex.md#evt-396) 特化为单位系数和[反例 167](Assumptions.md#speed-167)的未取得情形。[四组边界测试](../Tests/Counterexamples/SpeedInfimum.lean#L61)分别覆盖从左触零、从右触零、全负盒和 $R=-c$。
+
+对一般阻力，不需跨零公式的系数假设。记 $z_c$ 为名义车距余量中心，$s_z,w,\nu,\mu$ 分别为车距、误差、一阶误差与二阶误差的半径。定义
+
+$$
+C=-h_1-\mu+2(h_2+v_p-\nu)+z_c-s_z-w.
+$$
+
+已有最小点可提供下确界（[EVT-397](TheoremIndex.md#evt-397)）。对每个速度，其余四个坐标同时取下端的角点属于独立盒（[EVT-398](TheoremIndex.md#evt-398)）。因此整行处处至少为 $\eta$，等价于 $\eta+u/M-C$ 是速度项下界（[EVT-399](TheoremIndex.md#evt-399)）。给定任意可靠下界 $L$，整行至少为 $L+C-u/M$（[EVT-400](TheoremIndex.md#evt-400)）。若 $L=\inf_I f$，这个值正是整行下确界（[EVT-401](TheoremIndex.md#evt-401)），故 [EVT-402](TheoremIndex.md#evt-402) 给出
+
+$$
+\bigl(\forall p\in B,\ \operatorname{row}(p,u)\ge0\bigr)
+\iff u\le M(L+C).
+$$
+
+这里保留等号。即使没有最小点，界上也满足非严格鲁棒行。若另加坐标相关性，最坏角点未必可达，等价式的必要性需重新核查。
+
+### 从力界到保持解
+
+`FloorDecision.qp L` 把 $M(L+C)$ 与物理上限取较小者，保留 CLF 残差和代价。将参数从 $L$ 提高到 $K$，截断前力上限增加 $M(K-L)$（[EVT-403](TheoremIndex.md#evt-403)），硬可行集单调扩大（[EVT-404](TheoremIndex.md#evt-404)）。普通下界给出可靠性（[EVT-405](TheoremIndex.md#evt-405)），精确下确界保留全部鲁棒可行力（[EVT-406](TheoremIndex.md#evt-406)）。点态可行当且仅当物理下限不超过计算上限（[EVT-407](TheoremIndex.md#evt-407)）。[EVT-408](TheoremIndex.md#evt-408) 证明二次规划表示，[EVT-409](TheoremIndex.md#evt-409) 证明正罚权下可行与唯一最优对存在等价。实际安全还要求同一力的 `Follows`、监测证书和两层非负初值（[EVT-410](TheoremIndex.md#evt-410)）。旧接口提供最小点时，新旧 QP 整体相等（[EVT-411](TheoremIndex.md#evt-411)）。
+
+对冻结场 $\dot v=g(v)-c\operatorname{sgn}(v)$，若 $c>0$、$g$ 在零点连续，在正长区间含初始右导数的解从静止出发，则必有 $g(0)=0$（[EVT-412](TheoremIndex.md#evt-412)）。反向用恒零速度构造解。该判据对标量闭段（[EVT-413](TheoremIndex.md#evt-413)）及增加 $\dot z=q-v$ 的二维闭段（[EVT-414](TheoremIndex.md#evt-414)）均为充要条件。二维情形可取 $z(t)=z(a)+q(t-a)$。结论不涉及唯一性或其他解概念。
+
+[反例 168](Assumptions.md#rest-168)的 $g(0)=1/2$ 违反平衡条件。[下游对照](../integration/Downstream/IntegralDemo/GapEnvelope.lean#L63)固定单位车、零速中心及相同力界，仅改变名义车距余量中心。精确下确界为 $-1$，鲁棒上限为 $z_c-1$。当 $z_c=1$ 时，最优对 $(0,1)$ 有实解且全段安全，改用可靠下界 $-2$ 却会拒绝所有力。当 $z_c=2$ 时，唯一最优对 $(1/2,0)$ 无法从零速执行正时长的经典保持段。
+
 <a id="figure73"></a>
 
 ### 图 7.2 · 物理量、初值与统计范围
 
-核查 PDF 第 124 页图 7.2 和第 65 页表 4.1。式 (7.33) 的三个随机量按正文分别取区间 $[-0.2,0.2]$ m/s²、$[-2,2]$ m/s 和 $[0.9,1]$ 上的均匀分布。Lean 使用这些界限作路径条件，不指定随机过程。标准事件监测采样率 20 Hz，时间驱动比较步长 0.1 秒。采样次数、实际触发次数和 QP 成功求解次数需要分开。
+核查 PDF 第 124 页图 7.2 和第 65 页表 4.1。式 (7.33) 的三个随机量按正文分别取区间 $[-0.2,0.2]$ m/s²、$[-2,2]$ m/s 和 $[0.9,1]$ 上的均匀分布。原有确定性证书使用这些界限作路径条件。[反例 166](Assumptions.md#flip-166) 单独给出一种满足第二项分布的时间耦合。标准事件监测采样率 20 Hz，时间驱动比较步长 0.1 秒。采样次数、实际触发次数和 QP 成功求解次数需要分开。
 
 | 图示与文字 | 可核实的内容 | 限制 |
 | --- | --- | --- |
