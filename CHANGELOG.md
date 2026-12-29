@@ -2,6 +2,36 @@
 
 ## 未发布
 
+### 第 7 章 · P2-09 高阶证书与共同自车
+
+- [反例 165](docs/Assumptions.md#projection-165)验证了共同指令与逐对安全不能单独保证同一自车可实现。保留 EVT-166，补充其投影条件说明。
+- 新增 [EVT-344 至 EVT-361](docs/TheoremIndex.md#shared-ego)，证明共同自车状态和动力学相容性的充要条件、邻车控制方向的消去判据，以及相对坐标和直接成对坐标下的高阶多智能体安全定理。
+- [独立下游](docs/LibraryUsage.md#shared-ego)验证双邻车物理投影、重构与全时安全。[P2-05 至 P2-09 联合验收](docs/Chapter7Remediation.md#p2-second)涵盖反例 161 至 165 及 72 条公开结论。整改累计 13 / 18，版本保持 `0.6.0`。
+
+### 第 7 章 · P2-08 第七类事件触零后的重启
+
+- [反例 164](docs/Assumptions.md#restart-164)从非零输入列首次触零走到同步后无最早事件的下一段。真实输出全程严格为正。
+- 新增 [EVT-330 至 EVT-343](docs/TheoremIndex.md#sign-restart)，证明选择性符号监测和迟滞监测的首达条件、驻留判据、闭段安全与多段时间覆盖。两种方案均保留所有输入列的全域双端证书。
+- [同一物理算例](Tests/SignPolicies.lean)对比两种终点。[逐段复验](Tests/SignExecution.lean)给出两条无限执行的全时安全证明。[独立下游](docs/LibraryUsage.md#sign-restart)在双邻车场景复用两种多段定理。[本地整改](docs/Chapter7Remediation.md#p2-08)累计 12 / 18，项目版本保持 `0.6.0`。
+
+### 第 7 章 · P2-07 规范递推层和严格改善条件
+
+- 新增 [EVT-317 至 EVT-329](docs/TheoremIndex.md#highest-tower)，证明任意正阶规范层的最高阶误差系数公式。局部相对阶结合光滑性可通过迭代 Lie 括号推出输出微分非零。
+- [反例 163](docs/Assumptions.md#flat-163)验证一般层上删除严格改善条件后的一段失安。修正规范层后，独立误差盒上的鲁棒行对所有允许输入至多为 $-2$，且可达到。
+- [独立下游](docs/LibraryUsage.md#highest-tower)在非零模型误差下验证一般界和精确极值两种调用。[本地整改](docs/Chapter7Remediation.md#p2-07)累计 11 / 18，版本保持 `0.6.0`。
+
+### 第 7 章 · P2-06 提前触发与采样间监测安全
+
+- [SampleGuard](ILeanSafeAutonomyCBF/EventDriven/SampleGuard.lean) 和 [SampleWindow](ILeanSafeAutonomyCBF/EventDriven/SampleWindow.lean) 新增 [EVT-299 至 EVT-316](docs/TheoremIndex.md#sample-guard)。从有界测量误差、时间变化界、采样间隔与响应上限推出单保持段安全，并给出换输入后的读数修正条件。
+- 独立登记[反例 162](docs/Assumptions.md#late-162)。在允许迟检的时间容差解释下，给出固定参数的精确安全时限和任意正容差下的失安见证。
+- [正例与边界](docs/Chapter7Coverage.md#sample-guard)覆盖提前告警、响应终点、零增长、漏计裕量与切换重启。[独立下游](docs/LibraryUsage.md#sample-guard)复用公开入口验证两次授权后的五秒保持。[本地整改](docs/Chapter7Remediation.md#p2-06)累计 10 / 18，版本保持 `0.6.0`。
+
+### 第 7 章 · P2-05 事件 2 的时间变化界与驻留时间
+
+- [RateDwell](ILeanSafeAutonomyCBF/EventDriven/RateDwell.lean) 新增 [EVT-290 至 EVT-298](docs/TheoremIndex.md#rate-dwell)。将空间常数与沿解速度界合成时间界，保留重启时的初始速差，允许不同坐标采用不同增长界。
+- [反例 161](docs/Assumptions.md#rate-161) 在唯一最优指令下验证实际首次触界早于原书估计。[两种有效估计](docs/Chapter7Coverage.md#rate-dwell)分别给出保守下界和取等下界，另证零增长坐标不触发。
+- [独立下游](docs/LibraryUsage.md#rate-dwell)验证初始速差非零时的精确驻留时间。以 `b3a1f11` 为本批基线，[整改进度](docs/Chapter7Remediation.md#p2-05)为 9 / 18，项目版本保持 `0.6.0`。
+
 ### 第 7 章 · P2-04 历史补偿与重启
 
 - [DriftHistory](ILeanSafeAutonomyCBF/EventDriven/DriftHistory.lean) 新增 [EVT-277 至 EVT-289](docs/TheoremIndex.md#drift-history)，比较式 (7.20) 的完整历史累加、固定基准重构与单次增量，证明重复计入的偏差及严格重启条件。

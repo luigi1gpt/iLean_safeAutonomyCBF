@@ -12,7 +12,17 @@
 
 ## 当前开发进度 · 第 7 章审查整改
 
-[第 7 章只读审查报告](docs/第7章_未知动力学与事件触发控制理论库只读审查报告_67cc49b.pdf)已随 [PR #76](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/pull/76) 合入主分支。[检查点 `5dd4287` 的验证](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/52220553085)通过。[本章路线](docs/BookMap.md#step-11)已完成 **7 / 7**，[整改进度](docs/Chapter7Remediation.md)为 **8 / 18**。四项 P1 已随 [PR #77](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/pull/77) 合入主分支，[`ae8081a` 的验证](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/52302473225)通过。[P2-01 至 P2-04 联合验收](docs/Chapter7Remediation.md#p2-first)完成。开发版共 **248 个专题模块、1467 条公开定理与引理、160 个编号反例**。稳定版本仍为 `v0.6.0`。
+[第 7 章只读审查报告](docs/第7章_未知动力学与事件触发控制理论库只读审查报告_67cc49b.pdf)已随 [PR #76](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/pull/76) 合入主分支。[检查点 `5dd4287` 的验证](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/52220553085)通过。[本章路线](docs/BookMap.md#step-11)已完成 **7 / 7**，[整改进度](docs/Chapter7Remediation.md)为 **13 / 18**。四项 P1 已随 [PR #77](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/pull/77) 合入主分支，[`ae8081a` 的验证](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/52302473225)通过。[P2-01 至 P2-04 联合验收](docs/Chapter7Remediation.md#p2-first)已随 [PR #78](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/pull/78) 合入 [`b3a1f11`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/52353558869)。[P2-05 至 P2-09](docs/Chapter7Remediation.md#p2-second)已完成联合验收。开发版共 **260 个专题模块、1539 条公开定理与引理、165 个编号反例**。稳定版本仍为 `v0.6.0`。
+
+**[P2-09 · 相同的指令能否保证是同一辆自车？](docs/Chapter7Remediation.md#p2-09)**　[反例 165](docs/Assumptions.md#projection-165)中两个高阶系统使用同一零输入，各安全层均为正，却分别反推出自车位置 4 和 5。[相容性判据](docs/Chapter7Coverage.md#shared-ego)要求所有邻居在每个时刻还原同一状态。给定自车动力学时，还须验证重构轨迹满足该方程。[独立下游](docs/LibraryUsage.md#shared-ego)在双邻车场景验证了全时间距安全。
+
+**[P2-08 · 输入列首次触零后，下一次何时更新？](docs/Chapter7Remediation.md#p2-08)**　[反例 164](docs/Assumptions.md#restart-164)中系统始终安全，第一列在 $t=1$ 首次触零。按原三值符号重启时，每个 $t>1$ 都满足事件条件，因而没有最早时刻。保留完整双端鲁棒约束后，[只监测第二列](docs/Chapter7Coverage.md#sign-restart)在 $t=3$ 触及位移边界，[采用单位迟滞带](docs/LibraryUsage.md#sign-restart)在 $t=2$ 恢复第一列监测。[两种修正后的时钟](Tests/SignExecution.lean)都覆盖未来半轴，且每段安全。
+
+**[P2-07 · 真实相对阶能否保证严格改善？](docs/Chapter7Remediation.md#p2-07)**　对一般递推层，仅凭真实相对阶无法保证。[反例 163](docs/Assumptions.md#flat-163)中真实与模型完全一致，鲁棒行取等，真实输出在首次触界前已经变负。[规范递推层](docs/Chapter7Coverage.md#highest-tower)的最高阶误差系数恰为真实输出微分。可直接验证其非零，或在相对阶域内点利用光滑性推出非零。见[下游正例](docs/LibraryUsage.md#highest-tower)。
+
+**[P2-06 · 触发后有延迟，怎样保证切换前安全？](docs/Chapter7Remediation.md#p2-06)**　[反例 162](docs/Assumptions.md#late-162)表明，若容差允许迟检，任意统一的正时间容差都可能失效。[提前阈值](docs/Chapter7Coverage.md#sample-guard)同时扣除测量误差、两次检查之间的变化和执行延迟内的变化。[正例](Tests/EarlyStop.lean#L99)在 $1/4$ 秒告警，证明直至 $3/8$ 秒换输入生效时仍然安全。见[下游用法](docs/LibraryUsage.md#sample-guard)。
+
+**[P2-05 · 事件 2 最早何时触发？](docs/Chapter7Remediation.md#p2-05)**　[反例 161](docs/Assumptions.md#rate-161)中速差为 $(3t,0)$，在 $1/3$ 秒首次触界，早于原书估计的 $1/2$ 秒。用[两侧空间常数和速度界](docs/Chapter7Coverage.md#rate-dwell)可证 $1/6$ 秒下界，直接计算时间变化率得到精确下界 $1/3$ 秒。[独立下游](docs/LibraryUsage.md#rate-dwell)验证初始速差非零时要先扣除已用裕量。
 
 **[P2-04 · 为何同步后仍会重复补偿？](docs/Chapter7Remediation.md#p2-04)**　[反例 160](docs/Assumptions.md#drift-160)中，最优指令保持为 $1$，第二次更新后速差落在边界，继续按下一次等号触发则第三次更新后越界。[固定基准重构和单次增量](docs/Chapter7Coverage.md#drift-history)都能在本例恢复严格重启。修正后的第 11 个间隔为 $10/11$。另见[独立下游的切换指令](docs/LibraryUsage.md#drift-history)。
 
@@ -42,7 +52,7 @@
 
 [式 (7.32) 与多智能体安全推广定理](docs/Chapter7Coverage.md#multi-agent)见[定理索引](docs/TheoremIndex.md#multi-agent)和[双邻居下游算例](docs/LibraryUsage.md#multi-agent)。
 
-**变号事件一定有首次时刻吗？**　[反例 150](docs/Assumptions.md#sign-150)中，两台积分器的安全余量为 $t^2+3$，第一列系数为 $2t$。从零起步时，三值符号在任意正时刻都与初始符号不同，因而没有首个正时刻。若连续列在段首非零，[首次符号变化等价于首次触零](docs/TheoremIndex.md#evt-136)。
+**变号事件一定有首次时刻吗？**　[反例 150](docs/Assumptions.md#sign-150)中，两台积分器的安全余量为 $t^2+3$，第一列系数为 $2t$。从零起步时，三值符号在任意正时刻都与初始符号不同，因而没有首个正时刻。若连续列在段首非零，[首次符号变化等价于首次触零](docs/TheoremIndex.md#evt-136)。触零后若再次从零起算，同样可能没有最早时刻，见[反例 164](docs/Assumptions.md#restart-164)。
 
 **各自有解就能共同执行吗？**　[双邻居算例](Tests/PairControl.lean#L92)给出该例有共同输入的精确条件 $v\le-1/4$。对一般有界标量输入，[端点判据](docs/TheoremIndex.md#evt-149)同时处理零系数和跨零区间。对满足证书的给定执行，[一阶与高阶推广定理](docs/Chapter7Coverage.md#safety723)允许一个邻居提前触发，也允许同时触发。若要得到整个半轴上的结论，需另验[共同时间覆盖](docs/Chapter7Coverage.md#seven723)。
 
@@ -416,12 +426,12 @@ rev = "v0.6.0"
 
 [完整架构设计方案](docs/Architecture.md)说明模块依赖和七阶段路线。[当前开发版](docs/Architecture.md#multi-agent)在共同执行、监测和重置接口之上，用 `Robust.Bounds` 处理输入符号，用 `EventDriven` 连接成对与联合搜索域、事件决策、单段安全、换段衔接与共同时间覆盖。式 (2.20) 的有限时域安全性与[采样执行](docs/Architecture.md#sampled)共用[任意起点的区间安全判据](docs/TheoremIndex.md#cbf-006)。式 (2.21) 的逐点最优性、[连续反馈下的跟踪](docs/Architecture.md#relaxed)和保持期间的安全性各有独立条件。
 
-使用 `import ILeanSafeAutonomyCBF` 即可访问主库的全部公开声明，命名空间为 `SafeAutonomyCBF`。[总入口](ILeanSafeAutonomyCBF.lean)直接公开导入以下 130 个模块，传递覆盖[全部 248 个专题模块](docs/Architecture.md#modules)。`EventDriven.DriftHistory` 区分三种漂移更新规则，给出重启时的速差判据。`EventDriven.ObjectiveTransfer` 提供冻结决策、保持段与原始代价的比较判据。`EventDriven.ModelCLF` 将模型的 CLF 行与沿解导数联系起来。`Dynamics.BoundaryTransfer` 提供受限输入下的边界可行性判据。`EventDriven.Execution` 定义全时物理执行，`EventDriven.FullSafety` 将各段触界证书用于真实解的拼接。`EventDriven.HighUniform` 将监测盒上的统一递推条件用于高阶保持段，`EventDriven.HighFamily` 为依赖输入的递推族提供共同界。`EventDriven.RestartProgram` 将带重启裕量的冻结决策接入定理 7.1 的单段条件版。`RACBF.Gap` 提供二阶双链安全、扰动预算与力界投影。`AdaptiveComparison` 命名空间提供输入投影、轨迹接受、最优执行迁移、维数比较与混合模型。`Synthesis.RelaxationFeasibility` 导出 RACBF 逐点优化和递归定理。`Adaptive.RelaxationTracking` 与 `Adaptive.RelaxationNoise` 处理辅助跟踪和受扰保持。`Adaptive.Relaxation` 和 `Adaptive.RelaxationInput` 导出 RACBF 的安全与联合输入接口。`Synthesis.AdaptiveHoldMargin` 经 `Synthesis.DisturbedHold` 导出鲁棒保持与裕量判据。`Dynamics.LocalGrowth` 提供分时间窗延拓、线性增长和紧集判据。`Adaptive.Existence` 将全时解存在性与两类自适应障碍证书结合。`Synthesis.AdaptiveRetarget` 提供目标迁移与任意切换判据。`Synthesis.AdaptiveProcess` 导出增广过程的联合解、实际输入与物理安全投影。`Synthesis.AdaptiveFeasibility` 导出时变盒、跟踪、目标、冻结程序与递归定理。`Adaptive.Strict` 导出增广系统与严格保持，`Adaptive.ConstantChain` 导出高阶标量选权。`Learning.Replay` 导出第 5.1 节的五个基础模块。`Learning.ScoreEvidence` 提供指定分数的首次取等、执行见证和固定罚权比较。`Learning.Generalization` 提供有限覆盖与原始问题的平移复用。`Learning.TranslatedReplay` 经 `Learning.FeedbackTranslation` 导出增广决策、最优回放及反馈批次的平移判据。`Learning.RegularDepth` 提供单步可靠性判据，经 `Learning.ReplayChoice` 导出选解和标签判据，经 `Learning.Horizon` 导出完整窗口和进展判据，经 `Learning.FeedbackReplay` 导出增广 QP、反馈训练和分类区域。`Learning.StoppingRate` 导出失败率换算、统计报告与停止判据。`Learning.FeedbackGuarantee` 提取实际替换，限定首停保证的范围。`Learning.AugmentedMargin` 用共同输入余量或闭性验证目标域。`Learning.AugmentedHold` 导出增广最优保持的安全证书与存在性定理。`Learning.ScoreDerivative` 和 `Learning.TransverseEvent` 给出网格与连续首触评分的可微条件。`Learning.ReplayDiagnosis` 和 `Learning.SearchPriority` 给出回放诊断和严格运行规则。`Learning.PowerSmooth`、`Learning.PowerChain` 和 `Learning.RowDerivative` 给出幂次判据、逐层正则性和沿解的真实变化率。`Learning.GlobalRestarts` 提供可行初态上的解存在判据和两条全局重启定理。`Learning.ContinuousLabels` 给出连续精确分类的充要条件，`Learning.ClosedRegion` 从正则性证书推出接受域的闭性。`Feasibility.RowBridge` 导出多行物理计划、标量编码和固定时域重启接口。`Constraints.OpposedRows` 给出两条硬约束转向系数相反时的共同可行条件。`SampledData.BrakingLoss` 提供有限步制动下的位移损失公式和界。
+使用 `import ILeanSafeAutonomyCBF` 即可访问主库的全部公开声明，命名空间为 `SafeAutonomyCBF`。[总入口](ILeanSafeAutonomyCBF.lean)直接公开导入以下 141 个模块，传递覆盖[全部 260 个专题模块](docs/Architecture.md#modules)。`EventDriven.Compatibility` 与 `EventDriven.HighNetwork` 连接共同物理状态与高阶安全，`EventDriven.PairColumn` 与 `EventDriven.HighPair` 处理成对控制方向及七类事件。`EventDriven.SignBand` 与 `EventDriven.SignSafety` 支持触零后的迟滞重启与选择性符号监测。`EventDriven.HighestTower` 和 `EventDriven.TowerSafety` 将规范递推的最高阶误差系数与真实输出微分联系起来。`EventDriven.SampleGuard`、`EventDriven.SampleWindow` 给出提前阈值、有限检查序列和切换重启条件。`EventDriven.RateDwell` 给出事件 2 的增长界和逐坐标驻留时间估计。`EventDriven.DriftHistory` 区分三种漂移更新规则，给出重启时的速差判据。`EventDriven.ObjectiveTransfer` 提供冻结决策、保持段与原始代价的比较判据。`EventDriven.ModelCLF` 将模型的 CLF 行与沿解导数联系起来。`Dynamics.BoundaryTransfer` 提供受限输入下的边界可行性判据。`EventDriven.Execution` 定义全时物理执行，`EventDriven.FullSafety` 将各段触界证书用于真实解的拼接。`EventDriven.HighUniform` 将监测盒上的统一递推条件用于高阶保持段，`EventDriven.HighFamily` 为依赖输入的递推族提供共同界。`EventDriven.RestartProgram` 将带重启裕量的冻结决策接入定理 7.1 的单段条件版。`RACBF.Gap` 提供二阶双链安全、扰动预算与力界投影。`AdaptiveComparison` 命名空间提供输入投影、轨迹接受、最优执行迁移、维数比较与混合模型。`Synthesis.RelaxationFeasibility` 导出 RACBF 逐点优化和递归定理。`Adaptive.RelaxationTracking` 与 `Adaptive.RelaxationNoise` 处理辅助跟踪和受扰保持。`Adaptive.Relaxation` 和 `Adaptive.RelaxationInput` 导出 RACBF 的安全与联合输入接口。`Synthesis.AdaptiveHoldMargin` 经 `Synthesis.DisturbedHold` 导出鲁棒保持与裕量判据。`Dynamics.LocalGrowth` 提供分时间窗延拓、线性增长和紧集判据。`Adaptive.Existence` 将全时解存在性与两类自适应障碍证书结合。`Synthesis.AdaptiveRetarget` 提供目标迁移与任意切换判据。`Synthesis.AdaptiveProcess` 导出增广过程的联合解、实际输入与物理安全投影。`Synthesis.AdaptiveFeasibility` 导出时变盒、跟踪、目标、冻结程序与递归定理。`Adaptive.Strict` 导出增广系统与严格保持，`Adaptive.ConstantChain` 导出高阶标量选权。`Learning.Replay` 导出第 5.1 节的五个基础模块。`Learning.ScoreEvidence` 提供指定分数的首次取等、执行见证和固定罚权比较。`Learning.Generalization` 提供有限覆盖与原始问题的平移复用。`Learning.TranslatedReplay` 经 `Learning.FeedbackTranslation` 导出增广决策、最优回放及反馈批次的平移判据。`Learning.RegularDepth` 提供单步可靠性判据，经 `Learning.ReplayChoice` 导出选解和标签判据，经 `Learning.Horizon` 导出完整窗口和进展判据，经 `Learning.FeedbackReplay` 导出增广 QP、反馈训练和分类区域。`Learning.StoppingRate` 导出失败率换算、统计报告与停止判据。`Learning.FeedbackGuarantee` 提取实际替换，限定首停保证的范围。`Learning.AugmentedMargin` 用共同输入余量或闭性验证目标域。`Learning.AugmentedHold` 导出增广最优保持的安全证书与存在性定理。`Learning.ScoreDerivative` 和 `Learning.TransverseEvent` 给出网格与连续首触评分的可微条件。`Learning.ReplayDiagnosis` 和 `Learning.SearchPriority` 给出回放诊断和严格运行规则。`Learning.PowerSmooth`、`Learning.PowerChain` 和 `Learning.RowDerivative` 给出幂次判据、逐层正则性和沿解的真实变化率。`Learning.GlobalRestarts` 提供可行初态上的解存在判据和两条全局重启定理。`Learning.ContinuousLabels` 给出连续精确分类的充要条件，`Learning.ClosedRegion` 从正则性证书推出接受域的闭性。`Feasibility.RowBridge` 导出多行物理计划、标量编码和固定时域重启接口。`Constraints.OpposedRows` 给出两条硬约束转向系数相反时的共同可行条件。`SampledData.BrakingLoss` 提供有限步制动下的位移损失公式和界。
 
 `v0.4.0` 比 `v0.3.0` 多 19 个直接导入，分别是 `CBF.Restricted`、`Constraints.SymmetricBox`、`Feasibility.CandidateDomain`、`Feasibility.Comparison`、`Feasibility.FiniteHorizon`、`Feasibility.LowerBound`、`Feasibility.Positive`、`Feasibility.SecondOrder`、`OptimalControl.CostShift`、`OptimalControl.SquaredEffort`、`Optimization.RelaxedInterval`、`SampledData.StoppingMargin`、`SampledData.TrackingError`、`Synthesis.DirectResidual`、`Synthesis.FeasibilityQP`、`Synthesis.HeldEndpoint`、`Synthesis.HeldFeasibility`、`Synthesis.HighOrderFeasibility` 和 `Synthesis.HOCBFMargin`。
 
 <details>
-<summary>展开 130 个模块的导入语句</summary>
+<summary>展开 141 个模块的导入语句</summary>
 
 ```lean
 import ILeanSafeAutonomyCBF.Adaptive.ComparisonTrajectory
@@ -453,6 +463,7 @@ import ILeanSafeAutonomyCBF.Dynamics.GlobalExistence
 import ILeanSafeAutonomyCBF.Dynamics.LocalGrowth
 import ILeanSafeAutonomyCBF.Dynamics.ModelMatching
 import ILeanSafeAutonomyCBF.Dynamics.RelativeDegree
+import ILeanSafeAutonomyCBF.EventDriven.Compatibility
 import ILeanSafeAutonomyCBF.EventDriven.DriftHistory
 import ILeanSafeAutonomyCBF.EventDriven.Dwell
 import ILeanSafeAutonomyCBF.EventDriven.Execution
@@ -464,19 +475,29 @@ import ILeanSafeAutonomyCBF.EventDriven.GapMargin
 import ILeanSafeAutonomyCBF.EventDriven.GapReset
 import ILeanSafeAutonomyCBF.EventDriven.HighExtrema
 import ILeanSafeAutonomyCBF.EventDriven.HighFamily
+import ILeanSafeAutonomyCBF.EventDriven.HighNetwork
+import ILeanSafeAutonomyCBF.EventDriven.HighPair
 import ILeanSafeAutonomyCBF.EventDriven.HighProgram
 import ILeanSafeAutonomyCBF.EventDriven.HighSafety
 import ILeanSafeAutonomyCBF.EventDriven.HighSequence
 import ILeanSafeAutonomyCBF.EventDriven.HighUniform
+import ILeanSafeAutonomyCBF.EventDriven.HighestTower
 import ILeanSafeAutonomyCBF.EventDriven.JointControl
 import ILeanSafeAutonomyCBF.EventDriven.LowSequence
 import ILeanSafeAutonomyCBF.EventDriven.ModelCLF
 import ILeanSafeAutonomyCBF.EventDriven.Network
 import ILeanSafeAutonomyCBF.EventDriven.ObjectiveTransfer
+import ILeanSafeAutonomyCBF.EventDriven.PairColumn
 import ILeanSafeAutonomyCBF.EventDriven.Program
+import ILeanSafeAutonomyCBF.EventDriven.RateDwell
 import ILeanSafeAutonomyCBF.EventDriven.RestartProgram
 import ILeanSafeAutonomyCBF.EventDriven.Safety
+import ILeanSafeAutonomyCBF.EventDriven.SampleGuard
+import ILeanSafeAutonomyCBF.EventDriven.SampleWindow
 import ILeanSafeAutonomyCBF.EventDriven.SecondOrder
+import ILeanSafeAutonomyCBF.EventDriven.SignBand
+import ILeanSafeAutonomyCBF.EventDriven.SignSafety
+import ILeanSafeAutonomyCBF.EventDriven.TowerSafety
 import ILeanSafeAutonomyCBF.Feasibility.CandidateDomain
 import ILeanSafeAutonomyCBF.Feasibility.Comparison
 import ILeanSafeAutonomyCBF.Feasibility.FiniteHorizon
@@ -740,7 +761,11 @@ python -B scripts/test_evidence.py -v
 | 第 6.3.3 节 · RACBF-ACC | `RACBF.Gap.safe_on`、`box_iff`、`strict_iff`、`exists_jointHold_iff` | [整段共同输入](docs/LibraryUsage.md#racbf-hold) · [反例 132](docs/Assumptions.md#racbf-132) · [安全与递归](docs/Chapter6Coverage.md#execution633) · [反例 128](docs/Assumptions.md#racbf-128) · [使用示例](docs/LibraryUsage.md#racbf-acc) |
 | 第 6.3.2 节 · 两种自适应方法的比较 | `AdaptiveComparison.comparison`、`finite_comparison`、`Sampled.all_transfer`、`dimension_order`、`Hybrid.safe_on` | [比较条件](docs/Chapter6Coverage.md#projection632) · [反例 127](docs/Assumptions.md#adaptive-127) · [使用示例](docs/LibraryUsage.md#adaptive-comparison) |
 | 第 7.2.2 节 · 高阶递推一致性 | `HighData.monitorBox`、`HighData.UniformOn`、`HighData.UniformOn.on_hold` | [统一条件](ILeanSafeAutonomyCBF/EventDriven/HighUniform.lean) · [递推族共同界](ILeanSafeAutonomyCBF/EventDriven/HighFamily.lean) · [定理索引](docs/TheoremIndex.md#high-uniform) |
+| 第 7.2.2 节 · 规范层与严格改善 | `HighData.highest_eq_of_tower`、`HighData.highest_ne_zero_of_degree`、`HighBound.on_hold_of_tower` | [规范层](ILeanSafeAutonomyCBF/EventDriven/HighestTower.lean) · [局部相对阶](ILeanSafeAutonomyCBF/Dynamics/DegreeBracket.lean) · [单段安全](ILeanSafeAutonomyCBF/EventDriven/TowerSafety.lean) |
+| 第 7.2.3 节 · 触零重启 | `watchCols`、`SignBand.signal`、`watched_hold`、`selected_low`、`band_low` | [迟滞监测](ILeanSafeAutonomyCBF/EventDriven/SignBand.lean) · [安全性](ILeanSafeAutonomyCBF/EventDriven/SignSafety.lean) · [下游复用](integration/Downstream/IntegralDemo/SignPolicies.lean) |
+| 第 7.2.3 节 · 共同自车与高阶安全 | `exists_relative_iff`、`seven_high`、`relative_high_iff`、`seven_high_pair` | [相容性](ILeanSafeAutonomyCBF/EventDriven/Compatibility.lean) · [高阶安全](ILeanSafeAutonomyCBF/EventDriven/HighNetwork.lean) · [独立下游](integration/Downstream/IntegralDemo/SharedConvoy.lean) |
 | 第 7.2.1 节 · 算法 1 的重启条件 | `Program.CanRestart`、`Program.guarded`、`Program.guarded_safe_on_hold` | [带裕量的冻结决策](ILeanSafeAutonomyCBF/EventDriven/RestartProgram.lean) · [条件与适用范围](docs/Chapter7Coverage.md#restart-program) |
+| 第 7.2.1 节 · 采样间监测安全 | `earlyThreshold`、`Monitor.Sampled`、`Bound.sampled_on_hold`、`IsModelReset.sampled_rate` | [阈值与安全](ILeanSafeAutonomyCBF/EventDriven/SampleGuard.lean) · [采样与重启](ILeanSafeAutonomyCBF/EventDriven/SampleWindow.lean) · [定理索引](docs/TheoremIndex.md#sample-guard) |
 
 ### 定义中的约定
 

@@ -4,7 +4,17 @@
 
 每条主库公开具名定理或引理都有独立编号。按下表选择要证明的结论，也可用 Ctrl+F 搜索中文、英文、编号或 Lean 名称。条目中的完整声明名链接到源码对应行，复制名称即可在 Lean 中查询。
 
-**[三种漂移更新与严格重启](Chapter7Coverage.md#drift-history) · 开发版**　新增 [EVT-277 至 EVT-289](#drift-history)，主库累计 1467 条。见[反例 160](Assumptions.md#drift-160)、[两种修正的等价性](#evt-278)、[累计时的严格重启判据](#evt-286)及[下游切换正例](LibraryUsage.md#drift-history)。
+**[高阶证书与共同自车](Chapter7Coverage.md#shared-ego) · 开发版**　新增 [EVT-344 至 EVT-361](#shared-ego)，主库累计 1539 条。见[反例 165](Assumptions.md#projection-165)、[相容性判据](#evt-347)、[真实动力学](#evt-357)与[直接成对坐标](#evt-361)。
+
+**[第七类事件的触零重启](Chapter7Coverage.md#sign-restart)**　[EVT-330 至 EVT-343](#sign-restart)。见[反例 164](Assumptions.md#restart-164)、[选择性监测](#evt-342)和[迟滞监测](#evt-343)。
+
+**[规范递推层与严格改善条件](Chapter7Coverage.md#highest-tower)**　[EVT-317 至 EVT-329](#highest-tower)。见[反例 163](Assumptions.md#flat-163)、[最高阶系数公式](#evt-325)、[邻域相对阶](#evt-328)和[单段安全](#evt-329)。
+
+**[提前触发与采样间监测安全](Chapter7Coverage.md#sample-guard)**　[EVT-299 至 EVT-316](#sample-guard)。见[反例 162](Assumptions.md#late-162)、[最坏情形判据](#evt-311)、[单段安全](#evt-309)和[重启读数](#evt-316)。
+
+**[事件 2 的时间变化界与驻留时间](Chapter7Coverage.md#rate-dwell)**　[EVT-290 至 EVT-298](#rate-dwell)。见[反例 161](Assumptions.md#rate-161)、[三类事件的共同下界](#evt-294)、[空间界与速度界](#evt-296)和[非零初值](LibraryUsage.md#rate-dwell)。
+
+**[三种漂移更新与严格重启](Chapter7Coverage.md#drift-history)**　[EVT-277 至 EVT-289](#drift-history)。见[反例 160](Assumptions.md#drift-160)、[两种修正的等价性](#evt-278)、[累计时的严格重启判据](#evt-286)及[下游切换正例](LibraryUsage.md#drift-history)。
 
 **[冻结最优性与原始 OCP](Chapter7Coverage.md#objective-transfer)**　[EVT-266 至 EVT-276](#objective-transfer)。见[反例 159](Assumptions.md#objective-159)、[严格反序判据](#evt-272)、[全部竞争者的最优性判据](#evt-274)与[独立下游](LibraryUsage.md#objective-transfer)。
 
@@ -19190,7 +19200,7 @@ import ILeanSafeAutonomyCBF
 | 数学假设 | 各对高阶证书、共同指令、全局首次事件、首段物理低层安全、逐次低层衔接及时间覆盖成立。 |
 | 数学结论 | 目标时间集上每对真实输出均非负。 |
 | Lean 声明 | [`SafeAutonomyCBF.EventDriven.multi_high`](../ILeanSafeAutonomyCBF/EventDriven/MultiSafety.lean#L83) |
-| 适用限制 | 低层传递须逐对验证，未要求各对的阶数相同。 |
+| 适用限制 | 低层传递须逐对验证，允许不同阶次。各对轨迹可独立给定。共同物理自车须另验[投影一致性](Chapter7Coverage.md#shared-ego)，见[反例 165](Assumptions.md#projection-165)。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
 <a id="evt-167"></a>
@@ -20945,6 +20955,1034 @@ import ILeanSafeAutonomyCBF
 | 数学结论 | 更新后的每个速差分量严格落在对应阈值内。 |
 | Lean 声明 | [`SafeAutonomyCBF.EventDriven.IsModelReset.innovation_strict`](../ILeanSafeAutonomyCBF/EventDriven/DriftHistory.lean#L151) |
 | 适用限制 | 不能推出给定时长内始终不触界。见[独立下游](LibraryUsage.md#drift-history)。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="rate-dwell"></a>
+
+## 第 7.2.1 节 · 事件 2 的时间变化界与驻留时间
+
+<a id="evt-290"></a>
+
+### EVT-290 · 真实与模型速度变化界相加
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Growth of a difference from two temporal bounds |
+| 来源 | [第 7.2.1 节 · 算法 1 前的事件 2 驻留下界（项目修正与推论）](Chapter7Coverage.md#rate-dwell) |
+| 数学假设 | 两条标量速度读数在闭保持段上相对段首的变化分别受 $P(t-a)$ 和 $Q(t-a)$ 控制。 |
+| 数学结论 | 速差具有变化界 $(P+Q)(t-a)$，可用裕量为 $r-\lvert p(a)-q(a)\rvert$。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.FaceDwell.of_sub_growth`](../ILeanSafeAutonomyCBF/EventDriven/RateDwell.lean#L31) |
+| 适用限制 | 须另证段首裕量为正，允许只相对起点估计。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-291"></a>
+
+### EVT-291 · 正裕量触界迫使增长上界严格为正
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Positive growth bound at a contact with slack |
+| 来源 | [第 7.2.1 节 · 算法 1 前的事件 2 驻留下界（项目修正与推论）](Chapter7Coverage.md#rate-dwell) |
+| 数学假设 | 标量面满足 `FaceDwell`，裕量为正，段末不早于段首且读数绝对值达到半径。 |
+| 数学结论 | 增长上界 $K>0$。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.FaceDwell.pos_of_hit`](../ILeanSafeAutonomyCBF/EventDriven/RateDwell.lean#L41) |
+| 适用限制 | 未触界时不保证增长上界严格为正。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-292"></a>
+
+### EVT-292 · 零增长坐标在段内保持严格裕量
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | No contact under a nonpositive growth bound |
+| 来源 | [第 7.2.1 节 · 算法 1 前的事件 2 驻留下界（项目修正与推论）](Chapter7Coverage.md#rate-dwell) |
+| 数学假设 | 标量面有正裕量，`FaceDwell` 给出的增长上界非正。 |
+| 数学结论 | 闭段内每个时刻的读数绝对值严格小于半径。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.FaceDwell.no_hit_of_nonpos`](../ILeanSafeAutonomyCBF/EventDriven/RateDwell.lean#L50) |
+| 适用限制 | 结论仅限当前坐标与保持段。无需对零作除法。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-293"></a>
+
+### EVT-293 · 以裕量核验单个坐标的驻留时间
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Dwell from a coordinate time budget |
+| 来源 | [第 7.2.1 节 · 算法 1 前的事件 2 驻留下界（项目修正与推论）](Chapter7Coverage.md#rate-dwell) |
+| 数学假设 | 标量面有正裕量 $\eta$，满足 $\delta K\le\eta$，段末不早于段首且在该面触界。 |
+| 数学结论 | 该段历时至少为 $\delta$。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.FaceDwell.dwell_of_budget`](../ILeanSafeAutonomyCBF/EventDriven/RateDwell.lean#L58) |
+| 适用限制 | 得到正下界还要选择 $\delta>0$。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-294"></a>
+
+### EVT-294 · 各坐标独立估计下的三类事件驻留下界
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Common dwell from coordinate-wise budgets |
+| 来源 | [第 7.2.1 节 · 算法 1 前的事件 2 驻留下界（项目修正与推论）](Chapter7Coverage.md#rate-dwell) |
+| 数学假设 | 初值严格在盒内。对状态误差、速差和位移的每个分量，分别给出变化界及同一时间预算，已知首次分量触界。 |
+| 数学结论 | 首次事件与段首的时间差至少为 $\delta$，允许各坐标的增长界不同或为零。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Monitor.dwell_le_of_faces`](../ILeanSafeAutonomyCBF/EventDriven/RateDwell.lean#L65) |
+| 适用限制 | 仅检查事件 2 不足以控制其他两类先触发的情形。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-295"></a>
+
+### EVT-295 · 沿两条轨迹合成空间与时间常数
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Spatial estimates along two Lipschitz paths |
+| 来源 | [第 7.2.1 节 · 算法 1 前的事件 2 驻留下界（项目修正与推论）](Chapter7Coverage.md#rate-dwell) |
+| 数学假设 | 两条轨迹分别落在相应域内，轨迹常数为 $V_F,V_A$，两个标量读出在各自域上的空间常数为 $L_F,L_A$。 |
+| 数学结论 | 读数之差在给定时间集上的 Lipschitz 常数可取 $L_F V_F+L_A V_A$。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.sub_lipschitz_of_paths`](../ILeanSafeAutonomyCBF/EventDriven/RateDwell.lean#L84) |
+| 适用限制 | 不要求域相同，未断言此和是最小常数。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-296"></a>
+
+### EVT-296 · 从共同解速度界推出事件 2 的时间变化界
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Time Lipschitz bound for the observed velocity error |
+| 来源 | [第 7.2.1 节 · 算法 1 前的事件 2 驻留下界（项目修正与推论）](Chapter7Coverage.md#rate-dwell) |
+| 数学假设 | 闭段共同解使用同一常值输入，两条轨迹落在各自域内。给定投影速度的空间 Lipschitz 常数和两侧速度范数上界。 |
+| 数学结论 | 实际速差分量沿时间的 Lipschitz 常数可取 $K=L_F V_F+L_A V_A$。 |
+| Lean 声明 | [`SafeAutonomyCBF.ModelMatching.IsJointRunOn.rate_lipschitzOnWith`](../ILeanSafeAutonomyCBF/EventDriven/RateDwell.lean#L106) |
+| 适用限制 | 常数须针对选定分量。不能跨越重置或任意输入切换直接使用。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-297"></a>
+
+### EVT-297 · 事件 2 的空间估计与实际段首裕量
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Rate face with the actual post-reset margin |
+| 来源 | [第 7.2.1 节 · 算法 1 前的事件 2 驻留下界（项目修正与推论）](Chapter7Coverage.md#rate-dwell) |
+| 数学假设 | 同一闭保持段内固定输入，两侧满足状态域、投影速度空间界和速度范数界。 |
+| 数学结论 | 给出速差 $d$ 的 `FaceDwell` 证书，裕量为 $r-\lvert d(a)\rvert$，增长界为 $K$。 |
+| Lean 声明 | [`SafeAutonomyCBF.ModelMatching.IsJointRunOn.rate_face`](../ILeanSafeAutonomyCBF/EventDriven/RateDwell.lean#L125) |
+| 适用限制 | 未假定裕量为正。状态同步不保证速差归零。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-298"></a>
+
+### EVT-298 · 严格内点至事件 2 触界的正驻留下界
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Positive dwell until a velocity-error contact |
+| 来源 | [第 7.2.1 节 · 算法 1 前的事件 2 驻留下界（项目修正与推论）](Chapter7Coverage.md#rate-dwell) |
+| 数学假设 | 满足共同解、状态域、空间与速度界。段首速差绝对值严格小于半径，且该分量在闭段末触界。 |
+| 数学结论 | 证明 $K>0$ 且 $0<(r-\lvert d(a)\rvert)/K\le b-a$。 |
+| Lean 声明 | [`SafeAutonomyCBF.ModelMatching.IsJointRunOn.rate_dwell_le`](../ILeanSafeAutonomyCBF/EventDriven/RateDwell.lean#L137) |
+| 适用限制 | 跨段排除 Zeno 另需统一正下界或可发散的下界和。见[非零初值下游](LibraryUsage.md#rate-dwell)。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="sample-guard"></a>
+
+## 第 7.2.1 节 · 提前触发与采样间监测安全
+
+<a id="evt-299"></a>
+
+### EVT-299 · 严格提前阈值与裕量预算
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Strict early threshold and margin budget |
+| 来源 | [第 7.2.1 节 · 算法 1 与备注 7.2（项目补充条件）](Chapter7Coverage.md#sample-guard) |
+| 数学假设 | 读数 $m$、半径 $r$、误差 $d$、增长率 $L$、采样间隔 $\Delta$ 和响应时间 $\tau$ 为实数。 |
+| 数学结论 | 严格通过提前阈值等价于 $\lvert m\rvert+d+L(\Delta+\tau)<r$。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.lt_earlyThreshold_iff`](../ILeanSafeAutonomyCBF/EventDriven/SampleGuard.lean#L30) |
+| 适用限制 | 代数等价。监测解释另需各界非负。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-300"></a>
+
+### EVT-300 · 闭提前阈值与裕量预算
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Closed early threshold and margin budget |
+| 来源 | [第 7.2.1 节 · 算法 1 与备注 7.2（项目补充条件）](Chapter7Coverage.md#sample-guard) |
+| 数学假设 | 对同一组实参数使用非严格比较。 |
+| 数学结论 | 通过闭阈值等价于 $\lvert m\rvert+d+L(\Delta+\tau)\le r$。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.le_earlyThreshold_iff`](../ILeanSafeAutonomyCBF/EventDriven/SampleGuard.lean#L36) |
+| 适用限制 | 允许触界，不能直接保证速差严格在界内。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-301"></a>
+
+### EVT-301 · 存在严格可接受读数的判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Nonempty strict acceptance region |
+| 来源 | [第 7.2.1 节 · 算法 1 与备注 7.2（项目补充条件）](Chapter7Coverage.md#sample-guard) |
+| 数学假设 | 给定半径与三项预留量。 |
+| 数学结论 | 存在严格通过的实数读数当且仅当 $d+L(\Delta+\tau)<r$。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.exists_lt_earlyThreshold_iff`](../ILeanSafeAutonomyCBF/EventDriven/SampleGuard.lean#L43) |
+| 适用限制 | 零读数是充分性见证。未断言系统能实现该读数。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-302"></a>
+
+### EVT-302 · 严格判据蕴含闭判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Strict acceptance implies closed acceptance |
+| 来源 | [第 7.2.1 节 · 算法 1 与备注 7.2（项目补充条件）](Chapter7Coverage.md#sample-guard) |
+| 数学假设 | 同一标量采样证书的所有授权读数均满足严格阈值。 |
+| 数学结论 | 这些读数也满足闭阈值。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.SampleGuard.Strict.closed`](../ILeanSafeAutonomyCBF/EventDriven/SampleGuard.lean#L79) |
+| 适用限制 | 反向在等号处失效。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-303"></a>
+
+### EVT-303 · 由读数控制真实幅值
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | True magnitude from an authorizing reading |
+| 来源 | [第 7.2.1 节 · 算法 1 与备注 7.2（项目补充条件）](Chapter7Coverage.md#sample-guard) |
+| 数学假设 | 授权样本与目标时刻均在有效域中，$s\le t$ 且 $t-s\le\Delta+\tau$。证书给出测量误差和时间变化界。 |
+| 数学结论 | $\lvert f(t)\rvert\le\lvert m(s)\rvert+d+L(\Delta+\tau)$。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.SampleGuard.magnitude`](../ILeanSafeAutonomyCBF/EventDriven/SampleGuard.lean#L84) |
+| 适用限制 | 只对本次保持段内满足时限的样本成立。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-304"></a>
+
+### EVT-304 · 闭阈值保证采样间闭界
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Closed bound between checks |
+| 来源 | [第 7.2.1 节 · 算法 1 与备注 7.2（项目补充条件）](Chapter7Coverage.md#sample-guard) |
+| 数学假设 | 实际时间域由合格样本覆盖，所有授权样本通过闭判据。 |
+| 数学结论 | 域中每点的真实幅值均至多为 $r$。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.SampleGuard.Closed.within`](../ILeanSafeAutonomyCBF/EventDriven/SampleGuard.lean#L94) |
+| 适用限制 | 取等时允许真实信号触界。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-305"></a>
+
+### EVT-305 · 严格阈值保证采样间严格内点
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Strict interior between checks |
+| 来源 | [第 7.2.1 节 · 算法 1 与备注 7.2（项目补充条件）](Chapter7Coverage.md#sample-guard) |
+| 数学假设 | 实际时间域由合格样本覆盖，所有授权样本通过严格判据。 |
+| 数学结论 | 域中每点的真实幅值均严格小于 $r$。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.SampleGuard.Strict.inside`](../ILeanSafeAutonomyCBF/EventDriven/SampleGuard.lean#L99) |
+| 适用限制 | 响应期也要在覆盖域内。单个读数仅在规定窗口内有效。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-306"></a>
+
+### EVT-306 · 闭保持段必须有段首样本
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Fresh sample at the start of a hold |
+| 来源 | [第 7.2.1 节 · 算法 1 与备注 7.2（项目补充条件）](Chapter7Coverage.md#sample-guard) |
+| 数学假设 | 非空闭段 $[a,b]$ 具备采样证书。 |
+| 数学结论 | 段首 $a$ 属于授权样本集。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.SampleGuard.fresh`](../ILeanSafeAutonomyCBF/EventDriven/SampleGuard.lean#L105) |
+| 适用限制 | 同一时刻的新旧指令可能给出不同速差，仍需验证读数的对象。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-307"></a>
+
+### EVT-307 · 逐坐标速差严格受限
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Strict velocity error for every coordinate |
+| 来源 | [第 7.2.1 节 · 算法 1 与备注 7.2（项目补充条件）](Chapter7Coverage.md#sample-guard) |
+| 数学假设 | 三类监测量满足 `Monitor.Sampled`，目标时刻在监测域中。 |
+| 数学结论 | 每个速差分量的绝对值严格小于其半径。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Monitor.Sampled.rate_strict`](../ILeanSafeAutonomyCBF/EventDriven/SampleGuard.lean#L124) |
+| 适用限制 | 使用新指令时需重新建立该证书。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-308"></a>
+
+### EVT-308 · 采样证书恢复三类连续监测界
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Continuous monitor bounds from sampled evidence |
+| 来源 | [第 7.2.1 节 · 算法 1 与备注 7.2（项目补充条件）](Chapter7Coverage.md#sample-guard) |
+| 数学假设 | 各坐标分别有采样证书。状态误差及模型位移用闭判据，速差用严格判据。 |
+| 数学结论 | 任一覆盖时刻均满足 `Monitor.Within`。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Monitor.Sampled.within`](../ILeanSafeAutonomyCBF/EventDriven/SampleGuard.lean#L131) |
+| 适用限制 | 不推导精确首次触界时间。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-309"></a>
+
+### EVT-309 · 提前触发下的一阶保持段安全
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | First-order hold safety with early triggering |
+| 来源 | [第 7.2.1 节 · 算法 1 与备注 7.2（项目补充条件）](Chapter7Coverage.md#sample-guard) |
+| 数学假设 | 具有鲁棒包络、非负鲁棒行、增益零点、中心匹配、真实输出一阶相对阶、状态域、初始安全、共同解和覆盖实际闭段的采样证书。 |
+| 数学结论 | 切换生效前及生效端点，真实安全函数和旧输入对应的真实 CBF 行均非负。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.Bound.sampled_on_hold`](../ILeanSafeAutonomyCBF/EventDriven/SampleGuard.lean#L150) |
+| 适用限制 | 一阶定理 7.1 的充分条件。未推出后继可行性或全时安全。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-310"></a>
+
+### EVT-310 · 两个传感读数的差值误差
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Sensor error for a difference |
+| 来源 | [第 7.2.1 节 · 算法 1 与备注 7.2（项目补充条件）](Chapter7Coverage.md#sample-guard) |
+| 数学假设 | 两个标量的测量误差分别至多为 $d_x,d_y$。 |
+| 数学结论 | 真实差值和读数差值之间的绝对误差至多为 $d_x+d_y$。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.difference_noise`](../ILeanSafeAutonomyCBF/EventDriven/SampleWindow.lean#L29) |
+| 适用限制 | 不要求统计独立。只控制相应差值。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-311"></a>
+
+### EVT-311 · 独立区间不确定性下严格提前阈值的充要性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Exact robust threshold for independent intervals |
+| 来源 | [第 7.2.1 节 · 算法 1 与备注 7.2（项目补充条件）](Chapter7Coverage.md#sample-guard) |
+| 数学假设 | 四个界非负，允许真值 $z$ 与后续值 $w$ 在 $\lvert z-m\rvert\le d$、$\lvert w-z\rvert\le L(\Delta+\tau)$ 内任意变化。 |
+| 数学结论 | 严格通过提前阈值当且仅当每组允许的 $z,w$ 都满足 $\lvert w\rvert<r$。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.earlyThreshold_robust_iff`](../ILeanSafeAutonomyCBF/EventDriven/SampleWindow.lean#L36) |
+| 适用限制 | 极端误差与增量可同向取满。对有额外动力学约束的具体系统只用充分方向。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-312"></a>
+
+### EVT-312 · 闭判据在较短窗口内保留严格裕量
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Strict slack before the age limit |
+| 来源 | [第 7.2.1 节 · 算法 1 与备注 7.2（项目补充条件）](Chapter7Coverage.md#sample-guard) |
+| 数学假设 | 闭判据成立，$L>0$，存在同域授权样本满足 $0\le t-s<\Delta+\tau$。 |
+| 数学结论 | 真实幅值严格小于 $r$。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.SampleGuard.Closed.inside_of_recent`](../ILeanSafeAutonomyCBF/EventDriven/SampleWindow.lean#L60) |
+| 适用限制 | 时限取满或零增长时不能仅凭该推论提升为严格界。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-313"></a>
+
+### EVT-313 · 从检查时刻覆盖到响应终点
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Schedule coverage through the response |
+| 来源 | [第 7.2.1 节 · 算法 1 与备注 7.2（项目补充条件）](Chapter7Coverage.md#sample-guard) |
+| 数学假设 | 严格递增的时钟在前 $N+1$ 个间隔的步长至多为 $\Delta$，切换在第 $N+1$ 次检查时刻至其后 $\tau$ 内生效。 |
+| 数学结论 | 从第 0 次检查到切换端点，每一时刻都可找到第 0 至 $N$ 次中的同刻或更早样本，其年龄至多为 $\Delta+\tau$。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.SampleGuard.cover_through_response`](../ILeanSafeAutonomyCBF/EventDriven/SampleWindow.lean#L72) |
+| 适用限制 | 按零起算。未要求告警样本再次授权，也未假定无限时域覆盖。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-314"></a>
+
+### EVT-314 · 有限采样序列的严格监测证书
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Strict guard from a finite checking schedule |
+| 来源 | [第 7.2.1 节 · 算法 1 与备注 7.2（项目补充条件）](Chapter7Coverage.md#sample-guard) |
+| 数学假设 | 满足上述步长与响应界，采样间隔上界和误差界非负，真实信号在闭段上具有时间 Lipschitz 界，前 $N+1$ 个样本误差受限且严格通过。 |
+| 数学结论 | 按 `SampleGuard.of_schedule` 构造的采样证书满足严格判据。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.SampleGuard.strict_of_schedule`](../ILeanSafeAutonomyCBF/EventDriven/SampleWindow.lean#L115) |
+| 适用限制 | 对下一次检查是否告警不作推断，实际切换时刻需独立核实。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-315"></a>
+
+### EVT-315 · 段首测量与触发面增长界构造短段证书
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Short hold from one reading and a face bound |
+| 来源 | [第 7.2.1 节 · 算法 1 与备注 7.2（项目补充条件）](Chapter7Coverage.md#sample-guard) |
+| 数学假设 | 给定触发面相对段首的时间变化界，非负时间参数和增长率，段长至多为 $\Delta+\tau$，首读数在误差界内且严格通过。 |
+| 数学结论 | 存在覆盖该闭段的严格采样证书。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.FaceDwell.sampled_strict`](../ILeanSafeAutonomyCBF/EventDriven/SampleWindow.lean#L130) |
+| 适用限制 | 只用段首样本。延长保持需补充后续覆盖。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-316"></a>
+
+### EVT-316 · 重置和换输入后的速差读数修正
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Velocity reading after reset and command change |
+| 来源 | [第 7.2.1 节 · 算法 1 与备注 7.2（项目补充条件）](Chapter7Coverage.md#sample-guard) |
+| 数学假设 | 状态同步、漂移修正 $\delta$ 与输入失配 $J$ 已知。旧速差读数误差受限，修正读数严格通过，新段有相应增长界且不超过窗口。 |
+| 数学结论 | 使用 $m-c(\delta)+c(J)$ 保留原误差界，构造新速差的严格采样证书。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.IsModelReset.sampled_rate`](../ILeanSafeAutonomyCBF/EventDriven/SampleWindow.lean#L158) |
+| 适用限制 | 要求同一切换时刻且修正量准确。失配估计有误差时需另计，见[重启样例](LibraryUsage.md#sample-guard)。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="highest-tower"></a>
+
+## 第 7.2.2 节 · 规范递推层与严格改善条件
+
+<a id="evt-317"></a>
+
+### EVT-317 · 相对阶下的迭代 Lie 括号恒等式
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Iterated bracket identity under local relative degree |
+| 来源 | [第 7.2.2 节 · 定理 7.2 的严格改善条件（项目补充定理）](Chapter7Coverage.md#highest-tower) |
+| 数学假设 | 控制仿射系统在 $D$ 上具有相对阶 $m$，$x\in\operatorname{int}D$，$b,f,g$ 在 $x$ 处为 $C^m$，$i+j<m$。 |
+| 数学结论 | 令 $V_0=g(\cdot)u$、$V_{j+1}=[V_j,f]$，则 $D(L_f^i b)(x)V_j(x)=L_gL_f^{i+j}b(x)u$。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.HasRelativeDegreeOn.bracket_identity`](../ILeanSafeAutonomyCBF/Dynamics/DegreeBracket.lean#L54) |
+| 适用限制 | 输入方向固定，漂移置于括号右侧。消去低阶项需要邻域恒等式。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-318"></a>
+
+### EVT-318 · 局部相对阶推出输出微分非零
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Regular output from relative degree in a neighborhood |
+| 来源 | [第 7.2.2 节 · 定理 7.2 的严格改善条件（项目补充定理）](Chapter7Coverage.md#highest-tower) |
+| 数学假设 | 相对阶在域 $D$ 上成立，所考察点是内点，输出、漂移和增益在该点为 $C^m$。 |
+| 数学结论 | 任意正阶 $m$ 均有 $Db(x)\ne0$。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.HasRelativeDegreeOn.output_regular`](../ILeanSafeAutonomyCBF/Dynamics/DegreeBracket.lean#L84) |
+| 适用限制 | 仅在单点域核实结构相对阶不能套用，见[临界点](../Tests/TowerCritical.lean#L119)。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-319"></a>
+
+### EVT-319 · 末个误差分量与最高导数注入一致
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Last slot and highest derivative injection |
+| 来源 | [第 7.2.2 节 · 定理 7.2 的严格改善条件（项目补充定理）](Chapter7Coverage.md#highest-tower) |
+| 数学假设 | 误差向量包含 $m>0$ 个导数阶次。 |
+| 数学结论 | 向编号 $m-1$ 的位置注入向量，得到 `injectLast` 所用线性映射。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.injectError_last`](../ILeanSafeAutonomyCBF/EventDriven/HighestTower.lean#L34) |
+| 适用限制 | 位置从 0 起算，最高阶导数是独立的速度输入。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-320"></a>
+
+### EVT-320 · 漂移向量中的误差移位
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Drift shift of an error increment |
+| 来源 | [第 7.2.2 节 · 定理 7.2 的严格改善条件（项目补充定理）](Chapter7Coverage.md#highest-tower) |
+| 数学假设 | $j+1<m$，只改变第 $j+1$ 阶误差。 |
+| 数学结论 | 漂移向量只在编号 $j$ 的误差分量增加同一向量。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.HighData.driftVec_add_injectError`](../ILeanSafeAutonomyCBF/EventDriven/HighestTower.lean#L46) |
+| 适用限制 | 保持模型状态固定。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-321"></a>
+
+### EVT-321 · 规范层与后续误差分量无关
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Independence from later error slots |
+| 来源 | [第 7.2.2 节 · 定理 7.2 的严格改善条件（项目补充定理）](Chapter7Coverage.md#highest-tower) |
+| 数学假设 | 规范漂移递推层 $H_i$，$i<j<m$。 |
+| 数学结论 | 独立平移第 $j$ 阶误差不改变 $H_i$。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.HighData.tower_add_later`](../ILeanSafeAutonomyCBF/EventDriven/HighestTower.lean#L68) |
+| 适用限制 | 函数恒等式本身不证明实际递推与漂移递推一致。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-322"></a>
+
+### EVT-322 · 规范后继层对新误差的仿射依赖
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Affine dependence on the next error slot |
+| 来源 | [第 7.2.2 节 · 定理 7.2 的严格改善条件（项目补充定理）](Chapter7Coverage.md#highest-tower) |
+| 数学假设 | $i+1<m$，以 $J_i$ 表示向第 $i$ 阶误差分量注入增量。 |
+| 数学结论 | $H_{i+1}(z+J_{i+1}d)=H_{i+1}(z)+DH_i(z)J_i d$。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.HighData.tower_add_next`](../ILeanSafeAutonomyCBF/EventDriven/HighestTower.lean#L94) |
+| 适用限制 | 只改变新出现的误差分量。按实际微分解释时要验证可微性。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-323"></a>
+
+### EVT-323 · 规范递推层的对角偏微分
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Diagonal partials of the drift tower |
+| 来源 | [第 7.2.2 节 · 定理 7.2 的严格改善条件（项目补充定理）](Chapter7Coverage.md#highest-tower) |
+| 数学假设 | $i<m$，规范第 0 至第 $i$ 层在给定误差数据 $z$ 处可微。 |
+| 数学结论 | $DH_i(z)\circ J_i=Db(y+e_0)$。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.HighData.tower_partial`](../ILeanSafeAutonomyCBF/EventDriven/HighestTower.lean#L104) |
+| 适用限制 | 对重建状态求值，不能直接以模型状态代替。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-324"></a>
+
+### EVT-324 · 局部规范递推确定最高阶系数
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Highest coefficient from local tower agreement |
+| 来源 | [第 7.2.2 节 · 定理 7.2 的严格改善条件（项目补充定理）](Chapter7Coverage.md#highest-tower) |
+| 数学假设 | $m>0$，规范各层在该点可微，候选末个受约束层在该点的邻域内等于规范层。 |
+| 数学结论 | 最高阶误差导数的系数等于 $Db(y+e_0)$。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.HighData.highest_eq_of_local_tower`](../ILeanSafeAutonomyCBF/EventDriven/HighestTower.lean#L124) |
+| 适用限制 | 要求在误差变量可独立变化的邻域内相等。仅沿解相等不足。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-325"></a>
+
+### EVT-325 · 规范层的最高阶误差系数公式
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Highest coefficient of canonical levels |
+| 来源 | [第 7.2.2 节 · 定理 7.2 的严格改善条件（项目补充定理）](Chapter7Coverage.md#highest-tower) |
+| 数学假设 | 每个受约束层均作为函数等于相应规范层，$m>0$，各层在给定点可微。 |
+| 数学结论 | `HighData.highest` 为重建状态处的安全函数微分。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.HighData.highest_eq_of_tower`](../ILeanSafeAutonomyCBF/EventDriven/HighestTower.lean#L132) |
+| 适用限制 | 尚未断言微分非零。输入列和低层消项另验。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-326"></a>
+
+### EVT-326 · 由输出正则性保证最高阶系数非零
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Nonzero highest coefficient from output regularity |
+| 来源 | [第 7.2.2 节 · 定理 7.2 的严格改善条件（项目补充定理）](Chapter7Coverage.md#highest-tower) |
+| 数学假设 | 各受约束层为可微规范层，阶数为正，重建状态处的输出微分非零。 |
+| 数学结论 | 最高阶误差导数的线性系数非零。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.HighData.highest_ne_zero_of_tower`](../ILeanSafeAutonomyCBF/EventDriven/HighestTower.lean#L141) |
+| 适用限制 | 系数非零与实际误差导数非零是两项不同性质。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-327"></a>
+
+### EVT-327 · 实际轨迹上的规范系数
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Canonical coefficient along a physical trace |
+| 来源 | [第 7.2.2 节 · 定理 7.2 的严格改善条件（项目补充定理）](Chapter7Coverage.md#highest-tower) |
+| 数学假设 | 正阶可微规范层，代入时间域内的真实轨迹、模型轨迹与误差导数数据。 |
+| 数学结论 | 最高阶系数等于真实状态 $x(t)$ 处的 $Db$，允许非零状态误差。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.HighData.highest_at_jet`](../ILeanSafeAutonomyCBF/EventDriven/TowerSafety.lean#L21) |
+| 适用限制 | 等式本身不含输入可行性或安全性结论。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-328"></a>
+
+### EVT-328 · 由邻域相对阶保证规范系数非零
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Nonzero tower coefficient from local relative degree |
+| 来源 | [第 7.2.2 节 · 定理 7.2 的严格改善条件（项目补充定理）](Chapter7Coverage.md#highest-tower) |
+| 数学假设 | 可微规范层。重建状态是相对阶域内点，仿射系统的漂移、增益及输出在该点为 $C^m$。 |
+| 数学结论 | 由迭代括号恒等式推出最高阶误差系数非零。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.HighData.highest_ne_zero_of_degree`](../ILeanSafeAutonomyCBF/EventDriven/TowerSafety.lean#L30) |
+| 适用限制 | 提供相对阶证据的系统可与自适应模型不同。非规范层不能只凭相对阶使用本结论。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-329"></a>
+
+### EVT-329 · 规范层的一段安全与真实输出微分判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | One-hold safety with a physical differential test |
+| 来源 | [第 7.2.2 节 · 定理 7.2 的严格改善条件（项目补充定理）](Chapter7Coverage.md#highest-tower) |
+| 数学假设 | 满足 EVT-097 的共同解、驻域、鲁棒界、初值、监测与增益条件，规范层与实际低层递推一致，半开段上逐点满足鲁棒行严格正或 $Db(x(t))\ne0$。 |
+| 数学结论 | 在整个闭保持段上，真实输出、所有受约束层和末行均非负。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.HighBound.on_hold_of_tower`](../ILeanSafeAutonomyCBF/EventDriven/TowerSafety.lean#L44) |
+| 适用限制 | 保持非负鲁棒行条件。未从规范表达式直接推出低层一致性或后继指令可行性。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="sign-restart"></a>
+
+## 第 7.2.3 节 · 第七类事件的触零重启
+
+<a id="evt-330"></a>
+
+### EVT-330 · 外侧监测的首次触零
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | First zero in armed mode |
+| 来源 | [第 7.2.3 节 · 第七类事件的触零重启（项目补充定理）](Chapter7Coverage.md#sign-restart) |
+| 数学假设 | 列 $c$ 在闭段 $[a,b]$ 连续，$\eta>0$ 且 $\lvert c(a)\rvert\ge\eta$。 |
+| 数学结论 | 派生信号的首次三值符号变化等价于物理列的首次触零。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.SignBand.first_zero`](../ILeanSafeAutonomyCBF/EventDriven/SignBand.lean#L43) |
+| 适用限制 | 等于带宽时也采用原列。模式在本段固定。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-331"></a>
+
+### EVT-331 · 带内模式的闭阈值
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Closed threshold in protected mode |
+| 来源 | [第 7.2.3 节 · 第七类事件的触零重启（项目补充定理）](Chapter7Coverage.md#sign-restart) |
+| 数学假设 | $\lvert c(a)\rvert<\eta$。 |
+| 数学结论 | 派生信号相对起点的三值符号发生变化当且仅当 $\lvert c(t)\rvert\ge\eta$。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.SignBand.changed_iff`](../ILeanSafeAutonomyCBF/EventDriven/SignBand.lean#L50) |
+| 适用限制 | 允许物理列在带内经过零点。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-332"></a>
+
+### EVT-332 · 连续列的首次触边
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | First edge of a continuous column |
+| 来源 | [第 7.2.3 节 · 第七类事件的触零重启（项目补充定理）](Chapter7Coverage.md#sign-restart) |
+| 数学假设 | 带内起步，列在闭段上连续。 |
+| 数学结论 | 首次派生符号变化等价于首次达到 $\lvert c(t)\rvert=\eta$。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.SignBand.first_edge`](../ILeanSafeAutonomyCBF/EventDriven/SignBand.lean#L63) |
+| 适用限制 | 包含恰好相切的情形，不要求越出迟滞带。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-333"></a>
+
+### EVT-333 · 触边后恢复符号监测
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Rearming after edge contact |
+| 来源 | [第 7.2.3 节 · 第七类事件的触零重启（项目补充定理）](Chapter7Coverage.md#sign-restart) |
+| 数学假设 | 连续列从带内首达边缘，新列在重置时保持原列的绝对值。 |
+| 数学结论 | 重置后的派生信号等于新物理列。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.SignBand.restart`](../ILeanSafeAutonomyCBF/EventDriven/SignBand.lean#L74) |
+| 适用限制 | 幅值保持是充分条件，模型或输入方向变更后须复核。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-334"></a>
+
+### EVT-334 · 提前截断的闭带界
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Closed band on a preempted hold |
+| 来源 | [第 7.2.3 节 · 第七类事件的触零重启（项目补充定理）](Chapter7Coverage.md#sign-restart) |
+| 数学假设 | 连续列从带内起步，开段内无该列的派生符号变化。 |
+| 数学结论 | 整个闭段有 $\lvert c(t)\rvert\le\eta$。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.SignBand.within`](../ILeanSafeAutonomyCBF/EventDriven/SignBand.lean#L82) |
+| 适用限制 | 允许其他事件提前或同时触发。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-335"></a>
+
+### EVT-335 · 带内输入项的双端下界
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Two-sided bound on the input contribution |
+| 来源 | [第 7.2.3 节 · 第七类事件的触零重启（项目补充定理）](Chapter7Coverage.md#sign-restart) |
+| 数学假设 | 满足闭带界定理的初值、连续性和开段条件，$u$ 为任意实数。 |
+| 数学结论 | 整个闭段有 $c(t)u\ge-\eta\lvert u\rvert$。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.SignBand.cost`](../ILeanSafeAutonomyCBF/EventDriven/SignBand.lean#L91) |
+| 适用限制 | 给出实际路径的单项下界，全搜索域证书仍需另验。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-336"></a>
+
+### EVT-336 · 含零起步的七类事件首达
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Well-posed race with band guards |
+| 来源 | [第 7.2.3 节 · 第七类事件的触零重启（项目补充定理）](Chapter7Coverage.md#sign-restart) |
+| 数学假设 | 坐标、邻居及列族有限，双方监测量在给定半轴上正则且严格起步，列连续，带宽为正。 |
+| 数学结论 | 采用派生列的七类竞争有首次事件或永久静默。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.SignBand.seven_next`](../ILeanSafeAutonomyCBF/EventDriven/SignBand.lean#L101) |
+| 适用限制 | 没有保证一定存在后继事件或新的可行控制。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-337"></a>
+
+### EVT-337 · 迟滞列的共同驻留证书
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Common dwell certificate for band guards |
+| 来源 | [第 7.2.3 节 · 第七类事件的触零重启（项目补充定理）](Chapter7Coverage.md#sign-restart) |
+| 数学假设 | 各列连续且相对起点增长率有共同上界 $L$，$\rho\le\eta$，带内起步的剩余距离至少为 $\rho$。 |
+| 数学结论 | 派生信号族满足 `ColumnDwell`，裕量为 $\rho$。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.SignBand.columnDwell`](../ILeanSafeAutonomyCBF/EventDriven/SignBand.lean#L111) |
+| 适用限制 | 用于正驻留时还需 $\rho,L>0$，并检查其他六类事件的裕量。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-338"></a>
+
+### EVT-338 · 选择列后的七类事件首达
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | First event with selected columns |
+| 来源 | [第 7.2.3 节 · 第七类事件的触零重启（项目补充定理）](Chapter7Coverage.md#sign-restart) |
+| 数学假设 | 有限坐标、邻居及保留列，双方监测正则且严格起步。保留列连续且起点非零。 |
+| 数学结论 | 只检查保留列的符号时，七类竞争有首次事件或永久静默。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.selected_next`](../ILeanSafeAutonomyCBF/EventDriven/SignSafety.lean#L29) |
+| 适用限制 | 可略去的仅为符号测试，安全约束独立检查。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-339"></a>
+
+### EVT-339 · 空列族保留全部物理监测
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Physical guards under empty selection |
+| 来源 | [第 7.2.3 节 · 第七类事件的触零重启（项目补充定理）](Chapter7Coverage.md#sign-restart) |
+| 数学假设 | 监测的符号列集合为空。 |
+| 数学结论 | 事件谓词恰为邻居盒面与自车盒面的竞争。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.seven_empty`](../ILeanSafeAutonomyCBF/EventDriven/SignSafety.lean#L38) |
+| 适用限制 | 自车仍参与，未删除任何控制变量。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-340"></a>
+
+### EVT-340 · 替换符号监测后的闭段安全
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Closed-hold safety with replacement guards |
+| 来源 | [第 7.2.3 节 · 第七类事件的触零重启（项目补充定理）](Chapter7Coverage.md#sign-restart) |
+| 数学假设 | 有邻居，坐标有限，每对有完整一阶保持证书，共同自车、共同指令、监测拆分、初值安全及给定信号下的全局首次事件。 |
+| 数学结论 | 闭段上每对安全输出和用该段指令计算的物理 CBF 残差非负。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.watched_hold`](../ILeanSafeAutonomyCBF/EventDriven/SignSafety.lean#L50) |
+| 适用限制 | 所有输入列在全搜索域上的上下界都要保留。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-341"></a>
+
+### EVT-341 · 永久静默时的共同保持
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Permanent hold with silent guards |
+| 来源 | [第 7.2.3 节 · 第七类事件的触零重启（项目补充定理）](Chapter7Coverage.md#sign-restart) |
+| 数学假设 | 同一物理自车和输入，所有对具备半轴上的完整一阶证书、监测拆分、安全初值，七类事件永久静默。 |
+| 数学结论 | 半轴上每对安全，且对同一指令具有联合运行证据。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.watched_forever`](../ILeanSafeAutonomyCBF/EventDriven/SignSafety.lean#L65) |
+| 适用限制 | 没有从有限段推出半轴解存在。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-342"></a>
+
+### EVT-342 · 逐段选择监测列的全时安全
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Safety with a time-varying watched set |
+| 来源 | [第 7.2.3 节 · 第七类事件的触零重启（项目补充定理）](Chapter7Coverage.md#sign-restart) |
+| 数学假设 | 每段共用指令并保留完整一阶证书，双方盒面与所选列有正裕量及增长界，首达时钟满足驻留下界和发散，初始安全。 |
+| 数学结论 | 公共时钟覆盖起点起的半轴，每对真实输出全时非负。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.selected_low`](../ILeanSafeAutonomyCBF/EventDriven/SignSafety.lean#L113) |
+| 适用限制 | 逐段可重新选择空集或非空集。仍以给定执行与证书为前提。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-343"></a>
+
+### EVT-343 · 迟滞监测的多段安全与时间覆盖
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Safety and coverage with hysteretic monitoring |
+| 来源 | [第 7.2.3 节 · 第七类事件的触零重启（项目补充定理）](Chapter7Coverage.md#sign-restart) |
+| 数学假设 | 完整一阶证书、共同控制、监测拆分、安全初值和首次事件时钟。物理列连续且增长受控，盒面、带宽和带内剩余距离满足逐段正裕量，驻留下界之和发散。 |
+| 数学结论 | 派生列规则下公共时钟覆盖整个未来半轴，每对真实安全输出均非负。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.band_low`](../ILeanSafeAutonomyCBF/EventDriven/SignSafety.lean#L125) |
+| 适用限制 | 每次更新重验带内距离和鲁棒行。未证明后继优化问题可行。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="shared-ego"></a>
+
+## 第 7.2.3 节 · 高阶证书与共同自车
+
+<a id="evt-344"></a>
+
+### EVT-344 · 由任一邻居还原自车状态
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Reconstruction from a single neighbor |
+| 来源 | [第 7.2.3 节 · 高阶证书与共同自车（项目补充定理）](Chapter7Coverage.md#shared-ego) |
+| 数学假设 | 在同一时间域 $I$ 上有 $d_i=z-y_i$，并指定邻居 $i$。 |
+| 数学结论 | 逐点有 $d_i+y_i=z$。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.IsRelativeOn.reconstruct`](../ILeanSafeAutonomyCBF/EventDriven/Compatibility.lean#L38) |
+| 适用限制 | 使用同一参考系，距离偏置须先还原。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-345"></a>
+
+### EVT-345 · 共享自车推出重构一致
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Pairwise agreement from a shared ego |
+| 来源 | [第 7.2.3 节 · 高阶证书与共同自车（项目补充定理）](Chapter7Coverage.md#shared-ego) |
+| 数学假设 | 每条相对状态轨迹由同一自车轨迹和本对邻居生成。 |
+| 数学结论 | 任意两对在 $I$ 上重构的自车状态相同。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.IsRelativeOn.consistent`](../ILeanSafeAutonomyCBF/EventDriven/Compatibility.lean#L43) |
+| 适用限制 | 相容性只涉及给定时间域。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-346"></a>
+
+### EVT-346 · 由一致数据构造共同投影
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Construction from consistent observations |
+| 来源 | [第 7.2.3 节 · 高阶证书与共同自车（项目补充定理）](Chapter7Coverage.md#shared-ego) |
+| 数学假设 | 所有重构值逐时一致，固定一个邻居 $j$。 |
+| 数学结论 | 取 $z=d_j+y_j$ 可同时还原全部相对轨迹。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.ConsistentOn.relative`](../ILeanSafeAutonomyCBF/EventDriven/Compatibility.lean#L47) |
+| 适用限制 | 尚需单独验证指定动力学。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-347"></a>
+
+### EVT-347 · 共同自车轨迹存在的充要条件
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Existence of a shared ego trajectory |
+| 来源 | [第 7.2.3 节 · 高阶证书与共同自车（项目补充定理）](Chapter7Coverage.md#shared-ego) |
+| 数学假设 | 相对状态和邻车状态取值于同一加法交换群，时间域为 $I$。 |
+| 数学结论 | 存在 $z$ 使所有 $d_i=z-y_i$，当且仅当所有 $d_i+y_i$ 逐时相同。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.exists_relative_iff`](../ILeanSafeAutonomyCBF/EventDriven/Compatibility.lean#L52) |
+| 适用限制 | 空邻居族时存在性真，但不能据此推出唯一性。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-348"></a>
+
+### EVT-348 · 观测域上重构的唯一性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Uniqueness on the observation domain |
+| 来源 | [第 7.2.3 节 · 高阶证书与共同自车（项目补充定理）](Chapter7Coverage.md#shared-ego) |
+| 数学假设 | 邻居族非空，两条自车轨迹均还原同一批相对数据。 |
+| 数学结论 | 两条轨迹在 $I$ 上相等。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.IsRelativeOn.unique`](../ILeanSafeAutonomyCBF/EventDriven/Compatibility.lean#L61) |
+| 适用限制 | 不约束域外取值。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-349"></a>
+
+### EVT-349 · 位置与速度的分量相容判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Componentwise compatibility of relative states |
+| 来源 | [第 7.2.3 节 · 高阶证书与共同自车（项目补充定理）](Chapter7Coverage.md#shared-ego) |
+| 数学假设 | 状态取值于两个加法交换群的直积。 |
+| 数学结论 | 共同自车存在当且仅当两分量各自的重构逐时一致。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.exists_relative_prod_iff`](../ILeanSafeAutonomyCBF/EventDriven/Compatibility.lean#L67) |
+| 适用限制 | 位置相同仍可能速度冲突，分量关系还需符合动力学。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-350"></a>
+
+### EVT-350 · 共享自车满足指定动力学的充要条件
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Shared solution under a prescribed vector field |
+| 来源 | [第 7.2.3 节 · 高阶证书与共同自车（项目补充定理）](Chapter7Coverage.md#shared-ego) |
+| 数学假设 | 给定时间域、时变向量场和固定邻居 $j$，状态空间为实赋范空间。 |
+| 数学结论 | 存在相容且满足方程的自车轨迹，当且仅当重构一致且第 $j$ 对反推轨迹满足该方程。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.exists_relative_solution_iff`](../ILeanSafeAutonomyCBF/EventDriven/Compatibility.lean#L84) |
+| 适用限制 | 导数在所给域内计算。邻居的动力学需另验。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-351"></a>
+
+### EVT-351 · 完整列与自车列之差
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Peer contribution to a projected column |
+| 来源 | [第 7.2.3 节 · 高阶证书与共同自车（项目补充定理）](Chapter7Coverage.md#shared-ego) |
+| 数学假设 | 高阶模型的该输入方向等于真实成对方向 $(v,w)$ 经线性映射 $Q$ 后的值。 |
+| 数学结论 | 完整列减去自车单独贡献，恰为邻车经投影后的贡献。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.HighData.col_sub_ego`](../ILeanSafeAutonomyCBF/EventDriven/PairColumn.lean#L32) |
+| 适用限制 | 在同一个模型状态和误差数据上求值，按微分解释需可微。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-352"></a>
+
+### EVT-352 · 投影后可忽略邻车贡献的充要条件
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Exact test for dropping the peer contribution |
+| 来源 | [第 7.2.3 节 · 高阶证书与共同自车（项目补充定理）](Chapter7Coverage.md#shared-ego) |
+| 数学假设 | 给定投影后的模型方向与最后受约束层微分。 |
+| 数学结论 | 完整列等于自车列当且仅当邻车方向贡献为零。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.HighData.col_eq_ego_iff`](../ILeanSafeAutonomyCBF/EventDriven/PairColumn.lean#L42) |
+| 适用限制 | 非零方向也可能在微分的核中。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-353"></a>
+
+### EVT-353 · 邻车输入方向为零时完整列等于自车列
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Ego-only column for an unactuated peer |
+| 来源 | [第 7.2.3 节 · 高阶证书与共同自车（项目补充定理）](Chapter7Coverage.md#shared-ego) |
+| 数学假设 | 物理方向经过给定线性映射得到模型方向，且邻车方向为零。 |
+| 数学结论 | 完整列等于自车列。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.HighData.col_eq_ego_of_peer_zero`](../ILeanSafeAutonomyCBF/EventDriven/PairColumn.lean#L47) |
+| 适用限制 | 充分条件，未要求全系统对所有指令都解耦。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-354"></a>
+
+### EVT-354 · 直接成对坐标的列相等判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Column identity in direct pair coordinates |
+| 来源 | [第 7.2.3 节 · 高阶证书与共同自车（项目补充定理）](Chapter7Coverage.md#shared-ego) |
+| 数学假设 | 高阶证书直接使用成对状态，在同一误差数据上分解模型输入方向。 |
+| 数学结论 | 完整列与自车列相等当且仅当末个受约束层微分消去邻车分量。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.HighData.pair_col_eq_ego_iff`](../ILeanSafeAutonomyCBF/EventDriven/PairColumn.lean#L54) |
+| 适用限制 | 结论是逐点逐列的，推广到搜索域须逐点验证。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-355"></a>
+
+### EVT-355 · 相对坐标中的输入系数
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Input column in relative coordinates |
+| 来源 | [第 7.2.3 节 · 高阶证书与共同自车（项目补充定理）](Chapter7Coverage.md#shared-ego) |
+| 数学假设 | 模型输入方向为自车方向与邻车方向之差 $v-w$。 |
+| 数学结论 | 相对列为同一层微分沿 $v$ 和 $w$ 的贡献之差。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.HighData.relative_col`](../ILeanSafeAutonomyCBF/EventDriven/PairColumn.lean#L63) |
+| 适用限制 | 平移偏置须为常量，或另行处理其导数。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-356"></a>
+
+### EVT-356 · 统一物理投影下的高阶安全
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | High-order safety under a common physical projection |
+| 来源 | [第 7.2.3 节 · 高阶证书与共同自车（项目补充定理）](Chapter7Coverage.md#shared-ego) |
+| 数学假设 | 每对高阶证书有共同指令和给定的自车、邻车投影，逐对初始层非负、层可传递，监测和所选列满足正驻留估计、首达和下界和发散条件。 |
+| 数学结论 | 公共时钟覆盖未来半轴，所有投影后的安全输出非负。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.seven_high`](../ILeanSafeAutonomyCBF/EventDriven/HighNetwork.lean#L32) |
+| 适用限制 | 依赖给定投影的物理含义及给定执行。允许各对阶次不同。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-357"></a>
+
+### EVT-357 · 存在相容且安全的高阶物理执行的充要条件
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Existence of a safe reconstructed ego execution |
+| 来源 | [第 7.2.3 节 · 高阶证书与共同自车（项目补充定理）](Chapter7Coverage.md#shared-ego) |
+| 数学假设 | 给定共同指令的全部高阶证书、初值、层传递和首达覆盖条件，指定邻车轨迹、固定偏置、物理自车向量场与参考邻居。 |
+| 数学结论 | 存在逐段满足动力学、投影一致且全时安全的自车轨迹，当且仅当加回偏置后重构一致且参考重构逐段满足相同指令下的动力学。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.relative_high_iff`](../ILeanSafeAutonomyCBF/EventDriven/HighNetwork.lean#L74) |
+| 适用限制 | 所列证书是等价式两侧的共同前提。未证明任意安全系统必有此证书。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-358"></a>
+
+### EVT-358 · 高阶成对监测触界的分解
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Decomposition of high-order pair contacts |
+| 来源 | [第 7.2.3 节 · 高阶证书与共同自车（项目补充定理）](Chapter7Coverage.md#shared-ego) |
+| 数学假设 | 自车与邻车有相同的监测阶数，坐标取不交并。 |
+| 数学结论 | 成对触界等价于任意一方触界，包括任一受监测导数。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.HighMonitor.pair_hit`](../ILeanSafeAutonomyCBF/EventDriven/HighPair.lean#L29) |
+| 适用限制 | 允许并列触发。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-359"></a>
+
+### EVT-359 · 高阶成对监测的共同驻留证书
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Common dwell bounds for high-order pairs |
+| 来源 | [第 7.2.3 节 · 高阶证书与共同自车（项目补充定理）](Chapter7Coverage.md#shared-ego) |
+| 数学假设 | 双方各阶监测在同一保持段有相同裕量和增长界。 |
+| 数学结论 | 合并后仍满足同一组驻留条件。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.HighMonitor.pair_dwell`](../ILeanSafeAutonomyCBF/EventDriven/HighPair.lean#L35) |
+| 适用限制 | 用于正时间下界时还需两参数严格正。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-360"></a>
+
+### EVT-360 · 高阶七类事件的成对竞争表示
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | High-order seven-event race |
+| 来源 | [第 7.2.3 节 · 高阶证书与共同自车（项目补充定理）](Chapter7Coverage.md#shared-ego) |
+| 数学假设 | 邻居非空，自车监测共用，各对采用同阶监测。 |
+| 数学结论 | 七类事件等价于所有成对盒面与符号事件的竞争。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.highSeven_eq_race`](../ILeanSafeAutonomyCBF/EventDriven/HighPair.lean#L55) |
+| 适用限制 | 无邻车时仍须保留自车事件，不能直接套用此改写。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="evt-361"></a>
+
+### EVT-361 · 直接成对坐标下的高阶多智能体安全
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | High-order safety for physical pair coordinates |
+| 来源 | [第 7.2.3 节 · 高阶证书与共同自车（项目补充定理）](Chapter7Coverage.md#shared-ego) |
+| 数学假设 | 非空邻居族和有限坐标，同阶高阶证书共用自车轨迹、指令及监测。首段各层非负、逐段层传递，全部盒面及完整列满足正驻留条件，七类首达且驻留下界之和发散。 |
+| 数学结论 | 公共时钟覆盖未来半轴，自车与每位邻居的真实安全输出均非负。 |
+| Lean 声明 | [`SafeAutonomyCBF.EventDriven.seven_high_pair`](../ILeanSafeAutonomyCBF/EventDriven/HighPair.lean#L75) |
+| 适用限制 | 监测完整输入列，允许输入作用于邻车。未证明后继优化可行性或邻车之间的安全。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
 <a id="maintenance"></a>

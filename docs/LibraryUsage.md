@@ -1,6 +1,6 @@
 # CBF 理论库的使用方式与最终定位
 
-**[快速安装 v0.6.0](#public-dependency)** · [锁定标签和示例](#chapter6-snapshot) · [下游构建与重放](#downstream-examples) · [第 7.1 节](#model-matching) · [受限输入迁移](#boundary-transfer) · [第 7.2.1 节基础部分](#event-hold) · [模型 CLF](#model-clf) · [目标排序与最优性](#objective-transfer) · [漂移更新](#drift-history) · [定理 7.1 单段版](#robust-hold) · [定理 7.2 单段版](#high-hold) · [多段安全](#multi-hold) · [全时执行](#full-execution) · [ACC 闭裕量](#gap-margin) · [多智能体](#multi-agent)
+**[快速安装 v0.6.0](#public-dependency)** · [锁定标签和示例](#chapter6-snapshot) · [下游构建与重放](#downstream-examples) · [第 7.1 节](#model-matching) · [受限输入迁移](#boundary-transfer) · [第 7.2.1 节基础部分](#event-hold) · [模型 CLF](#model-clf) · [目标排序与最优性](#objective-transfer) · [漂移更新](#drift-history) · [事件 2 驻留时间](#rate-dwell) · [提前触发与采样监测](#sample-guard) · [规范层与严格改善](#highest-tower) · [定理 7.1 单段版](#robust-hold) · [定理 7.2 单段版](#high-hold) · [多段安全](#multi-hold) · [全时执行](#full-execution) · [ACC 闭裕量](#gap-margin) · [多智能体](#multi-agent) · [触零重启](#sign-restart) · [高阶共同自车](#shared-ego)
 
 **[v0.5.0 正式版](Release.md#v0-5-0)**　[第 5.1 节 · 从学习参数到执行验证](#learning) · [采样评分与罚权](#score-evidence) · [实验记录与计数](#experiment-evidence) · [公式与适用条件](Chapter5Coverage.md) · [状态标签与定理 5.1](#certified-region) · [反例 82–87](Assumptions.md#fit-82) · [反例 88–91](Assumptions.md#initial-88) · [式 (5.22) 与图 5.5](#augmented) · [反例 92–96](Assumptions.md#augmented-92) · [第 5.2.6 节 · 多步可行性与目标触达](#composite) · [反例 97–101](Assumptions.md#horizon-97) · [回放选择与反例 102](#replay-choice) · [单步判定与反例 103](#regular-depth) · [停止指标与反例 104](#stopping-rate) · [增广保持与反例 105](#augmented-hold) · [首次激活评分与反例 106](#score-derivative) · [算法 1 与反例 107](#search-priority) · [幂增益与反例 108](#power-regularity) · [全局解、二阶重启与反例 109](#global-restarts) · [连续分类与反例 110](#continuous-labels) · [多行物理计划与反例 111](#joint-restarts) · [两轮反馈与反例 112](#feedback-rounds) · [平移复用与反例 113](#translated-replay) · [共同输入与反例 114](#opposed-rows) · [制动损失与反例 115](#braking-loss)。复现第 5 章发布时的结果，请固定[正式标签 `v0.5.0`](#public-dependency)。需要复现审查过程时可选用[复审快照](#chapter5-snapshot)。
 
@@ -12,7 +12,7 @@
 
 ## 目前可以使用哪些成果
 
-**[第 7 章开发版](Chapter7Coverage.md)**　[模型匹配](#model-matching)见 [MDL-001 至 MDL-011](TheoremIndex.md#model-matching)，[受限输入](#boundary-transfer)见 [MDL-012 至 MDL-022](TheoremIndex.md#boundary-transfer)，[触发与重置](#event-hold)见 [EVT-001 至 EVT-027](TheoremIndex.md#event-driven)，[单段安全与鲁棒约束](#robust-hold)见 [EVT-028 至 EVT-059](TheoremIndex.md#robust-hold)。[高阶事件约束](#high-hold)见 [EVT-060 至 EVT-099](TheoremIndex.md#high-hold)。[单智能体多段安全与时间覆盖](#multi-hold)见 [EVT-100 至 EVT-133](TheoremIndex.md#multi-hold)。[多智能体扩展](#multi-agent)见 [EVT-134 至 EVT-168](TheoremIndex.md#multi-agent)。[未知动力学 ACC](#unknown-acc)见 [EVT-169 至 EVT-192](TheoremIndex.md#unknown-acc)。[严格重启](#restart-program)见 [EVT-193 至 EVT-202](TheoremIndex.md#restart-program)。[高阶递推一致性](#high-uniform)见 [EVT-203 至 EVT-218](TheoremIndex.md#high-uniform)。[排除 Zeno 与全时执行](#full-execution)见 [EVT-219 至 EVT-236](TheoremIndex.md#full-execution)。[ACC 换力与递归可行性](#gap-margin)见 [EVT-237 至 EVT-253](TheoremIndex.md#gap-margin)。[模型 CLF 与事件代价](#model-clf)见 [EVT-254 至 EVT-265](TheoremIndex.md#model-clf)。[目标排序与最优性](#objective-transfer)见 [EVT-266 至 EVT-276](TheoremIndex.md#objective-transfer)。[漂移更新](#drift-history)见 [EVT-277 至 EVT-289](TheoremIndex.md#drift-history)。本地开发版共 248 个专题模块、1467 条公开定理与引理、160 个编号反例和 82 个下游模块。
+**[第 7 章开发版](Chapter7Coverage.md)**　[模型匹配](#model-matching)见 [MDL-001 至 MDL-011](TheoremIndex.md#model-matching)，[受限输入](#boundary-transfer)见 [MDL-012 至 MDL-022](TheoremIndex.md#boundary-transfer)，[触发与重置](#event-hold)见 [EVT-001 至 EVT-027](TheoremIndex.md#event-driven)，[单段安全与鲁棒约束](#robust-hold)见 [EVT-028 至 EVT-059](TheoremIndex.md#robust-hold)。[高阶事件约束](#high-hold)见 [EVT-060 至 EVT-099](TheoremIndex.md#high-hold)。[单智能体多段安全与时间覆盖](#multi-hold)见 [EVT-100 至 EVT-133](TheoremIndex.md#multi-hold)。[多智能体扩展](#multi-agent)见 [EVT-134 至 EVT-168](TheoremIndex.md#multi-agent)。[未知动力学 ACC](#unknown-acc)见 [EVT-169 至 EVT-192](TheoremIndex.md#unknown-acc)。[严格重启](#restart-program)见 [EVT-193 至 EVT-202](TheoremIndex.md#restart-program)。[高阶递推一致性](#high-uniform)见 [EVT-203 至 EVT-218](TheoremIndex.md#high-uniform)。[排除 Zeno 与全时执行](#full-execution)见 [EVT-219 至 EVT-236](TheoremIndex.md#full-execution)。[ACC 换力与递归可行性](#gap-margin)见 [EVT-237 至 EVT-253](TheoremIndex.md#gap-margin)。[模型 CLF 与事件代价](#model-clf)见 [EVT-254 至 EVT-265](TheoremIndex.md#model-clf)。[目标排序与最优性](#objective-transfer)见 [EVT-266 至 EVT-276](TheoremIndex.md#objective-transfer)。[漂移更新](#drift-history)见 [EVT-277 至 EVT-289](TheoremIndex.md#drift-history)。[事件 2 的驻留时间](#rate-dwell)见 [EVT-290 至 EVT-298](TheoremIndex.md#rate-dwell)。[提前触发与采样间监测](#sample-guard)见 [EVT-299 至 EVT-316](TheoremIndex.md#sample-guard)。[规范层与严格改善](#highest-tower)见 [EVT-317 至 EVT-329](TheoremIndex.md#highest-tower)。[触零重启](#sign-restart)见 [EVT-330 至 EVT-343](TheoremIndex.md#sign-restart)。[高阶共同自车](#shared-ego)见 [EVT-344 至 EVT-361](TheoremIndex.md#shared-ego)。开发版共 260 个专题模块、1539 条公开定理与引理、165 个编号反例和 87 个下游模块。
 
 **[v0.6.0 正式版](Release.md#v0-6-0)**　[第 6 章](Chapter6Coverage.md)收录定义 6.1 与定理 6.1 的条件版、[定理 6.2 的条件版](#pacbf-strict)、[定理 6.3 的条件版](#pacbf-qp)及[第 6.2.3 节 ACC 案例](#pacbf-acc)。第 6.3 节已完成 [RACBF 定义 6.2 与定理 6.4 的条件版](#racbf)、[第 6.3.1 节的 RACBF 优化](#racbf-qp)、[第 6.3.2 节的比较](#adaptive-comparison)和[第 6.3.3 节的巡航控制](#racbf-acc)。该版共 198 个专题模块、1156 条公开定理与引理、144 个编号反例及 60 个独立下游模块。参见[标签引用与复审快照](#chapter6-snapshot)、[两种投影的比较](#ada-004-call)、[后继重求解](#racbf-exit)、[全域冻结门槛](#racbf-threshold)、[零斜率边界](#adaptive-boundary)、[实际执行](#execution)、[最优反馈正则性](#racbf-feedback)、[冻结最优解](#pacbf-attainment)、[辅助跟踪](#tracking-convergence)、[目标切换](#pacbf-retarget)、[全时安全解](#adaptive-existence)、 [PACBF 物理安全投影](#pacbf-process)、[PACBF 保持裕量](#pacbf-hold)与 [RACBF 共同辅助输入](#racbf-hold)。
 
@@ -3508,6 +3508,244 @@ lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.Bo
 lake -d integration/Downstream --keep-toolchain --no-cache env leanchecker --verbose IntegralDemo.BoundaryTransfer
 ```
 
+<a id="shared-ego"></a>
+
+## 第 7.2.3 节 · 从多份相对记录还原同一辆自车
+
+[判据和高阶安全定理](Chapter7Coverage.md#shared-ego) · [反例 165](Assumptions.md#projection-165) · [双邻车下游示例](../integration/Downstream/IntegralDemo/SharedConvoy.lean)
+
+使用第 7 章开发版。`d i t` 表示自车减去第 `i` 个邻居的完整状态差。若证书已经扣除安全间距，应先把偏置加回去。下面三个调用分别从相容性构造共同自车，加入给定向量场，或用一个冲突时刻拒绝重构。
+
+```lean
+import ILeanSafeAutonomyCBF
+
+open Set SafeAutonomyCBF SafeAutonomyCBF.EventDriven
+
+variable {N : Type} {I : Set ℝ}
+  (d y : N → ℝ → ℝ × ℝ) (F : ℝ × (ℝ × ℝ) → ℝ × ℝ)
+
+example (h : ConsistentOn d y I) : ∃ z, IsRelativeOn d y z I :=
+  (exists_relative_iff d y I).mpr h
+
+example (j : N) (h : ConsistentOn d y I)
+    (run : IsSolutionOn F (fun t ↦ d j t + y j t) I) :
+    ∃ z, IsRelativeOn d y z I ∧ IsSolutionOn F z I :=
+  (exists_relative_solution_iff d y I F j).mpr ⟨h, run⟩
+
+example (i j : N) (t : ℝ) (ht : t ∈ I)
+    (conflict : d i t + y i t ≠ d j t + y j t) :
+    ¬ ∃ z, IsRelativeOn d y z I :=
+  fun witness ↦ conflict ((exists_relative_iff d y I).mp witness i j t ht)
+```
+
+**如何选择接口。** 已知自车轨迹和每对的坐标映射时，用 [`seven_high`](TheoremIndex.md#evt-356)。只有相对数据且需要证明存在物理自车时，用 [`relative_high_iff`](TheoremIndex.md#evt-357)。若每对直接使用同一自车和邻车的乘积状态，并且全体同阶，见 [`seven_high_pair` 的调用](../Tests/HighPairNetwork.lean#L88)。
+
+[独立下游](../integration/Downstream/IntegralDemo/SharedConvoy.lean#L33)取自车 $(t,1)$、静止邻居 $(-1,0),(-2,0)$，证书的相对位置已减去 1。[投影和输入方向](../integration/Downstream/IntegralDemo/SharedConvoy.lean#L50)对任意指令成立。随后对同一执行[直接证明全时间距至少为 1](../integration/Downstream/IntegralDemo/SharedConvoy.lean#L119)，再[由相对数据重构](../integration/Downstream/IntegralDemo/SharedConvoy.lean#L144)满足每段动力学的共同自车。
+
+```powershell
+lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.SharedConvoy
+lake -d integration/Downstream --keep-toolchain --no-cache env leanchecker --verbose IntegralDemo.SharedConvoy
+```
+
+<a id="sign-restart"></a>
+
+## 第 7.2.3 节 · 输入系数触零后如何选择监测信号
+
+从本地开发版总入口导入。下面两段调用使用同一个起点 $a=1$，两列分别为 $t-1$ 和 1。第一段只监测第二列，第二段保留两列并对第一列改用带内剩余距离。`HasNextOrNone` 表示存在最早事件或未来一直静默。
+
+```lean
+import ILeanSafeAutonomyCBF
+
+open Set SafeAutonomyCBF.EventDriven
+
+noncomputable section
+
+def coeff (j : Bool) (t : ℝ) : ℝ := if j then 1 else t - 1
+def keep : Set Bool := {j | j = true}
+
+variable {M B : Monitor Unit}
+  (hm : M.Regular (Ici 1)) (hi : M.Inside 1)
+  (hb : B.Regular (Ici 1)) (hj : B.Inside 1)
+
+include hm hi hb hj
+
+example : HasNextOrNone
+    (seven M (fun _ : Unit ↦ B) (watchCols keep coeff) 1) 1 := by
+  refine selected_next hm hi (fun _ ↦ hb) (fun _ ↦ hj) ?_ ?_
+  · intro j h
+    change j = true at h
+    subst j
+    exact continuousOn_const
+  · intro j h
+    change j = true at h
+    subst j
+    exact one_ne_zero
+
+example : HasNextOrNone
+    (seven M (fun _ : Unit ↦ B) (fun j ↦ SignBand.signal 1 (coeff j) 1) 1) 1 := by
+  refine SignBand.seven_next (cols := coeff) hm hi (fun _ ↦ hb) (fun _ ↦ hj)
+    zero_lt_one ?_
+  rintro (_ | _)
+  · exact (continuous_id.sub continuous_const).continuousOn
+  · exact continuousOn_const
+
+end
+```
+
+**怎样接入安全定理？** 对每对邻居保留 `LowPiece`，以相同物理指令实现所有成对约束。即使只监测部分列，`LowPiece.bound` 仍要求给出全部输入列在搜索域上的上下界。
+
+| 需要的结论 | 接口和调用 |
+| --- | --- |
+| 单次更新及终点残差 | [`watched_hold`](TheoremIndex.md#evt-340)接收完整的首次事件，包括盒面与符号事件。[反例 164 的同例对照](../Tests/SignPolicies.lean#L67)给出两种闭段证明。 |
+| 永久没有事件 | 提供半轴上的运行、驻域、双端证书和静默证明，再用 [`watched_forever`](TheoremIndex.md#evt-341)。 |
+| 每段选择要监测的列 | [`selected_low`](TheoremIndex.md#evt-342)以邻居和输入列编号的集合为参数。[下游调用](../integration/Downstream/IntegralDemo/SignPolicies.lean#L66)首段选空集，以后仅监测移动邻居的列。 |
+| 使用迟滞带 | [`band_low`](TheoremIndex.md#evt-343)需要新段带宽、剩余距离、物理列增长界及首达证据。[下游调用](../integration/Downstream/IntegralDemo/SignPolicies.lean#L83)两列均为 1，带宽为 2，位移事件先触发。 |
+| 核对恢复和退化情况 | [下游斜坡](../integration/Downstream/IntegralDemo/SignPolicies.lean#L32)在 2 恢复原列监测。[边界测试](../Tests/SignBand.lean#L67)检验剩余裕量、恒零列和零带宽。 |
+
+若想核对触零后的每一次首达，可参见[反例 164 的两条完整时钟](../Tests/SignClocks.lean)与[全时安全调用](../Tests/SignExecution.lean)。
+
+下游的两种多段调用均复用[双邻居场景](../integration/Downstream/IntegralDemo/MultiAgent.lean)，物理指令为 1，统一裕量 $1/2$，增长界 1，逐段驻留下界之和发散。由此得到公共时钟覆盖和两对间距安全。案例只引用总入口和下游自己的模型，不依赖主库测试模块。详见[适用范围及证明](Chapter7Coverage.md#sign-restart)。
+
+<a id="highest-tower"></a>
+
+## 第 7.2.2 节 · 如何检查规范层的最高阶误差系数
+
+从开发版总入口导入。先确认候选层和 `P.tower` 是函数相等。若只知道两者在一条实际轨迹上数值相同，不能据此调用下面的接口，见[反例 163](Assumptions.md#flat-163)。若最后一层只在当前点的一个邻域内相同，可改用 [`highest_eq_of_local_tower`](TheoremIndex.md#evt-324)。
+
+**直接使用输出微分，或从相对阶出发。** 第一个例子适用于能直接取得输出微分非零证据的情形。第二个例子以控制仿射系统的结构相对阶为起点，需要重建状态处于相对阶域内部，并核实输出、漂移和输入增益的光滑性。
+
+```lean
+import ILeanSafeAutonomyCBF
+
+open Set SafeAutonomyCBF SafeAutonomyCBF.EventDriven
+
+variable {E U ι κ : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup U] [NormedSpace ℝ U] {m : ℕ}
+    {P : HighData E U ι κ m} {z : Jet E m}
+
+example (hm : 0 < m) (levels : ∀ i < m, P.level i = P.tower i)
+    (smooth : ∀ i < m, DifferentiableAt ℝ (P.level i) z)
+    (regular : fderiv ℝ P.b (z.1 + errorZero z) ≠ 0) : P.highest z ≠ 0 :=
+  P.highest_ne_zero_of_tower hm levels smooth regular
+
+example {S : ControlAffineSystem E U} {D : Set E}
+    (degree : S.HasRelativeDegreeOn P.b D m)
+    (inside : z.1 + errorZero z ∈ interior D)
+    (hb : ContDiffAt ℝ m P.b (z.1 + errorZero z))
+    (hf : ContDiffAt ℝ m S.f (z.1 + errorZero z))
+    (hg : ContDiffAt ℝ m S.g (z.1 + errorZero z))
+    (levels : ∀ i < m, P.level i = P.tower i)
+    (smooth : ∀ i < m, DifferentiableAt ℝ (P.level i) z) : P.highest z ≠ 0 :=
+  P.highest_ne_zero_of_degree degree inside hb hf hg levels smooth
+```
+
+**从系数到安全。** [`HighBound.on_hold_of_tower`](TheoremIndex.md#evt-329) 可直接接收半开段上的严格行或真实状态处输出微分非零的证据。还要独立核实实际输入下的低层一致性。即使规范层让系数非零，改变层后也要重新计算搜索域和界，不能沿用原来的可行性判断。
+
+**下游调用。** [`IntegralDemo.HighestTower`](../integration/Downstream/IntegralDemo/HighestTower.lean) 复用双积分器，真实加速度较模型多 $1/8$。在零指令下 $x(t)=(3+t^2/16,t/8)$，$y(t)=(3,0)$。首次触界发生于 $t=1$，此时模型误差非零。应用包通过主库总入口取得项目定理，并复用下游自己的系统定义与极值证明。
+
+| 检查 | 具体调用 |
+| --- | --- |
+| 规范层与系数 | 验证[前两层函数等式](../integration/Downstream/IntegralDemo/HighestTower.lean#L26)和可微性，再由[系数恒等式](../integration/Downstream/IntegralDemo/HighestTower.lean#L47)得到位置投影。也可由[开域上的二阶相对阶](../integration/Downstream/IntegralDemo/HighestTower.lean#L102)证明非零。 |
+| 鲁棒行取等 | 保留输入列界，将基项下界从 $3/2$ 保守放宽到 0。零输入对应的行恰为零，直接调用 [EVT-097](../integration/Downstream/IntegralDemo/HighestTower.lean#L68) 的非零系数分支。 |
+| 原极值和首次触界 | 用原始精确极值直接调用 [EVT-098](../integration/Downstream/IntegralDemo/HighestTower.lean#L82)，同时核验[三个物理层及终点](../integration/Downstream/IntegralDemo/HighestTower.lean#L90)。 |
+| 真实输出微分 | [调用 EVT-329](../integration/Downstream/IntegralDemo/HighestTower.lean#L109) 时直接提供位置输出的微分非零证明，得到同一闭段上的三项结论。 |
+
+```powershell
+lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.HighestTower
+lake -d integration/Downstream --keep-toolchain --no-cache env leanchecker --verbose IntegralDemo.HighestTower
+```
+
+[规范层与严格改善的推导](Chapter7Coverage.md#highest-tower)还给出了只在单点满足二阶相对阶的边界案例。
+
+<a id="sample-guard"></a>
+
+## 第 7.2.1 节 · 如何保证检查间隔和响应期内的安全
+
+导入当前工作区的开发版。已发布的 `v0.6.0` 不含这些接口。对每个监测通道，给出半径 $r$、读数误差上界 $d$、实际时间变化界 $L$、最大检查间隔 $\Delta$ 和最大响应延迟 $\tau$。所有上界都应非负。若 $r-d-L(\Delta+\tau)\le0$，没有能通过严格判据的读数。
+
+**一个授权样本。** 先从系统和解给出[触发面变化界](#rate-dwell)，再检验读数。第一个例子用段首读数证明整个短段严格在界内，第二个例子直接处理两个独立区间中的真值和后续值。
+
+```lean
+import ILeanSafeAutonomyCBF
+
+open Set SafeAutonomyCBF.EventDriven
+
+example {f : ℝ → ℝ} {a b Δ τ η L d m r : ℝ}
+    (face : FaceDwell f r a b η L)
+    (step : 0 ≤ Δ) (lag : 0 ≤ τ) (growth : 0 ≤ L)
+    (duration : b - a ≤ Δ + τ) (sensor : |f a - m| ≤ d)
+    (margin : |m| + d + L * (Δ + τ) < r) :
+    ∀ t ∈ Icc a b, |f t| < r := by
+  obtain ⟨g, ok⟩ := face.sampled_strict step lag growth duration sensor
+    (lt_earlyThreshold_iff.mpr margin)
+  exact fun _ ht ↦ ok.inside ht
+
+example {m d L Δ τ r : ℝ} (hd : 0 ≤ d) (hL : 0 ≤ L) (hΔ : 0 ≤ Δ) (hτ : 0 ≤ τ)
+    (ok : |m| < earlyThreshold r d L Δ τ) (z w : ℝ)
+    (meas : |z - m| ≤ d) (change : |w - z| ≤ L * (Δ + τ)) : |w| < r :=
+  (earlyThreshold_robust_iff hd hL hΔ hτ).mp ok z w meas change
+```
+
+**多次检查。** 用 `SampleGuard.of_schedule` 给出检查时钟、授权样本的最后编号 $N$、测量误差界和时间 Lipschitz 界。检查第 0 至 $N$ 个读数是否满足阈值，按 [`strict_of_schedule`](TheoremIndex.md#evt-314) 和 `Strict.inside` 取得连续时间的严格界。允许第 $N+1$ 个读数报警，旧输入必须在限定响应时间内结束。[具体调用](../Tests/SampleWindow.lean#L38)使用两个授权样本。闭判据取等时，先核对[最后一个样本距终点的时间](TheoremIndex.md#evt-312)。
+
+**接入控制器。** 构造 `Monitor.Sampled`，状态误差和模型位移使用 `Closed`，速差使用 `Strict`。向 [`Bound.sampled_on_hold`](TheoremIndex.md#evt-309) 传入真实系统一阶条件、初始安全、鲁棒行、实际闭段上的驻域和共同解等证据。切换时分别检验旧输入的左侧和新输入的右侧。旧速差读数需要重新测量，或在失配已知时用 [`IsModelReset.sampled_rate`](TheoremIndex.md#evt-316) 修正。[新输入为 1](../Tests/SampleRestart.lean#L70)时沿用旧读数会误放行，[新输入为 $1/2$](../Tests/SampleRestart.lean#L95)时修正后可严格通过。
+
+**独立下游。** [`IntegralDemo.SampleGuard`](../integration/Downstream/IntegralDemo/SampleGuard.lean) 仅从总入口引用项目声明。在指令 $u=1$ 下，真实轨迹为 $3t$，模型轨迹为 $2t$。时刻 0、2 的读数均偏低 $1/4$，取 $\Delta=2,\ \tau=1$，延迟预算覆盖至 $t=5$。以状态误差、速差、模型位移为序，三组半径为 $(5,2,10)$，时间变化界为 $(1,1/4,2)$，对应[提前阈值](../integration/Downstream/IntegralDemo/SampleGuard.lean#L127)为 $(7/4,1,15/4)$。[终点](../integration/Downstream/IntegralDemo/SampleGuard.lean#L142)没有两秒以内的授权样本，两项闭界同时取等，速差仍严格受限。[安全结论](../integration/Downstream/IntegralDemo/SampleGuard.lean#L153)涵盖整个 $[0,5]$。
+
+```powershell
+lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.SampleGuard
+lake -d integration/Downstream --keep-toolchain --no-cache env leanchecker --verbose IntegralDemo.SampleGuard
+```
+
+[反例 162](Assumptions.md#late-162)说明允许迟检的容差不能替代提前判据。[完整假设和适用范围](Chapter7Coverage.md#sample-guard)列出了从测量到响应的各项要求。
+
+<a id="rate-dwell"></a>
+
+## 第 7.2.1 节 · 如何估计事件 2 的驻留时间
+
+从[开发版总入口](../ILeanSafeAutonomyCBF.lean)导入。先确定读数的起点。重置发生在 $a$ 时，用新模型和实际指令计算 $d(a)$，以 $r-|d(a)|$ 为剩余裕量。仅有状态同步时，切勿默认速差归零。
+
+**已知时间变化界。** 令 `p` 和 `q` 分别是同一坐标上的真实速度、模型速度。下例从两条相对起点的变化界出发。段末触界且段首严格在内，就能从实际触界推得分母为正。
+
+```lean
+import ILeanSafeAutonomyCBF
+
+open Set SafeAutonomyCBF.EventDriven
+
+example {p q : ℝ → ℝ} {a b r P Q : ℝ}
+    (hp : ∀ t ∈ Icc a b, |p t - p a| ≤ P * (t - a))
+    (hq : ∀ t ∈ Icc a b, |q t - q a| ≤ Q * (t - a))
+    (hi : |p a - q a| < r) (hab : a ≤ b) (hit : |p b - q b| = r) :
+    0 < P + Q ∧ (r - |p a - q a|) / (P + Q) ≤ b - a := by
+  have face := FaceDwell.of_sub_growth r hp hq
+  have hk := face.pos_of_hit (sub_pos.mpr hi) hab hit
+  exact ⟨hk, face.dwell_le hk hab hit⟩
+```
+
+**只有空间常数。** 在 `IsJointRunOn` 的常值输入解 `run` 上，依次提供投影、状态域包含关系、两侧投影速度的空间 Lipschitz 界及两侧速度范数界。
+
+| 目标 | 调用 |
+| --- | --- |
+| 取得段内任意两时刻之间的变化界 | [`run.rate_lipschitzOnWith`](TheoremIndex.md#evt-296) |
+| 给后续证明保留 `FaceDwell` 证书 | [`run.rate_face`](TheoremIndex.md#evt-297)，再用 `face.growth` 或 `face.dwell_le` |
+| 给定实际触界，直接取得正下界 | [`run.rate_dwell_le`](TheoremIndex.md#evt-298)，须给段首严格裕量与段末触界等式 |
+| 有零增长坐标或其他事件竞争 | [`face.no_hit_of_nonpos`](TheoremIndex.md#evt-292) 排除常值面，或用 [`Monitor.dwell_le_of_faces`](TheoremIndex.md#evt-294) 按各分量核对同一个时间预算 |
+
+**独立下游。** [新算例](../integration/Downstream/IntegralDemo/RateDwell.lean#L25)使用乘积空间的最大范数、两个坐标和保持输入 $u=1$。初始状态均为零，真实场为 $(1/2+x_2,u)$，模型场为 $(0,u)$。[共同解](../integration/Downstream/IntegralDemo/RateDwell.lean#L44)为 $x(t)=(t/2+t^2/2,t)$、$y(t)=(0,t)$。状态误差、速差和模型位移阈值依次为 $2,1,2$。
+
+第一速差分量为 $1/2+t$，[初始幅度](../integration/Downstream/IntegralDemo/RateDwell.lean#L81)为 $1/2$。两侧空间常数可取 $1,0$，在 $[0,1/2]$ 上速度范数均至多为 $1$，故 $K=1$。[空间估计的具体调用](../integration/Downstream/IntegralDemo/RateDwell.lean#L114)与[接触定理的直接调用](../integration/Downstream/IntegralDemo/RateDwell.lean#L126)都给出正下界。[其余五项严格在界内](../integration/Downstream/IntegralDemo/RateDwell.lean#L60)，[首次触界](../integration/Downstream/IntegralDemo/RateDwell.lean#L88)恰好发生在 $1/2$ 秒。[取等与对照](../integration/Downstream/IntegralDemo/RateDwell.lean#L137)同时证明
+
+$$
+\frac{1-|d(0)|}{1}=\frac12=\Delta t<\frac{1}{1}.
+$$
+
+```sh
+lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.RateDwell
+lake -d integration/Downstream --keep-toolchain --no-cache env leanchecker --verbose IntegralDemo.RateDwell
+```
+
+[反例 161](Assumptions.md#rate-161)单独检验空间常数的相减问题。[逐式核查](Chapter7Coverage.md#rate-dwell)说明怎样给出三类触发面共同有效的下界，以及跨段使用还需要哪些条件。
+
 <a id="drift-history"></a>
 
 ## 第 7.2.1 节 · 如何选择漂移更新与检查重启
@@ -3796,7 +4034,7 @@ lake -d integration/Downstream --keep-toolchain --no-cache env leanchecker --ver
 | --- | --- |
 | 各方模型、误差和速差盒 | 用 `AgentBox` 构造 `pairCell` 和 `jointPoints`。先用 [`jointPoints_nonempty_iff`](TheoremIndex.md#evt-141) 核实自车样本能否共用。 |
 | 不同邻居给出不同的输入条件 | 先建 `pairInputs`。向量输入用 [`joint_rows_lift_iff`](TheoremIndex.md#evt-146)，标量区间用 [`scalar_rows_feasible_iff`](TheoremIndex.md#evt-149)。 |
-| 需要从多个监测器选时间 | `seven` 合并全部事件。[`seven_next`](TheoremIndex.md#evt-158) 要求被监测列非零起步、各方严格在盒内且监测连续。零起步风险见[反例 150](Assumptions.md#sign-150)。 |
+| 需要从多个监测器选时间 | `seven` 合并全部事件。[`seven_next`](TheoremIndex.md#evt-158) 要求被监测列非零起步、各方严格在盒内且监测连续。初始与重启风险见[反例 150](Assumptions.md#sign-150)、[反例 164](Assumptions.md#restart-164)。可改用[选择性监测或迟滞监测](#sign-restart)。 |
 | 已知所有对的实际指令及共同首触 | 提供 `LowPiece` 或 `HighPiece`，用 [`multi_low_hold`](TheoremIndex.md#evt-163) 或 [`multi_high_hold`](TheoremIndex.md#evt-164)。未先触发的邻居不必另找一个虚拟触界。 |
 | 需要覆盖一个给定时间集 | 将 `τ.Covers I` 和逐段证书交给 [`multi_low`](TheoremIndex.md#evt-165) 或 [`multi_high`](TheoremIndex.md#evt-166)。高阶分支须为每对核实初始低层和切换衔接。 |
 | 一阶系统，同一自车状态并已知各段变化上界 | [`seven_low`](TheoremIndex.md#evt-168) 同时返回时间覆盖和共同安全，两项分别从结果的 `.1` 和 `.2` 读取。 |
