@@ -2,7 +2,7 @@
 
 [查看当前进度](../README.md#形式化路线) · [按原书逐项验收](BookMap.md) · [数学假设与反例](Assumptions.md)　本文的七个阶段按数学依赖划分。路线表按原书编号列出研究任务，每项注明所属的架构阶段。
 
-**[第 7 章 P2-11](Chapter7Coverage.md#speed-floor) · [联合验收](Chapter7Remediation.md#p2-final)**　主库共 [269 个专题模块](#modules)、419 条项目内直接依赖、[1592 条公开定理与引理](TheoremIndex.md)，其中第 7 章占 436 条。[低速阻力与鲁棒力界](TheoremIndex.md#speed-floor)新增 30 条结论。[扰动路径与切换](TheoremIndex.md#gap-jump)新增 23 条结论。[高阶证书与共同自车](TheoremIndex.md#shared-ego)新增 18 条结论。[符号事件重启](TheoremIndex.md#sign-restart)新增 14 条结论。[规范递推与严格改善](TheoremIndex.md#highest-tower)新增 13 条结论。[采样监测与提前触发](TheoremIndex.md#sample-guard)新增 18 条结论。`EventDriven.RateDwell` 新增 [9 条结论](TheoremIndex.md#rate-dwell)。反例已登记至 [168](Assumptions.md#rest-168)。保留 [P2-04 的漂移更新判据](Chapter7Remediation.md#p2-04)、[P2-03 的最优性迁移](Chapter7Remediation.md#p2-03)、[P2-02 的模型导数判据](Chapter7Remediation.md#p2-02)、[P2-01 的受限输入判据](Chapter7Remediation.md#p2-01)与[四项 P1](Chapter7Remediation.md#p1-joint)。
+**[第 7 章 P3 联合验收](Chapter7Remediation.md#p3-joint) · [P3-03](Chapter7Remediation.md#p3-03) · [P3-02](Chapter7Remediation.md#p3-02) · [P3-01](Chapter7Remediation.md#p3-01) · [P2 联合验收](Chapter7Remediation.md#p2-final)**　[单段安全](Chapter7Coverage.md#hold-domains)和[事件决策](Chapter7Coverage.md#program721)沿用现有接口，回归用例保留在独立下游。主库共 [269 个专题模块](#modules)、419 条项目内直接依赖、[1592 条公开定理与引理](TheoremIndex.md)，其中第 7 章占 436 条。[低速阻力与鲁棒力界](TheoremIndex.md#speed-floor)新增 30 条结论。[扰动路径与切换](TheoremIndex.md#gap-jump)新增 23 条结论。[高阶证书与共同自车](TheoremIndex.md#shared-ego)新增 18 条结论。[符号事件重启](TheoremIndex.md#sign-restart)新增 14 条结论。[规范递推与严格改善](TheoremIndex.md#highest-tower)新增 13 条结论。[采样监测与提前触发](TheoremIndex.md#sample-guard)新增 18 条结论。`EventDriven.RateDwell` 新增 [9 条结论](TheoremIndex.md#rate-dwell)。反例已登记至 [168](Assumptions.md#rest-168)。保留 [P2-04 的漂移更新判据](Chapter7Remediation.md#p2-04)、[P2-03 的最优性迁移](Chapter7Remediation.md#p2-03)、[P2-02 的模型导数判据](Chapter7Remediation.md#p2-02)、[P2-01 的受限输入判据](Chapter7Remediation.md#p2-01)与[四项 P1](Chapter7Remediation.md#p1-joint)。
 
 **[v0.6.0 正式版](Release.md#v0-6-0) · [第 6 章](Chapter6Coverage.md)**　发布时主库共 [198 个专题模块](Release.md#v0-6-0)、305 条项目内直接依赖、[1156 条公开定理与引理](TheoremIndex.md)。[反例清单](Assumptions.md#pacbf-118)共 144 项。另列 16 个规划模块。第 6 章以 `v0.5.0` 为稳定基线，已覆盖[带权比较、选权、PACBF、逐步可行性与 ACC 鲁棒安全](#pacbf)，并新增 [RACBF 双链安全、输入消元、跟踪、优化与鲁棒保持](#racbf)、[两种自适应方法的比较](#compare632)和[二阶 RACBF-ACC](#acc633)。
 
@@ -1330,6 +1330,7 @@ iLean_safeAutonomyCBF/
 │  ├─ TheoremHistory.tsv                # 编号、声明名与类型修订历史
 │  ├─ TheoremChapters.tsv               # 独立登记编号与章节的对应关系
 │  ├─ Assumptions.md                    # 假设差异、反例与适用域
+│  ├─ CounterexampleLinks.tsv           # 反例直链的编号、用途、路径及声明
 │  ├─ LibraryUsage.md                   # 使用方式、跨项目调用与长期定位
 │  ├─ Release.md                        # 工具链升级、项目发布与只读预检
 │  └─ TheoremAdmission.md               # 定理入库流程与验收标准
@@ -1530,6 +1531,8 @@ iLean_safeAutonomyCBF/
 **两种重启风险。** [重启测试](../Tests/EventRestart.lean)在状态与速差同时归零的情形下得到严格起步的精确条件，二阶半径必须大于 2。另一个测试把一阶系统的输入从 1 切换为 $-2$，状态仍连续，但额外计算的第一层从 2 变为 $-1$。该例说明仅凭状态连续性不能传递任意高阶层，未满足二阶输入阶假设。
 
 **独立调用。** [一阶算例](../integration/Downstream/IntegralDemo/EventSequence.lean)验证单位时长的重复触发，以及三次事件后切换至永久静止的轨迹。[高阶算例](../integration/Downstream/IntegralDemo/HighSequence.lean)取双积分器轨迹 $(t,1)$，每隔半秒模型位置触界，检验各段的物理低层衔接。参阅[本批定理索引](TheoremIndex.md#multi-hold)。
+
+**二阶有限前缀与永久末段。** [`BrakePath`](../integration/Downstream/IntegralDemo/BrakePath.lean) 复用 `HighModel` 构造两个闭域上的同一条解并计算物理层。[`BrakeBounds`](../integration/Downstream/IntegralDemo/BrakeBounds.lean) 复用 `HighExtrema` 验证搜索域下界及其可达性。[`BrakeTail.confirmed`](../integration/Downstream/IntegralDemo/BrakeTail.lean#L111) 组合二者，由主库总入口直接调用 [EVT-133](TheoremIndex.md#evt-133)。[负向回归](../Tests/EventTailLink.lean#L39)只在测试目标中复用 `Tests.EventRestart`，下游不依赖测试或示例，主库不反向导入下游。见[调用方法](LibraryUsage.md#brake-tail)。
 
 <a id="multi-agent"></a>
 
@@ -2080,6 +2083,8 @@ python -B scripts/test_evidence.py -v
 [文档检查器](../scripts/check_evidence.py)从[章节清单](TheoremChapters.tsv)与[编号历史](TheoremHistory.tsv)读取第 5–7 章应覆盖的在用编号，独立核对[索引](TheoremIndex.md#maintenance)的来源和[第 5 章](Chapter5Coverage.md#update)、[第 6 章](Chapter6Coverage.md#update)、[第 7 章](Chapter7Coverage.md#update)覆盖表的回链。章节归属与小节锚点分开核对，检查器可以报告两个方向同时丢失的编号。详见[维护规则](TheoremAdmission.md#chapter-membership)与[故障验证](Chapter5Remediation.md#p3-01)。
 
 [反例链接检查](Chapter6Remediation.md#p3-03)使用[反例清单](Assumptions.md)的可见登记标题与紧邻的显式锚点建立映射。普通链接先核对文件和锚点。对指向清单且明确给出反例编号的链接，再比较显示编号与目标登记，同时检查成组引用的成员。编号取自标题，锚点可以不含数字。错误信息列出来源文件、行号、原链接、显示编号和实际编号。[故障测试](../scripts/test_evidence.py)复用相同的检查入口。
+
+[直达 Lean 的反例链接](Chapter7Remediation.md#p3-03)由[独立登记表](CounterexampleLinks.tsv)约束。检查器先从清单取得有效编号，再按路径在去除注释的源码中解析具名声明的唯一首行。文档写出的编号、用途、路径及行号必须与解析结果相符。主声明只接受定理或引理，辅助证据也可以是定义，整文件引用单列。该表只登记实际引用的目标，允许一个反例有多条结论。它不改变定理编号历史、主库导入或下游依赖。参见[登记方法](TheoremAdmission.md#case-sources)。
 
 [架构检查](../scripts/check_architecture.py)按路径将附录与主库逐文件配对，提取导入头中每行一条的 `import` 或 `public import`。附录的直接依赖只列本项目的专题模块。检查程序核对每条边的方向和端点、模块及边的计数、依赖先于使用方的顺序，并对照总入口的公开导入列表、README 导入示例及传递可达性。尚无源码的规划行单独计数，不要求提前建立文件。新增或移动模块时应一起更新附录、总入口和文档中的当前数字。详见[检查范围](TheoremAdmission.md#evidence-checks)。
 

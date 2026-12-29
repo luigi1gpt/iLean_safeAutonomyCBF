@@ -1,6 +1,6 @@
 # 第 7 章只读审查整改台账
 
-[只读审查报告](第7章_未知动力学与事件触发控制理论库只读审查报告_67cc49b.pdf) · [路线 11](BookMap.md#step-11) · [逐式核查](Chapter7Coverage.md) · [P1-01 验收](#p1-01) · [P1-02 验收](#p1-02) · [P1-03 验收](#p1-03) · [P1-04 验收](#p1-04) · [P1 联合验收](#p1-joint) · [P2-01 验收](#p2-01) · [P2-02 验收](#p2-02) · [P2-03 验收](#p2-03) · [P2-04 验收](#p2-04) · [P2-01 至 P2-04 联合验收](#p2-first) · [P2-05 验收](#p2-05) · [P2-06 验收](#p2-06) · [P2-07 验收](#p2-07) · [P2-08 验收](#p2-08) · [P2-09 验收](#p2-09) · [P2-05 至 P2-09 联合验收](#p2-second) · [P2-10 验收](#p2-10) · [P2-11 验收](#p2-11) · [第四批联合验收](#p2-final) · [稳定版 v0.6.0](Release.md#v0-6-0)
+[只读审查报告](第7章_未知动力学与事件触发控制理论库只读审查报告_67cc49b.pdf) · [路线 11](BookMap.md#step-11) · [逐式核查](Chapter7Coverage.md) · [P1-01 验收](#p1-01) · [P1-02 验收](#p1-02) · [P1-03 验收](#p1-03) · [P1-04 验收](#p1-04) · [P1 联合验收](#p1-joint) · [P2-01 验收](#p2-01) · [P2-02 验收](#p2-02) · [P2-03 验收](#p2-03) · [P2-04 验收](#p2-04) · [P2-01 至 P2-04 联合验收](#p2-first) · [P2-05 验收](#p2-05) · [P2-06 验收](#p2-06) · [P2-07 验收](#p2-07) · [P2-08 验收](#p2-08) · [P2-09 验收](#p2-09) · [P2-05 至 P2-09 联合验收](#p2-second) · [P2-10 验收](#p2-10) · [P2-11 验收](#p2-11) · [第四批联合验收](#p2-final) · [P3-01 验收](#p3-01) · [P3-02 验收](#p3-02) · [P3-03 验收](#p3-03) · [P3 联合验收](#p3-joint) · [稳定版 v0.6.0](Release.md#v0-6-0)
 
 <a id="checkpoint"></a>
 
@@ -13,10 +13,10 @@
 | P0 | 0 | 0 | 0 |
 | P1 | 4 | [4](#p1-joint) | 0 |
 | P2 | 11 | [11](#p2-11) | 0 |
-| P3 | 3 | 0 | 3 |
-| **合计** | **18** | **15** | **3** |
+| P3 | 3 | [3](#p3-joint) | 0 |
+| **合计** | **18** | **18** | **0** |
 
-整改进度 **15 / 18** 与本章路线 **7 / 7** 分开统计。四项 P1 已随 [PR #77](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/pull/77) 合入 [`ae8081a`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/ae8081a28f586c768ff773f38b611ffbcd4ed993)，[主分支验证](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/52302473225)通过。[P2-01 至 P2-04](#p2-first) 已合入 `b3a1f11`。[P2-05 至 P2-09](#p2-second) 已随 [PR #79](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/pull/79) 合入 [`8fda2e9`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/8fda2e976e816a44f45287741997fee2ff3f1f5b)。[P2-10 与 P2-11](#p2-final) 已完成联合验收。项目版本保持 `0.6.0`。
+整改进度 **18 / 18** 与本章路线 **7 / 7** 分开统计。四项 P1 已随 [PR #77](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/pull/77) 合入 [`ae8081a`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/ae8081a28f586c768ff773f38b611ffbcd4ed993)，[主分支验证](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/52302473225)通过。[P2-01 至 P2-04](#p2-first) 已合入 `b3a1f11`。[P2-05 至 P2-09](#p2-second) 已随 [PR #79](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/pull/79) 合入 [`8fda2e9`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/8fda2e976e816a44f45287741997fee2ff3f1f5b)。[P2-10 与 P2-11](#p2-final) 已随 [PR #80](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/pull/80) 合入 [`ce0f30f`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/ce0f30f6ceec09ab7ad1f458036f8e962e1ddba0)，[主分支验证](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/52549415861)通过。[三项 P3](#p3-joint) 已完成联合验收。项目版本保持 `0.6.0`。
 
 <a id="p1-01"></a>
 
@@ -315,7 +315,7 @@ Lean 内核重放通过。按源文件核对，主库含总入口 248 个模块�
 | 2. 形式化三种规则 | [重复累加、基准重构和单次增量](../ILeanSafeAutonomyCBF/EventDriven/DriftHistory.lean#L31)。证明[两种修正逐项相同](TheoremIndex.md#evt-278)、[重复计入的精确差值](TheoremIndex.md#evt-280)以及[单次](TheoremIndex.md#evt-281)和[所有步](TheoremIndex.md#evt-282)相等的充要条件。 |
 | 3. 对齐系统与监测 | [真实系统和模型](../Tests/DriftPlant.lean#L31)在同一物理指令下生成[共同解](../Tests/DriftPlant.lean#L119)。证明[速差是实际误差的导数](../Tests/DriftPlant.lean#L134)。 |
 | 4. 验证求解与首次事件 | [唯一最优对](../Tests/DriftOptimum.lean#L103)给出物理指令 $1$。[旧模型的首次接触](../Tests/DriftClock.lean#L102)和[实际样本](../Tests/Counterexamples/DriftReplay.lean#L39)分别从轨迹求出。 |
-| 5. 独立登记反例 | [反例 160 的联合结论](../Tests/Counterexamples/DriftReplay.lean#L130)给出重置后第一坐标速差 $0,-1,-2$。$t=2$ 时仍在闭盒内，但已不严格。此处若继续搜索正延迟首次等号，在 $t=4$ 重置后才超出闭盒。实际安全函数始终非负。 |
+| 5. 独立登记反例 | [反例 160 联合结论](../Tests/Counterexamples/DriftReplay.lean#L130)给出重置后第一坐标速差 $0,-1,-2$。$t=2$ 时仍在闭盒内，但已不严格。此处若继续搜索正延迟首次等号，在 $t=4$ 重置后才超出闭盒。实际安全函数始终非负。 |
 | 6. 两种修正 | [重置判据](TheoremIndex.md#evt-286)区分历史项和换指令失配。[修正执行](../Tests/DriftCorrection.lean#L87)按每段的实际首次接触取样，证明两种修正均得到零速差和严格重启。前十次间隔为 $1$，第十一次[由位移先触发](../Tests/DriftCorrection.lean#L116)，间隔为 $10/11$。 |
 | 7. 独立下游 | [变指令正反例与指南片段](LibraryUsage.md#drift-history)仅使用公开入口。实际样本为 $+1,-1$，切换后两种修正的速差均为 $-1/2$，重复累加则为 $-3/2$，超出半径 $5/4$。 |
 | 8. 同步证据与验收 | 新增 [EVT-277 至 EVT-289](TheoremIndex.md#drift-history)，同步章节归属、类型历史、反例导航、[逐式核查](Chapter7Coverage.md#drift-history)及[路线](BookMap.md#step-11)。见[本批联合验收](#p2-first)。 |
@@ -522,7 +522,9 @@ Lean 内核重放通过。按源文件核对，主库含总入口 248 个模块�
 
 ## P2-10 与 P2-11 联合验收
 
-[基线 `8fda2e9`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/8fda2e976e816a44f45287741997fee2ff3f1f5b)之后，两项共增加 9 个主库专题模块、8 个测试模块、2 个独立下游模块、53 条公开结论及 3 个编号反例。第 7 章路线仍为 7 / 7，整改累计 15 / 18。四项 P1、十一项 P2 已完成，三项 P3 留待后续。项目版本仍为 `0.6.0`。
+[基线 `8fda2e9`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/8fda2e976e816a44f45287741997fee2ff3f1f5b)之后，两项共增加 9 个主库专题模块、8 个测试模块、2 个独立下游模块、53 条公开结论及 3 个编号反例。第 7 章路线仍为 7 / 7，本批验收时整改累计 15 / 18。四项 P1、十一项 P2 已完成，当时三项 P3 尚未开始。项目版本仍为 `0.6.0`。
+
+**GitHub 检查点。** [联合提交 `12bc381`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/12bc381595bb32e9607021262834cba273e2b891) 经 [PR #80](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/pull/80) 合入主分支 [`ce0f30f`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/ce0f30f6ceec09ab7ad1f458036f8e962e1ddba0)。[工作分支](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/52544789317)、[合并请求](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/52544838611)与[主分支](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/52549415861)的 `build` 和 `release-check-tests` 均通过。这三轮验证对应 P2-10 和 P2-11。
 
 | 验收对象 | 核验内容 |
 | --- | --- |
@@ -532,3 +534,96 @@ Lean 内核重放通过。按源文件核对，主库含总入口 248 个模块�
 | 构建与公理 | `lake --no-cache build Checks` 和相对 `8fda2e9` 的 `lake --no-cache test` 覆盖 836 个模块、21,773 条声明（含自动生成）。1,592 条公开结论全部通过总入口、索引与历史检查，其中第 7 章 436 条。两项新增的 53 条公开、77 条测试及 23 条下游具名结论另查公理依赖，仅涉及 `propext`、`Classical.choice`、`Quot.sound`。 |
 | [内核重放](Chapter7Coverage.md#verification) | 主库含总入口 270 个、示例 142 个、测试 424 个、独立下游 89 个，共 925 个不同模块。另建按路径依赖当前库的 Lake 工程，核验 6 个客户端和使用指南代码，未重复计入。 |
 | 文档与工程 | 反例 166–168 分别双向链接，EVT-362 至 EVT-414 逐条登记。核验路线、证据链接、21 组证据故障样本、13 组发布检查脚本测试及 Git 差异。发布检查脚本仅做回归，未启动版本发布。 |
+
+<a id="p3-01"></a>
+
+## P3-01 · EVT-051 与 EVT-053 的索引假设
+
+[审查报告第 19 页](第7章_未知动力学与事件触发控制理论库只读审查报告_67cc49b.pdf#page=19) · [三个域与端点](Chapter7Coverage.md#hold-domains) · [事件可行性](Chapter7Coverage.md#program721) · [下游调用](LibraryUsage.md#robust-hold)
+
+本项在 [`ce0f30f`](#p2-final) 上修订两条索引，并扩展两个既有独立下游算例。主库声明与证明保持原样。
+
+| 步骤 | 核验结果 |
+| --- | --- |
+| 1. 固定基线 | 主分支起点为 PR #80 合并提交。项目版本 `0.6.0`，Lean 4 与 Mathlib 均为 `v4.37.0-rc2`。 |
+| 2. 对照 EVT-051 | [单段定理](../ILeanSafeAutonomyCBF/EventDriven/Safety.lean#L77) 接收两侧的一阶匹配证书，证明将真实侧证书交给 [`Bound.on_hold`](../ILeanSafeAutonomyCBF/EventDriven/Safety.lean#L39)。[`LowPiece`](../ILeanSafeAutonomyCBF/EventDriven/LowSequence.lean#L21) 也只保留真实侧阶数及两条驻域条件。 |
+| 3. 区分域和端点 | [EVT-051](TheoremIndex.md#evt-051) 要求整段真实轨迹属于 `D`，模型轨迹属于 `C.X`。`B` 是模型相对阶证书域。新指令下三组量各分量严格入盒，首次分量触界时仍按旧指令取闭段终点值。换力后须重验，见[反例 152](Assumptions.md#restart-conflict-152)。 |
+| 4. 对照 EVT-053 | [事件决策判据](../ILeanSafeAutonomyCBF/EventDriven/Program.lean#L76) 使用模型输入集与输入盒相等。三个条件分别是物理指令合规、鲁棒行非负及模型 CLF 代数值不超过松弛。 |
+| 5. 核对 P2-02 | [EVT-053](TheoremIndex.md#evt-053) 的沿解解释补入共同解、起点和可微性条件，区别[起点](TheoremIndex.md#evt-259)与[整段](TheoremIndex.md#evt-260)。关联[可微正例](../Tests/ModelCLF.lean#L96)与[反例 158](Assumptions.md#max-norm-158)。 |
+| 6. 保留接口并回归 | [`distinct_domains`](../integration/Downstream/IntegralDemo/RobustHold.lean#L108) 验证 $D=[0,1]$、`C.X = univ`、$B=\{0\}$，对 $0<t\le1$ 有 $y(t)\notin B$，闭段结论仍成立。[`event_only_slacks`](../integration/Downstream/IntegralDemo/ModelCLF.lean#L144) 验证常松弛满足事件点三项条件却不能覆盖给定保持段的范围恰为 $[1,5)$。 |
+| 7. 同步文档 | 补齐 [PR #80 检查点](#p2-final)，更新[形式化路线](BookMap.md#step-11)、[单段使用说明](LibraryUsage.md#robust-hold)、[沿解使用说明](LibraryUsage.md#model-clf)及[入库要求](TheoremAdmission.md)。保留原编号、声明名与类型哈希。 |
+| 8. 验收 | 主库、示例、测试和独立下游全量构建并按源文件清单核对内核重放。单独验证下游端点和松弛边界，复核公理、导出接口、索引、编号历史、路线及证据链接。 |
+
+**独立下游复用。** 两个客户端均只依赖主库总入口与所需 Mathlib 模块。另建路径依赖本地库的独立 Lake 工程，编译并重放两个客户端和一个调用模块。调用模块提取 $t=1$ 时模型已离开 $B$ 且两项结论成立，分别检查 $d=1$ 只通过事件点、$d=5$ 通过整段。这些数值对应各自算例。
+
+**本地验收。** 公理审计覆盖 836 个模块、21,773 条声明。1,592 条公开结论全部通过索引、总入口和相对 `ce0f30f` 的编号历史核验。两条原定理、两条下游回归和两条独立调用的公理依赖仅含 `propext`、`Classical.choice` 和 `Quot.sound`。内核重放覆盖主库含总入口 270 个、示例 142 个、测试 424 个、独立下游 89 个，共 925 个不同模块。单独工程的重复调用未计入总数。文档证据、路线和工程脚本回归均通过。
+
+本项完成后，P3 本地进度 1 / 3，第 7 章整改 16 / 18。P3 的 GitHub 同步与远端验证留待三项全部完成后统一执行。
+
+<a id="p3-02"></a>
+
+## P3-02 · EVT-133 的一次制动与永久末段
+
+[审查报告第 19 页](第7章_未知动力学与事件触发控制理论库只读审查报告_67cc49b.pdf#page=19) · [定理索引](TheoremIndex.md#evt-133) · [数学核查](Chapter7Coverage.md#brake-tail) · [下游复验](LibraryUsage.md#brake-tail)
+
+本项在 [`ce0f30f`](#p2-final) 与 [P3-01](#p3-01) 的本地成果上补齐 [`theorem72_tail`](../ILeanSafeAutonomyCBF/EventDriven/HighSequence.lean#L85) 的直接调用。主库、版本和反例编号保持不变。
+
+| 步骤 | 核验结果 |
+| --- | --- |
+| 1. 保留基线 | 核对 P3-01 的两个客户端、EVT-051 和 EVT-053 索引、PR #80 检查点。三个原定理的声明类型与编号历史一致。 |
+| 2. 审核量词 | $m=2,N=0$ 对应一个闭窗口和一次触界。前缀内部没有相邻窗口，旧段到新半轴的 `link` 仍需实际证明。 |
+| 3. 建立联合解 | [制动与静止](../integration/Downstream/IntegralDemo/BrakePath.lean#L38)共用一条轨迹，分域验证 $\dot p=v,\dot v=u$。真实状态与模型状态相同。 |
+| 4. 验证首段 | 起点 $(4,1)$，输入 $-1$，鲁棒行 $3/2$。速度变化量的绝对值在 $t=1$ [首次达到阈值](../integration/Downstream/IntegralDemo/BrakeTail.lean#L99)，位置只移动了 $1/2$。 |
+| 5. 验证末段 | 在 $(9/2,0)$ 重新定中心，输入为零，鲁棒行为 $1$。[闭半轴静止解](../integration/Downstream/IntegralDemo/BrakePath.lean#L52)覆盖切换点，所有 $t>1$ 都[无后继触界](../integration/Downstream/IntegralDemo/BrakeTail.lean#L103)。 |
+| 6. 检验衔接 | [正例](../integration/Downstream/IntegralDemo/BrakePath.lean#L101)两侧的 $\psi_0,\psi_1$ 均为 $9/2$，物理末行从 $7/2$ 跳到 $9/2$。[反例](../Tests/EventTailLink.lean#L39)旧段低层非负，输出连续，第一层却从 $2$ 降为 $-1$，随后输出为负。 |
+| 7. 下游复用 | [`confirmed`](../integration/Downstream/IntegralDemo/BrakeTail.lean#L111)直接调用 EVT-133 得到 $\forall t\ge0,\ p(t)\ge0$。另建路径依赖工程，编译五个算例模块及一份[调用示例](LibraryUsage.md#brake-tail)，检查证明项确实引用原定理。 |
+| 8. 联合核查 | 构建主库、示例、测试和下游，按源文件清单核对内核重放，检查公理、索引、公开接口、编号历史、路线、文档证据和脚本回归。 |
+
+**适用范围。** 两段的[无输入部分最小值](../integration/Downstream/IntegralDemo/BrakeBounds.lean#L85)分别为 $5/2$ 和 $1$。最小值的见证属于搜索域，实际误差为零。结论针对给定的执行。负向回归复用已有一阶标量切换，单独检验低层传递，未推翻 EVT-133，也不新增编号反例。
+
+**本地验收。** 公理审计覆盖 837 个模块、21,782 条声明。1,592 条公开结论全部通过索引、总入口和相对 `ce0f30f` 的编号历史核验。三条原定理、24 条新增下游证明及三条低层跳变相关测试证明的公理依赖均限于 `propext`、`Classical.choice` 和 `Quot.sound`。按文件清单核对内核重放，主库含总入口 270 个、示例 142 个、测试 425 个、独立下游 92 个，共 929 个不同模块。另建工程的六个模块单独核验，未重复计入。文档证据、路线及工程脚本回归均通过。
+
+本项完成后，P3 本地进度 2 / 3，第 7 章整改 17 / 18。三项 P3 全部完成后再统一同步 GitHub 并验证远端工作流。
+
+<a id="p3-03"></a>
+
+## P3-03 · 反例直链编号与声明身份
+
+[审查报告第 20 页](第7章_未知动力学与事件触发控制理论库只读审查报告_67cc49b.pdf#page=20) · [直链登记表](CounterexampleLinks.tsv) · [维护规则](TheoremAdmission.md#case-sources) · [检查器](../scripts/check_evidence.py) · [自动化回归](../scripts/test_evidence.py)
+
+**问题与修复。** 原检查器会检查 Lean 声明起始行。反例 146 与 151 的主声明都有效，反例 149 同文件的 `dwell` 也是有效定理，因此只检查声明行会漏报。现在先从[反例清单](Assumptions.md)取得有效编号，再由独立登记表确定允许的文件和声明，最后对照文档中的实际目标。具有行号的链接区分主声明与辅助证据，整文件导航单独核对。旧章节用中文数字、多结论或非标准名称的声明也按实际声明逐项核对。
+
+**盘点范围。** 本批共核对 291 处显式带号的 Lean 直链，其中 149 处主声明、60 处辅助证据、82 处整文件导航。205 条登记由 84 条主声明、47 条辅助证据和 74 条文件导航组成，涉及 116 个编号。重复引用可以共用一条登记，组合引用逐号检查。未使用这类直链的反例仍由原清单管理，编号反例总数为 168。
+
+**五类样本。** 只在内存或隔离副本中替换链接，保留其他文件与锚点。表中的数字为每组样本的诊断条数，未修改的基线均为零。
+
+| 样本 | 修改前 | 修改后 | 判定依据 |
+| --- | ---: | ---: | --- |
+| 保留反例 146，改指反例 151 | 0 | 1 | `VectorTrigger.lean` 中的 `counterexample146` 被跨文件替换。 |
+| 保留反例 149，改指同文件 `dwell` | 0 | 1 | 起始行有效，但该处要求 `counterexample149`。 |
+| 保留反例 151，清单锚点改为 `sign-150` | 1 | 1 | 目标登记号为 150。 |
+| 保留 EVT-192，锚点改为 `evt-191` | 2 | 2 | 标识不符，原来源区段同时丢失正确回链。 |
+| 保留反例 147 的安全前缀 | 0 | 0 | `Tests/RobustHold.lean` 的 `first_hold` 是合法辅助证据。 |
+
+**扩展检查。** 另在内存中逐条保留文字和用途，将目标替换为其他编号、同用途且不属于原编号的有效异文件目标。原始 291 处全部通过，291 次替换全部检出。该实验单独运行，不计入下列自动化测试数。
+
+**边界。** 另测同名异文件、主声明与辅助证据互换、成组引用缺项、无效登记与注释伪声明。单纯的数值标签可能是实验读数，写反例时须显式带上“反例”或“负例”。本检查验证引用身份，数学适用性继续由人工审查和 Lean 证明共同核实。
+
+<a id="p3-joint"></a>
+
+## 三项 P3 联合验收
+
+[审查报告第 21 页](第7章_未知动力学与事件触发控制理论库只读审查报告_67cc49b.pdf#page=21) · [路线 11](BookMap.md#step-11) · [独立下游](LibraryUsage.md#brake-tail)
+
+基线为 [PR #80](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/pull/80) 合入后的 `ce0f30f`。P3-03 前后按快照复核 P3-01、P3-02 的六个 Lean 文件和三条定理的索引。保留全部本地成果，主库、定理编号历史与项目版本均未改动。
+
+| 项目 | 联合核验结果 |
+| --- | --- |
+| [P3-01](#p3-01) | 重验 EVT-051 的三个域和闭段端点，重验 EVT-053 的事件点与整段松弛边界。 |
+| [P3-02](#p3-02) | 重验一次制动后永久静止及低层跳变。独立编译后的 `confirmed` 证明项直接引用 EVT-133。 |
+| [P3-03](#p3-03) | 五类样本均按预期判定。文档证据、路线、26 项证据测试和 13 项发布脚本测试通过。 |
+| Lean 4 构建与公理 | 审计 837 个模块、21,782 条声明。1,592 条公开定理与引理均通过索引、导出和编号历史核对，含第 7 章 436 条。 |
+| 内核重放 | 主库含总入口 270 个、示例 142 个、测试 425 个、独立下游 92 个，共 929 个不同模块。逐文件比对清单。 |
+| 独立调用 | 另建仅以本库为直接依赖的 Lake 工程，合并七个客户端模块和两个调用模块，完成构建、证明依赖检查与重放。九个模块单独核验，未重复计数。 |
+
+第 7 章路线 7 / 7，P3 完成 3 / 3，整改 18 / 18。三项 P3 在同一合并请求中交付，远端验收依据为该合并请求和合并提交对应的 [Lean Action CI](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/workflows/lean_action_ci.yml) 记录。保持 `v0.6.0`。

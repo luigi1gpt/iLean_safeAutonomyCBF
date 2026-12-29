@@ -322,7 +322,7 @@
 | 1. 复核原书与基线 | 对照第 5.2.5 节、式 (5.21)–(5.22) 及已有[物理平移](../ILeanSafeAutonomyCBF/Learning/Generalization.lean#L104)。核对上次验收的 18 个文件，保留原有空模型和两轮训练接口。 |
 | 2. 区分等价层次 | [LEARN-243–246](TheoremIndex.md#learn-243) 对应分类、初始层、逐决策可行与非空判据。在原可行决策上比较学习行合取即可，[冗余行](../Tests/TranslationChecks.lean#L77)可在域外不同。 |
 | 3. 零平移复验 | [复用反例 92 的同阶版本](../Tests/TranslationChecks.lean#L41)，验证分类和一阶初值等价，但已有模型的实际标签反转。 |
-| 4. 非零平移反例 | [113](../Tests/Counterexamples/TranslatedScore.lean#L142) 取 $d=2$。精确失效区间为 $[2,r+1)$，$r$ 是 $z^3-3z^2+z-1$ 的唯一实根。另证 $4\mapsto6$ 处双方均可行，最优代价由 0 变为 $169/196$。 |
+| 4. 非零平移反例 | [反例 113](../Tests/Counterexamples/TranslatedScore.lean#L142) 取 $d=2$。精确失效区间为 $[2,r+1)$，$r$ 是 $z^3-3z^2+z-1$ 的唯一实根。另证 $4\mapsto6$ 处双方均可行，最优代价由 0 变为 $169/196$。 |
 | 5. 点问题迁移 | [LEARN-247–252](TheoremIndex.md#learn-247) 覆盖空模型和已有模型，双向保留可行性、固定决策的目标、所有最优解以及最小值取到性。[边界回归](../Tests/TranslationBoundary.lean#L36)区分非空和逐决策等价。 |
 | 6. 轨迹与标签 | [LEARN-253–260](TheoremIndex.md#learn-253) 在整条试验上正向平移与逆向恢复，保留闭段最优窗口、首次失败下标、实际调用数及筛选相容的批次。 |
 | 7. 正例与选解 | [非零平移](../Tests/TranslatedReplay.lean#L192)下，三次预算的空模型结果为 $(+1,3)$，带学习模型的结果为 $(-1,2)$。给出[沿实际前缀选解相容的充要条件](TheoremIndex.md#learn-255)，并[复验反例 102](../Tests/TranslationChecks.lean#L104)。 |

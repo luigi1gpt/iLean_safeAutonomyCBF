@@ -165,7 +165,7 @@
 | 编号 | 调用测试 | 验证范围 |
 | --- | --- | --- |
 | [STAB-001](TheoremIndex.md#stab-001) | [`zero_initial_solution`](../Tests/Chapter2.lean#L102) | 单积分器取 $u=-x$，由前向完备性取得零初值解，再用 `eq_zero` 证明其恒为零。 |
-| [CON-015](TheoremIndex.md#con-015) | [`compact_flat_box`](../Tests/Pointwise.lean#L169) | `isCompact_euclidean` 证明 $[-1,1]\times\{0\}$ 紧。[反例三十](../Tests/Counterexamples/JumpingFeedback.lean#L198)另有最优解唯一性证明中的实际调用。 |
+| [CON-015](TheoremIndex.md#con-015) | [`compact_flat_box`](../Tests/Pointwise.lean#L169) | `isCompact_euclidean` 证明 $[-1,1]\times\{0\}$ 紧。[反例三十的最优解唯一性证明](../Tests/Counterexamples/JumpingFeedback.lean#L198)也调用了该结论。 |
 | [OPT-001](TheoremIndex.md#opt-001) | [`continuous_negative_weight`](../Tests/Pointwise.lean#L174) | `continuous_quadraticCost` 取二维输入、$p=-1$，检验连续性本身无需非负权。此权重不用于式 (2.21) 的优化实例。 |
 | [OCP-010](TheoremIndex.md#ocp-010) | [`target_minimum`](../Tests/OptimalControl.lean#L109) | 非零目标 $1$ 上用 `V_eq_zero_iff` 和 `V_nonneg` 得到对任意 $z$ 都有 $V(1)\le V(z)$。 |
 

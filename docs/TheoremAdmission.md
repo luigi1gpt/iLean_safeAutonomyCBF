@@ -140,6 +140,7 @@ python -B scripts/test_evidence.py -v
 | 文档链接 | 扫描 README、CHANGELOG 和 `docs/` 顶层 Markdown 的本地行内链接。文件应存在。跨页定位优先使用显式 `<a id="…">`，也可引用 README 的简单标题。代码围栏和 HTML 注释不计入证据，不访问外部网址。 |
 | 反例登记 | 在 [Assumptions.md](Assumptions.md) 中，每个主登记标题前一条可见行单列唯一的显式锚点。新标题用 `## 反例 N · 标题`。编号取自标题，保持主登记唯一。沿用原编号的限制版本须有对应主登记。 |
 | 反例链接 | 指向清单时，`反例 118`、`118 辅助罚权…` 等明确编号与目标登记必须一致。区间和并列引用指向首例，成员均须登记，区间不可逆序。跨例讨论要指向不同证明时，分别给出链接。见[专项测试](Chapter6Remediation.md#p3-03)。 |
+| 反例直链 | 对直达 Lean 的编号链接，按[用途和源码登记](#case-sources)核对目标。文件存在、行号有效仍可能指错结论。 |
 | 链接文字 | 按完整的单行链接文字识别编号。`反例 118 的区间 [0,1]` 中的成对方括号保留在文字内。单边方括号应转义或置于行内公式、代码中。中文编号可接标点、空格、连接词或“的”，如“反例一至三”“反例二十八的系统”。“反例一览”等无编号说明只查目标是否存在。 |
 | 覆盖表 | 第 2 章查编号和目标锚点，原书定位沿用 [BookMap](BookMap.md#evidence)。第 3–7 章按章节比对覆盖表引用与[索引](TheoremIndex.md#maintenance)来源栏。每个来源锚点到下一锚点之间都必须出现对应编号的回链，其他位置的补充引用可以保留。多来源条目逐个核对。 |
 | 第 4 章编号完整性 | 本章已核定 [编号历史](TheoremHistory.tsv)中 `v0.4.0-dev` 和 `v0.4.0` 的 `add` 事件属于第 4 章。扣除已退役编号后，独立检查每个在用编号的来源及回链。改名和修订不移除编号。此归属规则仅用于本批，其他版本须按实际章节另行确定。 |
@@ -148,7 +149,8 @@ python -B scripts/test_evidence.py -v
 | 严格正性与参数选择的量词是否一致？ | 说明哪些初值严格、哪些非负，固定控制与辅助历史，区分逐点、闭段与全时选权。用[反例 119–121](Assumptions.md#pacbf-119)核查罚权上界和高阶初值。宣称能实现动态罚权时须给出同一轨迹的导数及执行证据，见[例 6.2](Chapter6Coverage.md#sacc62)。 |
 | 坐标表能否推出安全函数同阶？ | 分列真实坐标表、模型坐标表和指定输出。核查两侧状态域与低阶输入抵消，注明比较输入是环境空间还是允许集合。见[第 7.1 节](Chapter7Coverage.md#matching)与[反例 145](Assumptions.md#coordinate-145)。 |
 | 模型可行能否迁移到真实系统？ | 列出双方允许输入集、评价点和输出。区分存在另一指令、同一指令通过以及沿实际解的结论。仅由上确界非负推断可行时，应核对上确界为零时的取到性。核对[反例 157](Assumptions.md#restricted-cubic-157)、[受限输入判据](Chapter7Coverage.md#boundary-transfer)及[保守模型](LibraryUsage.md#boundary-transfer)。
-| 模型的 CLF 代数行能否解释为沿解不等式？ | 写明输出的可微点、实际模型解、同一指令与时间集。核对[逐点可微或内积条件](Chapter7Coverage.md#model-clf)，闭段两端使用单侧导数。用[反例 158](Assumptions.md#max-norm-158)区分不可微点处的零算子与右导数。另验物理输入代价的二次性和约束的仿射表示。
+| 单段定理采用哪些域和指令？ | 分别列明真实与模型的轨迹域、两侧相对阶证书域。区分声明要求和证明实际提取的字段。指明起步严格内点及闭段终点分别用哪条指令。用[三个域不同的下游例子](../integration/Downstream/IntegralDemo/RobustHold.lean#L108)核对 [EVT-051](TheoremIndex.md#evt-051)。 |
+| 模型 CLF 代数行何时能解释为沿解不等式？ | [EVT-053](TheoremIndex.md#evt-053) 只检查事件点。写明模型解、同一指令与时间集，按[逐点可微或内积条件](Chapter7Coverage.md#model-clf)分别核验起点和整段，闭段两端使用单侧导数。用[反例 158](Assumptions.md#max-norm-158)区分不可微点处的零算子与右导数。另验物理输入代价的二次性和约束的仿射表示。 |
 | 事件优化的最优性在哪个集合上成立？ | 分开核查冻结点、全段常松弛、全段时变松弛与原始 OCP。明确时长、运行代价、终端项、松弛罚项和可积性。用[反例 159](Assumptions.md#objective-159)检查排序，向原问题迁移时按[下界判据](TheoremIndex.md#evt-275)或[罚项差判据](TheoremIndex.md#evt-274)覆盖每个原始竞争者。 |
 | 漂移更新是否重复使用了历史速差？ | 核对基准、零号样本、旧段测量和新指令。用[三种规则](Chapter7Coverage.md#drift-history)区分同一样本列的恒等式与实际闭环重放。要求分别核验严格重启、闭盒及首次正延迟触界，修正后重新计算时钟。见[反例 160](Assumptions.md#drift-160)。 |
 | 事件 2 的驻留下界使用了哪种常数？ | 区分空间与时间常数，核实每段指令、状态域、速度范数及重启后已用裕量。检查零增长分量和其他先到的触发面。逐段正下界用于排除 Zeno 时另验下界和。见[反例 161](Assumptions.md#rate-161)和[补充条件](Chapter7Coverage.md#rate-dwell)。 |
@@ -168,6 +170,7 @@ python -B scripts/test_evidence.py -v
 | 原问题有解能否保证新指令严格入盒？ | 检查换指令后的速差，区分[严格重启、闭裕量问题的取优和实际保持](Chapter7Coverage.md#restart-program)。核查[反例 152](Assumptions.md#restart-conflict-152)、开集不取优测试和[独立下游正例](LibraryUsage.md#restart-program)。 |
 | 采样传感器是否检测到真实首次触界？ | 分开登记连续首触和[离散采样裕量](Chapter7Coverage.md#hold73)，检查最高阶误差的变化界、样本年龄、同步前后的力、闭段安全与后继可行性。参照[反例 151](Assumptions.md#acc-sampling-151)。图表读数与[参数条件下的证明](Chapter7Coverage.md#figure73)分开记录。 |
 | 单段结论能否传到整个时间域？ | 对每段核实同一真实轨迹下的实际指令与首次触界，区分模型重置、[物理低层衔接](Chapter7Coverage.md#restart-multi)和新段监测裕量。给出[有限闭前缀、无穷事件的覆盖证据或末段永久保持](Chapter7Coverage.md#multi-hold)。检查[反例 149](Assumptions.md#event-zeno-149)，不得仅凭逐段正时长排除有限时间聚积。 |
+| 有限次触界后，如何接入永久末段？ | 区分[起点永久保持](TheoremIndex.md#evt-128)与[至少一次触界](TheoremIndex.md#evt-133)。即使 $N=0$ 也要给出有限窗口首次触界、末次各低层的左右比较、闭半轴解与严格晚于切换点的无触界证明。用[直接调用](LibraryUsage.md#brake-tail)及[低层跳变回归](Chapter7Coverage.md#brake-tail)核查输出连续能否传递低层，区分物理末行与鲁棒下界。 |
 | 事件触发能保证哪些量，覆盖到何时？ | 分清[任一分量与整组等号](Assumptions.md#vector-trigger-146)，检查初始严格裕量、段内连续性、首次时刻是否存在、无后继时的解域，以及[重置前后](Chapter7Coverage.md#reset721)各自的状态和指令。对监测界、真实安全、多段覆盖分别给证据。 |
 | 冻结程序与轨迹优化是否使用同一决策和约束？ | 核对时变盒、所有辅助行、末权重和自由松弛量。记录归一化尺度及权重如何换算，另查[目标二次性和积分最优性](Chapter6Coverage.md#objective63)。 |
 | 提前激活与逐步可行性的量词是否一致？ | 标明执行行或上确界、物理前缀的初态及期限、采样与整段执行的区别。逐项验证硬见证、最优解实取、后继存在和留域，用[反例 122](Assumptions.md#pacbf-122)和[反例 130](Assumptions.md#pacbf-130)排查采样误用。上确界须写明固定的末权与决策域。分别核对辅助行、首次采样及连续首次取等，转移关系不得预先删去不安全后继。 |
@@ -200,6 +203,28 @@ python -B scripts/test_evidence.py -v
 | 直接依赖 | 对照[架构附录](Architecture.md#modules)与每个主库文件头部的导入，核对公开入口和 README。保持一行一个导入，依赖列只写直接依赖。已实现文件和规划文件分别计数。 |
 
 [源码检查](../scripts/check_lean_source.py)按仓库当前的单行声明开头和导入语法读取，跳过行注释及嵌套块注释。若引入新的书写格式，应补充对应测试。检查结果无法判定理论解释是否忠实于原书，也不能取代证明和公理审计。
+
+<a id="case-sources"></a>
+
+### 反例直链如何登记
+
+在[反例清单](Assumptions.md)登记反例编号。若链接文字含“反例”或“负例”及编号，并直接指向 Lean 源文件，再在 [CounterexampleLinks.tsv](CounterexampleLinks.tsv) 核对目标。纯数值也可能是时长或读数，引用反例请写明“反例 31”等完整标签。
+
+| 证据用途 | 写法示例 | 登记要求 |
+| --- | --- | --- |
+| 主声明 `main` | `反例 146`、`反例 147 汇总` | 声明必须是命名的 `theorem` 或 `lemma`。同一编号可有多条独立结论。 |
+| 辅助证据 `support` | `反例 147 的安全前缀`、`复用反例 122` | 编号后用“的”说明用途，或紧邻“反例”前用“复用”“复验”。目标可为其他文件中的辅助定理或定义。 |
+| 文件导航 `module` | `反例 147` 指向整个模块 | 无行号，声明栏填 `-`。组链接的每个编号都须登记到该文件。 |
+
+每行依次写十进制编号、用途、仓库相对路径、源码中的声明名，用制表符分隔。路径使用 `/`，声明名在文件内须唯一。新增链接前先核对原证明，已有相同目标可复用登记。源码移动行号后只需修订文档的 `#L`，改名或换文件时同步复核登记表。不得根据待检查的链接自动重建登记表，否则会把错误目标一同写入。
+
+```tsv
+case	role	path	declaration
+146	main	Tests/Counterexamples/VectorTrigger.lean	counterexample146
+147	support	Tests/RobustHold.lean	first_hold
+```
+
+检查器验证链接身份及证据用途。数学内容、假设和适用域仍由人工复核。运行[检查与回归](#evidence-checks)后，核对[五类验收样本](Chapter7Remediation.md#p3-03)。
 
 <a id="chapter-membership"></a>
 
