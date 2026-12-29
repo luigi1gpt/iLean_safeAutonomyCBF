@@ -14,7 +14,7 @@ from pathlib import Path
 from urllib.parse import unquote
 
 from check_architecture import check_architecture
-from check_lean_source import check_line
+from check_lean_source import DECL, check_line, lean_lines
 
 ROOT = Path(__file__).resolve().parents[1]
 INDEX = "TheoremIndex.md"
@@ -33,13 +33,15 @@ LINK = re.compile(r"\]\(([^()\s]+)\)")
 INLINE_TOKEN = re.compile(r"\\.|\$(?:\\.|[^$\\])*\$|`[^`]*`|\[|" + LINK.pattern + r"|\]")
 COVERAGE = re.compile(r"Chapter(\d+)Coverage\.md")
 CASES = Path("docs/Assumptions.md")
+CASE_SOURCES = Path("docs/CounterexampleLinks.tsv")
 # Match the registration itself, not headings that merely discuss a case.
 # Chinese numerals need a delimiter or a connective, as in 反例一至三 and
 # 反例二十八的系统. A descriptive title like 反例一览 has no case number.
-NUM = r"(?:[0-9]+|[零一二三四五六七八九十百]+(?=$|[^\w]|[至到与及和的]))"
+NUM = r"(?:[0-9]+|[零一二三四五六七八九十百]+(?=$|[^\w]|[至到与及和的]|汇总|主声明|联合命题|总命题))"
 CASE_ENTRY = re.compile(
     rf"^(?:#+ (?:例 [\d.、]+ 与)?|\*\*)反例\s*({NUM})(\s*的限制版本)?(?=\s|。|\*|·|$)"
 )
+CASE_DIRECT = re.compile(rf"(?:反例|负例)\s*({NUM})")
 CASE_LABEL = re.compile(rf"(?:反例|负例)\s*({NUM})|^\s*([0-9]+)(?=\s|$|[、·–—-])")
 CASE_NEXT = re.compile(rf"\s*(至|到|[-–—、，,与及和])\s*(?:(?:反例|负例)\s*)?({NUM})")
 
@@ -98,16 +100,105 @@ def check_case_label(label: str, anchor: str, loc: str, registry: dict[str, int]
         actual = f"counterexample {target}" if target is not None else "no registered counterexample"
         errors.append(f"{loc}: [{label}] displays counterexample {n}, target has {actual}")
         return
-    pos = first.end()
+    case_group(label, n, first.end(), numbers, loc, errors)
+
+
+def case_group(label: str, n: int, pos: int, numbers: set[int], loc: str,
+               errors: list[str]) -> list[int]:
+    """Validate a list or range before expanding it, including in direct Lean links."""
+    cases = [n]
     while part := CASE_NEXT.match(label, pos):
         end = case_number(part[2])
         if part[1] in ("至", "到", "-", "–", "—"):
             # Bound the work by the register, even for malformed large endpoints.
             if end < n or sum(n <= k <= end for k in numbers) != end - n + 1:
                 errors.append(f"{loc}: [{label}] invalid counterexample range {n}–{end}")
+            else:
+                cases.extend(range(n + 1, end + 1))
         elif end not in numbers:
             errors.append(f"{loc}: [{label}] unknown counterexample {end}")
+        else:
+            cases.append(end)
         n, pos = end, part.end()
+    return cases
+
+
+def case_sources(root: Path, numbers: set[int], errors: list[str]) -> dict:
+    """Resolve reviewed (case, role, path, name) rows without trusting the prose links."""
+    @lru_cache(maxsize=None)
+    def declarations(path):
+        names = defaultdict(list)
+        for line, text in enumerate(lean_lines(path), 1):
+            match = DECL.match(text.strip())
+            if match and match[2]:
+                names[match[2]].append((line, match[1]))
+        return names
+
+    sources = defaultdict(dict)
+    with (root / CASE_SOURCES).open(encoding="utf-8-sig", newline="") as stream:
+        rows = csv.reader(stream, delimiter="\t", quoting=csv.QUOTE_NONE)
+        if next(rows, None) != ["case", "role", "path", "declaration"]:
+            errors.append(f"{CASE_SOURCES}: expected case, role, path, declaration")
+        for line, row in enumerate(rows, 2):
+            loc = f"{CASE_SOURCES}:{line}"
+            if len(row) != 4 or not re.fullmatch(r"[1-9][0-9]*", row[0]):
+                errors.append(f"{loc}: invalid counterexample source row")
+                continue
+            number, role, file, name = row
+            n = int(number)
+            if n not in numbers:
+                errors.append(f"{loc}: counterexample {n} missing from {CASES}")
+                continue
+            if role not in ("main", "support", "module") or (role == "module") != (name == "-"):
+                errors.append(f"{loc}: invalid evidence role or declaration")
+                continue
+            path = (root / file).resolve()
+            if (not path.is_relative_to(root) or path.relative_to(root).as_posix() != file
+                    or path.suffix != ".lean" or not path.is_file()):
+                errors.append(f"{loc}: invalid Lean path {file}")
+                continue
+            at = None
+            if role != "module":
+                found = declarations(path).get(name, [])
+                if len(found) != 1:
+                    errors.append(f"{loc}: expected one {file} declaration named {name}, found {len(found)}")
+                    continue
+                at, kind = found[0]
+                canonical = re.fullmatch(r"counterexample([0-9]+)", name)
+                if canonical and (canonical[1] != number or role != "main"):
+                    errors.append(f"{loc}: {name} cannot be {role} for counterexample {n}")
+                    continue
+                if role == "main" and kind not in ("theorem", "lemma"):
+                    errors.append(f"{loc}: main counterexample evidence must be a theorem or lemma")
+                    continue
+            key = (path, at)
+            if key in sources[n]:
+                errors.append(f"{loc}: duplicate target for counterexample {n}: {file} {name}")
+            sources[n][key] = (role, f"{file} {name}")
+    return sources
+
+
+def check_case_source(label: str, target: Path, line: int | None, loc: str,
+                      sources: dict, numbers: set[int], errors: list[str]) -> None:
+    """A bare quantity like [600 steps] is not a counterexample reference."""
+    match = CASE_DIRECT.search(label)
+    if not match:
+        return
+    first = case_number(match[1])
+    role = "main"
+    if line is None:
+        role = "module"
+    elif (label[:match.start()].rstrip().endswith(("复用", "复验"))
+          or label[match.end():].strip().startswith("的")):
+        role = "support"
+
+    for n in case_group(label, first, match.end(), numbers, loc, errors):
+        allowed = sources.get(n, {})
+        actual = allowed.get((target, line))
+        if not actual or actual[0] != role:
+            expected = sorted(dest for r, dest in allowed.values() if r == role)
+            detail = ", ".join(expected) or f"no {role} entry in {CASE_SOURCES}"
+            errors.append(f"{loc}: [{label}] counterexample {n} expected {role}: {detail}")
 
 
 def prose(path: Path):
@@ -166,6 +257,7 @@ def check_links(root: Path, pages: dict, targets: dict, errors: list[str]) -> st
 
     registry = case_registry(pages.get(CASES, []), errors)
     numbers = set(registry.values())
+    sources = case_sources(root, numbers, errors)
     total = lines = 0
     for path, rows in pages.items():
         current = ""
@@ -193,7 +285,10 @@ def check_links(root: Path, pages: dict, targets: dict, errors: list[str]) -> st
                         errors.append(f"{loc}: missing Markdown anchor")
                     elif page == CASES:
                         check_case_label(label, anchor, loc, registry, numbers, errors)
-                elif anchor and target.suffix == ".lean":
+                elif target.suffix == ".lean":
+                    if not anchor:
+                        check_case_source(label, target, None, loc, sources, numbers, errors)
+                        continue
                     lines += 1
                     if not re.fullmatch(r"L\d+", anchor):
                         errors.append(f"{loc}: expected #L followed by a line number")
@@ -201,6 +296,8 @@ def check_links(root: Path, pages: dict, targets: dict, errors: list[str]) -> st
                     error = check_line(target, int(anchor[1:]), label, indexed)
                     if error:
                         errors.append(f"{loc}: {error}")
+                    else:
+                        check_case_source(label, target, int(anchor[1:]), loc, sources, numbers, errors)
     return (f"{len(pages)} documents, {total} local links, {lines} Lean line references, "
             f"{len(numbers)} registered counterexamples")
 

@@ -139,6 +139,14 @@ theorem value_bound {a t : ℝ} (ha : 0 ≤ a) (hat : a ≤ t) (ht : t ≤ 2) :
     (fun s hs ↦ by linarith [hs.2])
   simpa only [V, trackingSq, Q, Real.norm_eq_abs, sq_abs, id_eq] using h
 
+/-- Exact range of constant slacks passing all three event inequalities
+but failing on the prescribed hold, even with smooth squared distance. -/
+theorem event_only_slacks (d : ℝ) :
+    ((command Q.dir v ∈ Q.model.inputs ∧ 0 ≤ Q.R.row v ∧
+      Q.model.clfValue (fun z ↦ ‖z - Q.target‖ ^ 2) Q.ε Q.y (command Q.dir v) ≤ d) ∧
+      ¬ Q.FeasibleOn 2 plant 0 path id v (fun _ ↦ d)) ↔ d ∈ Ico (1 : ℝ) 5 := by
+  rw [← Q.feasible_iff, event, constant, not_le, mem_Ico]
+
 end
 
 end IntegralDemo.ModelCLF

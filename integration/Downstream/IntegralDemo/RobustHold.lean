@@ -102,6 +102,27 @@ theorem confirmed (t : ℝ) (ht : t ∈ Icc (0 : ℝ) 1) : 0 ≤ t ∧ 0 ≤ 1 +
     (by rw [unit_command]; exact first) t ht
   simpa [C, rate, field, S, unit_command] using h
 
+/-- The model degree is certified just at zero. The plant stays in [0,1]
+and the model stays in C.X, but every later model state lies outside the
+degree certificate's domain. The old force still certifies the endpoint. -/
+theorem distinct_domains :
+    (∀ t ∈ Ioc (0 : ℝ) 1, id t ∉ ({0} : Set ℝ)) ∧
+    ∀ t ∈ Icc (0 : ℝ) 1, 0 ≤ C.b (id t) ∧
+      0 ≤ rate (field S) C.b (id t) 1 + C.b (id t) := by
+  have degrees : MatchesOutput (field S) S C.b (Icc 0 1) {0} 1 :=
+    ⟨hasInputDegreeOn_field_iff.mpr
+      (matched.2.mono (subset_univ _) (nonempty_Icc.mpr zero_le_one)),
+      matched.2.mono (subset_univ _) (singleton_nonempty _)⟩
+  refine ⟨fun _ ht h ↦ ht.1.ne' (mem_singleton_iff.mp h), ?_⟩
+  have h := theorem71_on_hold (x := id) (y := id) (a := 0) (b := 1)
+    extrema tight.ge rfl rfl degrees (fun _ ht ↦ ht) (fun _ _ ↦ mem_univ _)
+    le_rfl (by rw [unit_command]; exact run)
+    (by simp only [field, S, unit_command]; exact continuousOn_const)
+    (by rw [unit_command]; exact inside ⟨le_rfl, zero_lt_one⟩)
+    (by rw [unit_command]; exact first)
+  rw [unit_command] at h
+  exact h
+
 end
 
 end IntegralDemo.RobustHold

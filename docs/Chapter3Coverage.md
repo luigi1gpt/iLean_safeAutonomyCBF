@@ -303,33 +303,33 @@
 
 | 编号 | 被否定的推断 | 见证或限制 |
 | --- | --- | --- |
-| <a id="ce-31"></a>[31](../Tests/Counterexamples/RelativeDegree.lean#L37) | 光滑输出都有有限阶 | $\dot x=1+xu$ 在零点各阶行消失。 |
-| <a id="ce-32"></a>[32](../Tests/Counterexamples/RelativeDegree.lean#L144) | 单点低层消失足以继续沿离域轨迹求导 | $b=x^2$ 的实际二阶导为 8，套用仿射式得到 4。 |
-| <a id="ce-33"></a>[33](../Tests/Counterexamples/RestrictedInputs.lean#L25) | 非零行保证允许输入能调节输出 | 输入域只含零。 |
-| <a id="ce-34"></a>[34](../Tests/Counterexamples/HOBF.lean#L219) | (3.5) 单独推出交集不变 | 起点为拓扑内点，仍在切触后离开。 |
-| <a id="ce-35"></a>[35](../Tests/HOBFChain.lean#L65) | 只检查原输出初值即可 | 中间层初值为负，末层恒零也会越界。 |
-| <a id="ce-36"></a>[36](../Tests/HOBFChain.lean#L116) | 任意负值延拓都支持逐层保号 | 在非负侧为恒等的增益，负侧可使 $y=-t^2$ 满足末级等式。 |
-| <a id="ce-37"></a>[37](../Tests/Counterexamples/HOCBF.lean#L391) | 时变印刷行通过即可保证该轨迹安全 | 交集内处处通过，且一条越界解全程通过。[原系统不满足全称条件](../Tests/Counterexamples/HOCBFOriginalScope.lean#L46)，加强版见[反例 50](#ce-50)。 |
-| <a id="ce-38"></a>[38](../Tests/Counterexamples/Unattained.lean#L174) | 闭输入域与非负上确界保证选择存在 | 非紧域上两种行的上确界都为零，均不取到。 |
-| <a id="ce-39"></a>[39](../Tests/Counterexamples/ACC.lean#L62) | 线性增益的两层初值保证输入盒内可行 | $(18.89,16)$ 处最大行值 $-0.076$。 |
-| <a id="ce-40"></a>[40](../Tests/Counterexamples/ACC.lean#L89) | 二次增益的两层初值保证输入盒内可行 | $(20.89,30)$ 处最大行值 $-1.656$。两个状态都不同于图 3.1 起点。 |
-| <a id="ce-41"></a>[41](../Tests/Counterexamples/Unicycle.lean#L57) | (3.14)、(3.20) 印刷行通过就能通过实际行 | 印刷值 $881/3125$，实际值 $-719/3125$。对应轨迹[净距至少为 1](../Tests/Counterexamples/Unicycle.lean#L158)。 |
-| <a id="ce-42"></a>[42](../Tests/Counterexamples/AuxiliaryBounds.lean#L251) | 物理输入严格在盒内足以初始化高阶辅助链 | 下界中间层初值失败，两侧末行通过仍越界。同一反馈的[正例](../Tests/AuxiliaryInitial.lean#L104)补齐全部初值。 |
-| <a id="ce-43"></a>[43](../Tests/Counterexamples/IntegralProjection.lean#L59) | 增广联合不变性自动覆盖全体原安全起点 | 有原安全起点不具备兼容增广初值。 |
-| <a id="ce-44"></a>[44](../Tests/Counterexamples/HeldHOCBF.lean#L126) | 每个采样点安全且最优足以保证段内安全 | 首段中点 $q=-1/6400$。该初态[无法连续避险](../Tests/Counterexamples/HeldBraking.lean#L60)，另见[反例 54](#ce-54)。 |
-| <a id="ce-45"></a>[45](../Tests/Counterexamples/RobotObjective.lean#L62) | 冻结推力、变化率与段能量给出相同决策 | 另有[轨迹对照](../Tests/Counterexamples/RobotObjective.lean#L191)否定从逐点最优推出带终端代价的整段最优。首段硬约束另见[反例 55](#ce-55)。 |
-| <a id="ce-46"></a>[46](../Tests/Counterexamples/HOCBFQP.lean#L23) | 增广主行可以替代辅助行 | $(0,2)$ 通过主行却违反辅助上界，软松弛无法修复。 |
-| <a id="ce-47"></a>[47](../Tests/Counterexamples/DirectChannels.lean#L55) | 通用重构和非零整行保证所有指定直达方向都保留 | [固定扩展](../Tests/Counterexamples/DirectChannels.lean#L35)的末级输入行为 $(1,0,1)$。一维直达决策下[任何扩展都无法同时提升两方向](../Tests/DirectChannels.lean#L18)。见[推导](Assumptions.md#dropped-direct-channel)。 |
-| <a id="ce-48"></a>[48](../Tests/Counterexamples/DirectCoefficient.lean#L75) | 余项独立于直达决策时，保留截距、改用原漂移系数必给出相同判定 | [系数](../Tests/Counterexamples/DirectCoefficient.lean#L43)为 $1$ 与 $3/2$，同一决策得到 $1/4$ 与 $-1/8$，两种[上确界](../Tests/Counterexamples/DirectCoefficient.lean#L110)在该点均为正无穷。 |
-| <a id="ce-49"></a>[49](../Tests/Counterexamples/HOCBFEscape.lean#L150) | 安全初值、处处合格的全局 Lipschitz 反馈和已有解的不变性足以保证全局安全解存在 | 每个逃逸前的[有限前缀](../Tests/Counterexamples/HOCBFEscape.lean#L121)均安全，但 $r'=1+r^2$ 使任意初值的[存在时长](../Tests/Counterexamples/HOCBFEscape.lean#L84)有严格上界。见[推导](Assumptions.md#finite-escape-49)。 |
-| <a id="ce-50"></a>[50](../Tests/Counterexamples/HOCBFAllSolutions.lean#L242) | 固定 Lipschitz 反馈沿所有合格起点解全程满足印刷式 (3.7) 就能保持交集 | 保留反例 37 的障碍、增益、输入盒和零反馈，只改漂移。[所有状态都通过](../Tests/Counterexamples/HOCBFAllSolutions.lean#L153)，但[一族半轴解](../Tests/Counterexamples/HOCBFAllSolutions.lean#L185)在同一时刻违反 $b\ge0$，含两层初值均严格为正的情形。见[推导](Assumptions.md#all-solutions-50)。 |
-| <a id="ce-51"></a>[51](../Tests/AuxiliaryBoundedness.lean#L121) | 高阶初值全部合格且物理盒与双侧末级约束全程满足，就能保证整个辅助状态有界 | [二阶系统](../Tests/Counterexamples/AuxiliaryUnbounded.lean#L32)中 $z=1+e^{-t}$、$w=t$。两侧各层均严格为正，物理量保持在 $[1,2]$，内部坐标无界。见[本例的充要条件](Assumptions.md#unbounded-51)。 |
-| <a id="ce-52"></a>[52](../Tests/Counterexamples/ZeroOrder.lean#L62) | 任意自然数阶的交集保持与末级形式行非负足以保证输出安全 | $m=0$ 时 $b=-1$ 而 $R_0=0$。[加强版](../Tests/Counterexamples/ZeroOrder.lean#L79)初始输出严格为正仍越界。两者都不满足正阶证书。 |
-| <a id="ce-53"></a>[53](../Tests/Counterexamples/AccumulatingSchedule.lean#L113) | 严格递增的无限时刻序列必然覆盖有限累积时刻，拼接值必然代表执行 | 时钟 $1-2^{-n}$ 的各有效闭段上状态恒为 1，$t=1$ 时可因段外延拓得到相反符号。未由此推出真实轨迹越界。 |
-| <a id="ce-54"></a>[54](../Tests/Counterexamples/HeldComparison.lean#L96) | 若连续最优反馈从指定初态安全，且同一反馈的每个采样点安全且最优，则零阶保持全程安全 | [同一初态对照](#held-comparison-54)中连续解严格安全，采样解在 $((4-\sqrt2)/80,(4+\sqrt2)/80)$ 上越界。未满足整段末级约束。 |
-| <a id="ce-55"></a>[55](../Tests/Counterexamples/RobotEffort.lean#L90) | 用精确段能量在初始 QP 取优即可保证所选决策全段满足硬约束 | [首段直行试验](#robot-effort-55)中 $\nu=-2$ 唯一最优，速度下界行在所有正时刻失效，物理速度合规，当前 QP 仍可行。 |
-| <a id="ce-56"></a>[56](../Tests/Counterexamples/ACCSpeed.lean#L142) | ACC 加速度合规且两种车距约束全程成立就能保持 $v>0$ | [最大制动](Assumptions.md#acc-speed-56)从 $(20,100)$ 出发，车距余量始终大于 85 米，$5000/981$ 秒时首次停车。新增速度行在[停车前](../Tests/ACCSpeed.lean#L81)就能排除该制动输入。 |
-| <a id="ce-57"></a>[57](../Tests/Counterexamples/InitialGains.lean#L93) | 每个正初值能选增益，就有一个正斜率使所有正初值都满足二阶非负初值条件 | [固定斜率的失效点](Assumptions.md#initial-gains-57)为 $x_0=1/(2k)$，$\psi_1=-1/2$。任意固定的 [K 类增益](../Tests/Counterexamples/InitialGains.lean#L77)也会在零附近失效。若 $x_0\ge\varepsilon>0$ 则有[统一正例](../Tests/Counterexamples/InitialGains.lean#L38)。 |
+| <a id="ce-31"></a>[反例 31](../Tests/Counterexamples/RelativeDegree.lean#L37) | 光滑输出都有有限阶 | $\dot x=1+xu$ 在零点各阶行消失。 |
+| <a id="ce-32"></a>[反例 32](../Tests/Counterexamples/RelativeDegree.lean#L144) | 单点低层消失足以继续沿离域轨迹求导 | $b=x^2$ 的实际二阶导为 8，套用仿射式得到 4。 |
+| <a id="ce-33"></a>[反例 33](../Tests/Counterexamples/RestrictedInputs.lean#L25) | 非零行保证允许输入能调节输出 | 输入域只含零。 |
+| <a id="ce-34"></a>[反例 34](../Tests/Counterexamples/HOBF.lean#L219) | (3.5) 单独推出交集不变 | 起点为拓扑内点，仍在切触后离开。 |
+| <a id="ce-35"></a>[反例 35](../Tests/HOBFChain.lean#L65) | 只检查原输出初值即可 | 中间层初值为负，末层恒零也会越界。 |
+| <a id="ce-36"></a>[反例 36](../Tests/HOBFChain.lean#L116) | 任意负值延拓都支持逐层保号 | 在非负侧为恒等的增益，负侧可使 $y=-t^2$ 满足末级等式。 |
+| <a id="ce-37"></a>[反例 37](../Tests/Counterexamples/HOCBF.lean#L391) | 时变印刷行通过即可保证该轨迹安全 | 交集内处处通过，且一条越界解全程通过。[原系统不满足全称条件](../Tests/Counterexamples/HOCBFOriginalScope.lean#L46)，加强版见[反例 50](#ce-50)。 |
+| <a id="ce-38"></a>[反例 38](../Tests/Counterexamples/Unattained.lean#L174) | 闭输入域与非负上确界保证选择存在 | 非紧域上两种行的上确界都为零，均不取到。 |
+| <a id="ce-39"></a>[反例 39](../Tests/Counterexamples/ACC.lean#L62) | 线性增益的两层初值保证输入盒内可行 | $(18.89,16)$ 处最大行值 $-0.076$。 |
+| <a id="ce-40"></a>[反例 40](../Tests/Counterexamples/ACC.lean#L89) | 二次增益的两层初值保证输入盒内可行 | $(20.89,30)$ 处最大行值 $-1.656$。两个状态都不同于图 3.1 起点。 |
+| <a id="ce-41"></a>[反例 41](../Tests/Counterexamples/Unicycle.lean#L57) | (3.14)、(3.20) 印刷行通过就能通过实际行 | 印刷值 $881/3125$，实际值 $-719/3125$。对应轨迹[净距至少为 1](../Tests/Counterexamples/Unicycle.lean#L158)。 |
+| <a id="ce-42"></a>[反例 42](../Tests/Counterexamples/AuxiliaryBounds.lean#L251) | 物理输入严格在盒内足以初始化高阶辅助链 | 下界中间层初值失败，两侧末行通过仍越界。同一反馈的[正例](../Tests/AuxiliaryInitial.lean#L104)补齐全部初值。 |
+| <a id="ce-43"></a>[反例 43](../Tests/Counterexamples/IntegralProjection.lean#L59) | 增广联合不变性自动覆盖全体原安全起点 | 有原安全起点不具备兼容增广初值。 |
+| <a id="ce-44"></a>[反例 44](../Tests/Counterexamples/HeldHOCBF.lean#L126) | 每个采样点安全且最优足以保证段内安全 | 首段中点 $q=-1/6400$。该初态[无法连续避险](../Tests/Counterexamples/HeldBraking.lean#L60)，另见[反例 54](#ce-54)。 |
+| <a id="ce-45"></a>[反例 45](../Tests/Counterexamples/RobotObjective.lean#L62) | 冻结推力、变化率与段能量给出相同决策 | 另有[轨迹对照](../Tests/Counterexamples/RobotObjective.lean#L191)否定从逐点最优推出带终端代价的整段最优。首段硬约束另见[反例 55](#ce-55)。 |
+| <a id="ce-46"></a>[反例 46](../Tests/Counterexamples/HOCBFQP.lean#L23) | 增广主行可以替代辅助行 | $(0,2)$ 通过主行却违反辅助上界，软松弛无法修复。 |
+| <a id="ce-47"></a>[反例 47](../Tests/Counterexamples/DirectChannels.lean#L55) | 通用重构和非零整行保证所有指定直达方向都保留 | [固定扩展](../Tests/Counterexamples/DirectChannels.lean#L35)的末级输入行为 $(1,0,1)$。一维直达决策下[任何扩展都无法同时提升两方向](../Tests/DirectChannels.lean#L18)。见[推导](Assumptions.md#dropped-direct-channel)。 |
+| <a id="ce-48"></a>[反例 48](../Tests/Counterexamples/DirectCoefficient.lean#L75) | 余项独立于直达决策时，保留截距、改用原漂移系数必给出相同判定 | [系数](../Tests/Counterexamples/DirectCoefficient.lean#L43)为 $1$ 与 $3/2$，同一决策得到 $1/4$ 与 $-1/8$，两种[上确界](../Tests/Counterexamples/DirectCoefficient.lean#L110)在该点均为正无穷。 |
+| <a id="ce-49"></a>[反例 49](../Tests/Counterexamples/HOCBFEscape.lean#L150) | 安全初值、处处合格的全局 Lipschitz 反馈和已有解的不变性足以保证全局安全解存在 | 每个逃逸前的[有限前缀](../Tests/Counterexamples/HOCBFEscape.lean#L121)均安全，但 $r'=1+r^2$ 使任意初值的[存在时长](../Tests/Counterexamples/HOCBFEscape.lean#L84)有严格上界。见[推导](Assumptions.md#finite-escape-49)。 |
+| <a id="ce-50"></a>[反例 50](../Tests/Counterexamples/HOCBFAllSolutions.lean#L242) | 固定 Lipschitz 反馈沿所有合格起点解全程满足印刷式 (3.7) 就能保持交集 | 保留反例 37 的障碍、增益、输入盒和零反馈，只改漂移。[所有状态都通过](../Tests/Counterexamples/HOCBFAllSolutions.lean#L153)，但[一族半轴解](../Tests/Counterexamples/HOCBFAllSolutions.lean#L185)在同一时刻违反 $b\ge0$，含两层初值均严格为正的情形。见[推导](Assumptions.md#all-solutions-50)。 |
+| <a id="ce-51"></a>[反例 51](../Tests/AuxiliaryBoundedness.lean#L121) | 高阶初值全部合格且物理盒与双侧末级约束全程满足，就能保证整个辅助状态有界 | [二阶系统](../Tests/Counterexamples/AuxiliaryUnbounded.lean#L32)中 $z=1+e^{-t}$、$w=t$。两侧各层均严格为正，物理量保持在 $[1,2]$，内部坐标无界。见[本例的充要条件](Assumptions.md#unbounded-51)。 |
+| <a id="ce-52"></a>[反例 52](../Tests/Counterexamples/ZeroOrder.lean#L62) | 任意自然数阶的交集保持与末级形式行非负足以保证输出安全 | $m=0$ 时 $b=-1$ 而 $R_0=0$。[加强版](../Tests/Counterexamples/ZeroOrder.lean#L79)初始输出严格为正仍越界。两者都不满足正阶证书。 |
+| <a id="ce-53"></a>[反例 53](../Tests/Counterexamples/AccumulatingSchedule.lean#L113) | 严格递增的无限时刻序列必然覆盖有限累积时刻，拼接值必然代表执行 | 时钟 $1-2^{-n}$ 的各有效闭段上状态恒为 1，$t=1$ 时可因段外延拓得到相反符号。未由此推出真实轨迹越界。 |
+| <a id="ce-54"></a>[反例 54](../Tests/Counterexamples/HeldComparison.lean#L96) | 若连续最优反馈从指定初态安全，且同一反馈的每个采样点安全且最优，则零阶保持全程安全 | [同一初态对照](#held-comparison-54)中连续解严格安全，采样解在 $((4-\sqrt2)/80,(4+\sqrt2)/80)$ 上越界。未满足整段末级约束。 |
+| <a id="ce-55"></a>[反例 55](../Tests/Counterexamples/RobotEffort.lean#L90) | 用精确段能量在初始 QP 取优即可保证所选决策全段满足硬约束 | [首段直行试验](#robot-effort-55)中 $\nu=-2$ 唯一最优，速度下界行在所有正时刻失效，物理速度合规，当前 QP 仍可行。 |
+| <a id="ce-56"></a>[反例 56](../Tests/Counterexamples/ACCSpeed.lean#L142) | ACC 加速度合规且两种车距约束全程成立就能保持 $v>0$ | [最大制动](Assumptions.md#acc-speed-56)从 $(20,100)$ 出发，车距余量始终大于 85 米，$5000/981$ 秒时首次停车。新增速度行在[停车前](../Tests/ACCSpeed.lean#L81)就能排除该制动输入。 |
+| <a id="ce-57"></a>[反例 57](../Tests/Counterexamples/InitialGains.lean#L93) | 每个正初值能选增益，就有一个正斜率使所有正初值都满足二阶非负初值条件 | [固定斜率的失效点](Assumptions.md#initial-gains-57)为 $x_0=1/(2k)$，$\psi_1=-1/2$。任意固定的 [K 类增益](../Tests/Counterexamples/InitialGains.lean#L77)也会在零附近失效。若 $x_0\ge\varepsilon>0$ 则有[统一正例](../Tests/Counterexamples/InitialGains.lean#L38)。 |
 
 <a id="update"></a>
 

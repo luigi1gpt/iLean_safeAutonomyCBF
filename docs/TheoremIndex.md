@@ -17579,10 +17579,10 @@ import ILeanSafeAutonomyCBF
 | --- | --- |
 | 英文名称 | Theorem 7.1 on one component-triggered hold |
 | 来源 | [第 7.2.1 节 · 定理 7.1（条件修正版）](Chapter7Coverage.md#safety721) |
-| 数学假设 | 精确极值和非负鲁棒行，安全起点，中心一致，输出同为一阶，比较函数在零点为零。给定驻域共同保持解与连续真实速度，三组量严格起步，终点为任一分量首次触界。 |
-| 数学结论 | 从起点至旧指令的闭段终点，真实输出及真实一阶 CBF 表达式非负。 |
+| 数学假设 | 监测与输入通道均有限，具有精确分项极值证书 `Exact`，且 `0 ≤ R.row u`。在 $[a,b_\ast]$ 上，真实轨迹 $x$ 与模型轨迹 $y$ 共用合规常指令，$x(t)\in D$、$y(t)\in C.X$，真实速度连续。`MatchesOutput` 要求输出在真实域 $D$ 和模型域 $B$ 各有一阶证书。起点真实输出非负，`C.center` 等于 $y(a)$，$\alpha(0)=0$。按本段新指令核验误差、速差、模型位移各分量严格入盒，$b_\ast>a$ 是任一分量首次触界的时刻。 |
+| 数学结论 | 对每个 $t\in[a,b_\ast]$，真实输出及真实一阶 CBF 表达式均非负。闭段终点 $b_\ast$ 仍按切换前的旧指令计算。 |
 | Lean 声明 | [`SafeAutonomyCBF.EventDriven.theorem71_on_hold`](../ILeanSafeAutonomyCBF/EventDriven/Safety.lean#L77) |
-| 适用限制 | 条件修正版，未证明整向量等号版本、下一次可行性或全时覆盖。 |
+| 适用限制 | $B$ 是模型相对阶证书域，未要求整段 $y(t)\in B$。[下游算例](../integration/Downstream/IntegralDemo/RobustHold.lean#L108)区分三个域。在下一段调用本定理前须按新指令[重新核验严格起步](Assumptions.md#restart-conflict-152)。未证明下一段可行、全时覆盖或整向量同时触界版本。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
 <a id="evt-052"></a>
@@ -17607,10 +17607,10 @@ import ILeanSafeAutonomyCBF
 | --- | --- |
 | 英文名称 | Three constraints of an event decision |
 | 来源 | [第 7.2.1 节 · 式 (7.17)（项目推论）](Chapter7Coverage.md#program721) |
-| 数学假设 | 给定事件数据、输入坐标和实数松弛，模型输入集等于输入盒。 |
-| 数学结论 | 可行当且仅当实际输入合规、鲁棒行非负、模型 CLF 行不超过松弛。 |
+| 数学假设 | 给定事件数据 `Q : Program E U κ`、有限输入通道、坐标 $u$ 和自由实数松弛 $\delta$。模型输入集等于输入盒。记物理指令为 `w = command Q.dir u`，$V(z)=\lVert z-K\rVert^2$，$K$ 为 `Q.target`。 |
+| 数学结论 | `Q.point.Feasible (u, δ)` 当且仅当 `w ∈ Q.model.inputs`、`0 ≤ Q.R.row u` 和 `Q.model.clfValue V Q.ε Q.y w ≤ δ` 同时成立。松弛只作用于第三项。 |
 | Lean 声明 | [`SafeAutonomyCBF.EventDriven.Program.feasible_iff`](../ILeanSafeAutonomyCBF/EventDriven/Program.lean#L76) |
-| 适用限制 | 在指定模型状态核对 CLF。 |
+| 适用限制 | 事件点代数等价本身无需可微性。要把第三项解释为沿模型解的初始右导数加 $\epsilon V$，可在正长闭段上给出同一常指令的共同解，核对 `y 0 = Q.y` 及 $V$ 在该点 Fréchet 可微（[EVT-259](#evt-259)）。对整段作导数解释时，另核对两侧初值与沿途可微性（[EVT-260](#evt-260)）。实内积状态空间可用 [EVT-261](#evt-261)、[EVT-262](#evt-262)。见 [P2-02 可微正例](../Tests/ModelCLF.lean#L96)、[反例 158](Assumptions.md#max-norm-158)和[松弛区间](../integration/Downstream/IntegralDemo/ModelCLF.lean#L144)。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
 <a id="evt-054"></a>
@@ -18735,10 +18735,10 @@ import ILeanSafeAutonomyCBF
 | --- | --- |
 | 英文名称 | Theorem 7.2 with a permanent final hold |
 | 来源 | [第 7 章 · 定理 7.2 的分段执行（条件修正版）](Chapter7Coverage.md#sequence72) |
-| 数学假设 | 阶数大于一，非空有限前缀合规，最后重启的低层可传递，末段有完整半轴证书且无后继触界。 |
-| 数学结论 | 未来整个半轴的物理输出非负。 |
+| 数学假设 | $m>1$，对每个 $n\le N$，闭段上有同一物理轨迹的高阶证书且右端是首次触界。起点各层 $i<m$ 非负，前缀内部逐段满足 `LayerLink`。在 $\tau_{N+1}$ 向闭半轴末段另证低层衔接，末段有完整证书且严格晚于该时刻不再触界。 |
+| 数学结论 | 对所有 $t\ge\tau_0$，物理输出 $g(x(t))\ge0$，包括最后一次切换时刻。 |
 | Lean 声明 | [`SafeAutonomyCBF.EventDriven.theorem72_tail`](../ILeanSafeAutonomyCBF/EventDriven/HighSequence.lean#L85) |
-| 适用限制 | 若初始时即永久保持，直接使用高阶永久保持结论。 |
+| 适用限制 | $N=0$ 仍有一次事件，见[一次制动后永久静止](LibraryUsage.md#brake-tail)及[直接调用](../integration/Downstream/IntegralDemo/BrakeTail.lean#L111)。输出连续不能替代[末次低层衔接](../Tests/EventTailLink.lean#L39)。从起点就永久保持用 [EVT-128](#evt-128)。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
 <a id="multi-agent"></a>

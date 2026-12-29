@@ -293,7 +293,7 @@
 
 架构阶段 5 · PDF 第 111–124 页 · 复用 7、8，可与 10 并行
 
-**进度 7 / 7**　已验收[模型匹配](Chapter7Coverage.md#matching)、[触发与重置](Chapter7Coverage.md#event721)、[一阶单段安全](Chapter7Coverage.md#robust721)、[高阶单段安全](Chapter7Coverage.md#high-hold)、[单智能体多段安全与时间覆盖](Chapter7Coverage.md#multi-hold)、[多智能体扩展](Chapter7Coverage.md#multi-agent)和[未知车辆动力学 ACC](Chapter7Coverage.md#acc73)。定理 7.1、7.2 按条件版计，多智能体结论按项目推广定理登记。[第 7 章只读审查报告](第7章_未知动力学与事件触发控制理论库只读审查报告_67cc49b.pdf)已归档。[审查整改](Chapter7Remediation.md)另计，完成 **15 / 18**，其中 P1 已完成 **4 / 4**，P2 已完成 **11 / 11**。
+**进度 7 / 7**　已验收[模型匹配](Chapter7Coverage.md#matching)、[触发与重置](Chapter7Coverage.md#event721)、[一阶单段安全](Chapter7Coverage.md#robust721)、[高阶单段安全](Chapter7Coverage.md#high-hold)、[单智能体多段安全与时间覆盖](Chapter7Coverage.md#multi-hold)、[多智能体扩展](Chapter7Coverage.md#multi-agent)和[未知车辆动力学 ACC](Chapter7Coverage.md#acc73)。定理 7.1、7.2 按条件版计，多智能体结论按项目推广定理登记。[第 7 章只读审查报告](第7章_未知动力学与事件触发控制理论库只读审查报告_67cc49b.pdf)已归档。[审查整改](Chapter7Remediation.md)另计，完成 **18 / 18**，其中 P1 已完成 **4 / 4**，P2 已完成 **11 / 11**，P3 本地完成 **3 / 3**。
 
 - [x] 假设 7.1 与式 (7.1)。验证[已知坐标表](../ILeanSafeAutonomyCBF/Dynamics/ModelMatching.lean#L26)、[共同输入](../ILeanSafeAutonomyCBF/Dynamics/ModelMatching.lean#L133)、[同阶判据](../ILeanSafeAutonomyCBF/Dynamics/ModelMatching.lean#L62)、[反例 145](Assumptions.md#coordinate-145)、[非仿射正例](../Examples/UnknownPlant.lean#L95)与[独立下游](../integration/Downstream/IntegralDemo/ModelMatching.lean#L125)。
 - [x] 第 7.2.1 节基础部分。核对[误差导数和 CBF 展开](../ILeanSafeAutonomyCBF/EventDriven/Error.lean#L78)、[积分目标](../Tests/EventObjective.lean#L27)及[松弛行](../Tests/EventObjective.lean#L54)。验证[反例 146](Assumptions.md#vector-trigger-146)、[首次触界](../ILeanSafeAutonomyCBF/EventDriven/Trigger.lean#L111)、[无后继](../ILeanSafeAutonomyCBF/EventDriven/Trigger.lean#L177)、[重置充要条件](../ILeanSafeAutonomyCBF/EventDriven/Reset.lean#L81)、[整段误差界](../ILeanSafeAutonomyCBF/EventDriven/Hold.lean#L94)与[独立下游](../integration/Downstream/IntegralDemo/EventHold.lean#L92)。
@@ -332,6 +332,12 @@
 **[P2-10 · 扰动路径与切换层传递](Chapter7Remediation.md#p2-10)**　[反例 166](Assumptions.md#flip-166)用均匀扰动取反验证第一层传递失效。[EVT-362 至 EVT-384](TheoremIndex.md#gap-jump)分别给出[连续路径与跳变修正](Chapter7Coverage.md#gap-jump)。[独立下游](LibraryUsage.md#gap-jump)在 600 段执行中检查扰动跳变、重采样、重选力及两侧安全。
 
 **[P2-11 · 低速阻力与经典解](Chapter7Remediation.md#p2-11)**　[反例 167](Assumptions.md#speed-167)核验最小点，[反例 168](Assumptions.md#rest-168)核验静止起步。[EVT-385 至 EVT-414](TheoremIndex.md#speed-floor)覆盖[正速与下确界两种方案](Chapter7Coverage.md#speed-floor)。[独立下游](LibraryUsage.md#speed-floor)区分可求解与可执行。[第四批联合验收](Chapter7Remediation.md#p2-final)覆盖两项及原 600 段回归。
+
+**[P3-01 · 索引假设与下游复用](Chapter7Remediation.md#p3-01)**　沿用 [PR #80](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/pull/80) 的检查点 `ce0f30f`。[EVT-051](TheoremIndex.md#evt-051) 核对[三个域及端点指令](Chapter7Coverage.md#hold-domains)，[EVT-053](TheoremIndex.md#evt-053) 核对[事件点可行与沿解解释](Chapter7Coverage.md#program721)。下游分别验证[离开证书域的单段解](LibraryUsage.md#robust-hold)与[常松弛的精确区间](LibraryUsage.md#model-clf)。两条原编号保留。
+
+**[P3-02 · 一次制动与永久末段](Chapter7Remediation.md#p3-02)**　[EVT-133](TheoremIndex.md#evt-133) 已完成[独立下游直接调用](LibraryUsage.md#brake-tail)。二阶正例覆盖首触、重新定中心、低层传递和无后继事件的半轴。对照[低层跳变](Chapter7Coverage.md#brake-tail)，区分一次事件与从起点永久保持。
+
+**[P3-03 · 反例直链与联合验收](Chapter7Remediation.md#p3-03)**　[登记表](CounterexampleLinks.tsv)区分主声明、辅助证据和整文件导航。已核验两组原先漏报的错链、两组既有错误对照及一组合法辅助链接。[三项 P3 联合验收](Chapter7Remediation.md#p3-joint)收齐第 7 章全部整改，版本仍为 `v0.6.0`。
 
 ## 第 8–10 章 · 最优控制与应用
 

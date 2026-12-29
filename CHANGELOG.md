@@ -2,6 +2,23 @@
 
 ## 未发布
 
+### 第 7 章 · P3-03 反例直链核对及三项 P3 联合验收
+
+- 新增[反例直链登记表](docs/CounterexampleLinks.tsv)。按编号核对主声明、辅助证据与整文件链接，修复跨文件错号及同文件错声明两类漏报。补充早期章节的编号和辅助用途，保留原证明与历史编号。
+- [故障测试](scripts/test_evidence.py)覆盖审查报告的四类错链及一类合法对照，另核对同名异文件、用途互换、组链接与登记错误。参见[入库规则](docs/TheoremAdmission.md#case-sources)。
+- [三项 P3](docs/Chapter7Remediation.md#p3-joint)共同核查 EVT-051、EVT-053 和 EVT-133，完成第 7 章审查列出的 18 项整改。主库接口与版本保持不变。
+
+### 第 7 章 · P3-02 一次制动后的永久保持
+
+- [独立下游](docs/LibraryUsage.md#brake-tail)新增二阶制动轨迹、鲁棒界与永久末段三个模块。直接调用 [EVT-133](docs/TheoremIndex.md#evt-133) 从一次触界和末次衔接推出整个未来半轴的位置安全。
+- [低层跳变回归](Tests/EventTailLink.lean#L39)复用已有标量切换，验证输出连续与前缀安全仍不足以推出末次 `LayerLink`。修订索引假设与[验收记录](docs/Chapter7Remediation.md#p3-02)，保留公开接口、编号和项目版本。
+
+### 第 7 章 · P3-01 单段安全与事件点可行性的索引修订
+
+- [P2 联合验收](docs/Chapter7Remediation.md#p2-final)已随 [PR #80](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/pull/80) 合入 [`ce0f30f`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/ce0f30f6ceec09ab7ad1f458036f8e962e1ddba0)，[主分支验证](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/52549415861)通过。[P3-01](docs/Chapter7Remediation.md#p3-01) 在此基线上完成本地整改，累计 16 / 18。项目版本保持 `0.6.0`。
+- [EVT-051](docs/TheoremIndex.md#evt-051) 区分三个域和切换端点。[EVT-053](docs/TheoremIndex.md#evt-053) 补充沿解解释的条件，链接 [P2-02 的正反例](docs/Chapter7Coverage.md#model-clf)。两个公开声明、编号和类型保持不变。
+- 扩展现有 [RobustHold](integration/Downstream/IntegralDemo/RobustHold.lean#L108) 和 [ModelCLF](integration/Downstream/IntegralDemo/ModelCLF.lean#L144) 客户端，验证非全空间证书域及常松弛 $1\le d<5$ 的精确范围。
+
 ### 第 7 章 · P2-11 低速阻力、鲁棒力界与保持解
 
 - 新增 [30 条公开结论](docs/TheoremIndex.md#speed-floor)。[P2-10 与 P2-11 联合验收](docs/Chapter7Remediation.md#p2-final)共新增 53 条，P2 完成 11 / 11，第 7 章累计整改 15 / 18。版本保持 `0.6.0`。
@@ -286,7 +303,7 @@
 ### 第 4 章 P2-02
 
 - 新增 [`Feasibility.LowerBound`](ILeanSafeAutonomyCBF/Feasibility/LowerBound.lean) 与 [FEAS-082–090](docs/Chapter4Coverage.md#lower-bound)。合法见证可随状态变化，在实际闭环解上证明一阶行和正阶自治 HOCBF 末行逐点可行。保留固定极值输入的原有接口。
-- [反例 63](Tests/LowerBoundCrossing.lean#L115)通过两种下界跨越变号点。[反例 73](docs/Assumptions.md#lower-initial-73)检验保守下界的初值。[独立下游](integration/Downstream/IntegralDemo/Comparison.lean#L142)检验严格次优见证、移动轨迹和二阶平衡轨迹。
+- [反例 63 的穿越检验](Tests/LowerBoundCrossing.lean#L115)验证两种下界跨越变号点时的可行性。[反例 73](docs/Assumptions.md#lower-initial-73)检验保守下界的初值。[独立下游](integration/Downstream/IntegralDemo/Comparison.lean#L142)检验严格次优见证、移动轨迹和二阶平衡轨迹。
 - 开发版累计 103 个专题模块、516 条公开定理与引理、73 个编号反例。[第 4 章整改](docs/Chapter4Remediation.md#p2-02)完成 5/15，项目版本仍为 `0.3.0`。
 
 ### 第 4 章 P2-01
@@ -379,7 +396,7 @@
 - [P2-02](docs/Chapter3Remediation.md#p2-02-evidence) 保留反例 37，证明原模型无法覆盖所有合格起点解。新增[全称条件与两条公开定理](docs/Chapter3Coverage.md#book-inputs-from) HOCBF-038、HOCBF-039。[反例 50](docs/Assumptions.md#all-solutions-50)只改漂移，在全状态满足印刷式 (3.7) 的情况下验证一族解越界，同时核查沿解比较条件。
 - [P2-03](docs/Chapter3Remediation.md#p2-03-evidence) 区分物理盒保持、逐坐标有界和完整辅助状态有界。新增 [DYN-019 至 DYN-022、IHOCBF-033 至 IHOCBF-041](docs/Chapter3Coverage.md#auxiliary-boundedness)。对照[反例 42 的高阶初值正例](Tests/AuxiliaryInitial.lean#L104)与[反例 51](docs/Assumptions.md#unbounded-51)，给出配对线性增益下的闭盒连续重构条件和独立的次水平集判据。
 - [P2-04](docs/Chapter3Remediation.md#p2-04-evidence) 新增[正阶输出提取、时间覆盖判据与带覆盖的执行投影](docs/Chapter3Coverage.md#covered-projection)，登记 HOCBF-040 至 HOCBF-043、SD-025 至 SD-028 和 HSD-012 至 HSD-014。验证[零阶反例 52](docs/Assumptions.md#zero-order-52)、[有限时间累积反例 53](docs/Assumptions.md#accumulation-53)及[切换时刻的状态与输入](Tests/HeldProjection.lean#L45)。保留既有交集及投影接口。
-- [P2-05](docs/Chapter3Remediation.md#p2-05-evidence) 在 `b5776f4` 基础上证明[反例 44 原初态的制动界](Tests/Counterexamples/HeldBraking.lean#L60)。新增[标量区间投影定理](docs/Chapter3Coverage.md#held-comparison-54) OPT-014、OPT-015，独立登记[反例 54](Tests/Counterexamples/HeldComparison.lean#L96)。同一初态、输入盒和 QP 下，连续最优反馈安全，周期 0.1 秒的采样保持执行在两次采样之间越界。已验证精确越界区间及整域可行性限制。
+- [P2-05](docs/Chapter3Remediation.md#p2-05-evidence) 在 `b5776f4` 基础上证明[反例 44 的原初态制动界](Tests/Counterexamples/HeldBraking.lean#L60)。新增[标量区间投影定理](docs/Chapter3Coverage.md#held-comparison-54) OPT-014、OPT-015，独立登记[反例 54](Tests/Counterexamples/HeldComparison.lean#L96)。同一初态、输入盒和 QP 下，连续最优反馈安全，周期 0.1 秒的采样保持执行在两次采样之间越界。已验证精确越界区间及整域可行性限制。
 - [P2-06](docs/Chapter3Remediation.md#p2-06-evidence) 保留反例 45，独立登记[反例 55](Tests/Counterexamples/RobotEffort.lean#L90)。证明初始 QP 的唯一最优决策在保持期间立即违反速度下界障碍行，而物理速度仍合规，同一状态仍有可行决策。给出该直行族的[整段可行区间与最小能量决策](docs/Assumptions.md#robot-effort-55)。新增 5 个测试模块，主库接口不变。
 - [P2-07](docs/Chapter3Remediation.md#p2-07-evidence) 对普通和增广机器人证明[跨采样段对称性及连续避障条件下的目标不可达性](Examples/RobotSampled.lean#L106)，并给出[改变软行后的最优转向](Tests/RobotTurn.lean#L52)及真实首段解。新增 3 个示例和 2 个测试模块。见 [P2-05 至 P2-07 联合验收](docs/Chapter3Remediation.md#p2-sampling-checkpoint)。
 - [P2-08](docs/Chapter3Remediation.md#p2-08-evidence) 证明 ACC 的[严格正速度下界和联合可行条件](docs/Assumptions.md#acc-speed)。在原书初态对照[连续反馈](Tests/ACCSpeed.lean#L59)与[反例 56](Tests/Counterexamples/ACCSpeed.lean#L142)的最大制动，验证同时满足两种车距条件仍可能停车。新增 2 个示例模块和 2 个测试模块，主库接口与定理编号不变。

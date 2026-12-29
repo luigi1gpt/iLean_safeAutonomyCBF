@@ -8,7 +8,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from check_evidence import (CASES, CHAPTERS, HISTORY, INDEX, anchors, check_coverage,
+from check_evidence import (CASES, CASE_SOURCES, CHAPTERS, HISTORY, INDEX, anchors, check_coverage,
                             check_links, expected_chapters, prose)
 from check_lean_source import check_line, lean_lines
 
@@ -52,17 +52,67 @@ class CaseLinkTests(unittest.TestCase):
 #### 高阶初值正例与反例 42 对照
 """
 
-    def diagnostics(self, text, *, records=None):
+    def diagnostics(self, text, *, records=None, sources=""):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory).resolve()
             (root / CASES.parent).mkdir()
             (root / CASES).write_text(records or self.records, encoding="utf-8")
+            (root / CASE_SOURCES).write_text("case\trole\tpath\tdeclaration\n" + sources,
+                                             encoding="utf-8")
+            if sources:
+                for src in ("A.lean", "B.lean"):
+                    (root / src).write_text(
+                        "-- theorem counterexample118\n"
+                        "theorem counterexample118 : True := trivial\n"
+                        "theorem first_hold : True := trivial\n"
+                        "def model := 0\nnamespace C\ndef repeated := 0\nend C\ndef repeated := 1\n",
+                        encoding="utf-8")
             (root / "README.md").write_text(text, encoding="utf-8")
             pages = {p: list(prose(root / p)) for p in (CASES, Path("README.md"))}
             errors = []
             targets = {p: anchors(p, rows, errors) for p, rows in pages.items()}
             check_links(root, pages, targets, errors)
             return errors
+
+    def test_numbered_lean_targets(self):
+        rows = ("118\tmain\tA.lean\tcounterexample118\n"
+                "118\tsupport\tA.lean\tfirst_hold\n"
+                "118\tmodule\tA.lean\t-\n"
+                "119\tmodule\tA.lean\t-\n")
+
+        def check(text):
+            return self.diagnostics(text, sources=rows)
+
+        self.assertEqual(check(
+            "[反例一百一十八](A.lean#L2) [反例 118 汇总](A.lean#L2) "
+            "[复用反例 118](A.lean#L3) [反例 118 的首段](A.lean#L3) "
+            "[反例 118–119](A.lean) [600 步](B.lean#L2)"), [])
+        for bad in ("[反例一百一十八汇总](B.lean#L2)",  # Same declaration name, wrong file.
+                    "[反例 118](A.lean#L3)",  # Even registered support is not the main proof.
+                    "[反例 118 的首段](A.lean#L2)",
+                    "[反例 118–120](A.lean)", "[反例 118](B.lean)",
+                    "[负例 120](A.lean#L2)", "[采样反例 118](A.lean#L4)"):
+            with self.subTest(link=bad):
+                errors = check(bad)
+                self.assertEqual(len(errors), 1)
+                self.assertIn("expected", errors[0])
+
+    def test_invalid_case_sources(self):
+        source = "118\tmain\tA.lean\tcounterexample118\n"
+        for rows, detail in (
+            (source * 2, "duplicate target"),
+            (source.replace("118\t", "119\t"), "counterexample118 cannot be main"),
+            (source.replace("118\t", "111\t"), "counterexample 111 missing"),
+            (source.replace("A.lean", "../A.lean"), "invalid Lean path"),
+            (source.replace("main", "other"), "invalid evidence role"),
+            (source.replace("counterexample118", "missing"), "found 0"),
+            (source.replace("counterexample118", "model"), "theorem or lemma"),
+            (source.replace("counterexample118", "repeated"), "found 2"),
+        ):
+            with self.subTest(record=rows):
+                errors = self.diagnostics("", sources=rows)
+                self.assertEqual(len(errors), 1)
+                self.assertIn(detail, errors[0])
 
     def test_wrong_existing_anchor(self):
         errors = self.diagnostics("Heading\n[反例 118](docs/Assumptions.md#pacbf-118)")
@@ -203,6 +253,47 @@ class EvidenceTests(unittest.TestCase):
         if "-v" in sys.argv:
             print(f"Detected and restored {', '.join(changes)}:\n" + "\n".join(output.splitlines()[:-1]))
         return output
+
+    def test_direct_counterexample_faults(self):
+        doc = "Chapter7Coverage.md"
+
+        def ref(file, name):
+            # Keep the fault a valid declaration even if line numbers change.
+            path = Path("Tests/Counterexamples") / file
+            lines = lean_lines(self.root / path)
+            at, = (i for i, row in enumerate(lines, 1)
+                   if re.match(rf"^theorem {name}\b", row.strip()))
+            return f"../{path.as_posix()}#L{at}"
+
+        for n, file, wrong in (
+            (146, "VectorTrigger.lean", ref("InterSampleACC.lean", "counterexample151")),
+            (149, "EventZeno.lean", ref("EventZeno.lean", "dwell")),
+        ):
+            with self.subTest(case=n):
+                old = f"[反例 {n}]({ref(file, f'counterexample{n}')})"
+                new = f"[反例 {n}]({wrong})"
+                self.fault({doc: lambda s: s.replace(old, new, 1)}, wrong,
+                           f"counterexample {n} expected main", file, f"counterexample{n}")
+
+    def test_case_and_theorem_anchor_controls(self):
+        doc = "Chapter7Coverage.md"
+        for old, new, detail in (
+            ("[反例 151](Assumptions.md#acc-sampling-151)", "[反例 151](Assumptions.md#sign-150)",
+             "displays counterexample 151, target has counterexample 150"),
+            ("[EVT-192](TheoremIndex.md#evt-192)", "[EVT-192](TheoremIndex.md#evt-191)",
+             "ID in [EVT-192] disagrees with #evt-191"),
+        ):
+            with self.subTest(link=new):
+                self.fault({doc: lambda s: s.replace(old, new, 1)}, detail)
+
+    def test_legal_supporting_declaration(self):
+        doc = self.root / "docs/Chapter7Coverage.md"
+        link = re.search(r"\[反例 147 的安全前缀\]\(\.\./Tests/RobustHold\.lean#L(\d+)\)",
+                         doc.read_text(encoding="utf-8"))
+        self.assertIsNotNone(link)
+        self.assertIsNone(check_line(self.root / "Tests/RobustHold.lean", int(link[1]),
+                                     "`first_hold`", True))
+        self.check(0)
 
     def test_counterexample_links_in_coverage(self):
         doc = "Chapter6Coverage.md"

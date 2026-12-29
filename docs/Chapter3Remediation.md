@@ -238,7 +238,7 @@
 | 4. 单段保持 | 用真实动力学逐次证明角速度、航向角和横向偏移为零。[保持力](../Examples/RobotSymmetry.lean#L78)与[保持力变化率](../Examples/RobotSymmetry.lean#L86)都覆盖两端点。 |
 | 5. 跨段归纳 | 按[共享端点](../Examples/RobotSampled.lean#L65)传递对称性。[普通](../Examples/RobotSampled.lean#L106)及[增广](../Examples/RobotSampled.lean#L115)执行在全部编号段保持对称。在[覆盖时间](../Examples/RobotSampled.lean#L50)上读取拼接信号。 |
 | 6. 连续安全下的目标不可达性 | [连续前缀和介值性](../Examples/RobotReachability.lean#L28)排除穿过障碍物。[普通](../Examples/RobotSampled.lean#L125)和[增广](../Examples/RobotSampled.lean#L135)轨迹均有 $x\le35$ 且距目标至少 30 米。[左侧边界](../Examples/RobotReachability.lean#L68)给出几何等号。 |
-| 7. 正例与边界 | 两套模型的[中性软行半轴执行](../Tests/RobotSampled.lean#L58)满足全部前提。改为 $w+\delta\ge0.2$ 后[初始最优角加速度为 $0.1$](../Tests/RobotTurn.lean#L52)。首段[原地旋转、物理合规](../Tests/RobotTurn.lean#L94)，且[沿段仍逐点最优](../Tests/RobotTurn.lean#L106)。另用[反例 55](../Tests/RobotSampled.lean#L70)验证运动时的对称性。 |
+| 7. 正例与边界 | 两套模型的[中性软行半轴执行](../Tests/RobotSampled.lean#L58)满足全部前提。改为 $w+\delta\ge0.2$ 后[初始最优角加速度为 $0.1$](../Tests/RobotTurn.lean#L52)。首段[原地旋转、物理合规](../Tests/RobotTurn.lean#L94)，且[沿段仍逐点最优](../Tests/RobotTurn.lean#L106)。另用[反例 55 的运动段](../Tests/RobotSampled.lean#L70)验证运动时的对称性。 |
 | 8. 登记与复验 | [证明与假设](Assumptions.md#robot-symmetry)、[原书覆盖表](Chapter3Coverage.md#robot-symmetry)、[模块职责](Architecture.md#robot-symmetry)、[调用示例](LibraryUsage.md#robot-symmetry)已同步。新增 3 个示例模块和 2 个测试模块，项目主库接口与编号不变。 |
 
 **范围**　全段净距非负是目标不可达定理的独立前提。覆盖条件限定可以读取轨迹的时刻。结论不包含无条件停车、绕行或成功到达，未把项目选择的软行当作书中仿真控制器。
@@ -319,7 +319,7 @@
 | 4. 逐级选增益 | 固定初始点，$b>0$ 且任意正线性增益序列的所需前缀在该点可微。[精确阈值](TheoremIndex.md#hobf-019)为 $k_{i+1}>\max(0,-\dot y_i/y_i)$。[构造定理](TheoremIndex.md#hobf-021)逐层保持既有结果。[三层正例](../Tests/InitialGains.lean#L68)在 $\dot x=-1,b=x,x_0=1$ 时选 $2,3$，三个初值均为 1。 |
 | 5. 反例 57 | [逐点可选与统一可选](Chapter3Coverage.md#ce-57)分开登记。$x_0>0$ 时取 $k=2/x_0$ 得 $\psi_1=1$。任给 $k>0$，取 $x_0=1/(2k)$ 得 $\psi_1=-1/2$。另证[任意固定 K 类增益](../Tests/Counterexamples/InitialGains.lean#L77)在零附近失效，以及 $x_0\ge\varepsilon>0$ 的[统一正例](../Tests/Counterexamples/InitialGains.lean#L38)。 |
 | 6. 严格保持 | 给定相同增益的 HOBF 证书和解段。若存在首次非正时刻，连续性保证此前及该时刻每层非负。此时可以使用交集内的最高阶条件。从 $\dot y_i\ge -L_i y_i$ 得[指数下界](TheoremIndex.md#hobf-025) $y_i(s)\ge e^{-L_i(s-t)}y_i(t)>0$，排除首次触零。[射线版](TheoremIndex.md#hobf-026)只量化已有解。 |
-| 7. 适用范围 | [移动带](../Tests/HOBFStrict.lean#L64)对两层均验证 $L_i=1$。反例 [34](../Tests/HOBFStrict.lean#L80) 从拓扑内点出发但有零层，[35](../Tests/HOBFStrict.lean#L95) 缺中间初值，[36](../Tests/HOBFStrict.lean#L129) 的零初值解可离开，同一增益的[正初值解](../Tests/HOBFStrict.lean#L113)仍保持。严格初值路线无需负侧符号，和[边界严格进入](TheoremIndex.md#hobf-014)是不同的充分条件。 |
+| 7. 适用范围 | [移动带](../Tests/HOBFStrict.lean#L64)对两层均验证 $L_i=1$。[反例 34 的零层检验](../Tests/HOBFStrict.lean#L80) 说明从拓扑内点出发也可能有零层。[反例 35](../Tests/HOBFChain.lean#L65) 缺中间初值，见[该层复验](../Tests/HOBFStrict.lean#L95)。[反例 36 的零初值解](../Tests/HOBFStrict.lean#L129)可离开，同一增益的[正初值解](../Tests/HOBFStrict.lean#L113)仍保持。严格初值路线无需负侧符号，和[边界严格进入](TheoremIndex.md#hobf-014)是不同的充分条件。 |
 | 8. 入库与复验 | 总入口导出 HOBF-016 至 HOBF-026。[编号历史](TheoremHistory.tsv)、[使用示例](LibraryUsage.md#strict-initial)和[适用假设](Assumptions.md#hobf-strict)同步更新。全库与下游结果见下。 |
 
 **结论边界**　逐点构造只保证初值，仍须为选定增益验证 HOBF 证书。严格保持不把定理 3.1 推广到所有非负初值，也不保证无限时间的一致正下界、控制可行性或解的存在性。

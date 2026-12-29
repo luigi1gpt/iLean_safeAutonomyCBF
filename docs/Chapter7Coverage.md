@@ -1,8 +1,8 @@
 # 第 7 章逐式核查 · 未知动力学与事件触发控制
 
-[P2-11 低速阻力](#speed-floor) · [反例 167](Assumptions.md#speed-167) · [反例 168](Assumptions.md#rest-168) · [P2-10 扰动切换](#gap-jump) · [反例 166](Assumptions.md#flip-166) · [P2-09 高阶共同自车](#shared-ego) · [反例 165](Assumptions.md#projection-165) · [路线 11](BookMap.md#step-11) · [P2-08 触零重启](#sign-restart) · [反例 164](Assumptions.md#restart-164) · [P2-07 严格改善](#highest-tower) · [反例 163](Assumptions.md#flat-163) · [P2-06 提前触发](#sample-guard) · [反例 162](Assumptions.md#late-162) · [P2-05 事件 2 驻留时间](#rate-dwell) · [反例 161](Assumptions.md#rate-161) · [P2-04 漂移更新](#drift-history) · [反例 160](Assumptions.md#drift-160) · [P2-03 目标排序](#objective-transfer) · [反例 159](Assumptions.md#objective-159) · [P2-02 模型 CLF](#model-clf) · [反例 158](Assumptions.md#max-norm-158) · [P2-01 边界可行性](#boundary-transfer) · [反例 157](Assumptions.md#restricted-cubic-157) · [P1-04 ACC 闭裕量](#gap-margin) · [反例 156](Assumptions.md#force-jump-156) · [P1-03 全时执行](#full-execution) · [反例 154](Assumptions.md#optimal-zeno-154) · [反例 155](Assumptions.md#fixed-escape-155) · [P1-02 高阶一致性](#high-uniform) · [反例 153](Assumptions.md#moving-search-153) · [整改台账](Chapter7Remediation.md) · [P1-01 严格重启](#restart-program) · [反例 152](Assumptions.md#restart-conflict-152) · [第 7.3 节](#acc73) · [反例 151](Assumptions.md#acc-sampling-151) · [重置](#reset73) · [鲁棒优化](#program73) · [采样安全](#hold73) · [图 7.2](#figure73) · [复验](#verify73) · [第 7.2.3 节](#multi-agent) · [反例 150](Assumptions.md#sign-150) · [共同输入](#joint723) · [安全推广](#safety723) · [本批复验](#verify723) · [多段安全](#multi-hold) · [反例 149](Assumptions.md#event-zeno-149) · [单智能体多段复验](#verify-multi) · [第 7.2.2 节](#high-hold) · [反例 148](Assumptions.md#mixed-evaluation-148) · [定理 7.2](#safety722) · [高阶单段复验](#verify722) · [一阶单段安全](#safety721) · [反例 147](Assumptions.md#robust-trigger-147) · [备注 7.1](#row721) · [事件优化](#program721) · [一阶复验](#verify-robust721) · [第 7.2.1 节](#event721) · [反例 146](Assumptions.md#vector-trigger-146) · [重置](#reset721) · [基础复验](#verify721) · [相对阶接口](Architecture.md#model-matching) · [反例 145](Assumptions.md#coordinate-145) · [独立下游](LibraryUsage.md#model-matching) · [复验方法](#verification) · [维护规则](#update)
+[P3-03 直链检查](Chapter7Remediation.md#p3-03) · [P3 联合验收](Chapter7Remediation.md#p3-joint) · [P3-02 一次制动后永久静止](#brake-tail) · [P3-01 单段与事件点假设](#hold-domains) · [事件点 CLF](#program721) · [P2-11 低速阻力](#speed-floor) · [反例 167](Assumptions.md#speed-167) · [反例 168](Assumptions.md#rest-168) · [P2-10 扰动切换](#gap-jump) · [反例 166](Assumptions.md#flip-166) · [P2-09 高阶共同自车](#shared-ego) · [反例 165](Assumptions.md#projection-165) · [路线 11](BookMap.md#step-11) · [P2-08 触零重启](#sign-restart) · [反例 164](Assumptions.md#restart-164) · [P2-07 严格改善](#highest-tower) · [反例 163](Assumptions.md#flat-163) · [P2-06 提前触发](#sample-guard) · [反例 162](Assumptions.md#late-162) · [P2-05 事件 2 驻留时间](#rate-dwell) · [反例 161](Assumptions.md#rate-161) · [P2-04 漂移更新](#drift-history) · [反例 160](Assumptions.md#drift-160) · [P2-03 目标排序](#objective-transfer) · [反例 159](Assumptions.md#objective-159) · [P2-02 模型 CLF](#model-clf) · [反例 158](Assumptions.md#max-norm-158) · [P2-01 边界可行性](#boundary-transfer) · [反例 157](Assumptions.md#restricted-cubic-157) · [P1-04 ACC 闭裕量](#gap-margin) · [反例 156](Assumptions.md#force-jump-156) · [P1-03 全时执行](#full-execution) · [反例 154](Assumptions.md#optimal-zeno-154) · [反例 155](Assumptions.md#fixed-escape-155) · [P1-02 高阶一致性](#high-uniform) · [反例 153](Assumptions.md#moving-search-153) · [整改台账](Chapter7Remediation.md) · [P1-01 严格重启](#restart-program) · [反例 152](Assumptions.md#restart-conflict-152) · [第 7.3 节](#acc73) · [反例 151](Assumptions.md#acc-sampling-151) · [重置](#reset73) · [鲁棒优化](#program73) · [采样安全](#hold73) · [图 7.2](#figure73) · [复验](#verify73) · [第 7.2.3 节](#multi-agent) · [反例 150](Assumptions.md#sign-150) · [共同输入](#joint723) · [安全推广](#safety723) · [本批复验](#verify723) · [多段安全](#multi-hold) · [反例 149](Assumptions.md#event-zeno-149) · [单智能体多段复验](#verify-multi) · [第 7.2.2 节](#high-hold) · [反例 148](Assumptions.md#mixed-evaluation-148) · [定理 7.2](#safety722) · [高阶单段复验](#verify722) · [一阶单段安全](#safety721) · [反例 147](Assumptions.md#robust-trigger-147) · [备注 7.1](#row721) · [事件优化](#program721) · [一阶复验](#verify-robust721) · [第 7.2.1 节](#event721) · [反例 146](Assumptions.md#vector-trigger-146) · [重置](#reset721) · [基础复验](#verify721) · [相对阶接口](Architecture.md#model-matching) · [反例 145](Assumptions.md#coordinate-145) · [独立下游](LibraryUsage.md#model-matching) · [复验方法](#verification) · [维护规则](#update)
 
-**当前范围**　以 [v0.6.0](Release.md#v0-6-0) 为稳定基线。第 7 章已完成 7 / 7 项，累计 436 条主库结论。[P2-11](Chapter7Remediation.md#p2-11) 新增 [30 条低速阻力、鲁棒力界与解存在结论](TheoremIndex.md#speed-floor)。[P2-10](Chapter7Remediation.md#p2-10) 新增 [23 条扰动路径与层传递结论](TheoremIndex.md#gap-jump)。[P2-09](Chapter7Remediation.md#p2-09) 新增 [18 条相容性、输入方向与高阶安全结论](TheoremIndex.md#shared-ego)。[P2-08](Chapter7Remediation.md#p2-08) 新增 [14 条符号监测与重启结论](TheoremIndex.md#sign-restart)。[P2-07](Chapter7Remediation.md#p2-07) 新增 [13 条局部相对阶与规范层结论](TheoremIndex.md#highest-tower)。[P2-06](Chapter7Remediation.md#p2-06) 新增 [18 条提前触发与采样监测结论](TheoremIndex.md#sample-guard)。[P2-05](Chapter7Remediation.md#p2-05) 新增 [9 条驻留时间结论](TheoremIndex.md#rate-dwell)。[P2-04](Chapter7Remediation.md#p2-04) 新增 [13 条漂移更新结论](TheoremIndex.md#drift-history)。[P2-03](Chapter7Remediation.md#p2-03) 新增 [11 条目标排序与最优性结论](TheoremIndex.md#objective-transfer)。[P2-02](Chapter7Remediation.md#p2-02) 新增 [12 条模型 CLF 与代价结论](TheoremIndex.md#model-clf)。[P2-01](Chapter7Remediation.md#p2-01) 以 `ae8081a` 为基线，新增 [11 条受限输入判据](TheoremIndex.md#boundary-transfer)。审查整改从 [`5dd4287`](Chapter7Remediation.md#checkpoint) 开始，P1-01 新增 [10 条结论](TheoremIndex.md#restart-program)，P1-02 新增 [16 条结论](TheoremIndex.md#high-uniform)，P1-03 新增 [18 条结论](TheoremIndex.md#full-execution)，P1-04 新增 [17 条结论](TheoremIndex.md#gap-margin)。
+**当前范围**　以 [v0.6.0](Release.md#v0-6-0) 为稳定基线。第 7 章已完成 7 / 7 项，累计 436 条主库结论。[审查整改](Chapter7Remediation.md)已完成 18 / 18 项。[P2-11](Chapter7Remediation.md#p2-11) 新增 [30 条低速阻力、鲁棒力界与解存在结论](TheoremIndex.md#speed-floor)。[P2-10](Chapter7Remediation.md#p2-10) 新增 [23 条扰动路径与层传递结论](TheoremIndex.md#gap-jump)。[P2-09](Chapter7Remediation.md#p2-09) 新增 [18 条相容性、输入方向与高阶安全结论](TheoremIndex.md#shared-ego)。[P2-08](Chapter7Remediation.md#p2-08) 新增 [14 条符号监测与重启结论](TheoremIndex.md#sign-restart)。[P2-07](Chapter7Remediation.md#p2-07) 新增 [13 条局部相对阶与规范层结论](TheoremIndex.md#highest-tower)。[P2-06](Chapter7Remediation.md#p2-06) 新增 [18 条提前触发与采样监测结论](TheoremIndex.md#sample-guard)。[P2-05](Chapter7Remediation.md#p2-05) 新增 [9 条驻留时间结论](TheoremIndex.md#rate-dwell)。[P2-04](Chapter7Remediation.md#p2-04) 新增 [13 条漂移更新结论](TheoremIndex.md#drift-history)。[P2-03](Chapter7Remediation.md#p2-03) 新增 [11 条目标排序与最优性结论](TheoremIndex.md#objective-transfer)。[P2-02](Chapter7Remediation.md#p2-02) 新增 [12 条模型 CLF 与代价结论](TheoremIndex.md#model-clf)。[P2-01](Chapter7Remediation.md#p2-01) 以 `ae8081a` 为基线，新增 [11 条受限输入判据](TheoremIndex.md#boundary-transfer)。审查整改从 [`5dd4287`](Chapter7Remediation.md#checkpoint) 开始，P1-01 新增 [10 条结论](TheoremIndex.md#restart-program)，P1-02 新增 [16 条结论](TheoremIndex.md#high-uniform)，P1-03 新增 [18 条结论](TheoremIndex.md#full-execution)，P1-04 新增 [17 条结论](TheoremIndex.md#gap-margin)。
 
 **第 7.3 节批次**　从 [`c052d84`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/c052d84363842d36c8ec7bd4ad23f9545c2e9dcf) 开始，新增 [24 条](TheoremIndex.md#unknown-acc)，涵盖车距的两阶导数、式 (7.37) 的校正残差、鲁棒力界与采样安全。
 
@@ -583,11 +583,11 @@ $$
 
 ### 定理 7.1 · 单保持区间条件修正版
 
-给定闭区间 $[a,b_*]$ 上使用同一常值命令 $v=\sum_i u_i q_i$ 的真实系统和模型解，模型盒中心为 $y(a)$，模型留在 $X$ 内。起点真实安全，真实轨迹留在输出一阶相对阶成立的域内，且 $\alpha_1(0)=0$。选定有效极值证书并验证该输入的鲁棒行非负。
+给定闭区间 $[a,b_\ast]$ 和固定物理指令 $v=\sum_i u_i q_i$。[共同解](../ILeanSafeAutonomyCBF/Dynamics/ModelMatching.lean#L133)要求指令合规，且真实轨迹 $x$ 和模型轨迹 $y$ 在同一段上分别满足各自的动力学。起点 $b(x(a))\ge0$，`C.center` 等于 $y(a)$，$\alpha_1(0)=0$。选定有效极值证书并验证该输入的鲁棒行非负。
 
 1. **确认微分非零。** 输出为一阶意味着至少两个输入产生不同输出速率，故 $Db(x(t))\ne0$ [EVT-049](TheoremIndex.md#evt-049)。只知道坐标相对阶还不够，见[反例 145](Assumptions.md#coordinate-145)。
 2. **只在零点进入搜索域。** 若三组界在闭段成立且速差在半开段严格达标，则在半开段的每一个零点，刚才的严格比较给出 $\dot h(t)+\alpha_1(0)>L_j(u)\ge0$。由零点引理得闭段安全，随后才在全部时刻用非严格比较推出真实 CBF 不等式 [EVT-050](TheoremIndex.md#evt-050)。段末的速差允许取等号。
-3. **接入真实触发机制。** 对精确分项极值，验明安全输出在两侧均为一阶、真实速度沿段连续、三组量在新指令下严格起步。以任一分量首次触界为终点，已有的触发定理自动提供第 2 步的界。[EVT-051](TheoremIndex.md#evt-051) 返回
+3. **按当前指令确定触界时刻。** 给出[精确分项极值](../ILeanSafeAutonomyCBF/EventDriven/Envelope.lean#L59)、真实和模型输出的一阶证书及沿段连续的真实速度。按起点刚选定的指令核对[严格起步](../ILeanSafeAutonomyCBF/EventDriven/Trigger.lean#L58)，即状态误差、速度误差和模型位移的每个分量均严格入盒。要求 $b_\ast>a$，在 $b_\ast$ [至少一个分量触界](../ILeanSafeAutonomyCBF/EventDriven/Trigger.lean#L50)，且 $(a,b_\ast)$ 内从未触界。这些条件提供第 2 步所需的界。[EVT-051](TheoremIndex.md#evt-051) 返回
 
 $$
 \forall t\in[a,b_*],\qquad b(x(t))\ge0,\qquad
@@ -597,6 +597,22 @@ $$
 4. **覆盖不触发的有限段。** 保持真实速度沿段连续、三组监测量严格起步等条件，若在 $(a,b_*]$ 没有触界，则可应用 [EVT-052](TheoremIndex.md#evt-052)，无需假设下一事件存在。[反例 147 的安全前缀](../Tests/RobustHold.lean#L48)按首次分量触界调用第 3 步，在[截短区间](../Tests/RobustHold.lean#L78)上改用联合界和无触发分支。两次调用均未把整段安全作为输入。
 
 在上述共同执行、驻域、初值和监测条件下，[核心结论](../ILeanSafeAutonomyCBF/EventDriven/Safety.lean#L39)使用真实输出的一阶性质、有效逐点下界和比较函数零点条件。它无需额外假设模型输出同阶、每个安全状态都有 HOCBF 见证或控制是最优解。**没有证明所有附加条件分别必要。** 结论针对给定共同解，未从坐标表推断共同解存在，未推出重置后下一指令可行、无事件聚积或全时前向不变性。
+
+<a id="hold-domains"></a>
+
+#### EVT-051 的三个域与切换端点
+
+[单段声明](../ILeanSafeAutonomyCBF/EventDriven/Safety.lean#L77)中的三个域分工如下。第一列对应 Lean 参数，第二列列出调用时要提供的事实。
+
+| 域 | 所需证据 |
+| --- | --- |
+| `D` | 真实输出在此域有一阶输入证书，且整段 $x(t)\in D$。 |
+| `C.X` | 整段模型状态 $y(t)\in C.X$。这是将模型状态放入搜索盒的条件之一。 |
+| `B` | 模型输出在此域有一阶相对阶证书，作为 [`MatchesOutput`](../ILeanSafeAutonomyCBF/Dynamics/ModelMatching.lean#L51) 的第二项。声明没有要求 $y(t)\in B$。 |
+
+调用 [EVT-051](TheoremIndex.md#evt-051) 时仍须提供完整的 `MatchesOutput`。证明向 [`Bound.on_hold`](../ILeanSafeAutonomyCBF/EventDriven/Safety.lean#L39) 传入第一项 `hdeg.1`。[`LowPiece`](../ILeanSafeAutonomyCBF/EventDriven/LowSequence.lean#L21) 也只保存真实侧一阶证书和两条轨迹各自的驻域条件。[下游回归](../integration/Downstream/IntegralDemo/RobustHold.lean#L108)选 $D=[0,1]$、`C.X = univ`、$B=\{0\}$。模型轨迹 $y(t)=t$ 对每个 $0<t\le1$ 都在 $B$ 外，仍能直接调用 EVT-051 得到全闭段的两项结论。
+
+同一条指令在 $a$ 是刚选定的新指令，到 $b_\ast$ 则是切换前的旧指令。结论包含旧指令下的终点值。下一段须按其新指令重新计算速差并核对严格内点，见[反例 152](Assumptions.md#restart-conflict-152)。两段的速差不能靠状态同步直接等同。
 
 <a id="program721"></a>
 
@@ -610,6 +626,11 @@ L_{f_a}V(y)+L_{g_a}V(y)v+\epsilon V(y)\le\delta .
 $$
 
 [EVT-053](TheoremIndex.md#evt-053) 给出逐点等价。自由松弛只作用于 CLF，故事件问题可行当且仅当存在同时满足输入盒及鲁棒行的输入 [EVT-054](TheoremIndex.md#evt-054)。引入两端约束后，原可行决策与最优决策各自恰为提升问题相应集合的投影 [EVT-055](TheoremIndex.md#evt-055)、[EVT-056](TheoremIndex.md#evt-056)。前提是辅助量没有额外代价或限制，且物理命令、模型状态和目标保持一致。
+
+**代数行与导数行。** [EVT-053 的证明](../ILeanSafeAutonomyCBF/EventDriven/Program.lean#L76)只用 `Q.inputs_eq` 替换输入集并重排合取，无需求导。给出正时长、同一常指令的共同解且 `y 0 = Q.y`，若 $V$ 在模型起点 Fréchet 可微，则 [EVT-259](TheoremIndex.md#evt-259) 可将第三项解释为模型复合函数的初始右导数加 $\epsilon V(y(0))$。闭段导数判据还要核对两侧初值和沿途每个模型状态处的可微性，见 [EVT-260](TheoremIndex.md#evt-260) 与 [P2-02 的两条路线](#model-clf)。
+
+- [可微正例](../Tests/ModelCLF.lean#L96)在最大范数下逐点证明光滑性。[反例 158](Assumptions.md#max-norm-158)中，代数门槛为 1，实际初始右导数为 2，计入衰减项后的门槛为 3。
+- 即使 $V$ 光滑，事件点可行也不能代替整段可行。[下游回归](../integration/Downstream/IntegralDemo/ModelCLF.lean#L144)固定同一条路径和常松弛 $d$，证明三项事件条件均成立且整段条件失败，当且仅当 $1\le d<5$。这里的 1 与 5 属于该标量算例。
 
 [积分接口](../ILeanSafeAutonomyCBF/EventDriven/Program.lean#L49)记录
 
@@ -960,9 +981,36 @@ $$
 
 - [EVT-129](TheoremIndex.md#evt-129) 从首段低层初值和换段衔接归纳到任意指定段，包括该段的末行非负。[EVT-130](TheoremIndex.md#evt-130) 得到非空有限闭前缀的真实输出安全。
 - [EVT-132](TheoremIndex.md#evt-132) 对任意已覆盖的时间集证明物理输出非负。若半轴被覆盖，[EVT-131](TheoremIndex.md#evt-131) 对活动段进一步证明每个 $0\le i\le m$ 的物理层都非负。切换时旧段有自己的闭段结论，活动段的残差使用新指令，无需在切换点求双侧导数。
-- 若从起点即永久保持，用 [EVT-128](TheoremIndex.md#evt-128)。若有限次事件后永久保持，用 [EVT-133](TheoremIndex.md#evt-133) 在最后事件另证从旧段到半轴末段的低层衔接，再得到整个半轴输出安全。
+- 若从起点即永久保持，用 [EVT-128](TheoremIndex.md#evt-128)。若有限次事件后永久保持，用 [EVT-133](TheoremIndex.md#evt-133) 在最后事件另证从旧段到半轴末段的低层衔接，再得到整个半轴输出安全。见[一次制动与末次低层衔接](#brake-tail)。
 
 **结论的量词。** 这些结果对每条满足证书的给定执行成立。未从单次 QP 可行推出后继指令一定存在，未证明任意重置律都满足裕量、全时解存在或无条件排除 Zeno。反例 149 也没有验证原书指定的累积补偿和最优选择。多智能体推广另见[第 7.2.3 节](#multi-agent)。
+
+<a id="brake-tail"></a>
+
+### P3-02 · 一次制动后永久静止
+
+[EVT-133](TheoremIndex.md#evt-133) 的参数 $N$ 是最后一个有限窗口的下标。取 $N=0$ 时，前缀只有 $[0,1]$，恰有一次事件。前缀内部的 `join` 没有相邻窗口要比较，最后的 `link` 仍须把旧段接到 $[1,\infty)$。若从起点就永久保持，改用 [EVT-128](TheoremIndex.md#evt-128)。
+
+**同一条物理轨迹。** 取二阶双积分器 $\dot p=v,\ \dot v=u$，输出 $g=p$，两级增益都取恒等映射。真实状态与模型状态相同。对[分段轨迹](../integration/Downstream/IntegralDemo/BrakePath.lean#L27)分别在两个闭域证明联合解，端点按各自域内的单侧导数计算。
+
+| 时间域 | 保持输入 | 状态 $(p,v)$ | 监测结果 |
+| --- | --- | --- | --- |
+| $[0,1]$ | $-1$ | $(4+t-t^2/2,1-t)$ | $[0,1)$ 严格在界内。到 $1$ 时位置位移为 $1/2$，速度变化的绝对值首次达到 $1$。 |
+| $[1,\infty)$ | $0$ | $(9/2,0)$ | 在 $1$ 重新定中心，此后位移和误差均为零，所有 $t>1$ 都无后继触界。 |
+
+**两段的鲁棒约束。** 两个模型坐标的位移半径都为 $1$，状态误差及其一、二阶导数各分量的半径都为 $1/8$。以 $z=(z_p,z_v)$ 为中心，无输入部分为 $p_m+2v_m+e_p+2e'_p+e''_p$，故下界为
+
+$$
+z_p+2z_v-\left(1+2+\frac{1+2+1}{8}\right)=z_p+2z_v-\frac{7}{2}.
+$$
+
+当 $z_p\ge 9/8$ 且 $z_p+z_v\ge 9/4$ 时，把两个模型坐标各减 $1$，三个误差槽的位置分量各取 $-1/8$，仍满足搜索域的低层约束。[这个取值点](../integration/Downstream/IntegralDemo/BrakeBounds.lean#L63)证明下界可达，实际执行误差始终为零。两个中心都满足条件，最小值分别是 $5/2$ 和 $1$。输入系数为 $1$，加上各段输入后得到[鲁棒行](../integration/Downstream/IntegralDemo/BrakeTail.lean#L62) $3/2$ 与 $1$。
+
+**末次重启传什么。** 物理层依次为 $\psi_0=p$、$\psi_1=p+v$、$\psi_2=p+2v+u$。初值的两层为 $4,5$。在 $t=1$，[两侧的低层](../integration/Downstream/IntegralDemo/BrakePath.lean#L101)均为 $(9/2,9/2)$，满足 [`LayerLink`](../ILeanSafeAutonomyCBF/EventDriven/Restart.lean#L24) 对每个 $i<2$ 要求的左值不大于右值。最高层从 $7/2$ 变为 $9/2$，允许跳变。这两个数是切换时的物理值，前述鲁棒行是在各自搜索域上计算的下界。
+
+**全时结论。** [首次触界](../integration/Downstream/IntegralDemo/BrakeTail.lean#L99)、[末段无后继触界](../integration/Downstream/IntegralDemo/BrakeTail.lean#L103)和[低层衔接](../integration/Downstream/IntegralDemo/BrakePath.lean#L113)一并交给 [`theorem72_tail`](../ILeanSafeAutonomyCBF/EventDriven/HighSequence.lean#L85)。[独立下游直接调用](../integration/Downstream/IntegralDemo/BrakeTail.lean#L111)得到 $\forall t\ge0,\ p(t)\ge0$。时钟只提供 $0,1$ 两个端点，后续安全来自永久末段证书。这里验证给定的执行，未断言优化器一定选择这组指令。
+
+**低层跳变反例。** 复用[标量切换](../Tests/EventRestart.lean#L176) $z(t)=1+\min(t,-2t)$，旧段 $[-1,0]$ 和新半轴 $[0,\infty)$ 的指令分别为 $1,-2$。旧段两层始终非负。输出连续且 $z(0)=1$，但 $\psi_1=z'+z$ 从 $2$ 降到 $-1$，因此末次 `LayerLink` 失败，随后 $z(1)=-1$。[负向回归](../Tests/EventTailLink.lean#L39)说明仅凭输出连续和前缀安全不能推出这一衔接。它用一阶系统单独检验低层条件，未满足 EVT-133 的全部二阶假设，不构成对定理的反驳。参见[调用与复验](LibraryUsage.md#brake-tail)。
 
 <a id="verify-multi"></a>
 

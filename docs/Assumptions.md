@@ -1227,7 +1227,7 @@ $$
 
 ### 反例 57　每个正初值都能选增益，所有正初值却没有共同增益
 
-固定任意时刻 $t$，仍取 $\dot x=-1$、$b(t,x)=x$，只考察 $m=2$ 时的两层初值。对 $\alpha_1(r)=kr$ 有 [$\psi_1(t,x)=kx-1$](../Tests/Counterexamples/InitialGains.lean#L33)。[反例 57 的 Lean 声明](../Tests/Counterexamples/InitialGains.lean#L93)同时证明下列两个命题，见[第 3 章反例登记](Chapter3Coverage.md#ce-57)。
+固定任意时刻 $t$，仍取 $\dot x=-1$、$b(t,x)=x$，只考察 $m=2$ 时的两层初值。对 $\alpha_1(r)=kr$ 有 [$\psi_1(t,x)=kx-1$](../Tests/Counterexamples/InitialGains.lean#L33)。[反例 57 主声明](../Tests/Counterexamples/InitialGains.lean#L93)同时证明下列两个命题，见[第 3 章反例登记](Chapter3Coverage.md#ce-57)。
 
 $$
 \bigl(\forall x>0,\ \exists k>0,\ kx-1>0\bigr)
