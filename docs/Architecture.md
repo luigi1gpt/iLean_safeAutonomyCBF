@@ -2,7 +2,7 @@
 
 [查看当前进度](../README.md#形式化路线) · [按原书逐项验收](BookMap.md) · [数学假设与反例](Assumptions.md)　本文的七个阶段按数学依赖划分。路线表按原书编号列出研究任务，每项注明所属的架构阶段。
 
-**[第 7 章 P2-04](Chapter7Coverage.md#drift-history) · [四项联合验收](Chapter7Remediation.md#p2-first)**　主库共 [248 个专题模块](#modules)、387 条项目内直接依赖、[1467 条公开定理与引理](TheoremIndex.md)，其中第 7 章占 311 条。`EventDriven.DriftHistory` 新增 [13 条结论](TheoremIndex.md#drift-history)。反例已登记至 [160](Assumptions.md#drift-160)。保留 [P2-03 的最优性迁移](Chapter7Remediation.md#p2-03)、[P2-02 的模型导数判据](Chapter7Remediation.md#p2-02)、[P2-01 的受限输入判据](Chapter7Remediation.md#p2-01)与[四项 P1](Chapter7Remediation.md#p1-joint)。
+**[第 7 章 P2-09](Chapter7Coverage.md#shared-ego) · [联合验收](Chapter7Remediation.md#p2-second)**　主库共 [260 个专题模块](#modules)、407 条项目内直接依赖、[1539 条公开定理与引理](TheoremIndex.md)，其中第 7 章占 383 条。[高阶证书与共同自车](TheoremIndex.md#shared-ego)新增 18 条结论。[符号事件重启](TheoremIndex.md#sign-restart)新增 14 条结论。[规范递推与严格改善](TheoremIndex.md#highest-tower)新增 13 条结论。[采样监测与提前触发](TheoremIndex.md#sample-guard)新增 18 条结论。`EventDriven.RateDwell` 新增 [9 条结论](TheoremIndex.md#rate-dwell)。反例已登记至 [165](Assumptions.md#projection-165)。保留 [P2-04 的漂移更新判据](Chapter7Remediation.md#p2-04)、[P2-03 的最优性迁移](Chapter7Remediation.md#p2-03)、[P2-02 的模型导数判据](Chapter7Remediation.md#p2-02)、[P2-01 的受限输入判据](Chapter7Remediation.md#p2-01)与[四项 P1](Chapter7Remediation.md#p1-joint)。
 
 **[v0.6.0 正式版](Release.md#v0-6-0) · [第 6 章](Chapter6Coverage.md)**　发布时主库共 [198 个专题模块](Release.md#v0-6-0)、305 条项目内直接依赖、[1156 条公开定理与引理](TheoremIndex.md)。[反例清单](Assumptions.md#pacbf-118)共 144 项。另列 16 个规划模块。第 6 章以 `v0.5.0` 为稳定基线，已覆盖[带权比较、选权、PACBF、逐步可行性与 ACC 鲁棒安全](#pacbf)，并新增 [RACBF 双链安全、输入消元、跟踪、优化与鲁棒保持](#racbf)、[两种自适应方法的比较](#compare632)和[二阶 RACBF-ACC](#acc633)。
 
@@ -1482,6 +1482,9 @@ iLean_safeAutonomyCBF/
 | [HighRow](../ILeanSafeAutonomyCBF/EventDriven/HighRow.lean) | 由末个受约束层的完整微分展开末行。使用冻结系数时需分别核对最高阶误差系数与输入列。`HighExact` 可导出 `HighBound`，后者允许使用未取到的有效界。四个标量项的分项下界与合并下界相等，当且仅当有共同最小点，前提是各最小值均取到。 |
 | [HighBoundary](../ILeanSafeAutonomyCBF/EventDriven/HighBoundary.lean) | 用右侧局部保持与 `HOCBF.Chain` 的标量比较把末个受约束层的严格进入传至所有低层。[中间初值测试](../Tests/HighBoundary.lean)展示三阶递推中仅有首尾两层初值和正末行仍会越界。 |
 | [HighSafety](../ILeanSafeAutonomyCBF/EventDriven/HighSafety.lean) | `theorem72_on_hold` 处理首次分量触界段，`theorem72_no_hit` 处理无触界的有限截短段。二者复用 `HighBound.on_hold`，同时得到物理安全、各层非负和实际末行非负。 |
+| [DegreeBracket](../ILeanSafeAutonomyCBF/Dynamics/DegreeBracket.lean) | 动力系统层的通用引理。仅依赖相对阶与 Mathlib 的向量场 Lie 括号。消去低阶输入项需局部恒等式。 |
+| [HighestTower](../ILeanSafeAutonomyCBF/EventDriven/HighestTower.lean) | 在 `HighData.tower` 上分别平移每阶误差，证明最高阶误差系数与重建输出微分相等。 |
+| [TowerSafety](../ILeanSafeAutonomyCBF/EventDriven/TowerSafety.lean) | 组合前两项，用真实输出微分核对 `HighBound.on_hold` 的严格改善条件。保留沿解低层一致性，见[定理 7.2 条件版](Chapter7Coverage.md#highest-tower)。 |
 | [HighProgram](../ILeanSafeAutonomyCBF/EventDriven/HighProgram.lean) | 将余项下界计入式 (7.29) 一次，复用一阶的事件决策和自由 CLF 松弛。式 (7.30) 的冻结问题可行当且仅当存在满足输入盒与鲁棒行的同一输入。若指令的盒坐标可还原决策变量，可行也等价于最优解存在。 |
 | [HighUniform](../ILeanSafeAutonomyCBF/EventDriven/HighUniform.lean) | 给定固定的层函数，`UniformOn` 对独立监测盒和候选指令集量化。由严格起步和首次触界得出真实数据的盒内一致性，再由 `HighExact.safe_of_feasible` 直接调用原单段定理。 |
 | [HighFamily](../ILeanSafeAutonomyCBF/EventDriven/HighFamily.lean) | `forInput` 保持模型和监测条件不变，按所选指令指定递推。`CommonBound` 在输入域与监测盒的乘积上统一取界，限制到相应的安全域后复用 `HighBound.on_hold`。参见[保守性边界](../Tests/HighOuterBox.lean)与[下游示例](LibraryUsage.md#high-uniform)。 |
@@ -1508,6 +1511,9 @@ iLean_safeAutonomyCBF/
 | --- | --- |
 | [Coverage](../ILeanSafeAutonomyCBF/EventDriven/Coverage.lean) | 分开陈述段内保持、端点传递、物理结论三项条件。有限前缀只使用截至目标段的证据。给定覆盖时，只归纳到包含目标时刻的那一段。 |
 | [Dwell](../ILeanSafeAutonomyCBF/EventDriven/Dwell.lean) | 由首次触界得到时长下界。比较实际时长与下界的部分和，复用 `SampledData.Schedule` 的半轴覆盖判据。 |
+| [RateDwell](../ILeanSafeAutonomyCBF/EventDriven/RateDwell.lean) | 将 `Hold` 中的共同解、沿解速度范数及分量空间常数转换成 `Dwell` 中的驻留证书。允许各面有独立变化界，按初始剩余裕量验证[共同时间预算](Chapter7Coverage.md#rate-dwell)。 |
+| [SampleGuard](../ILeanSafeAutonomyCBF/EventDriven/SampleGuard.lean) | 在 `Safety` 之上分开处理闭判据与严格判据。由三组逐坐标证书推出[一阶采样间安全](TheoremIndex.md#evt-309)。 |
+| [SampleWindow](../ILeanSafeAutonomyCBF/EventDriven/SampleWindow.lean) | 将 `SampledData.Schedule` 有限前缀和 `RateDwell` 所用的 `FaceDwell` 分别接入采样证书，核对[响应终点与重启](Chapter7Coverage.md#sample-guard)。 |
 | [LowSequence](../ILeanSafeAutonomyCBF/EventDriven/LowSequence.lean) | 在一阶输出不变时，将前段终点的非负性传给下一段。给出有限前缀、无限事件序列和有限次事件后永久保持的结论。 |
 | [Restart](../ILeanSafeAutonomyCBF/EventDriven/Restart.lean) | 分别检验物理低层初值和新段监测条件。模型状态同步只消去状态误差，其他各阶需单独核实。 |
 | [HighPiece](../ILeanSafeAutonomyCBF/EventDriven/HighPiece.lean) | 记录当前段的输入、误差导数与递推证据，区分事件前后的高阶量。 |
@@ -1532,8 +1538,8 @@ iLean_safeAutonomyCBF/
 第 7.2.3 节有两个直接导入入口。[JointControl](../ILeanSafeAutonomyCBF/EventDriven/JointControl.lean)处理同时满足全部硬约束的输入，[Network](../ILeanSafeAutonomyCBF/EventDriven/Network.lean)处理给定执行的共同更新和物理安全。将两者分开，便于使用其他求解器或直接提供经检验的输入。
 
 1. **构造决策问题。** [PairDomain](../ILeanSafeAutonomyCBF/EventDriven/PairDomain.lean)将式 (7.32) 重排为一阶 `Cell` 的搜索点，并保留联合域中自车样本必须相同的约束。`JointControl` 复用 `Constraints.JointFeasibility` 和 `RobustRow`。求解时每对可以有不同辅助变量，所有对共用物理指令。
-2. **选择事件时刻。** [SignEvent](../ILeanSafeAutonomyCBF/EventDriven/SignEvent.lean)分清三种符号事件。[Race](../ILeanSafeAutonomyCBF/EventDriven/Race.lean)只依赖事件谓词与时钟，区分每个局部事件是首次发生还是尚未发生。[Seven](../ILeanSafeAutonomyCBF/EventDriven/Seven.lean)把三类自车监测、三类邻居监测和输入列事件合并，核验驻留时间下界能否覆盖所有触发原因。
-3. **证明实际安全。** [MultiSafety](../ILeanSafeAutonomyCBF/EventDriven/MultiSafety.lean)将每对的 `LowPiece` 或 `HighPiece` 限制到共同段上，复用首次触界与提前结束的证明分支。`Network` 显式要求每对包含同一自车轨迹，验证物理监测分解并组合全时覆盖与共同安全。
+2. **选择事件时刻。** [SignEvent](../ILeanSafeAutonomyCBF/EventDriven/SignEvent.lean)分清三种符号事件。[Race](../ILeanSafeAutonomyCBF/EventDriven/Race.lean)只依赖事件谓词与时钟，区分每个局部事件是首次发生还是尚未发生。[Seven](../ILeanSafeAutonomyCBF/EventDriven/Seven.lean)把三类自车监测、三类邻居监测和输入列事件合并，核验驻留时间下界能否覆盖所有触发原因。[SignBand](../ILeanSafeAutonomyCBF/EventDriven/SignBand.lean)在每段起点选择原列或剩余带宽作为监测信号。[SignSafety](../ILeanSafeAutonomyCBF/EventDriven/SignSafety.lean)允许逐段选择监测列或使用迟滞规则。替换信号只影响事件时刻，`LowPiece` 的控制维数和全域双端证书保持完整。
+3. **证明实际安全。** [MultiSafety](../ILeanSafeAutonomyCBF/EventDriven/MultiSafety.lean)将每对的 `LowPiece` 或 `HighPiece` 限制到共同段上，复用首次触界与提前结束的证明分支。`Network` 显式要求每对包含同一自车轨迹，验证物理监测分解并组合全时覆盖与共同安全。[Compatibility](../ILeanSafeAutonomyCBF/EventDriven/Compatibility.lean)处理位置、速度与给定向量场的重构判据。[HighNetwork](../ILeanSafeAutonomyCBF/EventDriven/HighNetwork.lean)在 `multi_high` 上加入共同投影和时间覆盖，保留不同阶次。[PairColumn](../ILeanSafeAutonomyCBF/EventDriven/PairColumn.lean)分解自车与邻车方向。[HighPair](../ILeanSafeAutonomyCBF/EventDriven/HighPair.lean)使用直接成对状态、共用自车监测与完整输入列。
 
 [双邻居算例](LibraryUsage.md#multi-agent)分别验证不同步触界和同时触界，两者均在全局事件发生时统一更新。异步保持的旧指令、旧中心及局部重置规则不属于这一接口。原书只提出推广思路，索引将[相应安全结果](Chapter7Coverage.md#safety723)登记为项目推广定理。
 
@@ -1547,7 +1553,7 @@ iLean_safeAutonomyCBF/
 
 ### 导入规则
 
-- [总入口](../ILeanSafeAutonomyCBF.lean)通过 `public import` 直接导入 130 个专题模块，传递覆盖全部 248 个专题模块。使用 `import ILeanSafeAutonomyCBF` 即可访问全部公开声明。直接导入的模块为`Adaptive.ComparisonTrajectory`、`Adaptive.ConstantChain`、`Adaptive.Existence`、`Adaptive.Hybrid`、`Adaptive.Recovery`、`Adaptive.Relaxation`、`Adaptive.RelaxationHold`、`Adaptive.RelaxationInput`、`Adaptive.RelaxationNoise`、`Adaptive.RelaxationProjection`、`Adaptive.RelaxationStep`、`Adaptive.RelaxationThreshold`、`Adaptive.RelaxationTracking`、`Adaptive.Strict`、`Adaptive.TimedForce`、`Adaptive.TrackingConvergence`、`CBF.ForwardInvariance`、`CBF.Restricted`、`CBF.Violation`、`CLF.ExponentialStability`、`Constraints.JointFeasibility`、`Constraints.OpposedRows`、`Constraints.ScalarBounds`、`Constraints.SymmetricBox`、`Dynamics.BoundaryTransfer`、`Dynamics.GlobalExistence`、`Dynamics.LocalGrowth`、`Dynamics.ModelMatching`、`Dynamics.RelativeDegree`、`EventDriven.DriftHistory`、`EventDriven.Dwell`、`EventDriven.Execution`、`EventDriven.Extrema`、`EventDriven.FullSafety`、`EventDriven.GapContinuation`、`EventDriven.GapHold`、`EventDriven.GapMargin`、`EventDriven.GapReset`、`EventDriven.HighExtrema`、`EventDriven.HighFamily`、`EventDriven.HighProgram`、`EventDriven.HighSafety`、`EventDriven.HighSequence`、`EventDriven.HighUniform`、`EventDriven.JointControl`、`EventDriven.LowSequence`、`EventDriven.ModelCLF`、`EventDriven.Network`、`EventDriven.ObjectiveTransfer`、`EventDriven.Program`、`EventDriven.RestartProgram`、`EventDriven.Safety`、`EventDriven.SecondOrder`、`Feasibility.CandidateDomain`、`Feasibility.Comparison`、`Feasibility.FiniteHorizon`、`Feasibility.LowerBound`、`Feasibility.Positive`、`Feasibility.RowBridge`、`Feasibility.SecondOrder`、`HOCBF.AlongSolution`、`HOCBF.AuxiliaryBoundedness`、`HOCBF.DirectChannels`、`HOCBF.DirectCoefficient`、`HOCBF.ForwardInvariance`、`HOCBF.HOBF`、`HOCBF.InitialGains`、`HOCBF.IntegralSafety`、`HOCBF.Interval`、`HOCBF.OutputSafety`、`HOCBF.Strict`、`Invariance.Intersection`、`Invariance.Nagumo`、`Invariance.SafeExistence`、`Learning.AugmentedHold`、`Learning.AugmentedMargin`、`Learning.ClosedRegion`、`Learning.ContinuousLabels`、`Learning.FeedbackGuarantee`、`Learning.Generalization`、`Learning.GlobalRestarts`、`Learning.PowerChain`、`Learning.PowerSmooth`、`Learning.Replay`、`Learning.ReplayDiagnosis`、`Learning.RegularDepth`、`Learning.RowDerivative`、`Learning.ScoreDerivative`、`Learning.ScoreEvidence`、`Learning.SearchPriority`、`Learning.StoppingRate`、`Learning.TransverseEvent`、`Learning.TranslatedReplay`、`OptimalControl.CostShift`、`OptimalControl.Feasibility`、`OptimalControl.PiecewiseClassical`、`OptimalControl.PiecewiseCost`、`OptimalControl.SquaredEffort`、`Optimization.RelaxedInterval`、`Optimization.ScalarInterval`、`SampledData.BrakingLoss`、`SampledData.StoppingMargin`、`SampledData.TrackingError`、`Synthesis.AdaptiveAttainment`、`Synthesis.AdaptiveBoundary`、`Synthesis.AdaptiveComparison`、`Synthesis.AdaptiveConsistency`、`Synthesis.AdaptiveDimension`、`Synthesis.AdaptiveExecution`、`Synthesis.AdaptiveFeasibility`、`Synthesis.AdaptiveHoldMargin`、`Synthesis.AdaptiveProcess`、`Synthesis.AdaptiveRetarget`、`Synthesis.AdaptiveSimulation`、`Synthesis.AdaptiveTracking`、`Synthesis.CBFQP`、`Synthesis.DirectResidual`、`Synthesis.FeasibilityQP`、`Synthesis.FeedbackTracking`、`Synthesis.HeldCBF`、`Synthesis.HeldEndpoint`、`Synthesis.HeldFeasibility`、`Synthesis.HeldProjection`、`Synthesis.HeldSafety`、`Synthesis.HighOrderFeasibility`、`Synthesis.HOCBFMargin`、`Synthesis.HOCBFQP`、`Synthesis.HOCBFQPGeometry`、`Synthesis.RelaxationFeasibility` 和 `Synthesis.RelaxationFeedback`。
+- [总入口](../ILeanSafeAutonomyCBF.lean)通过 `public import` 直接导入 141 个专题模块，传递覆盖全部 260 个专题模块。使用 `import ILeanSafeAutonomyCBF` 即可访问全部公开声明。直接导入的模块为`Adaptive.ComparisonTrajectory`、`Adaptive.ConstantChain`、`Adaptive.Existence`、`Adaptive.Hybrid`、`Adaptive.Recovery`、`Adaptive.Relaxation`、`Adaptive.RelaxationHold`、`Adaptive.RelaxationInput`、`Adaptive.RelaxationNoise`、`Adaptive.RelaxationProjection`、`Adaptive.RelaxationStep`、`Adaptive.RelaxationThreshold`、`Adaptive.RelaxationTracking`、`Adaptive.Strict`、`Adaptive.TimedForce`、`Adaptive.TrackingConvergence`、`CBF.ForwardInvariance`、`CBF.Restricted`、`CBF.Violation`、`CLF.ExponentialStability`、`Constraints.JointFeasibility`、`Constraints.OpposedRows`、`Constraints.ScalarBounds`、`Constraints.SymmetricBox`、`Dynamics.BoundaryTransfer`、`Dynamics.GlobalExistence`、`Dynamics.LocalGrowth`、`Dynamics.ModelMatching`、`Dynamics.RelativeDegree`、`EventDriven.Compatibility`、`EventDriven.DriftHistory`、`EventDriven.Dwell`、`EventDriven.Execution`、`EventDriven.Extrema`、`EventDriven.FullSafety`、`EventDriven.GapContinuation`、`EventDriven.GapHold`、`EventDriven.GapMargin`、`EventDriven.GapReset`、`EventDriven.HighExtrema`、`EventDriven.HighFamily`、`EventDriven.HighNetwork`、`EventDriven.HighPair`、`EventDriven.HighProgram`、`EventDriven.HighSafety`、`EventDriven.HighSequence`、`EventDriven.HighUniform`、`EventDriven.HighestTower`、`EventDriven.JointControl`、`EventDriven.LowSequence`、`EventDriven.ModelCLF`、`EventDriven.Network`、`EventDriven.ObjectiveTransfer`、`EventDriven.PairColumn`、`EventDriven.Program`、`EventDriven.RateDwell`、`EventDriven.RestartProgram`、`EventDriven.Safety`、`EventDriven.SampleGuard`、`EventDriven.SampleWindow`、`EventDriven.SecondOrder`、`EventDriven.SignBand`、`EventDriven.SignSafety`、`EventDriven.TowerSafety`、`Feasibility.CandidateDomain`、`Feasibility.Comparison`、`Feasibility.FiniteHorizon`、`Feasibility.LowerBound`、`Feasibility.Positive`、`Feasibility.RowBridge`、`Feasibility.SecondOrder`、`HOCBF.AlongSolution`、`HOCBF.AuxiliaryBoundedness`、`HOCBF.DirectChannels`、`HOCBF.DirectCoefficient`、`HOCBF.ForwardInvariance`、`HOCBF.HOBF`、`HOCBF.InitialGains`、`HOCBF.IntegralSafety`、`HOCBF.Interval`、`HOCBF.OutputSafety`、`HOCBF.Strict`、`Invariance.Intersection`、`Invariance.Nagumo`、`Invariance.SafeExistence`、`Learning.AugmentedHold`、`Learning.AugmentedMargin`、`Learning.ClosedRegion`、`Learning.ContinuousLabels`、`Learning.FeedbackGuarantee`、`Learning.Generalization`、`Learning.GlobalRestarts`、`Learning.PowerChain`、`Learning.PowerSmooth`、`Learning.Replay`、`Learning.ReplayDiagnosis`、`Learning.RegularDepth`、`Learning.RowDerivative`、`Learning.ScoreDerivative`、`Learning.ScoreEvidence`、`Learning.SearchPriority`、`Learning.StoppingRate`、`Learning.TransverseEvent`、`Learning.TranslatedReplay`、`OptimalControl.CostShift`、`OptimalControl.Feasibility`、`OptimalControl.PiecewiseClassical`、`OptimalControl.PiecewiseCost`、`OptimalControl.SquaredEffort`、`Optimization.RelaxedInterval`、`Optimization.ScalarInterval`、`SampledData.BrakingLoss`、`SampledData.StoppingMargin`、`SampledData.TrackingError`、`Synthesis.AdaptiveAttainment`、`Synthesis.AdaptiveBoundary`、`Synthesis.AdaptiveComparison`、`Synthesis.AdaptiveConsistency`、`Synthesis.AdaptiveDimension`、`Synthesis.AdaptiveExecution`、`Synthesis.AdaptiveFeasibility`、`Synthesis.AdaptiveHoldMargin`、`Synthesis.AdaptiveProcess`、`Synthesis.AdaptiveRetarget`、`Synthesis.AdaptiveSimulation`、`Synthesis.AdaptiveTracking`、`Synthesis.CBFQP`、`Synthesis.DirectResidual`、`Synthesis.FeasibilityQP`、`Synthesis.FeedbackTracking`、`Synthesis.HeldCBF`、`Synthesis.HeldEndpoint`、`Synthesis.HeldFeasibility`、`Synthesis.HeldProjection`、`Synthesis.HeldSafety`、`Synthesis.HighOrderFeasibility`、`Synthesis.HOCBFMargin`、`Synthesis.HOCBFQP`、`Synthesis.HOCBFQPGeometry`、`Synthesis.RelaxationFeasibility` 和 `Synthesis.RelaxationFeedback`。
 - [第 5.2.6 节](#composite)可单独导入 `ILeanSafeAutonomyCBF.Learning.Horizon`。该模块公开导入 `Dynamics.ConstantInput` 和 `Learning.FeedbackReplay`，总入口依次经 `Learning.RegularDepth` 和 `Learning.ReplayChoice` 公开导入该模块，继续导出反馈回放。域外泛化仍由 `Learning.Generalization` 独立导出。
 - [第 4.1 节](#penalty)可按用途独立导入。`Feasibility.Zero` 汇合 `Extrema` 与 `Penalty`，`Feasibility.SecondOrder` 经它导出定理和推论。`Feasibility.Positive` 只依赖 `Feasibility.Penalty`，两条罚权分支都无需引入 QP。只需约束几何时使用 `Constraints.BoxSupport`，通过 `Synthesis.HOCBFMargin` 可将其用于 `Synthesis.HOCBFQP` 中的实际主行。
 - [第 4.2.1 节](#first-order)有两条几何分支。`Constraints.ConflictFree` 经 `Feasibility.Invariant` 接入实际 CBF 行。`Constraints.SymmetricBox` 直接从总入口导出。只需给定闭环解上的一阶结论时导入 `Feasibility.Invariant`，在它之上分别导入 `Feasibility.Candidate` 或 `Feasibility.Recursive`。需要连接第 2 章逐点问题或式 (4.17) 时再导入 `Synthesis.FeasibilityQP`。 [变号点的可行性保持](Chapter4Coverage.md#lower-bound)可单独导入 `Feasibility.LowerBound`，无需依赖 QP。 若要检查哪些采样点还需验证下一次求解，导入 `Feasibility.FiniteHorizon` 即可。它将 `SampledData.Schedule` 的时钟和 `Feasibility.Recursive` 的允许转移结合起来。
@@ -2077,7 +2083,7 @@ python -B scripts/test_evidence.py -v
 
 ## 附录　逐文件依赖清单
 
-下表按拓扑顺序列出 **260 个模块和 408 条直接依赖**，不计 Mathlib、总入口、脚本、案例和测试。路径省略库前缀和 `.lean`。每个依赖项均在使用方之前列出。“仅 Mathlib”表示没有项目内直接依赖。
+下表按拓扑顺序列出 **272 个模块和 428 条直接依赖**，不计 Mathlib、总入口、脚本、案例和测试。路径省略库前缀和 `.lean`。每个依赖项均在使用方之前列出。“仅 Mathlib”表示没有项目内直接依赖。
 
 | 范围 | 专题模块 | 项目内直接依赖 |
 |---|---:|---:|
@@ -2152,7 +2158,12 @@ python -B scripts/test_evidence.py -v
 | 第 7 章 P2-02 新增（模型 CLF 与沿解导数） | 1 | 2 |
 | 第 7 章 P2-03 新增（代价排序与最优性迁移） | 1 | 2 |
 | 第 7 章 P2-04 新增（历史补偿与严格重启） | 1 | 1 |
-| **当前已实现** | **248** | **387** |
+| 第 7 章 P2-05 新增（事件 2 时间变化界与驻留时间） | 1 | 2 |
+| 第 7 章 P2-06 新增（提前触发与采样间监测安全） | 2 | 4 |
+| 第 7 章 P2-07 新增（相对阶、规范层与严格改善） | 3 | 4 |
+| 第 7 章 P2-08 新增（符号事件触零重启） | 2 | 3 |
+| 第 7 章 P2-09 新增（高阶投影、输入列与共同安全） | 4 | 7 |
+| **当前已实现** | **260** | **407** |
 | 规划中（第 3 组的 `CBF/Reciprocal` 及第 6–7 组的剩余模块） | 12 | 21 |
 
 清单已检查模块重名、悬空引用、拓扑顺序、顶层目录环路与阶段倒置。另核对高阶不变性不依赖一阶定理 2.1 或 QP，第 8 章的 OCBF 不依赖第 4–7 章的专门定理。这些检查针对设计清单，未编译规划中的模块。
@@ -2231,6 +2242,7 @@ python -B scripts/test_evidence.py -v
 | `Optimization/ScalarInterval` | 已实现平方跟踪代价下标量参考值的区间投影和零松弛最优性判据 | `Optimization/QuadraticProgram` |
 | `Dynamics/TotalDerivative` | 已实现时间偏导、状态导数分解与沿解链式法则 | `Dynamics/LieDerivative`、`Dynamics/Trajectory` |
 | `Dynamics/RelativeDegree` | 已实现定义 3.1、首个非零输入项及沿解高阶导数 | `Dynamics/TotalDerivative` |
+| `Dynamics/DegreeBracket` | 已实现局部相对阶的迭代 Lie 括号恒等式和输出微分非零判据 | `Dynamics/RelativeDegree` |
 | `Dynamics/InputDegree` | 已实现一般输入律的参考链、沿解求导及仿射等价 | `Dynamics/RelativeDegree` |
 | `Dynamics/ModelMatching` | 已实现坐标表、指定安全输出同阶条件及共同输入 | `Dynamics/InputDegree` |
 | `Dynamics/BoundaryTransfer` | 已实现受限速度与输出速率的迁移、同指令比较及沿解导数 | `Dynamics/ModelMatching` |
@@ -2406,10 +2418,15 @@ python -B scripts/test_evidence.py -v
 | `EventDriven/HighExtrema` | 已实现高阶搜索域的非空性、紧性与极值存在条件 | `EventDriven/HighJet` |
 | `EventDriven/HighRow` | 已实现末行展开、分项与合并下界、鲁棒行严格比较 | `EventDriven/HighJet`、`EventDriven/StrictBoundary` |
 | `EventDriven/HighSafety` | 已实现定理 7.2 的单段修正版及无触界截短段安全 | `EventDriven/HighBoundary`、`EventDriven/HighChain`、`EventDriven/HighRow`、`EventDriven/HighTrigger` |
+| `EventDriven/HighestTower` | 已实现各阶误差增量、规范层偏微分和局部相等判据 | `EventDriven/HighSafety` |
+| `EventDriven/TowerSafety` | 已实现局部相对阶的非零判据与真实输出微分下的单段安全 | `Dynamics/DegreeBracket`、`EventDriven/HighestTower` |
 | `EventDriven/HighProgram` | 已实现高阶事件决策的可行性与最优解存在判据 | `EventDriven/HighJet`、`EventDriven/Program` |
 | `EventDriven/HighUniform` | 已实现独立监测盒、消项等价条件及从冻结可行对到高阶安全的证明 | `EventDriven/HighProgram`、`EventDriven/HighSafety` |
 | `EventDriven/HighFamily` | 已实现随指令选层的搜索域、共同界与相应的冻结决策和保持段安全 | `EventDriven/HighUniform` |
 | `EventDriven/Dwell` | 已实现逐分量裕量与增长界、驻留时间及覆盖条件 | `EventDriven/HighTrigger`、`SampledData/Schedule` |
+| `EventDriven/RateDwell` | 已实现事件 2 的空间与时间界、非零初始速差和各触发面共同驻留预算 | `EventDriven/Dwell`、`EventDriven/Hold` |
+| `EventDriven/SampleGuard` | 已实现标量提前阈值、三类监测量与一阶单段安全接口 | `EventDriven/Safety` |
+| `EventDriven/SampleWindow` | 已实现区间不确定性判据、有限检查序列、短段与切换读数条件 | `EventDriven/SampleGuard`、`EventDriven/RateDwell`、`SampledData/IntervalSafety` |
 | `EventDriven/Coverage` | 已实现有限前缀、目标时域与永久保持的拼接原则 | `EventDriven/Trigger`、`SampledData/IntervalSafety` |
 | `EventDriven/LowSequence` | 已实现一阶多段安全与无后继分支 | `EventDriven/Coverage`、`EventDriven/Safety` |
 | `EventDriven/Restart` | 已实现高阶重置后的初值条件 | `EventDriven/HighSafety`、`EventDriven/Reset` |
@@ -2424,6 +2441,12 @@ python -B scripts/test_evidence.py -v
 | `EventDriven/Seven` | 已实现七类事件、有限族首次时刻与一阶和高阶驻留判据 | `EventDriven/Race`、`EventDriven/SignEvent` |
 | `EventDriven/MultiSafety` | 已实现一阶与高阶共同保持段及多段安全的条件版 | `EventDriven/Race`、`EventDriven/LowSequence`、`EventDriven/HighSequence` |
 | `EventDriven/Network` | 已实现自车偏导列的识别及同一自车七类事件的全时安全 | `EventDriven/MultiSafety`、`EventDriven/Seven` |
+| `EventDriven/SignBand` | 已实现带内外监测、首次触边、重启、输入项下界及驻留裕量 | `EventDriven/Seven` |
+| `EventDriven/SignSafety` | 已实现逐段选择列、空族、永久静默及两种监测方案的一阶安全与时间覆盖 | `EventDriven/Network`、`EventDriven/SignBand` |
+| `EventDriven/Compatibility` | 已实现共同自车重构、分量一致和给定向量场的相容性判据 | `Dynamics/Trajectory` |
+| `EventDriven/PairColumn` | 已实现投影后完整列与自车列之差、消去判据和相对坐标公式 | `EventDriven/HighJet` |
+| `EventDriven/HighNetwork` | 已实现逐对高阶监测、共同投影安全和相对坐标的动力学相容判据 | `EventDriven/Compatibility`、`EventDriven/MultiSafety`、`EventDriven/Seven` |
+| `EventDriven/HighPair` | 已实现共用自车监测、直接成对状态和完整控制列的高阶七类事件安全 | `EventDriven/HighNetwork`、`EventDriven/PairColumn` |
 | `EventDriven/GapRow` | 已实现两阶车距导数、时变偏移修正和闭段比较 | `Foundations/Comparison` |
 | `EventDriven/GapReset` | 已实现两通道补偿、历史残差与换力判据 | `EventDriven/Reset` |
 | `EventDriven/GapProgram` | 已实现全盒最坏速度、精确力界和唯一最优性 | `EventDriven/GapRow`、`Optimization/RelaxedInterval` |

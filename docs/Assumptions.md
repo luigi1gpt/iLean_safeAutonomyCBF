@@ -1,6 +1,6 @@
 # 数学假设与反例清单
 
-[反例 160 · 历史补偿破坏严格重启](#drift-160) · [漂移修正条件](Chapter7Coverage.md#drift-history) · [反例 159 · 冻结最优指令使原始代价更高](#objective-159) · [目标排序与最优性迁移](Chapter7Coverage.md#objective-transfer) · [反例 158 · 最大范数下模型 CLF 松弛不足](#max-norm-158) · [模型 CLF 修正](Chapter7Coverage.md#model-clf) · [反例 157 · 受限输入下同阶但真实边界不可行](#restricted-cubic-157) · [边界可行性迁移](Chapter7Coverage.md#boundary-transfer) · [反例 156 · ACC 最优换力越界](#force-jump-156) · [闭裕量修正](Chapter7Coverage.md#gap-margin) · [反例 154 · 有界状态下的 Zeno](#optimal-zeno-154) · [反例 155 · 固定模型的有限逃逸](#fixed-escape-155) · [全时执行判据](Chapter7Coverage.md#full-execution) · [反例 153 · 指令改变搜索域](#moving-search-153) · [高阶递推一致性](Chapter7Coverage.md#high-uniform) · [反例 152 · 换指令后速差越界](#restart-conflict-152) · [严格重启判据](Chapter7Coverage.md#restart-program) · [反例 151 · 20 Hz 漏检](#acc-sampling-151) · [未知车辆 ACC](Chapter7Coverage.md#acc73) · [反例 150 · 变号无首次时刻](#sign-150) · [多智能体七类事件](Chapter7Coverage.md#seven723) · [反例 149 · 严格起步仍会聚积](#event-zeno-149) · [多段条件](Chapter7Coverage.md#multi-hold) · [反例 148 · 混合评价点](#mixed-evaluation-148) · [定理 7.2 单段版](Chapter7Coverage.md#safety722) · [反例 147 · 鲁棒行仍会漏触发](#robust-trigger-147) · [定理 7.1 单段版](Chapter7Coverage.md#safety721) · [反例 146 · 触发等号](#vector-trigger-146) · [重置条件](Chapter7Coverage.md#reset721) · [假设 7.1 与式 (7.1)](Chapter7Coverage.md) · [反例 145 · 坐标匹配与输入抵消](#coordinate-145) · [模型匹配的补充条件](Chapter7Coverage.md#matching)
+[反例 165 · 共同自车投影](#projection-165) · [高阶投影](Chapter7Coverage.md#shared-ego) · [反例 164 · 触零后重启](#restart-164) · [两种修正](Chapter7Coverage.md#sign-restart) · [反例 163 · 一般层的严格改善](#flat-163) · [规范递推](Chapter7Coverage.md#highest-tower) · [反例 162 · 允许迟检](#late-162) · [提前触发](Chapter7Coverage.md#sample-guard) · [反例 161 · 事件 2 驻留下界](#rate-161) · [时间变化界](Chapter7Coverage.md#rate-dwell) · [反例 160 · 历史补偿破坏严格重启](#drift-160) · [漂移修正条件](Chapter7Coverage.md#drift-history) · [反例 159 · 冻结最优指令使原始代价更高](#objective-159) · [目标排序与最优性迁移](Chapter7Coverage.md#objective-transfer) · [反例 158 · 最大范数下模型 CLF 松弛不足](#max-norm-158) · [模型 CLF 修正](Chapter7Coverage.md#model-clf) · [反例 157 · 受限输入下同阶但真实边界不可行](#restricted-cubic-157) · [边界可行性迁移](Chapter7Coverage.md#boundary-transfer) · [反例 156 · ACC 最优换力越界](#force-jump-156) · [闭裕量修正](Chapter7Coverage.md#gap-margin) · [反例 154 · 有界状态下的 Zeno](#optimal-zeno-154) · [反例 155 · 固定模型的有限逃逸](#fixed-escape-155) · [全时执行判据](Chapter7Coverage.md#full-execution) · [反例 153 · 指令改变搜索域](#moving-search-153) · [高阶递推一致性](Chapter7Coverage.md#high-uniform) · [反例 152 · 换指令后速差越界](#restart-conflict-152) · [严格重启判据](Chapter7Coverage.md#restart-program) · [反例 151 · 20 Hz 漏检](#acc-sampling-151) · [未知车辆 ACC](Chapter7Coverage.md#acc73) · [反例 150 · 变号无首次时刻](#sign-150) · [多智能体七类事件](Chapter7Coverage.md#seven723) · [反例 149 · 严格起步仍会聚积](#event-zeno-149) · [多段条件](Chapter7Coverage.md#multi-hold) · [反例 148 · 混合评价点](#mixed-evaluation-148) · [定理 7.2 单段版](Chapter7Coverage.md#safety722) · [反例 147 · 鲁棒行仍会漏触发](#robust-trigger-147) · [定理 7.1 单段版](Chapter7Coverage.md#safety721) · [反例 146 · 触发等号](#vector-trigger-146) · [重置条件](Chapter7Coverage.md#reset721) · [假设 7.1 与式 (7.1)](Chapter7Coverage.md) · [反例 145 · 坐标匹配与输入抵消](#coordinate-145) · [模型匹配的补充条件](Chapter7Coverage.md#matching)
 
 [PACBF](Chapter6Coverage.md) · [118 辅助罚权高阶初值](#pacbf-118) · [零权与切换](Chapter6Coverage.md#weights) · [上确界与实际控制](Chapter6Coverage.md#selection) · [119 有限触零](#pacbf-119) · [120 全时比值无界](#pacbf-120) · [121 主链初值与恢复](#pacbf-121) · [122 激活与后继](#pacbf-122) · [123 目标敏感性](#pacbf-123) · [124 保持制动力越界](#pacbf-124) · [125 RACBF 辅助链初值](#racbf-125) · [126 逐点最优与时域可行](#racbf-126) · [127 罚权预算与投影次序](#adaptive-127) · [128 安全与联合可行](#racbf-128) · [129 固定增益证书的检验域](#pacbf-129) · [130 两种激活与后继失效](#pacbf-130) · [131 最优命令的保持失效](#pacbf-131) · [132 RACBF 辅助硬行失效](#racbf-132) · [133 增广过程投影](#pacbf-133) · [134 RACBF 有限时间逃逸](#racbf-134) · [135 持续饱和与后继](#pacbf-135) · [136 零误差与振荡](#pacbf-136) · [137 不可微的误差平方](#racbf-137) · [138 负通道与无下界](#pacbf-138) · [139 唯一最优与反馈正则性](#racbf-139) · [140 执行分支遗漏](#pacbf-140) · [141 实际辅助指令](#pacbf-141) · [142 零斜率与辅助输入上限](#adaptive-142) · [143 双链严格合格与冻结无解](#racbf-143) · [144 起点合格与后继无解](#racbf-144)
 
@@ -5115,6 +5115,161 @@ $$
 **首次失效在 $t=2$。** [第二次重置](../Tests/Counterexamples/DriftReplay.lean#L123)后已不能调用要求严格内点的保持段定理。若仍按式 (7.18) 只搜索严格晚于段首的下一次等号，速差 $t-3$ 在 $2<t<4$ 时[回到内点](../Tests/DriftClock.lean#L82)，到 $t=4$ 首次再取等。[第三段的闭界](../Tests/DriftClock.lean#L111)由显式表达式另证。第三次重置后的速差为 $-2$，[连闭界也不满足](../Tests/DriftClock.lean#L95)。
 
 真实输出始终为 [$x_2(t)=t\ge0$](../Tests/DriftPlant.lean#L74)。反例排除了上述累计规则自动保证重启的推论，没有给出物理安全性失效的轨迹。改用[单次增量或固定基准重构](Chapter7Coverage.md#drift-history)后重新生成时钟。另见[异号样本与切换指令](LibraryUsage.md#drift-history)。
+
+<a id="rate-161"></a>
+
+## 反例 161 · 两侧空间 Lipschitz 常数之差高估事件 2 的驻留时间
+
+[Lean 汇总证明](../Tests/Counterexamples/RateDifference.lean#L96) · [时间变化界与修正条件](Chapter7Coverage.md#rate-dwell) · [非零初始速差](LibraryUsage.md#rate-dwell) · [P2-05 验收](Chapter7Remediation.md#p2-05)
+
+**检验对象。** 原书第 102 页在算法 1 之前以真实速度各分量的最大空间 Lipschitz 常数 $L$ 和模型速度各分量的最小空间常数 $\bar L$ 构造 $\nu_{\min}/(L-\bar L)$。以下固定输入，采用全域最小可用常数，并按式 (7.18) 的任一分量首次触界解释事件。两个分母都严格为正。
+
+**系统与决策。** 在二维欧氏空间中，令 $1\le u\le2$，取[真实场](../Tests/RatePlant.lean#L43)与[仿射模型](../Tests/RatePlant.lean#L45)
+
+$$
+\dot x=(u+2x_2,u),\qquad \dot y=(u-y_2,u),\qquad x(0)=y(0)=0.
+$$
+
+安全输出 $b(x)=x_2$，比较函数为恒等函数。[两个坐标](../Tests/RatePlant.lean#L147)和[安全输出](../Tests/RatePlant.lean#L176)均满足相对阶匹配。[监测量](../Tests/RatePlant.lean#L56)的误差、速差、模型位移半径分别为 $2,1,2$，两坐标取相同半径。[原点冻结 QP](../Tests/RateOptimum.lean#L26) 取目标为零，衰减系数与罚权均为 $1$。搜索域中的[共同极值点](../Tests/RateOptimum.lean#L71)为 $(y,e,\dot e)=(0,0,(0,-1))$，用于认证最小值，不要求它是实际轨迹上的读数。[鲁棒行的精确最小值](../Tests/RateOptimum.lean#L118)为 $u-1$。[可行域](../Tests/RateOptimum.lean#L133)为 $[1,2]\times[0,\infty)$，目标为 $u^2+\delta^2$，[唯一最优对](../Tests/RateOptimum.lean#L155)为 $(1,0)$。
+
+**首次触界。** 在该指令下，[共同解](../Tests/RatePlant.lean#L127)及[误差的段内导数](../Tests/RatePlant.lean#L142)给出
+
+$$
+x(t)=(t+t^2,t),\qquad y(t)=(t-t^2/2,t),\qquad
+e(t)=(3t^2/2,0),\qquad \dot e(t)=(3t,0).
+$$
+
+段首状态和速差均为零。在 $0\le t\le 1/3$ 上，状态误差与模型位移各分量的绝对值[不超过 $t$](../Tests/Counterexamples/RateDifference.lean#L27)，第二速差分量恒为零。其余五项[全段严格在界内](../Tests/Counterexamples/RateDifference.lean#L35)。第一速差分量在 $t=1/3$ 首次达到 $1$。这是[事件 2 的首次触界](../Tests/Counterexamples/RateDifference.lean#L60)，也是[三类事件的首次触界](../Tests/Counterexamples/RateDifference.lean#L56)。若要求整组分量同时取等，[本段没有这样的向量事件](../Tests/Counterexamples/RateDifference.lean#L63)，相关语义见[反例 146](#vector-trigger-146)。
+
+**计算对照。** 对任意固定输入，[真实场](../Tests/RateConstants.lean#L42)和[模型场](../Tests/RateConstants.lean#L50)两分量的最小空间常数分别是 $(2,0)$ 和 $(1,0)$。沿第二坐标移动一个单位即能达到相应上界。[极值与阈值](../Tests/Counterexamples/RateDifference.lean#L74)给出 $L=2,\ \bar L=0,\ \nu_{\min}=1$。即使改用第一坐标的两个常数，或[真实向量场](../Tests/RateConstants.lean#L58)与[模型向量场](../Tests/RateConstants.lean#L64)各自的最小常数，差值公式仍然失效。
+
+| 计算方法 | 候选下界 | 与实际 $1/3$ 秒比较 |
+| --- | ---: | --- |
+| 按原书取最大与最小分量常数 | $1/(2-0)=1/2$ | [高估](../Tests/Counterexamples/RateDifference.lean#L91) |
+| 仅取第一分量的常数 | $1/(2-1)=1$ | 同样高估 |
+| 两侧速度范数均用上界 $2$ | $1/(2\cdot2+1\cdot2)=1/6$ | [有效，偏保守](../Tests/RateBounds.lean#L27) |
+| 沿实际轨迹估计两个速度分量 | $1/(2+1)=1/3$ | [有效且取等](../Tests/RateBounds.lean#L109) |
+
+**反例的边界。** 两侧第一分量速度分别为 $1+2t$ 和 $1-t$，速差的增长率为 $3$。这是单个保持段的定量反例。[物理安全输出](../Tests/RatePlant.lean#L74)在本段为 $t\ge0$，没有构造有限时间内的无限事件序列。不能据此推出失安或 Zeno 现象。
+
+<a id="late-162"></a>
+
+## 反例 162 · 允许迟检时，精确首次触界不能单独保证处理前安全
+
+[Lean 汇总证明](../Tests/Counterexamples/LateDetection.lean#L105) · [逐式核查](Chapter7Coverage.md#sample-guard) · [提前阈值与重启](LibraryUsage.md#sample-guard) · [P2-06 验收](Chapter7Remediation.md#p2-06)
+
+**检验的量词。** 原书第 102 页算法 1 没有明确给出 $\varepsilon$ 的单位与方向。这里专门检验一种解释，即真实首次触界后，旧输入还可以保持至多 $\varepsilon$ 秒。对每个 $\varepsilon>0$ 都存在满足以下条件的系统和允许的处理时刻，使系统在处理前已经失安。结论不涵盖只许提前触发或仅有读数误差的实现。
+
+**系统和优化。** 取 $k\ge1$，输入 $u\in[-2,2]$，初态为零，安全函数 $b(x)=x_1$。真实场、模型场分别为
+
+$$
+F_k(x,u)=(u-2kx_2+(u-1)k^2x_2^2,u),\qquad A(y,u)=(u,u).
+$$
+
+状态误差、速差、模型位移的各分量半径依次为 $1,1,2$。[参数化系统](../Tests/DelayedPlant.lean#L33)的两坐标与安全输出均匹配一阶相对阶，真实系统与模型均有一阶 HOCBF 证书。原点取目标状态为零，CLF 增益、松弛权重均为 1。[冻结 QP](../Tests/DelayedPlant.lean#L223) 的鲁棒行为 $u-1$，代价为 $u^2+\delta_{\rm clf}^2$，[唯一最优对](../Tests/DelayedPlant.lean#L274) 为 $(1,0)$。因此失安见证无需选取一个次优的指令。
+
+**旧输入持续执行。** [共同解](../Tests/DelayedPlant.lean#L114)为 $x(t)=(t-kt^2,t)$、$y(t)=(t,t)$，故 $\dot e_1(t)=-2kt$。$k=1$ 时恢复[反例 147 的轨迹和监测量](../Tests/DelayedPlant.lean#L93)。
+
+| 时刻或区间 | 连续监测 | 真实安全函数 |
+| --- | --- | --- |
+| $h=1/(2k)$ | [第一速差分量首次触界](../Tests/DelayedPlant.lean#L187) | $b=1/(4k)>0$ |
+| $h<t<1/k$ | [监测闭界已失效](../Tests/DelayedPlant.lean#L191) | $b>0$ |
+| $t=1/k$ | [第一速差为 $-2$，式 (7.6) 左侧为 $-1$](../Tests/Counterexamples/LateDetection.lean#L45) | $b=0$，模型输出仍严格为正 |
+| $t>1/k$ | 第一速差幅值继续增大 | [真实输出为负，模型输出为正](../Tests/Counterexamples/LateDetection.lean#L39) |
+
+**精确容许时间。** 固定 $k$ 后，对任意迟检时间 $\delta\ge0$，[旧输入执行至 $h+\delta$ 的整段安全](../Tests/DelayedPlant.lean#L211)当且仅当 $\delta\le h$。因此，[窗口内所有迟检均安全](../Tests/Counterexamples/LateDetection.lean#L33)当且仅当 $\varepsilon\le h$。取等时只保证切换状态仍在安全集内，后继指令需要另证。
+
+**不能统一取正迟检量。** 给定 $\varepsilon>0$，取 $k=4+1/(2\varepsilon)$，则 $h<\varepsilon$。开区间 $(1/k,\min\{2/k,h+\varepsilon\})$ 非空。在其中[选取见证](../Tests/Counterexamples/LateDetection.lean#L85)，真实输出已为负，从起点到见证时刻其余五个监测分量仍严格在界内。该构造允许增大 $k$，第一速差的时间变化率 $2k$ 随之增大。固定统一变化界并预留采样和响应裕量后，可改用[单段安全充分条件](TheoremIndex.md#evt-309)。
+
+**数值核对。** 取 $\varepsilon=1/8$ 秒，构造给出 $k=8$。第 $1/16$ 秒首次触界，第 $1/8$ 秒安全函数回到零。若仍保持到最迟处理时间 $3/16$ 秒，则在更早的 $5/32$ 秒，$b=-5/128$、$\dot e_1=-5/2$。此时模型输出为 $5/32>0$，另五个通道一直没有触界。对同一系统，迟检恰为 $1/16$ 秒时仍有整段非负性。
+
+<a id="flat-163"></a>
+
+## 反例 163 · 真实相对阶不能替代一般递推层的严格改善条件
+
+[Lean 汇总证明](../Tests/Counterexamples/FlatHighest.lean#L59) · [规范层与严格改善](Chapter7Coverage.md#highest-tower) · [下游正例](LibraryUsage.md#highest-tower) · [P2-07 验收](Chapter7Remediation.md#p2-07)
+
+**检验的命题。** 在 [EVT-097](TheoremIndex.md#evt-097) 的一般递推层接口中，保留真实与模型相对阶匹配、沿实际解的递推一致性、非负鲁棒行和其余单段条件，删去“鲁棒行严格为正或最高阶误差系数非零”。以下构造还具备精确极值与首次触界，因而也能检验 [EVT-098](TheoremIndex.md#evt-098) 去掉非零系数假设后的弱化版本。两条已入库定理均保留原假设。
+
+**系统。** 真实与模型使用[同一控制仿射系统](../Tests/FlatPlant.lean#L42)，输入 $u\in[-1,1]$，初态为零。令 $b=p$，增益均为恒等函数。
+
+$$
+\dot p=v-r^2,\qquad \dot v=u,\qquad \dot r=1+u.
+$$
+
+模型域为 $X=\{p\le0,\ v\le0,\ \lvert r\rvert\le1/4\}$。三坐标的各阶误差半径均为 1，模型位移半径均为 $1/4$。在 $X$ 上，[各坐标相对阶](../Tests/FlatPlant.lean#L157)为 $(2,1,1)$，两侧输出均为二阶，且 [真实二阶输入系数](../Tests/FlatPlant.lean#L111)为 $1-2r\ge1/2$。取 $u=0$ 得到共同解
+
+$$
+x(t)=y(t)=(-t^3/3,0,t),\qquad 0\le t\le 1/4.
+$$
+
+**层值和偏微分。** 用 $p,v,r$ 表示模型状态，$e_{0,p},e_{1,p}$ 表示位置误差及其一阶导数。故意选取
+
+$$
+H_0=p+e_{0,p},\qquad H_1=p+v-r^2.
+$$
+
+[低层递推一致的充要条件](../Tests/FlatRow.lean#L74)为 $e_{0,p}+e_{1,p}=0$。这沿整条零误差轨迹成立，独立误差盒中却存在[不一致点](../Tests/FlatRow.lean#L119)。真实输出微分是非零的位置投影，$H_1$ 对 $e_1$ 的[偏微分却恒为零](../Tests/FlatRow.lean#L51)。相对阶决定的输入系数与这里要检验的误差系数是两个不同的线性映射。
+
+**冻结极值。** 在式 (7.23) 的受限搜索域上，$H_1\ge0$ 和 $p,v\le0$ 强制[模型状态为原点](../Tests/FlatRow.lean#L87)。误差变量仍允许独立变化。漂移、余项、比较项、最高误差项全为零，输入列恒为 1。[四项最小值和列极值](../Tests/FlatRow.lean#L202)均可取到，[联合最小值](../Tests/FlatRow.lean#L218)也为零，鲁棒行恰为 $u$。选取零指令时，行取等且最高阶误差系数为零，严格改善条件的两个分支同时失效。
+
+| 核验点 | 结果 |
+| --- | --- |
+| 初始时刻 | [两层均为零](../Tests/Counterexamples/FlatHighest.lean#L31)，各监测分量严格在界内，实际末行取零。 |
+| $0<t<1/4$ | [监测仍严格达标](../Tests/FlatPlant.lean#L195)，真实数据已[离开受限搜索域](../Tests/Counterexamples/FlatHighest.lean#L38)。输出 $-t^3/3<0$，实际末行为 $-t^3/3-2t^2-2t<0$。 |
+| $t=1/8$ | [具体见证](../Tests/Counterexamples/FlatHighest.lean#L49)给出 $b=-1/1536$，末行为 $-433/1536$。 |
+| $t=1/4$ | [第三坐标位移首次触界](../Tests/FlatPlant.lean#L219)。状态误差及其各阶导数一直为零。 |
+
+**改用规范层。** 补回 $e_{0,p}+e_{1,p}$ 后，两层沿原轨迹的[数值完全相同](../Tests/FlatCanonical.lean#L77)，同时恢复全盒低层一致性和非零最高系数。此时原点允许独立的最高误差导数 $d_p=-1$，使零输入下的[末行为 $-1$](../Tests/FlatCanonical.lean#L116)。进一步取模型状态 $(0,0,1/4)$、$e_{0,p}=1$、$e_{1,p}=-15/16$、$d_p=-1$，其他误差分量均为零。[这个盒内点](../Tests/FlatCanonical.lean#L191)的末行为 $-5/2+u/2$。每个允许输入的鲁棒行都[至多为 $-2$](../Tests/FlatCanonical.lean#L233)，并有[有效包络达到该上界](../Tests/FlatCanonical.lean#L245)。
+
+**适用边界。** 纠正层结构会改变独立误差方向的导数及搜索域，必须重算包络。最后一个盒内见证不要求由真实零误差轨迹实现，因此结论只说明该独立盒上的鲁棒约束无允许解。反例没有推翻原书规范 HOCBF 构造下的全部安全结论，也未证明物理问题不可行。
+
+<a id="restart-164"></a>
+
+## 反例 164 · 非零起步的输入列首次触零后无法按原符号规则重启
+
+[Lean 汇总证明](../Tests/Counterexamples/RestartSign.lean#L93) · [两种修正方案](Chapter7Coverage.md#sign-restart) · [下游复用](LibraryUsage.md#sign-restart) · [P2-08 验收](Chapter7Remediation.md#p2-08)
+
+**检验的命题。** 原书第 7.2.3 节给出的第七类事件比较输入系数与最近更新时的符号。若按三值符号解释，即使首段从非零列开始、各列连续、始终具有一阶相对阶、同步后六类盒面均严格在内，也不能保证下一次事件存在最早时刻。[反例 150](#sign-150)在初始时刻已给出零列。本例从合法的首次触发到达这个状态。
+
+**同一条物理轨迹。** [真实系统与模型](../Tests/SignPlant.lean#L31)相同。自车状态为 $(q,r)$，邻居静止在原点，$y$ 为邻居的第一坐标，另一坐标保持为零。令
+
+$$
+\dot q=1+u_1,\quad \dot r=u_2,\quad
+b=100+\frac{q^2}{2}+r-y,\qquad u=(0,0).
+$$
+
+[联合解](../Tests/SignPlant.lean#L61)为 $q=t-1,r=y=0$，误差与速差阈值均为 1，位移半径为 2。[物理输入行](../Tests/SignPlant.lean#L97)为 $(t-1,1)$，全程非零。取恒等增益，$b=100+(t-1)^2/2$，$\dot b+b=(t-1)+100+(t-1)^2/2>0$。
+
+| 时刻 | 第七类事件 | 其他六类及执行 |
+| --- | --- | --- |
+| $t=0$ | 两列为 $(-1,1)$，可取[裕量与增长界均为 1](../Tests/Counterexamples/RestartSign.lean#L32)。 | 真实与模型同步，误差与速差均为零。 |
+| $0<t\le1$ | 第一列在 $t=1$ [首次触零并赢得共同竞争](../Tests/Counterexamples/RestartSign.lean#L59)。 | 位移至多 1，全部盒面严格在内。 |
+| $t=1$ 更新 | 第一列参考符号变为 0，第二列仍为 1。 | [同步](../Tests/SignPlant.lean#L69)后仍用相同增益、方向和零输入，位移重新起算。 |
+| 任意 $t>1$ | 第一列为正，相对新参考符号[已经变化](../Tests/Counterexamples/RestartSign.lean#L68)。 | 新段的六类盒面本应在 $t=3$ 首次触界。 |
+
+任取候选时刻 $s>1$，$(1+s)/2$ 更早且仍满足事件条件。共同事件时间集为 $(1,\infty)$，[没有最小元](../Tests/Counterexamples/RestartSign.lean#L76)，也不满足永久静默。因 $\lvert c_1(1)\rvert=0$，任何正裕量都无法满足[原列驻留证书](../Tests/Counterexamples/RestartSign.lean#L87)。
+
+**结论边界。** 这里没有产生可枚举的无限更新序列，不能由此断言已经发生 Zeno 累积。真实安全输出始终严格为正。故障出在以零为新参考的首次事件定义。[保留第二列监测](../Tests/SignPolicies.lean#L25)或[采用单位迟滞带](../Tests/SignPolicies.lean#L46)分别得到终点 3 和 2。两者均保留全部物理输入列的[双端鲁棒约束](../Tests/SignBounds.lean#L66)。[无限执行](../Tests/SignExecution.lean)进一步证明，两种修正均能在本例上覆盖整个未来半轴并保持安全。
+
+<a id="projection-165"></a>
+
+## 反例 165 · 逐对可实现且指令相同，仍可能没有共同自车
+
+[Lean 汇总证明](../Tests/Counterexamples/IncompatiblePairs.lean#L81) · [相容性判据](Chapter7Coverage.md#shared-ego) · [独立下游](LibraryUsage.md#shared-ego) · [P2-09 验收](Chapter7Remediation.md#p2-09)
+
+**要检验的推论。** 第 7.2.3 节推广到高阶时，[EVT-166](TheoremIndex.md#evt-166)允许为每一对给出轨迹和向量场。即使各对都能在同一输入下由真实自车实现，也不能将每一对各自存在的自车直接换成一辆共同自车。
+
+**构造。** 状态按位置、速度排列。两辆邻车分别静止在 $y_1=(0,0)$ 和 $y_2=(1,0)$，两份相对记录均为 $d_i=(4,0)$，约定 $d_i=z-y_i$。各车服从双积分器，公共指令 $u=0$。以相对位置为输出，增益取恒等映射。
+
+| 检查 | Lean 证明的结果 |
+| --- | --- |
+| [单对动力学和阶次](../Tests/Counterexamples/IncompatiblePairs.lean#L35) | 两对均有真实与模型联合轨迹，输出相对阶为 2。 |
+| [递推各层](../Tests/Counterexamples/IncompatiblePairs.lean#L42) | $b=\psi_1=\psi_2=4>0$，常值导数在任意限制域上均为零。 |
+| [逐对还原](../Tests/Counterexamples/IncompatiblePairs.lean#L56) | 每一对都能单独取一条满足动力学的静止自车轨迹。 |
+| [共同还原](../Tests/Counterexamples/IncompatiblePairs.lean#L67) | $d_1+y_1=(4,0)$，$d_2+y_2=(5,0)$。任意非空时域上都不可能有共同的 $z$，一个时刻已经足以排除。 |
+
+**结论范围。** 这排除了从逐对证书直接推出物理相容性的解释。它不否定逐对安全定理，也没有展示碰撞。把第二份相对位置改为 3 就能[还原同一辆静止自车](../Tests/RelativeChecks.lean#L22)。若只核对位置，仍可能漏掉速度冲突。若要求给定的物理动力学，还需[检查重构轨迹的微分方程](TheoremIndex.md#evt-350)。
 
 ## 更新规则
 
