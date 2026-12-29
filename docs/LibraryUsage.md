@@ -1,6 +1,6 @@
 # CBF 理论库的使用方式与最终定位
 
-**[快速安装 v0.6.0](#public-dependency)** · [锁定标签和示例](#chapter6-snapshot) · [下游构建与重放](#downstream-examples) · [第 7.1 节](#model-matching) · [受限输入迁移](#boundary-transfer) · [第 7.2.1 节基础部分](#event-hold) · [模型 CLF](#model-clf) · [目标排序与最优性](#objective-transfer) · [漂移更新](#drift-history) · [事件 2 驻留时间](#rate-dwell) · [提前触发与采样监测](#sample-guard) · [规范层与严格改善](#highest-tower) · [定理 7.1 单段版](#robust-hold) · [定理 7.2 单段版](#high-hold) · [多段安全](#multi-hold) · [全时执行](#full-execution) · [ACC 闭裕量](#gap-margin) · [多智能体](#multi-agent) · [触零重启](#sign-restart) · [高阶共同自车](#shared-ego)
+**[快速安装 v0.6.0](#public-dependency)** · [锁定标签和示例](#chapter6-snapshot) · [下游构建与重放](#downstream-examples) · [第 7.1 节](#model-matching) · [受限输入迁移](#boundary-transfer) · [第 7.2.1 节基础部分](#event-hold) · [模型 CLF](#model-clf) · [目标排序与最优性](#objective-transfer) · [漂移更新](#drift-history) · [事件 2 驻留时间](#rate-dwell) · [提前触发与采样监测](#sample-guard) · [规范层与严格改善](#highest-tower) · [定理 7.1 单段版](#robust-hold) · [定理 7.2 单段版](#high-hold) · [多段安全](#multi-hold) · [全时执行](#full-execution) · [ACC 闭裕量](#gap-margin) · [多智能体](#multi-agent) · [触零重启](#sign-restart) · [高阶共同自车](#shared-ego) · [扰动路径与切换层传递](#gap-jump) · [低速阻力与保持解](#speed-floor)
 
 **[v0.5.0 正式版](Release.md#v0-5-0)**　[第 5.1 节 · 从学习参数到执行验证](#learning) · [采样评分与罚权](#score-evidence) · [实验记录与计数](#experiment-evidence) · [公式与适用条件](Chapter5Coverage.md) · [状态标签与定理 5.1](#certified-region) · [反例 82–87](Assumptions.md#fit-82) · [反例 88–91](Assumptions.md#initial-88) · [式 (5.22) 与图 5.5](#augmented) · [反例 92–96](Assumptions.md#augmented-92) · [第 5.2.6 节 · 多步可行性与目标触达](#composite) · [反例 97–101](Assumptions.md#horizon-97) · [回放选择与反例 102](#replay-choice) · [单步判定与反例 103](#regular-depth) · [停止指标与反例 104](#stopping-rate) · [增广保持与反例 105](#augmented-hold) · [首次激活评分与反例 106](#score-derivative) · [算法 1 与反例 107](#search-priority) · [幂增益与反例 108](#power-regularity) · [全局解、二阶重启与反例 109](#global-restarts) · [连续分类与反例 110](#continuous-labels) · [多行物理计划与反例 111](#joint-restarts) · [两轮反馈与反例 112](#feedback-rounds) · [平移复用与反例 113](#translated-replay) · [共同输入与反例 114](#opposed-rows) · [制动损失与反例 115](#braking-loss)。复现第 5 章发布时的结果，请固定[正式标签 `v0.5.0`](#public-dependency)。需要复现审查过程时可选用[复审快照](#chapter5-snapshot)。
 
@@ -12,7 +12,7 @@
 
 ## 目前可以使用哪些成果
 
-**[第 7 章开发版](Chapter7Coverage.md)**　[模型匹配](#model-matching)见 [MDL-001 至 MDL-011](TheoremIndex.md#model-matching)，[受限输入](#boundary-transfer)见 [MDL-012 至 MDL-022](TheoremIndex.md#boundary-transfer)，[触发与重置](#event-hold)见 [EVT-001 至 EVT-027](TheoremIndex.md#event-driven)，[单段安全与鲁棒约束](#robust-hold)见 [EVT-028 至 EVT-059](TheoremIndex.md#robust-hold)。[高阶事件约束](#high-hold)见 [EVT-060 至 EVT-099](TheoremIndex.md#high-hold)。[单智能体多段安全与时间覆盖](#multi-hold)见 [EVT-100 至 EVT-133](TheoremIndex.md#multi-hold)。[多智能体扩展](#multi-agent)见 [EVT-134 至 EVT-168](TheoremIndex.md#multi-agent)。[未知动力学 ACC](#unknown-acc)见 [EVT-169 至 EVT-192](TheoremIndex.md#unknown-acc)。[严格重启](#restart-program)见 [EVT-193 至 EVT-202](TheoremIndex.md#restart-program)。[高阶递推一致性](#high-uniform)见 [EVT-203 至 EVT-218](TheoremIndex.md#high-uniform)。[排除 Zeno 与全时执行](#full-execution)见 [EVT-219 至 EVT-236](TheoremIndex.md#full-execution)。[ACC 换力与递归可行性](#gap-margin)见 [EVT-237 至 EVT-253](TheoremIndex.md#gap-margin)。[模型 CLF 与事件代价](#model-clf)见 [EVT-254 至 EVT-265](TheoremIndex.md#model-clf)。[目标排序与最优性](#objective-transfer)见 [EVT-266 至 EVT-276](TheoremIndex.md#objective-transfer)。[漂移更新](#drift-history)见 [EVT-277 至 EVT-289](TheoremIndex.md#drift-history)。[事件 2 的驻留时间](#rate-dwell)见 [EVT-290 至 EVT-298](TheoremIndex.md#rate-dwell)。[提前触发与采样间监测](#sample-guard)见 [EVT-299 至 EVT-316](TheoremIndex.md#sample-guard)。[规范层与严格改善](#highest-tower)见 [EVT-317 至 EVT-329](TheoremIndex.md#highest-tower)。[触零重启](#sign-restart)见 [EVT-330 至 EVT-343](TheoremIndex.md#sign-restart)。[高阶共同自车](#shared-ego)见 [EVT-344 至 EVT-361](TheoremIndex.md#shared-ego)。开发版共 260 个专题模块、1539 条公开定理与引理、165 个编号反例和 87 个下游模块。
+**[第 7 章开发版](Chapter7Coverage.md)**　[模型匹配](#model-matching)见 [MDL-001 至 MDL-011](TheoremIndex.md#model-matching)，[受限输入](#boundary-transfer)见 [MDL-012 至 MDL-022](TheoremIndex.md#boundary-transfer)，[触发与重置](#event-hold)见 [EVT-001 至 EVT-027](TheoremIndex.md#event-driven)，[单段安全与鲁棒约束](#robust-hold)见 [EVT-028 至 EVT-059](TheoremIndex.md#robust-hold)。[高阶事件约束](#high-hold)见 [EVT-060 至 EVT-099](TheoremIndex.md#high-hold)。[单智能体多段安全与时间覆盖](#multi-hold)见 [EVT-100 至 EVT-133](TheoremIndex.md#multi-hold)。[多智能体扩展](#multi-agent)见 [EVT-134 至 EVT-168](TheoremIndex.md#multi-agent)。[未知动力学 ACC](#unknown-acc)见 [EVT-169 至 EVT-192](TheoremIndex.md#unknown-acc)。[严格重启](#restart-program)见 [EVT-193 至 EVT-202](TheoremIndex.md#restart-program)。[高阶递推一致性](#high-uniform)见 [EVT-203 至 EVT-218](TheoremIndex.md#high-uniform)。[排除 Zeno 与全时执行](#full-execution)见 [EVT-219 至 EVT-236](TheoremIndex.md#full-execution)。[ACC 换力与递归可行性](#gap-margin)见 [EVT-237 至 EVT-253](TheoremIndex.md#gap-margin)。[模型 CLF 与事件代价](#model-clf)见 [EVT-254 至 EVT-265](TheoremIndex.md#model-clf)。[目标排序与最优性](#objective-transfer)见 [EVT-266 至 EVT-276](TheoremIndex.md#objective-transfer)。[漂移更新](#drift-history)见 [EVT-277 至 EVT-289](TheoremIndex.md#drift-history)。[事件 2 的驻留时间](#rate-dwell)见 [EVT-290 至 EVT-298](TheoremIndex.md#rate-dwell)。[提前触发与采样间监测](#sample-guard)见 [EVT-299 至 EVT-316](TheoremIndex.md#sample-guard)。[规范层与严格改善](#highest-tower)见 [EVT-317 至 EVT-329](TheoremIndex.md#highest-tower)。[触零重启](#sign-restart)见 [EVT-330 至 EVT-343](TheoremIndex.md#sign-restart)。[高阶共同自车](#shared-ego)见 [EVT-344 至 EVT-361](TheoremIndex.md#shared-ego)。[扰动与切换](#gap-jump)见 [EVT-362 至 EVT-384](TheoremIndex.md#gap-jump)。[低速阻力与保持解](#speed-floor)见 [EVT-385 至 EVT-414](TheoremIndex.md#speed-floor)。开发版共 269 个专题模块、1592 条公开定理与引理、168 个编号反例和 89 个下游模块。
 
 **[v0.6.0 正式版](Release.md#v0-6-0)**　[第 6 章](Chapter6Coverage.md)收录定义 6.1 与定理 6.1 的条件版、[定理 6.2 的条件版](#pacbf-strict)、[定理 6.3 的条件版](#pacbf-qp)及[第 6.2.3 节 ACC 案例](#pacbf-acc)。第 6.3 节已完成 [RACBF 定义 6.2 与定理 6.4 的条件版](#racbf)、[第 6.3.1 节的 RACBF 优化](#racbf-qp)、[第 6.3.2 节的比较](#adaptive-comparison)和[第 6.3.3 节的巡航控制](#racbf-acc)。该版共 198 个专题模块、1156 条公开定理与引理、144 个编号反例及 60 个独立下游模块。参见[标签引用与复审快照](#chapter6-snapshot)、[两种投影的比较](#ada-004-call)、[后继重求解](#racbf-exit)、[全域冻结门槛](#racbf-threshold)、[零斜率边界](#adaptive-boundary)、[实际执行](#execution)、[最优反馈正则性](#racbf-feedback)、[冻结最优解](#pacbf-attainment)、[辅助跟踪](#tracking-convergence)、[目标切换](#pacbf-retarget)、[全时安全解](#adaptive-existence)、 [PACBF 物理安全投影](#pacbf-process)、[PACBF 保持裕量](#pacbf-hold)与 [RACBF 共同辅助输入](#racbf-hold)。
 
@@ -4158,6 +4158,100 @@ lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.Bi
 lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.FullExecution IntegralDemo.FullExecutionHigh
 lake -d integration/Downstream --keep-toolchain --no-cache env leanchecker --verbose IntegralDemo.FullExecution
 lake -d integration/Downstream --keep-toolchain --no-cache env leanchecker --verbose IntegralDemo.FullExecutionHigh
+```
+
+<a id="speed-floor"></a>
+
+## 如何在速度盒接近零时建立 ACC 决策
+
+[数学依据](Chapter7Coverage.md#speed-floor) · [反例 167](Assumptions.md#speed-167) · [反例 168](Assumptions.md#rest-168) · [可编译下游示例](../integration/Downstream/IntegralDemo/GapEnvelope.lean)
+
+1. 能证明整个速度盒严格为正时，用 `signed_quadratic_minimum` 构造原 `Decision`。监测给出模型速度范围，真车速度用 `Guard.positive_speeds` 或 `speed_pos_of_deceleration` 单独验证。
+2. 若保留带符号阻力且无最小点，改用 `FloorDecision`。输入 `L` 表示 $F_n(v)/M-2v$ 的下界。一般下界用 `robust`，需要完整力集合时用 `hard_iff` 并提供 `IsGLB`。满足 `CrossingDrag` 的跨零盒可用 `CrossingDrag.isGLB`，单位系数用 `unit_signed_infimum`。
+3. 求出可行力后核查该力的保持解。零初速的冻结场可先查 `signed_rest_iff` 或 `signed_gap_rest_iff`。已有保持解、监测和初值时，用 `safe_hold` 得到两层安全。下面的片段只依赖开发版总入口。
+
+```lean
+import ILeanSafeAutonomyCBF
+
+open Set SafeAutonomyCBF.EventDriven.Gap
+
+example (Q : Decision) :
+    Q.asFloor.qp (Q.A.drag Q.vertex / Q.A.mass - 2 * Q.vertex) = Q.qp :=
+  Q.asFloor_qp
+
+example (Q : FloorDecision) {u L : ℝ} (h : IsGLB (Q.A.speedTerms Q.B) L) :
+    u ∈ (Q.qp L).hard ↔ u ∈ Icc Q.lo Q.hi ∧ ∀ p, Q.B.Contains p → 0 ≤ Q.A.row p u :=
+  Q.hard_iff h
+
+example (Q : FloorDecision) {u L a b : ℝ} {x : ℝ → Reading}
+    (h : L ∈ lowerBounds (Q.A.speedTerms Q.B))
+    (g : Guard Q.B x (Icc a b)) (run : Follows Q.A u x (Icc a b))
+    (hu : u ∈ (Q.qp L).hard) (hg : 0 ≤ (x a).gap)
+    (hp : 0 ≤ Q.A.rate (x a) + (x a).gap) :
+    ∀ t ∈ Icc a b, 0 ≤ (x t).gap ∧ 0 ≤ Q.A.rate (x t) + (x t).gap :=
+  FloorDecision.safe_hold (Q := Q) h g run hu hg hp
+```
+
+[独立工程中的对照](../integration/Downstream/IntegralDemo/GapEnvelope.lean#L47)使用同一辆单位车、力区间 $[-1/2,10]$ 和相同代价。正速时验证新旧问题相等，静止时取精确下确界 $-1$。
+
+| 模型余量中心 | 力与松弛 | 能否执行 |
+| --- | --- | --- |
+| 1 | 最优对 $(0,1)$ | [静止解与监测](../integration/Downstream/IntegralDemo/GapEnvelope.lean#L91)给出 $[0,1/4]$ 上两层安全。若改用保守下界 $-2$，QP 不可行。 |
+| 2 | 唯一最优对 $(1/2,0)$ | [零速平衡失败](../integration/Downstream/IntegralDemo/GapEnvelope.lean#L118)，没有正时长经典保持解。 |
+
+在仓库根目录运行 `lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.GapEnvelope IntegralDemo.GapNoise IntegralDemo.UnknownACC` 可同时验证两个新客户端和原 600 段回归。单独创建工程时，按[下游示例](#downstream-examples)引用包含这些声明的开发提交。
+
+<a id="gap-jump"></a>
+
+## 第 7.3 节 · 检查切换后的第一层与重启条件
+
+[证明与假设](Chapter7Coverage.md#gap-jump) · [反例 166](Assumptions.md#flip-166) · [独立下游](../integration/Downstream/IntegralDemo/GapNoise.lean) · [P2-10 验收](Chapter7Remediation.md#p2-10)
+
+这些接口属于第 7 章开发版。先确认输入记录中的 $q^-$ 和 $q^+$ 是否代表相同端点值。若记录的是同一个物理车距变化率，可沿用 `LimitedExecution`。若两侧值不同，用 `JumpExecution` 分段保存速率，物理余量 $b$ 仍共用。以下三个调用只导入主库总入口。
+
+```lean
+import ILeanSafeAutonomyCBF
+
+open SafeAutonomyCBF.EventDriven.Gap
+
+example {b v vp σ₀ σ₁ q₀ q₁ : ℝ} (left : q₀ = σ₀ + vp - v)
+    (right : q₁ = σ₁ + vp - v) :
+    0 ≤ q₁ + b ↔ -(q₀ + b) ≤ σ₁ - σ₀ :=
+  layer_jump_iff (physical_rate_jump left right)
+
+example {b q R : ℝ} (hR : 0 ≤ R) (reserve : R ≤ q + b) :
+    ∀ δ : ℝ, |δ| ≤ R → 0 ≤ (q + δ) + b :=
+  (all_jumps_iff hR b q).mpr reserve
+
+example {σ v dσ dv : ℝ → ℝ} {T : Set ℝ} {Lσ Lv : ℝ}
+    (reg : RegularRate σ v dσ dv T Lσ Lv) (vp : ℝ) :
+    ContinuousOn (pathRate σ v vp) T :=
+  reg.continuous vp
+```
+
+| 已有数据 | 下一步 |
+| --- | --- |
+| 连续扰动、车速与段内导数界 | [`RegularRate.change`](TheoremIndex.md#evt-364) 约束物理速率变化。再由 [`Follows.guard`](../ILeanSafeAutonomyCBF/EventDriven/GapRegular.lean#L120) 把实际保持方程、误差加速度变化及五个通道的预算转成采样证书。 |
+| 可在换力前读取右侧扰动 | [`resample_eq`](TheoremIndex.md#evt-378) 使用旧力更新右侧模型。求解新闭窗问题后，[`resampled_restart`](TheoremIndex.md#evt-381) 检验两项误差导数是否严格入盒。另须核实模型、盒和所选输入与实际执行一致。 |
+| 已有每次切换的左右值 | [`recursive_iff`](TheoremIndex.md#evt-383) 可用实际跳量逐点判定是否满足联合结论。该判据以保持、求解与制动预算为前提。 |
+| 预先知道向下跳变的界 | [`of_jump_bound`](TheoremIndex.md#evt-384) 用指数下界认证段首预算。若预算不足，仍可在切换时检验精确阈值。 |
+
+**可运行的双路线示例。** [`GapNoise`](../integration/Downstream/IntegralDemo/GapNoise.lean) 在第一个 50 毫秒后切换一次。质量、自车速度和输入增益为 1，前车速度为 2，阻力恒为 3。下表为项目自选的确定性数据。参考力随工况主动改变，最优力的改变也取决于这个选择。
+
+| 量 | 左侧 | 右侧 |
+| --- | ---: | ---: |
+| 加速度扰动 | 0 | 0.1 |
+| 车距速率扰动 | 0 | −1 |
+| 车距余量 | 5.05 | 5.05 |
+| 物理速率 | 1 | 0 |
+| 第一层 | 6.05 | 5.05 |
+| 参考力和最优力 | 3 | 2.9 |
+
+[重采样](../integration/Downstream/IntegralDemo/GapNoise.lean#L36)先使用旧力 3 计算模型，随后按新力 2.9 计算读数。[实际动力学](../integration/Downstream/IntegralDemo/GapNoise.lean#L206)证明两侧车速均保持 1。[段首预算](../integration/Downstream/IntegralDemo/GapNoise.lean#L173)足以覆盖第一次下降 1，后续跳量为零。[600 段证书](../integration/Downstream/IntegralDemo/GapNoise.lean#L191)同时证明 30 秒内余量安全、两侧第一层非负以及末点可重新求解。另见[原共同速率的 600 段回归](../integration/Downstream/IntegralDemo/GapNoise.lean#L224)和[连续路线的监测构造](../integration/Downstream/IntegralDemo/GapNoise.lean#L236)。
+
+```powershell
+lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.GapNoise IntegralDemo.UnknownACC
+lake -d integration/Downstream --keep-toolchain --no-cache env leanchecker --verbose IntegralDemo.GapNoise IntegralDemo.UnknownACC
 ```
 
 <a id="gap-margin"></a>

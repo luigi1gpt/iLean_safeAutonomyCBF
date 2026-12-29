@@ -2,6 +2,18 @@
 
 ## 未发布
 
+### 第 7 章 · P2-11 低速阻力、鲁棒力界与保持解
+
+- 新增 [30 条公开结论](docs/TheoremIndex.md#speed-floor)。[P2-10 与 P2-11 联合验收](docs/Chapter7Remediation.md#p2-final)共新增 53 条，P2 完成 11 / 11，第 7 章累计整改 15 / 18。版本保持 `0.6.0`。
+- 登记[反例 167](docs/Assumptions.md#speed-167)和[反例 168](docs/Assumptions.md#rest-168)。分别检验带符号阻力在跨零盒上的最小点缺失和允许输入下零初速经典解不存在。
+- [正速路线与下确界路线](docs/Chapter7Coverage.md#speed-floor)保留原有最小点接口，补充力约束等价式、下界保守性和零速起步判据。[独立下游](docs/LibraryUsage.md#speed-floor)验证新旧 QP 相等、可执行最优力和无经典保持解的唯一最优力。
+
+### 第 7 章 · P2-10 扰动路径、两侧读数与第一层传递
+
+- 在 [PR #79](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/pull/79) 合并后的 [`8fda2e9`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/8fda2e976e816a44f45287741997fee2ff3f1f5b) 上新增 [23 条公开结论](docs/TheoremIndex.md#gap-jump)。[整改台账](docs/Chapter7Remediation.md#p2-10)累计完成 14 / 18，版本保持 `0.6.0`。
+- 独立登记[反例 166](docs/Assumptions.md#flip-166)。Lean 证明逐时均匀分布保持及该构造下联合失败概率 $1/4$、条件失败概率 $1/3$，并验证切换两侧均有正车距余量的实际轨迹。
+- [连续路径与显式跳变](docs/Chapter7Coverage.md#gap-jump)分别补充逐通道变化界、跳量的精确阈值、右侧重采样与按新力重启。[独立下游](docs/LibraryUsage.md#gap-jump)验证 600 段正例和原共同速率接口的兼容性。
+
 ### 第 7 章 · P2-09 高阶证书与共同自车
 
 - [反例 165](docs/Assumptions.md#projection-165)验证了共同指令与逐对安全不能单独保证同一自车可实现。保留 EVT-166，补充其投影条件说明。
