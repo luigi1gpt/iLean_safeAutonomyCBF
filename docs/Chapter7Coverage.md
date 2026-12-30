@@ -2,6 +2,8 @@
 
 [P3-03 直链检查](Chapter7Remediation.md#p3-03) · [P3 联合验收](Chapter7Remediation.md#p3-joint) · [P3-02 一次制动后永久静止](#brake-tail) · [P3-01 单段与事件点假设](#hold-domains) · [事件点 CLF](#program721) · [P2-11 低速阻力](#speed-floor) · [反例 167](Assumptions.md#speed-167) · [反例 168](Assumptions.md#rest-168) · [P2-10 扰动切换](#gap-jump) · [反例 166](Assumptions.md#flip-166) · [P2-09 高阶共同自车](#shared-ego) · [反例 165](Assumptions.md#projection-165) · [路线 11](BookMap.md#step-11) · [P2-08 触零重启](#sign-restart) · [反例 164](Assumptions.md#restart-164) · [P2-07 严格改善](#highest-tower) · [反例 163](Assumptions.md#flat-163) · [P2-06 提前触发](#sample-guard) · [反例 162](Assumptions.md#late-162) · [P2-05 事件 2 驻留时间](#rate-dwell) · [反例 161](Assumptions.md#rate-161) · [P2-04 漂移更新](#drift-history) · [反例 160](Assumptions.md#drift-160) · [P2-03 目标排序](#objective-transfer) · [反例 159](Assumptions.md#objective-159) · [P2-02 模型 CLF](#model-clf) · [反例 158](Assumptions.md#max-norm-158) · [P2-01 边界可行性](#boundary-transfer) · [反例 157](Assumptions.md#restricted-cubic-157) · [P1-04 ACC 闭裕量](#gap-margin) · [反例 156](Assumptions.md#force-jump-156) · [P1-03 全时执行](#full-execution) · [反例 154](Assumptions.md#optimal-zeno-154) · [反例 155](Assumptions.md#fixed-escape-155) · [P1-02 高阶一致性](#high-uniform) · [反例 153](Assumptions.md#moving-search-153) · [整改台账](Chapter7Remediation.md) · [P1-01 严格重启](#restart-program) · [反例 152](Assumptions.md#restart-conflict-152) · [第 7.3 节](#acc73) · [反例 151](Assumptions.md#acc-sampling-151) · [重置](#reset73) · [鲁棒优化](#program73) · [采样安全](#hold73) · [图 7.2](#figure73) · [复验](#verify73) · [第 7.2.3 节](#multi-agent) · [反例 150](Assumptions.md#sign-150) · [共同输入](#joint723) · [安全推广](#safety723) · [本批复验](#verify723) · [多段安全](#multi-hold) · [反例 149](Assumptions.md#event-zeno-149) · [单智能体多段复验](#verify-multi) · [第 7.2.2 节](#high-hold) · [反例 148](Assumptions.md#mixed-evaluation-148) · [定理 7.2](#safety722) · [高阶单段复验](#verify722) · [一阶单段安全](#safety721) · [反例 147](Assumptions.md#robust-trigger-147) · [备注 7.1](#row721) · [事件优化](#program721) · [一阶复验](#verify-robust721) · [第 7.2.1 节](#event721) · [反例 146](Assumptions.md#vector-trigger-146) · [重置](#reset721) · [基础复验](#verify721) · [相对阶接口](Architecture.md#model-matching) · [反例 145](Assumptions.md#coordinate-145) · [独立下游](LibraryUsage.md#model-matching) · [复验方法](#verification) · [维护规则](#update)
 
+**[最终复审报告](第7章_最终复审与版本发布条件核查_8838bfb.pdf) · [复审修订](Chapter7Remediation.md#final-review) · [v0.7.0 发布准备](Release.md#candidate-v0-7-0)**
+
 **当前范围**　以 [v0.6.0](Release.md#v0-6-0) 为稳定基线。第 7 章已完成 7 / 7 项，累计 436 条主库结论。[审查整改](Chapter7Remediation.md)已完成 18 / 18 项。[P2-11](Chapter7Remediation.md#p2-11) 新增 [30 条低速阻力、鲁棒力界与解存在结论](TheoremIndex.md#speed-floor)。[P2-10](Chapter7Remediation.md#p2-10) 新增 [23 条扰动路径与层传递结论](TheoremIndex.md#gap-jump)。[P2-09](Chapter7Remediation.md#p2-09) 新增 [18 条相容性、输入方向与高阶安全结论](TheoremIndex.md#shared-ego)。[P2-08](Chapter7Remediation.md#p2-08) 新增 [14 条符号监测与重启结论](TheoremIndex.md#sign-restart)。[P2-07](Chapter7Remediation.md#p2-07) 新增 [13 条局部相对阶与规范层结论](TheoremIndex.md#highest-tower)。[P2-06](Chapter7Remediation.md#p2-06) 新增 [18 条提前触发与采样监测结论](TheoremIndex.md#sample-guard)。[P2-05](Chapter7Remediation.md#p2-05) 新增 [9 条驻留时间结论](TheoremIndex.md#rate-dwell)。[P2-04](Chapter7Remediation.md#p2-04) 新增 [13 条漂移更新结论](TheoremIndex.md#drift-history)。[P2-03](Chapter7Remediation.md#p2-03) 新增 [11 条目标排序与最优性结论](TheoremIndex.md#objective-transfer)。[P2-02](Chapter7Remediation.md#p2-02) 新增 [12 条模型 CLF 与代价结论](TheoremIndex.md#model-clf)。[P2-01](Chapter7Remediation.md#p2-01) 以 `ae8081a` 为基线，新增 [11 条受限输入判据](TheoremIndex.md#boundary-transfer)。审查整改从 [`5dd4287`](Chapter7Remediation.md#checkpoint) 开始，P1-01 新增 [10 条结论](TheoremIndex.md#restart-program)，P1-02 新增 [16 条结论](TheoremIndex.md#high-uniform)，P1-03 新增 [18 条结论](TheoremIndex.md#full-execution)，P1-04 新增 [17 条结论](TheoremIndex.md#gap-margin)。
 
 **第 7.3 节批次**　从 [`c052d84`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/c052d84363842d36c8ec7bd4ad23f9545c2e9dcf) 开始，新增 [24 条](TheoremIndex.md#unknown-acc)，涵盖车距的两阶导数、式 (7.37) 的校正残差、鲁棒力界与采样安全。
@@ -801,7 +803,13 @@ $$
 
 [EVT-087](TheoremIndex.md#evt-087) 对域内点保证 $\rho(u)\le H_m$。这里不要求列在域上同号。若最高阶误差严格在盒内且 $L\circ J\ne0$，[EVT-088](TheoremIndex.md#evt-088) 固定其余量，沿使泛函下降的方向小幅扰动 $d$，得到 $\rho(u)<H_m$。这一步利用了最高阶闭盒与低层安全约束的独立性。
 
-[EVT-083](TheoremIndex.md#evt-083) 可用四项之和的联合最小值替换分项和。[EVT-084](TheoremIndex.md#evt-084)、[EVT-085](TheoremIndex.md#evt-085)、[EVT-086](TheoremIndex.md#evt-086) 证明联合行逐点不小于分项行，两标量下界相等当且仅当四项存在共同极小点。
+**分项取界与保守性。** 原书第 104 页式 (7.28) 后提出进一步拆分各项以降低保守性。在同一搜索域 $S$ 上，若四个分项及其和均取得最小值，则比较方向相反。[EVT-083](TheoremIndex.md#evt-083) 允许用联合最小值替换分项和，[EVT-084](TheoremIndex.md#evt-084) 给出
+
+$$
+\min_S F+\min_S O+\min_S K+\min_S N\le \min_S(F+O+K+N).
+$$
+
+由 [EVT-085](TheoremIndex.md#evt-085)，等号成立当且仅当四项有共同极小点。保持输入列界不变时，[EVT-086](TheoremIndex.md#evt-086) 证明对任意指令 $u$，分项行的值不超过联合行的值。因此分项取界只能保持或缩小通过鲁棒行的输入集合。若同时改变搜索域或列界，需另行比较。
 
 **严格差距。** [二阶阻尼系统](../Tests/HighJoint.lean#L45)取 $\dot y=(v,-2v+u)$，$y=(2,v)$，$-1\le v\le1$，误差各槽为零。四项 $F,O,K,N$ 依次为 $-2v,v,2+v,0$。[分项取界](../Tests/HighJoint.lean#L112)得到 $-2$，[联合取界](../Tests/HighJoint.lean#L148)得到 $2$。通过[一致性](../Tests/HighJoint.lean#L161)和[冻结展开](../Tests/HighJoint.lean#L180)后，末行为 $2+u$。分项行要求 $u\ge2$，联合行只要求 $u\ge-2$，故[零输入被分项行排除](../Tests/HighJoint.lean#L206)。该比较限于事件点。
 
@@ -1017,11 +1025,11 @@ $$
 ### 复验单智能体的多段接口
 
 ```powershell
-lake --no-cache build Tests.Counterexamples.EventZeno Tests.EventDwell Tests.EventRestart
-lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.EventSequence IntegralDemo.HighSequence
+lake --no-cache build Tests.Counterexamples.EventZeno Tests.EventDwell Tests.EventRestart Tests.EventTailLink
+lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.EventSequence IntegralDemo.HighSequence IntegralDemo.BrakeTail
 ```
 
-[独立下游](LibraryUsage.md#multi-hold)包含一阶持续触发、三次触发后保持、二阶周期触发和静止永久保持四种执行。
+[独立下游](LibraryUsage.md#multi-hold)验证一阶持续触发、三次触发后保持、二阶周期触发和从起点保持静止四种执行。第五种执行是[一次制动后永久静止](#brake-tail)。其中 `IntegralDemo.BrakeTail` 直接调用 [EVT-133](TheoremIndex.md#evt-133)，主工程的 `Tests.EventTailLink` 验证低层跳变时末次衔接失败。末段的独立内核重放命令见[使用指南](LibraryUsage.md#brake-tail)。
 
 <a id="multi-agent"></a>
 
@@ -1688,7 +1696,9 @@ $$
 | 各观测量相对段首的增长界 | 统一取 5 | 至少为 $(n+1)(n+2)$ |
 | $t=1$ 的问题 | 时钟不覆盖 1，物理轨迹可延长 | 时钟不覆盖 1，完整状态无连续延拓 |
 
-因此，单靠严格内点不足以推出共同正裕量，单靠共同正裕量也无法排除增长界发散。对反例 155，[更换任意允许输入后闭区间经典解的存在范围](../Tests/Counterexamples/FixedEscapePath.lean#L178)仍严格限于 $b<1$。这个量词针对 $[0,b]$ 上单条经典解。原最优轨迹的不可连续延拓则直接排除了在其后接续的可能。
+因此，单靠严格内点不足以推出共同正裕量，单靠共同正裕量也无法排除增长界发散。
+
+反例 155 的[闭段解存在判据](../Tests/Counterexamples/FixedEscapePath.lean#L178)区分两个方向。对给定初态，任何允许输入下的 $[0,b]$ 经典解都要求 $b<1$。反过来，对每个 $0\le b<1$，至少存在一个允许输入和一条相应的经典解，可取 $u\equiv0$。这不保证每个允许输入都能执行到该时刻。原最优轨迹也[无法连续延拓至 $t=1$](../Tests/Counterexamples/FixedEscapePath.lean#L102)。
 
 ### 如何检查时钟
 

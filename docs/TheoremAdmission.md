@@ -218,13 +218,18 @@ python -B scripts/test_evidence.py -v
 
 每行依次写十进制编号、用途、仓库相对路径、源码中的声明名，用制表符分隔。路径使用 `/`，声明名在文件内须唯一。新增链接前先核对原证明，已有相同目标可复用登记。源码移动行号后只需修订文档的 `#L`，改名或换文件时同步复核登记表。不得根据待检查的链接自动重建登记表，否则会把错误目标一同写入。
 
+同一编号只有一个辅助目标时可简写为 `support`。有多个辅助目标时，每个目标都要登记为 `support:用途`。用途取编号后“的”字之后的文字，省略“的”时取编号前紧邻“反例”或“负例”的“复用”或“复验”。同一目标的不同说法用 `|` 分隔。同一编号下，每种说法只允许对应一个文件和声明，不能在不同目标间共用。
+
 ```tsv
 case	role	path	declaration
 146	main	Tests/Counterexamples/VectorTrigger.lean	counterexample146
-147	support	Tests/RobustHold.lean	first_hold
+147	support:轨迹和监测量	Tests/DelayedPlant.lean	x_one
+147	support:安全前缀	Tests/RobustHold.lean	first_hold
+153	support:修正族|修正层族	Tests/HighUniform.lean	common
+153	support:递推族	Tests/HighUniform.lean	repaired
 ```
 
-检查器验证链接身份及证据用途。数学内容、假设和适用域仍由人工复核。运行[检查与回归](#evidence-checks)后，核对[五类验收样本](Chapter7Remediation.md#p3-03)。
+例如，`反例 153 的修正族` 引用共同界存在性证明 `common`，`反例 153 的递推族` 引用逐输入一致性证明 `repaired`。两个链接指向同一文件，互换后检查应失败。数学内容、假设和适用域仍由人工复核。运行[检查与回归](#evidence-checks)后，核对[五类验收样本](Chapter7Remediation.md#p3-03)及以上用途错配。
 
 <a id="chapter-membership"></a>
 

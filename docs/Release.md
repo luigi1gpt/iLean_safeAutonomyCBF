@@ -11,6 +11,22 @@
 
 正式项目标签采用 `vX.Y.Z`。工具链使用自己的版本号。例如，`v0.1.0`、`v0.2.0`、`v0.3.0` 均使用 Lean 与 Mathlib `v4.37.0-rc2`。定理历史的 `v0.2.0-dev` 与 `v0.3.0-dev` 标记保留了开发阶段的新增记录。使用已发布的代码时，请引用正式版本标签。
 
+<a id="candidate-v0-7-0"></a>
+
+## v0.7.0 发布准备
+
+**候选版尚未正式发布。** 稳定版本仍为 [v0.6.0](#v0-6-0)。试用第 7 章请在下游[固定完整提交号](LibraryUsage.md#chapter7-snapshot)。正式发布前，不使用拟议标签作依赖。
+
+| 核验对象 | 依据与验收条件 |
+| --- | --- |
+| 基线 | [PR #81](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/pull/81) 合入 [`8838bfb`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/8838bfba1dafa26734e6f10ae37f4708d8a72ab6)，[主分支 CI #258](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/52579312963) 通过。[最终复审报告](第7章_最终复审与版本发布条件核查_8838bfb.pdf)确认初审 18 项全部关闭。该 CI 对应复审快照，候选提交另验。 |
+| 复审处置 | [9 项 P3 与两项版本准备](Chapter7Remediation.md#final-review)逐项列出修改及复核入口。与复审基线相比，Lean 源码、工具链、依赖锁与定理编号历史保持不变。 |
+| 版本和历史 | [Lake](../lakefile.toml) 为 `0.7.0`，[版本记录](../CHANGELOG.md)已设带日期的独立段落。[历史](TheoremHistory.tsv)在 `v0.6.0` 的 1156 条记录后追加 436 条 `v0.7.0-dev`，其中 MDL 22 条、EVT 414 条。 |
+| 验证范围 | 主库 270 个模块（含总入口）、示例 142 个、测试 425 个、[下游](../integration/Downstream/lakefile.toml) 92 个，共 929 个模块。核对全部 1592 条公开定理与引理，独立工程按提交号验证。 |
+| 远端条件 | 在发布准备 PR 合并后选定 `master` 最新提交。核对该 SHA 的 [Lean Action CI](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/workflows/lean_action_ci.yml) 和两项任务，再以同一完整 SHA 和 `v0.7.0` 运行 [Project release check](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/workflows/release-check.yml)。 |
+
+[预检通过](#手动运行只读预检)仅确认该提交符合发布检查条件。创建正式标签与 Release 须另行授权。
+
 <a id="candidate-v0-6-0"></a>
 <a id="v0-6-0"></a>
 

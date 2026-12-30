@@ -1,6 +1,6 @@
 # 第 7 章只读审查整改台账
 
-[只读审查报告](第7章_未知动力学与事件触发控制理论库只读审查报告_67cc49b.pdf) · [路线 11](BookMap.md#step-11) · [逐式核查](Chapter7Coverage.md) · [P1-01 验收](#p1-01) · [P1-02 验收](#p1-02) · [P1-03 验收](#p1-03) · [P1-04 验收](#p1-04) · [P1 联合验收](#p1-joint) · [P2-01 验收](#p2-01) · [P2-02 验收](#p2-02) · [P2-03 验收](#p2-03) · [P2-04 验收](#p2-04) · [P2-01 至 P2-04 联合验收](#p2-first) · [P2-05 验收](#p2-05) · [P2-06 验收](#p2-06) · [P2-07 验收](#p2-07) · [P2-08 验收](#p2-08) · [P2-09 验收](#p2-09) · [P2-05 至 P2-09 联合验收](#p2-second) · [P2-10 验收](#p2-10) · [P2-11 验收](#p2-11) · [第四批联合验收](#p2-final) · [P3-01 验收](#p3-01) · [P3-02 验收](#p3-02) · [P3-03 验收](#p3-03) · [P3 联合验收](#p3-joint) · [稳定版 v0.6.0](Release.md#v0-6-0)
+[只读审查报告](第7章_未知动力学与事件触发控制理论库只读审查报告_67cc49b.pdf) · [路线 11](BookMap.md#step-11) · [逐式核查](Chapter7Coverage.md) · [P1-01 验收](#p1-01) · [P1-02 验收](#p1-02) · [P1-03 验收](#p1-03) · [P1-04 验收](#p1-04) · [P1 联合验收](#p1-joint) · [P2-01 验收](#p2-01) · [P2-02 验收](#p2-02) · [P2-03 验收](#p2-03) · [P2-04 验收](#p2-04) · [P2-01 至 P2-04 联合验收](#p2-first) · [P2-05 验收](#p2-05) · [P2-06 验收](#p2-06) · [P2-07 验收](#p2-07) · [P2-08 验收](#p2-08) · [P2-09 验收](#p2-09) · [P2-05 至 P2-09 联合验收](#p2-second) · [P2-10 验收](#p2-10) · [P2-11 验收](#p2-11) · [第四批联合验收](#p2-final) · [P3-01 验收](#p3-01) · [P3-02 验收](#p3-02) · [P3-03 验收](#p3-03) · [P3 联合验收](#p3-joint) · [最终复审报告](第7章_最终复审与版本发布条件核查_8838bfb.pdf) · [复审修订](#final-review) · [稳定版 v0.6.0](Release.md#v0-6-0)
 
 <a id="checkpoint"></a>
 
@@ -8,7 +8,7 @@
 
 报告审查 [`67cc49b`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/67cc49b2e108075529c827ea8221810eed44af2b)。[PR #76](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/pull/76) 仅新增报告，合入主分支 [`5dd4287`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/5dd428768dcd14cb20d9eb6e067c9b5e578a2045)。[工作分支](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/52217059004)、[合并请求](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/52217098936)和[主分支](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/52220553085)的 `build` 与 `release-check-tests` 均通过。以下整改从该检查点开始，单独验收。
 
-| 等级 | 报告所列问题 | 本地完成 | 待处理 |
+| 等级 | 报告所列问题 | 已验收 | 待处理 |
 | --- | ---: | ---: | ---: |
 | P0 | 0 | 0 | 0 |
 | P1 | 4 | [4](#p1-joint) | 0 |
@@ -16,7 +16,7 @@
 | P3 | 3 | [3](#p3-joint) | 0 |
 | **合计** | **18** | **18** | **0** |
 
-整改进度 **18 / 18** 与本章路线 **7 / 7** 分开统计。四项 P1 已随 [PR #77](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/pull/77) 合入 [`ae8081a`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/ae8081a28f586c768ff773f38b611ffbcd4ed993)，[主分支验证](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/52302473225)通过。[P2-01 至 P2-04](#p2-first) 已合入 `b3a1f11`。[P2-05 至 P2-09](#p2-second) 已随 [PR #79](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/pull/79) 合入 [`8fda2e9`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/8fda2e976e816a44f45287741997fee2ff3f1f5b)。[P2-10 与 P2-11](#p2-final) 已随 [PR #80](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/pull/80) 合入 [`ce0f30f`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/ce0f30f6ceec09ab7ad1f458036f8e962e1ddba0)，[主分支验证](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/52549415861)通过。[三项 P3](#p3-joint) 已完成联合验收。项目版本保持 `0.6.0`。
+整改进度 **18 / 18** 与本章路线 **7 / 7** 分开统计。四项 P1 已随 [PR #77](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/pull/77) 合入 [`ae8081a`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/ae8081a28f586c768ff773f38b611ffbcd4ed993)，[主分支验证](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/52302473225)通过。[P2-01 至 P2-04](#p2-first) 已合入 `b3a1f11`。[P2-05 至 P2-09](#p2-second) 已随 [PR #79](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/pull/79) 合入 [`8fda2e9`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/8fda2e976e816a44f45287741997fee2ff3f1f5b)。[P2-10 与 P2-11](#p2-final) 已随 [PR #80](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/pull/80) 合入 [`ce0f30f`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/ce0f30f6ceec09ab7ad1f458036f8e962e1ddba0)，[主分支验证](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/52549415861)通过。[三项 P3](#p3-joint) 已随 [PR #81](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/pull/81) 合入 [`8838bfb`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/8838bfba1dafa26734e6f10ae37f4708d8a72ab6)，[主分支 CI #258](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/52579312963) 通过。复审基线的项目版本为 `0.6.0`。
 
 <a id="p1-01"></a>
 
@@ -626,4 +626,26 @@ Lean 内核重放通过。按源文件核对，主库含总入口 248 个模块�
 | 内核重放 | 主库含总入口 270 个、示例 142 个、测试 425 个、独立下游 92 个，共 929 个不同模块。逐文件比对清单。 |
 | 独立调用 | 另建仅以本库为直接依赖的 Lake 工程，合并七个客户端模块和两个调用模块，完成构建、证明依赖检查与重放。九个模块单独核验，未重复计数。 |
 
-第 7 章路线 7 / 7，P3 完成 3 / 3，整改 18 / 18。三项 P3 在同一合并请求中交付，远端验收依据为该合并请求和合并提交对应的 [Lean Action CI](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/workflows/lean_action_ci.yml) 记录。保持 `v0.6.0`。
+第 7 章路线 7 / 7，P3 完成 3 / 3，整改 18 / 18。[PR #81](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/pull/81) 合入 [`8838bfb`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/8838bfba1dafa26734e6f10ae37f4708d8a72ab6)，[主分支 CI #258](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/52579312963) 的 `build` 与 `release-check-tests` 均通过。本次合并保持 `0.6.0`。
+
+<a id="final-review"></a>
+
+## 第 7 章最终复审与 v0.7.0 发布准备
+
+[最终复审报告](第7章_最终复审与版本发布条件核查_8838bfb.pdf)核查了 [`8838bfb`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/8838bfba1dafa26734e6f10ae37f4708d8a72ab6)。初审 18 项全部关闭，未发现新增 P0、P1 或 P2。报告第 22–24 页的九项 P3 与第 25 页的两项版本准备如下，单独记录，不改变初审统计。
+
+| 编号 | 处置与复核依据 |
+| --- | --- |
+| F-01 | [反例直链登记](CounterexampleLinks.tsv)区分同一编号下的不同辅助用途。[回归测试](../scripts/test_evidence.py)核验反例 153 的共同界指向 `common`，错换为 `repaired` 时应报错，另核验反例 147 的安全前缀。 |
+| F-02 | [首页](../README.md#形式化路线)、[路线 11](BookMap.md#step-11)和[整改检查点](#checkpoint)统一为路线 7 / 7、整改 18 / 18，并补录 [PR #81](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/pull/81)、[`8838bfb`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/8838bfba1dafa26734e6f10ae37f4708d8a72ab6) 与[主分支 CI #258](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/52579312963)。 |
+| F-03 | [反例 155 的时域](Chapter7Coverage.md#full-execution)将每条合规解的必要条件与每个短时域上至少有一条解分开。反向见证为零输入。 |
+| F-04 | [式 (7.28) 的分项与联合界](Chapter7Coverage.md#row722)限定同一域和相同输入列界。已证算例在零输入时分项行取 −2、联合行取 2。 |
+| F-05 | [多段复验](Chapter7Coverage.md#verify-multi)补入 `Tests.EventTailLink`、`IntegralDemo.BrakeTail` 及 [EVT-133 的实际调用](LibraryUsage.md#brake-tail)。 |
+| F-06 | [EVT-052](TheoremIndex.md#evt-052)、[EVT-202](TheoremIndex.md#evt-202)区分轨迹驻域和阶证书域。[EVT-097](TheoremIndex.md#evt-097)、[EVT-098](TheoremIndex.md#evt-098)分别列明增益、端点及严格改善条件。 |
+| F-07 | [EVT-192](TheoremIndex.md#evt-192)、[EVT-383](TheoremIndex.md#evt-383)明确可行时须返回最优对、最优时须提供同一力的保持证书。末点只需重新可行和相应预算，不新增执行段。 |
+| F-08 | [EVT-403](TheoremIndex.md#evt-403) 至 [EVT-410](TheoremIndex.md#evt-410)区分速度项的下界、下确界和最小值，避免误用速度区间端点。 |
+| F-09 | [EVT-414](TheoremIndex.md#evt-414)单列正长闭段、正阻力系数、零点连续性和二维初值。 |
+| V-01 | [Lake 项目版本](../lakefile.toml)改为 `0.7.0`，Lean 与 Mathlib 仍为 `v4.37.0-rc2`。 |
+| V-02 | [版本记录](../CHANGELOG.md)新增带日期的 `v0.7.0` 段，保留原始开发记录和[编号历史](TheoremHistory.tsv)。 |
+
+[发布准备的验收条件](Release.md#candidate-v0-7-0)适用于合并后的新提交。原复审报告保留基线状态，正式标签与 Release 留待另行授权。
