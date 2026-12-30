@@ -149,8 +149,13 @@ def case_sources(root: Path, numbers: set[int], errors: list[str]) -> dict:
             if n not in numbers:
                 errors.append(f"{loc}: counterexample {n} missing from {CASES}")
                 continue
+            role, sep, suffix = role.partition(":")
             if role not in ("main", "support", "module") or (role == "module") != (name == "-"):
                 errors.append(f"{loc}: invalid evidence role or declaration")
+                continue
+            purposes = tuple(s.strip() for s in suffix.split("|")) if sep else ()
+            if (sep and role != "support") or "" in purposes or len(set(purposes)) != len(purposes):
+                errors.append(f"{loc}: invalid support purpose")
                 continue
             path = (root / file).resolve()
             if (not path.is_relative_to(root) or path.relative_to(root).as_posix() != file
@@ -174,7 +179,14 @@ def case_sources(root: Path, numbers: set[int], errors: list[str]) -> dict:
             key = (path, at)
             if key in sources[n]:
                 errors.append(f"{loc}: duplicate target for counterexample {n}: {file} {name}")
-            sources[n][key] = (role, f"{file} {name}")
+                continue
+            # A single support target may omit a purpose. With several targets
+            # the labels must distinguish them, including aliases for one proof.
+            if role == "support":
+                for other, labels, dest in sources[n].values():
+                    if other == role and (not labels or not purposes or set(labels).intersection(purposes)):
+                        errors.append(f"{loc}: ambiguous support purpose for counterexample {n} with {dest}")
+            sources[n][key] = (role, purposes, f"{file} {name}")
     return sources
 
 
@@ -186,18 +198,20 @@ def check_case_source(label: str, target: Path, line: int | None, loc: str,
         return
     first = case_number(match[1])
     role = "main"
+    purpose = ""
+    prefix = label[:match.start()].rstrip()
+    suffix = label[match.end():].strip()
     if line is None:
         role = "module"
-    elif (label[:match.start()].rstrip().endswith(("复用", "复验"))
-          or label[match.end():].strip().startswith("的")):
+    elif prefix.endswith(("复用", "复验")) or suffix.startswith("的"):
         role = "support"
+        purpose = suffix[1:].strip() if suffix.startswith("的") else prefix[-2:]
 
     for n in case_group(label, first, match.end(), numbers, loc, errors):
-        allowed = sources.get(n, {})
-        actual = allowed.get((target, line))
-        if not actual or actual[0] != role:
-            expected = sorted(dest for r, dest in allowed.values() if r == role)
-            detail = ", ".join(expected) or f"no {role} entry in {CASE_SOURCES}"
+        allowed = {key: dest for key, (r, labels, dest) in sources.get(n, {}).items()
+                   if r == role and (not labels or purpose in labels)}
+        if (target, line) not in allowed:
+            detail = ", ".join(sorted(allowed.values())) or f"no {role} entry in {CASE_SOURCES}"
             errors.append(f"{loc}: [{label}] counterexample {n} expected {role}: {detail}")
 
 

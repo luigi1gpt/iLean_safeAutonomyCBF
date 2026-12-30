@@ -2,6 +2,22 @@
 
 ## 未发布
 
+## v0.7.0 · 2026-12-30
+
+**第 7 章 · 未知动力学与事件触发控制**　[发布准备](docs/Release.md#candidate-v0-7-0) · [逐式核查](docs/Chapter7Coverage.md) · [独立下游](docs/LibraryUsage.md#chapter7-snapshot)
+
+本节日期为候选版本整理日期。尚未创建 `v0.7.0` 标签或 Release，当前稳定版本仍为 `v0.6.0`。
+
+- 新增 71 个专题模块、436 条公开定理与引理、24 个编号反例和 32 个下游模块。全库共 269 个专题模块、1592 条公开定理与引理、168 个编号反例、92 个下游模块。
+- [模型匹配](docs/Chapter7Coverage.md#matching)区分坐标阶、输出阶和受限输入可行性。[定理 7.1](docs/Chapter7Coverage.md#robust721)与[定理 7.2](docs/Chapter7Coverage.md#high-hold)给出单保持段条件版。跨段安全另需重启、低层衔接与时间覆盖。
+- [多智能体推广](docs/Chapter7Coverage.md#multi-agent)核查同一输入、物理相容性与符号监测。[未知车辆动力学 ACC](docs/Chapter7Coverage.md#acc73)覆盖采样间安全、有限步递归可行性、扰动跳变与低速解存在性。实际应用仍须提供相应执行证书。
+- [最终复审报告](docs/第7章_最终复审与版本发布条件核查_8838bfb.pdf)确认初审 18 项全部关闭。[复审的 9 项 P3](docs/Chapter7Remediation.md#final-review)已处理，涵盖反例辅助证据、进度、时域量词、极值比较、尾段复验及定理索引。
+- 保留 `v0.6.0` 既有的 1156 条公开编号和类型指纹。新增的 22 条 MDL 与 414 条 EVT 记录保留 `v0.7.0-dev` 标识。Lean 与 Mathlib 均为 `v4.37.0-rc2`。
+
+### 开发与整改记录
+
+以下记录按开发时点保留。当时的版本号、进度和工作范围均对应各自批次。
+
 ### 第 7 章 · P3-03 反例直链核对及三项 P3 联合验收
 
 - 新增[反例直链登记表](docs/CounterexampleLinks.tsv)。按编号核对主声明、辅助证据与整文件链接，修复跨文件错号及同文件错声明两类漏报。补充早期章节的编号和辅助用途，保留原证明与历史编号。

@@ -114,6 +114,26 @@ class CaseLinkTests(unittest.TestCase):
                 self.assertEqual(len(errors), 1)
                 self.assertIn(detail, errors[0])
 
+    def test_support_purposes(self):
+        first = "118\tsupport:首段|安全前缀\tA.lean\tfirst_hold\n"
+        second = "118\tsupport:复用\tB.lean\tfirst_hold\n"
+        self.assertEqual(self.diagnostics(
+            "[反例 118 的首段](A.lean#L3) [负例一百一十八的安全前缀](A.lean#L3) "
+            "[复用反例 118](B.lean#L3)", sources=first + second), [])
+        for bad in ("[反例 118 的安全前缀](B.lean#L3)", "[复用反例 118](A.lean#L3)",
+                    "[反例 118 的未登记用途](B.lean#L3)"):
+            with self.subTest(link=bad):
+                error, = self.diagnostics(bad, sources=first + second)
+                self.assertIn("expected support", error)
+        for role in ("support", "support:首段", "support:复用|安全前缀"):
+            with self.subTest(role=role):
+                error, = self.diagnostics("", sources=first + second.replace("support:复用", role))
+                self.assertIn("ambiguous support purpose", error)
+        for role in ("main:首段", "support:", "support:首段|", "support:首段|首段"):
+            with self.subTest(role=role):
+                error, = self.diagnostics("", sources=first.replace("support:首段|安全前缀", role))
+                self.assertIn("invalid support purpose", error)
+
     def test_wrong_existing_anchor(self):
         errors = self.diagnostics("Heading\n[反例 118](docs/Assumptions.md#pacbf-118)")
         self.assertEqual(len(errors), 1)
@@ -254,16 +274,19 @@ class EvidenceTests(unittest.TestCase):
             print(f"Detected and restored {', '.join(changes)}:\n" + "\n".join(output.splitlines()[:-1]))
         return output
 
+    def theorem_ref(self, file, name):
+        # Keep the fault a valid declaration even if line numbers change.
+        path = Path("Tests") / file
+        lines = lean_lines(self.root / path)
+        at, = (i for i, row in enumerate(lines, 1)
+               if re.match(rf"^theorem {name}\b", row.strip()))
+        return f"../{path.as_posix()}#L{at}"
+
     def test_direct_counterexample_faults(self):
         doc = "Chapter7Coverage.md"
 
         def ref(file, name):
-            # Keep the fault a valid declaration even if line numbers change.
-            path = Path("Tests/Counterexamples") / file
-            lines = lean_lines(self.root / path)
-            at, = (i for i, row in enumerate(lines, 1)
-                   if re.match(rf"^theorem {name}\b", row.strip()))
-            return f"../{path.as_posix()}#L{at}"
+            return self.theorem_ref(Path("Counterexamples") / file, name)
 
         for n, file, wrong in (
             (146, "VectorTrigger.lean", ref("InterSampleACC.lean", "counterexample151")),
@@ -286,14 +309,21 @@ class EvidenceTests(unittest.TestCase):
             with self.subTest(link=new):
                 self.fault({doc: lambda s: s.replace(old, new, 1)}, detail)
 
-    def test_legal_supporting_declaration(self):
-        doc = self.root / "docs/Chapter7Coverage.md"
-        link = re.search(r"\[反例 147 的安全前缀\]\(\.\./Tests/RobustHold\.lean#L(\d+)\)",
-                         doc.read_text(encoding="utf-8"))
-        self.assertIsNotNone(link)
-        self.assertIsNone(check_line(self.root / "Tests/RobustHold.lean", int(link[1]),
-                                     "`first_hold`", True))
-        self.check(0)
+    def test_chapter7_supporting_declarations(self):
+        # Both wrong targets are real, registered support for the same case.
+        def swap(text):
+            for label, file, name, other, wrong in (
+                ("反例 147 的安全前缀", "RobustHold.lean", "first_hold", "DelayedPlant.lean", "x_one"),
+                ("反例 153 的修正族", "HighUniform.lean", "common", "HighUniform.lean", "repaired"),
+            ):
+                good = f"[{label}]({self.theorem_ref(file, name)})"
+                self.assertIn(good, text)
+                text = text.replace(good, f"[{label}]({self.theorem_ref(other, wrong)})", 1)
+            return text
+
+        self.fault({"Chapter7Coverage.md": swap},
+                   "counterexample 147 expected support: Tests/RobustHold.lean first_hold",
+                   "counterexample 153 expected support: Tests/HighUniform.lean common")
 
     def test_counterexample_links_in_coverage(self):
         doc = "Chapter6Coverage.md"

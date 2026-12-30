@@ -17593,10 +17593,10 @@ import ILeanSafeAutonomyCBF
 | --- | --- |
 | 英文名称 | Safety on a finite hold without a hit |
 | 来源 | [第 7.2.1 节 · 定理 7.1（项目推论）](Chapter7Coverage.md#safety721) |
-| 数学假设 | 有效行非负，共同保持解驻域且真实速度连续，安全起点、中心一致、真实一阶输出、比较函数零点条件，严格起步且至终点均无触界。 |
+| 数学假设 | 有限监测与输入通道，有效界 `Bound` 的鲁棒行非负。真实输出在 $D$ 上为一阶。$[a,b]$ 上给定同一合规常指令的共同保持解， $x(t)\in D$、$y(t)\in C.X$，真实速度连续。起点输出非负，`C.center` 为 $y(a)$，$\alpha(0)=0$。监测量在 $a$ 严格入盒，在 $(a,b]$ 无分量触界。 |
 | 数学结论 | 所给闭段内真实输出及真实一阶 CBF 表达式非负。 |
 | Lean 声明 | [`SafeAutonomyCBF.EventDriven.Bound.no_hit`](../ILeanSafeAutonomyCBF/EventDriven/Safety.lean#L90) |
-| 适用限制 | 不延长给定解的时间域。 |
+| 适用限制 | 无需模型侧相对阶证书。不延长给定解的时间域。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
 <a id="evt-053"></a>
@@ -18227,7 +18227,7 @@ import ILeanSafeAutonomyCBF
 | --- | --- |
 | 英文名称 | High order hold safety from certified bounds |
 | 来源 | [第 7.2.2 节 · 定理 7.2（项目推论）](Chapter7Coverage.md#safety722) |
-| 数学假设 | 正阶正时长，共同保持解、模型域与中心一致、误差光滑、递推一致、各层初值与增益符号合规，闭界及半开段严格界，鲁棒行非负且严格或最高阶系数非零。 |
+| 数学假设 | $m>0$，$a<b$，给定共同保持解，模型轨迹留在 $P.X$，中心为 $y(a)$。误差在 $[a,b]$ 上为 $C^m$，逐点递推一致。所有 $i<m$ 层初值非负，$s<0$ 时 $\alpha_i(s)\le 0$，且 $\alpha_{m-1}(0)=0$。监测量在 $[a,b]$ 内满足闭界，在 $[a,b)$ 内严格入盒。经认证的鲁棒行非负，且在 $[a,b)$ 每一点，鲁棒行严格为正或最高阶误差系数非零。 |
 | 数学结论 | 整个闭段真实输出、各受约束层及末行均非负。 |
 | Lean 声明 | [`SafeAutonomyCBF.EventDriven.HighBound.on_hold`](../ILeanSafeAutonomyCBF/EventDriven/HighSafety.lean#L62) |
 | 适用限制 | 有限观测及输入方向，不要求极值取到。 |
@@ -18241,10 +18241,10 @@ import ILeanSafeAutonomyCBF
 | --- | --- |
 | 英文名称 | Conditional Theorem 7.2 through first contact |
 | 来源 | [第 7.2.2 节 · 定理 7.2（条件修正版）](Chapter7Coverage.md#safety722) |
-| 数学假设 | 阶数大于一，精确极值与非负鲁棒行，共同保持解、模型域与中心一致、误差光滑、递推一致、各层初值与增益合规，严格起步、首次分量触界前最高阶系数非零。 |
+| 数学假设 | $m>1$，有限监测与输入通道，具备精确极值证书 `HighExact`，且所用指令的含余项鲁棒行非负。给定共同保持解，模型轨迹留在 $P.X$，中心为 $y(a)$。误差在 $[a,b]$ 上为 $C^m$，逐点递推一致。对每个 $i<m$，第 $i$ 层初值非负，且对所有 $s<0$ 有 $\alpha_i(s)\le 0$。另需 $\alpha_{m-1}(0)=0$。监测量在 $a$ 严格入盒，$b>a$ 是首次分量触界时刻，最高阶误差系数在 $[a,b)$ 处处非零。 |
 | 数学结论 | 直至首次触界且含终点，真实输出、受约束层和末行非负。 |
 | Lean 声明 | [`SafeAutonomyCBF.EventDriven.theorem72_on_hold`](../ILeanSafeAutonomyCBF/EventDriven/HighSafety.lean#L106) |
-| 适用限制 | 不推出下一次重置可行、全时解或多段覆盖。 |
+| 适用限制 | 即使鲁棒行严格为正，本条仍要求最高阶误差系数非零。若改用严格正行保证严格改善，见 [EVT-097](#evt-097)。本条不推出下一次重置可行、全时解或多段覆盖。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
 <a id="evt-099"></a>
@@ -19569,8 +19569,8 @@ import ILeanSafeAutonomyCBF
 | --- | --- |
 | 英文名称 | Recursive feasibility and intersample safety on a finite horizon |
 | 来源 | [第 7 章 · 传感器裕量与递归可行性（项目推论）](Chapter7Coverage.md#hold73) |
-| 数学假设 | 初始两层非负，各决策点含终点有制动裕量。可行时求解并执行，经验证的物理余量和速率逐段衔接。 |
-| 数学结论 | 每个决策点有唯一最优对，前 N 段执行最优解，整个闭时域两层安全。 |
+| 数学假设 | 初始两层非负，所有 $i\le N$ 的决策点均有制动预算。对每个 $i<N$，若该点 QP 可行，则指定返回值 $z_i$ 是最优对。若 $z_i$ 最优，则同一力在该闭段满足 `Follows` 且有 `Guard` 监测证书。各段读数还原同一物理余量和速率。 |
+| 数学结论 | 含终点的 $N+1$ 个决策点均可行且有唯一最优对，前 $N$ 段执行指定最优对，整个闭时域两层安全。 |
 | Lean 声明 | [`SafeAutonomyCBF.EventDriven.Gap.Execution.recursive`](../ILeanSafeAutonomyCBF/EventDriven/GapHold.lean#L124) |
 | 适用限制 | 不构造任意随机样本下的全局解，终点不要求再执行一段。 |
 | 验证状态 | ✅ Lean 4 已验证 |
@@ -19713,10 +19713,10 @@ import ILeanSafeAutonomyCBF
 | --- | --- |
 | 英文名称 | Safety through first contact after a guarded decision |
 | 来源 | [第 7 章 · 算法 1 换指令后的严格重启（项目推论）](Chapter7Coverage.md#restart-program) |
-| 数学假设 | 满足严格入盒引理的各项输入条件和有限监测、精确极值、比较函数零点、中心一致、一阶匹配、安全初值、驻域、对应共同解、真实速度连续及首次触界。 |
+| 数学假设 | 有限监测与输入通道。在原硬可行集上，$G$ 逐分量给出速差绝对值的上界，$\eta>0$，实际决策对通过闭裕量筛选且可行。按 `IsModelReset` 重置，`Q.y` 和 `C.center` 均为 $y(a)$，状态误差和模型位移半径均为正。具备精确极值证书 `Exact`，$\alpha(0)=0$，起点输出非负。`MatchesOutput` 要求真实域 $D$ 和模型域 $B$ 各有一阶证书。$[a,b]$ 上给定所选指令的共同保持解，$x(t)\in D$、$y(t)\in C.X$，真实速度连续，$b>a$ 是首次分量触界时刻。 |
 | 数学结论 | 闭保持段上真实安全函数及一阶 CBF 表达式均非负。 |
 | Lean 声明 | [`SafeAutonomyCBF.EventDriven.Program.guarded_safe_on_hold`](../ILeanSafeAutonomyCBF/EventDriven/RestartProgram.lean#L158) |
-| 适用限制 | 证明针对实际执行的可行对。未构造共同解、下一次可行指令或无限段覆盖。 |
+| 适用限制 | 模型轨迹无需全段留在阶证书域 $B$。本条不构造共同解、下一次可行指令或无限段覆盖。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
 <a id="high-uniform"></a>
@@ -22295,10 +22295,10 @@ import ILeanSafeAutonomyCBF
 | --- | --- |
 | 英文名称 | Finite-horizon certification with rate jumps |
 | 来源 | [第 7.3 节 · 扰动路径与切换层传递（项目补充定理）](Chapter7Coverage.md#gap-jump) |
-| 数学假设 | 给定 `JumpExecution` 的逐点制动预算、可行才求优、最优才执行、保持及读数证书、相邻实际力和跳量关系，初始两层非负。 |
-| 数学结论 | 全套 `Certified` 结论等价于每次向下跳变量均由左侧第一层覆盖，含末点右迹。 |
+| 数学假设 | 给定 `JumpExecution`，初始两层非负，所有 $i\le N$ 的决策点按右侧速率满足闭窗口制动预算。对每个 $i<N$，若闭窗口 QP 可行，则指定返回值 $z_i$ 是最优对。若 $z_i$ 最优，则同一力在该闭段满足 `Follows` 且有 `HoldBudget` 证书。各段读数还原共同物理余量和本段速率，下一窗口以本段实际力为中心，切换时右侧速率等于左侧速率加 $\delta_i$。 |
+| 数学结论 | 全套 `Certified` 结论成立当且仅当每次切换均有 $\delta_i\ge -\psi_1^-$，含末点右迹。结论包括 $N+1$ 点可行且最优对唯一、前 $N$ 段最优执行与严格重启、段内和切换两侧的两层安全。 |
 | Lean 声明 | [`SafeAutonomyCBF.EventDriven.Gap.JumpExecution.recursive_iff`](../ILeanSafeAutonomyCBF/EventDriven/GapSwitch.lean#L82) |
-| 适用限制 | 必要性针对包含右侧第一层非负的联合结论。仅就 QP 可行性或物理余量而言没有此必要性。 |
+| 适用限制 | 终点无需再执行一段。跳量条件的必要性针对包含右侧第一层非负的联合结论，仅就 QP 可行性或物理余量而言没有此必要性。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
 <a id="evt-384"></a>
@@ -22535,7 +22535,7 @@ import ILeanSafeAutonomyCBF
 
 | 属性 | 内容 |
 | --- | --- |
-| 英文名称 | Lifting a speed lower bound |
+| 英文名称 | Lifting a lower bound on the speed term |
 | 来源 | [第 7.3 节 · 低速阻力与鲁棒力界（项目补充定理）](Chapter7Coverage.md#speed-floor) |
 | 数学假设 | $L$ 是速度项下界。 |
 | 数学结论 | 每个盒内读数的鲁棒行至少为 $L+C-u/M$。 |
@@ -22573,30 +22573,30 @@ import ILeanSafeAutonomyCBF
 
 <a id="evt-403"></a>
 
-### EVT-403 · 力上限对速度下界的灵敏度
+### EVT-403 · 力上限对速度项下界的灵敏度
 
 | 属性 | 内容 |
 | --- | --- |
 | 英文名称 | Change in force cap |
 | 来源 | [第 7.3 节 · 低速阻力与鲁棒力界（项目补充定理）](Chapter7Coverage.md#speed-floor) |
-| 数学假设 | 同一盒与模型，两个速度项参数 $K,L$。 |
-| 数学结论 | 两力上限之差为 $(K-L)M$。 |
+| 数学假设 | 固定模型与盒，令 $K,L$ 为速度项 $F_n(v)/M-2v$ 的两个下界参数，代数恒等式允许任意实数取值。 |
+| 数学结论 | 截入物理力区间前，$\operatorname{cap}(K)-\operatorname{cap}(L)=(K-L)M$。 |
 | Lean 声明 | [`SafeAutonomyCBF.EventDriven.Gap.FloorDecision.cap_sub`](../ILeanSafeAutonomyCBF/EventDriven/GapFloorProgram.lean#L50) |
-| 适用限制 | 尚未截入物理力区间。 |
+| 适用限制 | 公式本身不证明参数是速度项在整个速度盒上的有效下界。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
 <a id="evt-404"></a>
 
-### EVT-404 · 硬约束集对速度下界的单调性
+### EVT-404 · 硬约束集对速度项下界的单调性
 
 | 属性 | 内容 |
 | --- | --- |
 | 英文名称 | Monotonicity of the hard force set |
 | 来源 | [第 7.3 节 · 低速阻力与鲁棒力界（项目补充定理）](Chapter7Coverage.md#speed-floor) |
-| 数学假设 | 同一决策数据，$L\le K$。 |
+| 数学假设 | 同一决策数据，速度项 $F_n(v)/M-2v$ 的下界参数满足 $L\le K$。 |
 | 数学结论 | 使用 $L$ 的硬可行集包含于使用 $K$ 的集合。 |
 | Lean 声明 | [`SafeAutonomyCBF.EventDriven.Gap.FloorDecision.hard_mono`](../ILeanSafeAutonomyCBF/EventDriven/GapFloorProgram.lean#L54) |
-| 适用限制 | 不保证严格包含。 |
+| 适用限制 | 不保证严格包含。将较大的参数用于安全保证时，仍须验证它在整个速度盒上都是有效下界。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
 <a id="evt-405"></a>
@@ -22607,7 +22607,7 @@ import ILeanSafeAutonomyCBF
 | --- | --- |
 | 英文名称 | Soundness of a lower bound force constraint |
 | 来源 | [第 7.3 节 · 低速阻力与鲁棒力界（项目补充定理）](Chapter7Coverage.md#speed-floor) |
-| 数学假设 | $L$ 是速度项下界，力满足相应 QP 硬约束。 |
+| 数学假设 | 对速度盒内每个 $v$ 都有 $L\le F_n(v)/M-2v$，力满足相应 QP 硬约束。 |
 | 数学结论 | 全盒鲁棒行非负。 |
 | Lean 声明 | [`SafeAutonomyCBF.EventDriven.Gap.FloorDecision.robust`](../ILeanSafeAutonomyCBF/EventDriven/GapFloorProgram.lean#L59) |
 | 适用限制 | 单向保证，尚需执行条件。 |
@@ -22621,10 +22621,10 @@ import ILeanSafeAutonomyCBF
 | --- | --- |
 | 英文名称 | Exact hard constraint via the infimum |
 | 来源 | [第 7.3 节 · 低速阻力与鲁棒力界（项目补充定理）](Chapter7Coverage.md#speed-floor) |
-| 数学假设 | $L$ 是给定独立盒上速度项的下确界。 |
+| 数学假设 | 给定独立盒，记其速度区间为 $I$，$L=\inf_{v\in I}(F_n(v)/M-2v)$。 |
 | 数学结论 | 硬约束等价于物理力区间与全盒鲁棒行非负同时成立。 |
 | Lean 声明 | [`SafeAutonomyCBF.EventDriven.Gap.FloorDecision.hard_iff`](../ILeanSafeAutonomyCBF/EventDriven/GapFloorProgram.lean#L65) |
-| 适用限制 | 不附加存在最小速度的要求。 |
+| 适用限制 | 无需速度项在 $I$ 上取得最小值。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
 <a id="evt-407"></a>
@@ -22677,7 +22677,7 @@ import ILeanSafeAutonomyCBF
 | --- | --- |
 | 英文名称 | Safety on a hold with a lower bound |
 | 来源 | [第 7.3 节 · 低速阻力与鲁棒力界（项目补充定理）](Chapter7Coverage.md#speed-floor) |
-| 数学假设 | 有效速度下界、同一力的保持解及监测证书、硬约束和两层初值非负。 |
+| 数学假设 | 对速度盒内每个 $v$ 都有 $L\le F_n(v)/M-2v$。力满足对应 QP 硬约束，闭段有同一力的保持解 `Follows` 和监测证书 `Guard`，两层初值非负。 |
 | 数学结论 | 闭保持段上车距余量及第一层均非负。 |
 | Lean 声明 | [`SafeAutonomyCBF.EventDriven.Gap.FloorDecision.safe_hold`](../ILeanSafeAutonomyCBF/EventDriven/GapFloorProgram.lean#L98) |
 | 适用限制 | 不从可行性推出解存在或无限次重启。 |
@@ -22691,7 +22691,7 @@ import ILeanSafeAutonomyCBF
 | --- | --- |
 | 英文名称 | Compatibility with the minimum based program |
 | 来源 | [第 7.3 节 · 低速阻力与鲁棒力界（项目补充定理）](Chapter7Coverage.md#speed-floor) |
-| 数学假设 | 原决策包含一个速度最小点。 |
+| 数学假设 | 原决策给出速度盒内使速度项 $F_n(v)/M-2v$ 取得最小值的点。 |
 | 数学结论 | 以该点的速度项值构造新 QP，得到与原问题相等的 `PointProblem`。 |
 | Lean 声明 | [`SafeAutonomyCBF.EventDriven.Gap.Decision.asFloor_qp`](../ILeanSafeAutonomyCBF/EventDriven/GapFloorProgram.lean#L111) |
 | 适用限制 | 包括残差、代价与硬约束，未改动力学。 |
@@ -22733,8 +22733,8 @@ import ILeanSafeAutonomyCBF
 | --- | --- |
 | 英文名称 | Classical speed and gap existence from rest |
 | 来源 | [第 7.3 节 · 低速阻力与鲁棒力界（项目补充定理）](Chapter7Coverage.md#speed-floor) |
-| 数学假设 | 同一冻结速度场，加上 $\dot z=q-v$，常量 $q$ 与初距给定。 |
-| 数学结论 | 正长闭段存在该初值的二维经典解当且仅当 $g(0)=0$。 |
+| 数学假设 | $a<b$，$c>0$，$g$ 在零点连续。闭段 $[a,b]$ 上的冻结方程为 $\dot v=g(v)-c\operatorname{sgn}(v)$、$\dot z=q-v$，常量 $q$ 与初距 $z(a)$ 给定，$v(a)=0$。 |
+| 数学结论 | 存在满足上述初值的二维经典解当且仅当 $g(0)=0$。充分性可取 $v(t)=0$、$z(t)=z(a)+q(t-a)$。 |
 | Lean 声明 | [`SafeAutonomyCBF.EventDriven.Gap.signed_gap_rest_iff`](../ILeanSafeAutonomyCBF/EventDriven/GapRest.lean#L91) |
 | 适用限制 | 不涵盖微分包含或仅几乎处处满足方程的解。 |
 | 验证状态 | ✅ Lean 4 已验证 |
