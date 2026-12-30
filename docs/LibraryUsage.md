@@ -1,6 +1,6 @@
 # CBF 理论库的使用方式与最终定位
 
-**[快速安装 v0.6.0](#public-dependency)** · [试用第 7 章](#chapter7-snapshot) · [锁定标签和示例](#chapter6-snapshot) · [下游构建与重放](#downstream-examples) · [第 7.1 节](#model-matching) · [受限输入迁移](#boundary-transfer) · [第 7.2.1 节基础部分](#event-hold) · [模型 CLF](#model-clf) · [目标排序与最优性](#objective-transfer) · [漂移更新](#drift-history) · [事件 2 驻留时间](#rate-dwell) · [提前触发与采样监测](#sample-guard) · [规范层与严格改善](#highest-tower) · [定理 7.1 单段版](#robust-hold) · [定理 7.2 单段版](#high-hold) · [多段安全](#multi-hold) · [一次制动后永久静止](#brake-tail) · [全时执行](#full-execution) · [ACC 闭裕量](#gap-margin) · [多智能体](#multi-agent) · [触零重启](#sign-restart) · [高阶共同自车](#shared-ego) · [扰动路径与切换层传递](#gap-jump) · [低速阻力与保持解](#speed-floor)
+**[快速安装 v0.7.0](#public-dependency)** · [第 7 章标签与复审快照](#chapter7-snapshot) · [第 6 章标签与复审快照](#chapter6-snapshot) · [下游构建与重放](#downstream-examples) · [第 7.1 节](#model-matching) · [受限输入迁移](#boundary-transfer) · [第 7.2.1 节基础部分](#event-hold) · [模型 CLF](#model-clf) · [目标排序与最优性](#objective-transfer) · [漂移更新](#drift-history) · [事件 2 驻留时间](#rate-dwell) · [提前触发与采样监测](#sample-guard) · [规范层与严格改善](#highest-tower) · [定理 7.1 单段版](#robust-hold) · [定理 7.2 单段版](#high-hold) · [多段安全](#multi-hold) · [一次制动后永久静止](#brake-tail) · [全时执行](#full-execution) · [ACC 闭裕量](#gap-margin) · [多智能体](#multi-agent) · [触零重启](#sign-restart) · [高阶共同自车](#shared-ego) · [扰动路径与切换层传递](#gap-jump) · [低速阻力与保持解](#speed-floor)
 
 **[v0.5.0 正式版](Release.md#v0-5-0)**　[第 5.1 节 · 从学习参数到执行验证](#learning) · [采样评分与罚权](#score-evidence) · [实验记录与计数](#experiment-evidence) · [公式与适用条件](Chapter5Coverage.md) · [状态标签与定理 5.1](#certified-region) · [反例 82–87](Assumptions.md#fit-82) · [反例 88–91](Assumptions.md#initial-88) · [式 (5.22) 与图 5.5](#augmented) · [反例 92–96](Assumptions.md#augmented-92) · [第 5.2.6 节 · 多步可行性与目标触达](#composite) · [反例 97–101](Assumptions.md#horizon-97) · [回放选择与反例 102](#replay-choice) · [单步判定与反例 103](#regular-depth) · [停止指标与反例 104](#stopping-rate) · [增广保持与反例 105](#augmented-hold) · [首次激活评分与反例 106](#score-derivative) · [算法 1 与反例 107](#search-priority) · [幂增益与反例 108](#power-regularity) · [全局解、二阶重启与反例 109](#global-restarts) · [连续分类与反例 110](#continuous-labels) · [多行物理计划与反例 111](#joint-restarts) · [两轮反馈与反例 112](#feedback-rounds) · [平移复用与反例 113](#translated-replay) · [共同输入与反例 114](#opposed-rows) · [制动损失与反例 115](#braking-loss)。复现第 5 章发布时的结果，请固定[正式标签 `v0.5.0`](#public-dependency)。需要复现审查过程时可选用[复审快照](#chapter5-snapshot)。
 
@@ -12,7 +12,9 @@
 
 ## 目前可以使用哪些成果
 
-**[第 7 章](Chapter7Coverage.md) · [v0.7.0 发布准备](Release.md#candidate-v0-7-0)**　[模型匹配](#model-matching)见 [MDL-001 至 MDL-011](TheoremIndex.md#model-matching)，[受限输入](#boundary-transfer)见 [MDL-012 至 MDL-022](TheoremIndex.md#boundary-transfer)，[触发与重置](#event-hold)见 [EVT-001 至 EVT-027](TheoremIndex.md#event-driven)，[单段安全与鲁棒约束](#robust-hold)见 [EVT-028 至 EVT-059](TheoremIndex.md#robust-hold)。[高阶事件约束](#high-hold)见 [EVT-060 至 EVT-099](TheoremIndex.md#high-hold)。[单智能体多段安全与时间覆盖](#multi-hold)见 [EVT-100 至 EVT-133](TheoremIndex.md#multi-hold)。[多智能体扩展](#multi-agent)见 [EVT-134 至 EVT-168](TheoremIndex.md#multi-agent)。[未知动力学 ACC](#unknown-acc)见 [EVT-169 至 EVT-192](TheoremIndex.md#unknown-acc)。[严格重启](#restart-program)见 [EVT-193 至 EVT-202](TheoremIndex.md#restart-program)。[高阶递推一致性](#high-uniform)见 [EVT-203 至 EVT-218](TheoremIndex.md#high-uniform)。[排除 Zeno 与全时执行](#full-execution)见 [EVT-219 至 EVT-236](TheoremIndex.md#full-execution)。[ACC 换力与递归可行性](#gap-margin)见 [EVT-237 至 EVT-253](TheoremIndex.md#gap-margin)。[模型 CLF 与事件代价](#model-clf)见 [EVT-254 至 EVT-265](TheoremIndex.md#model-clf)。[目标排序与最优性](#objective-transfer)见 [EVT-266 至 EVT-276](TheoremIndex.md#objective-transfer)。[漂移更新](#drift-history)见 [EVT-277 至 EVT-289](TheoremIndex.md#drift-history)。[事件 2 的驻留时间](#rate-dwell)见 [EVT-290 至 EVT-298](TheoremIndex.md#rate-dwell)。[提前触发与采样间监测](#sample-guard)见 [EVT-299 至 EVT-316](TheoremIndex.md#sample-guard)。[规范层与严格改善](#highest-tower)见 [EVT-317 至 EVT-329](TheoremIndex.md#highest-tower)。[触零重启](#sign-restart)见 [EVT-330 至 EVT-343](TheoremIndex.md#sign-restart)。[高阶共同自车](#shared-ego)见 [EVT-344 至 EVT-361](TheoremIndex.md#shared-ego)。[扰动与切换](#gap-jump)见 [EVT-362 至 EVT-384](TheoremIndex.md#gap-jump)。[低速阻力与保持解](#speed-floor)见 [EVT-385 至 EVT-414](TheoremIndex.md#speed-floor)。候选版共 269 个专题模块、1592 条公开定理与引理、168 个编号反例和 92 个下游模块。
+**[v0.7.0 正式版](Release.md#v0-7-0) · [第 7 章未知动力学与事件触发控制](Chapter7Coverage.md)**　[总入口](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/blob/v0.7.0/ILeanSafeAutonomyCBF.lean)直接公开导入 150 个模块，传递覆盖 269 个专题模块。全库收录 1592 条公开定理与引理、168 个编号反例和 [92 个下游模块](#downstream-examples)。定理 7.1 和 7.2 给出单段安全的条件版。跨段使用时还须验证重启、低层衔接和时间覆盖。
+
+[模型匹配](#model-matching)见 [MDL-001 至 MDL-011](TheoremIndex.md#model-matching)，[受限输入](#boundary-transfer)见 [MDL-012 至 MDL-022](TheoremIndex.md#boundary-transfer)，[触发与重置](#event-hold)见 [EVT-001 至 EVT-027](TheoremIndex.md#event-driven)，[单段安全与鲁棒约束](#robust-hold)见 [EVT-028 至 EVT-059](TheoremIndex.md#robust-hold)。[高阶事件约束](#high-hold)见 [EVT-060 至 EVT-099](TheoremIndex.md#high-hold)。[单智能体多段安全与时间覆盖](#multi-hold)见 [EVT-100 至 EVT-133](TheoremIndex.md#multi-hold)。[多智能体扩展](#multi-agent)见 [EVT-134 至 EVT-168](TheoremIndex.md#multi-agent)。[未知动力学 ACC](#unknown-acc)见 [EVT-169 至 EVT-192](TheoremIndex.md#unknown-acc)。[严格重启](#restart-program)见 [EVT-193 至 EVT-202](TheoremIndex.md#restart-program)。[高阶递推一致性](#high-uniform)见 [EVT-203 至 EVT-218](TheoremIndex.md#high-uniform)。[排除 Zeno 与全时执行](#full-execution)见 [EVT-219 至 EVT-236](TheoremIndex.md#full-execution)。[ACC 换力与递归可行性](#gap-margin)见 [EVT-237 至 EVT-253](TheoremIndex.md#gap-margin)。[模型 CLF 与事件代价](#model-clf)见 [EVT-254 至 EVT-265](TheoremIndex.md#model-clf)。[目标排序与最优性](#objective-transfer)见 [EVT-266 至 EVT-276](TheoremIndex.md#objective-transfer)。[漂移更新](#drift-history)见 [EVT-277 至 EVT-289](TheoremIndex.md#drift-history)。[事件 2 的驻留时间](#rate-dwell)见 [EVT-290 至 EVT-298](TheoremIndex.md#rate-dwell)。[提前触发与采样间监测](#sample-guard)见 [EVT-299 至 EVT-316](TheoremIndex.md#sample-guard)。[规范层与严格改善](#highest-tower)见 [EVT-317 至 EVT-329](TheoremIndex.md#highest-tower)。[触零重启](#sign-restart)见 [EVT-330 至 EVT-343](TheoremIndex.md#sign-restart)。[高阶共同自车](#shared-ego)见 [EVT-344 至 EVT-361](TheoremIndex.md#shared-ego)。[扰动与切换](#gap-jump)见 [EVT-362 至 EVT-384](TheoremIndex.md#gap-jump)。[低速阻力与保持解](#speed-floor)见 [EVT-385 至 EVT-414](TheoremIndex.md#speed-floor)。
 
 **[v0.6.0 正式版](Release.md#v0-6-0)**　[第 6 章](Chapter6Coverage.md)收录定义 6.1 与定理 6.1 的条件版、[定理 6.2 的条件版](#pacbf-strict)、[定理 6.3 的条件版](#pacbf-qp)及[第 6.2.3 节 ACC 案例](#pacbf-acc)。第 6.3 节已完成 [RACBF 定义 6.2 与定理 6.4 的条件版](#racbf)、[第 6.3.1 节的 RACBF 优化](#racbf-qp)、[第 6.3.2 节的比较](#adaptive-comparison)和[第 6.3.3 节的巡航控制](#racbf-acc)。该版共 198 个专题模块、1156 条公开定理与引理、144 个编号反例及 60 个独立下游模块。参见[标签引用与复审快照](#chapter6-snapshot)、[两种投影的比较](#ada-004-call)、[后继重求解](#racbf-exit)、[全域冻结门槛](#racbf-threshold)、[零斜率边界](#adaptive-boundary)、[实际执行](#execution)、[最优反馈正则性](#racbf-feedback)、[冻结最优解](#pacbf-attainment)、[辅助跟踪](#tracking-convergence)、[目标切换](#pacbf-retarget)、[全时安全解](#adaptive-existence)、 [PACBF 物理安全投影](#pacbf-process)、[PACBF 保持裕量](#pacbf-hold)与 [RACBF 共同辅助输入](#racbf-hold)。
 
@@ -74,7 +76,7 @@
 
 ## 一、直接调用已有定理
 
-在本仓库根目录运行 `lake build` 即可构建主库。完整检查见[本地验证说明](../README.md#本地验证)。独立项目可按[公开依赖配置](#public-dependency)固定 `v0.6.0`，使用第 2–6 章的公开接口。下列三条查询也适用于首发版 `v0.1.0`。
+在本仓库根目录运行 `lake build` 即可构建主库。完整检查见[本地验证说明](../README.md#本地验证)。独立项目可按[公开依赖配置](#public-dependency)固定 `v0.7.0`，使用第 2–7 章的公开接口。下列三条查询也适用于首发版 `v0.1.0`。
 
 在 Lean 文件中导入总入口，查询所需定理的类型。
 
@@ -1993,6 +1995,7 @@ Lean 检查形式化模型下的数学推断。MATLAB、Simulink 或 Python 可�
 
 | 需要复现的内容 | 下游 `rev` | 解析后的提交 |
 | --- | --- | --- |
+| [第 7 章正式版](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/releases/tag/v0.7.0)的 1592 条公开定理与引理，含第 2–6 章的 1156 条及[第 7 章](Chapter7Coverage.md)新增的 436 条 | `"v0.7.0"` | [`04728be`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/04728bed677428065fa6bb4cdd22fdf8a4e0caef) |
 | [第 6 章正式版](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/releases/tag/v0.6.0)的 1156 条公开定理与引理，含第 2–5 章的 883 条及[第 6 章](Chapter6Coverage.md)新增的 273 条 | `"v0.6.0"` | [`cfd7f5f`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/cfd7f5fd37bd3139ad81dcf95246db8fccc0e0c5) |
 | [第 5 章正式版](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/releases/tag/v0.5.0)的 883 条公开定理与引理，含第 2–4 章的 579 条及[第 5 章](Chapter5Coverage.md)新增的 304 条 | `"v0.5.0"` | [`1b80410`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/1b80410d2423545b8bee7b10859a8435a62dcf09) |
 | [第 4 章正式版](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/releases/tag/v0.4.0)的 579 条公开定理与引理，含第 2、3 章接口及[第 4 章](Chapter4Coverage.md)新增的 197 条结果 | `"v0.4.0"` | [`2027c3f`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/2027c3f10c8523db4437c9fc71184c00d9484672) |
@@ -2009,16 +2012,9 @@ Lean 检查形式化模型下的数学推断。MATLAB、Simulink 或 Python 可�
 
 <a id="chapter7-snapshot"></a>
 
-**试用第 7 章**　`v0.7.0` 仍在准备中。复审快照 [`8838bfb`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/8838bfba1dafa26734e6f10ae37f4708d8a72ab6) 与本次候选的 Lean 源码相同，快照的 Lake 版本仍是 `0.6.0`。固定该快照可复核[同一提交的 92 个下游模块](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/tree/8838bfba1dafa26734e6f10ae37f4708d8a72ab6/integration/Downstream)。验证候选版的版本元数据时，请将下方 `rev` 换成通过预检的完整提交号，同时从该提交取下游示例。
+**复用第 7 章**　请固定 [`v0.7.0`](Release.md#v0-7-0)。从 `v0.6.0` 升级时，原有 1156 条公开声明的编号和类型指纹均保留。新增的 436 条包括 22 条模型匹配结论和 414 条事件触发控制结论。复验[一次制动后永久静止](#brake-tail)等算例时，请按[独立 Lake 工程](#downstream-examples)配置[同一标签下的示例](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/tree/v0.7.0/integration/Downstream)。
 
-```toml
-[[require]]
-name = "iLean_safeAutonomyCBF"
-git = "https://github.com/luigi1gpt/iLean_safeAutonomyCBF.git"
-rev = "8838bfba1dafa26734e6f10ae37f4708d8a72ab6"
-```
-
-保持工具链 `leanprover/lean4:v4.37.0-rc2`。对已有依赖请替换原配置，执行 `lake update iLean_safeAutonomyCBF` 后核对下游锁文件中的 `inputRev` 和 `rev` 均为所选 SHA。可按[一次制动后永久静止](#brake-tail)复验定理 7.2 的末段调用。
+**复现第 7 章最终复审**　[复审报告](第7章_最终复审与版本发布条件核查_8838bfb.pdf)对应 [`8838bfb`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/8838bfba1dafa26734e6f10ae37f4708d8a72ab6)。该快照的 Lake 项目版本为 `0.6.0`，Lean 源码与 `v0.7.0` 相同，正式版另含[复审修订](Chapter7Remediation.md#final-review)。若要复验当时的文档和脚本，请将下方配置的 `rev` 改为 `"8838bfba1dafa26734e6f10ae37f4708d8a72ab6"`，使用[同一提交的示例](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/tree/8838bfba1dafa26734e6f10ae37f4708d8a72ab6/integration/Downstream)。按完整提交号引用时，更新后的锁文件中 `inputRev` 和 `rev` 均应为该提交号。
 
 <a id="chapter6-snapshot"></a>
 
@@ -2036,13 +2032,13 @@ rev = "8838bfba1dafa26734e6f10ae37f4708d8a72ab6"
 
 **复现第 3 章发布时的结果**　固定 [`v0.3.0`](Release.md#v0-3-0)。复审快照 `a4645ac` 与正式版的 Lean 源码一致。正式版还包含[最终复审报告](第3章_最终复审与版本发布条件核查_a4645ac.pdf)和[五项说明修订](Chapter3Remediation.md#final-review)。
 
-以上提交使用相同的 [Lean 工具链](../lean-toolchain) `leanprover/lean4:v4.37.0-rc2` 和 Mathlib `v4.37.0-rc2`。先核对下游项目的工具链和直接依赖的 Mathlib 版本。引用 `v0.6.0` 时，将以下配置加入下游项目的 `lakefile.toml`。
+以上提交使用相同的 [Lean 工具链](../lean-toolchain) `leanprover/lean4:v4.37.0-rc2` 和 Mathlib `v4.37.0-rc2`。先核对下游项目的工具链和直接依赖的 Mathlib 版本。引用 `v0.7.0` 时，将以下配置加入下游项目的 `lakefile.toml`。
 
 ```toml
 [[require]]
 name = "iLean_safeAutonomyCBF"
 git = "https://github.com/luigi1gpt/iLean_safeAutonomyCBF.git"
-rev = "v0.6.0"
+rev = "v0.7.0"
 ```
 
 从旧版升级时，直接修改已有依赖的 `rev`。如需复现历史版本，改用表中相应的标签或完整提交号。然后在**下游项目根目录**解析依赖并构建主库。
@@ -2052,9 +2048,11 @@ lake update iLean_safeAutonomyCBF
 lake build ILeanSafeAutonomyCBF
 ```
 
-以 `v0.6.0` 为例，在下游的 `lake-manifest.json` 中找到 `iLean_safeAutonomyCBF`，核对 `type` 为 `git`、`url` 与上文相同。`inputRev` 应为 `v0.6.0`，`rev` 应为标签指向的完整提交号 `cfd7f5fd37bd3139ad81dcf95246db8fccc0e0c5`。[附注标签对象](Release.md#v0-6-0)的编号为 `861272b673b4b5efb3bc283333f7e734e63cb51d`，只用于核对标签本身。
+在下游的 `lake-manifest.json` 中找到 `iLean_safeAutonomyCBF`，核对 `type` 为 `git`、`url` 与上文相同。按上述配置安装时，`inputRev` 应为 `v0.7.0`，`rev` 应为标签指向的完整提交号 [`04728bed677428065fa6bb4cdd22fdf8a4e0caef`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/04728bed677428065fa6bb4cdd22fdf8a4e0caef)。[附注标签对象](Release.md#v0-7-0)的编号为 `045bde5cd8fd714cd7cce8a19f3a05bb705b5b94`，只用于核对标签本身。
 
-在自己的 Lean 模块中写入 `import ILeanSafeAutonomyCBF`，按[第一节](#reuse)查询并调用公开定理，然后运行下游项目的 `lake build`。总入口不导出 `Examples/` 和 `Tests/` 中的声明。若要复核第二节的组合证明，可把[首发版 SafeAndConvergent.lean](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/blob/b2a4970ccb94db99be8af383ce5040413f3b1093/Examples/SafeAndConvergent.lean) 复制到下游项目根目录，运行 `lake env lean -DwarningAsError=true SafeAndConvergent.lean`。
+在自己的 Lean 模块中写入 `import ILeanSafeAutonomyCBF`，即可按[第一节](#reuse)查询和调用全部 1592 条公开定理与引理。然后运行下游项目的 `lake build`。
+
+总入口不导出示例和测试。调用 `Tank` 或 `IntegralDemo` 时，请[单独配置下游示例](#downstream-examples)。复验导入 `Examples` 或 `Tests` 的片段时，可在[同一标签的源码仓库](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/tree/v0.7.0)中运行 `lake build Checks`。若要复核第二节的组合证明，可把[首发版 SafeAndConvergent.lean](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/blob/b2a4970ccb94db99be8af383ce5040413f3b1093/Examples/SafeAndConvergent.lean) 复制到下游项目根目录，运行 `lake env lean -DwarningAsError=true SafeAndConvergent.lean`。
 
 若两个仓库位于同一父目录，联调时可将 `git` 和 `rev` 两行一起换成 `path = "../iLean_safeAutonomyCBF"`。切换依赖来源后重新运行 `lake update iLean_safeAutonomyCBF`。本地路径使用当前工作区的源码，验证公开标签时请恢复 `git` 和 `rev` 并重新核对锁文件。论文归档时请记录实际使用的提交号，保存 `lean-toolchain` 和 `lake-manifest.json`。
 
@@ -3459,7 +3457,7 @@ lake -d integration/Downstream --no-cache env leanchecker --verbose IntegralDemo
 
 ## 第 7.1 节 · 用已知相对阶检查模型
 
-在开发工作区中导入 `ILeanSafeAutonomyCBF` 并打开 `SafeAutonomyCBF.ModelMatching`。本节接口尚未包含在正式标签 `v0.6.0` 中。在本仓库根目录执行以下命令可复验[新增下游示例](../integration/Downstream/IntegralDemo/ModelMatching.lean)。
+在[依赖 `v0.7.0` 的项目](#chapter7-snapshot)中导入 `ILeanSafeAutonomyCBF`，打开 `SafeAutonomyCBF.ModelMatching`。本章带 `-d integration/Downstream` 的命令在本仓库根目录运行，使用本地路径依赖。按标签复验时，请先[配置同一版本的下游示例](#downstream-examples)。以下命令构建[模型匹配示例](../integration/Downstream/IntegralDemo/ModelMatching.lean)。
 
 ```powershell
 lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.ModelMatching
@@ -3489,7 +3487,7 @@ example {E U : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 ## 第 7.1 节 · 受限输入下怎样复用模型的可行性证明
 
-在本地开发版导入 `ILeanSafeAutonomyCBF`，打开 `SafeAutonomyCBF.ModelMatching`。根据控制器是否保留原指令来选择[迁移定理](TheoremIndex.md#boundary-transfer)。
+导入 `ILeanSafeAutonomyCBF`，打开 `SafeAutonomyCBF.ModelMatching`。根据控制器是否保留原指令来选择[迁移定理](TheoremIndex.md#boundary-transfer)。
 
 - **可以重选。** 在同一点已知受限速度像包含时，用 `boundary_nonempty_of_velocity_subset`。只比较输出方向时，可用 `boundary_nonempty_of_rate_dominance`，或者在真实输入集非空紧、场对输入连续、模型速率有上界时使用 `boundary_nonempty_of_compact`。后者还需要两侧上确界的次序和模型可行见证。
 - **必须执行原指令。** 用 `boundaryInputs_subset_of_rate` 证明模型通过的每条指令也通过真实侧，再把当前指令的成员证明交给这个包含关系。已有速度失配界时，可改用 `mem_boundaryInputs_of_margin` 核查单条指令。若需要导数结论，再将两条解及可微性证据交给 `IsJointRunOn.boundary_deriv`。
@@ -3528,7 +3526,7 @@ lake -d integration/Downstream --keep-toolchain --no-cache env leanchecker --ver
 
 [判据和高阶安全定理](Chapter7Coverage.md#shared-ego) · [反例 165](Assumptions.md#projection-165) · [双邻车下游示例](../integration/Downstream/IntegralDemo/SharedConvoy.lean)
 
-使用第 7 章开发版。`d i t` 表示自车减去第 `i` 个邻居的完整状态差。若证书已经扣除安全间距，应先把偏置加回去。下面三个调用分别从相容性构造共同自车，加入给定向量场，或用一个冲突时刻拒绝重构。
+导入主库总入口 `ILeanSafeAutonomyCBF`。`d i t` 表示自车减去第 `i` 个邻居的完整状态差。若证书已经扣除安全间距，应先把偏置加回去。下面三个调用分别从相容性构造共同自车，加入给定向量场，或用一个冲突时刻拒绝重构。
 
 ```lean
 import ILeanSafeAutonomyCBF
@@ -3565,7 +3563,7 @@ lake -d integration/Downstream --keep-toolchain --no-cache env leanchecker --ver
 
 ## 第 7.2.3 节 · 输入系数触零后如何选择监测信号
 
-从本地开发版总入口导入。下面两段调用使用同一个起点 $a=1$，两列分别为 $t-1$ 和 1。第一段只监测第二列，第二段保留两列并对第一列改用带内剩余距离。`HasNextOrNone` 表示存在最早事件或未来一直静默。
+导入主库总入口 `ILeanSafeAutonomyCBF`。下面两段调用使用同一个起点 $a=1$，两列分别为 $t-1$ 和 1。第一段只监测第二列，第二段保留两列并对第一列改用带内剩余距离。`HasNextOrNone` 表示存在最早事件或未来一直静默。
 
 ```lean
 import ILeanSafeAutonomyCBF
@@ -3624,7 +3622,7 @@ end
 
 ## 第 7.2.2 节 · 如何检查规范层的最高阶误差系数
 
-从开发版总入口导入。先确认候选层和 `P.tower` 是函数相等。若只知道两者在一条实际轨迹上数值相同，不能据此调用下面的接口，见[反例 163](Assumptions.md#flat-163)。若最后一层只在当前点的一个邻域内相同，可改用 [`highest_eq_of_local_tower`](TheoremIndex.md#evt-324)。
+导入主库总入口 `ILeanSafeAutonomyCBF`。先确认候选层和 `P.tower` 是函数相等。若只知道两者在一条实际轨迹上数值相同，不能据此调用下面的接口，见[反例 163](Assumptions.md#flat-163)。若最后一层只在当前点的一个邻域内相同，可改用 [`highest_eq_of_local_tower`](TheoremIndex.md#evt-324)。
 
 **直接使用输出微分，或从相对阶出发。** 第一个例子适用于能直接取得输出微分非零证据的情形。第二个例子以控制仿射系统的结构相对阶为起点，需要重建状态处于相对阶域内部，并核实输出、漂移和输入增益的光滑性。
 
@@ -3675,7 +3673,7 @@ lake -d integration/Downstream --keep-toolchain --no-cache env leanchecker --ver
 
 ## 第 7.2.1 节 · 如何保证检查间隔和响应期内的安全
 
-导入当前工作区的开发版。已发布的 `v0.6.0` 不含这些接口。对每个监测通道，给出半径 $r$、读数误差上界 $d$、实际时间变化界 $L$、最大检查间隔 $\Delta$ 和最大响应延迟 $\tau$。所有上界都应非负。若 $r-d-L(\Delta+\tau)\le0$，没有能通过严格判据的读数。
+导入 `ILeanSafeAutonomyCBF`。对每个监测通道，给出半径 $r$、读数误差上界 $d$、实际时间变化界 $L$、最大检查间隔 $\Delta$ 和最大响应延迟 $\tau$。所有上界都应非负。若 $r-d-L(\Delta+\tau)\le0$，没有能通过严格判据的读数。
 
 **一个授权样本。** 先从系统和解给出[触发面变化界](#rate-dwell)，再检验读数。第一个例子用段首读数证明整个短段严格在界内，第二个例子直接处理两个独立区间中的真值和后续值。
 
@@ -3717,7 +3715,7 @@ lake -d integration/Downstream --keep-toolchain --no-cache env leanchecker --ver
 
 ## 第 7.2.1 节 · 如何估计事件 2 的驻留时间
 
-从[开发版总入口](../ILeanSafeAutonomyCBF.lean)导入。先确定读数的起点。重置发生在 $a$ 时，用新模型和实际指令计算 $d(a)$，以 $r-|d(a)|$ 为剩余裕量。仅有状态同步时，切勿默认速差归零。
+从[主库总入口](../ILeanSafeAutonomyCBF.lean)导入。先确定读数的起点。重置发生在 $a$ 时，用新模型和实际指令计算 $d(a)$，以 $r-|d(a)|$ 为剩余裕量。仅有状态同步时，切勿默认速差归零。
 
 **已知时间变化界。** 令 `p` 和 `q` 分别是同一坐标上的真实速度、模型速度。下例从两条相对起点的变化界出发。段末触界且段首严格在内，就能从实际触界推得分母为正。
 
@@ -3764,7 +3762,7 @@ lake -d integration/Downstream --keep-toolchain --no-cache env leanchecker --ver
 
 ## 第 7.2.1 节 · 如何选择漂移更新与检查重启
 
-使用[开发版总入口](../ILeanSafeAutonomyCBF.lean)。`b` 是更新前的固定基线，`d 1` 起是逐次观测的速差。比较同一份样本时，`incremental` 只加本次速差，`rebuild` 从基线重算，二者逐步相等。若复用从下标零开始的 `driftSum`，要显式提供 `d 0 = 0`。下例还检查在第 $k$ 步将整个历史再加到上次漂移上的 `cumulative` 是否碰巧得到相同结果。
+使用[主库总入口](../ILeanSafeAutonomyCBF.lean)。`b` 是更新前的固定基线，`d 1` 起是逐次观测的速差。比较同一份样本时，`incremental` 只加本次速差，`rebuild` 从基线重算，二者逐步相等。若复用从下标零开始的 `driftSum`，要显式提供 `d 0 = 0`。下例还检查在第 $k$ 步将整个历史再加到上次漂移上的 `cumulative` 是否碰巧得到相同结果。
 
 ```lean
 import ILeanSafeAutonomyCBF
@@ -3876,7 +3874,7 @@ theorem competitor_B : P.IsOptimal (path (1 / 2)) (fun _ ↦ 1 / 2) :=
 #print axioms IntegralDemo.ObjectiveTransfer.optima
 ```
 
-这段交叉核验依赖本地构建的测试模块，只用于核查数据一致性。复验时在仓库根目录将片段保存为 `tmp/Compare.lean`，先构建 `Checks` 和上面的独立客户端，再运行
+这段交叉核验同时导入 `IntegralDemo.ObjectiveTransfer` 和 `Tests.Counterexamples.ObjectiveReversal`，只用于核查数据一致性。复验时在仓库根目录将片段保存为 `tmp/Compare.lean`，先构建 `Checks` 和上面的独立客户端，再运行
 
 ```powershell
 lake -d integration/Downstream --keep-toolchain --no-cache env lean (Resolve-Path -LiteralPath tmp/Compare.lean).Path
@@ -3922,7 +3920,7 @@ example {E U : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 - 由 `h : Q.FeasibleOn …` 得到 `h.model_relaxedAlong`，再调用第 2 章的 `value_le`。[子区间估计](../integration/Downstream/IntegralDemo/ModelCLF.lean#L135)对任意 $0\le a\le t\le 2$ 使用上界 $1+2t$。
 - 如需[二次代价](../integration/Downstream/IntegralDemo/ModelCLF.lean#L128)，单独验证物理输入空间的内积结构，再用 `Q.quadratic_cost_inner` 或 `Q.lifted_quadratic_cost_inner`。这一步不涉及状态空间的内积结构。约束的仿射表示仍需另验。
 
-在仓库根目录运行以下命令即可复验当前开发版。
+在仓库根目录运行以下命令即可构建并重放 `IntegralDemo.ModelCLF`。
 
 ```powershell
 lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.ModelCLF
@@ -3933,7 +3931,7 @@ lake -d integration/Downstream --keep-toolchain --no-cache env leanchecker --ver
 
 ## 第 7.2.1 节 · 检查单个事件区间
 
-使用本地开发版的总入口 `ILeanSafeAutonomyCBF`。稳定标签 `v0.6.0` 尚不含本节声明。可在仓库根目录运行
+使用 `import ILeanSafeAutonomyCBF` 调用本节接口。在仓库根目录运行以下命令，构建单段事件示例。
 
 ```powershell
 lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.EventHold
@@ -3966,7 +3964,7 @@ example {ι : Type*} [Finite ι] {M : Monitor ι} {a T : ℝ}
 
 ## 第 7.2.1 节 · 如何调用单段安全定理
 
-使用含本批修改的本地开发版。仅需 `import ILeanSafeAutonomyCBF`。在命名空间 `SafeAutonomyCBF.EventDriven` 下，按已经掌握的证据选择接口。
+本节只需 `import ILeanSafeAutonomyCBF`。在命名空间 `SafeAutonomyCBF.EventDriven` 下，按已经掌握的证据选择接口。
 
 | 手头的证据 | 调用入口 |
 | --- | --- |
@@ -3993,7 +3991,7 @@ lake -d integration/Downstream --keep-toolchain --no-cache env leanchecker --ver
 
 ## 第 7.2.2 节 · 从高阶鲁棒行到真实输出安全
 
-在开发版中 `import ILeanSafeAutonomyCBF`，打开 `SafeAutonomyCBF.EventDriven`。正式标签 `v0.6.0` 尚未包含第 7 章。下面的下游案例只通过主库公共入口取得项目接口。
+导入 `ILeanSafeAutonomyCBF`，打开 `SafeAutonomyCBF.EventDriven`。下面的下游案例只通过主库公共入口取得项目接口。
 
 | 步骤 | 双积分器实例 | 换成自己的系统时需提供 |
 | --- | --- | --- |
@@ -4018,7 +4016,7 @@ lake -d integration/Downstream --keep-toolchain --no-cache env leanchecker --ver
 
 #### 从逐段证书得到目标时间域上的安全性
 
-本地开发版使用 `import ILeanSafeAutonomyCBF`，打开 `SafeAutonomyCBF.EventDriven` 与 `SafeAutonomyCBF.SampledData`。先固定真实轨迹和安全输出，再按实际执行选择接口。以下调用均不需要预先假设每个事件点安全。
+导入 `ILeanSafeAutonomyCBF`，打开 `SafeAutonomyCBF.EventDriven` 与 `SafeAutonomyCBF.SampledData`。先固定真实轨迹和安全输出，再按实际执行选择接口。以下调用均不需要预先假设每个事件点安全。
 
 | 需要证明的结论 | 一阶 | 高阶 |
 | --- | --- | --- |
@@ -4045,7 +4043,7 @@ lake -d integration/Downstream --keep-toolchain --no-cache env leanchecker --ver
 
 ### 一次制动后如何直接调用 EVT-133
 
-在当前开发版中，主库总入口导出 [`SafeAutonomyCBF.EventDriven.theorem72_tail`](TheoremIndex.md#evt-133)。[`IntegralDemo.BrakeTail.confirmed`](../integration/Downstream/IntegralDemo/BrakeTail.lean#L111) 是独立下游给出的具体证明。其证明项直接使用该原定理，取 $m=2,N=0$。从库外复用算例时，在下游工程中保留 `IntegralDemo` 下的 `HighModel`、`HighExtrema`、`BrakePath`、`BrakeBounds` 和 `BrakeTail` 五个模块。只使用一般定理的工程直接导入 `ILeanSafeAutonomyCBF` 即可。
+[`v0.7.0`](#chapter7-snapshot) 的主库总入口导出 [`SafeAutonomyCBF.EventDriven.theorem72_tail`](TheoremIndex.md#evt-133)。[`IntegralDemo.BrakeTail.confirmed`](../integration/Downstream/IntegralDemo/BrakeTail.lean#L111) 是独立下游给出的具体证明。其证明项直接使用该原定理，取 $m=2,N=0$。从库外复用算例时，在下游工程中保留 `IntegralDemo` 下的 `HighModel`、`HighExtrema`、`BrakePath`、`BrakeBounds` 和 `BrakeTail` 五个模块。只使用一般定理的工程直接导入 `ILeanSafeAutonomyCBF` 即可。
 
 ```lean
 import ILeanSafeAutonomyCBF
@@ -4079,7 +4077,7 @@ lake --no-cache build Tests.EventTailLink
 
 #### 第 7.2.3 节 · 验证一条共同控制指令
 
-本地开发版可通过 `import ILeanSafeAutonomyCBF` 使用下列 `SafeAutonomyCBF.EventDriven` 接口。正式标签 `v0.6.0` 不含第 7 章。完整调用集中在[多智能体下游模块](../integration/Downstream/IntegralDemo/MultiAgent.lean)，其高阶部分复用同一客户端的[双积分器示例](../integration/Downstream/IntegralDemo/HighSequence.lean)。
+通过 `import ILeanSafeAutonomyCBF` 使用下列 `SafeAutonomyCBF.EventDriven` 接口。完整调用集中在[多智能体下游模块](../integration/Downstream/IntegralDemo/MultiAgent.lean)，其高阶部分复用同一客户端的[双积分器示例](../integration/Downstream/IntegralDemo/HighSequence.lean)。
 
 | 已有证据或需要检查的问题 | 推荐接口 |
 | --- | --- |
@@ -4103,7 +4101,7 @@ lake -d integration/Downstream --keep-toolchain --no-cache env leanchecker --ver
 
 #### 第 7.3 节 · 从车距读数到采样间安全
 
-本地开发版使用 `import ILeanSafeAutonomyCBF`。下列接口属于 `SafeAutonomyCBF.EventDriven.Gap`，双通道重置单列在 `SafeAutonomyCBF.EventDriven.GapReset`。正式标签 `v0.6.0` 不包含这些接口。
+导入 `ILeanSafeAutonomyCBF`。下列接口属于 `SafeAutonomyCBF.EventDriven.Gap`，双通道重置单列在 `SafeAutonomyCBF.EventDriven.GapReset`。
 
 | 已掌握的数据 | 调用方式 | 应先核对 |
 | --- | --- | --- |
@@ -4114,9 +4112,10 @@ lake -d integration/Downstream --keep-toolchain --no-cache env leanchecker --ver
 | 采样值和量测、变化界 | 构造 [Guard](../ILeanSafeAutonomyCBF/EventDriven/GapHold.lean#L41)，调用 [safe_hold](TheoremIndex.md#evt-190) | 对所有实际时刻要有足够近的已知样本，五通道逐个验裕量。 |
 | 多段及下一次求解 | [Execution.recursive](TheoremIndex.md#evt-192) 对任意有限段数使用归纳 | 终点仍需独立的制动预算。只验证首步不能排除[后继失效](../Tests/GapSuccessor.lean#L236)。 |
 
-**独立下游。** [该文件](../integration/Downstream/IntegralDemo/UnknownACC.lean)只导入总入口及 Mathlib。示例中的真实与名义阻力不同，在车速 1 时用同一物理力 3 保持恒速，车距每秒增大 1。先验[重启](../integration/Downstream/IntegralDemo/UnknownACC.lean#L36)和[最坏速度](../integration/Downstream/IntegralDemo/UnknownACC.lean#L43)，再证[最优对](../integration/Downstream/IntegralDemo/UnknownACC.lean#L55)为 $(3,0)$。每段只有一个起点读数。车距变化率界为 1，其他通道为零，[0.05 秒的裕量](../integration/Downstream/IntegralDemo/UnknownACC.lean#L79)在右端恰好用完。
+**独立下游。** 复验下面的片段前，请先按[下游示例配置](#downstream-examples)构建 `IntegralDemo.UnknownACC`。[该文件](../integration/Downstream/IntegralDemo/UnknownACC.lean)只导入总入口及 Mathlib。示例中的真实与名义阻力不同，在车速 1 时用同一物理力 3 保持恒速，车距每秒增大 1。先验[重启](../integration/Downstream/IntegralDemo/UnknownACC.lean#L36)和[最坏速度](../integration/Downstream/IntegralDemo/UnknownACC.lean#L43)，再证[最优对](../integration/Downstream/IntegralDemo/UnknownACC.lean#L55)为 $(3,0)$。每段只有一个起点读数。车距变化率界为 1，其他通道为零，[0.05 秒的裕量](../integration/Downstream/IntegralDemo/UnknownACC.lean#L79)在右端恰好用完。
 
 ```lean
+module
 import all IntegralDemo.UnknownACC
 
 open IntegralDemo.UnknownACC
@@ -4125,7 +4124,7 @@ example : (Q 600).qp.HasUniqueOptimum :=
   (thirty_seconds.1 600 le_rfl).2
 ```
 
-这里用 `import all` 读取下游示例模块的私有声明，主库仍通过公开入口使用。这段调用取出第 600 个保持段结束后的新决策。完整的[执行条件](../integration/Downstream/IntegralDemo/UnknownACC.lean#L99)与[三项返回值](../integration/Downstream/IntegralDemo/UnknownACC.lean#L108)还包括全部已执行决策的最优性和整段两层安全性。若应用需要连续监测的首次事件，请另参阅[定理 7.2 的车辆实例](../Examples/ACCEventHold.lean#L257)。车辆案例保存在项目的 Examples 目录，主库不导入它们。
+请将 `module` 放在文件首行。这里用 `import all` 读取下游示例模块的私有声明，主库仍通过公开入口使用。这段调用取出第 600 个保持段结束后的新决策。完整的[执行条件](../integration/Downstream/IntegralDemo/UnknownACC.lean#L99)与[三项返回值](../integration/Downstream/IntegralDemo/UnknownACC.lean#L108)还包括全部已执行决策的最优性和整段两层安全性。若应用需要连续监测的首次事件，请另参阅[定理 7.2 的车辆实例](../Examples/ACCEventHold.lean#L257)。车辆案例保存在项目的 Examples 目录，主库不导入它们。
 
 ```powershell
 lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.UnknownACC
@@ -4136,7 +4135,7 @@ lake -d integration/Downstream --keep-toolchain --no-cache env leanchecker --ver
 
 #### 算法 1 · 用可验证的速差上界决定能否换指令
 
-从开发版导入 `ILeanSafeAutonomyCBF` 或 `ILeanSafeAutonomyCBF.EventDriven.RestartProgram`。完整调用见[独立项目](../integration/Downstream/IntegralDemo/Restart.lean)。稳定标签 `v0.6.0` 尚不含此接口。
+导入 `ILeanSafeAutonomyCBF` 或 `ILeanSafeAutonomyCBF.EventDriven.RestartProgram`。完整调用见[独立项目](../integration/Downstream/IntegralDemo/Restart.lean)。
 
 1. 给定冻结问题 `Q` 和监测盒 `C`。若只研究真实场的严格重启可行性，可用 `Q.canRestart_iff`。对实际未知系统，先证明 `Q.Certifies C F G`。下游正例取 $\dot x=ku,\ \dot y=u$，$3/4\le k\le5/4$ 且 $\lvert u\rvert\le2$。由 $\lvert(k-1)u\rvert\le1/2$，调用 [`certifies_of_reset` 的下游调用](../integration/Downstream/IntegralDemo/Restart.lean#L156) 得到与未知 $k$ 无关的常数上界。
 2. 取 $\eta=1/2$，阈值 1。使用 `Q.guarded C G η`，通过 [`guarded_optimal_of_optimal` 的下游调用](../integration/Downstream/IntegralDemo/Restart.lean#L167) 复用原最优解。此例[唯一最优对](../integration/Downstream/IntegralDemo/Restart.lean#L171)仍为 $(1,0)$。若原最优对不通过，检查新问题是否有共同输入。若没有，不应直接下发原指令。
@@ -4153,7 +4152,7 @@ lake -d integration/Downstream --keep-toolchain --no-cache env leanchecker --ver
 
 #### 高阶单段安全 · 在求解前验证递推
 
-开发版可导入 `ILeanSafeAutonomyCBF.EventDriven.HighFamily` 或总入口。只使用固定层时，也可单独导入 `ILeanSafeAutonomyCBF.EventDriven.HighUniform`。稳定标签 `v0.6.0` 尚不含这些接口。
+可导入 `ILeanSafeAutonomyCBF.EventDriven.HighFamily` 或总入口。只使用固定层时，也可单独导入 `ILeanSafeAutonomyCBF.EventDriven.HighUniform`。
 
 **二阶正例。** [独立下游](../integration/Downstream/IntegralDemo/BiasedHigh.lean)使用位置输出和恒等增益。模型加速度为 $u$，真实加速度为 $u+1/8$。两侧初态和目标均为 $(3,0)$，输入区间取 $[-1,1]$，CLF 系数和松弛罚权均取 1。共同保持 $u=0$ 时
 
@@ -4185,7 +4184,7 @@ lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.Bi
 
 ### 如何从事件控制器得到一条全时执行
 
-以下接口在本地开发版中。独立 Lake 项目通过 `import ILeanSafeAutonomyCBF` 引用主库，`v0.6.0` 标签不含本节接口。
+在独立 Lake 项目中使用 `import ILeanSafeAutonomyCBF` 即可调用以下接口。
 
 | 已掌握的数据 | 选择的接口 |
 | --- | --- |
@@ -4219,7 +4218,7 @@ lake -d integration/Downstream --keep-toolchain --no-cache env leanchecker --ver
 
 1. 能证明整个速度盒严格为正时，用 `signed_quadratic_minimum` 构造原 `Decision`。监测给出模型速度范围，真车速度用 `Guard.positive_speeds` 或 `speed_pos_of_deceleration` 单独验证。
 2. 若保留带符号阻力且无最小点，改用 `FloorDecision`。输入 `L` 表示 $F_n(v)/M-2v$ 的下界。一般下界用 `robust`，需要完整力集合时用 `hard_iff` 并提供 `IsGLB`。满足 `CrossingDrag` 的跨零盒可用 `CrossingDrag.isGLB`，单位系数用 `unit_signed_infimum`。
-3. 求出可行力后核查该力的保持解。零初速的冻结场可先查 `signed_rest_iff` 或 `signed_gap_rest_iff`。已有保持解、监测和初值时，用 `safe_hold` 得到两层安全。下面的片段只依赖开发版总入口。
+3. 求出可行力后核查该力的保持解。零初速的冻结场可先查 `signed_rest_iff` 或 `signed_gap_rest_iff`。已有保持解、监测和初值时，用 `safe_hold` 得到两层安全。下面的片段只依赖主库总入口。
 
 ```lean
 import ILeanSafeAutonomyCBF
@@ -4250,7 +4249,7 @@ example (Q : FloorDecision) {u L a b : ℝ} {x : ℝ → Reading}
 | 1 | 最优对 $(0,1)$ | [静止解与监测](../integration/Downstream/IntegralDemo/GapEnvelope.lean#L91)给出 $[0,1/4]$ 上两层安全。若改用保守下界 $-2$，QP 不可行。 |
 | 2 | 唯一最优对 $(1/2,0)$ | [零速平衡失败](../integration/Downstream/IntegralDemo/GapEnvelope.lean#L118)，没有正时长经典保持解。 |
 
-在仓库根目录运行 `lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.GapEnvelope IntegralDemo.GapNoise IntegralDemo.UnknownACC` 可同时验证两个新客户端和原 600 段回归。单独创建工程时，按[下游示例](#downstream-examples)引用包含这些声明的开发提交。
+在仓库根目录运行 `lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.GapEnvelope IntegralDemo.GapNoise IntegralDemo.UnknownACC` 可同时验证两个新客户端和原 600 段回归。单独创建工程时，请使用 [`v0.7.0`](#chapter7-snapshot) 及[同一标签的下游示例](#downstream-examples)。
 
 <a id="gap-jump"></a>
 
@@ -4258,7 +4257,7 @@ example (Q : FloorDecision) {u L a b : ℝ} {x : ℝ → Reading}
 
 [证明与假设](Chapter7Coverage.md#gap-jump) · [反例 166](Assumptions.md#flip-166) · [独立下游](../integration/Downstream/IntegralDemo/GapNoise.lean) · [P2-10 验收](Chapter7Remediation.md#p2-10)
 
-这些接口属于第 7 章开发版。先确认输入记录中的 $q^-$ 和 $q^+$ 是否代表相同端点值。若记录的是同一个物理车距变化率，可沿用 `LimitedExecution`。若两侧值不同，用 `JumpExecution` 分段保存速率，物理余量 $b$ 仍共用。以下三个调用只导入主库总入口。
+先确认输入记录中的 $q^-$ 和 $q^+$ 是否代表相同端点值。若记录的是同一个物理车距变化率，可沿用 `LimitedExecution`。若两侧值不同，用 `JumpExecution` 分段保存速率，物理余量 $b$ 仍共用。以下三个调用只导入主库总入口。
 
 ```lean
 import ILeanSafeAutonomyCBF
@@ -4309,7 +4308,7 @@ lake -d integration/Downstream --keep-toolchain --no-cache env leanchecker --ver
 
 ### ACC 闭裕量与 600 段独立下游验证
 
-采用本地开发版的 `SafeAutonomyCBF.EventDriven.Gap`。`v0.6.0` 不含本节。建立车距决策 `Q` 后，`Q.limited old radius` 给出限制相邻力之差的闭窗口问题。
+导入 `ILeanSafeAutonomyCBF`，打开 `SafeAutonomyCBF.EventDriven.Gap`。建立车距决策 `Q` 后，`Q.limited old radius` 给出限制相邻力之差的闭窗口问题。
 
 1. 使用 `Q.limited_iff` 判断非空，用 `Q.limited_unique_iff` 取得唯一最优对。若只掌握预算，可以使用 `WindowReserve.feasible`。窗口内能施加的最小力可能比原力下限大，须重新核算制动能力。
 2. 用 `GapReset.Data.limited_restart` 检查新指令。累计更新时以更新后的状态和旧力重新计算基线，或用 `cumulative_bound` 从历史创新估算。
@@ -4339,9 +4338,11 @@ lake -d integration/Downstream --keep-toolchain --no-cache env leanchecker --ver
 
 ### 2. 用独立 Lake 项目验证公共接口
 
-**通过正式标签复现。** 只调用主库定理时，完成[上面的依赖配置](#public-dependency)即可。`Tank` 和 `IntegralDemo` 属于独立下游工程，主库不导出这两个示例。要复现它们，请从 [`v0.6.0` 的下游目录](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/tree/v0.6.0/integration/Downstream)复制 [`Tank.lean`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/blob/v0.6.0/integration/Downstream/Tank.lean) 和整个 [`IntegralDemo/`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/tree/v0.6.0/integration/Downstream/IntegralDemo) 到下游项目根目录，保留相对目录结构。不要覆盖下游项目已有的 `lakefile.toml` 和 `lake-manifest.json`。
+**通过正式标签复现。** 只调用主库定理时，完成[上面的依赖配置](#public-dependency)即可。`Tank` 和 `IntegralDemo` 是独立下游工程的两个构建目标。要复验这些示例，请从 [`v0.7.0` 的下游目录](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/tree/v0.7.0/integration/Downstream)复制 [`Tank.lean`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/blob/v0.7.0/integration/Downstream/Tank.lean) 和整个 [`IntegralDemo/`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/tree/v0.7.0/integration/Downstream/IntegralDemo) 到下游项目根目录，保持相对目录结构。
 
-在下游的 `lakefile.toml` 中保留 `v0.6.0` 的 `[[require]]` 配置，追加这两个构建目标。
+请保留下游项目已有的 `lakefile.toml` 和 `lake-manifest.json`。仓库示例的 `lakefile.toml` 使用相对路径引用本地主库，直接复制该配置会改变依赖来源。
+
+在下游的 `lakefile.toml` 中保留 `v0.7.0` 的 `[[require]]` 配置，追加这两个构建目标。
 
 ```toml
 [[lean_lib]]
@@ -4352,7 +4353,7 @@ name = "IntegralDemo"
 globs = ["IntegralDemo.+"]
 ```
 
-在**下游项目根目录**构建两个目标。[`v0.6.0`](#chapter6-snapshot) 共 60 个模块，含 `Tank` 和 59 个 `IntegralDemo` 模块。`v0.5.0` 包含 [`IntegralDemo.ParameterSearch`](../integration/Downstream/IntegralDemo/ParameterSearch.lean)、[`IntegralDemo.CertifiedRegion`](../integration/Downstream/IntegralDemo/CertifiedRegion.lean)、[`IntegralDemo.AugmentedQP`](../integration/Downstream/IntegralDemo/AugmentedQP.lean)、[`IntegralDemo.Horizon`](../integration/Downstream/IntegralDemo/Horizon.lean) 和 [`IntegralDemo.ScoreEvidence`](../integration/Downstream/IntegralDemo/ScoreEvidence.lean) 等示例，合计 36 个下游模块。为了复现发布验证，请让示例和主库使用同一标签。
+在**下游项目根目录**运行以下命令，构建并重放两个目标。[`v0.7.0`](#chapter7-snapshot) 共 92 个下游模块，含 `Tank` 和 91 个 `IntegralDemo` 模块。[发布验证](Release.md#v0-7-0)使用同一标签的主库和示例，全部 92 个模块均通过编译与内核重放。
 
 ```powershell
 lake build Tank IntegralDemo
@@ -4360,7 +4361,7 @@ lake env leanchecker --verbose Tank
 lake env leanchecker --verbose IntegralDemo
 ```
 
-**按版本选择示例。** [`v0.3.0` 的下游目录](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/tree/v0.3.0/integration/Downstream)包含 `Tank` 和 `IntegralDemo` 中的 `Model`、`Held`、`Margins`、`ChannelFamily`，合计 5 个模块。复现该版时，请同时固定 `rev = "v0.3.0"` 并使用该标签的示例。[`v0.4.0` 的下游目录](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/tree/v0.4.0/integration/Downstream)扩展了 `Held`，另增 11 个模块，合计 16 个。[`v0.5.0` 的下游目录](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/tree/v0.5.0/integration/Downstream)在此基础上新增 20 个模块。`v0.6.0` 再新增 24 个模块。
+**按版本选择示例。** [`v0.3.0` 的下游目录](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/tree/v0.3.0/integration/Downstream)包含 `Tank` 和 `IntegralDemo` 中的 `Model`、`Held`、`Margins`、`ChannelFamily`，合计 5 个模块。复现该版时，请同时固定 `rev = "v0.3.0"` 并使用该标签的示例。[`v0.4.0` 的下游目录](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/tree/v0.4.0/integration/Downstream)扩展了 `Held`，另增 11 个模块，合计 16 个。[`v0.5.0` 的下游目录](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/tree/v0.5.0/integration/Downstream)在此基础上新增 20 个模块，包含 [`IntegralDemo.ParameterSearch`](../integration/Downstream/IntegralDemo/ParameterSearch.lean)、[`IntegralDemo.CertifiedRegion`](../integration/Downstream/IntegralDemo/CertifiedRegion.lean)、[`IntegralDemo.AugmentedQP`](../integration/Downstream/IntegralDemo/AugmentedQP.lean)、[`IntegralDemo.Horizon`](../integration/Downstream/IntegralDemo/Horizon.lean) 和 [`IntegralDemo.ScoreEvidence`](../integration/Downstream/IntegralDemo/ScoreEvidence.lean) 等示例，合计 36 个下游模块。[`v0.6.0`](#chapter6-snapshot) 再新增 24 个，共 60 个模块，含 `Tank` 和 59 个 `IntegralDemo` 模块。`v0.7.0` 新增 32 个模块。
 
 - [`IntegralDemo.Penalty`](../integration/Downstream/IntegralDemo/Penalty.lean) 调用定理 4.1、推论 4.1 及单行裕度判据，[`IntegralDemo.Feasibility`](#first-order-demo) 验证一阶共同输入、沿解保持、[经典导数](#classical-candidate)及[整段解构造](#realized-input)，[`IntegralDemo.HighOrder`](#high-order-demo) 验证二阶系统上的定理 4.4–4.5 及输出安全，[`IntegralDemo.Comparison`](#acc-example44-demo) 在同一系统上验证带缩放的保守下界和两种输入，[`IntegralDemo.RelaxedInterval`](#acc-case) 验证正松弛下的唯一最优决策。
 - [`IntegralDemo.Direct`](#direct-residual) 检验直接残差引起的收缩和冲突，[`IntegralDemo.Restricted`](#acc-certificate) 判定速度域上能否取得证书。

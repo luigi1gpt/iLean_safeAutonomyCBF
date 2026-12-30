@@ -2,9 +2,9 @@
 
 [P3-03 直链检查](Chapter7Remediation.md#p3-03) · [P3 联合验收](Chapter7Remediation.md#p3-joint) · [P3-02 一次制动后永久静止](#brake-tail) · [P3-01 单段与事件点假设](#hold-domains) · [事件点 CLF](#program721) · [P2-11 低速阻力](#speed-floor) · [反例 167](Assumptions.md#speed-167) · [反例 168](Assumptions.md#rest-168) · [P2-10 扰动切换](#gap-jump) · [反例 166](Assumptions.md#flip-166) · [P2-09 高阶共同自车](#shared-ego) · [反例 165](Assumptions.md#projection-165) · [路线 11](BookMap.md#step-11) · [P2-08 触零重启](#sign-restart) · [反例 164](Assumptions.md#restart-164) · [P2-07 严格改善](#highest-tower) · [反例 163](Assumptions.md#flat-163) · [P2-06 提前触发](#sample-guard) · [反例 162](Assumptions.md#late-162) · [P2-05 事件 2 驻留时间](#rate-dwell) · [反例 161](Assumptions.md#rate-161) · [P2-04 漂移更新](#drift-history) · [反例 160](Assumptions.md#drift-160) · [P2-03 目标排序](#objective-transfer) · [反例 159](Assumptions.md#objective-159) · [P2-02 模型 CLF](#model-clf) · [反例 158](Assumptions.md#max-norm-158) · [P2-01 边界可行性](#boundary-transfer) · [反例 157](Assumptions.md#restricted-cubic-157) · [P1-04 ACC 闭裕量](#gap-margin) · [反例 156](Assumptions.md#force-jump-156) · [P1-03 全时执行](#full-execution) · [反例 154](Assumptions.md#optimal-zeno-154) · [反例 155](Assumptions.md#fixed-escape-155) · [P1-02 高阶一致性](#high-uniform) · [反例 153](Assumptions.md#moving-search-153) · [整改台账](Chapter7Remediation.md) · [P1-01 严格重启](#restart-program) · [反例 152](Assumptions.md#restart-conflict-152) · [第 7.3 节](#acc73) · [反例 151](Assumptions.md#acc-sampling-151) · [重置](#reset73) · [鲁棒优化](#program73) · [采样安全](#hold73) · [图 7.2](#figure73) · [复验](#verify73) · [第 7.2.3 节](#multi-agent) · [反例 150](Assumptions.md#sign-150) · [共同输入](#joint723) · [安全推广](#safety723) · [本批复验](#verify723) · [多段安全](#multi-hold) · [反例 149](Assumptions.md#event-zeno-149) · [单智能体多段复验](#verify-multi) · [第 7.2.2 节](#high-hold) · [反例 148](Assumptions.md#mixed-evaluation-148) · [定理 7.2](#safety722) · [高阶单段复验](#verify722) · [一阶单段安全](#safety721) · [反例 147](Assumptions.md#robust-trigger-147) · [备注 7.1](#row721) · [事件优化](#program721) · [一阶复验](#verify-robust721) · [第 7.2.1 节](#event721) · [反例 146](Assumptions.md#vector-trigger-146) · [重置](#reset721) · [基础复验](#verify721) · [相对阶接口](Architecture.md#model-matching) · [反例 145](Assumptions.md#coordinate-145) · [独立下游](LibraryUsage.md#model-matching) · [复验方法](#verification) · [维护规则](#update)
 
-**[最终复审报告](第7章_最终复审与版本发布条件核查_8838bfb.pdf) · [复审修订](Chapter7Remediation.md#final-review) · [v0.7.0 发布准备](Release.md#candidate-v0-7-0)**
+**[最终复审报告](第7章_最终复审与版本发布条件核查_8838bfb.pdf) · [复审修订](Chapter7Remediation.md#final-review) · [v0.7.0 发布验证](Release.md#v0-7-0) · [按标签复验](LibraryUsage.md#chapter7-snapshot)**
 
-**当前范围**　以 [v0.6.0](Release.md#v0-6-0) 为稳定基线。第 7 章已完成 7 / 7 项，累计 436 条主库结论。[审查整改](Chapter7Remediation.md)已完成 18 / 18 项。[P2-11](Chapter7Remediation.md#p2-11) 新增 [30 条低速阻力、鲁棒力界与解存在结论](TheoremIndex.md#speed-floor)。[P2-10](Chapter7Remediation.md#p2-10) 新增 [23 条扰动路径与层传递结论](TheoremIndex.md#gap-jump)。[P2-09](Chapter7Remediation.md#p2-09) 新增 [18 条相容性、输入方向与高阶安全结论](TheoremIndex.md#shared-ego)。[P2-08](Chapter7Remediation.md#p2-08) 新增 [14 条符号监测与重启结论](TheoremIndex.md#sign-restart)。[P2-07](Chapter7Remediation.md#p2-07) 新增 [13 条局部相对阶与规范层结论](TheoremIndex.md#highest-tower)。[P2-06](Chapter7Remediation.md#p2-06) 新增 [18 条提前触发与采样监测结论](TheoremIndex.md#sample-guard)。[P2-05](Chapter7Remediation.md#p2-05) 新增 [9 条驻留时间结论](TheoremIndex.md#rate-dwell)。[P2-04](Chapter7Remediation.md#p2-04) 新增 [13 条漂移更新结论](TheoremIndex.md#drift-history)。[P2-03](Chapter7Remediation.md#p2-03) 新增 [11 条目标排序与最优性结论](TheoremIndex.md#objective-transfer)。[P2-02](Chapter7Remediation.md#p2-02) 新增 [12 条模型 CLF 与代价结论](TheoremIndex.md#model-clf)。[P2-01](Chapter7Remediation.md#p2-01) 以 `ae8081a` 为基线，新增 [11 条受限输入判据](TheoremIndex.md#boundary-transfer)。审查整改从 [`5dd4287`](Chapter7Remediation.md#checkpoint) 开始，P1-01 新增 [10 条结论](TheoremIndex.md#restart-program)，P1-02 新增 [16 条结论](TheoremIndex.md#high-uniform)，P1-03 新增 [18 条结论](TheoremIndex.md#full-execution)，P1-04 新增 [17 条结论](TheoremIndex.md#gap-margin)。
+**发布范围**　第 7 章的 7 / 7 项已随 [v0.7.0](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/releases/tag/v0.7.0) 发布，相对 [v0.6.0](Release.md#v0-6-0) 新增 436 条公开定理与引理。[审查整改](Chapter7Remediation.md)已完成 18 / 18 项。[P2-11](Chapter7Remediation.md#p2-11) 新增 [30 条低速阻力、鲁棒力界与解存在结论](TheoremIndex.md#speed-floor)。[P2-10](Chapter7Remediation.md#p2-10) 新增 [23 条扰动路径与层传递结论](TheoremIndex.md#gap-jump)。[P2-09](Chapter7Remediation.md#p2-09) 新增 [18 条相容性、输入方向与高阶安全结论](TheoremIndex.md#shared-ego)。[P2-08](Chapter7Remediation.md#p2-08) 新增 [14 条符号监测与重启结论](TheoremIndex.md#sign-restart)。[P2-07](Chapter7Remediation.md#p2-07) 新增 [13 条局部相对阶与规范层结论](TheoremIndex.md#highest-tower)。[P2-06](Chapter7Remediation.md#p2-06) 新增 [18 条提前触发与采样监测结论](TheoremIndex.md#sample-guard)。[P2-05](Chapter7Remediation.md#p2-05) 新增 [9 条驻留时间结论](TheoremIndex.md#rate-dwell)。[P2-04](Chapter7Remediation.md#p2-04) 新增 [13 条漂移更新结论](TheoremIndex.md#drift-history)。[P2-03](Chapter7Remediation.md#p2-03) 新增 [11 条目标排序与最优性结论](TheoremIndex.md#objective-transfer)。[P2-02](Chapter7Remediation.md#p2-02) 新增 [12 条模型 CLF 与代价结论](TheoremIndex.md#model-clf)。[P2-01](Chapter7Remediation.md#p2-01) 以 `ae8081a` 为基线，新增 [11 条受限输入判据](TheoremIndex.md#boundary-transfer)。审查整改从 [`5dd4287`](Chapter7Remediation.md#checkpoint) 开始，P1-01 新增 [10 条结论](TheoremIndex.md#restart-program)，P1-02 新增 [16 条结论](TheoremIndex.md#high-uniform)，P1-03 新增 [18 条结论](TheoremIndex.md#full-execution)，P1-04 新增 [17 条结论](TheoremIndex.md#gap-margin)。
 
 **第 7.3 节批次**　从 [`c052d84`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/c052d84363842d36c8ec7bd4ad23f9545c2e9dcf) 开始，新增 [24 条](TheoremIndex.md#unknown-acc)，涵盖车距的两阶导数、式 (7.37) 的校正残差、鲁棒力界与采样安全。
 
@@ -140,7 +140,7 @@ $$
 
 ## 如何单独复验第 7.1 节
 
-在开发工作区的根目录依次运行以下命令。前两条复验同阶与受限输入的正反例，第三条在独立 Lake 项目中通过主库总入口调用本节结果。
+在 `v0.7.0` 源码根目录依次运行以下命令。前两条复验同阶与受限输入的正反例，第三条在独立 Lake 项目中通过主库总入口调用本节结果。
 
 ```powershell
 lake --no-cache build Tests.Counterexamples.CoordinateDegree Tests.UnknownPlant
@@ -148,7 +148,7 @@ lake --no-cache build Tests.Counterexamples.RestrictedCubic Tests.BoundaryTransf
 lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.ModelMatching IntegralDemo.BoundaryTransfer
 ```
 
-第 7.1 节开发时还在空白 Lake 项目中仅复制[下游算例](../integration/Downstream/IntegralDemo/ModelMatching.lean)，以本地路径引用开发工作区，重新生成依赖清单并完成构建与内核重放。正式标签 `v0.6.0` 不含第 7.1 节接口。复核历史结果和全部反例时，按[全库验证步骤](../README.md#本地验证)运行。
+第 7.1 节开发时还在空白 Lake 项目中仅复制[下游算例](../integration/Downstream/IntegralDemo/ModelMatching.lean)，以本地路径引用开发工作区，重新生成依赖清单并完成构建与内核重放。独立项目现可[按 `v0.7.0` 标签引用](LibraryUsage.md#chapter7-snapshot)。复核历史结果和全部反例时，按[全库验证步骤](../README.md#本地验证)运行。
 
 <a id="event721"></a>
 
@@ -478,7 +478,7 @@ $$
 
 ### 单独复验基础部分
 
-在完整下游项目之外，还把 [`EventHold`](../integration/Downstream/IntegralDemo/EventHold.lean) 单独放入空白 Lake 项目。该项目从本地路径引用开发工作区，复用已锁定的依赖检出，独立生成清单并完成构建和内核重放。正式标签 `v0.6.0` 尚不含第 7 章的接口。
+开发时还在空白 Lake 项目中单独验证了 [`EventHold`](../integration/Downstream/IntegralDemo/EventHold.lean)。该项目从本地路径引用开发工作区，复用已锁定的依赖检出，独立生成清单并完成构建和内核重放。
 
 从工作区根目录运行以下命令。`Tests` 核查反例、提前告警、响应终点、模型误差、目标与重置。独立下游 `IntegralDemo` 仅从公共入口使用项目声明。完整验证另按[全库验证步骤](../README.md#本地验证)执行。
 
@@ -710,7 +710,7 @@ lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.Ob
 lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.RobustHold
 ```
 
-[下游正例](../integration/Downstream/IntegralDemo/RobustHold.lean#L96)仅导入总入口，直接调用修正版。另以本地路径建立空白 Lake 客户端，复用已锁定的依赖检出，单独生成依赖清单并构建、重放该模块。开发工作区与正式标签 `v0.6.0` 的可用接口不同。
+[下游正例](../integration/Downstream/IntegralDemo/RobustHold.lean#L96)仅导入总入口，直接调用修正版。开发时另以本地路径建立空白 Lake 客户端，复用已锁定的依赖检出，单独生成依赖清单并构建、重放该模块。
 
 <a id="high-hold"></a>
 
@@ -1563,7 +1563,7 @@ lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.Un
 lake -d integration/Downstream --keep-toolchain --no-cache env leanchecker --verbose IntegralDemo.UnknownACC
 ```
 
-全库验证见 [README](../README.md#本地验证)。第 7 章路线按七项验收，系统性审查单列。项目版本仍为 0.6.0。
+全库验证见 [README](../README.md#本地验证)。第 7.3 节验收时项目版本为 `0.6.0`。第 7 章七项路线与[审查整改](Chapter7Remediation.md#checkpoint)分开统计，均已随 [v0.7.0](Release.md#v0-7-0) 发布。
 
 <a id="restart-program"></a>
 

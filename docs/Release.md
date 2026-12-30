@@ -13,19 +13,26 @@
 
 <a id="candidate-v0-7-0"></a>
 
-## v0.7.0 发布准备
+<a id="v0-7-0"></a>
 
-**候选版尚未正式发布。** 稳定版本仍为 [v0.6.0](#v0-6-0)。试用第 7 章请在下游[固定完整提交号](LibraryUsage.md#chapter7-snapshot)。正式发布前，不使用拟议标签作依赖。
+## v0.7.0 发布验证记录
 
-| 核验对象 | 依据与验收条件 |
+**[v0.7.0](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/releases/tag/v0.7.0) 于 2026 年 12 月 30 日（北京时间）正式发布。** 第 7 章未知动力学与事件触发控制新增 71 个专题模块、436 条公开定理与引理、24 个编号反例和 32 个下游模块。全库共 269 个专题模块、1592 条公开定理与引理、168 个编号反例和 92 个下游模块。Lean 与 Mathlib 均为 `v4.37.0-rc2`。
+
+| 核验环节 | 证据与结果 |
 | --- | --- |
-| 基线 | [PR #81](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/pull/81) 合入 [`8838bfb`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/8838bfba1dafa26734e6f10ae37f4708d8a72ab6)，[主分支 CI #258](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/52579312963) 通过。[最终复审报告](第7章_最终复审与版本发布条件核查_8838bfb.pdf)确认初审 18 项全部关闭。该 CI 对应复审快照，候选提交另验。 |
-| 复审处置 | [9 项 P3 与两项版本准备](Chapter7Remediation.md#final-review)逐项列出修改及复核入口。与复审基线相比，Lean 源码、工具链、依赖锁与定理编号历史保持不变。 |
-| 版本和历史 | [Lake](../lakefile.toml) 为 `0.7.0`，[版本记录](../CHANGELOG.md)已设带日期的独立段落。[历史](TheoremHistory.tsv)在 `v0.6.0` 的 1156 条记录后追加 436 条 `v0.7.0-dev`，其中 MDL 22 条、EVT 414 条。 |
-| 验证范围 | 主库 270 个模块（含总入口）、示例 142 个、测试 425 个、[下游](../integration/Downstream/lakefile.toml) 92 个，共 929 个模块。核对全部 1592 条公开定理与引理，独立工程按提交号验证。 |
-| 远端条件 | 在发布准备 PR 合并后选定 `master` 最新提交。核对该 SHA 的 [Lean Action CI](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/workflows/lean_action_ci.yml) 和两项任务，再以同一完整 SHA 和 `v0.7.0` 运行 [Project release check](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/workflows/release-check.yml)。 |
+| 复审与准备 | [PR #81](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/pull/81) 合入 [`8838bfb`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/8838bfba1dafa26734e6f10ae37f4708d8a72ab6)，[主分支 CI #258](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/52579312963) 通过。[第 7 章最终复审报告](第7章_最终复审与版本发布条件核查_8838bfb.pdf)确认初审 18 项全部关闭。[PR #82](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/pull/82) 收录该报告并完成[9 项 P3 和两项版本准备](Chapter7Remediation.md#final-review)。与复审基线相比，Lean 源码、工具链、依赖锁和定理历史保持不变。 |
+| 接口兼容 | [编号历史](TheoremHistory.tsv)保留 `v0.6.0` 的 1156 条公开记录及原类型指纹。新增的 436 条记录保留 `v0.7.0-dev` 标记，含 MDL 22 条、EVT 414 条。 |
+| 发布基线 | [主分支 CI #261](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/52700829091) 和[只读发布预检 #7](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/52704771828) 均通过，验证提交 [`04728bed677428065fa6bb4cdd22fdf8a4e0caef`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/04728bed677428065fa6bb4cdd22fdf8a4e0caef)。 |
+| 标签身份 | 附注标签 `v0.7.0` 的对象号为 `045bde5cd8fd714cd7cce8a19f3a05bb705b5b94`。远端标签解引用后指向上述发布提交。 |
+| 标签验证 | [标签 CI #262](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/52752062430) 的 `build` 和 `release-check-tests` 均通过。主库 270 个模块（含总入口）、示例 142 个、测试 425 个、下游 92 个，合计 929 个模块均通过 Lean 内核重放。 |
+| 外部引用 | 全新 Lake 项目通过 [Git 依赖](LibraryUsage.md#public-dependency)匿名获取正式标签。锁文件中的 `inputRev` 为 `v0.7.0`，`rev` 与实际签出的提交均为上列发布基线。 |
 
-[预检通过](#手动运行只读预检)仅确认该提交符合发布检查条件。创建正式标签与 Release 须另行授权。
+**独立下游复验。** 仅复用 9 个已核对版本的第三方依赖缓存，从标签源码构建主库。只导入 `ILeanSafeAutonomyCBF` 即可查询全部 1592 条公开声明。5 条不依赖公理，其余 1587 条仅使用 `propext`、`Classical.choice` 和 `Quot.sound` 中的公理。`Tank` 和 `IntegralDemo` 共 92 个模块，均通过编译和内核重放，警告按错误处理。另核对了 [EVT-051](TheoremIndex.md#evt-051)、[EVT-053](TheoremIndex.md#evt-053) 和 [EVT-133](TheoremIndex.md#evt-133) 的下游证明，确认三个示例都直接调用了对应定理。
+
+**使用指南。** 标签快照的 [`UnknownACC` 片段](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/blob/v0.7.0/docs/LibraryUsage.md?plain=1#L4120) 在 `import all` 之前漏写了 `module`。主分支的[使用指南](LibraryUsage.md)已补上这一行，未改动示例源文件或正式标签。修正后的 87 段带导入的 Lean 代码均已逐段编译。79 段在按标签安装并配置示例的下游工程中验证，8 段依赖 `Examples` 或 `Tests`，在发布基线的源码仓库中验证。另有 18 段需要上下文的片段，未计入独立编译数。
+
+**示例复现。** 使用[同一标签的示例文件](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/tree/v0.7.0/integration/Downstream)，按[下游配置](LibraryUsage.md#downstream-examples)构建两个目标。标签快照保留发布预检时的候选说明，正式发布记录收录在主分支。复核预检请查看上表中的原始运行记录。标签创建后再次预检会触发重复标签检查。
 
 <a id="candidate-v0-6-0"></a>
 <a id="v0-6-0"></a>

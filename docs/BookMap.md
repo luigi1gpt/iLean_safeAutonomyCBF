@@ -10,7 +10,7 @@
 
 ## 第 2 章的基础库补充
 
-第 2 章路线 1–7 的 19 项验收已完成，原审查的 15 项整改均已验收，并已通过[最终复审](Chapter2Remediation.md#final-review)。第 2 章核心成果已随 [`v0.2.0`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/releases/tag/v0.2.0) 发布。[`v0.3.0`](Release.md#v0-3-0) 收录了[第 3 章的七项验收](#step-8)，包括定义 3.1–3.5、定理 3.1–3.3 的条件版及对应反例、第 3.3 节 ACC、第 3.4 节积分型高阶控制障碍函数和第 3.5 节的逐点优化、采样与机器人案例。[`v0.4.0`](Release.md#v0-4-0) 收录[第 4 章的三项验收](#step-9)，涵盖罚权、可行性保证和 ACC 案例。[`v0.5.0`](Release.md#v0-5-0) 收录[第 5 章的四项验收](#step-9a)，涵盖参数搜索、学习分类与机器人控制案例。[`v0.6.0`](Release.md#v0-6-0) 收录[第 6 章的八项验收](#step-10)，涵盖 PACBF、RACBF、两者的比较及巡航控制案例。逐式范围与证明边界见[第 2 章](Chapter2Coverage.md#decisions)、[第 3 章](Chapter3Coverage.md#decisions)、[第 4 章](Chapter4Coverage.md)、[第 5 章](Chapter5Coverage.md)及[第 6 章](Chapter6Coverage.md)覆盖表。下列补充结果不另计路线项，具体条件与反例见[数学假设清单](Assumptions.md)。
+第 2 章路线 1–7 的 19 项验收已完成，原审查的 15 项整改均已验收，并已通过[最终复审](Chapter2Remediation.md#final-review)。第 2 章核心成果已随 [`v0.2.0`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/releases/tag/v0.2.0) 发布。[`v0.3.0`](Release.md#v0-3-0) 收录了[第 3 章的七项验收](#step-8)，包括定义 3.1–3.5、定理 3.1–3.3 的条件版及对应反例、第 3.3 节 ACC、第 3.4 节积分型高阶控制障碍函数和第 3.5 节的逐点优化、采样与机器人案例。[`v0.4.0`](Release.md#v0-4-0) 收录[第 4 章的三项验收](#step-9)，涵盖罚权、可行性保证和 ACC 案例。[`v0.5.0`](Release.md#v0-5-0) 收录[第 5 章的四项验收](#step-9a)，涵盖参数搜索、学习分类与机器人控制案例。[`v0.6.0`](Release.md#v0-6-0) 收录[第 6 章的八项验收](#step-10)，涵盖 PACBF、RACBF、两者的比较及巡航控制案例。[`v0.7.0`](Release.md#v0-7-0) 收录[第 7 章的七项验收](#step-11)，涵盖未知动力学与事件触发控制。逐式范围与证明边界见[第 2 章](Chapter2Coverage.md#decisions)、[第 3 章](Chapter3Coverage.md#decisions)、[第 4 章](Chapter4Coverage.md)、[第 5 章](Chapter5Coverage.md)、[第 6 章](Chapter6Coverage.md)及[第 7 章](Chapter7Coverage.md)覆盖表。下列补充结果不另计路线项，具体条件与反例见[数学假设清单](Assumptions.md)。
 
 * [组合示例](../Examples/SafeAndConvergent.lean)在同一解上证明安全与收敛。[单积分器](../Examples/SingleIntegrator.lean)给出具体系统，[第 2 章测试](../Tests/Chapter2.lean)核对两者的组合。
 * [式 (2.6) 的正则边界判据](../ILeanSafeAutonomyCBF/Invariance/Nagumo.lean)分别给出[自治场](TheoremIndex.md#inv-016)和[时变场](TheoremIndex.md#inv-015)的充要条件。[调用测试](../Tests/Nagumo.lean)与[反例二十、二十一](Assumptions.md#case-20)检验正则性、可解性和起始时刻。
@@ -295,7 +295,7 @@
 
 **进度 7 / 7**　已验收[模型匹配](Chapter7Coverage.md#matching)、[触发与重置](Chapter7Coverage.md#event721)、[一阶单段安全](Chapter7Coverage.md#robust721)、[高阶单段安全](Chapter7Coverage.md#high-hold)、[单智能体多段安全与时间覆盖](Chapter7Coverage.md#multi-hold)、[多智能体扩展](Chapter7Coverage.md#multi-agent)和[未知车辆动力学 ACC](Chapter7Coverage.md#acc73)。定理 7.1、7.2 按条件版计，多智能体结论按项目推广定理登记。[第 7 章只读审查报告](第7章_未知动力学与事件触发控制理论库只读审查报告_67cc49b.pdf)已归档。[审查整改](Chapter7Remediation.md)另计，完成 **18 / 18**，其中 P1 已完成 **4 / 4**，P2 已完成 **11 / 11**，P3 已完成 **3 / 3**，见 [PR #81](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/pull/81)、合并提交 [`8838bfb`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/8838bfba1dafa26734e6f10ae37f4708d8a72ab6) 和[主分支 CI #258](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/52579312963)。
 
-[第 7 章最终复审报告](第7章_最终复审与版本发布条件核查_8838bfb.pdf)确认初审问题全部关闭。[复审新增的 9 项 P3](Chapter7Remediation.md#final-review)随 [v0.7.0 发布准备](Release.md#candidate-v0-7-0)处理，单独计数。
+[第 7 章最终复审报告](第7章_最终复审与版本发布条件核查_8838bfb.pdf)确认初审问题全部关闭。[复审新增的 9 项 P3](Chapter7Remediation.md#final-review) 单独计数，已通过 [PR #82](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/pull/82) 合入，随 [v0.7.0 正式发布](Release.md#v0-7-0)。见[第 7 章按标签复验步骤](LibraryUsage.md#chapter7-snapshot)。
 
 - [x] 假设 7.1 与式 (7.1)。验证[已知坐标表](../ILeanSafeAutonomyCBF/Dynamics/ModelMatching.lean#L26)、[共同输入](../ILeanSafeAutonomyCBF/Dynamics/ModelMatching.lean#L133)、[同阶判据](../ILeanSafeAutonomyCBF/Dynamics/ModelMatching.lean#L62)、[反例 145](Assumptions.md#coordinate-145)、[非仿射正例](../Examples/UnknownPlant.lean#L95)与[独立下游](../integration/Downstream/IntegralDemo/ModelMatching.lean#L125)。
 - [x] 第 7.2.1 节基础部分。核对[误差导数和 CBF 展开](../ILeanSafeAutonomyCBF/EventDriven/Error.lean#L78)、[积分目标](../Tests/EventObjective.lean#L27)及[松弛行](../Tests/EventObjective.lean#L54)。验证[反例 146](Assumptions.md#vector-trigger-146)、[首次触界](../ILeanSafeAutonomyCBF/EventDriven/Trigger.lean#L111)、[无后继](../ILeanSafeAutonomyCBF/EventDriven/Trigger.lean#L177)、[重置充要条件](../ILeanSafeAutonomyCBF/EventDriven/Reset.lean#L81)、[整段误差界](../ILeanSafeAutonomyCBF/EventDriven/Hold.lean#L94)与[独立下游](../integration/Downstream/IntegralDemo/EventHold.lean#L92)。
@@ -339,7 +339,7 @@
 
 **[P3-02 · 一次制动与永久末段](Chapter7Remediation.md#p3-02)**　[EVT-133](TheoremIndex.md#evt-133) 已完成[独立下游直接调用](LibraryUsage.md#brake-tail)。二阶正例覆盖首触、重新定中心、低层传递和无后继事件的半轴。对照[低层跳变](Chapter7Coverage.md#brake-tail)，区分一次事件与从起点永久保持。
 
-**[P3-03 · 反例直链与联合验收](Chapter7Remediation.md#p3-03)**　[登记表](CounterexampleLinks.tsv)区分主声明、辅助证据和整文件导航。已核验两组原先漏报的错链、两组既有错误对照及一组合法辅助链接。[三项 P3 联合验收](Chapter7Remediation.md#p3-joint)收齐第 7 章全部整改，版本仍为 `v0.6.0`。
+**[P3-03 · 反例直链与联合验收](Chapter7Remediation.md#p3-03)**　[登记表](CounterexampleLinks.tsv)区分主声明、辅助证据和整文件导航。已核验两组原先漏报的错链、两组既有错误对照及一组合法辅助链接。[三项 P3 联合验收](Chapter7Remediation.md#p3-joint)完成第 7 章全部初审整改，当时的项目版本为 `0.6.0`。
 
 ## 第 8–10 章 · 最优控制与应用
 
