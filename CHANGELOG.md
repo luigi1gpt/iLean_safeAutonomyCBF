@@ -4,9 +4,11 @@
 
 ## v0.7.0 · 2026-12-30
 
-**第 7 章 · 未知动力学与事件触发控制**　[发布准备](docs/Release.md#candidate-v0-7-0) · [逐式核查](docs/Chapter7Coverage.md) · [独立下游](docs/LibraryUsage.md#chapter7-snapshot)
+**第 7 章 · 未知动力学与事件触发控制**　[发布验证](docs/Release.md#v0-7-0) · [逐式核查](docs/Chapter7Coverage.md) · [独立下游](docs/LibraryUsage.md#chapter7-snapshot)
 
-本节日期为候选版本整理日期。尚未创建 `v0.7.0` 标签或 Release，当前稳定版本仍为 `v0.6.0`。
+[正式发布](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/releases/tag/v0.7.0)，标签指向 [`04728be`](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/commit/04728bed677428065fa6bb4cdd22fdf8a4e0caef)。[主分支 CI](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/52700829091)、[发布预检](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/52704771828)和[标签 CI](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/52752062430) 均通过。独立下游项目按 `v0.7.0` 解析至同一提交，92 个模块均通过编译及内核重放。
+
+主分支[使用指南](docs/LibraryUsage.md)已补上 `UnknownACC` 示例首行的 `module`。使用标签快照中的该片段时，请在 `import all` 前补上这一行。
 
 - 新增 71 个专题模块、436 条公开定理与引理、24 个编号反例和 32 个下游模块。全库共 269 个专题模块、1592 条公开定理与引理、168 个编号反例、92 个下游模块。
 - [模型匹配](docs/Chapter7Coverage.md#matching)区分坐标阶、输出阶和受限输入可行性。[定理 7.1](docs/Chapter7Coverage.md#robust721)与[定理 7.2](docs/Chapter7Coverage.md#high-hold)给出单保持段条件版。跨段安全另需重启、低层衔接与时间覆盖。
