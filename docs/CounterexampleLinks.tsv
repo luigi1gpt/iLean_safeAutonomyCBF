@@ -204,3 +204,5 @@ case	role	path	declaration
 167	module	Tests/Counterexamples/SpeedInfimum.lean	-
 168	main	Tests/Counterexamples/NoRestSolution.lean	counterexample168
 168	module	Tests/Counterexamples/NoRestSolution.lean	-
+169	main	Tests/Counterexamples/FreeNormalization.lean	counterexample169
+169	module	Tests/Counterexamples/FreeNormalization.lean	-

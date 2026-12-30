@@ -1,6 +1,6 @@
 # 按原书推进的 Lean 4 形式化清单
 
-[返回进度总表](../README.md#形式化路线) · [第 2 章整改](Chapter2Remediation.md) · [第 2 章覆盖](Chapter2Coverage.md) · [第 3 章整改](Chapter3Remediation.md) · [第 3 章覆盖](Chapter3Coverage.md) · [第 2 章](#step-1) · [第 3 章](#step-8) · [可行性](#step-9) · [参数学习](#step-9a) · [自适应控制](#step-10) · [未知动力学与事件触发](#step-11) · [第 7 章覆盖](Chapter7Coverage.md) · [第 7 章整改](Chapter7Remediation.md) · [第 6 章覆盖](Chapter6Coverage.md) · [最优控制与应用](#step-12) · [更新方法](#update)
+[返回进度总表](../README.md#形式化路线) · [第 2 章整改](Chapter2Remediation.md) · [第 2 章覆盖](Chapter2Coverage.md) · [第 3 章整改](Chapter3Remediation.md) · [第 3 章覆盖](Chapter3Coverage.md) · [第 2 章](#step-1) · [第 3 章](#step-8) · [可行性](#step-9) · [参数学习](#step-9a) · [自适应控制](#step-10) · [未知动力学与事件触发](#step-11) · [第 7 章覆盖](Chapter7Coverage.md) · [第 7 章整改](Chapter7Remediation.md) · [第 6 章覆盖](Chapter6Coverage.md) · [最优控制与应用](#step-12) · [第 8 章覆盖](Chapter8Coverage.md) · [更新方法](#update)
 
 按研究问题查找已证明的结果，请打开[定理索引](TheoremIndex.md)。本清单按原书推进，先完成第 2、3 章的核心理论，让一阶和高阶安全性证明都能单独复用。之后研究如何在输入受限、采样和模型不确定时保持安全，再把结果用于交通和机器人。
 
@@ -347,11 +347,19 @@
 
 ### 12 · 分层最优控制与安全恢复 · 第 8 章
 
-架构阶段 6 · PDF 第 125–136 页 · 可在 7、8 后提前开展
+架构阶段 6 · PDF 第 125–136 页 · [第 8 章逐式核查](Chapter8Coverage.md) · 第一项进行中，已验收 0 / 3
 
-- [ ] 承接第 1 章式 (1.1)–(1.5)，定义参考规划与自由终止时间，区分必要条件、可行性和最优性。
+- [ ] 承接第 1 章式 (1.1)–(1.5)。第 8.1 节已建立自由终止时间的参考规划模型。接下来推导第 8.2.1 节的最优性必要条件，明确它与可行性、全局最优性的关系。
 - [ ] 形式化 OCBF 的软跟踪与硬安全条件，保留时变参考的导数和扰动假设。
 - [ ] 定义 8.1。用正阶和定量增长条件证明越界后的有限时间恢复，单独记录始终安全的前提。
+
+**第 8.1 节 · 式 (8.1)–(8.8)**　以下记录第一项的阶段成果及[本地验收](Chapter8Coverage.md#verification)。两步法中的跟踪问题已建模，后续 OCBF 控制律和定义 8.1 的恢复结论仍各自保留验收项。
+
+| 原书范围 | 本次核查 | Lean 证据 |
+| --- | --- | --- |
+| [式 (8.1)–(8.4) · OCP-F](Chapter8Coverage.md#planning) | 每个过程自带终止时间。分别核对硬终端等式、终端罚项和可积性。若仅比较通过必要条件的候选，还需证明该条件对所有最优解成立，并保证原问题取得最小值。 | [`FreeOCP`](../ILeanSafeAutonomyCBF/OptimalControl/Reference.lean#L29) · [跨时域比较](../ILeanSafeAutonomyCBF/OptimalControl/FreePlanning.lean#L49) · [必要条件的用途](../ILeanSafeAutonomyCBF/OptimalControl/FreePlanning.lean#L74) |
+| [式 (8.5)–(8.6) · 归一化](Chapter8Coverage.md#normalization) | 若所有可比过程共用正尺度 $m$，且 $0\le\alpha<1$，取 $\beta=\alpha m/(1-\alpha)$ 后最优解集相同。逐个时域取上确界时，对照同一算例中 $\alpha=1/2$ 的反序与 $\alpha=9/10$ 的最优解集保持。 | [共同尺度](../ILeanSafeAutonomyCBF/OptimalControl/Normalization.lean#L95) · [一般判据](../ILeanSafeAutonomyCBF/OptimalControl/Normalization.lean#L149) · [反例 169](Assumptions.md#free-normalization-169) · [正例](../Tests/FreePlanning.lean#L80) |
+| [式 (8.7)–(8.8) · 参考执行](Chapter8Coverage.md#execution) | 每个候选都用自身实际状态计算反馈参考。固定参考时域和扰动，比较输入误差平方的积分。把受扰执行用于安全证明时，另验扰动匹配、约束映射、初值及沿解条件。 | [`Tracking`](../ILeanSafeAutonomyCBF/OptimalControl/ReferenceTracking.lean#L29) · [沿解安全](../ILeanSafeAutonomyCBF/OptimalControl/ReferenceTracking.lean#L102) · [调用测试](../Tests/ReferenceTracking.lean) · [独立下游](../integration/Downstream/IntegralDemo/FreeReference.lean) |
 
 <a id="step-13"></a>
 
@@ -395,6 +403,6 @@ lean --run scripts/Roadmap.lean --check
 - **路线表**　[路线脚本](../scripts/Roadmap.lean)核对阶段结构、任务计数及 README 总表。每条已勾选项至少要有一个 `../` 开头的 Lean 源码链接。脚本逐个检查识别出的 `.lean` 文件是否存在，忽略 `#L` 行号。
 - **定理索引**　[索引检查](../scripts/CheckAxioms.lean)随 `lake test` 运行，核对[定理索引](TheoremIndex.md)中主库公开具名定理和引理的编号锚点，以及“Lean 声明”栏的全名、文件和声明行号。
 - **逐项复核**　更新清单时另行打开源码链接，核对目标行的声明或测试。若引用定理编号，沿编号进入索引，再核对声明及其数学假设。数学解释、量词及适用范围由研究者核对。
-- **文档与依赖**　[持续检查](TheoremAdmission.md#evidence-checks)另外核查本页的本地链接和 Lean 声明起始行。第 2 章沿用本清单作为来源，第 3–7 章还要在索引来源栏与章节覆盖表间建立双向引用。
+- **文档与依赖**　[持续检查](TheoremAdmission.md#evidence-checks)另外核查本页的本地链接和 Lean 声明起始行。第 2 章沿用本清单作为来源，第 3–8 章还要在索引来源栏与章节覆盖表间建立双向引用。
 
 新增路线时，沿用 `### 编号 · 理论内容 · 对应原书` 三级标题，在其前放置对应的 `<a id="step-编号"></a>`。每个验收项写在一行。需要说明假设或记录障碍时，在该组下方另加段落。

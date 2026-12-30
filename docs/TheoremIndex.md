@@ -4,6 +4,8 @@
 
 每条主库公开具名定理或引理都有独立编号。按下表选择要证明的结论，也可用 Ctrl+F 搜索中文、英文、编号或 Lean 名称。条目中的完整声明名链接到源码对应行，复制名称即可在 Lean 中查询。
 
+**[第 8.1 节 · 开发版](Chapter8Coverage.md)**　新增 31 条，全库共 1623 条。按问题查阅[自由终时规划 FOC-001–007](#foc-001)、[归一化 FOC-008–022](#foc-008)和[受扰执行 FOC-023–031](#foc-023)。[变化尺度的等价判据](#foc-022)与[反例 169](Assumptions.md#free-normalization-169)配套使用。`v0.7.0` 尚不含本组接口。
+
 **[低速阻力与鲁棒力界](Chapter7Coverage.md#speed-floor) · [v0.7.0 正式版](Release.md#v0-7-0)**　新增 [EVT-385 至 EVT-414](#speed-floor)，主库累计 1592 条。见[反例 167](Assumptions.md#speed-167)、[反例 168](Assumptions.md#rest-168)、[力界等价式](#evt-402)与[起步判据](#evt-414)。
 
 **[扰动路径与切换层传递](Chapter7Coverage.md#gap-jump)**　[EVT-362 至 EVT-384](#gap-jump)。见[反例 166](Assumptions.md#flip-166)、[跳量判据](#evt-373)、[右侧重采样](#evt-381)和[递归可行性](#evt-383)。
@@ -22741,6 +22743,446 @@ import ILeanSafeAutonomyCBF
 | 适用限制 | 不涵盖微分包含或仅几乎处处满足方程的解。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
+## 第 8.1 节 · 自由终止时间与参考规划
+
+<a id="foc-001"></a>
+
+### FOC-001 · 分离时间代价的积分恒等式
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Free-time integral cost decomposition |
+| 来源 | [第 8.1 节 · 自由终止时间与参考规划（项目补充定理）](Chapter8Coverage.md#planning) |
+| 数学假设 | 候选过程的运行代价在自身时域上可积，时间权重为常数。 |
+| 数学结论 | $J_\beta(p)=\beta(T_p-t_0)+I_p$ 等于式 (8.1) 的积分，其中 $I_p=\int_{t_0}^{T_p}C(x_p(t),u_p(t),t)\,dt$。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.cost_eq_integral`](../ILeanSafeAutonomyCBF/OptimalControl/FreePlanning.lean#L21) |
+| 适用限制 | 等式本身对实权重成立，原书模型另取 $\beta\ge0$。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-002"></a>
+
+### FOC-002 · 运行代价给出的时间项下界
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Time charge as a lower bound |
+| 来源 | [第 8.1 节 · 自由终止时间与参考规划（项目补充定理）](Chapter8Coverage.md#planning) |
+| 数学假设 | 过程满足共同沿程约束，时长正，运行代价非负。 |
+| 数学结论 | $\beta(T_p-t_0)\le J_\beta(p)$。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.Admissible.time_cost_le`](../ILeanSafeAutonomyCBF/OptimalControl/FreePlanning.lean#L28) |
+| 适用限制 | 数值下界不能代替优化时的可积性检查。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-003"></a>
+
+### FOC-003 · 达到硬目标时终端罚项消失
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Vanishing terminal penalty at the target |
+| 来源 | [第 8.1 节 · 自由终止时间与参考规划（项目补充定理）](Chapter8Coverage.md#planning) |
+| 数学假设 | 候选过程满足全部硬约束，包括 $x(T_p)=\bar X$。 |
+| 数学结论 | 任意终端罚权下，软代价都等于原始代价。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.Feasible.softCost_eq`](../ILeanSafeAutonomyCBF/OptimalControl/FreePlanning.lean#L34) |
+| 适用限制 | 只比较同一过程的两个值，未改变两类问题的可行域。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-004"></a>
+
+### FOC-004 · 软终端最优解迁移到硬目标的判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Hard optimality of a soft terminal optimum |
+| 来源 | [第 8.1 节 · 自由终止时间与参考规划（项目补充定理）](Chapter8Coverage.md#planning) |
+| 数学假设 | 已在保留沿程约束及可积性的软终端域上取得全局最优。 |
+| 数学结论 | 该过程在硬终端问题中最优，当且仅当它精确到达目标。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.SoftOptimal.hard_iff`](../ILeanSafeAutonomyCBF/OptimalControl/FreePlanning.lean#L39) |
+| 适用限制 | 不保证有限罚权能使目标等式成立。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-005"></a>
+
+### FOC-005 · 自由终时最优性的同域与跨域判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Same-horizon and cross-horizon optimality |
+| 来源 | [第 8.1 节 · 自由终止时间与参考规划（项目补充定理）](Chapter8Coverage.md#planning) |
+| 数学假设 | 时间权重固定。所有比较对象都满足硬约束和运行代价可积性。 |
+| 数学结论 | 全局最优等价于自身有效、在相同终时最小化运行代价积分、且原总代价不高于任一不同终时的有效过程。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.optimal_iff_same_and_other_times`](../ILeanSafeAutonomyCBF/OptimalControl/FreePlanning.lean#L49) |
+| 适用限制 | 仅在单一时域求优不够。无需假设每个时域都取到最小值。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-006"></a>
+
+### FOC-006 · 可达代价集紧致时全局最优解存在
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Attainment on a compact set of realized costs |
+| 来源 | [第 8.1 节 · 自由终止时间与参考规划（项目补充定理）](Chapter8Coverage.md#planning) |
+| 数学假设 | 有效过程非空，且这些过程实际取到的总代价值构成紧集。 |
+| 数学结论 | 存在达到全局最小值的有效过程。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.hasOptimum_of_compact_costs`](../ILeanSafeAutonomyCBF/OptimalControl/FreePlanning.lean#L66) |
+| 适用限制 | 输入盒有界或者代价下有界都不能直接提供所需紧致性。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-007"></a>
+
+### FOC-007 · 给定必要条件的候选筛选判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Restricting a search to necessary candidates |
+| 来源 | [第 8.1 节 · 自由终止时间与参考规划（项目补充定理）](Chapter8Coverage.md#planning) |
+| 数学假设 | 每个最优过程都通过指定测试，且原问题至少有一个最优解。 |
+| 数学结论 | 过程最优当且仅当自身有效、通过测试，并在所有通过测试的有效过程中取得最小代价。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.Necessary.optimal_iff`](../ILeanSafeAutonomyCBF/OptimalControl/FreePlanning.lean#L74) |
+| 适用限制 | 不推导具体必要条件，不能把通过测试单独用作充分条件。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+## 第 8.1 节 · 可变尺度与归一化
+
+<a id="foc-008"></a>
+
+### FOC-008 · 正有限归一化尺度存在的充要条件
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Existence of positive finite normalizers |
+| 来源 | [第 8.1 节 · 可变尺度与归一化（项目补充定理）](Chapter8Coverage.md#normalization) |
+| 数学假设 | 对每个有效终时，在整个状态域、允许输入集和相应闭时域上形成运行代价值集。 |
+| 数学结论 | 每个有效终时都可选出正实数上确界，当且仅当各值集均有上界且包含正值。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.exists_scale_iff`](../ILeanSafeAutonomyCBF/OptimalControl/Normalization.lean#L26) |
+| 适用限制 | 不要求上确界取到。若没有有效过程，两边均真且不能说明可行性。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-009"></a>
+
+### FOC-009 · 精确归一化尺度随终时单调
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Monotonicity of the exact scale |
+| 来源 | [第 8.1 节 · 可变尺度与归一化（项目补充定理）](Chapter8Coverage.md#normalization) |
+| 数学假设 | 同一规划问题，尺度满足正有限上确界条件，两个过程有效且 $T_p\le T_q$。 |
+| 数学结论 | 时间域嵌套推出 $M(T_p)\le M(T_q)$。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.IsScale.mono`](../ILeanSafeAutonomyCBF/OptimalControl/Normalization.lean#L41) |
+| 适用限制 | 单调性不保证排序不变。不能改用两条轨迹各自沿程的最大值来推理。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-010"></a>
+
+### FOC-010 · 全域尺度控制沿程运行代价
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Bounding running costs along a valid plan |
+| 来源 | [第 8.1 节 · 可变尺度与归一化（项目补充定理）](Chapter8Coverage.md#normalization) |
+| 数学假设 | 尺度为式 (8.5) 的正有限上确界，过程有效，时刻在闭时域内。 |
+| 数学结论 | 该点的实际运行代价不超过对应的 $M(T_p)$。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.IsScale.along`](../ILeanSafeAutonomyCBF/OptimalControl/Normalization.lean#L48) |
+| 适用限制 | 需要状态属于取上确界的域且输入允许。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-011"></a>
+
+### FOC-011 · 归一化代价的积分恒等式
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Normalized integral cost decomposition |
+| 来源 | [第 8.1 节 · 可变尺度与归一化（项目补充定理）](Chapter8Coverage.md#normalization) |
+| 数学假设 | 运行代价在该候选自身时域上可积，分母只依赖终时。 |
+| 数学结论 | 式 (8.6) 等于 $N(p)=\alpha(T_p-t_0)+(1-\alpha)I_p/M(T_p)$。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.normalized_eq_integral`](../ILeanSafeAutonomyCBF/OptimalControl/Normalization.lean#L54) |
+| 适用限制 | Lean 的除法是全函数，使用为归一化模型时仍须证明分母严格为正。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-012"></a>
+
+### FOC-012 · 时间权重换算的非负性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Nonnegative converted time price |
+| 来源 | [第 8.1 节 · 可变尺度与归一化（项目补充定理）](Chapter8Coverage.md#normalization) |
+| 数学假设 | $0\le\alpha<1$，$m>0$。 |
+| 数学结论 | 式 (8.5) 给出的 $\alpha m/(1-\alpha)$ 非负。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.timeWeight_nonneg`](../ILeanSafeAutonomyCBF/OptimalControl/Normalization.lean#L64) |
+| 适用限制 | 不适用 $\alpha=1$。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-013"></a>
+
+### FOC-013 · 两个时域共用时间权重的精确条件
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Equality of converted weights across horizons |
+| 来源 | [第 8.1 节 · 可变尺度与归一化（项目补充定理）](Chapter8Coverage.md#normalization) |
+| 数学假设 | $0<\alpha<1$，按式 (8.5) 换算两项尺度。 |
+| 数学结论 | 换算所得时间权重相同当且仅当两个尺度相等。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.timeWeight_eq_iff`](../ILeanSafeAutonomyCBF/OptimalControl/Normalization.lean#L70) |
+| 适用限制 | $\alpha=0$ 时所有换算权重都为零，不能反推尺度相同。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-014"></a>
+
+### FOC-014 · 逐终时换权与归一化的比例关系
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Planwise relation to the recomputed objective |
+| 来源 | [第 8.1 节 · 可变尺度与归一化（项目补充定理）](Chapter8Coverage.md#normalization) |
+| 数学假设 | $\alpha<1$，当前尺度 $M_p=M(T_p)>0$，记 $R_p=J_{\alpha M_p/(1-\alpha)}(p)$。 |
+| 数学结论 | $N(p)=(1-\alpha)R_p/M_p$。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.normalized_eq_scaled`](../ILeanSafeAutonomyCBF/OptimalControl/Normalization.lean#L76) |
+| 适用限制 | 该恒等式逐过程成立。比例因子依赖候选，不能直接在全域消去。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-015"></a>
+
+### FOC-015 · 相同正尺度下的目标比较等价性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Comparison with a common positive scale |
+| 来源 | [第 8.1 节 · 可变尺度与归一化（项目补充定理）](Chapter8Coverage.md#normalization) |
+| 数学假设 | $\alpha<1$，两个候选的归一化尺度都等于 $m>0$。 |
+| 数学结论 | 归一化代价的弱序等价于按同一 $\beta=\alpha m/(1-\alpha)$ 计算的原代价弱序。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.normalized_le_iff`](../ILeanSafeAutonomyCBF/OptimalControl/Normalization.lean#L85) |
+| 适用限制 | 比较可跨终时。共同尺度可取外部统一界，此时应说明是否仍是式 (8.5) 的精确上确界。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-016"></a>
+
+### FOC-016 · 共同正尺度下的最优解集等价性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Coincidence of argmin sets under a common scale |
+| 来源 | [第 8.1 节 · 可变尺度与归一化（项目补充定理）](Chapter8Coverage.md#normalization) |
+| 数学假设 | $0\le\alpha<1$，每个有效候选的尺度均为同一 $m>0$。 |
+| 数学结论 | 归一化问题和按式 (8.5) 统一换权的原问题具有相同的全部最优解。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.normalized_optimal_iff`](../ILeanSafeAutonomyCBF/OptimalControl/Normalization.lean#L95) |
+| 适用限制 | 结论允许两边均不取到最小值，不由此断言存在性。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-017"></a>
+
+### FOC-017 · 零时间偏好端点的等价性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Zero time fraction with fixed normalization |
+| 来源 | [第 8.1 节 · 可变尺度与归一化（项目补充定理）](Chapter8Coverage.md#normalization) |
+| 数学假设 | $\alpha=0$，使用统一正常数 $m$。 |
+| 数学结论 | 归一化最优与 $\beta=0$ 时原问题最优等价。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.zero_optimal_iff`](../ILeanSafeAutonomyCBF/OptimalControl/Normalization.lean#L105) |
+| 适用限制 | 无需计算 $0/0$。变化的尺度可能改变纯运行代价排序。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-018"></a>
+
+### FOC-018 · 纯时间端点的最优性判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Minimum time at the unit endpoint |
+| 来源 | [第 8.1 节 · 可变尺度与归一化（项目补充定理）](Chapter8Coverage.md#normalization) |
+| 数学假设 | $\alpha=1$，直接按式 (8.6) 在同一有效域上比较。 |
+| 数学结论 | 候选最优当且仅当有效且终时不晚于任何有效竞争者。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.one_optimal_iff`](../ILeanSafeAutonomyCBF/OptimalControl/Normalization.lean#L112) |
+| 适用限制 | 不代入式 (8.5)。若最短时间问题放宽可积性，比较域需另核对。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-019"></a>
+
+### FOC-019 · 变化尺度的两两交叉比较
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Cross comparison at distinct scales |
+| 来源 | [第 8.1 节 · 可变尺度与归一化（项目补充定理）](Chapter8Coverage.md#normalization) |
+| 数学假设 | $\alpha<1$，两个候选的尺度都严格为正，$R$ 是逐时域换权的总代价。 |
+| 数学结论 | $N(p)\le N(q)$ 当且仅当 $R_p M_q\le R_q M_p$。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.normalized_le_iff_cross`](../ILeanSafeAutonomyCBF/OptimalControl/Normalization.lean#L118) |
+| 适用限制 | 分母随候选变化时不能只比较 $R_p,R_q$。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-020"></a>
+
+### FOC-020 · 由固定时间罚权反求偏好参数
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Recovering the trade-off from a given weight |
+| 来源 | [第 8.1 节 · 可变尺度与归一化（项目补充定理）](Chapter8Coverage.md#normalization) |
+| 数学假设 | $\beta\ge0$，$m>0$。 |
+| 数学结论 | $\alpha=\beta/(\beta+m)\in[0,1)$ 且按式 (8.5) 换回后恰得原权重。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.tradeoff_of_weight`](../ILeanSafeAutonomyCBF/OptimalControl/Normalization.lean#L126) |
+| 适用限制 | 尺度改变时同一原始权重可能对应不同偏好。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-021"></a>
+
+### FOC-021 · 变化尺度下单个候选最优的充要条件
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Single-plan optimality at variable scales |
+| 来源 | [第 8.1 节 · 可变尺度与归一化（项目补充定理）](Chapter8Coverage.md#normalization) |
+| 数学假设 | $p$ 有效，$\alpha<1$，所有有效过程的尺度严格为正。 |
+| 数学结论 | $p$ 归一化最优当且仅当对每个有效 $q$ 均有 $R_p M_q\le R_q M_p$。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.normalized_min_iff_cross`](../ILeanSafeAutonomyCBF/OptimalControl/Normalization.lean#L138) |
+| 适用限制 | 只判定给定候选，不预设每个时域有最优解。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-022"></a>
+
+### FOC-022 · 变化尺度下最优解集合相同的充要条件
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Exact preservation of all minimizers at variable scales |
+| 来源 | [第 8.1 节 · 可变尺度与归一化（项目补充定理）](Chapter8Coverage.md#normalization) |
+| 数学假设 | 在同一有效域上，原目标 $J$ 有最优解 $p$，$\alpha<1$ 且各尺度严格为正。 |
+| 数学结论 | 最优集完全相同当且仅当每个与 $p$ 同价的有效 $q$ 满足 $R_p M_q=R_q M_p$，每个原价更高者满足 $R_p M_q<R_q M_p$。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.normalized_argmin_iff`](../ILeanSafeAutonomyCBF/OptimalControl/Normalization.lean#L149) |
+| 适用限制 | 原目标可为固定权重或逐时域换权目标。只需相对最优基准的比较，不要求保留全部非最优过程间的排序。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+## 第 8.1 节 · 受扰执行与参考跟踪
+
+<a id="foc-023"></a>
+
+### FOC-023 · 同一执行满足标称动力学的充要条件
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Nominal dynamics for the same execution |
+| 来源 | [第 8.1 节 · 受扰执行与参考跟踪（项目补充定理）](Chapter8Coverage.md#execution) |
+| 数学假设 | $p$ 在正时长闭区间 $I=[t_0,t_f]$ 上满足式 (8.7) 及跟踪问题的执行约束。 |
+| 数学结论 | 同一状态与输入也满足标称方程 (2.11)，当且仅当每个 $t\in I$ 均有 $w(t)=0$。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.Tracking.Feasible.nominal_iff`](../ILeanSafeAutonomyCBF/OptimalControl/ReferenceTracking.lean#L75) |
+| 适用限制 | 采用经典区间解，端点取单侧导数。改变输入以抵消扰动会改变所比较的过程。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-024"></a>
+
+### FOC-024 · 执行过程进入原规划比较域的条件
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Eligibility of an execution for the original planning problem |
+| 来源 | [第 8.1 节 · 受扰执行与参考跟踪（项目补充定理）](Chapter8Coverage.md#execution) |
+| 数学假设 | $p$ 满足跟踪问题的执行约束，规划与执行共用初值、状态域、状态盒及输入盒。 |
+| 数学结论 | $p$ 属于原规划的有效比较域，当且仅当扰动在整段为零、各物理安全约束全程成立、终端达到目标且原运行代价可积。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.Tracking.Feasible.valid_iff`](../ILeanSafeAutonomyCBF/OptimalControl/ReferenceTracking.lean#L87) |
+| 适用限制 | 跟踪代价可积不能替代原运行代价可积。结论只判定比较资格。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-025"></a>
+
+### FOC-025 · 匹配扰动下的高阶安全证书
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | High-order safety certificate for a matched disturbance |
+| 来源 | [第 8.1 节 · 受扰执行与参考跟踪（项目补充定理）](Chapter8Coverage.md#execution) |
+| 数学假设 | 给定可行执行及第 $j$ 个安全输出，阶数 $m>0$。沿解有 $g(x)v_t(u)=g(x)u+w(t)$，且 $v_t$ 将所给行的允许集映入对应 HOCBF 输入集。初值在高阶交集中，沿解各受约束层可微，低层输入系数为零，增益在负半轴非正。 |
+| 数学结论 | 整个执行闭区间上 $b_j(x(t))\ge0$。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.Tracking.Feasible.safe_of_hocbf`](../ILeanSafeAutonomyCBF/OptimalControl/ReferenceTracking.lean#L102) |
+| 适用限制 | 要逐个输出核查。等效输入也须满足输入界。一般加性扰动未必可通过输入通道表示。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-026"></a>
+
+### FOC-026 · 已知最优参考时的规划最优性判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Planning optimality relative to a certified optimal reference |
+| 来源 | [第 8.1 节 · 受扰执行与参考跟踪（项目补充定理）](Chapter8Coverage.md#execution) |
+| 数学假设 | 参考过程 $p^\ast$ 已在原自由终时问题中对权重 $\beta$ 达到全局最优，$p$ 为相同时域上的可行执行。 |
+| 数学结论 | $p$ 对同一权重也达到原规划全局最优，当且仅当它属于原规划的有效比较域且两条过程的运行代价积分相等。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.Tracking.Feasible.planning_optimal_iff`](../ILeanSafeAutonomyCBF/OptimalControl/ReferenceTracking.lean#L125) |
+| 适用限制 | 参考最优性必须相对于原模型和全部终时成立。简化模型上的最优性不能代替这一前提。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-027"></a>
+
+### FOC-027 · 固定参考时域上的跟踪代价非负
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Nonnegative tracking cost on the reference horizon |
+| 来源 | [第 8.1 节 · 受扰执行与参考跟踪（项目补充定理）](Chapter8Coverage.md#execution) |
+| 数学假设 | 参考终时 $t_f>t_0$，给定任一候选过程，并在它的实际状态处计算参考输入。 |
+| 数学结论 | 式 (8.8) 的输入误差平方积分非负。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.Tracking.cost_nonneg`](../ILeanSafeAutonomyCBF/OptimalControl/ReferenceTracking.lean#L139) |
+| 适用限制 | 不要求候选可行。Lean 的积分为全函数，代价比较仍须核查可积性。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-028"></a>
+
+### FOC-028 · 连续输入误差下的零代价判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Zero cost for continuous input error |
+| 来源 | [第 8.1 节 · 受扰执行与参考跟踪（项目补充定理）](Chapter8Coverage.md#execution) |
+| 数学假设 | 误差 $e(t)=u(t)-h(u^\ast(t),x^\ast(t),x(t))$ 在正时长参考闭区间上连续。 |
+| 数学结论 | 式 (8.8) 的积分为零当且仅当整段逐点满足 $u(t)=u_{\rm ref}(t)$，含两端点。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.Tracking.cost_eq_zero_iff`](../ILeanSafeAutonomyCBF/OptimalControl/ReferenceTracking.lean#L143) |
+| 适用限制 | 缺少连续性时，单点误差可不影响积分。输入跟踪本身不保证状态相同。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-029"></a>
+
+### FOC-029 · 精确跟踪达到执行全局最优
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Global execution optimality by exact tracking |
+| 来源 | [第 8.1 节 · 受扰执行与参考跟踪（项目补充定理）](Chapter8Coverage.md#execution) |
+| 数学假设 | 候选过程满足执行约束，且在参考闭区间上逐点跟踪按自身状态计算的参考输入。 |
+| 数学结论 | 输入误差平方可积，跟踪代价为零，并在所有可积可行执行中达到全局最小值。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.Tracking.Feasible.optimal_of_exact`](../ILeanSafeAutonomyCBF/OptimalControl/ReferenceTracking.lean#L149) |
+| 适用限制 | 仅比较式 (8.8) 的代价。结论不含最优解唯一性或原规划最优性。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-030"></a>
+
+### FOC-030 · 存在精确可行执行时最优输入的必要条件
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Exact tracking by optimizers with continuous error |
+| 来源 | [第 8.1 节 · 受扰执行与参考跟踪（项目补充定理）](Chapter8Coverage.md#execution) |
+| 数学假设 | 存在一条逐点精确跟踪的可行执行。另给一条式 (8.8) 的全局最优执行，其输入误差在闭区间上连续。 |
+| 数学结论 | 该最优执行在每个时刻均精确跟踪由自身状态确定的参考输入。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.Tracking.IsOptimal.exact_of_continuous`](../ILeanSafeAutonomyCBF/OptimalControl/ReferenceTracking.lean#L159) |
+| 适用限制 | 需要精确可行的比较过程。反馈参考依赖实际状态，两条执行的参考输入可不同。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-031"></a>
+
+### FOC-031 · 标称过程直接回放的最优性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Optimal replay of a nominal plan |
+| 来源 | [第 8.1 节 · 受扰执行与参考跟踪（项目补充定理）](Chapter8Coverage.md#execution) |
+| 数学假设 | 参考过程满足原标称动力学及沿程约束。扰动在参考时域为零，参考映射沿计划返回原输入，全部执行 HOCBF 行与启用的 CLF 行均接受该输入。 |
+| 数学结论 | 直接回放参考过程满足执行约束，跟踪代价为零，且达到式 (8.8) 的全局最小值。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.Tracking.optimal_replay`](../ILeanSafeAutonomyCBF/OptimalControl/ReferenceTracking.lean#L169) |
+| 适用限制 | 无需假设参考过程在原问题中达到最优。简化模型所得计划仍须单独核对标称动力学和各执行行。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
 <a id="maintenance"></a>
 
 ## 索引维护规则
@@ -22748,7 +23190,7 @@ import ILeanSafeAutonomyCBF
 1. **确定范围。** 收录 `ILeanSafeAutonomyCBF` 主库中公开具名的定理和引理。定义与结构见[现有声明的归属](Architecture.md#migration)，示例和反例见[使用指南](LibraryUsage.md)和[假设清单](Assumptions.md)。私有证明、结构投影和 Lean 自动生成的辅助声明不单列。
 2. **分配编号。** 在对应主题内顺延编号，采用大写字母、短横线和至少三位数字。一个声明一个编号，原书同一命题的不同版本各有编号。新增主题可用新前缀。编号用于稳定引用，不替代原书编号。
 3. **登记与修订。** 复制同类条目的锚点、三级标题和表格，更新页首导航。锚点为编号的小写形式。改名或移动时保留编号，同步更新完整声明名和源码行链接。按[入库规则](TheoremAdmission.md#chapter-membership)独立维护[章节清单](TheoremChapters.tsv)，跨章归属逐章记录。删除或合并时移除旧条目和失效链接，在[变更记录](#history)中注明去向，已使用编号不再分配。
-4. **验收。** 按[定理入库流程](TheoremAdmission.md#verify)运行 `lake test`、内核重放和下游验证。自动检查核对声明覆盖、编号与声明唯一性、锚点、条目字段、源码位置、总入口可见性和编号历史。遇到漏登或行号变化时，检查输出会给出应填写的 Lean 声明行。由研究者复核名称、来源、假设、结论、适用限制与验证状态。涉及原书进度时同步[验收清单](BookMap.md#update)。对[第 3 章](Chapter3Coverage.md#update)、[第 4 章](Chapter4Coverage.md#penalty)、[第 5 章](Chapter5Coverage.md#online)、[第 6 章](Chapter6Coverage.md#update)和[第 7 章](Chapter7Coverage.md#update)，在“来源”栏分别链接每个适用小节，确保各节都有该编号的回链。运行[文档与架构检查](TheoremAdmission.md#evidence-checks)，逐项复核结果。
+4. **验收。** 按[定理入库流程](TheoremAdmission.md#verify)运行 `lake test`、内核重放和下游验证。自动检查核对声明覆盖、编号与声明唯一性、锚点、条目字段、源码位置、总入口可见性和编号历史。遇到漏登或行号变化时，检查输出会给出应填写的 Lean 声明行。由研究者复核名称、来源、假设、结论、适用限制与验证状态。涉及原书进度时同步[验收清单](BookMap.md#update)。对[第 3 章](Chapter3Coverage.md#update)、[第 4 章](Chapter4Coverage.md#penalty)、[第 5 章](Chapter5Coverage.md#online)、[第 6 章](Chapter6Coverage.md#update)、[第 7 章](Chapter7Coverage.md#update)和[第 8 章](Chapter8Coverage.md#update)，在“来源”栏分别链接每个适用小节，确保各节都有该编号的回链。运行[文档与架构检查](TheoremAdmission.md#evidence-checks)，逐项复核结果。
 
 <a id="history"></a>
 

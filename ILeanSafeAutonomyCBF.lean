@@ -150,3 +150,6 @@ public import ILeanSafeAutonomyCBF.Synthesis.HOCBFQP
 public import ILeanSafeAutonomyCBF.Synthesis.HOCBFQPGeometry
 public import ILeanSafeAutonomyCBF.Synthesis.RelaxationFeasibility
 public import ILeanSafeAutonomyCBF.Synthesis.RelaxationFeedback
+public import ILeanSafeAutonomyCBF.OptimalControl.FreePlanning
+public import ILeanSafeAutonomyCBF.OptimalControl.Normalization
+public import ILeanSafeAutonomyCBF.OptimalControl.ReferenceTracking

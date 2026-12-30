@@ -34,7 +34,7 @@
 | 6 | 公理审查 | `lake test` 检查传递依赖，仅允许 `propext`、`Classical.choice`、`Quot.sound`。新增公理或经其他声明引入的额外公理都会使检查失败。 |
 | 7 | 可复用性 | 索引中的声明能通过主库总入口访问。调用测试实际提供所需假设，独立下游工程验证依赖配置和已覆盖的调用场景。 |
 | 8 | 回归测试 | 有适当的应用实例。涉及量词歧义、退化情形或假设弱化时，有针对性的检验或反例。 |
-| 9 | 文档登记 | [定理索引](TheoremIndex.md)中每条公开具名定理或引理有唯一编号。中英名称、来源、假设、结论、Lean 声明全名、源码行链接、适用限制和验证状态均已复核。涉及原书路线的任务已同步清单与 README。涉及已建覆盖表的原书对象时，复核[第 2 章](Chapter2Coverage.md)、[第 3 章](Chapter3Coverage.md#update)、[第 4 章](Chapter4Coverage.md)、[第 5 章](Chapter5Coverage.md)、[第 6 章](Chapter6Coverage.md)或[第 7 章](Chapter7Coverage.md)的页码、证据和范围变化。 |
+| 9 | 文档登记 | [定理索引](TheoremIndex.md)中每条公开具名定理或引理有唯一编号。中英名称、来源、假设、结论、Lean 声明全名、源码行链接、适用限制和验证状态均已复核。涉及原书路线的任务已同步清单与 README。涉及已建覆盖表的原书对象时，复核[第 2 章](Chapter2Coverage.md)、[第 3 章](Chapter3Coverage.md#update)、[第 4 章](Chapter4Coverage.md)、[第 5 章](Chapter5Coverage.md)、[第 6 章](Chapter6Coverage.md)、[第 7 章](Chapter7Coverage.md)或[第 8 章](Chapter8Coverage.md)的页码、证据和范围变化。 |
 | 10 | 持续集成 | 构建、相关测试、索引核对、内核重放和进度检查均通过。本地与 [CI 工作流](../.github/workflows/lean_action_ci.yml) 都通过 `lake test` 发现并执行新增测试。 |
 
 **判定范围。** 只证明了补充条件下的命题时，按该条件版本登记。若原始命题仍待证明，单列未完成项。反例应注明它否定的具体命题。手算结果、数值仿真和证明草稿可以记录为研究进展，不能据此勾选已证明。
@@ -123,7 +123,7 @@ python -B scripts/test_evidence.py -v
 2. **公理依赖。** `lake test` 随后运行[公理检查程序](../scripts/CheckAxioms.lean)，对总入口、主库各模块、示例与测试的声明逐一调用 `Lean.collectAxioms`，包括私有声明。发现 `sorryAx` 或其他未获准的公理时，程序报告模块、声明与公理名，并以失败状态退出。
 3. **公开接口与编号历史。** `lake test` 核对[索引](TheoremIndex.md)覆盖、唯一性与源码行号，在只导入主库总入口的公开环境中查询所有声明，再[重放历史](../scripts/TheoremHistory.lean)并比较编号、名称和类型指纹。核查命题变化后再填写修订理由，特别注意同名定义的含义变化可能不改变指纹。翻译、来源、量词、结论和适用限制仍需人工核对。
 4. **内核重放。** 三条 `leanchecker` 命令按模块名前缀分别重放主库、示例和测试的编译结果。若删除或移动过文件，可按[本地验证说明](../README.md#本地验证)清理本项目的旧编译产物后重新构建。
-5. **路线同步。** `Roadmap.lean` 检查 [README 进度表](../README.md#形式化路线)与[原书清单](BookMap.md#update)的一致性。进度变更时，先在清单写明声明名、源码链接与必要的假设说明，运行 `lean --run scripts/Roadmap.lean` 刷新表格，再运行带 `--check` 的命令。[进度脚本](../scripts/Roadmap.lean)核对清单结构与已勾选项的 Lean 文件路径。按[链接复核方法](BookMap.md#evidence)逐项核对源码行、声明名和引用的定理编号。第 3–7 章的覆盖表若引用主库编号，须从索引的“来源”栏反查到对应行，复核条件版、反例和未覆盖范围。匿名测试链接到实际 `example` 行，注明调用的具名声明。声明类型和调用方式由 Lean 测试检验。
+5. **路线同步。** `Roadmap.lean` 检查 [README 进度表](../README.md#形式化路线)与[原书清单](BookMap.md#update)的一致性。进度变更时，先在清单写明声明名、源码链接与必要的假设说明，运行 `lean --run scripts/Roadmap.lean` 刷新表格，再运行带 `--check` 的命令。[进度脚本](../scripts/Roadmap.lean)核对清单结构与已勾选项的 Lean 文件路径。按[链接复核方法](BookMap.md#evidence)逐项核对源码行、声明名和引用的定理编号。第 3–8 章的覆盖表若引用主库编号，须从索引的“来源”栏反查到对应行，复核条件版、反例和未覆盖范围。匿名测试链接到实际 `example` 行，注明调用的具名声明。声明类型和调用方式由 Lean 测试检验。
 6. **文档和架构。** 用 Python 3.10 或更新版本运行最后两条命令。先检查工作区，再在隔离副本中验证九组删链故障及其他边界情形。无需安装第三方 Python 包，Linux 可将命令中的 `python` 换为 `python3`。见[具体规则](#evidence-checks)。
 7. **下游复用。** 按 [README 的独立下游验证](../README.md#独立下游验证)构建下游工程，分别重放 [Tank](../integration/Downstream/Tank.lean) 和 [IntegralDemo](LibraryUsage.md#integral-demo)。下游案例从主库总入口引入项目接口，在独立工程中给出满足前提的见证并检验实际结论。发布时按[发布预检流程](Release.md)核对[版本记录](../CHANGELOG.md)、编号历史和默认分支完整提交号。保留已写入的开发版历史。预检通过后才可另行在同一提交上建立对应标签。
 
@@ -142,9 +142,9 @@ python -B scripts/test_evidence.py -v
 | 反例链接 | 指向清单时，`反例 118`、`118 辅助罚权…` 等明确编号与目标登记必须一致。区间和并列引用指向首例，成员均须登记，区间不可逆序。跨例讨论要指向不同证明时，分别给出链接。见[专项测试](Chapter6Remediation.md#p3-03)。 |
 | 反例直链 | 对直达 Lean 的编号链接，按[用途和源码登记](#case-sources)核对目标。文件存在、行号有效仍可能指错结论。 |
 | 链接文字 | 按完整的单行链接文字识别编号。`反例 118 的区间 [0,1]` 中的成对方括号保留在文字内。单边方括号应转义或置于行内公式、代码中。中文编号可接标点、空格、连接词或“的”，如“反例一至三”“反例二十八的系统”。“反例一览”等无编号说明只查目标是否存在。 |
-| 覆盖表 | 第 2 章查编号和目标锚点，原书定位沿用 [BookMap](BookMap.md#evidence)。第 3–7 章按章节比对覆盖表引用与[索引](TheoremIndex.md#maintenance)来源栏。每个来源锚点到下一锚点之间都必须出现对应编号的回链，其他位置的补充引用可以保留。多来源条目逐个核对。 |
+| 覆盖表 | 第 2 章查编号和目标锚点，原书定位沿用 [BookMap](BookMap.md#evidence)。第 3–8 章按章节比对覆盖表引用与[索引](TheoremIndex.md#maintenance)来源栏。每个来源锚点到下一锚点之间都必须出现对应编号的回链，其他位置的补充引用可以保留。多来源条目逐个核对。 |
 | 第 4 章编号完整性 | 本章已核定 [编号历史](TheoremHistory.tsv)中 `v0.4.0-dev` 和 `v0.4.0` 的 `add` 事件属于第 4 章。扣除已退役编号后，独立检查每个在用编号的来源及回链。改名和修订不移除编号。此归属规则仅用于本批，其他版本须按实际章节另行确定。 |
-| 第 5–7 章编号完整性 | [独立章节清单](TheoremChapters.tsv)与[编号历史](TheoremHistory.tsv)共同确定在用编号。对照[章节登记规则](#chapter-membership)检查来源和回链。 |
+| 第 5–8 章编号完整性 | [独立章节清单](TheoremChapters.tsv)与[编号历史](TheoremHistory.tsv)共同确定在用编号。对照[章节登记规则](#chapter-membership)检查来源和回链。 |
 | PACBF 证书在哪个集合上逐点检验？ | 写明主链与辅助链的状态域、固定或可改选的增益和末权量词。从受限域扩展到主链交集时，须补证差集上的上确界条件。沿解安全须独立给出实际执行证据，不能先假设轨迹始终在安全集内。见[反例 129](Assumptions.md#pacbf-129)及[二阶调用](LibraryUsage.md#pacbf-safe-domain)。 |
 | 严格正性与参数选择的量词是否一致？ | 说明哪些初值严格、哪些非负，固定控制与辅助历史，区分逐点、闭段与全时选权。用[反例 119–121](Assumptions.md#pacbf-119)核查罚权上界和高阶初值。宣称能实现动态罚权时须给出同一轨迹的导数及执行证据，见[例 6.2](Chapter6Coverage.md#sacc62)。 |
 | 坐标表能否推出安全函数同阶？ | 分列真实坐标表、模型坐标表和指定输出。核查两侧状态域与低阶输入抵消，注明比较输入是环境空间还是允许集合。见[第 7.1 节](Chapter7Coverage.md#matching)与[反例 145](Assumptions.md#coordinate-145)。 |
@@ -257,6 +257,7 @@ case	role	path	declaration
 | 各条约束的输入是否必须相同？ | [联合可行性测试](../Tests/JointFeasibility.lean)验证公共输入判据和空族情形。[两条仿射约束反例](../Tests/Counterexamples/JointFeasibility.lean)检验交换存在量词与全称量词的后果。 |
 | 轨迹约束、问题可行性、代价最小化是否区分？ | [仿射行测试](../Tests/BarrierRows.lean)与[最优性测试](../Tests/OptimalControl.lean)核对式 (2.17)–(2.20)。[四个反例](Assumptions.md#ocp)检验输入冲突、解的时间域、负值延拓和初值。 |
 | 逐点问题是否真正有最优解？ | [式 (2.21) 正例](../Tests/Pointwise.lean)分别核对仿射表示、最优松弛、最优值与唯一性。[反例](../Tests/Counterexamples/Pointwise.lean)检验不可行、零权重多解和非凸代价不取最小值。 |
+| 时域与归一化尺度是否同时参与选择？ | [第 8.1 节](Chapter8Coverage.md#normalization)须列明上确界的取值域、正性及是否统一。分别检查固定权重、逐时域换权与归一化目标。保留[最优集等价判据](TheoremIndex.md#foc-022)与[反例 169](Assumptions.md#free-normalization-169)作为对照。 |
 | 从逐点可行性推出了哪些闭环性质？ | [反馈测试](../Tests/FeedbackSafety.lean)分别检查可行性量词、正则性、全局解与零松弛估计。[常目标跟踪](../Tests/RelaxedCLF.lean)检查同一解上的松弛衰减。[反例十三至十五](Assumptions.md#case-13)检验有界松弛、硬 CLF 证书和逐点最优性各自的作用。 |
 | 连续时间证明能否用于零阶保持？ | [区间测试](../Tests/Interval.lean)核对解的时域与延拓。[采样测试](../Tests/SampledData.lean)分别核对保持输入、左右导数、端点衔接、时间覆盖和行值裕度。[采样示例](../Examples/SampledIntegrator.lean#L180)提供模型专用的精确周期界。[调用测试与反例](../Tests/Counterexamples/SampledData.lean)覆盖阈值等号、初值零、采样状态安全但段内越界等情形。 |
 | 增广系统中的取值、提升和半开段动力学能否实际复用？ | [P2-09 的三项调用](Chapter3Coverage.md#integral-witnesses)逐条对应库内实例与下游实例。核查联合最大点、每条原解的兼容提升、保持期间变化的物理输入和切换点单侧导数。 |

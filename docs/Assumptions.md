@@ -1,5 +1,7 @@
 # 数学假设与反例清单
 
+[反例 169 · 自由终止时间与代价反序](#free-normalization-169) · [第 8.1 节归一化条件](Chapter8Coverage.md#normalization)
+
 [反例 168 · 静止起步](#rest-168) · [反例 167 · 无最小点](#speed-167) · [低速修正](Chapter7Coverage.md#speed-floor) · [反例 166 · 均匀扰动与层传递](#flip-166) · [两种修正](Chapter7Coverage.md#gap-jump) · [反例 165 · 共同自车投影](#projection-165) · [高阶投影](Chapter7Coverage.md#shared-ego) · [反例 164 · 触零后重启](#restart-164) · [两种修正](Chapter7Coverage.md#sign-restart) · [反例 163 · 一般层的严格改善](#flat-163) · [规范递推](Chapter7Coverage.md#highest-tower) · [反例 162 · 允许迟检](#late-162) · [提前触发](Chapter7Coverage.md#sample-guard) · [反例 161 · 事件 2 驻留下界](#rate-161) · [时间变化界](Chapter7Coverage.md#rate-dwell) · [反例 160 · 历史补偿破坏严格重启](#drift-160) · [漂移修正条件](Chapter7Coverage.md#drift-history) · [反例 159 · 冻结最优指令使原始代价更高](#objective-159) · [目标排序与最优性迁移](Chapter7Coverage.md#objective-transfer) · [反例 158 · 最大范数下模型 CLF 松弛不足](#max-norm-158) · [模型 CLF 修正](Chapter7Coverage.md#model-clf) · [反例 157 · 受限输入下同阶但真实边界不可行](#restricted-cubic-157) · [边界可行性迁移](Chapter7Coverage.md#boundary-transfer) · [反例 156 · ACC 最优换力越界](#force-jump-156) · [闭裕量修正](Chapter7Coverage.md#gap-margin) · [反例 154 · 有界状态下的 Zeno](#optimal-zeno-154) · [反例 155 · 固定模型的有限逃逸](#fixed-escape-155) · [全时执行判据](Chapter7Coverage.md#full-execution) · [反例 153 · 指令改变搜索域](#moving-search-153) · [高阶递推一致性](Chapter7Coverage.md#high-uniform) · [反例 152 · 换指令后速差越界](#restart-conflict-152) · [严格重启判据](Chapter7Coverage.md#restart-program) · [反例 151 · 20 Hz 漏检](#acc-sampling-151) · [未知车辆 ACC](Chapter7Coverage.md#acc73) · [反例 150 · 变号无首次时刻](#sign-150) · [多智能体七类事件](Chapter7Coverage.md#seven723) · [反例 149 · 严格起步仍会聚积](#event-zeno-149) · [多段条件](Chapter7Coverage.md#multi-hold) · [反例 148 · 混合评价点](#mixed-evaluation-148) · [定理 7.2 单段版](Chapter7Coverage.md#safety722) · [反例 147 · 鲁棒行仍会漏触发](#robust-trigger-147) · [定理 7.1 单段版](Chapter7Coverage.md#safety721) · [反例 146 · 触发等号](#vector-trigger-146) · [重置条件](Chapter7Coverage.md#reset721) · [假设 7.1 与式 (7.1)](Chapter7Coverage.md) · [反例 145 · 坐标匹配与输入抵消](#coordinate-145) · [模型匹配的补充条件](Chapter7Coverage.md#matching)
 
 [PACBF](Chapter6Coverage.md) · [118 辅助罚权高阶初值](#pacbf-118) · [零权与切换](Chapter6Coverage.md#weights) · [上确界与实际控制](Chapter6Coverage.md#selection) · [119 有限触零](#pacbf-119) · [120 全时比值无界](#pacbf-120) · [121 主链初值与恢复](#pacbf-121) · [122 激活与后继](#pacbf-122) · [123 目标敏感性](#pacbf-123) · [124 保持制动力越界](#pacbf-124) · [125 RACBF 辅助链初值](#racbf-125) · [126 逐点最优与时域可行](#racbf-126) · [127 罚权预算与投影次序](#adaptive-127) · [128 安全与联合可行](#racbf-128) · [129 固定增益证书的检验域](#pacbf-129) · [130 两种激活与后继失效](#pacbf-130) · [131 最优命令的保持失效](#pacbf-131) · [132 RACBF 辅助硬行失效](#racbf-132) · [133 增广过程投影](#pacbf-133) · [134 RACBF 有限时间逃逸](#racbf-134) · [135 持续饱和与后继](#pacbf-135) · [136 零误差与振荡](#pacbf-136) · [137 不可微的误差平方](#racbf-137) · [138 负通道与无下界](#pacbf-138) · [139 唯一最优与反馈正则性](#racbf-139) · [140 执行分支遗漏](#pacbf-140) · [141 实际辅助指令](#pacbf-141) · [142 零斜率与辅助输入上限](#adaptive-142) · [143 双链严格合格与冻结无解](#racbf-143) · [144 起点合格与后继无解](#racbf-144)
@@ -5334,6 +5336,33 @@ $$
 由初始右导数 $1/2$，足够小的正时间内速度严格为正。此时导数小于 $-1/2$，对从零到该时间的区间用中值定理却得到负速度，矛盾。整个论证不要求导数连续。正速公式的光滑延拓给出的零点加速度为 $-1/2$，[与原式相差 1](../Tests/Counterexamples/NoRestSolution.lean#L82)。
 
 **限制与修正。** 零力时两场都有静止跟车解，车距随前车前进而增大。对于冻结的连续驱动项，见[平衡判据](Chapter7Coverage.md#speed-floor)。本例要求初始右导数满足微分方程，未讨论微分包含、仅几乎处处成立的方程或更换零速阻力律。[下游加强验证](../integration/Downstream/IntegralDemo/GapEnvelope.lean#L118)另取模型车距余量 2，证明唯一最优力也可能缺少保持解。
+
+<a id="free-normalization-169"></a>
+
+## 反例 169 · 按各自时域归一化，两个问题均取到最小值却无共同最优解
+
+[反例 169 汇总](../Tests/Counterexamples/FreeNormalization.lean#L237) · [反例 169 源文件](../Tests/Counterexamples/FreeNormalization.lean) · [式 (8.5)–(8.6) 的适用条件](Chapter8Coverage.md#normalization)
+
+**待检验的推论。** 原书第 8.1 节（书页 111，PDF 第 127 页）用状态、输入和时间上的代价上确界作归一化尺度。若终止时间 $T$ 也参与优化，对每个候选过程只在它自己的 $[0,T]$ 上取上确界，式 (8.6) 还能保留式 (8.1) 的全局最优解吗？
+
+**构造。** 取 $\dot x=u$，$x(0)=0$，$x(T)=1$，$x,u\in[0,1]$，硬安全条件为 $b(x)=x\ge0$。运行代价 $C(x,u,t)=1+48\max(0,t-1)^2$ 连续且严格为正。由 $\dot x\le1$ 和终端条件，用中值定理得到[任一可行过程均有 $T\ge1$](../Tests/Counterexamples/FreeNormalization.lean#L89)。代价随时间单调不减，在整个 $[0,1]^2\times[0,T]$ 上的[最大值](../Tests/Counterexamples/FreeNormalization.lean#L102)于 $t=T$ 取得。该最大值与[沿轨迹的积分](../Tests/Counterexamples/FreeNormalization.lean#L120)分别为
+
+$$
+M(T)=1+48(T-1)^2,\qquad I(T)=\int_0^T C(x(t),u(t),t)\,dt=T+16(T-1)^3.
+$$
+
+取两条[可行的常输入轨迹](../Tests/Counterexamples/FreeNormalization.lean#L71) $x(t)=ut$。原问题固定 $\beta=1$。另取 $\alpha=1/2$，按式 (8.5) 逐个时域换算得到 $\beta(T)=M(T)$，式 (8.6) 给出 $J_{\rm n}=(T+I(T)/M(T))/2$。
+
+| 轨迹 | $(T,u)$ | $M(T)$ | $I(T)$ | 固定权重 $T+I(T)$ | 逐个时域换权 $M(T)T+I(T)$ | 归一化 $J_{\rm n}$ |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| [A](../Tests/Counterexamples/FreeNormalization.lean#L175) | $(1,1)$ | $1$ | $1$ | $2$ | $2$ | $1$ |
+| [B](../Tests/Counterexamples/FreeNormalization.lean#L182) | $(5/4,4/5)$ | $4$ | $3/2$ | $11/4$ | $13/2$ | $13/16$ |
+
+**全局最优性。** 对全部可行过程，[固定权重代价](../Tests/Counterexamples/FreeNormalization.lean#L161) $2T+16(T-1)^3\ge2$，等号恰在 $T=1$ 时成立。因 $M(T)\ge1$ 且 $M(1)=1$，[逐个时域换权](../Tests/Counterexamples/FreeNormalization.lean#L164)也有相同的最优解集。A 取得这两项的下界。所有原问题最优解的归一化代价都为 $1$，而 B 只需 $13/16$，故[没有一个原问题最优解在归一化后仍最优](../Tests/Counterexamples/FreeNormalization.lean#L198)。这里仅用 B 作严格更优的见证，未断言 B 在归一化问题中最优。
+
+**归一化问题也有最优解。** 对每个 $T\in[1,2]$，常输入 $u=1/T$ 都能实现该终止时间。$M(T)>0$，故 $J_{\rm n}$ 在这个紧区间上连续并取到最小值。对 $T>2$，仅时间项就有 $T/2>1$，已经超过 A 的归一化代价。因此[区间上的最小值也是全局最小值](../Tests/Counterexamples/FreeNormalization.lean#L210)。
+
+**反序的原因。** 即使逐个时域代入式 (8.5)，A 与 B 的代价次序仍与归一化结果相反。每个候选上都有 $J_{\rm n}=(M(T)T+I(T))/(2M(T))$，但两个乘数分别为 $1/2$ 和 $1/8$。若所有候选共用同一个正尺度并按式 (8.5) 匹配固定权重，缩放因子相同，排序就会保留。本例若另选一个共同常数作尺度，它就无法同时等于两个时域上的上确界。
 
 ## 更新规则
 
