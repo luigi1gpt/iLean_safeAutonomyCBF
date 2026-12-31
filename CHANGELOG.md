@@ -2,9 +2,15 @@
 
 ## 未发布
 
+### 第 8.2.2.2 节 · 三族硬约束与扰动安全
+
+- 以 `v0.7.0` 和 [PR #86](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/pull/86) 合并提交 `fe042a9` 为基线。[前一阶段主分支验证](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/52988915523)通过。新增 5 个专题模块、4 个测试模块和 1 个[独立下游](docs/LibraryUsage.md#hard-limits)。
+- 形式化[式 (8.24)–(8.26)](docs/Chapter8Coverage.md#hard8222)，证明沿受扰解保持安全的充分条件、有界标量输入共同可行的充要条件，登记[反例 172](docs/Assumptions.md#hard-noise-172)和[反例 173](docs/Assumptions.md#lower-noise-173)。
+- 新增 [FOC-107](docs/TheoremIndex.md#foc-107) 至 [FOC-133](docs/TheoremIndex.md#foc-133)。开发版共 290 个专题模块、1725 条公开定理与引理、173 个编号反例、96 个下游模块。路线第 12 项仍为 1/3。
+
 ### 第 8.2.2 节引言与第 8.2.2.1 节 · 时变参考与软跟踪
 
-- [式 (8.15)–(8.23)](docs/Chapter8Coverage.md#physical822) 新增 5 个专题模块、36 条公开定理与引理（[FOC-071](docs/TheoremIndex.md#foc-071) 至 [FOC-106](docs/TheoremIndex.md#foc-106)）及 1 个下游模块。开发版共 285 个专题模块、1698 条公开定理与引理、171 个编号反例、95 个下游模块。
+- [式 (8.15)–(8.23)](docs/Chapter8Coverage.md#physical822) 新增 5 个专题模块、36 条公开定理与引理（[FOC-071](docs/TheoremIndex.md#foc-071) 至 [FOC-106](docs/TheoremIndex.md#foc-106)）及 1 个下游模块。该阶段共 285 个专题模块、1698 条公开定理与引理、171 个编号反例、95 个下游模块。
 - [反例 171](docs/Assumptions.md#frozen-target-171) 检验遗漏参考导数的影响。另证原式比值和的一致性条件、均值修正与误差输入系数抵消判据。
 - 建立带松弛与扰动的[名义和鲁棒跟踪估计](docs/Chapter8Coverage.md#estimate822)。[下游算例](docs/LibraryUsage.md#moving-reference)验证实际扰动通过反馈参考产生的投影。
 
