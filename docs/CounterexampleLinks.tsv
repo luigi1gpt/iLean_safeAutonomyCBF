@@ -206,3 +206,5 @@ case	role	path	declaration
 168	module	Tests/Counterexamples/NoRestSolution.lean	-
 169	main	Tests/Counterexamples/FreeNormalization.lean	counterexample169
 169	module	Tests/Counterexamples/FreeNormalization.lean	-
+170	main	Tests/Counterexamples/FreeStationarity.lean	counterexample170
+170	module	Tests/Counterexamples/FreeStationarity.lean	-

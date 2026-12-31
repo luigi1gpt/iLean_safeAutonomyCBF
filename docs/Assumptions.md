@@ -1,5 +1,7 @@
 # 数学假设与反例清单
 
+[反例 170 · 逐时极小与终时局部最优仍不足](#stationarity-170) · [第 8.2.1 节必要条件](Chapter8Coverage.md#stationarity)
+
 [反例 169 · 自由终止时间与代价反序](#free-normalization-169) · [第 8.1 节归一化条件](Chapter8Coverage.md#normalization)
 
 [反例 168 · 静止起步](#rest-168) · [反例 167 · 无最小点](#speed-167) · [低速修正](Chapter7Coverage.md#speed-floor) · [反例 166 · 均匀扰动与层传递](#flip-166) · [两种修正](Chapter7Coverage.md#gap-jump) · [反例 165 · 共同自车投影](#projection-165) · [高阶投影](Chapter7Coverage.md#shared-ego) · [反例 164 · 触零后重启](#restart-164) · [两种修正](Chapter7Coverage.md#sign-restart) · [反例 163 · 一般层的严格改善](#flat-163) · [规范递推](Chapter7Coverage.md#highest-tower) · [反例 162 · 允许迟检](#late-162) · [提前触发](Chapter7Coverage.md#sample-guard) · [反例 161 · 事件 2 驻留下界](#rate-161) · [时间变化界](Chapter7Coverage.md#rate-dwell) · [反例 160 · 历史补偿破坏严格重启](#drift-160) · [漂移修正条件](Chapter7Coverage.md#drift-history) · [反例 159 · 冻结最优指令使原始代价更高](#objective-159) · [目标排序与最优性迁移](Chapter7Coverage.md#objective-transfer) · [反例 158 · 最大范数下模型 CLF 松弛不足](#max-norm-158) · [模型 CLF 修正](Chapter7Coverage.md#model-clf) · [反例 157 · 受限输入下同阶但真实边界不可行](#restricted-cubic-157) · [边界可行性迁移](Chapter7Coverage.md#boundary-transfer) · [反例 156 · ACC 最优换力越界](#force-jump-156) · [闭裕量修正](Chapter7Coverage.md#gap-margin) · [反例 154 · 有界状态下的 Zeno](#optimal-zeno-154) · [反例 155 · 固定模型的有限逃逸](#fixed-escape-155) · [全时执行判据](Chapter7Coverage.md#full-execution) · [反例 153 · 指令改变搜索域](#moving-search-153) · [高阶递推一致性](Chapter7Coverage.md#high-uniform) · [反例 152 · 换指令后速差越界](#restart-conflict-152) · [严格重启判据](Chapter7Coverage.md#restart-program) · [反例 151 · 20 Hz 漏检](#acc-sampling-151) · [未知车辆 ACC](Chapter7Coverage.md#acc73) · [反例 150 · 变号无首次时刻](#sign-150) · [多智能体七类事件](Chapter7Coverage.md#seven723) · [反例 149 · 严格起步仍会聚积](#event-zeno-149) · [多段条件](Chapter7Coverage.md#multi-hold) · [反例 148 · 混合评价点](#mixed-evaluation-148) · [定理 7.2 单段版](Chapter7Coverage.md#safety722) · [反例 147 · 鲁棒行仍会漏触发](#robust-trigger-147) · [定理 7.1 单段版](Chapter7Coverage.md#safety721) · [反例 146 · 触发等号](#vector-trigger-146) · [重置条件](Chapter7Coverage.md#reset721) · [假设 7.1 与式 (7.1)](Chapter7Coverage.md) · [反例 145 · 坐标匹配与输入抵消](#coordinate-145) · [模型匹配的补充条件](Chapter7Coverage.md#matching)
@@ -5367,3 +5369,39 @@ $$
 ## 更新规则
 
 新增或修改定理时，记录原书位置或项目来源、Lean 声明、假设变化、解的时间域、结论与已知反例。同步更新[定理索引](TheoremIndex.md#maintenance)、相关[验收清单](BookMap.md)和可运行测试。按[本地验证](../README.md#本地验证)检查代码、索引及公理依赖，另行人工核对数学含义。
+
+<a id="stationarity-170"></a>
+
+## 反例 170 · 满足一阶条件、逐时极小与终时局部最优，仍可失去全局最优性
+
+[反例 170 汇总](../Tests/Counterexamples/FreeStationarity.lean#L207) · [反例 170 源文件](../Tests/Counterexamples/FreeStationarity.lean) · [第 8.2.1 节的必要条件](Chapter8Coverage.md#stationarity)
+
+**待检验的推论。** 原书印刷第 112–113 页（PDF 第 128–129 页）。若自由终时过程可行，全部路径不等式严格成立，且满足式 (8.11)–(8.14)，即使再要求 Hamiltonian 逐时最小，能否据此判定全局最优？
+
+**构造。** 取 $\dot x=u$、$x(0)=0$、$x(T)=1$、$x,u\in[-2,2]$、$b(x)=x+1$、$\beta=1/8$，令 $C(x,u,t)=u^2+7(2-t)^2/8$。A 与 B 的输入、状态盒及安全约束在各自闭段上[全部严格](../Tests/Counterexamples/FreeStationarity.lean#L166)。两条轨迹均达到硬终点。
+
+| 轨迹 | 终时 | 状态与控制 | 原始代价 |
+|---|---:|---|---:|
+| [A](../Tests/Counterexamples/FreeStationarity.lean#L104) | 1 | $x=t,\ u=1$ | $19/6$ |
+| [B](../Tests/Counterexamples/FreeStationarity.lean#L107) | 2 | $x=t/2,\ u=1/2$ | $37/12$ |
+
+**一阶条件。** A 取常协态 $\lambda=\nu=-2$。[协态方程、驻值条件、终端横截条件及协态边界条件](../Tests/Counterexamples/FreeStationarity.lean#L175)全部成立。把输入留作变量 $v$，有
+
+$$
+H(t,v)=(v-1)^2+\frac78\big((2-t)^2-1\big).
+$$
+
+在每个时刻，$v=1$ 都是[全实轴上的唯一极小点](../Tests/Counterexamples/FreeStationarity.lean#L191)。但[终端与初值的比较](../Tests/Counterexamples/FreeStationarity.lean#L196)给出 $H(1,1)=0$ 而 $H(0,1)=21/8$，显含时间的代价不允许将终端等式直接推广到整段。
+
+**局部与全局。** [可行终时](../Tests/Counterexamples/FreeStationarity.lean#L75)恰为 $T\ge1/2$。每个这样的 $T$ 下，常输入 $u=1/T$ [在所有有效过程之中取到最小值](../Tests/Counterexamples/FreeStationarity.lean#L89)。积分并[因式分解](../Tests/Counterexamples/FreeStationarity.lean#L53)得到
+
+$$
+F(T)=\frac1T+\frac{T}{8}+\frac7{24}\big((T-2)^3+8\big),\qquad
+F(T)-F(1)=\frac{(T-1)^2\big(7(T-2)^2-4\big)}{24T}.
+$$
+
+当 $0<\lvert T-1\rvert<1/5$，上式严格为正。故 [A 在终时邻域内最优](../Tests/Counterexamples/FreeStationarity.lean#L110)，其中异时竞争者都严格落后，同终时竞争者不能改善。[邻域内的并列者](../Tests/Counterexamples/FreeStationarity.lean#L124)还必须在整个闭段上满足 $x(t)=t$、$u(t)=1$，没有约束区间外的函数值。这里的邻域仅限制终时，比较域包括该范围内所有有效轨迹。然而 [B 比 A 节省 $1/12$](../Tests/Counterexamples/FreeStationarity.lean#L138)，且 [B 自身也不满足终时局部最优的必要条件](../Tests/Counterexamples/FreeStationarity.lean#L200)。
+
+全局最小值[确实存在](../Tests/Counterexamples/FreeStationarity.lean#L146)。在 $[1/2,26]$ 上连续的 $F$ 能取到最小值，$T>26$ 时仅时间项就超过 A 的代价。这一反例否定所列条件的一般充分性，保留其在相应假设下的必要性。
+
+**同模型对照。** 仅改时间权重为 $65/288$。此时 $T=3/2$ 的匀速过程满足全部简化极值方程，且逐时唯一极小，仍可在任意小的终时邻域找到改进。[直接证明](../Tests/Counterexamples/FreeStationarity.lean#L247)与[代价差公式](Chapter8Coverage.md#stationarity)说明，方程也不足以推出终时局部最优。此组参数与 A、B 的代价分开比较。
