@@ -154,3 +154,5 @@ public import ILeanSafeAutonomyCBF.OptimalControl.FreePlanning
 public import ILeanSafeAutonomyCBF.OptimalControl.Normalization
 public import ILeanSafeAutonomyCBF.OptimalControl.ReferenceTracking
 public import ILeanSafeAutonomyCBF.OptimalControl.TripBoundary
+public import ILeanSafeAutonomyCBF.OptimalControl.FeedbackReference
+public import ILeanSafeAutonomyCBF.OptimalControl.SoftTracking

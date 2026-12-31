@@ -350,7 +350,7 @@
 架构阶段 6 · PDF 第 125–136 页 · [第 8 章逐式核查](Chapter8Coverage.md) · 已验收 1 / 3
 
 - [x] 承接第 1 章式 (1.1)–(1.5) 与第 8.1 节。建立[极值方程](../ILeanSafeAutonomyCBF/OptimalControl/Hamiltonian.lean)及[双侧变分](../ILeanSafeAutonomyCBF/OptimalControl/TimeVariation.lean)，在[单积分器模型](../ILeanSafeAutonomyCBF/OptimalControl/TripStationarity.lean)上推导自由终时必要条件，区分可行、终时局部最优及全局最优。
-- [ ] 形式化 OCBF 的软跟踪与硬安全条件，保留时变参考的导数和扰动假设。
+- [ ] 在已完成的软跟踪基础上，验证 OCBF 的硬安全条件和联合可行性，保留时变参考导数、扰动及采样保持假设。
 - [ ] 定义 8.1。用正阶和定量增长条件证明越界后的有限时间恢复，单独记录始终安全的前提。
 
 **第 8.1 节 · 式 (8.1)–(8.8)**　以下记录第一项的阶段成果及[本地验收](Chapter8Coverage.md#verification)。两步法中的跟踪问题已建模，后续 OCBF 控制律和定义 8.1 的恢复结论仍各自保留验收项。
@@ -369,7 +369,17 @@
 | [式 (8.12)–(8.14)](Chapter8Coverage.md#stationarity) | 对任意连续非负 $r(t)$，从单位位移、平方输入代价的终时局部最优性推导内点横截、协态和驻值条件。饱和时单独证明单侧变分与增广条件。 | [内点必要性](../ILeanSafeAutonomyCBF/OptimalControl/TripStationarity.lean#L107) · [饱和边界](../ILeanSafeAutonomyCBF/OptimalControl/TripBoundary.lean#L77) |
 | [全局最优与简化规划](Chapter8Coverage.md#transfer) | [反例 170](Assumptions.md#stationarity-170)在路径约束全部严格时满足极值方程且终时局部最优，全局仍可改善。另证凸最优值判据和简化模型迁移条件。 | [反例 170](../Tests/Counterexamples/FreeStationarity.lean#L207) · [充分条件](../ILeanSafeAutonomyCBF/OptimalControl/PlanningTransfer.lean#L124) · [独立下游](LibraryUsage.md#free-extremal) |
 
-[本地验收](Chapter8Coverage.md#verification821) · 当前止于最优轨迹规划，尚未进入第 8.2.2 节。
+[本地验收](Chapter8Coverage.md#verification821) · [PR #85](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/pull/85) 已合并为 `7764a6c`，[主分支验证通过](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/52972203099)。
+
+**第 8.2.2 节引言及第 8.2.2.1 节 · 式 (8.15)–(8.23)**　以 `v0.7.0` 为稳定基线、`7764a6c` 为开发基线。路线第 12 项的第二步正在进行。下表记录已经完成的软跟踪部分。
+
+| 原书范围 | 结果 | 核查入口 |
+| --- | --- | --- |
+| 式 (8.15)–(8.19) | 比较物理可行域和行约束域。核对指数方向、非零分母、比值求和的一致性与加性反馈。 | [物理最优](Chapter8Coverage.md#physical822) · [一致性](Chapter8Coverage.md#feedback822) |
+| 式 (8.20)–(8.23) | 保留参考的总导数，检验控制系数抵消及冻结参考的影响。 | [反例 171](Assumptions.md#frozen-target-171) · [链式法则](Chapter8Coverage.md#moving822) |
+| 实际跟踪误差 | 证明有限时域受扰估计及另加全时假设后的收敛。区分反馈目标与原规划分量。 | [理论界](Chapter8Coverage.md#estimate822) · [独立下游](LibraryUsage.md#moving-reference) · [验收](Chapter8Coverage.md#verification822) |
+
+下一阶段从第 8.2.2.2 节的式 (8.24)–(8.26) 开始。硬安全、联合控制器及其采样保持仍待完成，第二项暂不勾选。
 
 <a id="step-13"></a>
 

@@ -1,5 +1,7 @@
 # CBF 理论库的使用方式与最终定位
 
+**[第 8.2.2 节引言及第 8.2.2.1 节 · 开发版软跟踪](#moving-reference)** · [参考导数](Chapter8Coverage.md#moving822) · [反例 171](Assumptions.md#frozen-target-171)
+
 **[第 8.2.1 节 · 开发版最优性必要条件](#free-extremal)** · [终时变分](Chapter8Coverage.md#variation) · [反例 170](Assumptions.md#stationarity-170)
 
 **[第 8.1 节 · 开发版自由终时规划与执行](#free-reference)** · [公式和判据](Chapter8Coverage.md) · [反例 169](Assumptions.md#free-normalization-169)
@@ -3456,6 +3458,57 @@ lake --no-cache build Tests.Counterexamples.RACBFHold Tests.RACBFHoldReserve
 lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.RACBFHold
 lake -d integration/Downstream --no-cache env leanchecker --verbose IntegralDemo.RACBFHold
 ```
+
+<a id="moving-reference"></a>
+
+## 式 (8.15)–(8.23) · 用受扰执行估计规划分量误差
+
+以下用法针对本地开发版。`v0.7.0` 尚不含这些接口。仅导入总入口即可使用下列示例。
+
+### 给定受扰解，怎样得到规划分量误差界
+
+先在 $[t_0,t]$ 上检查实际解、参考可微性、含裕量的软行及有效扰动上界。`robust_estimate` 返回相对反馈目标的误差平方界。若要和计划状态比较，还要给出反馈目标与计划分量的偏差上界 `r`。
+
+```lean
+import ILeanSafeAutonomyCBF
+
+open Set SafeAutonomyCBF SafeAutonomyCBF.FreeOCP.Tracking
+
+example {P : FreeOCP ℝ ℝ Unit Unit Unit} {D : P.Tracking} {p : Plan ℝ ℝ}
+    {L : ℝ →L[ℝ] ℝ} {F : ℝ → ℝ → ℝ} {δ : ℝ → ℝ} {t c W B r : ℝ}
+    (hp : D.Execution p) (ht : t ∈ Icc P.t₀ p.T) (hc : 0 < c)
+    (hr : ∀ s ∈ Icc P.t₀ t, DifferentiableAt ℝ (D.stateTarget F) (s, p.x s))
+    (hu : ∀ s ∈ Icc P.t₀ t,
+      p.u s ∈ softInputs (P := P) L (D.stateTarget F) c W δ s (p.x s))
+    (hb : ∀ s ∈ Icc P.t₀ t, δ s ≤ B)
+    (hw : ∀ s ∈ Icc P.t₀ t,
+      |MovingTarget.perturbation L (D.stateTarget F) (s, p.x s) (D.w s)| ≤ W)
+    (hg : |F (D.plan.x t) (p.x t) - L (D.plan.x t)| ≤ r) :
+    |L (p.x t) - L (D.plan.x t)| ≤
+      Real.sqrt (MovingError.envelope
+        (MovingTarget.error L (D.stateTarget F) (P.t₀, P.initial)) c B (t - P.t₀)) + r :=
+  plan_error_le (hp.robust_estimate ht hc hr hu hb hw) hg
+```
+
+这里 `W` 限制 $(L-D_xR)w$ 的绝对值，`B` 限制松弛量。已有物理扰动范数界时，可先用 [`effective_bound`](../ILeanSafeAutonomyCBF/OptimalControl/SoftTracking.lean#L51)。若当前控制只满足名义行，应改用 [`nominal_estimate`](../ILeanSafeAutonomyCBF/OptimalControl/SoftTracking.lean#L57) 并提供 $0<\eta<c$。若只有采样点检查，不能直接使用上述接口。
+
+### 可重放的中点参考算例
+
+[独立下游程序](../integration/Downstream/IntegralDemo/MovingReference.lean)复用单位位移模型。取 $x^*=t$、$u^*=1$，式 (8.19) 的反馈增益为 1。执行时给定 $u=1$、$w=-1/4$，实际 $x=3t/4$。状态参考取 $R(t,x)=(t+x)/2$。本例检查软行与跟踪误差，不要求给定输入是跟踪最优解。
+
+| 调用 | 验证结果 |
+| --- | --- |
+| [`execution`](../integration/Downstream/IntegralDemo/MovingReference.lean#L38) 和 [`consistent`](../integration/Downstream/IntegralDemo/MovingReference.lean#L46) | 确认受扰执行及输入参考在一致点恢复计划控制。 |
+| [`rate`](../integration/Downstream/IntegralDemo/MovingReference.lean#L59) 和 [`slope`](../integration/Downstream/IntegralDemo/MovingReference.lean#L66) | 名义速率为 0，扰动投影为 $-1/8$，沿解 $y=-t/8$，闭区间内导数为 $-1/8$。 |
+| [`row`](../integration/Downstream/IntegralDemo/MovingReference.lean#L78) 和 [`estimate`](../integration/Downstream/IntegralDemo/MovingReference.lean#L84) | 取 $\epsilon=1$、$W=1/8$、$\delta=B=3/64$。鲁棒行左侧为 $(t^2+2t)/64$，在 $[0,1]$ 内不超过 $3/64$，故 $y^2\le 3(1-e^{-t})/64$。 |
+| [`planned_gap`](../integration/Downstream/IntegralDemo/MovingReference.lean#L94) | 终点反馈目标与计划偏差为 $1/8$，实际状态与计划偏差为 $1/4$。规划误差界需在平方根外再加 $1/8$。 |
+
+```powershell
+lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.MovingReference
+lake -d integration/Downstream --keep-toolchain env leanchecker --verbose IntegralDemo.MovingReference
+```
+
+可对照[参考构造与适用域](Chapter8Coverage.md#feedback822)、[扰动和松弛估计](Chapter8Coverage.md#estimate822)及[反例 171](Assumptions.md#frozen-target-171)。
 
 <a id="free-extremal"></a>
 

@@ -4,7 +4,9 @@
 
 [第 8.2.1 节](#hamiltonian) · [充分条件与迁移](#transfer) · [终时变分](#variation) · [必要性与反例 170](#stationarity) · [饱和](#saturation) · [独立下游](LibraryUsage.md#free-extremal) · [验收](#verification821)
 
-本页覆盖第 8.1 节与第 8.2.1 节的式 (8.1)–(8.14)，原书印刷第 110–113 页（PDF 第 126–129 页）。沿用第 1 章式 (1.1)–(1.5) 对运行代价、终端代价和过程约束的区分，复用第 2.5 节的控制仿射系统与输入盒。当前开发版以 `v0.7.0` 为稳定基线，第 8.1 节从 `039bd7a` 开始，第 8.2.1 节从 `9f9dc97` 开始。当前止于最优轨迹规划。
+[式 (8.15)–(8.16)](#physical822) · [参考一致性](#feedback822) · [式 (8.23) 沿解导数](#moving822) · [误差界](#estimate822) · [应用条件](#soft822) · [验收](#verification822)
+
+本页覆盖第 8.1 节至第 8.2.2.1 节的式 (8.1)–(8.23)，原书印刷第 110–115 页（PDF 第 126–131 页）。沿用第 1 章式 (1.1)–(1.5) 对运行代价、终端代价和过程约束的区分，复用第 2.5 节的控制仿射系统与输入盒。稳定基线为 `v0.7.0`。三个阶段的开发基线依次为 `039bd7a`、`9f9dc97`、`7764a6c`。当前止于软跟踪。
 
 **为何要分两步检查？** 第一步同时选择终时、轨迹和控制。第二步固定参考及其终时，允许实际动力学有扰动，优化的是输入跟踪误差。两步的比较对象和代价都可能不同。即使第一步内部仅做归一化，若分母取决于终时，也需要重新验证最优性。
 
@@ -372,8 +374,168 @@ $$
 
 本节将一般一阶变分、单积分器的必要性及带凸性假设的充分性分开验收。没有给一般模型添加未经证明的协态存在性公理。路线 12 第一项到此完成，后续在线控制和安全恢复仍单独计数。
 
+<a id="physical822"></a>
+
+## 式 (8.15)–(8.16) · 固定时域的物理跟踪
+
+原书第 8.2.2 节引言从印刷第 113 页末开始。式 (8.15)–(8.19) 在第 114 页，第 8.2.2.1 节及式 (8.20)–(8.23) 在第 115 页（PDF 第 129–131 页）。以下固定计划 $(x^*,u^*,T)$ 和扰动信号 $w$，每条候选过程在共同区间 $[t_0,T]$ 上按自身实际状态求值。
+
+$$
+\dot x=f(x)+g(x)u+w,\qquad
+u_{\rm ref}=F_U(u^*,x^*,x),\qquad
+J=\int_{t_0}^T\lVert u(t)-u_{\rm ref}(t)\rVert^2\,dt .
+$$
+
+式 (8.15) 直接复用[第 8.1 节的积分与参考计算](../ILeanSafeAutonomyCBF/OptimalControl/ReferenceTracking.lean#L46)。即使两个候选使用相同计划，反馈参考也可能不同。与式 (8.8) 对照时，必须把允许的过程集合一并列出。
+
+| 对象 | 要验证的条件 | 可用于什么结论 |
+|---|---|---|
+| [`Execution`](../ILeanSafeAutonomyCBF/OptimalControl/PhysicalTracking.lean#L25) | 终时、初值及式 (8.7) 的受扰解 | 配合沿解可微性与软行估计误差，无须预先假设状态盒或安全。 |
+| [`Physical`](../ILeanSafeAutonomyCBF/OptimalControl/PhysicalTracking.lean#L31) | 执行另满足输入盒、模型域、状态盒及全部原始安全函数非负 | 作为式 (8.15) 物理竞争域。执行不附加规划层的硬终点。 |
+| [`PhysicalOptimum`](../ILeanSafeAutonomyCBF/OptimalControl/PhysicalTracking.lean#L38) | 物理可行、代价可积，且代价不高于每个物理可行、代价可积的竞争者 | 固定时域的全局跟踪最优性。 |
+| [`Tracking.Feasible`](../ILeanSafeAutonomyCBF/OptimalControl/ReferenceTracking.lean#L56) | 按式 (8.8) 检查给定行集合及已假设的状态和输入限制 | 可提取执行。要推出原始安全，须另证给定行能保证相应条件。 |
+
+**两个方向的迁移。** 若行可行域包含在物理可行域中，且物理最优过程也通过各行，该过程在行域上最优。反过来，若某个物理最优过程通过各行，则对任意行最优解，只需再检查其物理可行性，即可确认物理最优。若存在物理可行、代价可积且代价为零的过程，则对物理可行、代价可积且输入误差连续的候选，物理最优等价于逐点精确跟踪反馈输入参考。检查见证的可积性可以排除 Lean 中不可积函数的积分默认取零的情形。
+
+[零代价对照](../Tests/SoftTracking.lean#L57)取单位速度计划、实际速度 $\dot x=u-1$。输入始终等于 1，实际状态始终为 0，输入误差积分为零。该过程在两种竞争域内都最优，终点状态误差仍为 $-1$。测试中直接检查路径函数值，没有从微分约束推出硬安全。
+
+[FOC-071](TheoremIndex.md#foc-071) · [FOC-072](TheoremIndex.md#foc-072) · [FOC-073](TheoremIndex.md#foc-073) · [FOC-074](TheoremIndex.md#foc-074) · [FOC-075](TheoremIndex.md#foc-075)
+
+<a id="feedback822"></a>
+
+## 式 (8.17)–(8.22) · 参考构造的一致性
+
+以下 $J$ 是参与比较的有限坐标集合，$n$ 是其基数，$k\in J$，$z=x^*$。一致性检查指在 $x=z$ 时是否恢复 $u^*$ 或 $z_k$。函数为全定义的 Lean 表达式，解释原公式时须单独核实[正宽度](../ILeanSafeAutonomyCBF/OptimalControl/FeedbackReference.lean#L26)与[非零分母](../ILeanSafeAutonomyCBF/OptimalControl/FeedbackReference.lean#L29)。
+
+| 原书 | 形式化及检查 | 一致点结论 |
+|---|---|---|
+| (8.17) | [指数输入](../ILeanSafeAutonomyCBF/OptimalControl/FeedbackReference.lean#L34)乘以 $\exp L$，$L=\sum_{j\in J}(z_j-x_j)/\sigma_j$，$\sigma_j>0$ | $L=0$，保留输入。 |
+| (8.18) | [比值和输入](../ILeanSafeAutonomyCBF/OptimalControl/FeedbackReference.lean#L37)乘以 $\sum_{j\in J}z_j/x_j$，各 $x_j\ne0$ | 得到 $n u^*$。保留输入当且仅当 $n=1$ 或 $u^*=0$。 |
+| (8.19) | [加性参考](../ILeanSafeAutonomyCBF/OptimalControl/FeedbackReference.lean#L41)给每个坐标配一个增益列，进行向量相加 | 偏差为零，保留输入。标量正增益是特例。 |
+| (8.20) | [`stateTarget`](../ILeanSafeAutonomyCBF/OptimalControl/SoftTracking.lean#L30)按 $R(t,x)=F_X(z(t),x)$ 计算 | 任意 $F_X$ 不保证一致。须检验 $F_X(z,z)=z_k$。 |
+| (8.21) | [指数状态参考](../ILeanSafeAutonomyCBF/OptimalControl/FeedbackReference.lean#L110)从指标族中去掉 $k$ 再缩放 $z_k$ | 保留 $z_k$，包括只跟踪一个分量的空和情形。 |
+| (8.22) | [比值和状态参考](../ILeanSafeAutonomyCBF/OptimalControl/FeedbackReference.lean#L113)只要求剩余分母非零 | 得到 $(n-1)z_k$。保留分量当且仅当 $n=2$ 或 $z_k=0$。 |
+
+**方向和一致性是两个不同的检查。** 对标量计划输入 $u^*$，式 (8.17) 严格减小控制恰在 $L<0$ 且 $u^*>0$，或 $L>0$ 且 $u^*<0$ 时发生。所有测量分量偏高只能推出非空族的 $L<0$。[同一偏差下的正、负、零输入](../Tests/FeedbackReference.lean#L29)分别减小、增大、保持。即使宽度按序递增，[混合偏差](../Tests/FeedbackReference.lean#L43) $(-1,3)$ 配 $(1,2)$ 仍有 $L=1/2>0$。因此不能只凭宽度顺序推出统一控制方向或误差消除。
+
+**比值修正。** 两个 $3/4$ 相加得到 $3/2$，正输入被放大。[直接对照](../Tests/FeedbackReference.lean#L76)验证比值均值给出 $3/4$。[`meanControl`](../ILeanSafeAutonomyCBF/OptimalControl/FeedbackReference.lean#L46) 与 [`meanState`](../ILeanSafeAutonomyCBF/OptimalControl/FeedbackReference.lean#L116) 对非空族除以实际参与求和的项数，空集则回退至原信号。它们是另列的修正版。状态维数为 1 时，原比值空和为 0，修正后恢复 $z_k$。分母接近零仍会带来敏感性，[分母恰为零](../Tests/FeedbackReference.lean#L104)时不得用 Lean 的全定义除法代替适用条件。
+
+[FOC-076](TheoremIndex.md#foc-076) · [FOC-077](TheoremIndex.md#foc-077) · [FOC-078](TheoremIndex.md#foc-078) · [FOC-079](TheoremIndex.md#foc-079) · [FOC-080](TheoremIndex.md#foc-080)
+
+[FOC-081](TheoremIndex.md#foc-081) · [FOC-082](TheoremIndex.md#foc-082) · [FOC-083](TheoremIndex.md#foc-083) · [FOC-084](TheoremIndex.md#foc-084)
+
+[FOC-085](TheoremIndex.md#foc-085) · [FOC-086](TheoremIndex.md#foc-086) · [FOC-087](TheoremIndex.md#foc-087) · [FOC-088](TheoremIndex.md#foc-088)
+
+<a id="moving822"></a>
+
+## 式 (8.23) · 实际误差的完整导数
+
+令 $\ell$ 为选定状态的线性读出，$y=\ell x-R(t,x)$，$V=y^2$，$a=f(x)+g(x)u$。在参考可微且实际解存在时，记
+
+$$
+A=\ell-D_xR,\qquad
+v=Aa-\partial_t R,\qquad d=Aw .
+$$
+
+[沿受扰解的链式法则](../ILeanSafeAutonomyCBF/OptimalControl/TrackingDerivative.lean#L97)给出
+
+$$
+\dot y=v+d,\qquad \dot V=2y(v+d).
+$$
+
+时间端点采用区间内导数。若 $R(t,x)=F_X(x^*(t),x)$，沿实际轨迹使用 $DF_X(\dot x^*,a+w)$，即在当前计划与实际状态的二元组处，将微分作用到两组速度上。若只跟踪随时间变化的 $r(t)$，则 $D_xR=0$ 而 $\partial_tR=\dot r$。[反例 171](Assumptions.md#frozen-target-171)给出删除该项的后果。以上区分对式 (8.23) 的两种理解很重要。若用已经包含参考运动的误差系统计算 Lie 导数，时间项已经计入。若只对冻结参考的状态函数求导，就需要修正。
+
+**相对阶检查。** 某坐标满足 $\ell g\ne0$ 需要实际的输入作用，不能从 CLF 仅求一次导数推断。[第 3 章的标量例子](../Tests/Counterexamples/RelativeDegree.lean)中，$\dot x=1+xu$ 在原点失去输入作用。
+
+即使排除零增益点，量词仍有区别。[变增益对照](../Tests/TrackingDerivative.lean#L148)取 $g(z)u=(z_1u,(1-z_1)u)$。在每个点总有一个分量的输入系数非零，但在 $z_1=0$ 第一分量失效，在 $z_1=1$ 第二分量失效。全域选定一个坐标时，须核查同一个 $k$ 在整个研究域内满足条件。
+
+**再检查反馈参考的抵消。** 即使原坐标具有相对阶一，误差输入系数 $Ag$ 也可能为零。[二维状态空间的例子](../Tests/TrackingDerivative.lean#L52)中，$gu=(u,-u)$，计划状态为 $(1,1)$，取[式 (8.21) 的具体构造](../Tests/TrackingDerivative.lean#L119) $R=\exp(1-x_2)$。在 $(2,1)$，第一分量对输入的系数为 1，误差为 1，$Ag=0$。在 $u=0$、$w=(0,1)$ 的[实际轨迹](../Tests/TrackingDerivative.lean#L84)上，初始 $\dot y=1,\dot V=2$。该例检验局部控制系数与扰动传播，不假定计划与实际初值相同。此外，在 $y=0$ 处平方误差的控制系数 $2yAg$ 总为零。
+
+[FOC-089](TheoremIndex.md#foc-089) · [FOC-090](TheoremIndex.md#foc-090) · [FOC-091](TheoremIndex.md#foc-091) · [FOC-092](TheoremIndex.md#foc-092) · [FOC-093](TheoremIndex.md#foc-093)
+
+[FOC-094](TheoremIndex.md#foc-094) · [FOC-095](TheoremIndex.md#foc-095) · [FOC-096](TheoremIndex.md#foc-096)
+
+<a id="estimate822"></a>
+
+## 扰动和松弛下的跟踪误差估计
+
+在 $[a,t]$ 上设 $\dot y=v+d$，$\epsilon>0$，$\delta(s)\le B$，$\lvert d(s)\rvert\le W$。沿解导数使用区间内导数。[统一指数上界](../ILeanSafeAutonomyCBF/CLF/MovingError.lean#L25)记作
+
+$$
+\mathcal E(z,c,M,h)=e^{-ch}z^2+\frac{M}{c}(1-e^{-ch}),\quad c>0 .
+$$
+
+### 只要求名义软行
+
+若 $2yv+\epsilon y^2\le\delta$，任取 $0<\eta<\epsilon$，由 $(\eta y-d)^2\ge0$ 得
+
+$$
+2yd\le\eta y^2+\frac{d^2}{\eta},\qquad
+\dot V+(\epsilon-\eta)V\le B+\frac{W^2}{\eta}.
+$$
+
+应用第 2 章标量比较估计即得[名义界](../ILeanSafeAutonomyCBF/CLF/MovingError.lean#L64)
+
+$$
+y(t)^2\le\mathcal E\big(y(a),\epsilon-\eta,B+W^2/\eta,t-a\big).
+$$
+
+[边界检验](../Tests/MovingError.lean#L17)取 $y=-1,v=1,d=-1,\epsilon=2,\eta=1,\delta=0,W=1$，误差平方与上界恒等于 1。名义行全程成立，未消逝的扰动仍可维持非零误差。
+
+### 要求对整个扰动区间有效
+
+固定 $y,v$，最不利的交叉项为 $2\lvert y\rvert W$。在 $W\ge0$ 时，[鲁棒行等价](../ILeanSafeAutonomyCBF/CLF/MovingError.lean#L30)为
+
+$$
+2yv+\epsilon y^2+2\lvert y\rvert W\le\delta
+\quad\Longleftrightarrow\quad
+\forall d\in[-W,W],\ 2y(v+d)+\epsilon y^2\le\delta .
+$$
+
+取实际 $d$，得到[鲁棒界](../ILeanSafeAutonomyCBF/CLF/MovingError.lean#L81)
+
+$$
+y(t)^2\le\mathcal E\big(y(a),\epsilon,B,t-a\big).
+$$
+
+精确性针对完整的标量扰动区间，物理可达扰动的投影可能更小。加入裕量后仍需核对原松弛上界是否能维持。[非零松弛对照](../Tests/MovingError.lean#L33)取 $y=1,v=-1,d=1,\epsilon=2,\delta=2,W=1$，鲁棒行成立且上界取等，误差并未趋零。[零误差时](../Tests/MovingError.lean#L44)交叉项消失，软行只要求当前松弛非负。
+
+**何时能推出收敛。** [名义情形](../ILeanSafeAutonomyCBF/CLF/MovingError.lean#L105)在 $[a,\infty)$ 上有解、软行持续成立、扰动投影和松弛均趋零时推出 $y\to0$。[鲁棒情形](../ILeanSafeAutonomyCBF/CLF/MovingError.lean#L117)允许投影持续处于给定区间，但仍要求相应软行持续成立、松弛趋零。以上全时假设不能由式 (8.15) 的有限参考时域推出。
+
+[FOC-097](TheoremIndex.md#foc-097) · [FOC-098](TheoremIndex.md#foc-098) · [FOC-099](TheoremIndex.md#foc-099) · [FOC-100](TheoremIndex.md#foc-100) · [FOC-101](TheoremIndex.md#foc-101)
+
+<a id="soft822"></a>
+
+## 将标量估计用于实际轨迹
+
+1. 选定输出 $\ell$ 和可微状态参考 $R$。验证式 (8.7) 的受扰解。实际扰动若满足 $\lVert w\rVert\le M$，可用[投影估计](../ILeanSafeAutonomyCBF/OptimalControl/SoftTracking.lean#L51)检查 $\lVert\ell-D_xR\rVert M\le W$。一般不能直接取 $W=M$。
+2. [`softInputs`](../ILeanSafeAutonomyCBF/OptimalControl/SoftTracking.lean#L35) 用 $2yv+\epsilon y^2+2\lvert y\rvert W$ 表示左端。名义行令行内的裕量参数为 0，外部仍保留实际扰动上界。鲁棒行用与实际扰动投影一致的预算。
+3. 在 $[t_0,t]$ 上验证可微性、输入接受条件及松弛与扰动界，调用[名义估计](../ILeanSafeAutonomyCBF/OptimalControl/SoftTracking.lean#L57)或[鲁棒估计](../ILeanSafeAutonomyCBF/OptimalControl/SoftTracking.lean#L76)。初始误差按实际初值和反馈目标计算。仅有离散时刻的不等式不足以调用。
+4. 若 $y(t)^2\le b$ 且 $\lvert R(t,x(t))-\ell x^*(t)\rvert\le r$，用[三角不等式](../ILeanSafeAutonomyCBF/OptimalControl/SoftTracking.lean#L94)得到 $\lvert\ell x(t)-\ell x^*(t)\rvert\le\sqrt b+r$。只有在反馈目标恰好等于计划分量时，才可直接去掉该偏差项。
+
+这些定理只估计标量跟踪误差，不预设硬安全或输入最优性，亦不证明闭环解的存在。本次未处理下一节的硬安全约束。
+
+[FOC-102](TheoremIndex.md#foc-102) · [FOC-103](TheoremIndex.md#foc-103) · [FOC-104](TheoremIndex.md#foc-104) · [FOC-105](TheoremIndex.md#foc-105) · [FOC-106](TheoremIndex.md#foc-106)
+
+<a id="verification822"></a>
+
+## 式 (8.15)–(8.23) 本地验收
+
+稳定基线 `v0.7.0`，开发基线 `7764a6c`。前一阶段的 [PR #85](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/pull/85) 与[主分支检查](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/52972203099)已通过。本次新增 5 个专题模块、36 条公开定理与引理、5 个测试模块及 1 个独立下游模块，项目版本保持 `0.7.0`。
+
+[反例 171](Assumptions.md#frozen-target-171)和[独立消费者](LibraryUsage.md#moving-reference)分别检验冻结参考造成的误判，以及参考依赖实际状态时的扰动投影。
+
+| 本地检查 | 可核查结果 |
+| --- | --- |
+| 构建和公理审计 | Lean、Mathlib 均为 `v4.37.0-rc2`。`lake --no-cache build`、`lake --no-cache build Checks` 和 `lake --no-cache test` 通过。主库、示例与测试共 865 个模块、22,636 个声明（含自动生成项）。 |
+| 索引及直接调用 | 主库 285 个专题模块，1,698 条公开定理与引理可从总入口访问，历史编号全部保留。检查测试模块的证明项，FOC-071 至 FOC-106 全部有直接调用。其中第 8 章累计 106 个编号。 |
+| 独立下游 | 快照仅复制主库源码及构建配置，另建下游项目并通过路径依赖引用。9 个第三方依赖复用经修订号核实的检出目录。核对主库 286 个模块和下游 95 个模块的源码与编译产物清单。仅导入总入口逐条执行 `#check` 与 `#print axioms`，允许的公理为 `propext`、`Classical.choice`、`Quot.sound`。 |
+| Lean 内核重放 | `leanchecker --verbose` 重放主库含总入口 286 个、示例 142 个、测试 437 个、项目下游 95 个，合计 960 个模块。独立源码快照另重放 95 个下游模块。按源码清单逐项比对模块名及数量，均一致。补充[固定分量对照](../Tests/TrackingDerivative.lean#L148)后还单独重放了 `Tests.TrackingDerivative`。 |
+| 直接复用 | [下游算例](../integration/Downstream/IntegralDemo/MovingReference.lean)的编译后证明项直接调用 FOC-077、FOC-095、FOC-105 和 FOC-106。使用指南中将实际执行估计转换为规划分量误差界的完整片段也在独立环境编译通过。 |
+| 文档与脚本 | 路线和 README 一致。核对 171 个反例、定理回链、声明行号及依赖图，27 项证据检查回归和 13 项发布脚本单元测试通过。本次只验收本地开发成果。 |
+
 <a id="update"></a>
 
 ## 后续维护
 
-按[入库标准](TheoremAdmission.md#chapter-membership)登记第 8 章的编号、假设、结论、证明及回链。增加结果时，分别注明比较域、终时、权重、尺度和取到性。按[路线 12](BookMap.md#step-12)的整项标准验收，第 8.1 节是第一项的阶段成果。
+按[入库标准](TheoremAdmission.md#chapter-membership)登记第 8 章的编号、假设、结论、证明及回链。增加结果时，分别注明比较域、终时、权重、尺度和取到性。按[路线 12](BookMap.md#step-12)的整项标准验收，第一项已完成，第二项仅完成参考构造及软跟踪。后续还要明确硬约束的初值、扰动预算、共同输入及保持区间要求。

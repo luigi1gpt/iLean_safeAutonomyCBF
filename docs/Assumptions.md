@@ -1,5 +1,7 @@
 # 数学假设与反例清单
 
+[反例 171 · 冻结参考会误判跟踪误差](#frozen-target-171) · [式 (8.23) 完整导数](Chapter8Coverage.md#moving822)
+
 [反例 170 · 逐时极小与终时局部最优仍不足](#stationarity-170) · [第 8.2.1 节必要条件](Chapter8Coverage.md#stationarity)
 
 [反例 169 · 自由终止时间与代价反序](#free-normalization-169) · [第 8.1 节归一化条件](Chapter8Coverage.md#normalization)
@@ -5405,3 +5407,24 @@ $$
 全局最小值[确实存在](../Tests/Counterexamples/FreeStationarity.lean#L146)。在 $[1/2,26]$ 上连续的 $F$ 能取到最小值，$T>26$ 时仅时间项就超过 A 的代价。这一反例否定所列条件的一般充分性，保留其在相应假设下的必要性。
 
 **同模型对照。** 仅改时间权重为 $65/288$。此时 $T=3/2$ 的匀速过程满足全部简化极值方程，且逐时唯一极小，仍可在任意小的终时邻域找到改进。[直接证明](../Tests/Counterexamples/FreeStationarity.lean#L247)与[代价差公式](Chapter8Coverage.md#stationarity)说明，方程也不足以推出终时局部最优。此组参数与 A、B 的代价分开比较。
+
+<a id="frozen-target-171"></a>
+
+## 反例 171 · 冻结移动参考时，名义下降判据通过但实际误差增大
+
+[反例 171 汇总](../Tests/Counterexamples/FrozenTarget.lean#L85) · [反例 171 源文件](../Tests/Counterexamples/FrozenTarget.lean) · [式 (8.23) 与完整链式法则](Chapter8Coverage.md#moving822)
+
+**待检验的推论。** 对 $V(t,x)=(x-r(t))^2$，若只对 $x$ 求导后代入系统速度，并得到 $D_x V\,\dot x+\epsilon V\le\delta$，是否必有 $\dot V+\epsilon V\le\delta$？这里 $\dot V$ 表示沿实际轨迹的完整导数。
+
+**同一初值和规划时域。** 在 $[0,1]$ 取 $\dot x=u$、$x(0)=0$、$\lvert u\rvert\le2$、$\lvert x\rvert\le2$、$b=x+1$。以单位位移、时间权重 1、运行代价 $u^2$ 规划，[最优计划](../Tests/Counterexamples/FrozenTarget.lean#L38)的终时为 1，$x^*(t)=r(t)=t$。取实际控制 $u=1/2$、轨迹 $x(t)=t/2$。[物理可行性](../Tests/Counterexamples/FrozenTarget.lean#L67)包括真实动力学、初值、输入、状态及安全约束。执行层不要求命中规划终点。
+
+**计算。** 取 $\epsilon=1$、$\delta=w=0$。初始误差为零，但沿解 $y=-t/2$，$V=t^2/4$。在相同轨迹上比较两个量。
+
+| 检验 | 左端 | $t=1$ |
+| --- | --- | --- |
+| [固定 $t$ 后只取状态偏导](../Tests/Counterexamples/FrozenTarget.lean#L41) | $2yu+V=-t/2+t^2/4\le0$ | $-1/4$ |
+| [沿实际轨迹求导](../Tests/Counterexamples/FrozenTarget.lean#L51) | $2y(u-\dot r)+V=t/2+t^2/4$ | $3/4$ |
+
+遗漏项是 $-2y\dot r=t$。[每个正时刻](../Tests/Counterexamples/FrozenTarget.lean#L57)真实左端都严格为正，[终点对照](../Tests/Counterexamples/FrozenTarget.lean#L62)的差恰为 1。
+
+**适用边界。** 反例否定冻结移动参考的蕴含关系。若原书式 (8.23) 的 Lie 导数已经在含参考运动的误差系统上计算，以上构造不反驳该解释。这里没有声称 $u=1/2$ 是跟踪优化器的最优输出。补充条件是使用真实误差动力学，显式处理时间、反馈和扰动项，详见[受扰估计](Chapter8Coverage.md#estimate822)。
