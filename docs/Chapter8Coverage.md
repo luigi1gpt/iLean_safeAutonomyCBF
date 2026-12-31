@@ -6,7 +6,9 @@
 
 [式 (8.15)–(8.16)](#physical822) · [参考一致性](#feedback822) · [式 (8.23) 沿解导数](#moving822) · [误差界](#estimate822) · [应用条件](#soft822) · [验收](#verification822)
 
-本页覆盖第 8.1 节至第 8.2.2.1 节的式 (8.1)–(8.23)，原书印刷第 110–115 页（PDF 第 126–131 页）。沿用第 1 章式 (1.1)–(1.5) 对运行代价、终端代价和过程约束的区分，复用第 2.5 节的控制仿射系统与输入盒。稳定基线为 `v0.7.0`。三个阶段的开发基线依次为 `039bd7a`、`9f9dc97`、`7764a6c`。当前止于软跟踪。
+[三族硬约束](#hard8222) · [扰动传播](#disturbed8222) · [沿解安全](#safe8222) · [共同输入](#joint8222) · [验收](#verification8222)
+
+本页覆盖第 8.1 节至第 8.2.2.2 节的式 (8.1)–(8.26)，原书印刷第 110–116 页（PDF 第 126–132 页）。沿用第 1 章式 (1.1)–(1.5) 对运行代价、终端代价和过程约束的区分，复用第 2.5 节的控制仿射系统与输入盒。稳定基线为 `v0.7.0`。四个阶段的开发基线依次为 `039bd7a`、`9f9dc97`、`7764a6c`、`fe042a9`。当前止于连续时间的硬约束。
 
 **为何要分两步检查？** 第一步同时选择终时、轨迹和控制。第二步固定参考及其终时，允许实际动力学有扰动，优化的是输入跟踪误差。两步的比较对象和代价都可能不同。即使第一步内部仅做归一化，若分母取决于终时，也需要重新验证最优性。
 
@@ -534,8 +536,114 @@ $$
 | 直接复用 | [下游算例](../integration/Downstream/IntegralDemo/MovingReference.lean)的编译后证明项直接调用 FOC-077、FOC-095、FOC-105 和 FOC-106。使用指南中将实际执行估计转换为规划分量误差界的完整片段也在独立环境编译通过。 |
 | 文档与脚本 | 路线和 README 一致。核对 171 个反例、定理回链、声明行号及依赖图，27 项证据检查回归和 13 项发布脚本单元测试通过。本次只验收本地开发成果。 |
 
+<a id="hard8222"></a>
+
+## 第 8.2.2.2 节 · 三族硬约束如何接到式 (8.7)
+
+印刷第 116 页（PDF 第 132 页）。稳定基线 `v0.7.0`，开发基线 `fe042a9`。[PR #86](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/pull/86) 已合并，前一阶段的[主分支验证](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/52988915523)已通过。本节检验连续时间中同一个真实输入同时满足全部硬约束的含义。
+
+| 书式 | 选取的 [`hardBarrier`](../ILeanSafeAutonomyCBF/OptimalControl/HardRows.lean) | 指标与阶数 |
+| --- | --- | --- |
+| (8.24) | 原始安全函数 $b_j$ | `.inl j`，$m_j$ |
+| (8.25) | $x_{i,\max}-\ell_i(x)$ | `.inr (.inl i)`，$m_i$ |
+| (8.26) | $\ell_i(x)-x_{i,\min}$ | `.inr (.inr i)`，$m_i$ |
+| (2.19) | $u\in U$，即原有输入盒 | 直接求交，不对输入界再做一次状态微分 |
+
+$\ell_i$ 为状态盒的连续线性坐标。上下界共用指定阶数，增益与罚权可以不同。[`HardSpec`](../ILeanSafeAutonomyCBF/OptimalControl/HardRows.lean) 将三族索引合并，允许每一行逐层选择正罚权。取同一行内各层权重相同即可表示书中按约束选择的罚因子。书式 (8.24) 左侧用 $j$ 标记障碍，却将罚权下标写作 $i,safe$，这里按该行的安全指标 $j$ 绑定，避免出现游离的状态下标。
+
+**展开与条件。** 固定一行 $b$ 和正阶 $m$，以下层数从零开始。设 $a_i=p_i\alpha_i$，$\psi_0=b$，$\psi_{i+1}=L_f\psi_i+a_i(\psi_i)$。`printedValue` 复用[式 (3.8) 展开](../ILeanSafeAutonomyCBF/HOCBF/Expansion.lean#L117)，其表达式为
+
+$$
+r_{\rm book}(x,u)=L_f^m b + L_gL_f^{m-1}b\,u
+ +\sum_{i=0}^{m-2}L_f^{m-1-i}(a_i\circ\psi_i)
+ +a_{m-1}(\psi_{m-1}).
+$$
+
+`hardValue` 直接计算 $r=\psi_m+L_g\psi_{m-1}u$。若各漂移项与增益项按所需阶数在全空间可微，且评价点的末层控制系数等于 $L_gL_f^{m-1}b$，则两种残差相等。记 $L=D_x\psi_{m-1}$，`hardInputs R M t x` 取输入盒与所有 $r_j\ge\lVert L_j\rVert M$ 的交集。取 $M=0$ 就在上述假设下回到原书三式。
+
+**核查阶数与罚权。** 正整数仅指定计算层数。要声称具有相对阶，还须检验原始漂移迭代的可微性、低层消项和领先系数非零。安全比较另外检验递推低层的消项。单位线性一阶时 $r=Db(f+gu)+b$，$L=Db$。增益类别由原有 [Class K 正罚权判据](../ILeanSafeAutonomyCBF/Feasibility/Penalty.lean#L30) 传递。正罚权本身不提供负半轴符号条件或高阶可微性。`HardSpec` 还可计算未经认证的行，不能凭构造它就宣称获得定义 3.3 的证书。
+
+[FOC-111](TheoremIndex.md#foc-111) · [FOC-112](TheoremIndex.md#foc-112) · [FOC-113](TheoremIndex.md#foc-113) · [FOC-114](TheoremIndex.md#foc-114) · [FOC-115](TheoremIndex.md#foc-115) · [FOC-116](TheoremIndex.md#foc-116) · [FOC-117](TheoremIndex.md#foc-117) · [FOC-118](TheoremIndex.md#foc-118)
+
+<a id="disturbed8222"></a>
+
+## 逐层扰动与比较
+
+在 $\dot x=f(x)+g(x)u+w$ 的实际解上，[逐层求导](../ILeanSafeAutonomyCBF/HOCBF/Disturbed.lean#L59)得到
+
+$$
+\frac{d}{dt}\psi_i+a_i(\psi_i)
+=\psi_{i+1}+L_g\psi_i\,u+D_x\psi_i\,w .
+$$
+
+因此即使 $L_g\psi_i=0$，扰动通道也未必同时消失。此方法对名义递推的每一层只求一次沿解导数，无需对未知扰动反复求导。
+
+1. **已知实际扰动。** 最后一层要求 $r+Lw\ge0$。在各低层检查 $D_x\psi_i w\ge0$。结合初始全层非负、逐层可微、低层控制消去及 $s<0\Rightarrow a_i(s)\le0$，从最后一层向下逐次比较，所有层保持非负。正阶保证能提取原约束。
+2. **闭球预算。** 若 $M\ge0$，则 $r\ge\lVert L\rVert M$ 恰好等价于 $\forall z,\ \lVert z\rVert\le M\Rightarrow r+Lz\ge0$。必要性使用对称球、缩放和算子范数的上界性质，不要求在某一方向取到范数。零半径单独处理。
+3. **高阶限制。** 上一条等价仅针对末行。若要一个低层线性投影在正半径全方向球上恒非负，它必须为零。已知扰动通道受限时，只须核查允许方向，或直接核查给定执行上的符号。该充分判据不能反推为安全的必要条件。
+
+[反例 172](Assumptions.md#hard-noise-172) 的标称残差全程为正，安全函数在 $t>1/2$ 为负。[反例 173](Assumptions.md#lower-noise-173) 进一步表明，即使二阶末行对整个球都成立，直接进入位置层的扰动仍可破坏安全。对应的[二阶实际投影](../Tests/DisturbedHOCBF.lean#L87)与[范数裕量正例](../Tests/DisturbedHOCBF.lean#L102)取扰动作用于速度层，允许末行取等。
+
+[FOC-107](TheoremIndex.md#foc-107) · [FOC-108](TheoremIndex.md#foc-108) · [FOC-109](TheoremIndex.md#foc-109) · [FOC-110](TheoremIndex.md#foc-110)
+
+<a id="safe8222"></a>
+
+## 沿给定执行推出物理安全
+
+证明的起点是 [`Tracking.Execution`](../ILeanSafeAutonomyCBF/OptimalControl/PhysicalTracking.lean#L25)，只含时域、初值及受扰解。`Tracking.Feasible` 已经要求状态盒全程成立，不能用它作为证明状态盒保持的唯一依据。
+
+下表前四项均使用 `HardChainOn`。各行初始第零层至第 $m-1$ 层非负，沿给定解逐层可微，低层控制系数为零，使用的各层增益在负半轴非正。最后一项由初始物理条件自动构造一阶链证据。
+
+| 已掌握的证据 | 可用接口与结论 |
+| --- | --- |
+| 低层实际投影非负，末行按实际扰动修正后非负 | [`bounds_of_projected`](../ILeanSafeAutonomyCBF/OptimalControl/HardSafety.lean#L103) 同时推出式 (8.3) 和 (8.4)。无需预设控制合法，便于随后由状态反推反馈幅值。 |
+| 在上一行条件下再给出输入合法和模型域 | [`physical_of_projected`](../ILeanSafeAutonomyCBF/OptimalControl/HardSafety.lean#L118) 组装 `Physical`。 |
+| 实际状态在模型域内，扰动满足范数界，低层投影非负，实际输入始终属于收紧集合 | [`physical_of_hardInputs`](../ILeanSafeAutonomyCBF/OptimalControl/HardSafety.lean#L128) 允许时变预算，收紧集合已包含输入盒。 |
+| 无扰动，实际状态在模型域内，输入合法，满足展开假设和全部原书行 | [`physical_of_printed`](../ILeanSafeAutonomyCBF/OptimalControl/HardSafety.lean#L138) 由原书行回到实际安全。 |
+| 单位线性一阶，初始安全且位于状态盒内 | [`physical_of_unitLinear`](../ILeanSafeAutonomyCBF/OptimalControl/HardSafety.lean#L154) 自动解决链的检查，结合模型域、扰动界和共同输入证据即可使用。 |
+
+各结论针对已有闭段解。它们不保证全时解存在、任意初始安全状态满足高阶初值，或任选可行输入都能继续可行。若模型域本身包含待证约束，应先使用 `bounds_of_projected` 独立推导所需界。
+
+[FOC-119](TheoremIndex.md#foc-119) · [FOC-120](TheoremIndex.md#foc-120) · [FOC-121](TheoremIndex.md#foc-121) · [FOC-122](TheoremIndex.md#foc-122) · [FOC-123](TheoremIndex.md#foc-123) · [FOC-124](TheoremIndex.md#foc-124) · [FOC-125](TheoremIndex.md#foc-125) · [FOC-126](TheoremIndex.md#foc-126) · [FOC-127](TheoremIndex.md#foc-127) · [FOC-128](TheoremIndex.md#foc-128)
+
+<a id="joint8222"></a>
+
+## 共同输入与精确预算
+
+固定 $(t,x)$ 时要求先选同一个 $u\in U$，再对所有行、所有允许扰动验证不等式。[共同输入判据](../ILeanSafeAutonomyCBF/OptimalControl/HardSafety.lean#L29)中的全称量词可以交换，不能把存在量词移入行或扰动的全称量词。预算增大只会缩小集合。
+
+标量输入 $u\in[l,h]$ 时，写 $a_i u+b_i\ge c_i M$，其中 $a_i$ 为末层控制系数作用于 1，$b_i$ 为零输入残差，$c_i$ 为扰动投影范数。记 $d_i=b_i-c_iM$。[消去共同输入](../ILeanSafeAutonomyCBF/OptimalControl/HardFeasibility.lean#L43)后，以下条件合取恰好等价于共同集合非空。
+
+- $l\le h$，每条零斜率行满足 $d_i\ge0$。
+- 正斜率行满足 $a_i h+d_i\ge0$，负斜率行满足 $a_i l+d_i\ge0$。
+- 每对 $a_i>0>a_j$ 满足 $(a_i c_j-a_j c_i)M\le a_i b_j-a_j b_i$。
+
+充分性取所有下界与 $l$ 的上确界。上界和异向条件保证这个数同时满足所有上界。结果允许[空族、退化行和无限族](../Tests/ScalarIntersection.lean)。一般向量输入仍采用共同集合，没有把标量判据外推到多输入系统。
+
+**同一算例中的四个层次。** 取[反例 172](Assumptions.md#hard-noise-172)的模型，$0\le x\le2$，$M\ge0$。
+
+| 问题 | Lean 结论 |
+| --- | --- |
+| 共同集合是否非空 | [当且仅当 $M\le1$](../Tests/Counterexamples/HardSafety.lean#L253)。将 $x+u\ge M$ 和 $2-x-u\ge M$ 相加得必要性，$u=1-x$ 给出充分性。 |
+| 门槛上如何选取 | $M=1$ 时[唯一输入](../Tests/Counterexamples/HardSafety.lean#L264)是 $1-x$，两端点分别取 $1$ 和 $-1$。 |
+| 逐行可行是否足够 | $M=5/4,\ x=1$ 时三行分别可取 $1,-1,0$，但[无共同输入](../Tests/Counterexamples/HardSafety.lean#L280)。 |
+| 该反馈能否保持可行 | 对任意给定的 $u=1-x$ 闭环解和 $\lvert w\rvert\le1$，[先证状态再证输入](../Tests/HardRows.lean#L93)，全程保持 $0\le x\le2$ 与共同可行。$w=-1$ 时有[显式受扰解](../Tests/Counterexamples/HardSafety.lean#L231)。 |
+
+最后一行是一条连续反馈的特定保持结论。联合优化问题、采样保持和离散重启需另行验证，尚未计入本阶段验收。
+
+[FOC-129](TheoremIndex.md#foc-129) · [FOC-130](TheoremIndex.md#foc-130) · [FOC-131](TheoremIndex.md#foc-131) · [FOC-132](TheoremIndex.md#foc-132) · [FOC-133](TheoremIndex.md#foc-133)
+
+<a id="verification8222"></a>
+
+## 式 (8.24)–(8.26) 本地验收
+
+- 主库新增 5 个专题模块，汇总 [FOC-107](TheoremIndex.md#foc-107) 至 [FOC-133](TheoremIndex.md#foc-133)。4 个测试模块分别核查[反例 172](../Tests/Counterexamples/HardSafety.lean)、[反例 173](../Tests/DisturbedHOCBF.lean)、[执行与物理条件](../Tests/HardRows.lean)和[标量量词](../Tests/ScalarIntersection.lean)。新增[独立下游示例](LibraryUsage.md#hard-limits)。
+- Lean 和 Mathlib 均为 `v4.37.0-rc2`。在项目根目录运行 `lake --no-cache build`、`lake --no-cache build Checks`、`lake --no-cache test`。公理审计覆盖 874 个模块、22,882 个声明（含自动生成项），1,725 条公开定理及引理全部从总入口可见，历史编号与类型指纹检查通过。检查测试证明项，新增 27 个编号均有直接调用。
+- 内核重放按源码逐项比对。主库含总入口 291 个、示例 142 个、测试 441 个、项目下游 96 个，共 970 个模块。另在仅复制主库源码和配置的路径依赖环境构建独立消费者，核实 9 个锁定依赖的检出版本，复核独立的 96 个下游模块及指南片段。独立消费者对全部 1,725 条执行 `#check`、`#print axioms`，公理集合限于 `propext`、`Classical.choice`、`Quot.sound`。
+- 本次为开发工作区验收，项目版本仍为 `0.7.0`。本段不代表新的 GitHub Actions 记录。
+
 <a id="update"></a>
 
 ## 后续维护
 
-按[入库标准](TheoremAdmission.md#chapter-membership)登记第 8 章的编号、假设、结论、证明及回链。增加结果时，分别注明比较域、终时、权重、尺度和取到性。按[路线 12](BookMap.md#step-12)的整项标准验收，第一项已完成，第二项仅完成参考构造及软跟踪。后续还要明确硬约束的初值、扰动预算、共同输入及保持区间要求。
+按[入库标准](TheoremAdmission.md#chapter-membership)登记第 8 章的编号、假设、结论、证明及回链。增加结果时，分别注明比较域、终时、权重、尺度和取到性。按[路线 12](BookMap.md#step-12)的整项标准验收，第一项已完成，第二项已完成参考构造、软跟踪与连续时间的硬约束。联合控制器和采样保持仍需单独验收。

@@ -4,7 +4,9 @@
 
 每条主库公开具名定理或引理都有独立编号。按下表选择要证明的结论，也可用 Ctrl+F 搜索中文、英文、编号或 Lean 名称。条目中的完整声明名链接到源码对应行，复制名称即可在 Lean 中查询。
 
-**[第 8.2.2 节引言与第 8.2.2.1 节 · 开发版](Chapter8Coverage.md#physical822)**　新增 36 条，全库共 1698 条。查阅[式 (8.15) 物理跟踪](#foc-071)、[参考一致性](#foc-076)、[实际导数](#foc-089)、[误差界与收敛](#foc-097)及[沿解估计](#foc-102)。[反例 171](Assumptions.md#frozen-target-171)检验冻结时变参考的影响。
+**[第 8.2.2.2 节 · 硬安全](Chapter8Coverage.md#hard8222)**　新增 27 条，全库共 1725 条。查阅[闭球裕量与高阶比较](#foc-107)、[式 (8.24)–(8.26)](#foc-111)、[沿解安全](#foc-119)和[共同输入](#foc-129)。见[反例 172](Assumptions.md#hard-noise-172)和[反例 173](Assumptions.md#lower-noise-173)。
+
+**[第 8.2.2 节引言与第 8.2.2.1 节 · 开发版](Chapter8Coverage.md#physical822)**　本节 36 条。查阅[式 (8.15) 物理跟踪](#foc-071)、[参考一致性](#foc-076)、[实际导数](#foc-089)、[误差界与收敛](#foc-097)及[沿解估计](#foc-102)。[反例 171](Assumptions.md#frozen-target-171)检验冻结时变参考的影响。
 
 **[第 8.2.1 节 · 开发版](Chapter8Coverage.md#hamiltonian)**　本节 39 条。按问题查阅[哈密顿函数与互补 FOC-032–043](#foc-032)、[迁移与充分性 FOC-044–050](#foc-044)、[变分与必要性 FOC-051–067](#foc-051)、[输入饱和 FOC-068–070](#foc-068)。[反例 170](Assumptions.md#stationarity-170)区分极值条件、终时局部最优和全局最优。
 
@@ -24255,6 +24257,392 @@ import ILeanSafeAutonomyCBF
 | 数学结论 | 实际输出与规划分量的绝对偏差至多为 $\sqrt b+r$。 |
 | Lean 声明 | [`SafeAutonomyCBF.FreeOCP.Tracking.plan_error_le`](../ILeanSafeAutonomyCBF/OptimalControl/SoftTracking.lean#L94) |
 | 适用限制 | 仅控制单分量，不推出整个状态到达目标。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+## 第 8.2.2.2 节 · 逐层扰动与比较
+
+<a id="foc-107"></a>
+
+### FOC-107 · 闭球上末层扰动裕量的精确判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Exact margin over a norm ball |
+| 来源 | [第 8.2.2.2 节 · 逐层扰动与比较（项目补充定理）](Chapter8Coverage.md#disturbed8222) |
+| 数学假设 | 连续线性泛函 $L$，半径 $M\ge0$。 |
+| 数学结论 | $\Vert L\Vert M\le r$ 当且仅当对所有 $\Vert z\Vert \le M$ 都有 $r+Lz\ge0$。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.margin_iff_forall_add_nonneg`](../ILeanSafeAutonomyCBF/HOCBF/Disturbed.lean#L27) |
+| 适用限制 | 针对一个线性扰动投影，含零半径，无需范数取到。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-108"></a>
+
+### FOC-108 · 高阶递推的受扰总导数
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Disturbed total derivative at each level |
+| 来源 | [第 8.2.2.2 节 · 逐层扰动与比较（项目补充定理）](Chapter8Coverage.md#disturbed8222) |
+| 数学假设 | 第 $i$ 层在当前时空点可微，动力学加上 $w(t)$。 |
+| 数学结论 | 该层的总导数加增益等于下一层、控制项及 $D_x\psi_i w$ 之和。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.hocbf_totalDerivative_disturbed`](../ILeanSafeAutonomyCBF/HOCBF/Disturbed.lean#L59) |
+| 适用限制 | 低层的扰动项也须检查。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-109"></a>
+
+### FOC-109 · 按实际投影保持高阶交集
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Region preservation with actual projections |
+| 来源 | [第 8.2.2.2 节 · 逐层扰动与比较（项目补充定理）](Chapter8Coverage.md#disturbed8222) |
+| 数学假设 | 给定受扰解，初始各层非负，各层可微，低层控制系数为零，负半轴增益非正，低层投影非负且修正末行非负。 |
+| 数学结论 | 整个闭区间内所有受约束层非负。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.hocbf_mem_on_disturbed`](../ILeanSafeAutonomyCBF/HOCBF/Disturbed.lean#L75) |
+| 适用限制 | 零阶交集为空条件，提取物理安全需正阶。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-110"></a>
+
+### FOC-110 · 按时变范数界保持高阶交集
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Region preservation with a varying disturbance radius |
+| 来源 | [第 8.2.2.2 节 · 逐层扰动与比较（项目补充定理）](Chapter8Coverage.md#disturbed8222) |
+| 数学假设 | 沿用实际投影比较的初值、正则、低层及符号条件，末行留出梯度范数乘扰动半径的裕量，实际扰动满足界。 |
+| 数学结论 | 沿给定受扰解保持各层非负。 |
+| Lean 声明 | [`SafeAutonomyCBF.ControlAffineSystem.hocbf_mem_on_disturbed_of_norm`](../ILeanSafeAutonomyCBF/HOCBF/Disturbed.lean#L117) |
+| 适用限制 | 只收紧末行可能失效，见[反例 173](Assumptions.md#lower-noise-173)。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+## 第 8.2.2.2 节 · 三族标称硬约束
+
+<a id="foc-111"></a>
+
+### FOC-111 · 三族约束的指定阶数为正
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Positive orders of all hard rows |
+| 来源 | [第 8.2.2.2 节 · 三族标称硬约束（项目补充定理）](Chapter8Coverage.md#hard8222) |
+| 数学假设 | 安全函数和状态分量的指定阶数均严格为正。 |
+| 数学结论 | 每行都有第零层，分量的两侧共用一个阶数。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.HardSpec.order_pos`](../ILeanSafeAutonomyCBF/OptimalControl/HardRows.lean#L41) |
+| 适用限制 | 指定阶数本身不证明相对阶。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-112"></a>
+
+### FOC-112 · 严格正罚权保持增益类别
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Positive penalty preserves class K |
+| 来源 | [第 8.2.2.2 节 · 三族标称硬约束（项目补充定理）](Chapter8Coverage.md#hard8222) |
+| 数学假设 | 指定层原增益在非负半轴为 Class K，罚权严格正。 |
+| 数学结论 | 乘罚权后的增益仍属该类。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.HardSpec.weighted_classK`](../ILeanSafeAutonomyCBF/OptimalControl/HardRows.lean#L50) |
+| 适用限制 | 负半轴延拓须另验。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-113"></a>
+
+### FOC-113 · 单位线性配置的阶数
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Order of the unit linear specification |
+| 来源 | [第 8.2.2.2 节 · 三族标称硬约束（项目补充定理）](Chapter8Coverage.md#hard8222) |
+| 数学假设 | 三族约束采用单位线性配置。 |
+| 数学结论 | 所有指定阶数均为一。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.HardSpec.unitLinear_order`](../ILeanSafeAutonomyCBF/OptimalControl/HardRows.lean#L65) |
+| 适用限制 | 不保证控制系数非零。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-114"></a>
+
+### FOC-114 · 障碍族与物理不等式等价
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Hard barriers and physical inequalities |
+| 来源 | [第 8.2.2.2 节 · 三族标称硬约束（项目补充定理）](Chapter8Coverage.md#hard8222) |
+| 数学假设 | 任意固定状态，状态盒由连续线性坐标给出。 |
+| 数学结论 | 全体障碍非负恰好等价于原安全函数非负且满足上下界。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.hardBarrier_iff`](../ILeanSafeAutonomyCBF/OptimalControl/HardRows.lean#L77) |
+| 适用限制 | 不含模型域及输入限制。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-115"></a>
+
+### FOC-115 · 递推残差与原书展开的一致性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Agreement with the printed spatial expansion |
+| 来源 | [第 8.2.2.2 节 · 三族标称硬约束（项目补充定理）](Chapter8Coverage.md#hard8222) |
+| 数学假设 | 正阶，漂移与所需增益迭代在全空间逐项可微，评价点的末层输入系数等于原始领先系数。 |
+| 数学结论 | 递推残差等于含全部低阶修正项的式 (8.24)–(8.26) 对应行。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.hardValue_eq_printed`](../ILeanSafeAutonomyCBF/OptimalControl/HardRows.lean#L119) |
+| 适用限制 | 静态障碍，无扰动项。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-116"></a>
+
+### FOC-116 · 零预算共同输入与原书三式等价
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Zero budget and the three printed inequalities |
+| 来源 | [第 8.2.2.2 节 · 三族标称硬约束（项目补充定理）](Chapter8Coverage.md#hard8222) |
+| 数学假设 | 每行满足展开假设（所需迭代全空间可微，评价点末层系数相同），半径为零。 |
+| 数学结论 | 输入属于共同集合当且仅当满足输入盒与全部原书行。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.mem_hardInputs_zero_iff`](../ILeanSafeAutonomyCBF/OptimalControl/HardRows.lean#L125) |
+| 适用限制 | 不蕴含实际受扰安全，见[反例 172](Assumptions.md#hard-noise-172)。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-117"></a>
+
+### FOC-117 · 一阶单位增益下的标称残差
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Unit linear nominal residual |
+| 来源 | [第 8.2.2.2 节 · 三族标称硬约束（项目补充定理）](Chapter8Coverage.md#hard8222) |
+| 数学假设 | 一阶单位增益配置。 |
+| 数学结论 | 标称残差为 $Db(f+gu)+b$。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.hardValue_unitLinear`](../ILeanSafeAutonomyCBF/OptimalControl/HardRows.lean#L131) |
+| 适用限制 | 公式取值不代替沿解可微性证明。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-118"></a>
+
+### FOC-118 · 一阶扰动作用的状态导数
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | State derivative for first order disturbances |
+| 来源 | [第 8.2.2.2 节 · 三族标称硬约束（项目补充定理）](Chapter8Coverage.md#hard8222) |
+| 数学假设 | 一阶单位增益配置。 |
+| 数学结论 | 收紧末行所用泛函就是 $Db$。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.hardGradient_unitLinear`](../ILeanSafeAutonomyCBF/OptimalControl/HardRows.lean#L140) |
+| 适用限制 | 时间不显含于障碍。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+## 第 8.2.2.2 节 · 沿受扰执行的安全性
+
+<a id="foc-119"></a>
+
+### FOC-119 · 共同输入的全称扰动判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | One input against all disturbances |
+| 来源 | [第 8.2.2.2 节 · 沿受扰执行的安全性（项目补充定理）](Chapter8Coverage.md#safe8222) |
+| 数学假设 | 给定状态、时刻及非负半径。 |
+| 数学结论 | 共同集合成员等价于输入合法且同一输入对整个闭球的每个扰动同时满足全部末行。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.mem_hardInputs_iff_forall`](../ILeanSafeAutonomyCBF/OptimalControl/HardSafety.lean#L29) |
+| 适用限制 | 高阶低层未包含在这个点态判据中。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-120"></a>
+
+### FOC-120 · 扰动半径与可行集反单调
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Antitonicity in the disturbance radius |
+| 来源 | [第 8.2.2.2 节 · 沿受扰执行的安全性（项目补充定理）](Chapter8Coverage.md#safe8222) |
+| 数学假设 | 固定行、状态与时刻，两个有序预算。 |
+| 数学结论 | 较大预算的共同输入集包含于较小预算的集合。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.hardInputs_antitone`](../ILeanSafeAutonomyCBF/OptimalControl/HardSafety.lean#L36) |
+| 适用限制 | 非负预算才有闭球含义。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-121"></a>
+
+### FOC-121 · 低层投影在对称球上非负的条件
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Nonnegative projection on a symmetric ball |
+| 来源 | [第 8.2.2.2 节 · 沿受扰执行的安全性（项目补充定理）](Chapter8Coverage.md#safe8222) |
+| 数学假设 | 正半径的全方向闭球与连续线性泛函。 |
+| 数学结论 | 所有扰动投影都非负当且仅当该泛函为零。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.lower_projection_iff_zero`](../ILeanSafeAutonomyCBF/OptimalControl/HardSafety.lean#L43) |
+| 适用限制 | 只刻画这种逐层充分条件，受限方向可更宽松。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-122"></a>
+
+### FOC-122 · 三族障碍函数的一阶可微性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Differentiability of hard barriers |
+| 来源 | [第 8.2.2.2 节 · 沿受扰执行的安全性（项目补充定理）](Chapter8Coverage.md#safe8222) |
+| 数学假设 | 安全函数为一阶连续可微，坐标为连续线性映射。 |
+| 数学结论 | 三族障碍在全空间可微。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.hardBarrier_differentiable`](../ILeanSafeAutonomyCBF/OptimalControl/HardSafety.lean#L70) |
+| 适用限制 | 高阶导数需另外验证。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-123"></a>
+
+### FOC-123 · 单位线性配置的初始与正则证书
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | First order chain from initial physical bounds |
+| 来源 | [第 8.2.2.2 节 · 沿受扰执行的安全性（项目补充定理）](Chapter8Coverage.md#safe8222) |
+| 数学假设 | 初始安全且在状态盒内，单位线性配置。 |
+| 数学结论 | 得到全部初值、沿轨迹可微性、低层消项与符号条件。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.unitLinear_chain`](../ILeanSafeAutonomyCBF/OptimalControl/HardSafety.lean#L77) |
+| 适用限制 | 一阶没有更低的导数层。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-124"></a>
+
+### FOC-124 · 由实际投影推出安全与状态上下界
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Safety and state limits from corrected rows |
+| 来源 | [第 8.2.2.2 节 · 沿受扰执行的安全性（项目补充定理）](Chapter8Coverage.md#safe8222) |
+| 数学假设 | 给定实际执行、高阶链条件、非负低层投影，末行按实际扰动修正后非负。 |
+| 数学结论 | 整个执行区间内原始安全和状态上下界同时成立。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.Tracking.Execution.bounds_of_projected`](../ILeanSafeAutonomyCBF/OptimalControl/HardSafety.lean#L103) |
+| 适用限制 | 不预设输入合法，适合先证状态再证反馈幅值。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-125"></a>
+
+### FOC-125 · 给定扰动的物理可行性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Physical feasibility for the actual disturbance |
+| 来源 | [第 8.2.2.2 节 · 沿受扰执行的安全性（项目补充定理）](Chapter8Coverage.md#safe8222) |
+| 数学假设 | 实际投影的沿解条件，另有输入盒和模型域。 |
+| 数学结论 | 得到全部物理可行条件。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.Tracking.Execution.physical_of_projected`](../ILeanSafeAutonomyCBF/OptimalControl/HardSafety.lean#L118) |
+| 适用限制 | 不推出目标最优性或解存在。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-126"></a>
+
+### FOC-126 · 时变预算下的物理可行性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Physical feasibility under a varying norm bound |
+| 来源 | [第 8.2.2.2 节 · 沿受扰执行的安全性（项目补充定理）](Chapter8Coverage.md#safe8222) |
+| 数学假设 | 实际执行在模型域内，初始各层非负，沿解逐层可微，低层控制消去，增益在负半轴非正，低层扰动投影非负，扰动受界且所用共同输入满足预算。 |
+| 数学结论 | 全程安全、状态合法、输入合法。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.Tracking.Execution.physical_of_hardInputs`](../ILeanSafeAutonomyCBF/OptimalControl/HardSafety.lean#L128) |
+| 适用限制 | 对给定解成立，未将点态可行转成反馈存在。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-127"></a>
+
+### FOC-127 · 无扰动时原书三式的沿解安全
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Safety from the printed rows without disturbance |
+| 来源 | [第 8.2.2.2 节 · 沿受扰执行的安全性（项目补充定理）](Chapter8Coverage.md#safe8222) |
+| 数学假设 | 实际执行的扰动为零，满足高阶链、模型域、逐行展开条件、输入盒和全部原书行。 |
+| 数学结论 | 实际执行属于物理可行域。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.Tracking.Execution.physical_of_printed`](../ILeanSafeAutonomyCBF/OptimalControl/HardSafety.lean#L138) |
+| 适用限制 | 仅从初值安全不能推出高阶初值。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-128"></a>
+
+### FOC-128 · 一阶单位增益下的受扰执行安全
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | First order physical safety with unit gains |
+| 来源 | [第 8.2.2.2 节 · 沿受扰执行的安全性（项目补充定理）](Chapter8Coverage.md#safe8222) |
+| 数学假设 | 给定实际执行，初始安全且满足盒约束，状态在模型域，实际扰动受界，控制满足共同收紧行。 |
+| 数学结论 | 沿整个给定区间满足原始安全及物理限制。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.Tracking.Execution.physical_of_unitLinear`](../ILeanSafeAutonomyCBF/OptimalControl/HardSafety.lean#L154) |
+| 适用限制 | 不要求事先知道状态盒保持，不保证存在控制。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+## 第 8.2.2.2 节 · 共同输入与可行性
+
+<a id="foc-129"></a>
+
+### FOC-129 · 标量有界输入的同时可行判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Bounded scalar intersection criterion |
+| 来源 | [第 8.2.2.2 节 · 共同输入与可行性（项目补充定理）](Chapter8Coverage.md#joint8222) |
+| 数学假设 | 任意指标族的标量仿射行及有界闭区间。 |
+| 数学结论 | 共同输入存在等价于区间有序、零斜率合法、各方向端点可行及所有异向行相容。 |
+| Lean 声明 | [`SafeAutonomyCBF.scalar_intersection_iff`](../ILeanSafeAutonomyCBF/OptimalControl/ScalarIntersection.lean#L37) |
+| 适用限制 | 可有无限行，不要求极端行取到。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-130"></a>
+
+### FOC-130 · 含预算的标量共同可行判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Scalar feasibility with a shared budget |
+| 来源 | [第 8.2.2.2 节 · 共同输入与可行性（项目补充定理）](Chapter8Coverage.md#joint8222) |
+| 数学假设 | 各行左端为预算乘给定系数，右端为标量仿射函数。 |
+| 数学结论 | 共同输入存在当且仅当区间有序，端点、零斜率及异向行对的预算不等式均成立。 |
+| Lean 声明 | [`SafeAutonomyCBF.scalar_budget_iff`](../ILeanSafeAutonomyCBF/OptimalControl/ScalarIntersection.lean#L69) |
+| 适用限制 | 代数上不限符号，范数解释需非负预算。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-131"></a>
+
+### FOC-131 · 硬约束残差的仿射分解
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Affine decomposition of hard residuals |
+| 来源 | [第 8.2.2.2 节 · 共同输入与可行性（项目补充定理）](Chapter8Coverage.md#joint8222) |
+| 数学假设 | 固定配置、状态和时刻。 |
+| 数学结论 | 残差为控制斜率作用于输入加零输入残差。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.hardValue_affine`](../ILeanSafeAutonomyCBF/OptimalControl/HardFeasibility.lean#L28) |
+| 适用限制 | 允许斜率退化。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-132"></a>
+
+### FOC-132 · 非退化相对阶推出非零斜率
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Nonzero slope from relative degree |
+| 来源 | [第 8.2.2.2 节 · 共同输入与可行性（项目补充定理）](Chapter8Coverage.md#joint8222) |
+| 数学假设 | 评价点属于给定相对阶区域，阶数匹配，展开条件成立。 |
+| 数学结论 | 对应的递推末行控制系数非零。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.hardSlope_ne_zero`](../ILeanSafeAutonomyCBF/OptimalControl/HardFeasibility.lean#L36) |
+| 适用限制 | 不保证有界输入足够大。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-133"></a>
+
+### FOC-133 · 三族硬约束的标量共同可行充要条件
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Exact feasibility of the scalar hard input set |
+| 来源 | [第 8.2.2.2 节 · 共同输入与可行性（项目补充定理）](Chapter8Coverage.md#joint8222) |
+| 数学假设 | 系统允许输入集为标量闭区间，取每行递推斜率、截距及投影范数。 |
+| 数学结论 | 共同输入集非空等价于区间有序、退化行判据、两侧端点判据以及所有异向对的预算判据。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.scalar_hardInputs_iff`](../ILeanSafeAutonomyCBF/OptimalControl/HardFeasibility.lean#L43) |
+| 适用限制 | 只判定当前时刻，不证明未来可行性。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
 <a id="maintenance"></a>

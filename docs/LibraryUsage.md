@@ -1,5 +1,7 @@
 # CBF 理论库的使用方式与最终定位
 
+**[第 8.2.2.2 节 · 硬约束调用](#hard-limits)** · [共同输入](Chapter8Coverage.md#joint8222) · [反例 172](Assumptions.md#hard-noise-172) · [反例 173](Assumptions.md#lower-noise-173)
+
 **[第 8.2.2 节引言及第 8.2.2.1 节 · 开发版软跟踪](#moving-reference)** · [参考导数](Chapter8Coverage.md#moving822) · [反例 171](Assumptions.md#frozen-target-171)
 
 **[第 8.2.1 节 · 开发版最优性必要条件](#free-extremal)** · [终时变分](Chapter8Coverage.md#variation) · [反例 170](Assumptions.md#stationarity-170)
@@ -3458,6 +3460,39 @@ lake --no-cache build Tests.Counterexamples.RACBFHold Tests.RACBFHoldReserve
 lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.RACBFHold
 lake -d integration/Downstream --no-cache env leanchecker --verbose IntegralDemo.RACBFHold
 ```
+
+<a id="hard-limits"></a>
+
+## 开发版 · 由受扰解和共同输入推出实际安全
+
+本节使用 `fe042a9` 之后的开发源码。稳定标签 `v0.7.0` 不含这些接口。[独立下游](../integration/Downstream/IntegralDemo/HardLimits.lean)只通过主库总入口取得项目声明。
+
+**选择证据。** 从 `D.Execution p` 开始，不需要提前证明整段状态盒合法。单位线性一阶场景先给出初始条件，再证明实际输入对所有行共同可用。下面的 `M` 是实际扰动的范数上界，允许随时间变化。
+
+```lean
+import ILeanSafeAutonomyCBF
+
+open Set SafeAutonomyCBF SafeAutonomyCBF.FreeOCP
+
+example {P : FreeOCP ℝ ℝ Unit Unit Unit} {D : P.Tracking}
+    {p : Plan ℝ ℝ} {M : ℝ → ℝ}
+    (hp : D.Execution p) (hs : ∀ j, 0 ≤ P.b j P.initial)
+    (hb : P.initial ∈ P.states.inputs)
+    (hd : ∀ t ∈ Icc P.t₀ p.T, p.x t ∈ P.X)
+    (hw : ∀ t ∈ Icc P.t₀ p.T, ‖D.w t‖ ≤ M t)
+    (hu : ∀ t ∈ Icc P.t₀ p.T, p.u t ∈ P.hardInputs HardSpec.unitLinear
+      (M t) t (p.x t)) : D.Physical p :=
+  hp.physical_of_unitLinear hs hb hd hw hu
+```
+
+[算例](../integration/Downstream/IntegralDemo/HardLimits.lean#L19)取状态盒 $[0,3]$、输入盒 $[-1,1]$，安全条件 $x-1\ge0$。初始 $x=1$，输入 1，扰动 $-1$，故实际位置不变。半径为 1 时三条标称残差依次为 1、1、2，前两行的收紧约束取等。依次查看[实际解](../integration/Downstream/IntegralDemo/HardLimits.lean#L49)、[共同输入](../integration/Downstream/IntegralDemo/HardLimits.lean#L73)、[所有允许扰动下的末行](../integration/Downstream/IntegralDemo/HardLimits.lean#L76)和[物理可行性](../integration/Downstream/IntegralDemo/HardLimits.lean#L83)。在仓库根目录可运行
+
+```powershell
+lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.HardLimits
+lake -d integration/Downstream --keep-toolchain --no-cache env leanchecker --verbose IntegralDemo.HardLimits
+```
+
+**高阶使用。** 选 `physical_of_hardInputs` 时另给出 `HardChainOn` 和 `LowerProjections`。如果必须先由状态反推输入幅值，可用 `bounds_of_projected`，再验证输入盒。见[逐层条件](Chapter8Coverage.md#disturbed8222)与[同一反馈保持可行的证明](../Tests/HardRows.lean#L93)。标量可通过 `scalar_hardInputs_iff` 判定当前是否存在控制，仍需证明选出的实际输入确实满足这些行。
 
 <a id="moving-reference"></a>
 

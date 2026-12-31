@@ -1,5 +1,7 @@
 # 数学假设与反例清单
 
+[反例 172 · 标称行与真实安全](#hard-noise-172) · [反例 173 · 二阶低层扰动](#lower-noise-173) · [硬约束核查](Chapter8Coverage.md#hard8222)
+
 [反例 171 · 冻结参考会误判跟踪误差](#frozen-target-171) · [式 (8.23) 完整导数](Chapter8Coverage.md#moving822)
 
 [反例 170 · 逐时极小与终时局部最优仍不足](#stationarity-170) · [第 8.2.1 节必要条件](Chapter8Coverage.md#stationarity)
@@ -5428,3 +5430,45 @@ $$
 遗漏项是 $-2y\dot r=t$。[每个正时刻](../Tests/Counterexamples/FrozenTarget.lean#L57)真实左端都严格为正，[终点对照](../Tests/Counterexamples/FrozenTarget.lean#L62)的差恰为 1。
 
 **适用边界。** 反例否定冻结移动参考的蕴含关系。若原书式 (8.23) 的 Lie 导数已经在含参考运动的误差系统上计算，以上构造不反驳该解释。这里没有声称 $u=1/2$ 是跟踪优化器的最优输出。补充条件是使用真实误差动力学，显式处理时间、反馈和扰动项，详见[受扰估计](Chapter8Coverage.md#estimate822)。
+
+<a id="hard-noise-172"></a>
+
+## 反例 172 · 三条标称硬约束全程严格成立，受扰轨迹仍越过安全边界
+
+[反例 172 汇总](../Tests/Counterexamples/HardSafety.lean#L200) · [反例 172 源文件](../Tests/Counterexamples/HardSafety.lean) · [原书三式的适用条件](Chapter8Coverage.md#hard8222)
+
+取 $t\in[0,1]$，$\dot x=u+w$，$x(0)=1/4$，输入盒 $[-1,1]$、状态盒 $[-2,2]$、安全函数 $b=x$。安全行与状态两侧都是[相对阶一](../Tests/Counterexamples/HardSafety.lean#L168)，单位罚权，增益在整个实轴取恒等函数。原计划用 $u^*=1/2$ 到达目标 $3/4$，[满足无扰动规划约束](../Tests/Counterexamples/HardSafety.lean#L57)。
+
+实际执行精确回放该输入，取 $w=-1$，于是 $x(t)=1/4-t/2$。三条[原书展开行](../Tests/Counterexamples/HardSafety.lean#L193)与[递推行](../Tests/Counterexamples/HardSafety.lean#L145)在整个区间一致。
+
+| 行 | 标称残差 | 闭段最小值 |
+| --- | --- | --- |
+| (8.24) 安全 | $x+u=3/4-t/2$ | $1/4$ |
+| (8.25) 上界 | $2-x-u=5/4+t/2$ | $5/4$ |
+| (8.26) 下界 | $2+x+u=11/4-t/2$ | $9/4$ |
+
+实际轨迹不离开状态盒，却在 $t=1/2$ 以速度 $-1/2$ 穿过零点，此后[每个时刻均不安全](../Tests/Counterexamples/HardSafety.lean#L97)，终点为 $-1/4$。即使只在非负半轴定义增益，第一次接触时标称行仍有 $1/2$ 的正裕量。三行在越界后仍成立的陈述使用了上述线性延拓。
+
+**结论边界。** `Tracking.Feasible` 中的允许集取成三条标称行，状态盒和输入盒均合法，但 `Tracking.Physical` 失败。这否定的是将标称三式直接用于式 (8.7) 受扰执行的充分性，不否定无扰动比较定理，也没有假设回放输入由某个优化器选出。
+
+**同一初值和扰动下的修正。** 对半径 $M=1$ 的对称区间，三行统一要求残差至少为 1。前两行合起来只能取 $u=1-x$。此时[实际解](../Tests/Counterexamples/HardSafety.lean#L231)为 $e^{-t}/4$，始终严格为正。[精确门槛与逐行冲突](Chapter8Coverage.md#joint8222)区分控制能力与安全证明。
+
+<a id="lower-noise-173"></a>
+
+## 反例 173 · 二阶末行对整个扰动球成立，位置层仍越界
+
+[反例 173 汇总](../Tests/DisturbedHOCBF.lean#L124) · [反例 173 源文件](../Tests/DisturbedHOCBF.lean) · [逐层扰动](Chapter8Coverage.md#disturbed8222)
+
+**检验的推断。** [反例 172](#hard-noise-172) 提示应当收紧末行。如果相对阶是二，初始两层合格，末行已按已知半径对全部方向收紧，是否就够了？
+
+取双积分器 $\dot q=v+w_q,\ \dot v=u+w_v$，障碍 $b=q$，两层增益均为恒等函数，$\psi_1=q+v$。采用 Lean 乘积空间上的最大范数，故 [末层梯度的对偶范数](../Tests/DisturbedHOCBF.lean#L53) 为 2。令 $0\le t\le 1/4$，
+
+$$
+u=4,\qquad w=(-1-4t,0),\qquad (q,v)=(-t,4t).
+$$
+
+- 初始 $q=\psi_1=0$，标称相对阶为二。给定过程满足实际微分方程，$\lVert w\rVert_\infty\le 2$。
+- 标称末行 $u+2v+q=4+7t\ge4$，恰能覆盖半径 2 所需的最坏损失 4。对每个允许的扰动，末行均成立。
+- 低层投影为 $w_q=-1-4t<0$。尽管 $\psi_1=3t\ge0$，实际 $\dot q+q=\psi_1+w_q=-1-t<0$，终点 $q=-1/4$。
+
+这说明只收紧末层不能处理任意低层扰动。若已知扰动只作用于速度通道，位置层投影为零，可以使用[二阶等号正例](../Tests/DisturbedHOCBF.lean#L102)中的比较方法。逐层投影非负是这里采用的一组充分条件，并非所有安全轨迹都必须满足的条件。

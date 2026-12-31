@@ -156,3 +156,5 @@ public import ILeanSafeAutonomyCBF.OptimalControl.ReferenceTracking
 public import ILeanSafeAutonomyCBF.OptimalControl.TripBoundary
 public import ILeanSafeAutonomyCBF.OptimalControl.FeedbackReference
 public import ILeanSafeAutonomyCBF.OptimalControl.SoftTracking
+public import ILeanSafeAutonomyCBF.OptimalControl.HardSafety
+public import ILeanSafeAutonomyCBF.OptimalControl.HardFeasibility
