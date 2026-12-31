@@ -1,5 +1,7 @@
 # CBF 理论库的使用方式与最终定位
 
+**[第 8.2.1 节 · 开发版最优性必要条件](#free-extremal)** · [终时变分](Chapter8Coverage.md#variation) · [反例 170](Assumptions.md#stationarity-170)
+
 **[第 8.1 节 · 开发版自由终时规划与执行](#free-reference)** · [公式和判据](Chapter8Coverage.md) · [反例 169](Assumptions.md#free-normalization-169)
 
 **[快速安装 v0.7.0](#public-dependency)** · [第 7 章标签与复审快照](#chapter7-snapshot) · [第 6 章标签与复审快照](#chapter6-snapshot) · [下游构建与重放](#downstream-examples) · [第 7.1 节](#model-matching) · [受限输入迁移](#boundary-transfer) · [第 7.2.1 节基础部分](#event-hold) · [模型 CLF](#model-clf) · [目标排序与最优性](#objective-transfer) · [漂移更新](#drift-history) · [事件 2 驻留时间](#rate-dwell) · [提前触发与采样监测](#sample-guard) · [规范层与严格改善](#highest-tower) · [定理 7.1 单段版](#robust-hold) · [定理 7.2 单段版](#high-hold) · [多段安全](#multi-hold) · [一次制动后永久静止](#brake-tail) · [全时执行](#full-execution) · [ACC 闭裕量](#gap-margin) · [多智能体](#multi-agent) · [触零重启](#sign-restart) · [高阶共同自车](#shared-ego) · [扰动路径与切换层传递](#gap-jump) · [低速阻力与保持解](#speed-floor)
@@ -3454,6 +3456,59 @@ lake --no-cache build Tests.Counterexamples.RACBFHold Tests.RACBFHoldReserve
 lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.RACBFHold
 lake -d integration/Downstream --no-cache env leanchecker --verbose IntegralDemo.RACBFHold
 ```
+
+<a id="free-extremal"></a>
+
+## 第 8.2.1 节 · 从自由终时最优值到协态与驻值条件
+
+[下游算例](../integration/Downstream/IntegralDemo/FreeExtremal.lean)只导入主库总入口及 Mathlib。沿用[本地路径依赖](#free-reference)，在本仓库根目录可单独构建并重放该模块。
+
+```powershell
+lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.FreeExtremal
+lake -d integration/Downstream --keep-toolchain env leanchecker --verbose IntegralDemo.FreeExtremal
+```
+
+### 只导入总入口的两种用法
+
+第一段从单积分器的全局最优性和速度上界的严格余量推出终时平衡。第二段适用于一般的实数状态与实数输入模型。变分族中心可以是另一条同终时的过程，只要它的代价不高于候选代价，`sameTime` 就能补出反向不等式，随后 `variation_zero` 给出导数为零。
+
+```lean
+import ILeanSafeAutonomyCBF
+
+open SafeAutonomyCBF
+
+theorem price_test {r : ℝ → ℝ} {hr : ∀ t, 0 ≤ r t} {c β : ℝ} {p : Plan ℝ ℝ}
+    (h : (QuadraticTrip.P r hr c).IsOptimal β p) (hc : Continuous r)
+    (hi : 1 / p.T < c) : β + r p.T = (1 / p.T) ^ 2 :=
+  QuadraticTrip.time_balance h.timeLocal hc hi
+
+open Filter Topology
+
+theorem variation_test {ι κ σ : Type} {P : FreeOCP ℝ ℝ ι κ σ} {p : Plan ℝ ℝ}
+    {β s d : ℝ} (h : P.TimeLocal β p) (γ : ℝ → Plan ℝ ℝ)
+    (ht : (γ s).T = p.T) (hle : P.cost β (γ s) ≤ P.cost β p)
+    (hc : ContinuousAt (fun z ↦ (γ z).T) s)
+    (hf : ∀ᶠ z in 𝓝 s, P.Valid (γ z))
+    (hd : HasDerivAt (fun z ↦ P.cost β (γ z)) d s) : d = 0 := by
+  have he := le_antisymm hle (h.sameTime hf.self_of_nhds ht)
+  exact h.variation_zero γ ht he hc hf hd
+```
+
+这里的 `TimeLocal` 比较附近终时的所有有效过程。若变分族只能向一侧延伸，就不能直接套用第二段。见[饱和上界与单侧条件](Chapter8Coverage.md#saturation)。
+
+### 具体算例与下游调用
+
+取 $\dot x=u$、$x(0)=0$、$x(T)=1$、$|u|\le3$、$|x|\le2$、$b=x+1$。代价为 $J=4T+\int_0^T u(t)^2\,dt$。下游采用不同于第 8.1 节算例的输入上界和时间权重，最优终时也随之改变。
+
+| 要解决的问题 | 调用与结果 |
+|---|---|
+| 所有可能的终时和代价下界是什么？ | [`fixed_time`](../integration/Downstream/IntegralDemo/FreeExtremal.lean#L43) 使用 `QuadraticTrip.profile`，证明可达终时集为 $[1/3,\infty)$，各终时的最小总代价为 $F(T)=4T+1/T$。比较范围包括时变输入。 |
+| 如何由驻值得到全局最优？ | [`derivative` 和 `convex`](../integration/Downstream/IntegralDemo/FreeExtremal.lean#L50) 由 `hasDerivAt_value` 得到 $F'(T)=4-1/T^2$ 并证明它单调不减。[`optimal`](../integration/Downstream/IntegralDemo/FreeExtremal.lean#L73) 核对 $T=1/2$ 是内点、匀速过程取到该终时下界、导数为零，再调用 `TimeProfile.optimal_iff_stationary` 得到全局最优，最小代价为 4。 |
+| 任意最优过程都满足什么？ | [`required`、`duration` 与 `path`](../integration/Downstream/IntegralDemo/FreeExtremal.lean#L83) 直接使用 `QuadraticTrip.necessary` 和 `timeLocal_path`。从最优值等式得到 $T=1/2$，随后得到整个闭时域内的 $x(t)=2t$ 和 $u(t)=2$。区间外取值不影响这项结论。 |
+| 如何恢复协态？ | [`extremal`](../integration/Downstream/IntegralDemo/FreeExtremal.lean#L103) 从已证最优性和严格输入裕量调用 `timeLocal_extremal`，得到常协态及终端乘子 $\lambda=\nu=-4$，并满足式 (8.12)–(8.14)。 |
+| 可行过程也一定满足必要条件吗？ | [一秒匀速过程](../integration/Downstream/IntegralDemo/FreeExtremal.lean#L110)可行，代价为 5。输入驻值要求终端协态为 $-2$，横截条件却要求它为 $-5$。故没有任何协态和终端乘子能同时满足全部方程。再用 `required` 排除其全局最优性。 |
+
+这里的充分性来自逐终时最小值、内点和凸性。更换运行代价时应重新检查这些条件，特别是最优值关于终时的凸性。
 
 <a id="free-reference"></a>
 

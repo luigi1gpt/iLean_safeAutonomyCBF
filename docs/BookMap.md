@@ -347,9 +347,9 @@
 
 ### 12 · 分层最优控制与安全恢复 · 第 8 章
 
-架构阶段 6 · PDF 第 125–136 页 · [第 8 章逐式核查](Chapter8Coverage.md) · 第一项进行中，已验收 0 / 3
+架构阶段 6 · PDF 第 125–136 页 · [第 8 章逐式核查](Chapter8Coverage.md) · 已验收 1 / 3
 
-- [ ] 承接第 1 章式 (1.1)–(1.5)。第 8.1 节已建立自由终止时间的参考规划模型。接下来推导第 8.2.1 节的最优性必要条件，明确它与可行性、全局最优性的关系。
+- [x] 承接第 1 章式 (1.1)–(1.5) 与第 8.1 节。建立[极值方程](../ILeanSafeAutonomyCBF/OptimalControl/Hamiltonian.lean)及[双侧变分](../ILeanSafeAutonomyCBF/OptimalControl/TimeVariation.lean)，在[单积分器模型](../ILeanSafeAutonomyCBF/OptimalControl/TripStationarity.lean)上推导自由终时必要条件，区分可行、终时局部最优及全局最优。
 - [ ] 形式化 OCBF 的软跟踪与硬安全条件，保留时变参考的导数和扰动假设。
 - [ ] 定义 8.1。用正阶和定量增长条件证明越界后的有限时间恢复，单独记录始终安全的前提。
 
@@ -360,6 +360,16 @@
 | [式 (8.1)–(8.4) · OCP-F](Chapter8Coverage.md#planning) | 每个过程自带终止时间。分别核对硬终端等式、终端罚项和可积性。若仅比较通过必要条件的候选，还需证明该条件对所有最优解成立，并保证原问题取得最小值。 | [`FreeOCP`](../ILeanSafeAutonomyCBF/OptimalControl/Reference.lean#L29) · [跨时域比较](../ILeanSafeAutonomyCBF/OptimalControl/FreePlanning.lean#L49) · [必要条件的用途](../ILeanSafeAutonomyCBF/OptimalControl/FreePlanning.lean#L74) |
 | [式 (8.5)–(8.6) · 归一化](Chapter8Coverage.md#normalization) | 若所有可比过程共用正尺度 $m$，且 $0\le\alpha<1$，取 $\beta=\alpha m/(1-\alpha)$ 后最优解集相同。逐个时域取上确界时，对照同一算例中 $\alpha=1/2$ 的反序与 $\alpha=9/10$ 的最优解集保持。 | [共同尺度](../ILeanSafeAutonomyCBF/OptimalControl/Normalization.lean#L95) · [一般判据](../ILeanSafeAutonomyCBF/OptimalControl/Normalization.lean#L149) · [反例 169](Assumptions.md#free-normalization-169) · [正例](../Tests/FreePlanning.lean#L80) |
 | [式 (8.7)–(8.8) · 参考执行](Chapter8Coverage.md#execution) | 每个候选都用自身实际状态计算反馈参考。固定参考时域和扰动，比较输入误差平方的积分。把受扰执行用于安全证明时，另验扰动匹配、约束映射、初值及沿解条件。 | [`Tracking`](../ILeanSafeAutonomyCBF/OptimalControl/ReferenceTracking.lean#L29) · [沿解安全](../ILeanSafeAutonomyCBF/OptimalControl/ReferenceTracking.lean#L102) · [调用测试](../Tests/ReferenceTracking.lean) · [独立下游](../integration/Downstream/IntegralDemo/FreeReference.lean) |
+
+**第 8.2.1 节 · 式 (8.9)–(8.14)**　以 [PR #84](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/pull/84) 合并提交 `9f9dc97` 为开发基线。[第 8.1 节的主分支验证](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/52882875528)已通过。第一项按已证明的模型范围验收。一般状态约束的接合条件与完整庞特里亚金极小值原理仍属扩展问题。
+
+| 原书范围 | 本次核查 | Lean 证据 |
+| --- | --- | --- |
+| [式 (8.9)–(8.11)](Chapter8Coverage.md#hamiltonian) | 线性模型和五组路径乘子。区分互补点的函数值相同与偏导相同。活跃上界可对应零乘子。 | [乘子与偏导](../ILeanSafeAutonomyCBF/OptimalControl/HamiltonianRows.lean) · [退化与严格正乘子](../Tests/Hamiltonian.lean#L121) |
+| [式 (8.12)–(8.14)](Chapter8Coverage.md#stationarity) | 对任意连续非负 $r(t)$，从单位位移、平方输入代价的终时局部最优性推导内点横截、协态和驻值条件。饱和时单独证明单侧变分与增广条件。 | [内点必要性](../ILeanSafeAutonomyCBF/OptimalControl/TripStationarity.lean#L107) · [饱和边界](../ILeanSafeAutonomyCBF/OptimalControl/TripBoundary.lean#L77) |
+| [全局最优与简化规划](Chapter8Coverage.md#transfer) | [反例 170](Assumptions.md#stationarity-170)在路径约束全部严格时满足极值方程且终时局部最优，全局仍可改善。另证凸最优值判据和简化模型迁移条件。 | [反例 170](../Tests/Counterexamples/FreeStationarity.lean#L207) · [充分条件](../ILeanSafeAutonomyCBF/OptimalControl/PlanningTransfer.lean#L124) · [独立下游](LibraryUsage.md#free-extremal) |
+
+[本地验收](Chapter8Coverage.md#verification821) · 当前止于最优轨迹规划，尚未进入第 8.2.2 节。
 
 <a id="step-13"></a>
 

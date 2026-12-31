@@ -4,7 +4,9 @@
 
 每条主库公开具名定理或引理都有独立编号。按下表选择要证明的结论，也可用 Ctrl+F 搜索中文、英文、编号或 Lean 名称。条目中的完整声明名链接到源码对应行，复制名称即可在 Lean 中查询。
 
-**[第 8.1 节 · 开发版](Chapter8Coverage.md)**　新增 31 条，全库共 1623 条。按问题查阅[自由终时规划 FOC-001–007](#foc-001)、[归一化 FOC-008–022](#foc-008)和[受扰执行 FOC-023–031](#foc-023)。[变化尺度的等价判据](#foc-022)与[反例 169](Assumptions.md#free-normalization-169)配套使用。`v0.7.0` 尚不含本组接口。
+**[第 8.2.1 节 · 开发版](Chapter8Coverage.md#hamiltonian)**　新增 39 条，全库共 1662 条。按问题查阅[哈密顿函数与互补 FOC-032–043](#foc-032)、[迁移与充分性 FOC-044–050](#foc-044)、[变分与必要性 FOC-051–067](#foc-051)、[输入饱和 FOC-068–070](#foc-068)。[反例 170](Assumptions.md#stationarity-170)区分极值条件、终时局部最优和全局最优。
+
+**[第 8.1 节 · 开发版](Chapter8Coverage.md)**　本节 31 条。按问题查阅[自由终时规划 FOC-001–007](#foc-001)、[归一化 FOC-008–022](#foc-008)和[受扰执行 FOC-023–031](#foc-023)。[变化尺度的等价判据](#foc-022)与[反例 169](Assumptions.md#free-normalization-169)配套使用。`v0.7.0` 尚不含本组接口。
 
 **[低速阻力与鲁棒力界](Chapter7Coverage.md#speed-floor) · [v0.7.0 正式版](Release.md#v0-7-0)**　新增 [EVT-385 至 EVT-414](#speed-floor)，主库累计 1592 条。见[反例 167](Assumptions.md#speed-167)、[反例 168](Assumptions.md#rest-168)、[力界等价式](#evt-402)与[起步判据](#evt-414)。
 
@@ -23181,6 +23183,562 @@ import ILeanSafeAutonomyCBF
 | 数学结论 | 直接回放参考过程满足执行约束，跟踪代价为零，且达到式 (8.8) 的全局最小值。 |
 | Lean 声明 | [`SafeAutonomyCBF.FreeOCP.Tracking.optimal_replay`](../ILeanSafeAutonomyCBF/OptimalControl/ReferenceTracking.lean#L169) |
 | 适用限制 | 无需假设参考过程在原问题中达到最优。简化模型所得计划仍须单独核对标称动力学和各执行行。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+## 第 8.2.1 节 · 线性模型、哈密顿函数与路径乘子
+
+<a id="foc-032"></a>
+
+### FOC-032 · 线性动力学下的规划轨迹判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Trajectory criterion for linear planning dynamics |
+| 来源 | [第 8.2.1 节 · 线性模型、哈密顿函数与路径乘子（项目补充定理）](Chapter8Coverage.md#hamiltonian) |
+| 数学假设 | 规划模型的漂移等于连续线性映射 $A$，输入映射恒为 $B$。 |
+| 数学结论 | 闭区间上的标称解条件等价于逐时满足 $\dot x=Ax+Bu$，端点按区间导数解释。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.LinearModel.solution_iff`](../ILeanSafeAutonomyCBF/OptimalControl/Hamiltonian.lean#L62) |
+| 适用限制 | 只判定给定轨迹的动力学，未证明线性化误差可忽略。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-033"></a>
+
+### FOC-033 · 简化哈密顿函数的状态偏导
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | State derivative of the reduced Hamiltonian |
+| 来源 | [第 8.2.1 节 · 线性模型、哈密顿函数与路径乘子（项目补充定理）](Chapter8Coverage.md#hamiltonian) |
+| 数学假设 | 固定 $t,u,\lambda$，运行代价关于状态有 Fréchet 导数 $q$。 |
+| 数学结论 | 式 (8.11) 对状态的偏导为 $q+\lambda\circ A$。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.hamiltonian_state`](../ILeanSafeAutonomyCBF/OptimalControl/Hamiltonian.lean#L69) |
+| 适用限制 | 协态是连续线性泛函，用复合表示矩阵转置作用。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-034"></a>
+
+### FOC-034 · 简化哈密顿函数的输入偏导
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Input derivative of the reduced Hamiltonian |
+| 来源 | [第 8.2.1 节 · 线性模型、哈密顿函数与路径乘子（项目补充定理）](Chapter8Coverage.md#hamiltonian) |
+| 数学假设 | 固定 $t,x,\lambda$，运行代价关于输入有 Fréchet 导数 $r$。 |
+| 数学结论 | 式 (8.11) 对输入的偏导为 $r+\lambda\circ B$。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.hamiltonian_input`](../ILeanSafeAutonomyCBF/OptimalControl/Hamiltonian.lean#L76) |
+| 适用限制 | 导数存在未必为零，活跃边界要另查受限变分。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-035"></a>
+
+### FOC-035 · 经典极值方程的展开等价性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Expansion of the classical extremal equations |
+| 来源 | [第 8.2.1 节 · 线性模型、哈密顿函数与路径乘子（项目补充定理）](Chapter8Coverage.md#hamiltonian) |
+| 数学假设 | 已给出运行代价沿过程的状态偏导 $C_x$、输入偏导 $C_u$ 及其真实导数证明。 |
+| 数学结论 | 简化哈密顿函数的四项极值条件等价于 $\dot\lambda=-(C_x+\lambda\circ A)$、$C_u+\lambda\circ B=0$、$H(T)=0$ 及 $\lambda(T)=\nu$。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.extremal_iff`](../ILeanSafeAutonomyCBF/OptimalControl/Hamiltonian.lean#L84) |
+| 适用限制 | 固定硬目标，无终端代价。该等价仅展开方程，不保证轨迹可行或最优。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-036"></a>
+
+### FOC-036 · 标量积分器的常协态证书
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Constant costate certificate for the scalar integrator |
+| 来源 | [第 8.2.1 节 · 线性模型、哈密顿函数与路径乘子（项目补充定理）](Chapter8Coverage.md#hamiltonian) |
+| 数学假设 | 采用 $A=0,B=1$。沿程 $C_x=0$、$C_u=-c$ 且终点满足 $C(T)+c u(T)+\beta=0$。 |
+| 数学结论 | 取协态和终端乘子均为常数 $c$ 所表示的线性泛函，满足式 (8.12)–(8.14) 及协态终端条件。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.integrator_extremal`](../ILeanSafeAutonomyCBF/OptimalControl/Hamiltonian.lean#L104) |
+| 适用限制 | 核验简化方程，仍要单独验证动力学、边界和路径约束。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-037"></a>
+
+### FOC-037 · 严格不等式对应零乘子
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Zero multiplier for a strict inequality |
+| 来源 | [第 8.2.1 节 · 线性模型、哈密顿函数与路径乘子（项目补充定理）](Chapter8Coverage.md#hamiltonian) |
+| 数学假设 | 一行满足 $g\le0$、$\mu\ge0$、$\mu g=0$ 且 $g<0$。 |
+| 数学结论 | 该行的乘子为零。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.SlackPair.zero_of_strict`](../ILeanSafeAutonomyCBF/OptimalControl/HamiltonianRows.lean#L23) |
+| 适用限制 | 反向推论不成立，活跃行也允许零乘子。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-038"></a>
+
+### FOC-038 · 零乘子与路径约束的等价性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Zero multipliers and pointwise path feasibility |
+| 来源 | [第 8.2.1 节 · 线性模型、哈密顿函数与路径乘子（项目补充定理）](Chapter8Coverage.md#hamiltonian) |
+| 数学假设 | 给定任一状态和控制，五组路径乘子全部取零。 |
+| 数学结论 | 逐行满足原始不等式、对偶非负及互补，当且仅当输入盒、状态盒和所有安全行同时满足。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.zero_complementary_iff`](../ILeanSafeAutonomyCBF/OptimalControl/HamiltonianRows.lean#L51) |
+| 适用限制 | 只检查当前点。未检查独立域 $X$、轨迹、驻值或端点。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-039"></a>
+
+### FOC-039 · 全部路径约束不活跃时乘子消失
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Vanishing multipliers for inactive rows |
+| 来源 | [第 8.2.1 节 · 线性模型、哈密顿函数与路径乘子（项目补充定理）](Chapter8Coverage.md#hamiltonian) |
+| 数学假设 | 五组乘子均满足互补，输入上下界、状态上下界及所有安全行都严格。 |
+| 数学结论 | 所有路径乘子构成的向量等于零向量。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.Complementary.zero_of_inactive`](../ILeanSafeAutonomyCBF/OptimalControl/HamiltonianRows.lean#L68) |
+| 适用限制 | 不限制协态和硬目标等式乘子。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-040"></a>
+
+### FOC-040 · 互补点上两种哈密顿函数取值相同
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Hamiltonian values at a complementary point |
+| 来源 | [第 8.2.1 节 · 线性模型、哈密顿函数与路径乘子（项目补充定理）](Chapter8Coverage.md#hamiltonian) |
+| 数学假设 | 五组不等式均为有限族，给定状态和输入处满足逐行互补。 |
+| 数学结论 | 式 (8.10) 和式 (8.11) 在该点的函数值相等。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.Complementary.value`](../ILeanSafeAutonomyCBF/OptimalControl/HamiltonianRows.lean#L98) |
+| 适用限制 | 活跃行可保留非零导数贡献，点值相等不足以消去偏导中的乘子。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-041"></a>
+
+### FOC-041 · 非活跃点冻结乘子后的函数恒等式
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Hamiltonian reduction at an inactive point |
+| 来源 | [第 8.2.1 节 · 线性模型、哈密顿函数与路径乘子（项目补充定理）](Chapter8Coverage.md#hamiltonian) |
+| 数学假设 | 有限组不等式在当前点均不活跃且对应乘子满足互补。 |
+| 数学结论 | 冻结当前乘子后，增广和简化哈密顿函数在所有试探状态与输入上相等。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.Complementary.reduction`](../ILeanSafeAutonomyCBF/OptimalControl/HamiltonianRows.lean#L106) |
+| 适用限制 | 仅冻结当前点的乘子，不约束其他时刻的乘子选择。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-042"></a>
+
+### FOC-042 · 增广哈密顿函数的输入偏导
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Input derivative of the augmented Hamiltonian |
+| 来源 | [第 8.2.1 节 · 线性模型、哈密顿函数与路径乘子（项目补充定理）](Chapter8Coverage.md#hamiltonian) |
+| 数学假设 | 五组不等式均为有限族，固定协态与乘子，运行代价具有输入偏导 $r$。 |
+| 数学结论 | 式 (8.10) 的输入偏导为 $r+\lambda\circ B+\sum_i(\mu_{a,i}-\mu_{b,i})e_i$，其中 $e_i$ 是输入坐标泛函。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.augmented_input`](../ILeanSafeAutonomyCBF/OptimalControl/HamiltonianRows.lean#L112) |
+| 适用限制 | 这里只计算偏导，不预设边界点满足无约束驻值方程。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-043"></a>
+
+### FOC-043 · 增广哈密顿函数的状态偏导
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | State derivative of the augmented Hamiltonian |
+| 来源 | [第 8.2.1 节 · 线性模型、哈密顿函数与路径乘子（项目补充定理）](Chapter8Coverage.md#hamiltonian) |
+| 数学假设 | 五组不等式均为有限族，固定协态与乘子，运行代价具有状态偏导 $q$，各安全函数为 $C^1$。 |
+| 数学结论 | 状态偏导为 $q+\lambda\circ A+\sum_i(\mu_{c,i}-\mu_{d,i})e_i-\sum_j\mu_{e,j}Db_j$，其中 $e_i$ 是状态坐标泛函。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.augmented_state`](../ILeanSafeAutonomyCBF/OptimalControl/HamiltonianRows.lean#L123) |
+| 适用限制 | 对点值函数求导。未推导含状态约束的测度乘子或弧段接合条件。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+## 第 8.2.1 节 · 简化问题迁移与全局充分条件
+
+<a id="foc-044"></a>
+
+### FOC-044 · 跨模型严格保序下的全局最优性迁移
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Transferring optimality by a strictly order-preserving map |
+| 来源 | [第 8.2.1 节 · 简化问题迁移与全局充分条件（项目补充定理）](Chapter8Coverage.md#transfer) |
+| 数学假设 | 原问题 $P$ 中 $p$ 有效，映射 $\varphi$ 把全部有效过程送入模型 $Q$ 的有效域并保持任意两者间的严格代价次序，且 $\varphi(p)$ 在 $Q$ 中最优。 |
+| 数学结论 | 过程 $p$ 在 $P$ 中全局最优。两边可采用不同动力学和不同时间权重。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.IsOptimal.transfer`](../ILeanSafeAutonomyCBF/OptimalControl/PlanningTransfer.lean#L27) |
+| 适用限制 | 要求比较所有原问题有效过程。只映射一个参考过程或只保留弱不等式，都不足以排除代价并列后丢失最优性。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-045"></a>
+
+### FOC-045 · 同动力学下放松约束的可行性方向
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Preserving feasibility under constraint relaxation |
+| 来源 | [第 8.2.1 节 · 简化问题迁移与全局充分条件（项目补充定理）](Chapter8Coverage.md#transfer) |
+| 数学假设 | $P$ 与 $Q$ 的初时、端点、漂移、增益及运行代价相同。原输入、状态域和状态盒分别包含在放松后的集合内，原安全条件在原状态域蕴含放松后的安全条件。$p$ 在 $P$ 可行。 |
+| 数学结论 | $p$ 在放松模型 $Q$ 中可行。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.Relaxation.feasible`](../ILeanSafeAutonomyCBF/OptimalControl/PlanningTransfer.lean#L50) |
+| 适用限制 | 反向蕴含一般不成立。该结论采用硬终端约束，不需预设最优解存在。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-046"></a>
+
+### FOC-046 · 放松最优解返回原问题的充要条件
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Exact feasibility test for a relaxed optimum |
+| 来源 | [第 8.2.1 节 · 简化问题迁移与全局充分条件（项目补充定理）](Chapter8Coverage.md#transfer) |
+| 数学假设 | $Q$ 只放松 $P$ 的路径约束，两模型满足 Relaxation 的全部条件并采用同一时间权重，$p$ 在 $Q$ 中全局最优。 |
+| 数学结论 | $p$ 在 $P$ 中全局最优，当且仅当它在 $P$ 中满足全部硬约束。原代价可积性由同一初时及运行代价推得。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.Relaxation.optimal_iff_feasible`](../ILeanSafeAutonomyCBF/OptimalControl/PlanningTransfer.lean#L67) |
+| 适用限制 | 约束放松没有改变动力学、起终点及目标。改变模型时需另证有效域和比较关系。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-047"></a>
+
+### FOC-047 · 各固定终时取到最小值时的全局比较
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Global comparison by attained fixed-time minima |
+| 来源 | [第 8.2.1 节 · 简化问题迁移与全局充分条件（项目补充定理）](Chapter8Coverage.md#transfer) |
+| 数学假设 | 有效过程的终时恰构成 $S$，对每个 $T\in S$，固定该终时的最小总代价 $F(T)$ 都可达到。候选 $p$ 有效。 |
+| 数学结论 | $p$ 全局最优当且仅当 $J_\beta(p)=F(T_p)$，且 $F$ 在 $S$ 上于 $T_p$ 取到全局最小值。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.TimeProfile.optimal_iff`](../ILeanSafeAutonomyCBF/OptimalControl/PlanningTransfer.lean#L87) |
+| 适用限制 | 只知道固定终时的下确界时不能直接提供所需的取到性证据。结论不要求 $S$ 凸。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-048"></a>
+
+### FOC-048 · 可达终时内点的最优值导数必要条件
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Vanishing derivative at an interior optimal time |
+| 来源 | [第 8.2.1 节 · 简化问题迁移与全局充分条件（项目补充定理）](Chapter8Coverage.md#transfer) |
+| 数学假设 | 有精确且逐终时可达的最优值函数 $F$，原问题全局最优过程的终时 $T_p$ 属于可达终时集 $S$ 的内部，$F$ 在该点可导，导数为 $d$。 |
+| 数学结论 | $d=0$。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.TimeProfile.deriv_eq_zero`](../ILeanSafeAutonomyCBF/OptimalControl/PlanningTransfer.lean#L101) |
+| 适用限制 | 不需凸性。边界最优点可以有非零导数。将这个导数解释成终端哈密顿量还需独立的等式证明。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-049"></a>
+
+### FOC-049 · 凸下界与方向导数符号保证自由终时最优性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Free-time optimality via a convex minorant |
+| 来源 | [第 8.2.1 节 · 简化问题迁移与全局充分条件（项目补充定理）](Chapter8Coverage.md#transfer) |
+| 数学假设 | 凸函数 $F$ 的定义域 $S$ 覆盖所有有效终时。每个有效 $q$ 都满足 $F(T_q)\le J_\beta(q)$，有效 $p$ 处取等号。$F$ 在 $T_p$ 可导，导数 $d$ 对每个有效 $q$ 满足 $d(T_q-T_p)\ge0$。 |
+| 数学结论 | $p$ 在全部有效过程上达到全局最优。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.optimal_of_convex_minorant`](../ILeanSafeAutonomyCBF/OptimalControl/PlanningTransfer.lean#L108) |
+| 适用限制 | 允许终时在边界，其他终时无需达到此凸下界。仅运行代价关于输入凸不足以替代这个条件。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-050"></a>
+
+### FOC-050 · 凸最优值函数下的内点驻值判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Stationarity criterion for a convex time profile |
+| 来源 | [第 8.2.1 节 · 简化问题迁移与全局充分条件（项目补充定理）](Chapter8Coverage.md#transfer) |
+| 数学假设 | $F$ 为精确且逐终时可达的最小总代价函数，在可达终时集 $S$ 上凸。有效过程 $p$ 的终时 $T_p$ 为 $S$ 的内点，且 $F'(T_p)=d$。 |
+| 数学结论 | $p$ 全局最优当且仅当 $J_\beta(p)=F(T_p)$ 且 $d=0$。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.TimeProfile.optimal_iff_stationary`](../ILeanSafeAutonomyCBF/OptimalControl/PlanningTransfer.lean#L124) |
+| 适用限制 | 导数为零只完成终时比较，仍须证明在同一终时选到了最优过程。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+## 第 8.2.1 节 · 终时局部最优与一阶变分
+
+<a id="foc-051"></a>
+
+### FOC-051 · 全局最优推出终时局部最优
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Global optimality implies optimality near the terminal time |
+| 来源 | [第 8.2.1 节 · 终时局部最优与一阶变分（项目补充定理）](Chapter8Coverage.md#variation) |
+| 数学假设 | $p$ 已在实际有效域上达到全局最优。 |
+| 数学结论 | 存在正半径，使终时落在邻域内的所有有效过程均不能改善 $p$。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.IsOptimal.timeLocal`](../ILeanSafeAutonomyCBF/OptimalControl/TimeVariation.lean#L28) |
+| 适用限制 | 邻域只限制终止时间，对状态或输入没有额外的距离限制。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-052"></a>
+
+### FOC-052 · 终时局部最优的同终时比较
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Comparison on a common horizon from time-local optimality |
+| 来源 | [第 8.2.1 节 · 终时局部最优与一阶变分（项目补充定理）](Chapter8Coverage.md#variation) |
+| 数学假设 | $p$ 在终时邻域内最优，$q$ 有效且与其同终时。 |
+| 数学结论 | $J_\beta(p)\le J_\beta(q)$。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.TimeLocal.sameTime`](../ILeanSafeAutonomyCBF/OptimalControl/TimeVariation.lean#L31) |
+| 适用限制 | 需知同一模型、同一权重和相同终时。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-053"></a>
+
+### FOC-053 · 沿双侧可行族的一阶必要条件
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Vanishing first variation along a two-sided feasible family |
+| 来源 | [第 8.2.1 节 · 终时局部最优与一阶变分（项目补充定理）](Chapter8Coverage.md#variation) |
+| 数学假设 | $p$ 终时局部最优。实参数族在中心邻域内有效、终时在中心连续，中心的终时和代价与 $p$ 相同，总代价沿该族有导数 $d$。 |
+| 数学结论 | $d=0$。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.TimeLocal.variation_zero`](../ILeanSafeAutonomyCBF/OptimalControl/TimeVariation.lean#L38) |
+| 适用限制 | 导数须独立计算。单侧可行时不能套用双侧驻值结论。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+## 第 8.2.1 节 · 单位位移问题的固定终时化简与必要性
+
+<a id="foc-054"></a>
+
+### FOC-054 · 匀速单位位移的有效性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Validity of the constant-speed unit trip |
+| 来源 | [第 8.2.1 节 · 单位位移问题的固定终时化简与必要性（项目补充定理）](Chapter8Coverage.md#stationarity) |
+| 数学假设 | 单积分器，$C=u^2+r(t)$，$r$ 非负连续，$T>0$ 且 $1/T\le c$，输入上界为 $c$。 |
+| 数学结论 | 匀速轨迹 $x=t/T$ 满足硬约束且运行代价可积。 |
+| Lean 声明 | [`SafeAutonomyCBF.QuadraticTrip.valid_trip`](../ILeanSafeAutonomyCBF/OptimalControl/QuadraticTrip.lean#L57) |
+| 适用限制 | 模型固定初态为 0、目标为 1，状态盒为 $[-2,2]$，安全输出为 $x+1$。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-055"></a>
+
+### FOC-055 · 匀速过程的精确总代价
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Exact cost of the constant-speed trip |
+| 来源 | [第 8.2.1 节 · 单位位移问题的固定终时化简与必要性（项目补充定理）](Chapter8Coverage.md#stationarity) |
+| 数学假设 | $r$ 非负连续，终时 $T>0$。 |
+| 数学结论 | 匀速过程代价为 $F(T)=\beta T+1/T+\int_0^T r(t)\,dt$。 |
+| Lean 声明 | [`SafeAutonomyCBF.QuadraticTrip.cost_trip`](../ILeanSafeAutonomyCBF/OptimalControl/QuadraticTrip.lean#L74) |
+| 适用限制 | 恒等式不要求匀速控制满足输入盒。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-056"></a>
+
+### FOC-056 · 任意可行过程的平均速度上界
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Mean-speed bound for every feasible trip |
+| 来源 | [第 8.2.1 节 · 单位位移问题的固定终时化简与必要性（项目补充定理）](Chapter8Coverage.md#stationarity) |
+| 数学假设 | 该单积分器模型中 $p$ 满足全部硬约束。 |
+| 数学结论 | 由中值定理得 $1/T_p\le c$。 |
+| Lean 声明 | [`SafeAutonomyCBF.QuadraticTrip.mean_le_cap`](../ILeanSafeAutonomyCBF/OptimalControl/QuadraticTrip.lean#L86) |
+| 适用限制 | 只要求区间经典解，不要求输入恒定或代价可积。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-057"></a>
+
+### FOC-057 · 任意有效过程的固定终时代价下界
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Lower bound at the realized horizon |
+| 来源 | [第 8.2.1 节 · 单位位移问题的固定终时化简与必要性（项目补充定理）](Chapter8Coverage.md#stationarity) |
+| 数学假设 | $r$ 非负连续，$p$ 为任意有效单位位移过程。 |
+| 数学结论 | $F(T_p)\le J_\beta(p)$，对时变输入同样成立。 |
+| Lean 声明 | [`SafeAutonomyCBF.QuadraticTrip.value_le`](../ILeanSafeAutonomyCBF/OptimalControl/QuadraticTrip.lean#L127) |
+| 适用限制 | 使用平方运行项和固定端点。该式本身不比较不同终时。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-058"></a>
+
+### FOC-058 · 终时局部最优强制全段匀速
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | A locally optimal horizon forces constant speed throughout |
+| 来源 | [第 8.2.1 节 · 单位位移问题的固定终时化简与必要性（项目补充定理）](Chapter8Coverage.md#stationarity) |
+| 数学假设 | $r$ 非负连续，$p$ 在终时邻域内对所有有效过程最优，$0\le t\le T_p$。 |
+| 数学结论 | $x(t)=t/T_p$ 且 $u(t)=1/T_p$。 |
+| Lean 声明 | [`SafeAutonomyCBF.QuadraticTrip.timeLocal_path`](../ILeanSafeAutonomyCBF/OptimalControl/QuadraticTrip.lean#L174) |
+| 适用限制 | 含两个端点，未另设输入连续性。区间外的函数取值不受约束。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-059"></a>
+
+### FOC-059 · 单位位移问题的线性模型
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Linear model of the unit trip |
+| 来源 | [第 8.2.1 节 · 单位位移问题的固定终时化简与必要性（项目补充定理）](Chapter8Coverage.md#stationarity) |
+| 数学假设 | 非负附加代价 $r$，任意输入上界 $c$。 |
+| 数学结论 | 标称漂移与输入映射分别对应 $A=0$、$B=I$。 |
+| Lean 声明 | [`SafeAutonomyCBF.QuadraticTrip.linear`](../ILeanSafeAutonomyCBF/OptimalControl/TripStationarity.lean#L28) |
+| 适用限制 | 模型本身线性，未进行近似替换。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-060"></a>
+
+### FOC-060 · 匀速过程的严格路径约束
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Strict path inequalities on an interior trip |
+| 来源 | [第 8.2.1 节 · 单位位移问题的固定终时化简与必要性（项目补充定理）](Chapter8Coverage.md#stationarity) |
+| 数学假设 | $T>0$ 且 $1/T<c$，附加代价非负。 |
+| 数学结论 | 匀速轨迹在整个闭段满足严格的输入、状态与安全不等式。 |
+| Lean 声明 | [`SafeAutonomyCBF.QuadraticTrip.inactive_trip`](../ILeanSafeAutonomyCBF/OptimalControl/TripStationarity.lean#L32) |
+| 适用限制 | 严格性不涉及硬终端等式。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-061"></a>
+
+### FOC-061 · 单位位移的精确可达终时及最优值
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Attainable horizons and exact value profile |
+| 来源 | [第 8.2.1 节 · 单位位移问题的固定终时化简与必要性（项目补充定理）](Chapter8Coverage.md#stationarity) |
+| 数学假设 | $r$ 非负连续，权重 $\beta$ 及上界 $c$ 给定。 |
+| 数学结论 | 有效终时恰为 $T>0$ 且 $1/T\le c$，每个这样的终时上最小总代价为 $F(T)$。 |
+| Lean 声明 | [`SafeAutonomyCBF.QuadraticTrip.profile`](../ILeanSafeAutonomyCBF/OptimalControl/TripStationarity.lean#L45) |
+| 适用限制 | 当 $c\le0$ 时终时集合为空。得到剖面不保证其在所有终时上取到最小值。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-062"></a>
+
+### FOC-062 · 固定终时最优值的导数
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Derivative of the time profile for the unit trip |
+| 来源 | [第 8.2.1 节 · 单位位移问题的固定终时化简与必要性（项目补充定理）](Chapter8Coverage.md#stationarity) |
+| 数学假设 | $r$ 连续，$T>0$。 |
+| 数学结论 | $F'(T)=\beta+r(T)-(1/T)^2$。 |
+| Lean 声明 | [`SafeAutonomyCBF.QuadraticTrip.hasDerivAt_value`](../ILeanSafeAutonomyCBF/OptimalControl/TripStationarity.lean#L50) |
+| 适用限制 | 这是匀速公式的导数。用作最优值时另核查可达域。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-063"></a>
+
+### FOC-063 · 内点自由终时的平衡等式
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Free-time balance at an interior trip |
+| 来源 | [第 8.2.1 节 · 单位位移问题的固定终时化简与必要性（项目补充定理）](Chapter8Coverage.md#stationarity) |
+| 数学假设 | $r$ 非负连续，过程终时局部最优且 $1/T_p<c$。 |
+| 数学结论 | 由匀速过程的双侧变分得 $\beta+r(T_p)=(1/T_p)^2$。 |
+| Lean 声明 | [`SafeAutonomyCBF.QuadraticTrip.time_balance`](../ILeanSafeAutonomyCBF/OptimalControl/TripStationarity.lean#L67) |
+| 适用限制 | 在最短可达时刻只保证单侧导数符号。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-064"></a>
+
+### FOC-064 · 匀速候选的简化极值方程
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Reduced extremal equations on a balanced trip |
+| 来源 | [第 8.2.1 节 · 单位位移问题的固定终时化简与必要性（项目补充定理）](Chapter8Coverage.md#stationarity) |
+| 数学假设 | 在非负附加代价模型中满足 $\beta+r(T)=(1/T)^2$。 |
+| 数学结论 | 匀速候选满足简化极值方程，协态与终端乘子均为 $-2/T$。 |
+| Lean 声明 | [`SafeAutonomyCBF.QuadraticTrip.extremal_trip`](../ILeanSafeAutonomyCBF/OptimalControl/TripStationarity.lean#L100) |
+| 适用限制 | 纯等式判据不检查时长或输入上界，无从单独保证可行性。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-065"></a>
+
+### FOC-065 · 内点终时局部最优推出极值方程
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Interior time-local optimality implies the extremal equations |
+| 来源 | [第 8.2.1 节 · 单位位移问题的固定终时化简与必要性（项目补充定理）](Chapter8Coverage.md#stationarity) |
+| 数学假设 | 单位位移问题中 $p$ 终时局部最优，$r$ 非负连续，$1/T_p<c$。 |
+| 数学结论 | 原过程满足协态方程、控制驻值、终端横截及协态边界条件，取常协态 $-2/T_p$。 |
+| Lean 声明 | [`SafeAutonomyCBF.QuadraticTrip.timeLocal_extremal`](../ILeanSafeAutonomyCBF/OptimalControl/TripStationarity.lean#L107) |
+| 适用限制 | 针对单积分器和平方输入代价，未证明一般非线性系统的极小值原理。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-066"></a>
+
+### FOC-066 · 全局最优过程的饱和或极值条件
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | A necessary alternative between saturation and extremality |
+| 来源 | [第 8.2.1 节 · 单位位移问题的固定终时化简与必要性（项目补充定理）](Chapter8Coverage.md#stationarity) |
+| 数学假设 | 单位位移问题中 $r$ 非负连续，给定 $c,\beta$。 |
+| 数学结论 | 每个全局最优过程均满足 $1/T_p=c$ 或上述简化极值方程。 |
+| Lean 声明 | [`SafeAutonomyCBF.QuadraticTrip.necessary`](../ILeanSafeAutonomyCBF/OptimalControl/TripStationarity.lean#L115) |
+| 适用限制 | 可用于筛选。使用 `Necessary.optimal_iff` 仍须提供取到性与候选间比较。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-067"></a>
+
+### FOC-067 · 单位时间匀速全局最优
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Global optimality of the unit-speed trip |
+| 来源 | [第 8.2.1 节 · 单位位移问题的固定终时化简与必要性（项目补充定理）](Chapter8Coverage.md#stationarity) |
+| 数学假设 | $r=0$，$\beta=1$，$c\ge1$。 |
+| 数学结论 | $T=1,\ u=1$ 的轨迹达到全局最小值。 |
+| Lean 声明 | [`SafeAutonomyCBF.QuadraticTrip.unit_optimal`](../ILeanSafeAutonomyCBF/OptimalControl/TripStationarity.lean#L124) |
+| 适用限制 | 包括恰好饱和的 $c=1$ 和严格内点的 $c>1$。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+## 第 8.2.1 节 · 单侧变分与输入饱和
+
+<a id="foc-068"></a>
+
+### FOC-068 · 单侧终时变分的非负导数
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Nonnegative derivative from right-hand variations |
+| 来源 | [第 8.2.1 节 · 单侧变分与输入饱和（项目补充定理）](Chapter8Coverage.md#saturation) |
+| 数学假设 | $r$ 非负连续，单位位移过程在终时邻域内最优。 |
+| 数学结论 | 延长终时仍可行，故 $\beta+r(T_p)-(1/T_p)^2\ge0$。 |
+| Lean 声明 | [`SafeAutonomyCBF.QuadraticTrip.right_balance`](../ILeanSafeAutonomyCBF/OptimalControl/TripBoundary.lean#L27) |
+| 适用限制 | 此结论包含饱和情形，导数可以严格为正。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-069"></a>
+
+### FOC-069 · 由终时变分构造上界互补乘子
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Upper input complementarity from time variations |
+| 来源 | [第 8.2.1 节 · 单侧变分与输入饱和（项目补充定理）](Chapter8Coverage.md#saturation) |
+| 数学假设 | $r$ 非负连续，单位位移过程终时局部最优。 |
+| 数学结论 | 令 $\mu=T_p F'(T_p)$，则 $\mu\ge0$、$1/T_p-c\le0$ 且二者乘积为零。 |
+| Lean 声明 | [`SafeAutonomyCBF.QuadraticTrip.upper_slack`](../ILeanSafeAutonomyCBF/OptimalControl/TripBoundary.lean#L51) |
+| 适用限制 | 等号约束激活不强制乘子严格为正。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-070"></a>
+
+### FOC-070 · 含饱和弧的增广哈密顿必要条件
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Augmented Hamiltonian conditions including saturation |
+| 来源 | [第 8.2.1 节 · 单侧变分与输入饱和（项目补充定理）](Chapter8Coverage.md#saturation) |
+| 数学假设 | $r$ 非负连续，单位位移过程终时局部最优。 |
+| 数学结论 | 取 $\mu=T_p F'(T_p)$，常协态为 $-2/T_p-\mu$。增广哈密顿函数在终点为零，全段满足互补、常协态导数为零、状态与控制偏导为零。 |
+| Lean 声明 | [`SafeAutonomyCBF.QuadraticTrip.timeLocal_augmented`](../ILeanSafeAutonomyCBF/OptimalControl/TripBoundary.lean#L77) |
+| 适用限制 | 仅输入上界可能活跃。没有推导一般纯状态约束的进入、退出或协态跳跃条件。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
 <a id="maintenance"></a>
