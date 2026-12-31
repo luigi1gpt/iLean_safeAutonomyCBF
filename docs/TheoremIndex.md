@@ -4,7 +4,9 @@
 
 每条主库公开具名定理或引理都有独立编号。按下表选择要证明的结论，也可用 Ctrl+F 搜索中文、英文、编号或 Lean 名称。条目中的完整声明名链接到源码对应行，复制名称即可在 Lean 中查询。
 
-**[第 8.2.1 节 · 开发版](Chapter8Coverage.md#hamiltonian)**　新增 39 条，全库共 1662 条。按问题查阅[哈密顿函数与互补 FOC-032–043](#foc-032)、[迁移与充分性 FOC-044–050](#foc-044)、[变分与必要性 FOC-051–067](#foc-051)、[输入饱和 FOC-068–070](#foc-068)。[反例 170](Assumptions.md#stationarity-170)区分极值条件、终时局部最优和全局最优。
+**[第 8.2.2 节引言与第 8.2.2.1 节 · 开发版](Chapter8Coverage.md#physical822)**　新增 36 条，全库共 1698 条。查阅[式 (8.15) 物理跟踪](#foc-071)、[参考一致性](#foc-076)、[实际导数](#foc-089)、[误差界与收敛](#foc-097)及[沿解估计](#foc-102)。[反例 171](Assumptions.md#frozen-target-171)检验冻结时变参考的影响。
+
+**[第 8.2.1 节 · 开发版](Chapter8Coverage.md#hamiltonian)**　本节 39 条。按问题查阅[哈密顿函数与互补 FOC-032–043](#foc-032)、[迁移与充分性 FOC-044–050](#foc-044)、[变分与必要性 FOC-051–067](#foc-051)、[输入饱和 FOC-068–070](#foc-068)。[反例 170](Assumptions.md#stationarity-170)区分极值条件、终时局部最优和全局最优。
 
 **[第 8.1 节 · 开发版](Chapter8Coverage.md)**　本节 31 条。按问题查阅[自由终时规划 FOC-001–007](#foc-001)、[归一化 FOC-008–022](#foc-008)和[受扰执行 FOC-023–031](#foc-023)。[变化尺度的等价判据](#foc-022)与[反例 169](Assumptions.md#free-normalization-169)配套使用。`v0.7.0` 尚不含本组接口。
 
@@ -23739,6 +23741,520 @@ import ILeanSafeAutonomyCBF
 | 数学结论 | 取 $\mu=T_p F'(T_p)$，常协态为 $-2/T_p-\mu$。增广哈密顿函数在终点为零，全段满足互补、常协态导数为零、状态与控制偏导为零。 |
 | Lean 声明 | [`SafeAutonomyCBF.QuadraticTrip.timeLocal_augmented`](../ILeanSafeAutonomyCBF/OptimalControl/TripBoundary.lean#L77) |
 | 适用限制 | 仅输入上界可能活跃。没有推导一般纯状态约束的进入、退出或协态跳跃条件。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+## 第 8.2.2 节 · 固定时域物理跟踪
+
+<a id="foc-071"></a>
+
+### FOC-071 · 从约束行提取受扰执行
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Execution from supplied tracking rows |
+| 来源 | [第 8.2.2 节 · 固定时域物理跟踪（项目补充定理）](Chapter8Coverage.md#physical822) |
+| 数学假设 | 给定式 (8.8) 的行可行过程，扰动使用候选过程共有的信号。 |
+| 数学结论 | 保留固定终时、相同初值和受扰动力学，取得 `Execution`。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.Tracking.Feasible.execution`](../ILeanSafeAutonomyCBF/OptimalControl/PhysicalTracking.lean#L45) |
+| 适用限制 | 不能据此断言任意给定的约束行蕴含物理安全。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-072"></a>
+
+### FOC-072 · 行可行过程的物理可行判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Physical feasibility for a row-feasible path |
+| 来源 | [第 8.2.2 节 · 固定时域物理跟踪（项目补充定理）](Chapter8Coverage.md#physical822) |
+| 数学假设 | 执行已满足 `Tracking.Feasible`，包括状态域、状态盒、输入盒与给定行。 |
+| 数学结论 | 它满足式 (8.15) 的物理约束，当且仅当各原始安全函数在执行区间非负。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.Tracking.Feasible.physical_iff`](../ILeanSafeAutonomyCBF/OptimalControl/PhysicalTracking.lean#L48) |
+| 适用限制 | 这里直接检查原始安全函数，没有从行名称推导安全。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-073"></a>
+
+### FOC-073 · 物理最优解在约束行下的保持
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Restriction of a physical optimum |
+| 来源 | [第 8.2.2 节 · 固定时域物理跟踪（项目补充定理）](Chapter8Coverage.md#physical822) |
+| 数学假设 | 所有行可行过程都物理可行，且给定物理最优解满足各行。 |
+| 数学结论 | 该过程在给定行的竞争域上也最优。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.Tracking.PhysicalOptimum.restrict`](../ILeanSafeAutonomyCBF/OptimalControl/PhysicalTracking.lean#L53) |
+| 适用限制 | 要求积分目标和参考映射相同。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-074"></a>
+
+### FOC-074 · 有共同见证时的物理最优性迁移
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Transfer via an accepted physical minimizer |
+| 来源 | [第 8.2.2 节 · 固定时域物理跟踪（项目补充定理）](Chapter8Coverage.md#physical822) |
+| 数学假设 | 候选在行约束下最优，另有一个物理最优解也通过各行。 |
+| 数学结论 | 候选物理最优当且仅当它自身物理可行。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.Tracking.IsOptimal.physical_iff`](../ILeanSafeAutonomyCBF/OptimalControl/PhysicalTracking.lean#L58) |
+| 适用限制 | 仅知道物理最优解存在不足以保证该解被行域接受。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-075"></a>
+
+### FOC-075 · 有零代价见证的最优跟踪判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Exact tracking given a zero-cost witness |
+| 来源 | [第 8.2.2 节 · 固定时域物理跟踪（项目补充定理）](Chapter8Coverage.md#physical822) |
+| 数学假设 | 候选与见证物理可行、代价可积，见证代价为零，候选的输入误差在闭区间连续。 |
+| 数学结论 | 候选物理最优当且仅当逐时控制等于在该过程实际状态上求值的参考输入。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.Tracking.Physical.optimal_iff_exact`](../ILeanSafeAutonomyCBF/OptimalControl/PhysicalTracking.lean#L65) |
+| 适用限制 | 没有推出状态等于规划轨迹或终点等于规划目标。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+## 第 8.2.2 节及第 8.2.2.1 节 · 参考构造与一致性
+
+<a id="foc-076"></a>
+
+### FOC-076 · 指数控制参考在一致点的取值
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Exponential input reference at agreement |
+| 来源 | [第 8.2.2 节及第 8.2.2.1 节 · 参考构造与一致性（项目补充定理）](Chapter8Coverage.md#feedback822) |
+| 数学假设 | 有限指标族，计划状态与实际状态相同。 |
+| 数学结论 | 式 (8.17) 的指数因子为一，保留原输入。 |
+| Lean 声明 | [`SafeAutonomyCBF.FeedbackReference.expControl_self`](../ILeanSafeAutonomyCBF/OptimalControl/FeedbackReference.lean#L49) |
+| 适用限制 | 原书要求宽度为正，此代数化简无需利用正性。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-077"></a>
+
+### FOC-077 · 加性控制参考在一致点的取值
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Additive input reference at agreement |
+| 来源 | [第 8.2.2 节及第 8.2.2.1 节 · 参考构造与一致性（项目补充定理）](Chapter8Coverage.md#feedback822) |
+| 数学假设 | 计划与测量一致，增益列与控制同型。 |
+| 数学结论 | 式 (8.19) 的修正项为零。 |
+| Lean 声明 | [`SafeAutonomyCBF.FeedbackReference.affineControl_self`](../ILeanSafeAutonomyCBF/OptimalControl/FeedbackReference.lean#L52) |
+| 适用限制 | 一致点恒等不保证闭环稳定。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-078"></a>
+
+### FOC-078 · 指数控制严格减小的充要条件
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Exact sign criterion for exponential feedback |
+| 来源 | [第 8.2.2 节及第 8.2.2.1 节 · 参考构造与一致性（项目补充定理）](Chapter8Coverage.md#feedback822) |
+| 数学假设 | 控制为实数，记指数为 $L$、原控制为 $u$。 |
+| 数学结论 | 式 (8.17) 严格减小控制当且仅当 $L>0,u<0$ 或 $L<0,u>0$。 |
+| Lean 声明 | [`SafeAutonomyCBF.FeedbackReference.expControl_lt_iff`](../ILeanSafeAutonomyCBF/OptimalControl/FeedbackReference.lean#L60) |
+| 适用限制 | 该结论逐分量使用，零输入不能严格减小。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-079"></a>
+
+### FOC-079 · 同向偏差下的负指数
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Negative exponent for one-sided deviations |
+| 来源 | [第 8.2.2 节及第 8.2.2.1 节 · 参考构造与一致性（项目补充定理）](Chapter8Coverage.md#feedback822) |
+| 数学假设 | 非空有限族，宽度为正，所有测量分量严格高于计划值。 |
+| 数学结论 | 加权误差之和严格为负。 |
+| Lean 声明 | [`SafeAutonomyCBF.FeedbackReference.logGain_neg`](../ILeanSafeAutonomyCBF/OptimalControl/FeedbackReference.lean#L66) |
+| 适用限制 | 混合符号需另行比较幅值。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-080"></a>
+
+### FOC-080 · 同向偏差下加性反馈的方向
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Direction of scalar additive feedback |
+| 来源 | [第 8.2.2 节及第 8.2.2.1 节 · 参考构造与一致性（项目补充定理）](Chapter8Coverage.md#feedback822) |
+| 数学假设 | 非空有限族，实增益均正，各计划分量严格低于测量值。 |
+| 数学结论 | 式 (8.19) 的参考输入严格小于原标量控制。 |
+| Lean 声明 | [`SafeAutonomyCBF.FeedbackReference.affineControl_lt`](../ILeanSafeAutonomyCBF/OptimalControl/FeedbackReference.lean#L70) |
+| 适用限制 | 没有要求原控制为正。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-081"></a>
+
+### FOC-081 · 比值和控制参考的一致点倍数
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Diagonal factor of the ratio sum |
+| 来源 | [第 8.2.2 节及第 8.2.2.1 节 · 参考构造与一致性（项目补充定理）](Chapter8Coverage.md#feedback822) |
+| 数学假设 | 所选测量分量均非零且计划状态与测量一致。 |
+| 数学结论 | 式 (8.18) 返回 $n$ 倍原控制，$n$ 为所选指标数。 |
+| Lean 声明 | [`SafeAutonomyCBF.FeedbackReference.ratioControl_self`](../ILeanSafeAutonomyCBF/OptimalControl/FeedbackReference.lean#L76) |
+| 适用限制 | 原式为求和，未除以维数。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-082"></a>
+
+### FOC-082 · 比值和控制参考保持原输入的充要条件
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | When the ratio sum fixes an input |
+| 来源 | [第 8.2.2 节及第 8.2.2.1 节 · 参考构造与一致性（项目补充定理）](Chapter8Coverage.md#feedback822) |
+| 数学假设 | 在一致点上，参与比值运算的分母非零。 |
+| 数学结论 | 保留输入当且仅当 $n=1$ 或原输入为零。 |
+| Lean 声明 | [`SafeAutonomyCBF.FeedbackReference.ratioControl_consistent_iff`](../ILeanSafeAutonomyCBF/OptimalControl/FeedbackReference.lean#L82) |
+| 适用限制 | 条件适用于实向量空间，零输入属于退化情形。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-083"></a>
+
+### FOC-083 · 均值控制参考的一致性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Consistency of mean-ratio input feedback |
+| 来源 | [第 8.2.2 节及第 8.2.2.1 节 · 参考构造与一致性（项目补充定理）](Chapter8Coverage.md#feedback822) |
+| 数学假设 | 一致点处所选分母非零，空集约定回退至原输入。 |
+| 数学结论 | 以算术平均代替求和后参考控制等于原输入。 |
+| Lean 声明 | [`SafeAutonomyCBF.FeedbackReference.meanControl_self`](../ILeanSafeAutonomyCBF/OptimalControl/FeedbackReference.lean#L88) |
+| 适用限制 | 均值是单列的修正构造。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-084"></a>
+
+### FOC-084 · 正分量下均值控制的严格下降
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Strict decrease for positive ratio denominators |
+| 来源 | [第 8.2.2 节及第 8.2.2.1 节 · 参考构造与一致性（项目补充定理）](Chapter8Coverage.md#feedback822) |
+| 数学假设 | 非空有限族，测量分量均正且逐项严格高于计划值，原控制为正。 |
+| 数学结论 | 比值均值反馈严格减小原控制。 |
+| Lean 声明 | [`SafeAutonomyCBF.FeedbackReference.meanControl_lt`](../ILeanSafeAutonomyCBF/OptimalControl/FeedbackReference.lean#L98) |
+| 适用限制 | 部分项反向或分母变号时不作该推断。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-085"></a>
+
+### FOC-085 · 指数状态参考的一致性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Exponential state reference at agreement |
+| 来源 | [第 8.2.2 节及第 8.2.2.1 节 · 参考构造与一致性（项目补充定理）](Chapter8Coverage.md#feedback822) |
+| 数学假设 | 两状态相同，求和指标排除跟踪分量 $k$。 |
+| 数学结论 | 式 (8.21) 保留 $x_k^*$，其余指标为空时亦然。 |
+| Lean 声明 | [`SafeAutonomyCBF.FeedbackReference.expState_self`](../ILeanSafeAutonomyCBF/OptimalControl/FeedbackReference.lean#L118) |
+| 适用限制 | 一致性不蕴含误差输入系数非零。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-086"></a>
+
+### FOC-086 · 比值和状态参考的一致点倍数
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Diagonal factor for the ratio state reference |
+| 来源 | [第 8.2.2 节及第 8.2.2.1 节 · 参考构造与一致性（项目补充定理）](Chapter8Coverage.md#feedback822) |
+| 数学假设 | $k$ 在指标族内，排除它以后分母非零，计划与实际状态一致。 |
+| 数学结论 | 式 (8.22) 返回 $(n-1)x_k^*$。 |
+| Lean 声明 | [`SafeAutonomyCBF.FeedbackReference.ratioState_self`](../ILeanSafeAutonomyCBF/OptimalControl/FeedbackReference.lean#L123) |
+| 适用限制 | 当 $n=1$ 时求和为空，返回零。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-087"></a>
+
+### FOC-087 · 比值和状态参考保持分量的充要条件
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | When the ratio state reference fixes its component |
+| 来源 | [第 8.2.2 节及第 8.2.2.1 节 · 参考构造与一致性（项目补充定理）](Chapter8Coverage.md#feedback822) |
+| 数学假设 | 一致点上 $k$ 属于全族，其余分母均非零。 |
+| 数学结论 | 保留该分量当且仅当 $n=2$ 或 $x_k^*=0$。 |
+| Lean 声明 | [`SafeAutonomyCBF.FeedbackReference.ratioState_consistent_iff`](../ILeanSafeAutonomyCBF/OptimalControl/FeedbackReference.lean#L127) |
+| 适用限制 | 排除自身后，应按剩余指标数判断。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-088"></a>
+
+### FOC-088 · 均值状态参考与空集回退
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Consistent mean state reference with fallback |
+| 来源 | [第 8.2.2 节及第 8.2.2.1 节 · 参考构造与一致性（项目补充定理）](Chapter8Coverage.md#feedback822) |
+| 数学假设 | 实际与计划一致，排除 $k$ 后参与计算的分母均非零。 |
+| 数学结论 | 剩余分量取比值均值，空集回退至计划分量，两种情形均保持 $x_k^*$。 |
+| Lean 声明 | [`SafeAutonomyCBF.FeedbackReference.meanState_self`](../ILeanSafeAutonomyCBF/OptimalControl/FeedbackReference.lean#L132) |
+| 适用限制 | 该构造不为非空族中的零分母补定义。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+## 第 8.2.2.1 节 · 时变参考与受扰导数
+
+<a id="foc-089"></a>
+
+### FOC-089 · 扰动在误差动力学中的投影
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Projection of the disturbance onto the error |
+| 来源 | [第 8.2.2.1 节 · 时变参考与受扰导数（项目补充定理）](Chapter8Coverage.md#moving822) |
+| 数学假设 | 以 $p=(t,x)$ 表示时空点，$L$ 是线性输出，$R$ 是时变参考。 |
+| 数学结论 | `perturbation` 等于 `stateRow` 作用于 $w$，即 $(L-D_x R)w$。 |
+| Lean 声明 | [`SafeAutonomyCBF.MovingTarget.perturbation_eq`](../ILeanSafeAutonomyCBF/OptimalControl/TrackingDerivative.lean#L44) |
+| 适用限制 | 算子代数恒等式。解释为真实导数时需可微。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-090"></a>
+
+### FOC-090 · 有效扰动的算子范数界
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Operator bound for the effective disturbance |
+| 来源 | [第 8.2.2.1 节 · 时变参考与受扰导数（项目补充定理）](Chapter8Coverage.md#moving822) |
+| 数学假设 | 给定输出、参考、时空点与物理扰动。 |
+| 数学结论 | 有效标量扰动的绝对值至多为 $\lVert L-D_xR\rVert\,\lVert w\rVert$。 |
+| Lean 声明 | [`SafeAutonomyCBF.MovingTarget.perturbation_le`](../ILeanSafeAutonomyCBF/OptimalControl/TrackingDerivative.lean#L47) |
+| 适用限制 | 该上界未要求扰动与输入通道匹配。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-091"></a>
+
+### FOC-091 · 名义误差导数的输入仿射分解
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Affine input decomposition of the nominal error rate |
+| 来源 | [第 8.2.2.1 节 · 时变参考与受扰导数（项目补充定理）](Chapter8Coverage.md#moving822) |
+| 数学假设 | 控制仿射系统，固定时空点和参考。 |
+| 数学结论 | 名义速率等于零输入速率加 $(L-D_xR)g(x)u$。 |
+| Lean 声明 | [`SafeAutonomyCBF.MovingTarget.nominal_affine`](../ILeanSafeAutonomyCBF/OptimalControl/TrackingDerivative.lean#L52) |
+| 适用限制 | 讨论误差导数，平方误差的输入系数还需乘以 $2y$。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-092"></a>
+
+### FOC-092 · 反馈参考下控制系数非零的充要条件
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Noncancellation of the input coefficient |
+| 来源 | [第 8.2.2.1 节 · 时变参考与受扰导数（项目补充定理）](Chapter8Coverage.md#moving822) |
+| 数学假设 | 固定系统、线性输出和反馈参考。 |
+| 数学结论 | 误差输入系数非零当且仅当 $Lg(x)\ne D_xR\,g(x)$。 |
+| Lean 声明 | [`SafeAutonomyCBF.MovingTarget.inputRow_ne_zero_iff`](../ILeanSafeAutonomyCBF/OptimalControl/TrackingDerivative.lean#L63) |
+| 适用限制 | 这是点态判据，不能替代全域相对阶检查。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-093"></a>
+
+### FOC-093 · 名义误差导数中的时间与状态偏导
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Time and state partials of the nominal error rate |
+| 来源 | [第 8.2.2.1 节 · 时变参考与受扰导数（项目补充定理）](Chapter8Coverage.md#moving822) |
+| 数学假设 | 参考在所考察的时空点可微。 |
+| 数学结论 | 对 $v=f(x)+g(x)u$，名义误差速率为 $Lv-\partial_tR-D_xR\,v$。 |
+| Lean 声明 | [`SafeAutonomyCBF.MovingTarget.nominal_partials`](../ILeanSafeAutonomyCBF/OptimalControl/TrackingDerivative.lean#L73) |
+| 适用限制 | 参考不依赖实际状态时仍须保留时间项。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-094"></a>
+
+### FOC-094 · 规划与反馈联合参考的链式法则
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Chain rule for plan-dependent feedback |
+| 来源 | [第 8.2.2.1 节 · 时变参考与受扰导数（项目补充定理）](Chapter8Coverage.md#moving822) |
+| 数学假设 | 规划状态 $z$ 在 $t$ 有导数 $v$，反馈函数 $F$ 在 $(z(t),x)$ 可微。 |
+| 数学结论 | $R(t,x)=F(z(t),x)$ 可微，沿 $(1,d)$ 的导数为 $DF(z(t),x)(v,d)$。 |
+| Lean 声明 | [`SafeAutonomyCBF.MovingTarget.feedback_rate`](../ILeanSafeAutonomyCBF/OptimalControl/TrackingDerivative.lean#L82) |
+| 适用限制 | 此构造使用规划曲线在该点的通常导数。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-095"></a>
+
+### FOC-095 · 沿受扰解的真实跟踪误差导数
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Tracking error derivative along a disturbed solution |
+| 来源 | [第 8.2.2.1 节 · 时变参考与受扰导数（项目补充定理）](Chapter8Coverage.md#moving822) |
+| 数学假设 | 已有给定时间域上的实际解，时空参考在所考察点可微。 |
+| 数学结论 | 误差的区间导数为名义速率加有效扰动。 |
+| Lean 声明 | [`SafeAutonomyCBF.MovingTarget.along`](../ILeanSafeAutonomyCBF/OptimalControl/TrackingDerivative.lean#L97) |
+| 适用限制 | 不要求控制可微，不提供解存在性。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-096"></a>
+
+### FOC-096 · 沿受扰解的平方误差导数
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Squared error derivative along a disturbed solution |
+| 来源 | [第 8.2.2.1 节 · 时变参考与受扰导数（项目补充定理）](Chapter8Coverage.md#moving822) |
+| 数学假设 | 在同一实际解和可微参考下，$V=y^2$。 |
+| 数学结论 | 沿解的区间导数为 $2y(v+d)$，$v$ 是名义误差速率，$d$ 是有效扰动。 |
+| Lean 声明 | [`SafeAutonomyCBF.MovingTarget.along_sq`](../ILeanSafeAutonomyCBF/OptimalControl/TrackingDerivative.lean#L111) |
+| 适用限制 | 必须使用沿解导数，见[反例 171](Assumptions.md#frozen-target-171)。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+## 第 8.2.2.1 节 · 松弛与扰动的误差界
+
+<a id="foc-097"></a>
+
+### FOC-097 · 对称扰动区间的精确鲁棒裕量
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Exact robust margin for a symmetric rate interval |
+| 来源 | [第 8.2.2.1 节 · 松弛与扰动的误差界（项目补充定理）](Chapter8Coverage.md#estimate822) |
+| 数学假设 | $W\ge0$，允许标量误差速率扰动取遍 $[-W,W]$。 |
+| 数学结论 | 对所有允许值满足 $2y(v+d)+\epsilon y^2\le\delta$，当且仅当名义左端加 $2\lvert y\rvert W$ 后仍不超过松弛量。 |
+| Lean 声明 | [`SafeAutonomyCBF.MovingError.robust_iff`](../ILeanSafeAutonomyCBF/CLF/MovingError.lean#L30) |
+| 适用限制 | 若物理可达扰动仅覆盖子集，使用整个区间可能保守。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-098"></a>
+
+### FOC-098 · 名义软约束下的有限时域误差界
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Finite-horizon estimate for a nominal soft row |
+| 来源 | [第 8.2.2.1 节 · 松弛与扰动的误差界（项目补充定理）](Chapter8Coverage.md#estimate822) |
+| 数学假设 | 闭区间上 $y'=v+d$，名义软行成立，$\delta\le B$，$\lvert d\rvert\le W$，$0<\eta<\epsilon$。 |
+| 数学结论 | 平方误差满足指数包络，衰减率 $\epsilon-\eta$，常数项 $B+W^2/\eta$。 |
+| Lean 声明 | [`SafeAutonomyCBF.MovingError.nominal_bound`](../ILeanSafeAutonomyCBF/CLF/MovingError.lean#L64) |
+| 适用限制 | $\eta$ 需严格位于两端之间，结论针对给定区间。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-099"></a>
+
+### FOC-099 · 鲁棒软约束下的有限时域误差界
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Finite-horizon estimate for a robust soft row |
+| 来源 | [第 8.2.2.1 节 · 松弛与扰动的误差界（项目补充定理）](Chapter8Coverage.md#estimate822) |
+| 数学假设 | 闭区间上 $y'=v+d$，包含 $2\lvert y\rvert W$ 的软行成立，$\delta\le B$，$\lvert d\rvert\le W$，$\epsilon>0$。 |
+| 数学结论 | 平方误差满足衰减率 $\epsilon$、常数项 $B$ 的指数包络。 |
+| Lean 声明 | [`SafeAutonomyCBF.MovingError.robust_bound`](../ILeanSafeAutonomyCBF/CLF/MovingError.lean#L81) |
+| 适用限制 | 裕量可能增加所需松弛量，未断言约束可执行。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-100"></a>
+
+### FOC-100 · 消逝扰动与松弛下的名义跟踪收敛
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Nominal tracking with vanishing slack and disturbance |
+| 来源 | [第 8.2.2.1 节 · 松弛与扰动的误差界（项目补充定理）](Chapter8Coverage.md#estimate822) |
+| 数学假设 | 在 $[a,\infty)$ 上有误差导数分解及正衰减率的名义软行，$\delta,d$ 均趋零。 |
+| 数学结论 | 标量误差趋于零。 |
+| Lean 声明 | [`SafeAutonomyCBF.MovingError.nominal_tendsto`](../ILeanSafeAutonomyCBF/CLF/MovingError.lean#L105) |
+| 适用限制 | 不能由有限规划时域直接调用。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-101"></a>
+
+### FOC-101 · 消逝松弛下的鲁棒跟踪收敛
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Robust tracking with vanishing slack |
+| 来源 | [第 8.2.2.1 节 · 松弛与扰动的误差界（项目补充定理）](Chapter8Coverage.md#estimate822) |
+| 数学假设 | 在 $[a,\infty)$ 上有误差导数分解及正衰减率的鲁棒软行，$\lvert d\rvert\le W$，松弛趋零。 |
+| 数学结论 | 即使有效扰动不衰减，误差也趋零。 |
+| Lean 声明 | [`SafeAutonomyCBF.MovingError.robust_tendsto`](../ILeanSafeAutonomyCBF/CLF/MovingError.lean#L117) |
+| 适用限制 | 须能在全时域内维持相应的鲁棒行。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+## 第 8.2.2.1 节 · 实际执行及规划分量估计
+
+<a id="foc-102"></a>
+
+### FOC-102 · 软跟踪输入集合的全称扰动判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Universal disturbance criterion for a tracking input |
+| 来源 | [第 8.2.2.1 节 · 实际执行及规划分量估计（项目补充定理）](Chapter8Coverage.md#soft822) |
+| 数学假设 | 固定系统、输出、可取输入和时空点，$W\ge0$。 |
+| 数学结论 | 输入属于 `softInputs` 当且仅当对每个幅值至多为 $W$ 的标量扰动均满足平方误差软行。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.Tracking.mem_softInputs_iff`](../ILeanSafeAutonomyCBF/OptimalControl/SoftTracking.lean#L43) |
+| 适用限制 | 该集合仅描述一条软约束。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-103"></a>
+
+### FOC-103 · 由物理扰动界推出误差速率界
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Effective rate budget from a physical norm bound |
+| 来源 | [第 8.2.2.1 节 · 实际执行及规划分量估计（项目补充定理）](Chapter8Coverage.md#soft822) |
+| 数学假设 | $\lVert w\rVert\le M$，$\lVert L-D_x R\rVert M\le W$。 |
+| 数学结论 | 有效扰动的绝对值不超过 $W$。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.Tracking.effective_bound`](../ILeanSafeAutonomyCBF/OptimalControl/SoftTracking.lean#L51) |
+| 适用限制 | 沿轨迹使用时要在整个比较区间验证。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-104"></a>
+
+### FOC-104 · 受扰实际执行的名义跟踪估计
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Nominal tracking estimate on a physical execution |
+| 来源 | [第 8.2.2.1 节 · 实际执行及规划分量估计（项目补充定理）](Chapter8Coverage.md#soft822) |
+| 数学假设 | 给定执行、前缀区间上可微参考、不含裕量的软行、松弛上界 $B$、有效扰动界 $W$ 和 $0<\eta<\epsilon$。 |
+| 数学结论 | 由模型初值出发，任意已验证前缀的终点平方误差不超过参数 $(\epsilon-\eta,B+W^2/\eta)$ 的指数包络。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.Tracking.Execution.nominal_estimate`](../ILeanSafeAutonomyCBF/OptimalControl/SoftTracking.lean#L57) |
+| 适用限制 | 只用受扰解和软行，不以状态盒、硬安全或最优性作假设。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-105"></a>
+
+### FOC-105 · 受扰实际执行的鲁棒跟踪估计
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Robust tracking estimate on a physical execution |
+| 来源 | [第 8.2.2.1 节 · 实际执行及规划分量估计（项目补充定理）](Chapter8Coverage.md#soft822) |
+| 数学假设 | 给定执行、前缀上可微参考、含裕量的软行、松弛上界 $B$、有效扰动界 $W$ 和 $\epsilon>0$。 |
+| 数学结论 | 由模型初值出发，终点平方误差满足参数 $(\epsilon,B)$ 的指数包络。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.Tracking.Execution.robust_estimate`](../ILeanSafeAutonomyCBF/OptimalControl/SoftTracking.lean#L76) |
+| 适用限制 | 仅在采样时刻验证软行不满足全段假设。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-106"></a>
+
+### FOC-106 · 从反馈参考误差到规划分量误差
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Planned component error from feedback tracking |
+| 来源 | [第 8.2.2.1 节 · 实际执行及规划分量估计（项目补充定理）](Chapter8Coverage.md#soft822) |
+| 数学假设 | 跟踪反馈参考的平方误差至多为 $b$，参考与规划分量的绝对偏差至多为 $r$。 |
+| 数学结论 | 实际输出与规划分量的绝对偏差至多为 $\sqrt b+r$。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.Tracking.plan_error_le`](../ILeanSafeAutonomyCBF/OptimalControl/SoftTracking.lean#L94) |
+| 适用限制 | 仅控制单分量，不推出整个状态到达目标。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
 <a id="maintenance"></a>

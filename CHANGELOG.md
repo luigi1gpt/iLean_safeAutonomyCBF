@@ -2,6 +2,12 @@
 
 ## 未发布
 
+### 第 8.2.2 节引言与第 8.2.2.1 节 · 时变参考与软跟踪
+
+- [式 (8.15)–(8.23)](docs/Chapter8Coverage.md#physical822) 新增 5 个专题模块、36 条公开定理与引理（[FOC-071](docs/TheoremIndex.md#foc-071) 至 [FOC-106](docs/TheoremIndex.md#foc-106)）及 1 个下游模块。开发版共 285 个专题模块、1698 条公开定理与引理、171 个编号反例、95 个下游模块。
+- [反例 171](docs/Assumptions.md#frozen-target-171) 检验遗漏参考导数的影响。另证原式比值和的一致性条件、均值修正与误差输入系数抵消判据。
+- 建立带松弛与扰动的[名义和鲁棒跟踪估计](docs/Chapter8Coverage.md#estimate822)。[下游算例](docs/LibraryUsage.md#moving-reference)验证实际扰动通过反馈参考产生的投影。
+
 ### 第 8.2.1 节 · 最优轨迹规划
 
 - 新增 7 个专题模块、39 条公开定理与引理（[FOC-032](docs/TheoremIndex.md#foc-032) 至 [FOC-070](docs/TheoremIndex.md#foc-070)）、1 个编号反例和 1 个独立下游模块。开发版共 280 个专题模块、1662 条公开定理与引理、170 个编号反例、94 个下游模块。
