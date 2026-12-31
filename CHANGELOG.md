@@ -2,6 +2,14 @@
 
 ## 未发布
 
+### 第 8.1 节 · 自由终止时间、代价归一化与参考跟踪
+
+- 新增 4 个专题模块、31 条公开定理与引理（[FOC-001](docs/TheoremIndex.md#foc-001) 至 [FOC-031](docs/TheoremIndex.md#foc-031)）、1 个编号反例和 1 个独立下游模块。开发版共 273 个专题模块、1623 条公开定理与引理、169 个编号反例和 93 个下游模块。
+- [式 (8.1)–(8.4)](docs/Chapter8Coverage.md#planning)将终止时间纳入候选过程，区分硬终端约束与终端罚项，给出同一时域和不同时域的最优性比较判据。
+- [式 (8.5)–(8.6)](docs/Chapter8Coverage.md#normalization)核对共同正尺度下的权重换算、两个端点与尺度变化时的比较条件。[反例 169](docs/Assumptions.md#free-normalization-169)按各自时域取代价上确界，原问题固定 $\beta=1$。取 $\alpha=1/2$ 时，归一化问题与原问题没有共同最优解。[同一算例取 $\alpha=9/10$](Tests/FreePlanning.lean#L80) 时，最优解集保持不变。
+- [式 (8.7)–(8.8)](docs/Chapter8Coverage.md#execution)在给定扰动和参考时域上定义输入跟踪问题。新增[受扰执行测试](Tests/ReferenceTracking.lean)和[独立下游示例](integration/Downstream/IntegralDemo/FreeReference.lean)，分别核查跟踪、沿解安全与规划最优性所需的条件。
+- [路线 12](docs/BookMap.md#step-12) 第一项进行中，三项验收仍为 0 / 3。第 8.2.1 节的最优性必要条件留待后续推导。项目版本保持 `0.7.0`。
+
 ## v0.7.0 · 2026-12-30
 
 **第 7 章 · 未知动力学与事件触发控制**　[发布验证](docs/Release.md#v0-7-0) · [逐式核查](docs/Chapter7Coverage.md) · [独立下游](docs/LibraryUsage.md#chapter7-snapshot)

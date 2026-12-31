@@ -1,5 +1,7 @@
 # CBF 理论库的使用方式与最终定位
 
+**[第 8.1 节 · 开发版自由终时规划与执行](#free-reference)** · [公式和判据](Chapter8Coverage.md) · [反例 169](Assumptions.md#free-normalization-169)
+
 **[快速安装 v0.7.0](#public-dependency)** · [第 7 章标签与复审快照](#chapter7-snapshot) · [第 6 章标签与复审快照](#chapter6-snapshot) · [下游构建与重放](#downstream-examples) · [第 7.1 节](#model-matching) · [受限输入迁移](#boundary-transfer) · [第 7.2.1 节基础部分](#event-hold) · [模型 CLF](#model-clf) · [目标排序与最优性](#objective-transfer) · [漂移更新](#drift-history) · [事件 2 驻留时间](#rate-dwell) · [提前触发与采样监测](#sample-guard) · [规范层与严格改善](#highest-tower) · [定理 7.1 单段版](#robust-hold) · [定理 7.2 单段版](#high-hold) · [多段安全](#multi-hold) · [一次制动后永久静止](#brake-tail) · [全时执行](#full-execution) · [ACC 闭裕量](#gap-margin) · [多智能体](#multi-agent) · [触零重启](#sign-restart) · [高阶共同自车](#shared-ego) · [扰动路径与切换层传递](#gap-jump) · [低速阻力与保持解](#speed-floor)
 
 **[v0.5.0 正式版](Release.md#v0-5-0)**　[第 5.1 节 · 从学习参数到执行验证](#learning) · [采样评分与罚权](#score-evidence) · [实验记录与计数](#experiment-evidence) · [公式与适用条件](Chapter5Coverage.md) · [状态标签与定理 5.1](#certified-region) · [反例 82–87](Assumptions.md#fit-82) · [反例 88–91](Assumptions.md#initial-88) · [式 (5.22) 与图 5.5](#augmented) · [反例 92–96](Assumptions.md#augmented-92) · [第 5.2.6 节 · 多步可行性与目标触达](#composite) · [反例 97–101](Assumptions.md#horizon-97) · [回放选择与反例 102](#replay-choice) · [单步判定与反例 103](#regular-depth) · [停止指标与反例 104](#stopping-rate) · [增广保持与反例 105](#augmented-hold) · [首次激活评分与反例 106](#score-derivative) · [算法 1 与反例 107](#search-priority) · [幂增益与反例 108](#power-regularity) · [全局解、二阶重启与反例 109](#global-restarts) · [连续分类与反例 110](#continuous-labels) · [多行物理计划与反例 111](#joint-restarts) · [两轮反馈与反例 112](#feedback-rounds) · [平移复用与反例 113](#translated-replay) · [共同输入与反例 114](#opposed-rows) · [制动损失与反例 115](#braking-loss)。复现第 5 章发布时的结果，请固定[正式标签 `v0.5.0`](#public-dependency)。需要复现审查过程时可选用[复审快照](#chapter5-snapshot)。
@@ -3452,6 +3454,54 @@ lake --no-cache build Tests.Counterexamples.RACBFHold Tests.RACBFHoldReserve
 lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.RACBFHold
 lake -d integration/Downstream --no-cache env leanchecker --verbose IntegralDemo.RACBFHold
 ```
+
+<a id="free-reference"></a>
+
+## 第 8.1 节 · 自由终时规划与参考跟踪
+
+**使用本地开发版。** `v0.7.0` 是稳定基线，标签内尚无本节接口。可在当前仓库根目录运行以下命令，单独构建[下游模块](../integration/Downstream/IntegralDemo/FreeReference.lean)并重放其证明。
+
+```powershell
+lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.FreeReference
+lake -d integration/Downstream --keep-toolchain env leanchecker --verbose IntegralDemo.FreeReference
+```
+
+在另一个使用相同 `lean-toolchain` 的 Lake 项目中，也可将以下依赖加入 `lakefile.toml`。示例假定两个工程为相邻目录。在下游目录运行 `lake update iLean_safeAutonomyCBF`，将示例放入构建目标后运行 `lake build`。
+
+```toml
+[[require]]
+name = "iLean_safeAutonomyCBF"
+path = "../iLean_safeAutonomyCBF"
+```
+
+**给定时间罚权，怎样选择归一化参数？** 以下推导先把 $\beta$ 换成 $\alpha$，再用所有有效终时共用的正尺度证明最优解集相同。这里只需要导入总入口。
+
+```lean
+import ILeanSafeAutonomyCBF
+
+open SafeAutonomyCBF
+
+example (P : FreeOCP ℝ ℝ Unit Unit Unit) (p : Plan ℝ ℝ)
+    (M : ℝ → ℝ) {β m : ℝ} (hb : 0 ≤ β) (hm : 0 < m)
+    (hc : ∀ q, P.Valid q → M q.T = m) :
+    P.Minimizes (P.normalized (β / (β + m)) M) p ↔ P.IsOptimal β p := by
+  obtain ⟨ha, hw⟩ := FreeOCP.tradeoff_of_weight hb hm
+  simpa only [hw] using
+    FreeOCP.normalized_optimal_iff (P := P) (p := p) (M := M) ha hm hc
+```
+
+若要把 $M$ 解释为式 (8.5) 的上确界，还要证明 `P.IsScale M`。若不同终时的尺度不同，先用 `FreeOCP.normalized_min_iff_cross` 检验单个候选。已有原目标最优解时，用 `FreeOCP.normalized_argmin_iff` 检查原来并列的最优解和其余过程，详见[判据及反例 169](Chapter8Coverage.md#normalization)。
+
+**完整算例。** [`IntegralDemo.FreeReference`](../integration/Downstream/IntegralDemo/FreeReference.lean) 从 $\dot x=u$、$x(0)=0$、$x(T)=1$ 出发，取 $|u|\le2$、$|x|\le1$、$b(x)=x$、$C=u^2$。下游代码只使用主库总入口和 Mathlib，不依赖仓库内的测试证明。
+
+| 要验证的结果 | 可直接查阅的证明 |
+|---|---|
+| 对任意有效过程，$T I\ge1$，从而 $T(J_1-2)\ge(T-1)^2$。一秒匀速达到全局最优，所有最优过程的终时均为 1。 | [`effort_bound` 至 `optimal_time`](../integration/Downstream/IntegralDemo/FreeReference.lean#L73) |
+| 每个有效终时都能在 $u=2$ 取到尺度 4。取 $\alpha=1/5$、$\beta=1$，最优解集完全相同，归一化最小值为 $2/5$。 | [`scale`、`equivalent` 与 `normalized`](../integration/Downstream/IntegralDemo/FreeReference.lean#L115) |
+| 无扰动时，参考输入为 $1+t-x$。安全行是 $u+x\ge0$，CLF 用固定目标 $V=(x-1)^2$。直接回放最优，任意可行执行均安全。 | [`D`、`replay` 与 `safe`](../integration/Downstream/IntegralDemo/FreeReference.lean#L138) |
+| 已知跟踪最优且输入误差连续，由闭环方程得到全段 $x(t)=t,\ u(t)=1$，进而恢复自由终时规划的最优性。 | [`follows` 与 `planning_of_tracking`](../integration/Downstream/IntegralDemo/FreeReference.lean#L181) |
+
+[执行条件](Chapter8Coverage.md#execution)也给出了零跟踪代价但原规划可以改进的情形。更换反馈、扰动或终端目标后，应分别验证安全、目标命中和原代价相等。
 
 <a id="model-matching"></a>
 
