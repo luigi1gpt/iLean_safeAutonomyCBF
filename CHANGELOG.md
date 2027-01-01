@@ -2,11 +2,17 @@
 
 ## 未发布
 
+### 第 8.2.3.2 节 · 正阶与高相对阶约束的安全恢复
+
+- 以 `v0.7.0` 为稳定基线，承接 [PR #89](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/pull/89) 的合并提交 `8a89d1b` 及其[主分支验证](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/53145220892)。形式化[定义 8.1 和式 (8.39)–(8.40)](docs/Chapter8Coverage.md#degree8232)。分别登记[反例 179](docs/Assumptions.md#positive-degree-179)与[反例 180](docs/Assumptions.md#recovery-authority-180)。
+- 建立[最高阶正裕量判据](docs/Chapter8Coverage.md#authority8232)，证明[单段降阶](docs/Chapter8Coverage.md#phase8232)、[多段有限时间恢复和时限](docs/Chapter8Coverage.md#finite8232)。验证[二阶下游](docs/LibraryUsage.md#high-recovery)及[三阶正例](Tests/ThirdOrderRecovery.lean)。严格恢复与后续保持单独列明条件。
+- 新增 [FOC-203](docs/TheoremIndex.md#foc-203) 至 [FOC-240](docs/TheoremIndex.md#foc-240)。开发版共 305 个专题模块、1832 条公开定理与引理、180 个编号反例、99 个下游模块。[路线 12](docs/BookMap.md#step-12) 完成 3/3。项目版本不变。
+
 ### 第 8.2.3.1 节 · 一阶约束的有限时间恢复
 
 - 稳定基线 `v0.7.0`，开发基线为 [PR #88](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/pull/88) 的合并提交 `4bfd0c0`。[该基线的主分支验证](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/53091359666)通过。新增 6 个专题模块、7 个测试模块和 1 个[下游模块](docs/LibraryUsage.md#first-order-recovery)。
 - [式 (8.35)–(8.38)](docs/Chapter8Coverage.md#robust8231) 覆盖范数球及分量盒裕量、正标称增长、积分奖励、最优解取到性、累计净增长与恢复期限、普通安全行的恢复。独立登记[反例 176](docs/Assumptions.md#recovery-rate-176)、[反例 177](docs/Assumptions.md#recovery-noise-177)和[反例 178](docs/Assumptions.md#recovery-attainment-178)。
-- 新增 [FOC-163](docs/TheoremIndex.md#foc-163) 至 [FOC-202](docs/TheoremIndex.md#foc-202)。开发版共 300 个专题模块、1794 条公开定理与引理、178 个编号反例、98 个下游模块。[路线 12](docs/BookMap.md#step-12) 完成 2/3，第三项已完成一阶部分。项目版本不变。
+- 新增 [FOC-163](docs/TheoremIndex.md#foc-163) 至 [FOC-202](docs/TheoremIndex.md#foc-202)。该阶段共 300 个专题模块、1794 条公开定理与引理、178 个编号反例、98 个下游模块。[路线 12](docs/BookMap.md#step-12) 完成 2/3，第三项已完成一阶部分。项目版本不变。
 
 ### 第 8.2.2.3 节 · 联合控制器与采样执行
 
