@@ -261,6 +261,7 @@ case	role	path	declaration
 | 极值方程和最优性如何衔接？ | [第 8.2.1 节](Chapter8Coverage.md#variation)区分方程展开、从最优性推导的必要性以及经全局比较得到的充分性。记录双侧或单侧变分、实际可行域及约束活跃情况。用[反例 170](Assumptions.md#stationarity-170)检验错误的反推。 |
 | 参考信号是否沿实际轨迹求导？ | 对[式 (8.15)–(8.23)](Chapter8Coverage.md#moving822)区分输入参考和状态参考，核查分母、维度和一致性，写出时间偏导、状态偏导与受扰输入。分开记录有限时域估计、无限时域收敛和物理约束。回归[反例 171](Assumptions.md#frozen-target-171)。 |
 | 硬安全是否由真实执行推出？ | 区分[标称行与实际投影](Chapter8Coverage.md#disturbed8222)。逐行核查相对阶、正罚权、初始各层、正则性、负半轴延拓和低层扰动。证明状态界时从 `Execution` 出发，核实共同输入的量词。回归[反例 172](Assumptions.md#hard-noise-172)和[反例 173](Assumptions.md#lower-noise-173)。 |
+| 逐点联合最优能推出哪些执行结论？ | 对[联合问题](Chapter8Coverage.md#cost8223)分别核查比较域、松弛可积性及跨状态代价。对[保持执行](Chapter8Coverage.md#hold8223)须标明初始各层、实际施加的输入、逐行损失、端点与条件式求解。用[反例 174](Assumptions.md#ocbf-hold-174)和[反例 175](Assumptions.md#ocbf-cost-175)复核两类推断。 |
 | 从逐点可行性推出了哪些闭环性质？ | [反馈测试](../Tests/FeedbackSafety.lean)分别检查可行性量词、正则性、全局解与零松弛估计。[常目标跟踪](../Tests/RelaxedCLF.lean)检查同一解上的松弛衰减。[反例十三至十五](Assumptions.md#case-13)检验有界松弛、硬 CLF 证书和逐点最优性各自的作用。 |
 | 连续时间证明能否用于零阶保持？ | [区间测试](../Tests/Interval.lean)核对解的时域与延拓。[采样测试](../Tests/SampledData.lean)分别核对保持输入、左右导数、端点衔接、时间覆盖和行值裕度。[采样示例](../Examples/SampledIntegrator.lean#L180)提供模型专用的精确周期界。[调用测试与反例](../Tests/Counterexamples/SampledData.lean)覆盖阈值等号、初值零、采样状态安全但段内越界等情形。 |
 | 增广系统中的取值、提升和半开段动力学能否实际复用？ | [P2-09 的三项调用](Chapter3Coverage.md#integral-witnesses)逐条对应库内实例与下游实例。核查联合最大点、每条原解的兼容提升、保持期间变化的物理输入和切换点单侧导数。 |

@@ -4,7 +4,9 @@
 
 每条主库公开具名定理或引理都有独立编号。按下表选择要证明的结论，也可用 Ctrl+F 搜索中文、英文、编号或 Lean 名称。条目中的完整声明名链接到源码对应行，复制名称即可在 Lean 中查询。
 
-**[第 8.2.2.2 节 · 硬安全](Chapter8Coverage.md#hard8222)**　新增 27 条，全库共 1725 条。查阅[闭球裕量与高阶比较](#foc-107)、[式 (8.24)–(8.26)](#foc-111)、[沿解安全](#foc-119)和[共同输入](#foc-129)。见[反例 172](Assumptions.md#hard-noise-172)和[反例 173](Assumptions.md#lower-noise-173)。
+**[第 8.2.2.3 节 · 联合控制器](Chapter8Coverage.md#rows8223)**　新增 29 条，全库共 1754 条。查阅[共同输入](#foc-134)、[联合 QP](#foc-141)、[积分最优](#foc-149)和[采样保持](#foc-156)。见[反例 174](Assumptions.md#ocbf-hold-174)和[反例 175](Assumptions.md#ocbf-cost-175)。
+
+**[第 8.2.2.2 节 · 硬安全](Chapter8Coverage.md#hard8222)**　本节 27 条。查阅[闭球裕量与高阶比较](#foc-107)、[式 (8.24)–(8.26)](#foc-111)、[沿解安全](#foc-119)和[共同输入](#foc-129)。见[反例 172](Assumptions.md#hard-noise-172)和[反例 173](Assumptions.md#lower-noise-173)。
 
 **[第 8.2.2 节引言与第 8.2.2.1 节 · 开发版](Chapter8Coverage.md#physical822)**　本节 36 条。查阅[式 (8.15) 物理跟踪](#foc-071)、[参考一致性](#foc-076)、[实际导数](#foc-089)、[误差界与收敛](#foc-097)及[沿解估计](#foc-102)。[反例 171](Assumptions.md#frozen-target-171)检验冻结时变参考的影响。
 
@@ -24643,6 +24645,420 @@ import ILeanSafeAutonomyCBF
 | 数学结论 | 共同输入集非空等价于区间有序、退化行判据、两侧端点判据以及所有异向对的预算判据。 |
 | Lean 声明 | [`SafeAutonomyCBF.FreeOCP.scalar_hardInputs_iff`](../ILeanSafeAutonomyCBF/OptimalControl/HardFeasibility.lean#L43) |
 | 适用限制 | 只判定当前时刻，不证明未来可行性。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+## 第 8.2.2.3 节 · 联合决策与共同输入
+
+<a id="foc-134"></a>
+
+### FOC-134 · 联合控制器的单点代价
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Stage cost of a joint decision |
+| 来源 | [第 8.2.2.3 节 · 联合决策与共同输入（项目补充定理）](Chapter8Coverage.md#rows8223) |
+| 数学假设 | 在固定时刻和实际状态取参考输入及决策对。 |
+| 数学结论 | 代价等于输入偏差范数平方与加权松弛平方之和。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.Tracking.ocbf_cost`](../ILeanSafeAutonomyCBF/Synthesis/OCBF.lean#L61) |
+| 适用限制 | 参考可依赖状态，异轨迹须分别评价。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-135"></a>
+
+### FOC-135 · 上界矩阵行与鲁棒硬约束等价
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Robust residual in upper half-space form |
+| 来源 | [第 8.2.2.3 节 · 联合决策与共同输入（项目补充定理）](Chapter8Coverage.md#rows8223) |
+| 数学假设 | 固定一条递推硬约束，使用末层状态梯度和给定预算。 |
+| 数学结论 | 输入满足负斜率上界行，当且仅当标称末行不小于梯度范数乘预算。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.Tracking.hardRow_iff`](../ILeanSafeAutonomyCBF/Synthesis/OCBF.lean#L64) |
+| 适用限制 | 实际扰动解释另需范数界。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-136"></a>
+
+### FOC-136 · 联合控制器的硬输入集
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Hard domain of the joint controller |
+| 来源 | [第 8.2.2.3 节 · 联合决策与共同输入（项目补充定理）](Chapter8Coverage.md#rows8223) |
+| 数学假设 | 所有硬行共用同一个输入和同一时刻的预算。 |
+| 数学结论 | 点问题的硬域恰为输入盒与三族收紧行之交。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.Tracking.ocbf_hard`](../ILeanSafeAutonomyCBF/Synthesis/OCBF.lean#L72) |
+| 适用限制 | 不要求该集合非空。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-137"></a>
+
+### FOC-137 · 时变跟踪行的松弛下界
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Slack residual with moving reference |
+| 来源 | [第 8.2.2.3 节 · 联合决策与共同输入（项目补充定理）](Chapter8Coverage.md#rows8223) |
+| 数学假设 | 取输出误差、计及目标运动的标称误差导数及软预算。 |
+| 数学结论 | 残差等于两倍误差乘标称导数，加指数衰减项和误差预算项。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.Tracking.ocbf_residual`](../ILeanSafeAutonomyCBF/Synthesis/OCBF.lean#L79) |
+| 适用限制 | 代数展开成立，解释为实际导数还需目标可微和投影界。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-138"></a>
+
+### FOC-138 · 联合决策对的可行判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Joint feasibility of an input and slack |
+| 来源 | [第 8.2.2.3 节 · 联合决策与共同输入（项目补充定理）](Chapter8Coverage.md#rows8223) |
+| 数学假设 | 给定一个输入和一个实数松弛。 |
+| 数学结论 | 可行等价于同一输入同时满足硬域及此松弛下的跟踪行。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.Tracking.ocbf_feasible_iff`](../ILeanSafeAutonomyCBF/Synthesis/OCBF.lean#L90) |
+| 适用限制 | 不能用不同的输入分别满足各行。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-139"></a>
+
+### FOC-139 · 自由松弛下的可行性充要条件
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Joint feasibility with free slack |
+| 来源 | [第 8.2.2.3 节 · 联合决策与共同输入（项目补充定理）](Chapter8Coverage.md#rows8223) |
+| 数学假设 | 只有跟踪行可松弛，松弛没有上界。 |
+| 数学结论 | 存在可行决策对当且仅当硬输入集非空。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.Tracking.ocbf_isFeasible_iff`](../ILeanSafeAutonomyCBF/Synthesis/OCBF.lean#L97) |
+| 适用限制 | 若对松弛设上界，需重新检查软行。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-140"></a>
+
+### FOC-140 · 参考与零松弛的唯一性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Unique reference decision at zero slack |
+| 来源 | [第 8.2.2.3 节 · 联合决策与共同输入（项目补充定理）](Chapter8Coverage.md#rows8223) |
+| 数学假设 | 松弛权重严格为正，当前参考输入与零松弛联合可行。 |
+| 数学结论 | 一个决策最优当且仅当它等于该参考输入与零松弛的组合。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.Tracking.ocbf_exact_unique`](../ILeanSafeAutonomyCBF/Synthesis/OCBF.lean#L102) |
+| 适用限制 | 允许等号活跃，只保证当前时刻。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+## 第 8.2.2.3 节 · 矩阵、松弛与取到性
+
+<a id="foc-141"></a>
+
+### FOC-141 · 联合矩阵的逐行等价性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Indexed matrix representation |
+| 来源 | [第 8.2.2.3 节 · 矩阵、松弛与取到性（项目补充定理）](Chapter8Coverage.md#geometry8223) |
+| 数学假设 | 对同一输入和松弛枚举输入双边界、跟踪行、安全行和状态双边界。 |
+| 数学结论 | 联合可行当且仅当满足全部矩阵行。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.Tracking.ocbf_matrix_iff`](../ILeanSafeAutonomyCBF/Synthesis/OCBFGeometry.lean#L36) |
+| 适用限制 | 等价性本身不要求行数有限。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-142"></a>
+
+### FOC-142 · 零预算与印刷硬行的对应
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Projection onto the printed hard rows |
+| 来源 | [第 8.2.2.3 节 · 矩阵、松弛与取到性（项目补充定理）](Chapter8Coverage.md#geometry8223) |
+| 数学假设 | 硬预算为零，每条硬约束在评价点满足展开条件。 |
+| 数学结论 | 存在松弛的输入恰为同时满足输入盒与全部印刷硬行的输入。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.Tracking.ocbf_printed_iff`](../ILeanSafeAutonomyCBF/Synthesis/OCBFGeometry.lean#L49) |
+| 适用限制 | 仍需递推与 Lie 展开一致，结论不含沿解安全。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-143"></a>
+
+### FOC-143 · 正罚权下的最优松弛消元
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Optimal elimination of slack |
+| 来源 | [第 8.2.2.3 节 · 矩阵、松弛与取到性（项目补充定理）](Chapter8Coverage.md#geometry8223) |
+| 数学假设 | 松弛权重严格为正。 |
+| 数学结论 | 决策最优当且仅当松弛取残差正部，输入在硬域内且使消元代价最小。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.Tracking.ocbf_optimal_iff`](../ILeanSafeAutonomyCBF/Synthesis/OCBFGeometry.lean#L55) |
+| 适用限制 | 只消去一个无上界松弛。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-144"></a>
+
+### FOC-144 · 零罚权排除整对唯一性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Nonuniqueness at zero slack penalty |
+| 来源 | [第 8.2.2.3 节 · 矩阵、松弛与取到性（项目补充定理）](Chapter8Coverage.md#geometry8223) |
+| 数学假设 | 松弛罚权等于零。 |
+| 数学结论 | 不可能恰有一组最优决策对，已有解时可增大松弛而代价不变。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.Tracking.ocbf_not_unique_of_zero`](../ILeanSafeAutonomyCBF/Synthesis/OCBFGeometry.lean#L67) |
+| 适用限制 | 不否定物理输入唯一。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-145"></a>
+
+### FOC-145 · 紧输入集上的点态取到性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Attainment on compact inputs |
+| 来源 | [第 8.2.2.3 节 · 矩阵、松弛与取到性（项目补充定理）](Chapter8Coverage.md#geometry8223) |
+| 数学假设 | 允许输入集紧，联合点问题可行。 |
+| 数学结论 | 存在全局最优决策对。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.Tracking.ocbf_hasOptimum`](../ILeanSafeAutonomyCBF/Synthesis/OCBFGeometry.lean#L76) |
+| 适用限制 | 不由任意坐标盒自动推断紧性。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-146"></a>
+
+### FOC-146 · 末层罚权的硬域单调性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Monotonicity in terminal barrier weights |
+| 来源 | [第 8.2.2.3 节 · 矩阵、松弛与取到性（项目补充定理）](Chapter8Coverage.md#geometry8223) |
+| 数学假设 | 各行阶数、低层加权增益、末层原增益及预算固定，末层原增益在当前层值处非负，逐行提高或保留末权。 |
+| 数学结论 | 原硬输入集包含于调整后的硬输入集。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.Tracking.ocbf_terminal_mono`](../ILeanSafeAutonomyCBF/Synthesis/OCBFGeometry.lean#L83) |
+| 适用限制 | 更改低层或增益为负时不能套用此方向。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-147"></a>
+
+### FOC-147 · 有限维联合二次规划
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Finite quadratic program for joint control |
+| 来源 | [第 8.2.2.3 节 · 矩阵、松弛与取到性（项目补充定理）](Chapter8Coverage.md#geometry8223) |
+| 数学假设 | 输入空间是有限维实内积空间，输入、状态及安全行指标均有限。 |
+| 数学结论 | 代价为二次函数，可行集由指定指标的仿射不等式给出。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.Tracking.ocbf_isQP`](../ILeanSafeAutonomyCBF/Synthesis/OCBFGeometry.lean#L131) |
+| 适用限制 | 二次形式不蕴含可行。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-148"></a>
+
+### FOC-148 · 正罚权下联合决策唯一取到
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Unique attained joint decision |
+| 来源 | [第 8.2.2.3 节 · 矩阵、松弛与取到性（项目补充定理）](Chapter8Coverage.md#geometry8223) |
+| 数学假设 | 实内积输入空间，输入集紧、点问题可行、松弛罚权严格为正。 |
+| 数学结论 | 联合输入与松弛有且仅有一个最优解。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.Tracking.ocbf_hasUniqueOptimum`](../ILeanSafeAutonomyCBF/Synthesis/OCBFGeometry.lean#L147) |
+| 适用限制 | 不推出最优反馈的局部 Lipschitz 性。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+## 第 8.2.2.3 节 · 联合积分与最优性迁移
+
+<a id="foc-149"></a>
+
+### FOC-149 · 联合积分代价非负
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Nonnegative joint cost |
+| 来源 | [第 8.2.2.3 节 · 联合积分与最优性迁移（项目补充定理）](Chapter8Coverage.md#cost8223) |
+| 数学假设 | 参考终时晚于初时，松弛罚权非负。 |
+| 数学结论 | 联合代价非负。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.Tracking.jointCost_nonneg`](../ILeanSafeAutonomyCBF/Synthesis/OCBFContinuous.lean#L42) |
+| 适用限制 | 作优化比较时另需平方信号可积。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-150"></a>
+
+### FOC-150 · 可执行参考的零代价最优性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Zero cost for an executable reference |
+| 来源 | [第 8.2.2.3 节 · 联合积分与最优性迁移（项目补充定理）](Chapter8Coverage.md#cost8223) |
+| 数学假设 | 实际执行留在定义域并逐时等于输入参考，零松弛满足所有行。 |
+| 数学结论 | 该过程为联合积分问题全局最优解，代价为零。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.Tracking.jointOptimal_exact`](../ILeanSafeAutonomyCBF/Synthesis/OCBFContinuous.lean#L48) |
+| 适用限制 | 不保证轨迹唯一或首个输入可一直保持。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-151"></a>
+
+### FOC-151 · 连续联合执行推出物理可行性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Physical feasibility of a joint execution |
+| 来源 | [第 8.2.2.3 节 · 联合积分与最优性迁移（项目补充定理）](Chapter8Coverage.md#cost8223) |
+| 数学假设 | 连续问题可行，初始层、递推正则性与比较条件成立，低层投影合格，实际扰动有界。 |
+| 数学结论 | 实际执行满足物理输入、状态上下界和安全条件。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.Tracking.Joint.physical`](../ILeanSafeAutonomyCBF/Synthesis/OCBFContinuous.lean#L65) |
+| 适用限制 | 不负责给出解或证明跟踪收敛。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-152"></a>
+
+### FOC-152 · 输入跟踪与松弛积分分解
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Decomposition of the joint cost |
+| 来源 | [第 8.2.2.3 节 · 联合积分与最优性迁移（项目补充定理）](Chapter8Coverage.md#cost8223) |
+| 数学假设 | 联合执行有效，输入偏差和松弛的平方分别可积。 |
+| 数学结论 | 联合代价等于物理跟踪代价加权重乘松弛平方积分。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.Tracking.ValidJoint.cost_split`](../ILeanSafeAutonomyCBF/Synthesis/OCBFContinuous.lean#L72) |
+| 适用限制 | 比较同一过程及同一终时。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-153"></a>
+
+### FOC-153 · 联合积分最优的代价差判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Cost difference criterion for joint optimality |
+| 来源 | [第 8.2.2.3 节 · 联合积分与最优性迁移（项目补充定理）](Chapter8Coverage.md#cost8223) |
+| 数学假设 | 当前过程和松弛是有效候选。 |
+| 数学结论 | 联合最优当且仅当对所有有效竞争者，松弛费用的超额不大于跟踪代价的节省。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.Tracking.ValidJoint.optimal_iff`](../ILeanSafeAutonomyCBF/Synthesis/OCBFContinuous.lean#L80) |
+| 适用限制 | 竞争者取自身状态和参考。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-154"></a>
+
+### FOC-154 · 零松弛下物理最优性迁移
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Transfer of a physical optimum at zero slack |
+| 来源 | [第 8.2.2.3 节 · 联合积分与最优性迁移（项目补充定理）](Chapter8Coverage.md#cost8223) |
+| 数学假设 | 物理最优解以零松弛满足联合约束，每个有效联合竞争者均物理可行。 |
+| 数学结论 | 该解也是联合积分问题的全局最优解。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.Tracking.PhysicalOptimum.joint_of_zero`](../ILeanSafeAutonomyCBF/Synthesis/OCBFContinuous.lean#L91) |
+| 适用限制 | 不要求两可行域相同，零松弛为充分条件。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-155"></a>
+
+### FOC-155 · 沿候选状态比较推出积分最优
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Pointwise comparison on the candidate state graph |
+| 来源 | [第 8.2.2.3 节 · 联合积分与最优性迁移（项目补充定理）](Chapter8Coverage.md#cost8223) |
+| 数学假设 | 有效候选沿程逐点最优，每个竞争决策在候选状态处都有代价不增的可行替代。 |
+| 数学结论 | 候选为联合积分全局最优解。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.Tracking.ValidJoint.optimal_of_pointwise`](../ILeanSafeAutonomyCBF/Synthesis/OCBFContinuous.lean#L108) |
+| 适用限制 | 可行替代只用于逐点比较，不能省略跨状态条件。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+## 第 8.2.2.3 节 · 采样保持与递归可行性
+
+<a id="foc-156"></a>
+
+### FOC-156 · 保持时长与损失率的边界
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Hold duration and zero loss rate |
+| 来源 | [第 8.2.2.3 节 · 采样保持与递归可行性（项目补充定理）](Chapter8Coverage.md#hold8223) |
+| 数学假设 | 单行损失率非负。 |
+| 数学结论 | 裕量条件等价于零损失率且初始非负，或正损失率且时长不超过裕量除以损失率。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.Tracking.ocbf_hold_margin_iff`](../ILeanSafeAutonomyCBF/Synthesis/OCBFHold.lean#L27) |
+| 适用限制 | 这是给定损失界的判据，不声称物理安全的必要性。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-157"></a>
+
+### FOC-157 · 半开保持段延伸到终点
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Closing a half-open hold estimate |
+| 来源 | [第 8.2.2.3 节 · 采样保持与递归可行性（项目补充定理）](Chapter8Coverage.md#hold8223) |
+| 数学假设 | 正长度区间上有非负损失率、足够初始裕量、半开段损失估计及旧输入行的左连续性。 |
+| 数学结论 | 同一裕量证书覆盖闭段。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.Tracking.ocbf_hold_of_Ico`](../ILeanSafeAutonomyCBF/Synthesis/OCBFHold.lean#L35) |
+| 适用限制 | 终点评估使用旧输入。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-158"></a>
+
+### FOC-158 · 保持输入满足整段硬约束
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Hard feasibility during a hold |
+| 来源 | [第 8.2.2.3 节 · 采样保持与递归可行性（项目补充定理）](Chapter8Coverage.md#hold8223) |
+| 数学假设 | 采样对可行，实际轨迹上每条收紧硬行有保持裕量证书。 |
+| 数学结论 | 旧输入在整个闭段满足输入盒与所有硬行。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.Tracking.ocbf_hard_on_hold`](../ILeanSafeAutonomyCBF/Synthesis/OCBFHold.lean#L59) |
+| 适用限制 | 旧松弛可以失效。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-159"></a>
+
+### FOC-159 · 终点重选松弛的后继见证
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Feasible restart with refreshed slack |
+| 来源 | [第 8.2.2.3 节 · 采样保持与递归可行性（项目补充定理）](Chapter8Coverage.md#hold8223) |
+| 数学假设 | 区间有序，采样决策可行且各硬行裕量覆盖闭段。 |
+| 数学结论 | 旧输入搭配终点残差正部构成后继可行决策。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.Tracking.ocbf_restart`](../ILeanSafeAutonomyCBF/Synthesis/OCBFHold.lean#L68) |
+| 适用限制 | 不要求旧输入在后继最优。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-160"></a>
+
+### FOC-160 · 有限步递归可行性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Finite recursive feasibility |
+| 来源 | [第 8.2.2.3 节 · 采样保持与递归可行性（项目补充定理）](Chapter8Coverage.md#hold8223) |
+| 数学假设 | 给定分段执行、可行时选取最优对的求解规则和所选最优对的逐段裕量，初始点可行。 |
+| 数学结论 | 全部采样点直至末次重启均可行。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.Tracking.OCBFRun.recursive`](../ILeanSafeAutonomyCBF/Synthesis/OCBFHold.lean#L100) |
+| 适用限制 | 不假设后继已可行，不证明执行存在。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-161"></a>
+
+### FOC-161 · 采样最优与半开段施加
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Optimal samples and applied inputs |
+| 来源 | [第 8.2.2.3 节 · 采样保持与递归可行性（项目补充定理）](Chapter8Coverage.md#hold8223) |
+| 数学假设 | 有合格的有限步执行与初始可行性，当前索引严格小于步数。 |
+| 数学结论 | 采样对最优，半开段内实际输入等于对应保持命令且硬约束成立。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.Tracking.OCBFRun.active`](../ILeanSafeAutonomyCBF/Synthesis/OCBFHold.lean#L110) |
+| 适用限制 | 不声称段内仍逐时最优。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-162"></a>
+
+### FOC-162 · 多段受扰执行的闭时域安全
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Intersample safety of disturbed runs |
+| 来源 | [第 8.2.2.3 节 · 采样保持与递归可行性（项目补充定理）](Chapter8Coverage.md#hold8223) |
+| 数学假设 | 有限步执行与初始可行性，递推链初值、正则性、比较条件、低层实际投影及扰动预算成立。 |
+| 数学结论 | 整个闭时域包括切换点与终点满足全部安全函数和状态上下界。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.Tracking.OCBFRun.safe`](../ILeanSafeAutonomyCBF/Synthesis/OCBFHold.lean#L126) |
+| 适用限制 | 已给定分段单侧解，不保证任意采样周期适用。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
 <a id="maintenance"></a>

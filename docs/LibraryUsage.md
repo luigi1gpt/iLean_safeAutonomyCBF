@@ -1,5 +1,7 @@
 # CBF 理论库的使用方式与最终定位
 
+**[第 8.2.2.3 节 · 联合控制器调用](#joint-controller)** · [整段最优](Chapter8Coverage.md#cost8223) · [采样保持](Chapter8Coverage.md#hold8223) · [备注 8.1](Chapter8Coverage.md#remark81)
+
 **[第 8.2.2.2 节 · 硬约束调用](#hard-limits)** · [共同输入](Chapter8Coverage.md#joint8222) · [反例 172](Assumptions.md#hard-noise-172) · [反例 173](Assumptions.md#lower-noise-173)
 
 **[第 8.2.2 节引言及第 8.2.2.1 节 · 开发版软跟踪](#moving-reference)** · [参考导数](Chapter8Coverage.md#moving822) · [反例 171](Assumptions.md#frozen-target-171)
@@ -3460,6 +3462,40 @@ lake --no-cache build Tests.Counterexamples.RACBFHold Tests.RACBFHoldReserve
 lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.RACBFHold
 lake -d integration/Downstream --no-cache env leanchecker --verbose IntegralDemo.RACBFHold
 ```
+
+<a id="joint-controller"></a>
+
+## 开发版 · 从共同输入到 OCBF 采样安全
+
+使用 `efc51a8` 之后含本节的开发源码。`v0.7.0` 不含这些声明。[独立消费者](../integration/Downstream/IntegralDemo/JointController.lean)通过总入口取用主库，在自己的下游工程复用 [HardLimits](../integration/Downstream/IntegralDemo/HardLimits.lean) 的模型。
+
+先指定 `OCBFSpec` 的硬行配置、输出、时变状态参考、正衰减率和非负松弛罚权，输入参考来自 `Tracking`。省略软、硬预算时二者均为零。加入非零预算时，分别证明误差导数的扰动投影和状态扰动的范数满足所用上界。对每个时刻按需调用以下接口。
+
+```lean
+import ILeanSafeAutonomyCBF
+
+open SafeAutonomyCBF SafeAutonomyCBF.FreeOCP
+
+variable {E U ι κ σ : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [NormedAddCommGroup U] [NormedSpace ℝ U] {P : FreeOCP E U ι κ σ}
+  (D : P.Tracking) (C : OCBFSpec E σ κ) (t : ℝ) (x : E)
+
+example (u : U) (hu : u ∈ P.hardInputs C.rows (C.hardBudget t) t x)
+    (hc : IsCompact P.sys.inputs) : (D.ocbf C t x).HasOptimum := by
+  have hf := (D.ocbf_isFeasible_iff C t x).mpr ⟨u, hu⟩
+  exact D.ocbf_hasOptimum C t x hc hf
+
+example (hβ : 0 < C.weight)
+    (h : (D.ocbf C t x).Feasible (D.reference t x, 0)) :
+    (D.ocbf C t x).IsOptimal (D.reference t x, 0) :=
+  (D.ocbf_exact_unique C t x hβ h _).mpr rfl
+```
+
+- [点态求解](Chapter8Coverage.md#geometry8223)中，给出硬域见证即可引入自由松弛。若输入为实内积空间且罚权为正，可在相同紧性与可行性条件下调用 `ocbf_hasUniqueOptimum`。矩阵接口 `ocbf_matrix_iff` 的 `.inr none` 是唯一带松弛的行。
+- [整段比较](Chapter8Coverage.md#cost8223)中，先给出 `Execution`、定义域、逐时可行对和两个平方信号的可积性。以 `ValidJoint.optimal_iff` 比较所有竞争轨迹。若直接参考可执行且零松弛满足每一行，可以改用 `jointOptimal_exact`。
+- [采样执行](Chapter8Coverage.md#hold8223)中，`ocbf_restart` 给出旧输入与新松弛的终点见证。构造 `OCBFRun` 后，`recursive` 证明直到终点的采样问题均可行，`active` 确认实际命令，`safe` 还需要高阶链、低层投影和扰动界。
+
+下游实例以输入 1 抵消扰动 $-1$，状态目标固定为 1，允许输入在上界，安全函数 $x-1$ 沿程为零。两段各长 $1/2$，软硬预算均取 1。分别验证[联合决策与零代价](../integration/Downstream/IntegralDemo/JointController.lean#L34)和[重启与采样间安全](../integration/Downstream/IntegralDemo/JointController.lean#L88)。直接采用参考的依据是零松弛可行性，保持安全另有独立的逐行证明。
 
 <a id="hard-limits"></a>
 
