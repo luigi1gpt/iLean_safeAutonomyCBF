@@ -1,5 +1,7 @@
 # 数学假设与反例清单
 
+[反例 176 · 渐近逼近](#recovery-rate-176) · [反例 177 · 扰动抵消](#recovery-noise-177) · [反例 178 · 最优值不取到](#recovery-attainment-178) · [一阶恢复](Chapter8Coverage.md#deadline8231)
+
 [反例 174 · 首个最优输入的保持](#ocbf-hold-174) · [反例 175 · 逐时最优和积分最优](#ocbf-cost-175) · [联合控制器](Chapter8Coverage.md#rows8223)
 
 [反例 172 · 标称行与真实安全](#hard-noise-172) · [反例 173 · 二阶低层扰动](#lower-noise-173) · [硬约束核查](Chapter8Coverage.md#hard8222)
@@ -5521,3 +5523,49 @@ $$
 $$
 
 因此第一条轨迹即使重选任意可行松弛也无法在式 (8.27) 取到最优。第二条只提供严格更优的竞争者。本例适用于允许上述反馈参考的模型，未检验额外要求误差输入系数处处非零的更强命题。两条轨迹使用各自的状态，固定一个状态做瞬时代价比较无法排除跨轨迹改进。
+
+<a id="recovery-rate-176"></a>
+
+## 反例 176 · 每时增长最快且整段最优，仍然到不了边界
+
+[反例 176 汇总](../Tests/Counterexamples/Recovery.lean#L315) · [反例 176 源文件](../Tests/Counterexamples/Recovery.lean) · [第 8.2.3.1 节核查](Chapter8Coverage.md#cost8231)
+
+考察一阶安全函数 $b(x)=x$、输入 $0\le u\le1$、状态盒 $[-2,2]$ 及无扰动系统 $\dot x=-x-1+u$。从零出发的[原规划](../Tests/Counterexamples/Recovery.lean#L87)取 $x^*=0,u^*=1$，代价为零。另从越界状态 $x(0)=-1$ 开始恢复。这一步直接给出负初值，没有主张原无扰动最优轨迹自行越界。
+
+任取有限 $T>0$ 与奖励系数 $K>0$。令 $u=1,\ \delta=0,\ c(t)=e^{-t}$，则 $x(t)=-e^{-t}$，实际增长率等于处处严格正的 $c$。保留的硬行与软行同时可行。沿此轨迹，三元决策[逐时唯一最优](../Tests/Counterexamples/Recovery.lean#L201)，增长率也已最大。它还是[整段积分最优解](../Tests/Counterexamples/Recovery.lean#L288)，代价为 $-K(1-e^{-T})$。
+
+为何换一个输入也无济于事？任意允许输入都满足 $\dot x+x=u-1\le0$。因此 $e^t x(t)$ 不增，[所有执行均有](../Tests/Counterexamples/Recovery.lean#L111) $x(t)\le-e^{-t}<0$。任一合格恢复决策的[累计增长](../Tests/Counterexamples/Recovery.lean#L262)满足
+
+$$
+\int_0^T c(t)\,dt\le 1-e^{-T}<1=-b(x(0)).
+$$
+
+即使时域取得很长，有限时刻依然差一个正数。若 $T\ge 1/\varepsilon$，则没有合格决策能在整个时域保持 $c\ge\varepsilon>0$。这也说明额外的正下限需要检查可行性。修正结论见[累计下界和首次到达](Chapter8Coverage.md#deadline8231)。
+
+<a id="recovery-noise-177"></a>
+
+## 反例 177 · 正的标称速率被有界均匀扰动抵消
+
+[反例 177 汇总](../Tests/Counterexamples/RecoveryNoise.lean#L306) · [反例 177 源文件](../Tests/Counterexamples/RecoveryNoise.lean) · [第 8.2.3.1 节核查](Chapter8Coverage.md#executed8231)
+
+取 $\dot x=u+Z$、$u\in[0,1]$、$b(x)=x$，状态盒为 $[-5,5]$。在区间 $[-3,-2]$ 上均匀抽取一次 $Z$，整条轨迹使用同一个样本。每一时刻都有[相同的均匀边缘分布](../Tests/Counterexamples/RecoveryNoise.lean#L36)，时间之间完全相关。无扰动原规划从 $t=-1,x=0$ 出发，取 $x^*(t)=t+1,u^*=1$。实际先执行 $u=1$，在 $t=0$ 已有 $x(0)=1+Z\le-1$。
+
+在 $[0,1]$ 上重启，使用满足 $F(x,x)=x$ 的参考映射 $F(r,x)=x-(x-r)x$。任意 $K>0$ 下，$(u,\delta,c)=(1,0,1)$ 沿 $x(t)=(1+Z)(t+1)$ [逐时最优](../Tests/Counterexamples/RecoveryNoise.lean#L210)，该执行也[积分最优](../Tests/Counterexamples/RecoveryNoise.lean#L228)。但任何允许输入均有 $\dot b=u+Z\le-1$，[全部执行](../Tests/Counterexamples/RecoveryNoise.lean#L244)均满足 $x(t)\le-1-t$。
+
+[失败事件的概率等于 1](../Tests/Counterexamples/RecoveryNoise.lean#L294)只针对上述概率模型和恢复时域。已知有界或各时刻边缘均匀，仍需核实扰动方向及控制能力。可改用实际投影下界，或从标称增长中扣除覆盖整组扰动的裕量。本例即使知道完整支持集，也没有足够的输入能力保证正净增长。
+
+<a id="recovery-attainment-178"></a>
+
+## 反例 178 · 严格正约束可使最优值不取到，奖励也可能选慢速
+
+[反例 178 汇总](../Tests/Counterexamples/RecoveryAttainment.lean#L268) · [反例 178 源文件](../Tests/Counterexamples/RecoveryAttainment.lean) · [第 8.2.3.1 节核查](Chapter8Coverage.md#optimum8231)
+
+取 $\dot x=u$、$u\in[-1,1]$、$b(x)=x$，原规划 $x^*=1-t,\ u^*=-1$。仅比较越界重启点 $t=0,x=-1$ 的[三元决策](../Tests/Counterexamples/RecoveryAttainment.lean#L129)。保留其他行后，约束为 $0<c\le u\le1,\ \delta\ge-4u$，代价为 $(u+1)^2+\delta^2-Kc$。当 $K>0$，固定 $u$ 取 $\delta=0,c=u$ 最优。于是只需求 $1+(2-K)u+u^2$ 在 $(0,1]$ 上的最小值。
+
+| 本例的奖励系数 | 单点结果 |
+| --- | --- |
+| $0<K\le2$ | [下确界为 1](../Tests/Counterexamples/RecoveryAttainment.lean#L181)，只有趋近被排除的 $u=0$ 才能逼近，[无最优解](../Tests/Counterexamples/RecoveryAttainment.lean#L196)。 |
+| $2<K<4$ | [唯一最优](../Tests/Counterexamples/RecoveryAttainment.lean#L230)为 $u=c=(K-2)/2,\ \delta=0$。例如 $K=3$ 只取一半的最大速率。 |
+| $K\ge4$ | [唯一最优](../Tests/Counterexamples/RecoveryAttainment.lean#L236)为 $u=c=1,\ \delta=0$，此时才达到最大可行速率。 |
+
+加入 $c\ge\varepsilon>0$ 时，[修正问题存在最优解当且仅当](../Tests/Counterexamples/RecoveryAttainment.lean#L160) $\varepsilon\le1$。这些阈值来自本例的参考及代价系数，不能直接套用到其他系统或整段积分优化。

@@ -218,3 +218,9 @@ case	role	path	declaration
 174	module	Tests/Counterexamples/OCBFHold.lean	-
 175	main	Tests/Counterexamples/OCBFCost.lean	counterexample175
 175	module	Tests/Counterexamples/OCBFCost.lean	-
+176	main	Tests/Counterexamples/Recovery.lean	counterexample176
+176	module	Tests/Counterexamples/Recovery.lean	-
+177	main	Tests/Counterexamples/RecoveryNoise.lean	counterexample177
+177	module	Tests/Counterexamples/RecoveryNoise.lean	-
+178	main	Tests/Counterexamples/RecoveryAttainment.lean	counterexample178
+178	module	Tests/Counterexamples/RecoveryAttainment.lean	-
