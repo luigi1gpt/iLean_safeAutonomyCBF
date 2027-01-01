@@ -10,7 +10,9 @@
 
 [联合控制器](#rows8223) · [矩阵与可行性](#geometry8223) · [积分最优性](#cost8223) · [采样间安全](#hold8223) · [备注 8.1](#remark81) · [验收](#verification8223)
 
-本页覆盖第 8.1 节至第 8.2.2.3 节的式 (8.1)–(8.34)，原书印刷第 110–117 页（PDF 第 126–133 页）。沿用第 1 章式 (1.1)–(1.5) 对运行代价、终端代价和过程约束的区分，复用第 2.5 节的控制仿射系统与输入盒。稳定基线为 `v0.7.0`。五个阶段的开发基线依次为 `039bd7a`、`9f9dc97`、`7764a6c`、`fe042a9`、`efc51a8`。当前止于备注 8.1，项目版本仍为 `0.7.0`。
+[式 (8.35)–(8.36)](#robust8231) · [首次到达](#deadline8231) · [式 (8.37)](#program8231) · [增长与取到性](#optimum8231) · [式 (8.38)](#cost8231) · [实际执行与切换](#executed8231) · [验收](#verification8231)
+
+本页覆盖第 8.1 节至第 8.2.3.1 节的式 (8.1)–(8.38)，原书印刷第 110–119 页（PDF 第 126–135 页）。沿用第 1 章式 (1.1)–(1.5) 对运行代价、终端代价和过程约束的区分，复用第 2.5 节的控制仿射系统与输入盒。稳定基线为 `v0.7.0`。六个阶段的开发基线依次为 `039bd7a`、`9f9dc97`、`7764a6c`、`fe042a9`、`efc51a8`、`4bfd0c0`。当前止于一阶约束恢复，项目版本仍为 `0.7.0`。
 
 **为何要分两步检查？** 第一步同时选择终时、轨迹和控制。第二步固定参考及其终时，允许实际动力学有扰动，优化的是输入跟踪误差。两步的比较对象和代价都可能不同。即使第一步内部仅做归一化，若分母取决于终时，也需要重新验证最优性。
 
@@ -763,8 +765,133 @@ $$
 - `leanchecker` 内核重放通过，按源码逐项比对清单。含总入口的主库 295 个模块、示例 142 个、测试 445 个和项目下游 97 个，共 979 个。补入标称调参检验后，重新构建测试集、单独重放 `Tests.OCBF` 并重跑公理审计。
 - 独立路径依赖工程另行构建主库与消费者，逐字节核对源码及 9 个依赖的锁定版本，独立重放 97 个消费者模块。对 1754 条索引声明调用 `#check` 和 `#print axioms`，5 条无公理依赖，其余只涉及 `propext`、`Classical.choice`、`Quot.sound`。另核实 11 处直接调用和[指南示例](LibraryUsage.md#joint-controller)。
 
+<a id="robust8231"></a>
+
+## 第 8.2.3.1 节 · 已知扰动界下的式 (8.35)–(8.36)
+
+原书印刷第 118–119 页（PDF 第 134–135 页）。本节讨论一阶行 $b(x)\ge0$。先区分两种初值。已经安全时，需要证明实际执行不会越界。若在 $a=t_1$ 已有 $b(x(a))<0$，需要证明何时能首次到零、何时能严格为正，以及切换后如何保持。初始就越界的时段不能宣称始终安全。
+
+在 $\dot x=f(x)+g(x)u+w$ 中令 $L=Db(x)$、$n=L_f b(x)+L_g b(x)u$。沿给定可微解有 $\dot b=n+Lw$。对同一输入 $u$，[`RobustLower`](../ILeanSafeAutonomyCBF/Recovery/Robust.lean#L35) 要求每个允许的扰动都使实际导数至少为指定的 $r$。因此两种鲁棒行均可写成
+
+$$
+\forall w\in D,\quad n+Lw\ge r
+\quad\Longleftrightarrow\quad n\ge r+M_D(L).
+$$
+
+| 对应式 | 扰动集合 | 精确裕量 |
+| --- | --- | --- |
+| [(8.35)](../ILeanSafeAutonomyCBF/Recovery/Robust.lean#L75) | 范数球 $\lVert w\rVert\le W$，$W\ge0$ | $\lVert L\rVert W$，使用状态范数对应的算子范数 |
+| [(8.36)](../ILeanSafeAutonomyCBF/Recovery/Robust.lean#L145) | $w=\sum_i r_i v_i$，各系数独立满足 $\lvert r_i\rvert\le W_i$，$W_i\ge0$ | $\sum_i\lvert L v_i\rvert W_i$，取坐标方向即得逐分量版本 |
+
+令 $r=-\alpha(b)$ 即得原书两式。对任意有限方向族，[最小投影](../ILeanSafeAutonomyCBF/Recovery/Robust.lean#L107)由与投影符号相反的盒角点达到。对整个扰动集，这些条件是充要的。若只关心一个样本则可能保守，例如 $n=0,L=1,w=1$ 实际增长为正，却无法对 $[-1,1]$ 保证非负。[保守性](../Tests/RecoveryRobust.lean#L49)、[零宽分量](../Tests/RecoveryRobust.lean#L57)与[混合符号最小投影为 $-8$](../Tests/RecoveryRobust.lean#L64)均有测试。
+
+[沿解安全](../ILeanSafeAutonomyCBF/Recovery/Robust.lean#L55)另需给定实际解、沿程可微、初值非负、实际扰动在集合内及沿程鲁棒行。负半轴上的扩展增益满足 $y<0\Rightarrow\alpha(y)\le0$，因此假如安全值变负，导数必非负。这个比较论证避免预先假设轨迹从不越界。两类扰动集见[范数球](../Tests/RecoveryRobust.lean#L89)及[分量盒](../Tests/RecoveryRobust.lean#L95)正例。
+
+[FOC-163](TheoremIndex.md#foc-163) · [FOC-164](TheoremIndex.md#foc-164) · [FOC-165](TheoremIndex.md#foc-165) · [FOC-166](TheoremIndex.md#foc-166) · [FOC-167](TheoremIndex.md#foc-167) · [FOC-168](TheoremIndex.md#foc-168) · [FOC-169](TheoremIndex.md#foc-169) · [FOC-170](TheoremIndex.md#foc-170) · [FOC-171](TheoremIndex.md#foc-171)
+
+<a id="deadline8231"></a>
+
+## 从负初值到首次恢复需要多长时间
+
+令 $y(t)=b(x(t))$，初始缺口 $\Delta=-y(a)>0$。[`Evolves`](../ILeanSafeAutonomyCBF/Recovery/Deadline.lean#L25) 指明在给定闭区间 $[a,d]$ 上的实际导数，端点用区间内导数。以下结果独立于优化器。
+
+1. **精确判据。** 若实际导数非负且可积，$t\in[a,d]$，则截至 $t$ 曾经达到 $y\ge0$ 当且仅当 $\int_a^t\dot y(s)\,ds\ge\Delta$。把两处不等号同时换成严格大于，就得到进入 $y>0$ 的充要条件。可积性用于微积分基本定理，非负性使终值能代表截至该时刻的最大值。
+2. **累计下界。** 实际导数与下界 $r$ 均可积，且只在 $y<0$ 时要求 $\dot y\ge r$。若某个 $t\le d$ 满足 $\int_a^t r(s)\,ds\ge\Delta$，则必有首个零点 $s_*\in[a,t]$。否则至 $t$ 一直为负，积分即得矛盾。连续性和零点集的紧性给出首次到达。这个下界判据只保证充分性。
+3. **统一净速率。** 若越界期间 $\dot y\ge\varepsilon>0$，且解覆盖下列期限，则[首次到达](../ILeanSafeAutonomyCBF/Recovery/Deadline.lean#L138)满足
+
+$$
+s_*\le a+\frac{\Delta}{\varepsilon}\le d,\qquad
+y(s_*)=0,\qquad y(t)<0\quad(a\le t<s_*).
+$$
+
+第三条使用中值不等式，无须额外假设导数可积。若整段都保持统一净速率，则 $s_*<t\le d$ 时有 $y(t)>0$。要仅凭期限保证段内存在严格正值，应留出严格大于 $\Delta/\varepsilon$ 的执行时长。
+
+| 边界检查 | 结果 |
+| --- | --- |
+| [$y=2t-5,\ a=1$](../Tests/RecoveryDeadline.lean#L30) | $\Delta=3,\varepsilon=2$，首次到零恰为 $5/2$。[到 2 仍未到达，到 $5/2$ 尚未严格为正](../Tests/RecoveryDeadline.lean#L39)。 |
+| [$y=t^2-1$](../Tests/RecoveryDeadline.lean#L70) | 起始导数为零，没有全段统一正下界。到 1 的累计增长为 1，仍可恢复。 |
+| [只在越界处控制导数](../Tests/RecoveryDeadline.lean#L91) | 进入安全集后可以减速。若在首次到达时立即[切换为零导数](../Tests/RecoveryDeadline.lean#L53)，可一直停在边界。 |
+
+[FOC-172](TheoremIndex.md#foc-172) · [FOC-173](TheoremIndex.md#foc-173) · [FOC-174](TheoremIndex.md#foc-174) · [FOC-175](TheoremIndex.md#foc-175) · [FOC-176](TheoremIndex.md#foc-176) · [FOC-177](TheoremIndex.md#foc-177) · [FOC-178](TheoremIndex.md#foc-178) · [FOC-179](TheoremIndex.md#foc-179) · [FOC-180](TheoremIndex.md#foc-180)
+
+<a id="program8231"></a>
+
+## 式 (8.37) · 正的标称增长与保留约束
+
+[`recoveryQP`](../ILeanSafeAutonomyCBF/Synthesis/RecoveryQP.lean#L65) 从原联合控制器中仅替换指定越界行 $j$。在固定时刻与实际状态，决策 $((u,\delta),c)$ 必须同时满足
+
+$$
+u\in U,\quad u\in H_i\ (i\ne j),\quad
+R_{\rm soft}(u)\le\delta,\quad 0<c\le n_j(u).
+$$
+
+保留的安全行、状态上下界、跟踪软行沿用原有预算。式 (8.37) 本身只约束标称项 $n_j$。没有擅自将未知扰动改成零，也没有强加统一正下限。应用时选一阶安全函数，通用行的代数等式本身不检查相对阶。无上限松弛可取 $\max(0,R_{\rm soft}(u))$，故单点可行当且仅当保留硬集内有正标称增长输入。
+
+若有限非空的多条越界行共用一个正速率，则[充要条件](../ILeanSafeAutonomyCBF/Synthesis/RecoveryOptimum.lean#L83)是同一保留硬可行输入使所有对应速率均严格为正，可取其最小值。[两行 $u,-u$](../Tests/RecoveryProgram.lean#L68) 逐行可行但没有共同输入，[两行 $1+u,1-u$](../Tests/RecoveryProgram.lean#L81) 可共享正速率。这里验证的是单点合取，后续执行定理针对选定的单行。
+
+[FOC-181](TheoremIndex.md#foc-181) · [FOC-182](TheoremIndex.md#foc-182) · [FOC-183](TheoremIndex.md#foc-183)
+
+<a id="optimum8231"></a>
+
+## 增长奖励、最大速率及最优解是否取到
+
+设 $J_0(u)$ 为取最小平方松弛后的基础代价。对于 $K>0$，最优决策若存在，必有 $c=n_j(u)$。当输入固定时，直接增大尚未饱和的 $c$ 就能降低代价。换输入后基础代价也改变，故候选规范决策最优的[精确判据](../ILeanSafeAutonomyCBF/Synthesis/RecoveryOptimum.lean#L61)为对每个可行正速率输入 $v$ 都有
+
+$$
+K\big(n_j(v)-n_j(u)\big)\le J_0(v)-J_0(u).
+$$
+
+- 紧输入集下，若严格恢复问题非空，保留硬集是紧集，连续标称率在其上[取得正的最大值](../ILeanSafeAutonomyCBF/Synthesis/RecoveryOptimum.lean#L122)。这与带跟踪代价的最优决策是两个问题。
+- [反例 178](Assumptions.md#recovery-attainment-178) 中最大速率为 1，但 $0<K\le2$ 时严格正域内无最优解，$K=3$ 时唯一最优速率仅为 $1/2$。本例达到最快速率的阈值是 $K\ge4$。
+- 单独加入 $c\ge\varepsilon>0$，紧输入集、正奖励和修正问题非空足以[保证最优解存在](../ILeanSafeAutonomyCBF/Synthesis/RecoveryOptimum.lean#L134)。约化后是紧集上的连续函数最小化。[固定 $c=\varepsilon$ 与正下限有相同的输入可行条件](LibraryUsage.md#first-order-recovery)，但前者的奖励是常数，两者目标可能选出不同输入。见[非零松弛正例](../Tests/RecoveryProgram.lean#L47)和[下限测试](../Tests/RecoveryProgram.lean#L58)。
+
+[FOC-184](TheoremIndex.md#foc-184) · [FOC-185](TheoremIndex.md#foc-185) · [FOC-186](TheoremIndex.md#foc-186) · [FOC-187](TheoremIndex.md#foc-187) · [FOC-188](TheoremIndex.md#foc-188) · [FOC-189](TheoremIndex.md#foc-189) · [FOC-190](TheoremIndex.md#foc-190) · [FOC-191](TheoremIndex.md#foc-191) · [FOC-192](TheoremIndex.md#foc-192)
+
+<a id="cost8231"></a>
+
+## 式 (8.38) · 整段积分目标与反例 176
+
+沿用原书的固定比较时域。越界时重启的做法是将新问题的初始时刻设为 $a=t_1$，只比较同一固定恢复段 $[a,d]$ 上的合格执行。若各竞争者在 $t_1$ 前完全相同，前缀代价在比较中相消。没有优化依赖于决策的首次到达时刻。
+
+$$
+J_{\rm rec}=\int_a^d\left(\beta\delta(t)^2+
+\lVert u(t)-u_{\rm ref}(t,x(t))\rVert^2-Kc(t)\right)\,dt
+=J_{\rm joint}-K\int_a^d c(t)\,dt .
+$$
+
+[`ValidRecovery`](../ILeanSafeAutonomyCBF/Synthesis/RecoveryCost.lean#L31) 要求同一受扰系统和初态的执行、时域与状态域、逐时联合行、跟踪代价、松弛平方、增长决策与标称增长可积。[积分等式](../ILeanSafeAutonomyCBF/Synthesis/RecoveryCost.lean#L48)在此基础上成立。全局最优要求任一合格竞争轨迹的额外增长奖励不超过其基础代价增量。特别地，零基础代价加上最大的累计增长决策已经足够。逐时比较只固定一个状态，整段比较需沿各自实际轨迹取参考。
+
+**[反例 176](Assumptions.md#recovery-rate-176)** 同时满足逐时唯一最优、每时刻增长最快、整段积分最优及严格递增。取 $\dot x=-x-1+u,\ u\in[0,1],\ b=x,\ x(0)=-1$。无扰动时 $u=1$ 给出 $x=-e^{-t}$，$c=e^{-t}>0$，但任意有限 $T$ 上累计仅有 $1-e^{-T}<1$。由 $\dot x+x\le0$，其他允许执行也无法到零。原书从严格递增推到有限时刻重新为正的推理需要[定量增长和足够时域](#deadline8231)，加大奖励系数无法弥补可达性的缺口。
+
+[FOC-193](TheoremIndex.md#foc-193) · [FOC-194](TheoremIndex.md#foc-194) · [FOC-195](TheoremIndex.md#foc-195) · [FOC-196](TheoremIndex.md#foc-196)
+
+<a id="executed8231"></a>
+
+## 从恢复决策到实际执行与切换
+
+[实际导数桥接](../ILeanSafeAutonomyCBF/Synthesis/RecoveryExecution.lean#L37)给出 $\dot y=n_j+Db_j\,w\ge c+Db_j\,w$。若不知道完整扰动界，可直接验证有符号投影的下界并累计，或只在越界时验证 $c+Db_j\,w\ge\varepsilon>0$。若有范数界，则全段施加 $c\ge\varepsilon+\lVert Db_j\rVert W$ 并检查解覆盖期限，即可推出首次到零及其后的严格正性。分量盒可通过[精确导数下界](../ILeanSafeAutonomyCBF/Recovery/Robust.lean#L131)接入标量定理。
+
+[反例 177](Assumptions.md#recovery-noise-177) 从安全的起点出发实际越界。整个执行共享一次 $Z\sim{\rm Unif}[-3,-2]$，$0\le u\le1$。虽然最优标称速率恒为 1，实际导数至多为 $-1$。在这个有界支持的具体模型上，恢复时域内失败的概率为 1。仅有分布支持有界的信息无法替代控制能力与投影下界。
+
+[切换定理](../ILeanSafeAutonomyCBF/Synthesis/RecoveryExecution.lean#L90)要求恢复段持续净增长并覆盖期限，随后给出从末状态开始的第二段受扰解、扰动集合及普通鲁棒安全行，增益在负半轴非正。两段可有不同的单侧导数。结论是被恢复的行在后段非负，不假设自动存在下一段解或最优反馈。
+
+[执行测试](../Tests/RecoveryExecution.lean#L84)取 $\dot x=u-1$，从 $-1$ 以 $u=c=2$ 恢复。[净速率](../Tests/RecoveryExecution.lean#L121)与[累计判据](../Tests/RecoveryExecution.lean#L129)均给出首次到零的期限 1。维持原输入至 2 则[严格穿越](../Tests/RecoveryExecution.lean#L139)，在 1 改用 $u=1$ 则[保持边界](../Tests/RecoveryExecution.lean#L151)。[独立下游](LibraryUsage.md#first-order-recovery)另验净速率 $3/4$、首次到达 $4/3$ 和普通控制器重新可行。
+
+[FOC-197](TheoremIndex.md#foc-197) · [FOC-198](TheoremIndex.md#foc-198) · [FOC-199](TheoremIndex.md#foc-199) · [FOC-200](TheoremIndex.md#foc-200) · [FOC-201](TheoremIndex.md#foc-201) · [FOC-202](TheoremIndex.md#foc-202)
+
+<a id="verification8231"></a>
+
+## 式 (8.35)–(8.38) 本地验收
+
+- 稳定基线 `v0.7.0`。开发基线为 [PR #88](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/pull/88) 的合并提交 `4bfd0c0`，[主分支验证](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/53091359666)对应上一阶段。本次为本地检查。
+- 新增 6 个专题模块、7 个测试模块和 1 个[独立下游案例](../integration/Downstream/IntegralDemo/FirstOrderRecovery.lean)。检查编译后的证明，40 条新增定理均被测试直接调用。反例 176–178 分别登记，汇总声明只用标准公理。
+- `lake build`、`lake build Checks`、`lake test` 通过。公理审计覆盖 895 个模块、23,678 个声明（含自动生成项）。索引、公开接口及历史记录各核对 1794 条。
+- 独立路径依赖工程逐字节比对 301 个主库源文件、98 个下游源文件，并核对构建产物清单与 9 个锁定依赖版本。在独立工程中对 1794 条声明运行 `#check` 和 `#print axioms`，5 条无公理依赖，其余只用 `propext`、`Classical.choice`、`Quot.sound`。核对 13 处直接调用，另行编译[指南中的首次到达与固定速率示例](LibraryUsage.md#first-order-recovery)。
+- `leanchecker` 内核重放全部通过，逐项比对源文件清单。主库含总入口 301 个模块、示例 142 个、测试 452 个、项目下游 98 个，共 993 个。独立工程另行重放全部 98 个下游模块。
+- 路线生成与一致性检查、文档链接与架构检查、27 项证据脚本测试及 13 项发布检查脚本测试均通过。项目版本和依赖锁文件未改动。
+
 <a id="update"></a>
 
 ## 后续维护
 
-按[入库标准](TheoremAdmission.md#chapter-membership)登记第 8 章的编号、假设、结论、证明及回链。增加结果时，分别注明比较域、终时、权重、尺度和取到性。按[路线 12](BookMap.md#step-12)的整项标准验收，第一、二项已完成。第三项尚未验收。
+按[入库标准](TheoremAdmission.md#chapter-membership)登记第 8 章的编号、假设、结论、证明及回链。增加结果时，分别注明比较域、终时、权重、尺度和取到性。按[路线 12](BookMap.md#step-12)的整项标准验收，第一、二项已完成。第三项已完成一阶恢复，仍待后续内容齐备后整体验收。

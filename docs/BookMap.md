@@ -351,7 +351,7 @@
 
 - [x] 承接第 1 章式 (1.1)–(1.5) 与第 8.1 节。建立[极值方程](../ILeanSafeAutonomyCBF/OptimalControl/Hamiltonian.lean)及[双侧变分](../ILeanSafeAutonomyCBF/OptimalControl/TimeVariation.lean)，在[单积分器模型](../ILeanSafeAutonomyCBF/OptimalControl/TripStationarity.lean)上推导自由终时必要条件，区分可行、终时局部最优及全局最优。
 - [x] 在软跟踪与连续硬约束基础上，形式化 [OCBF 联合控制器](../ILeanSafeAutonomyCBF/Synthesis/OCBF.lean)和[采样保持](../ILeanSafeAutonomyCBF/Synthesis/OCBFHold.lean)，验证共同输入、最优性迁移及有条件的多段安全。
-- [ ] 定义 8.1。用正阶和定量增长条件证明越界后的有限时间恢复，单独记录始终安全的前提。
+- [ ] 越界后的有限时间恢复。已完成一阶恢复及时间上界，待形式化定义 8.1 及相关高阶恢复条件。
 
 **第 8.1 节 · 式 (8.1)–(8.8)**　以下记录第一项的阶段成果及[本地验收](Chapter8Coverage.md#verification)。两步法中的跟踪问题已建模，后续 OCBF 控制律和定义 8.1 的恢复结论仍各自保留验收项。
 
@@ -399,7 +399,16 @@
 | [(8.28)–(8.34) 联合 QP](Chapter8Coverage.md#geometry8223) | 保留时变参考导数、共同输入和三族硬行，证明松弛消元与最优解存在唯一的充分条件。 | [矩阵与几何](../ILeanSafeAutonomyCBF/Synthesis/OCBFGeometry.lean) · [备注 8.1](Chapter8Coverage.md#remark81) |
 | [采样与重启](Chapter8Coverage.md#hold8223) | 逐段核验真实保持裕量，从首点可行推出后继可行，在扰动和初始层等条件下推出闭时域安全。 | [反例 174](Assumptions.md#ocbf-hold-174) · [临界步长和受扰正例](../Tests/OCBFHold.lean) · [下游](LibraryUsage.md#joint-controller) |
 
-第三项仍待验收。当前止于备注 8.1。
+**第 8.2.3.1 节 · 式 (8.35)–(8.38)**　稳定基线 `v0.7.0`，开发基线为 [PR #88](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/pull/88) 的合并提交 `4bfd0c0`，[主分支验证](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/53091359666)通过。第三项已完成[一阶恢复部分](Chapter8Coverage.md#verification8231)，整项仍待验收。
+
+| 原书范围 | 核查结论 | Lean 证据 |
+| --- | --- | --- |
+| [(8.35)–(8.36)](Chapter8Coverage.md#robust8231) | 范数球和分量盒分别有精确裕量，初值安全且沿程满足鲁棒行时可保持非负。 | [最坏投影](../Tests/RecoveryRobust.lean#L64) · [保守性](../Tests/RecoveryRobust.lean#L49) |
+| [(8.37)](Chapter8Coverage.md#program8231) | 单点正标称速率需与保留行共用输入。严格递增仍可能永远达不到边界，噪声还可能使实际导数为负。 | [反例 176](Assumptions.md#recovery-rate-176) · [反例 177](Assumptions.md#recovery-noise-177) · [多行共同输入](../Tests/RecoveryProgram.lean#L81) |
+| [(8.38)](Chapter8Coverage.md#cost8231) | 固定输入时用满增长率，跨输入仍需比较代价差。严格正约束可能导致最小值不取到。 | [反例 178](Assumptions.md#recovery-attainment-178) · [闭下限修正](Chapter8Coverage.md#optimum8231) |
+| [有限时间恢复](Chapter8Coverage.md#deadline8231) | 越界期间实际导数至少为 $\varepsilon>0$ 且解时长足够时，首次到零所需时间不超过初始缺口除以 $\varepsilon$。另有累计判据及切换后安全条件。 | [临界期限](../Tests/RecoveryDeadline.lean#L30) · [受扰切换](../Tests/RecoveryExecution.lean#L151) · [独立下游](LibraryUsage.md#first-order-recovery) |
+
+本次止于一阶约束。第 8.2.3.2 节和定义 8.1 保留为后续任务。
 
 <a id="step-13"></a>
 

@@ -1,5 +1,7 @@
 # CBF 理论库的使用方式与最终定位
 
+**[第 8.2.3.1 节 · 一阶恢复调用](#first-order-recovery)** · [恢复时限](Chapter8Coverage.md#deadline8231) · [目标函数](Chapter8Coverage.md#cost8231) · [切换条件](Chapter8Coverage.md#executed8231)
+
 **[第 8.2.2.3 节 · 联合控制器调用](#joint-controller)** · [整段最优](Chapter8Coverage.md#cost8223) · [采样保持](Chapter8Coverage.md#hold8223) · [备注 8.1](Chapter8Coverage.md#remark81)
 
 **[第 8.2.2.2 节 · 硬约束调用](#hard-limits)** · [共同输入](Chapter8Coverage.md#joint8222) · [反例 172](Assumptions.md#hard-noise-172) · [反例 173](Assumptions.md#lower-noise-173)
@@ -3462,6 +3464,52 @@ lake --no-cache build Tests.Counterexamples.RACBFHold Tests.RACBFHoldReserve
 lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.RACBFHold
 lake -d integration/Downstream --no-cache env leanchecker --verbose IntegralDemo.RACBFHold
 ```
+
+<a id="first-order-recovery"></a>
+
+## 第 8.2.3.1 节 · 一阶越界后何时能回到安全集
+
+当问题只给出一条实际轨迹及其导数界，可以直接导入总入口，使用下面的[首次到达定理](TheoremIndex.md#foc-178)。这里 `dy` 必须是实际导数，`a` 是负初值重启时刻，`d` 是给定解的终点。
+
+```lean
+import ILeanSafeAutonomyCBF
+
+open Set SafeAutonomyCBF.Recovery
+
+example {y dy : ℝ → ℝ} {a d ε : ℝ} (h : Evolves y dy a d)
+    (hε : 0 < ε) (h₀ : y a < 0)
+    (hr : ∀ t ∈ Icc a d, y t < 0 → ε ≤ dy t)
+    (hd : a + (-y a) / ε ≤ d) :
+    ∃ s ∈ Icc a (a + (-y a) / ε), y s = 0 ∧ ∀ t ∈ Ico a s, y t < 0 :=
+  h.hit_of_rate hε h₀ hr hd
+
+example {U : Type*} (Q : Program U) (u : U) (δ : ℝ) {ε : ℝ} (hε : 0 < ε) :
+    Q.Feasible ((u, δ), ε) ↔ ∃ c, Q.Guarded ε ((u, δ), c) := by
+  constructor
+  · exact fun h ↦ ⟨ε, h, le_rfl⟩
+  · rintro ⟨c, h, hc⟩
+    exact ⟨h.1, hε, hc.trans h.2.2⟩
+```
+
+第一个例子中的 `s` 是首个零点。若只有累计下界，改用 `Evolves.hit_of_budget`。若还需要到达后严格为正，应在整段核实统一正下界再用 `Evolves.crossing`。在零点立刻改用安全控制时，`Evolves.switch_safe` 允许左右导数不同。
+
+第二个例子比较原书建议的固定 $c=\varepsilon>0$ 与另加 $c\ge\varepsilon$ 的优化问题。给定同一输入与松弛，二者的可行性等价。固定速率时 $-K\varepsilon$ 对所有可行输入都相同，允许更高速率时奖励仍随决策而变。
+
+### 从恢复 QP 到受扰执行
+
+1. 用 `D.recoveryQP C j K t x` 替换越界行 `j`。用 `D.recovery_feasible_iff` 拆开输入、保留行、软约束和标称速率。`Program.reward_gap_iff` 比较不同输入。若要求固定下限，先证明 `Guarded` 非空，再用 `D.recovery_guarded_optimum`。
+2. 构造 `h : D.ValidRecovery C j K p δ c`，包含真实受扰解、时域、状态域、每时刻实际采用的决策与各项可积性。`h.integral` 展开目标，`h.optimal_iff_cost_gap` 用竞争执行比较整段最优性。
+3. 用 `h.evolves` 取得标量导数。只有投影信息时用 `h.hit_of_net_rate` 或 `h.hit_of_integral`。有范数上界且全段留有正净增长时用 `h.crossing_of_ball`。切换时要提供从末状态开始的下一段解和鲁棒行，才能用 `h.safe_after`。
+4. 若原本安全，直接用 `Recovery.safe_on`，由 `norm_cbf_iff` 或 `component_cbf_iff` 提供对整个扰动集的保证。相关定理见[两类裕量](Chapter8Coverage.md#robust8231)。
+
+[独立下游完整示例](../integration/Downstream/IntegralDemo/FirstOrderRecovery.lean)取 $\dot x=u-1/4$、$x(0)=-1$、$0\le u\le1$、$b=x$。输入参考为 1，状态目标为 0，权重均为 1。选择 $(1,0,1)$ 后，实际净增长为 $3/4$。按下列顺序可单独检查每个结论。
+
+| 检查点 | 直接调用与结果 |
+| --- | --- |
+| [逐时最优](../integration/Downstream/IntegralDemo/FirstOrderRecovery.lean#L122) | 可行性与奖励差额分别核实，另验[带正下限问题](../integration/Downstream/IntegralDemo/FirstOrderRecovery.lean#L143)有解。 |
+| [恢复段代价](../integration/Downstream/IntegralDemo/FirstOrderRecovery.lean#L169) | $J=-4/3$。[全局最优](../integration/Downstream/IntegralDemo/FirstOrderRecovery.lean#L175)另用零基础代价及累计速率上界证明。 |
+| [累计预算](../integration/Downstream/IntegralDemo/FirstOrderRecovery.lean#L204) | 到 $4/3$ 时累计补足 1。由[范数界与实际解](../integration/Downstream/IntegralDemo/FirstOrderRecovery.lean#L217)得到恰在段末首次到零。 |
+| [恢复普通控制器](../integration/Downstream/IntegralDemo/FirstOrderRecovery.lean#L246) | 改用 $(u,\delta)=(1/4,0)$，原行重新可行。[后段安全](../integration/Downstream/IntegralDemo/FirstOrderRecovery.lean#L259)允许一直停在边界，未要求后段最优。 |
 
 <a id="joint-controller"></a>
 

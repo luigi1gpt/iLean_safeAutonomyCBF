@@ -4,7 +4,9 @@
 
 每条主库公开具名定理或引理都有独立编号。按下表选择要证明的结论，也可用 Ctrl+F 搜索中文、英文、编号或 Lean 名称。条目中的完整声明名链接到源码对应行，复制名称即可在 Lean 中查询。
 
-**[第 8.2.2.3 节 · 联合控制器](Chapter8Coverage.md#rows8223)**　新增 29 条，全库共 1754 条。查阅[共同输入](#foc-134)、[联合 QP](#foc-141)、[积分最优](#foc-149)和[采样保持](#foc-156)。见[反例 174](Assumptions.md#ocbf-hold-174)和[反例 175](Assumptions.md#ocbf-cost-175)。
+**[第 8.2.3.1 节 · 一阶安全恢复](Chapter8Coverage.md#robust8231)**　新增 40 条，全库共 1794 条。查阅[扰动裕量](#foc-163)、[首次到达](#foc-172)、[恢复约束](#foc-181)、[最优解](#foc-184)、[积分目标](#foc-193)和[切换](#foc-197)。见[反例 176](Assumptions.md#recovery-rate-176)、[177](Assumptions.md#recovery-noise-177)、[178](Assumptions.md#recovery-attainment-178)。
+
+**[第 8.2.2.3 节 · 联合控制器](Chapter8Coverage.md#rows8223)**　本节 29 条。查阅[共同输入](#foc-134)、[联合 QP](#foc-141)、[积分最优](#foc-149)和[采样保持](#foc-156)。见[反例 174](Assumptions.md#ocbf-hold-174)和[反例 175](Assumptions.md#ocbf-cost-175)。
 
 **[第 8.2.2.2 节 · 硬安全](Chapter8Coverage.md#hard8222)**　本节 27 条。查阅[闭球裕量与高阶比较](#foc-107)、[式 (8.24)–(8.26)](#foc-111)、[沿解安全](#foc-119)和[共同输入](#foc-129)。见[反例 172](Assumptions.md#hard-noise-172)和[反例 173](Assumptions.md#lower-noise-173)。
 
@@ -25059,6 +25061,578 @@ import ILeanSafeAutonomyCBF
 | 数学结论 | 整个闭时域包括切换点与终点满足全部安全函数和状态上下界。 |
 | Lean 声明 | [`SafeAutonomyCBF.FreeOCP.Tracking.OCBFRun.safe`](../ILeanSafeAutonomyCBF/Synthesis/OCBFHold.lean#L126) |
 | 适用限制 | 已给定分段单侧解，不保证任意采样周期适用。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+## 第 8.2.3.1 节 · 两类扰动裕量
+
+<a id="foc-163"></a>
+
+### FOC-163 · 标称增长率的 Lie 分解
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Lie decomposition of nominal growth |
+| 来源 | [第 8.2.3.1 节 · 两类扰动裕量（项目补充定理）](Chapter8Coverage.md#robust8231) |
+| 数学假设 | 给定控制仿射系统、标量函数、状态和输入。 |
+| 数学结论 | 标称增长率等于漂移与控制两项 Lie 导数之和。 |
+| Lean 声明 | [`SafeAutonomyCBF.Recovery.nominal_eq`](../ILeanSafeAutonomyCBF/Recovery/Robust.lean#L39) |
+| 适用限制 | 代数恒等式，沿解求导另需可微。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-164"></a>
+
+### FOC-164 · 受扰安全值的实际导数
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Derivative along a disturbed solution |
+| 来源 | [第 8.2.3.1 节 · 两类扰动裕量（项目补充定理）](Chapter8Coverage.md#robust8231) |
+| 数学假设 | 给定闭区间受扰反馈解，安全函数沿解各点可微。 |
+| 数学结论 | 安全值的区间内导数为标称增长率加扰动投影。 |
+| Lean 声明 | [`SafeAutonomyCBF.Recovery.actual_deriv`](../ILeanSafeAutonomyCBF/Recovery/Robust.lean#L46) |
+| 适用限制 | 端点采用区间内单侧导数。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-165"></a>
+
+### FOC-165 · 鲁棒行保持非负
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Safety from a robust row |
+| 来源 | [第 8.2.3.1 节 · 两类扰动裕量（项目补充定理）](Chapter8Coverage.md#robust8231) |
+| 数学假设 | 给定受扰解、沿程可微、初值非负、增益在负半轴非正，实际扰动在集合内且沿程鲁棒行成立。 |
+| 数学结论 | 闭区间内安全值始终非负。 |
+| Lean 声明 | [`SafeAutonomyCBF.Recovery.safe_on`](../ILeanSafeAutonomyCBF/Recovery/Robust.lean#L55) |
+| 适用限制 | 只适用于已有解，未从负初值推出恢复。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-166"></a>
+
+### FOC-166 · 范数球内导数下界
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Derivative floor on a norm ball |
+| 来源 | [第 8.2.3.1 节 · 两类扰动裕量（项目补充定理）](Chapter8Coverage.md#robust8231) |
+| 数学假设 | 给定状态、同一输入、目标下界和非负半径。 |
+| 数学结论 | 对球内所有扰动成立当且仅当标称增长覆盖下界与算子范数裕量之和。 |
+| Lean 声明 | [`SafeAutonomyCBF.Recovery.robustLower_ball_iff`](../ILeanSafeAutonomyCBF/Recovery/Robust.lean#L66) |
+| 适用限制 | 不要求存在使范数取到的方向。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-167"></a>
+
+### FOC-167 · 式 (8.35) 的精确含义
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Exact norm robust CBF row |
+| 来源 | [第 8.2.3.1 节 · 两类扰动裕量（项目补充定理）](Chapter8Coverage.md#robust8231) |
+| 数学假设 | 扰动半径非负，给定增益与输入。 |
+| 数学结论 | 扣除范数裕量的行等价于所有球内扰动下的实际 CBF 行。 |
+| Lean 声明 | [`SafeAutonomyCBF.Recovery.norm_cbf_iff`](../ILeanSafeAutonomyCBF/Recovery/Robust.lean#L75) |
+| 适用限制 | 给定单个实际扰动时该裕量可能保守。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-168"></a>
+
+### FOC-168 · 分量盒的坐标表达
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Coordinate description of a component box |
+| 来源 | [第 8.2.3.1 节 · 两类扰动裕量（项目补充定理）](Chapter8Coverage.md#robust8231) |
+| 数学假设 | 有限可判等指标集，选择各坐标单位向量。 |
+| 数学结论 | 属于方向盒当且仅当逐坐标绝对值不超过对应半宽。 |
+| Lean 声明 | [`SafeAutonomyCBF.Recovery.mem_componentBox_iff`](../ILeanSafeAutonomyCBF/Recovery/Robust.lean#L97) |
+| 适用限制 | 不要求欧氏范数。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-169"></a>
+
+### FOC-169 · 扰动盒的最小有符号投影
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Least signed box projection |
+| 来源 | [第 8.2.3.1 节 · 两类扰动裕量（项目补充定理）](Chapter8Coverage.md#robust8231) |
+| 数学假设 | 有限方向、各半宽非负、连续线性泛函。 |
+| 数学结论 | 投影最小值是各方向绝对投影乘半宽之和的相反数，由角点达到。 |
+| Lean 声明 | [`SafeAutonomyCBF.Recovery.component_min`](../ILeanSafeAutonomyCBF/Recovery/Robust.lean#L107) |
+| 适用限制 | 允许零宽及重复方向。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-170"></a>
+
+### FOC-170 · 扰动盒内导数下界
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Derivative floor on a component box |
+| 来源 | [第 8.2.3.1 节 · 两类扰动裕量（项目补充定理）](Chapter8Coverage.md#robust8231) |
+| 数学假设 | 有限独立系数盒、半宽非负、固定输入。 |
+| 数学结论 | 所有盒内扰动下的导数下界等价于标称增长覆盖目标与分量裕量。 |
+| Lean 声明 | [`SafeAutonomyCBF.Recovery.robustLower_box_iff`](../ILeanSafeAutonomyCBF/Recovery/Robust.lean#L131) |
+| 适用限制 | 有耦合限制的子集可有更小的最坏损失。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-171"></a>
+
+### FOC-171 · 式 (8.36) 的精确含义
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Exact componentwise robust CBF row |
+| 来源 | [第 8.2.3.1 节 · 两类扰动裕量（项目补充定理）](Chapter8Coverage.md#robust8231) |
+| 数学假设 | 给定增益、输入、有限方向与非负半宽。 |
+| 数学结论 | 扣除分量裕量的行等价于对整个扰动盒的鲁棒 CBF 行。 |
+| Lean 声明 | [`SafeAutonomyCBF.Recovery.component_cbf_iff`](../ILeanSafeAutonomyCBF/Recovery/Robust.lean#L145) |
+| 适用限制 | 方向取坐标基才是通常的逐坐标写法。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+## 第 8.2.3.1 节 · 首次到达与恢复期限
+
+<a id="foc-172"></a>
+
+### FOC-172 · 实际导数积分与安全值变化
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Integral balance of the safety output |
+| 来源 | [第 8.2.3.1 节 · 首次到达与恢复期限（项目补充定理）](Chapter8Coverage.md#deadline8231) |
+| 数学假设 | 闭区间内有给定导数，导数区间可积，终点在区间内。 |
+| 数学结论 | 起点到该时刻的导数积分等于安全值增量。 |
+| Lean 声明 | [`SafeAutonomyCBF.Recovery.Evolves.balance`](../ILeanSafeAutonomyCBF/Recovery/Deadline.lean#L46) |
+| 适用限制 | 无需增长率非负。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-173"></a>
+
+### FOC-173 · 到达闭安全集的累计判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Exact budget for reaching the closed safe set |
+| 来源 | [第 8.2.3.1 节 · 首次到达与恢复期限（项目补充定理）](Chapter8Coverage.md#deadline8231) |
+| 数学假设 | 给定区间导数，实际导数非负且可积，期限在解区间内。 |
+| 数学结论 | 截至期限曾经非负当且仅当导数积分不小于初始缺口。 |
+| Lean 声明 | [`SafeAutonomyCBF.Recovery.Evolves.recovered_iff`](../ILeanSafeAutonomyCBF/Recovery/Deadline.lean#L60) |
+| 适用限制 | 变号时先到达再退出可能破坏必要性。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-174"></a>
+
+### FOC-174 · 进入安全集内部的累计判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Exact budget for strict positivity |
+| 来源 | [第 8.2.3.1 节 · 首次到达与恢复期限（项目补充定理）](Chapter8Coverage.md#deadline8231) |
+| 数学假设 | 给定区间导数，实际导数非负且可积，期限在解区间内。 |
+| 数学结论 | 截至期限曾经严格为正当且仅当实际积分严格大于初始缺口。 |
+| Lean 声明 | [`SafeAutonomyCBF.Recovery.Evolves.positive_iff`](../ILeanSafeAutonomyCBF/Recovery/Deadline.lean#L71) |
+| 适用限制 | 等号仅保证触及边界。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-175"></a>
+
+### FOC-175 · 沿程可积下界估计
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Integrated lower estimate |
+| 来源 | [第 8.2.3.1 节 · 首次到达与恢复期限（项目补充定理）](Chapter8Coverage.md#deadline8231) |
+| 数学假设 | 安全值具有可积导数，另有逐点可积下界，考察区间内时刻。 |
+| 数学结论 | 安全值至少为初值加下界的累计积分。 |
+| Lean 声明 | [`SafeAutonomyCBF.Recovery.Evolves.lower`](../ILeanSafeAutonomyCBF/Recovery/Deadline.lean#L83) |
+| 适用限制 | 允许增长率变号。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-176"></a>
+
+### FOC-176 · 越界区的累计恢复保证
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | First hit from a cumulative lower bound |
+| 来源 | [第 8.2.3.1 节 · 首次到达与恢复期限（项目补充定理）](Chapter8Coverage.md#deadline8231) |
+| 数学假设 | 负初值，实际导数与下界可积，仅负值处要求导数支配下界，期限内累计下界覆盖缺口。 |
+| 数学结论 | 存在不晚于期限的首个零点，此前严格为负。 |
+| Lean 声明 | [`SafeAutonomyCBF.Recovery.Evolves.hit_of_budget`](../ILeanSafeAutonomyCBF/Recovery/Deadline.lean#L111) |
+| 适用限制 | 未限制到达后的运动。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-177"></a>
+
+### FOC-177 · 区间内线性增长界
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Linear growth on subintervals |
+| 来源 | [第 8.2.3.1 节 · 首次到达与恢复期限（项目补充定理）](Chapter8Coverage.md#deadline8231) |
+| 数学假设 | 区间内有导数，逐点有常数下界，所取两时刻有序。 |
+| 数学结论 | 安全增量至少为该下界乘时间差。 |
+| Lean 声明 | [`SafeAutonomyCBF.Recovery.Evolves.growth`](../ILeanSafeAutonomyCBF/Recovery/Deadline.lean#L126) |
+| 适用限制 | 无需导数可积或连续。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-178"></a>
+
+### FOC-178 · 首次恢复时间上界
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | First recovery deadline |
+| 来源 | [第 8.2.3.1 节 · 首次到达与恢复期限（项目补充定理）](Chapter8Coverage.md#deadline8231) |
+| 数学假设 | 负初值，区间内有导数，越界处实际导数至少为正数 ε，解覆盖计算期限。 |
+| 数学结论 | 至迟在起始时刻加初始缺口除以 ε 首次到零。 |
+| Lean 声明 | [`SafeAutonomyCBF.Recovery.Evolves.hit_of_rate`](../ILeanSafeAutonomyCBF/Recovery/Deadline.lean#L138) |
+| 适用限制 | 不推出继续留在安全集内。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-179"></a>
+
+### FOC-179 · 持续净增长下的严格穿越
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Strict crossing under sustained growth |
+| 来源 | [第 8.2.3.1 节 · 首次到达与恢复期限（项目补充定理）](Chapter8Coverage.md#deadline8231) |
+| 数学假设 | 负初值，解覆盖恢复期限，正的统一导数下界贯穿整个区间。 |
+| 数学结论 | 期限内首次到零，随后至本段终点均严格为正。 |
+| Lean 声明 | [`SafeAutonomyCBF.Recovery.Evolves.crossing`](../ILeanSafeAutonomyCBF/Recovery/Deadline.lean#L156) |
+| 适用限制 | 首个零点若在段末，则段内没有后续时刻。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-180"></a>
+
+### FOC-180 · 单侧导数下的安全切换
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Safe switch with one-sided derivatives |
+| 来源 | [第 8.2.3.1 节 · 首次到达与恢复期限（项目补充定理）](Chapter8Coverage.md#deadline8231) |
+| 数学假设 | 负初值、恢复段持续统一正增长并覆盖期限，后段有区间导数、接续值相同且负值处导数非负。 |
+| 数学结论 | 切换起整个后段安全值非负。 |
+| Lean 声明 | [`SafeAutonomyCBF.Recovery.Evolves.switch_safe`](../ILeanSafeAutonomyCBF/Recovery/Deadline.lean#L169) |
+| 适用限制 | 允许两侧导数不同，也允许停在边界。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+## 第 8.2.3.1 节 · 标称恢复行与共同输入
+
+<a id="foc-181"></a>
+
+### FOC-181 · 规范恢复决策的可行性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Feasibility of the canonical decision |
+| 来源 | [第 8.2.3.1 节 · 标称恢复行与共同输入（项目补充定理）](Chapter8Coverage.md#program8231) |
+| 数学假设 | 固定恢复问题与输入，取最佳松弛及该输入的标称增长率。 |
+| 数学结论 | 规范决策可行当且仅当输入满足保留硬行且增长率为正。 |
+| Lean 声明 | [`SafeAutonomyCBF.Recovery.Program.canonical_iff`](../ILeanSafeAutonomyCBF/Synthesis/RecoveryQP.lean#L46) |
+| 适用限制 | 软行允许自由松弛。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-182"></a>
+
+### FOC-182 · 严格恢复问题非空判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Strict recovery feasibility |
+| 来源 | [第 8.2.3.1 节 · 标称恢复行与共同输入（项目补充定理）](Chapter8Coverage.md#program8231) |
+| 数学假设 | 给定恢复问题。 |
+| 数学结论 | 存在可行三元决策当且仅当保留硬集内存在正增长输入。 |
+| Lean 声明 | [`SafeAutonomyCBF.Recovery.Program.feasible_iff`](../ILeanSafeAutonomyCBF/Synthesis/RecoveryQP.lean#L49) |
+| 适用限制 | 不含最优解存在性。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-183"></a>
+
+### FOC-183 · 式 (8.37) 的联合约束
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Recovery feasibility with retained rows |
+| 来源 | [第 8.2.3.1 节 · 标称恢复行与共同输入（项目补充定理）](Chapter8Coverage.md#program8231) |
+| 数学假设 | 固定时刻、状态、替换行及决策。 |
+| 数学结论 | 可行性等价于输入合法、其余硬行、软行及严格正的标称增长下界同时成立。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.Tracking.recovery_feasible_iff`](../ILeanSafeAutonomyCBF/Synthesis/RecoveryQP.lean#L71) |
+| 适用限制 | 只替换一行，未自动抵消扰动。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+## 第 8.2.3.1 节 · 增长奖励与最优解存在性
+
+<a id="foc-184"></a>
+
+### FOC-184 · 正下限修正的可行性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Feasibility of a positive floor |
+| 来源 | [第 8.2.3.1 节 · 增长奖励与最优解存在性（项目补充定理）](Chapter8Coverage.md#optimum8231) |
+| 数学假设 | 给定严格正下限 ε。 |
+| 数学结论 | 修正问题可行当且仅当有硬可行输入使标称增长至少为 ε。 |
+| Lean 声明 | [`SafeAutonomyCBF.Recovery.Program.guarded_iff`](../ILeanSafeAutonomyCBF/Synthesis/RecoveryOptimum.lean#L30) |
+| 适用限制 | 修正可能排除严格正但过小的速率。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-185"></a>
+
+### FOC-185 · 约化目标下界
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Reduced objective bound |
+| 来源 | [第 8.2.3.1 节 · 增长奖励与最优解存在性（项目补充定理）](Chapter8Coverage.md#optimum8231) |
+| 数学假设 | 奖励系数非负，给定可行决策。 |
+| 数学结论 | 同输入的约化目标不超过原决策代价。 |
+| Lean 声明 | [`SafeAutonomyCBF.Recovery.Program.reduced_le`](../ILeanSafeAutonomyCBF/Synthesis/RecoveryOptimum.lean#L38) |
+| 适用限制 | 仅比较同输入的松弛和增长变量。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-186"></a>
+
+### FOC-186 · 约化恢复最优性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Reduced optimality of the canonical decision |
+| 来源 | [第 8.2.3.1 节 · 增长奖励与最优解存在性（项目补充定理）](Chapter8Coverage.md#optimum8231) |
+| 数学假设 | 增长奖励非负，给定候选输入。 |
+| 数学结论 | 规范决策最优当且仅当输入在正增长硬集上达到约化目标最小值。 |
+| Lean 声明 | [`SafeAutonomyCBF.Recovery.Program.canonical_optimal_iff`](../ILeanSafeAutonomyCBF/Synthesis/RecoveryOptimum.lean#L42) |
+| 适用限制 | 未断言最小值必然存在。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-187"></a>
+
+### FOC-187 · 最优决策用满所选输入的增长率
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Rate saturation at the chosen input |
+| 来源 | [第 8.2.3.1 节 · 增长奖励与最优解存在性（项目补充定理）](Chapter8Coverage.md#optimum8231) |
+| 数学假设 | 存在最优决策且增长奖励严格为正。 |
+| 数学结论 | 最优增长变量等于所选输入的标称增长率。 |
+| Lean 声明 | [`SafeAutonomyCBF.Recovery.Program.IsOptimal.saturates`](../ILeanSafeAutonomyCBF/Synthesis/RecoveryOptimum.lean#L53) |
+| 适用限制 | 不同输入之间仍有代价权衡。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-188"></a>
+
+### FOC-188 · 最优增长奖励的差额判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Exact reward gap test |
+| 来源 | [第 8.2.3.1 节 · 增长奖励与最优解存在性（项目补充定理）](Chapter8Coverage.md#optimum8231) |
+| 数学假设 | 非负增长奖励，候选输入硬可行且有正增长。 |
+| 数学结论 | 规范决策最优当且仅当任何替代输入的奖励增量均不超过其约化基础代价增量。 |
+| Lean 声明 | [`SafeAutonomyCBF.Recovery.Program.reward_gap_iff`](../ILeanSafeAutonomyCBF/Synthesis/RecoveryOptimum.lean#L61) |
+| 适用限制 | 比较严格正增长域中的所有输入。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-189"></a>
+
+### FOC-189 · 一般正下限问题的取到性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Attainment under a positive floor |
+| 来源 | [第 8.2.3.1 节 · 增长奖励与最优解存在性（项目补充定理）](Chapter8Coverage.md#optimum8231) |
+| 数学假设 | 正下限、非负奖励、硬集紧、增长率与约化代价连续，修正问题可行。 |
+| 数学结论 | 存在修正问题的最优三元决策。 |
+| Lean 声明 | [`SafeAutonomyCBF.Recovery.Program.guarded_attainment`](../ILeanSafeAutonomyCBF/Synthesis/RecoveryOptimum.lean#L69) |
+| 适用限制 | 不保证去掉下限后仍取到。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-190"></a>
+
+### FOC-190 · 有限多行共享正速率
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Common positive rate for finitely many rows |
+| 来源 | [第 8.2.3.1 节 · 增长奖励与最优解存在性（项目补充定理）](Chapter8Coverage.md#optimum8231) |
+| 数学假设 | 有限非空行族、同一基础问题。 |
+| 数学结论 | 存在共同正速率和可行决策当且仅当同一硬可行输入使每一行增长为正。 |
+| Lean 声明 | [`SafeAutonomyCBF.Recovery.Program.common_rate_iff`](../ILeanSafeAutonomyCBF/Synthesis/RecoveryOptimum.lean#L83) |
+| 适用限制 | 逐行各自可行不足。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-191"></a>
+
+### FOC-191 · 可达到的最大标称增长率
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Attained maximal nominal rate |
+| 来源 | [第 8.2.3.1 节 · 增长奖励与最优解存在性（项目补充定理）](Chapter8Coverage.md#optimum8231) |
+| 数学假设 | 输入集紧，单点严格恢复问题可行。 |
+| 数学结论 | 有一项可行决策的增长变量不小于任何其他可行决策。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.Tracking.recovery_max_rate`](../ILeanSafeAutonomyCBF/Synthesis/RecoveryOptimum.lean#L122) |
+| 适用限制 | 未要求该决策使带奖励目标最小。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-192"></a>
+
+### FOC-192 · 带正下限的恢复控制器有解
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Attainment for the guarded controller |
+| 来源 | [第 8.2.3.1 节 · 增长奖励与最优解存在性（项目补充定理）](Chapter8Coverage.md#optimum8231) |
+| 数学假设 | 紧输入集、正奖励、正下限且修正问题可行。 |
+| 数学结论 | 存在满足该下限的最优恢复决策。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.Tracking.recovery_guarded_optimum`](../ILeanSafeAutonomyCBF/Synthesis/RecoveryOptimum.lean#L134) |
+| 适用限制 | 逐点存在性不含反馈正则性。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+## 第 8.2.3.1 节 · 恢复段的积分目标
+
+<a id="foc-193"></a>
+
+### FOC-193 · 式 (8.38) 的积分分解
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Integral form of the recovery objective |
+| 来源 | [第 8.2.3.1 节 · 恢复段的积分目标（项目补充定理）](Chapter8Coverage.md#cost8231) |
+| 数学假设 | 有合格的固定时域恢复执行，含状态域、逐时行、跟踪、松弛平方及两种标称量的可积性。 |
+| 数学结论 | 联合代价减去累计增长奖励等于恢复单点代价的积分。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.Tracking.ValidRecovery.integral`](../ILeanSafeAutonomyCBF/Synthesis/RecoveryCost.lean#L48) |
+| 适用限制 | 时域从越界重启时刻算起。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-194"></a>
+
+### FOC-194 · 累计标称速率上界
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Integral bound by nominal growth |
+| 来源 | [第 8.2.3.1 节 · 恢复段的积分目标（项目补充定理）](Chapter8Coverage.md#cost8231) |
+| 数学假设 | 给定合格恢复执行。 |
+| 数学结论 | 增长变量的积分不超过沿执行的标称增长积分。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.Tracking.ValidRecovery.nominal_upper`](../ILeanSafeAutonomyCBF/Synthesis/RecoveryCost.lean#L56) |
+| 适用限制 | 实际增量还要加扰动投影。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-195"></a>
+
+### FOC-195 · 恢复段全局最优性差额判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Global recovery cost gap criterion |
+| 来源 | [第 8.2.3.1 节 · 恢复段的积分目标（项目补充定理）](Chapter8Coverage.md#cost8231) |
+| 数学假设 | 固定时域及同一恢复问题，候选执行合格。 |
+| 数学结论 | 全局最优等价于所有合格竞争轨迹的额外增长奖励均不超过联合基础代价增量。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.Tracking.ValidRecovery.optimal_iff_cost_gap`](../ILeanSafeAutonomyCBF/Synthesis/RecoveryCost.lean#L62) |
+| 适用限制 | 按各轨迹实际状态比较。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-196"></a>
+
+### FOC-196 · 零基础代价与最大累计增长
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Optimality from maximal accumulated growth |
+| 来源 | [第 8.2.3.1 节 · 恢复段的积分目标（项目补充定理）](Chapter8Coverage.md#cost8231) |
+| 数学假设 | 合格执行、正奖励、联合基础代价为零，累计增长变量不小于任一合格竞争者。 |
+| 数学结论 | 该执行使恢复积分代价全局最小。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.Tracking.ValidRecovery.optimal_of_max_growth`](../ILeanSafeAutonomyCBF/Synthesis/RecoveryCost.lean#L75) |
+| 适用限制 | 充分条件，不推出最短恢复时间。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+## 第 8.2.3.1 节 · 实际恢复与安全切换
+
+<a id="foc-197"></a>
+
+### FOC-197 · 受扰恢复执行的标量演化
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Scalar evolution of a recovery execution |
+| 来源 | [第 8.2.3.1 节 · 实际恢复与安全切换（项目补充定理）](Chapter8Coverage.md#executed8231) |
+| 数学假设 | 给定合格恢复执行及被替换的安全行。 |
+| 数学结论 | 安全值的区间导数为实际增长率。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.Tracking.ValidRecovery.evolves`](../ILeanSafeAutonomyCBF/Synthesis/RecoveryExecution.lean#L37) |
+| 适用限制 | 实际导数包含扰动。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-198"></a>
+
+### FOC-198 · 有符号投影下界
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Projected lower bound on actual growth |
+| 来源 | [第 8.2.3.1 节 · 实际恢复与安全切换（项目补充定理）](Chapter8Coverage.md#executed8231) |
+| 数学假设 | 合格恢复执行，时刻属于执行区间。 |
+| 数学结论 | 实际增长至少为增长决策加实际扰动投影。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.Tracking.ValidRecovery.projected_lower`](../ILeanSafeAutonomyCBF/Synthesis/RecoveryExecution.lean#L43) |
+| 适用限制 | 投影可能为负。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-199"></a>
+
+### FOC-199 · 净增长预算与首次恢复
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Recovery from a net growth budget |
+| 来源 | [第 8.2.3.1 节 · 实际恢复与安全切换（项目补充定理）](Chapter8Coverage.md#executed8231) |
+| 数学假设 | 合格执行、负初值、扰动投影和净下界可积，负值处下界受增长变量加投影支配，累计覆盖缺口。 |
+| 数学结论 | 给定期限内存在首个零点。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.Tracking.ValidRecovery.hit_of_integral`](../ILeanSafeAutonomyCBF/Synthesis/RecoveryExecution.lean#L50) |
+| 适用限制 | 无须统一正净速率。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-200"></a>
+
+### FOC-200 · 净速率与首次恢复期限
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | First hit from a net rate |
+| 来源 | [第 8.2.3.1 节 · 实际恢复与安全切换（项目补充定理）](Chapter8Coverage.md#executed8231) |
+| 数学假设 | 合格执行、负初值，越界期间增长变量加投影至少为 ε 正数，执行覆盖期限。 |
+| 数学结论 | 初始缺口除以 ε 给出首次到达所需时长上界。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.Tracking.ValidRecovery.hit_of_net_rate`](../ILeanSafeAutonomyCBF/Synthesis/RecoveryExecution.lean#L64) |
+| 适用限制 | 标称正性不足。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-201"></a>
+
+### FOC-201 · 范数扰动下的严格穿越
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Robust crossing under a norm budget |
+| 来源 | [第 8.2.3.1 节 · 实际恢复与安全切换（项目补充定理）](Chapter8Coverage.md#executed8231) |
+| 数学假设 | 合格执行、负初值、实际扰动受界，增长变量全段覆盖范数裕量及统一正下限，执行覆盖期限。 |
+| 数学结论 | 期限内首次到零，之后在段内严格为正。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.Tracking.ValidRecovery.crossing_of_ball`](../ILeanSafeAutonomyCBF/Synthesis/RecoveryExecution.lean#L73) |
+| 适用限制 | 若段末首次到达，仅保证端点等于零。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-202"></a>
+
+### FOC-202 · 恢复后切换至鲁棒安全行
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Robust safety after the recovery phase |
+| 来源 | [第 8.2.3.1 节 · 实际恢复与安全切换（项目补充定理）](Chapter8Coverage.md#executed8231) |
+| 数学假设 | 合格负初值恢复执行、全段统一正净增长并覆盖期限。后段受扰解从末状态出发，扰动在集合内，鲁棒行成立且负半轴增益非正。 |
+| 数学结论 | 后段闭区间内该行安全值非负。 |
+| Lean 声明 | [`SafeAutonomyCBF.FreeOCP.Tracking.ValidRecovery.safe_after`](../ILeanSafeAutonomyCBF/Synthesis/RecoveryExecution.lean#L90) |
+| 适用限制 | 不保证后段解存在或自动严格为正。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
 <a id="maintenance"></a>

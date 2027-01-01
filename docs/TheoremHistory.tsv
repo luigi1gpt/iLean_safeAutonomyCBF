@@ -1753,3 +1753,43 @@ v0.8.0-dev	FOC-159	add	SafeAutonomyCBF.FreeOCP.Tracking.ocbf_restart	14271810233
 v0.8.0-dev	FOC-160	add	SafeAutonomyCBF.FreeOCP.Tracking.OCBFRun.recursive	386832372961406035	有限步递归可行性
 v0.8.0-dev	FOC-161	add	SafeAutonomyCBF.FreeOCP.Tracking.OCBFRun.active	16647796441420985900	采样最优与半开段施加
 v0.8.0-dev	FOC-162	add	SafeAutonomyCBF.FreeOCP.Tracking.OCBFRun.safe	15432321969835040830	多段受扰执行的闭时域安全
+v0.8.0-dev	FOC-163	add	SafeAutonomyCBF.Recovery.nominal_eq	9638093841994918107	标称增长率的 Lie 分解
+v0.8.0-dev	FOC-164	add	SafeAutonomyCBF.Recovery.actual_deriv	1777689470063274817	受扰安全值的实际导数
+v0.8.0-dev	FOC-165	add	SafeAutonomyCBF.Recovery.safe_on	135595815094528412	鲁棒行保持非负
+v0.8.0-dev	FOC-166	add	SafeAutonomyCBF.Recovery.robustLower_ball_iff	3767473269735155251	范数球内导数下界
+v0.8.0-dev	FOC-167	add	SafeAutonomyCBF.Recovery.norm_cbf_iff	10367791566200888028	式 (8.35) 的精确含义
+v0.8.0-dev	FOC-168	add	SafeAutonomyCBF.Recovery.mem_componentBox_iff	4446983027415213792	分量盒的坐标表达
+v0.8.0-dev	FOC-169	add	SafeAutonomyCBF.Recovery.component_min	11328102803308888331	扰动盒的最小有符号投影
+v0.8.0-dev	FOC-170	add	SafeAutonomyCBF.Recovery.robustLower_box_iff	1522392835114197502	扰动盒内导数下界
+v0.8.0-dev	FOC-171	add	SafeAutonomyCBF.Recovery.component_cbf_iff	1213428567019230154	式 (8.36) 的精确含义
+v0.8.0-dev	FOC-172	add	SafeAutonomyCBF.Recovery.Evolves.balance	11517252889606423192	实际导数积分与安全值变化
+v0.8.0-dev	FOC-173	add	SafeAutonomyCBF.Recovery.Evolves.recovered_iff	2003517508935710292	到达闭安全集的累计判据
+v0.8.0-dev	FOC-174	add	SafeAutonomyCBF.Recovery.Evolves.positive_iff	783880389368232355	进入安全集内部的累计判据
+v0.8.0-dev	FOC-175	add	SafeAutonomyCBF.Recovery.Evolves.lower	9078130308740824949	沿程可积下界估计
+v0.8.0-dev	FOC-176	add	SafeAutonomyCBF.Recovery.Evolves.hit_of_budget	3760719403324022618	越界区的累计恢复保证
+v0.8.0-dev	FOC-177	add	SafeAutonomyCBF.Recovery.Evolves.growth	6606130761123676850	区间内线性增长界
+v0.8.0-dev	FOC-178	add	SafeAutonomyCBF.Recovery.Evolves.hit_of_rate	5830489909714290163	首次恢复时间上界
+v0.8.0-dev	FOC-179	add	SafeAutonomyCBF.Recovery.Evolves.crossing	13329956353717322289	持续净增长下的严格穿越
+v0.8.0-dev	FOC-180	add	SafeAutonomyCBF.Recovery.Evolves.switch_safe	9535119076853366227	单侧导数下的安全切换
+v0.8.0-dev	FOC-181	add	SafeAutonomyCBF.Recovery.Program.canonical_iff	13026798186752447648	规范恢复决策的可行性
+v0.8.0-dev	FOC-182	add	SafeAutonomyCBF.Recovery.Program.feasible_iff	12324963503792015064	严格恢复问题非空判据
+v0.8.0-dev	FOC-183	add	SafeAutonomyCBF.FreeOCP.Tracking.recovery_feasible_iff	2475649191974914440	式 (8.37) 的联合约束
+v0.8.0-dev	FOC-184	add	SafeAutonomyCBF.Recovery.Program.guarded_iff	3195637497722319428	正下限修正的可行性
+v0.8.0-dev	FOC-185	add	SafeAutonomyCBF.Recovery.Program.reduced_le	16287078595139694808	约化目标下界
+v0.8.0-dev	FOC-186	add	SafeAutonomyCBF.Recovery.Program.canonical_optimal_iff	6976798226206464140	约化恢复最优性
+v0.8.0-dev	FOC-187	add	SafeAutonomyCBF.Recovery.Program.IsOptimal.saturates	15602779766660374797	最优决策用满所选输入的增长率
+v0.8.0-dev	FOC-188	add	SafeAutonomyCBF.Recovery.Program.reward_gap_iff	15201047248577089138	最优增长奖励的差额判据
+v0.8.0-dev	FOC-189	add	SafeAutonomyCBF.Recovery.Program.guarded_attainment	17692302146827314380	一般正下限问题的取到性
+v0.8.0-dev	FOC-190	add	SafeAutonomyCBF.Recovery.Program.common_rate_iff	15116647063925429446	有限多行共享正速率
+v0.8.0-dev	FOC-191	add	SafeAutonomyCBF.FreeOCP.Tracking.recovery_max_rate	8219678861692768364	可达到的最大标称增长率
+v0.8.0-dev	FOC-192	add	SafeAutonomyCBF.FreeOCP.Tracking.recovery_guarded_optimum	18300242922976776091	带正下限的恢复控制器有解
+v0.8.0-dev	FOC-193	add	SafeAutonomyCBF.FreeOCP.Tracking.ValidRecovery.integral	8984744394864583890	式 (8.38) 的积分分解
+v0.8.0-dev	FOC-194	add	SafeAutonomyCBF.FreeOCP.Tracking.ValidRecovery.nominal_upper	12021217946814776047	累计标称速率上界
+v0.8.0-dev	FOC-195	add	SafeAutonomyCBF.FreeOCP.Tracking.ValidRecovery.optimal_iff_cost_gap	3659354952433348428	恢复段全局最优性差额判据
+v0.8.0-dev	FOC-196	add	SafeAutonomyCBF.FreeOCP.Tracking.ValidRecovery.optimal_of_max_growth	14850273290910186450	零基础代价与最大累计增长
+v0.8.0-dev	FOC-197	add	SafeAutonomyCBF.FreeOCP.Tracking.ValidRecovery.evolves	17583323880848489125	受扰恢复执行的标量演化
+v0.8.0-dev	FOC-198	add	SafeAutonomyCBF.FreeOCP.Tracking.ValidRecovery.projected_lower	15128820833452251704	有符号投影下界
+v0.8.0-dev	FOC-199	add	SafeAutonomyCBF.FreeOCP.Tracking.ValidRecovery.hit_of_integral	8670542323432083472	净增长预算与首次恢复
+v0.8.0-dev	FOC-200	add	SafeAutonomyCBF.FreeOCP.Tracking.ValidRecovery.hit_of_net_rate	13047791941205377832	净速率与首次恢复期限
+v0.8.0-dev	FOC-201	add	SafeAutonomyCBF.FreeOCP.Tracking.ValidRecovery.crossing_of_ball	7970270465396609402	范数扰动下的严格穿越
+v0.8.0-dev	FOC-202	add	SafeAutonomyCBF.FreeOCP.Tracking.ValidRecovery.safe_after	13728361564775379672	恢复后切换至鲁棒安全行
