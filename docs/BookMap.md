@@ -347,10 +347,10 @@
 
 ### 12 · 分层最优控制与安全恢复 · 第 8 章
 
-架构阶段 6 · PDF 第 125–136 页 · [第 8 章逐式核查](Chapter8Coverage.md) · 已验收 1 / 3
+架构阶段 6 · PDF 第 125–136 页 · [第 8 章逐式核查](Chapter8Coverage.md) · 已验收 2 / 3
 
 - [x] 承接第 1 章式 (1.1)–(1.5) 与第 8.1 节。建立[极值方程](../ILeanSafeAutonomyCBF/OptimalControl/Hamiltonian.lean)及[双侧变分](../ILeanSafeAutonomyCBF/OptimalControl/TimeVariation.lean)，在[单积分器模型](../ILeanSafeAutonomyCBF/OptimalControl/TripStationarity.lean)上推导自由终时必要条件，区分可行、终时局部最优及全局最优。
-- [ ] 在已完成软跟踪与连续时间硬约束的基础上，验证 OCBF 联合控制器与采样保持，保留时变参考导数、扰动和共同输入条件。
+- [x] 在软跟踪与连续硬约束基础上，形式化 [OCBF 联合控制器](../ILeanSafeAutonomyCBF/Synthesis/OCBF.lean)和[采样保持](../ILeanSafeAutonomyCBF/Synthesis/OCBFHold.lean)，验证共同输入、最优性迁移及有条件的多段安全。
 - [ ] 定义 8.1。用正阶和定量增长条件证明越界后的有限时间恢复，单独记录始终安全的前提。
 
 **第 8.1 节 · 式 (8.1)–(8.8)**　以下记录第一项的阶段成果及[本地验收](Chapter8Coverage.md#verification)。两步法中的跟踪问题已建模，后续 OCBF 控制律和定义 8.1 的恢复结论仍各自保留验收项。
@@ -389,7 +389,17 @@
 | [沿受扰解的安全性](Chapter8Coverage.md#safe8222) | 从执行和初始条件推出全部物理限制。高阶另验低层扰动。 | [实际投影与裕量](../ILeanSafeAutonomyCBF/HOCBF/Disturbed.lean) · [反例 173](Assumptions.md#lower-noise-173) · [下游](LibraryUsage.md#hard-limits) |
 | [共同输入](Chapter8Coverage.md#joint8222) | 给出有界标量输入共同可行的充要条件，验证预算门槛、逐行冲突和特定反馈沿解保持。 | [标量消元](../ILeanSafeAutonomyCBF/OptimalControl/HardFeasibility.lean#L43) · [持续可行](../Tests/HardRows.lean#L93) |
 
-第二项仍保留空框。后续从第 8.2.2.3 节开始，联合控制器与采样保持均未验收。
+[PR #87](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/pull/87) 已合并为 `efc51a8`，[主分支验证通过](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/53011699905)。
+
+**第 8.2.2.3 节 · 式 (8.27)–(8.34) 与备注 8.1**　稳定基线 `v0.7.0`，开发基线 `efc51a8`。第二项已完成[本地验收](Chapter8Coverage.md#verification8223)。
+
+| 原书范围 | 结果 | Lean 证据 |
+| --- | --- | --- |
+| [(8.27) 联合积分](Chapter8Coverage.md#cost8223) | 划清物理跟踪最优、逐时最优与整段最优之间的条件。 | [代价差判据](../ILeanSafeAutonomyCBF/Synthesis/OCBFContinuous.lean#L80) · [反例 175](Assumptions.md#ocbf-cost-175) |
+| [(8.28)–(8.34) 联合 QP](Chapter8Coverage.md#geometry8223) | 保留时变参考导数、共同输入和三族硬行，证明松弛消元与最优解存在唯一的充分条件。 | [矩阵与几何](../ILeanSafeAutonomyCBF/Synthesis/OCBFGeometry.lean) · [备注 8.1](Chapter8Coverage.md#remark81) |
+| [采样与重启](Chapter8Coverage.md#hold8223) | 逐段核验真实保持裕量，从首点可行推出后继可行，在扰动和初始层等条件下推出闭时域安全。 | [反例 174](Assumptions.md#ocbf-hold-174) · [临界步长和受扰正例](../Tests/OCBFHold.lean) · [下游](LibraryUsage.md#joint-controller) |
+
+第三项仍待验收。当前止于备注 8.1。
 
 <a id="step-13"></a>
 

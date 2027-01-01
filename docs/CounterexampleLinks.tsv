@@ -214,3 +214,7 @@ case	role	path	declaration
 172	module	Tests/Counterexamples/HardSafety.lean	-
 173	main	Tests/DisturbedHOCBF.lean	counterexample173
 173	module	Tests/DisturbedHOCBF.lean	-
+174	main	Tests/Counterexamples/OCBFHold.lean	counterexample174
+174	module	Tests/Counterexamples/OCBFHold.lean	-
+175	main	Tests/Counterexamples/OCBFCost.lean	counterexample175
+175	module	Tests/Counterexamples/OCBFCost.lean	-

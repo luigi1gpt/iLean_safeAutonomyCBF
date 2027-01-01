@@ -2,11 +2,17 @@
 
 ## 未发布
 
+### 第 8.2.2.3 节 · 联合控制器与采样执行
+
+- 稳定基线 `v0.7.0`，开发基线为 [PR #87](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/pull/87) 的合并提交 `efc51a8`。[前一阶段主分支验证](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/53011699905)通过。新增 4 个专题模块、4 个测试模块和 1 个[独立下游模块](docs/LibraryUsage.md#joint-controller)。
+- [式 (8.27)–(8.34)](docs/Chapter8Coverage.md#rows8223) 增加联合积分、点态 QP、采样保持与重启的接口。证明共同可行判据、代价比较、末层罚权单调性与多段受扰安全的充分条件。[反例 174](docs/Assumptions.md#ocbf-hold-174) 和[反例 175](docs/Assumptions.md#ocbf-cost-175) 分别检验首个输入的保持与逐时最优性迁移。
+- 新增 [FOC-134](docs/TheoremIndex.md#foc-134) 至 [FOC-162](docs/TheoremIndex.md#foc-162)。开发版共 294 个专题模块、1754 条公开定理与引理、175 个编号反例、97 个下游模块。路线第 12 项完成 2/3。未调整项目版本。
+
 ### 第 8.2.2.2 节 · 三族硬约束与扰动安全
 
 - 以 `v0.7.0` 和 [PR #86](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/pull/86) 合并提交 `fe042a9` 为基线。[前一阶段主分支验证](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/52988915523)通过。新增 5 个专题模块、4 个测试模块和 1 个[独立下游](docs/LibraryUsage.md#hard-limits)。
 - 形式化[式 (8.24)–(8.26)](docs/Chapter8Coverage.md#hard8222)，证明沿受扰解保持安全的充分条件、有界标量输入共同可行的充要条件，登记[反例 172](docs/Assumptions.md#hard-noise-172)和[反例 173](docs/Assumptions.md#lower-noise-173)。
-- 新增 [FOC-107](docs/TheoremIndex.md#foc-107) 至 [FOC-133](docs/TheoremIndex.md#foc-133)。开发版共 290 个专题模块、1725 条公开定理与引理、173 个编号反例、96 个下游模块。路线第 12 项仍为 1/3。
+- 新增 [FOC-107](docs/TheoremIndex.md#foc-107) 至 [FOC-133](docs/TheoremIndex.md#foc-133)。该阶段共 290 个专题模块、1725 条公开定理与引理、173 个编号反例、96 个下游模块。路线第 12 项仍为 1/3。
 
 ### 第 8.2.2 节引言与第 8.2.2.1 节 · 时变参考与软跟踪
 

@@ -148,6 +148,9 @@ public import ILeanSafeAutonomyCBF.Synthesis.HighOrderFeasibility
 public import ILeanSafeAutonomyCBF.Synthesis.HOCBFMargin
 public import ILeanSafeAutonomyCBF.Synthesis.HOCBFQP
 public import ILeanSafeAutonomyCBF.Synthesis.HOCBFQPGeometry
+public import ILeanSafeAutonomyCBF.Synthesis.OCBFContinuous
+public import ILeanSafeAutonomyCBF.Synthesis.OCBFGeometry
+public import ILeanSafeAutonomyCBF.Synthesis.OCBFHold
 public import ILeanSafeAutonomyCBF.Synthesis.RelaxationFeasibility
 public import ILeanSafeAutonomyCBF.Synthesis.RelaxationFeedback
 public import ILeanSafeAutonomyCBF.OptimalControl.FreePlanning
