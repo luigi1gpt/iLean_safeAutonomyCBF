@@ -1,5 +1,7 @@
 # CBF 理论库的使用方式与最终定位
 
+**[第 8.2.3.2 节 · 高阶恢复调用](#high-recovery)** · [正阶](Chapter8Coverage.md#degree8232) · [重启与时间上界](Chapter8Coverage.md#finite8232)
+
 **[第 8.2.3.1 节 · 一阶恢复调用](#first-order-recovery)** · [恢复时限](Chapter8Coverage.md#deadline8231) · [目标函数](Chapter8Coverage.md#cost8231) · [切换条件](Chapter8Coverage.md#executed8231)
 
 **[第 8.2.2.3 节 · 联合控制器调用](#joint-controller)** · [整段最优](Chapter8Coverage.md#cost8223) · [采样保持](Chapter8Coverage.md#hold8223) · [备注 8.1](Chapter8Coverage.md#remark81)
@@ -3464,6 +3466,44 @@ lake --no-cache build Tests.Counterexamples.RACBFHold Tests.RACBFHoldReserve
 lake -d integration/Downstream --keep-toolchain --no-cache build IntegralDemo.RACBFHold
 lake -d integration/Downstream --no-cache env leanchecker --verbose IntegralDemo.RACBFHold
 ```
+
+<a id="high-recovery"></a>
+
+## 第 8.2.3.2 节 · 高相对阶约束的有限时间恢复
+
+[定义与式 (8.39)](Chapter8Coverage.md#degree8232) · [控制能力](Chapter8Coverage.md#authority8232) · [逐段证明](Chapter8Coverage.md#phase8232) · [时间上界](Chapter8Coverage.md#finite8232) · [二阶完整调用](../integration/Downstream/IntegralDemo/HighRecovery.lean)
+
+使用开发版总入口。令 `y 0` 是实际安全输出，`y i` 是沿解的第 $i$ 阶导数。先明确手中的证据。
+
+| 已具备的条件 | 建议接口 | 还要检查什么 |
+| --- | --- | --- |
+| 受扰动力学及一条实际轨迹 | [`jetOn_of_zero_lower`](TheoremIndex.md#foc-221)、[`jet_top_lower`](TheoremIndex.md#foc-222) | 低层扰动投影消去，所选输入在整段保有共同正下界。 |
+| 已有每段固定阶递推及初值 | [`Phase.reach`](TheoremIndex.md#foc-231) 与 `Steps.segment` | 每段按正目标期限结束。物理低阶量要衔接，辅助函数在新阶段按新条件初始化。导数序列整段共用时可用 `Steps.cons`。 |
+| 只知道从每个允许的起点能再走一段 | [`recovery_by`](TheoremIndex.md#foc-240) | 证 `CanAdvance`，给出重启集合、每段上界 `L` 及解时域 `T`。正阶已为零时无需新段。 |
+| 已得到严格恢复 | [`Steps.first_contact`](TheoremIndex.md#foc-238) 与 [`Steps.safe_after`](TheoremIndex.md#foc-239) | 前者需要起始严格越界和终点为正。后者另需足够段数、普通高阶链的接合与初始化及后续导数条件。 |
+
+下例第一段从局部延续规则取出正输出的到达时刻。第二段从已拼好的阶段取得首次零点。若实际发生跳阶，段数可能小于初始正阶，此时可直接把终点正性传给 `first_contact`。
+
+```lean
+import ILeanSafeAutonomyCBF
+
+open SafeAutonomyCBF.Recovery
+
+example {m : ℕ} {y : ℕ → ℝ → ℝ} {S : Set ℝ} {a T L : ℝ}
+    (hm : 0 < m) (hL : 0 ≤ L) (h : CanAdvance m y S T L)
+    (ha : a ∈ S) (ht : a + positiveDegree m y a * L ≤ T) :
+    ∃ d ≤ T, 0 < y 0 d := by
+  obtain ⟨d, _, _, _, _, _, _, hd, hp⟩ := recovery_by hm hL h ha ht
+  exact ⟨d, hd, hp⟩
+
+example {m n : ℕ} {y : ℕ → ℝ → ℝ} {a d B : ℝ}
+    (s : Steps m y a d n B) (hm : 0 < m) (hn : positiveDegree m y a ≤ n)
+    (h₀ : y 0 a < 0) : ∃ t ∈ Set.Ico a (a + B), y 0 t = 0 := by
+  obtain ⟨t, ht, hz, _⟩ := s.first_contact hm h₀ (s.finish hm hn).1
+  exact ⟨t, ht, hz⟩
+```
+
+[独立下游](../integration/Downstream/IntegralDemo/HighRecovery.lean#L129)用反例 179 的双积分器核对了切换时刻。$t=5/4$ 已测得正阶 1，但 $v=1/4$，还不能以 $\varepsilon=1/2$ 重启。延长第一阶段至 $3/2$ 就能满足新行初值。可直接对照[两段的拼接](../integration/Downstream/IntegralDemo/HighRecovery.lean#L237)、[统一时间上界](../integration/Downstream/IntegralDemo/HighRecovery.lean#L255)和[恢复后安全](../integration/Downstream/IntegralDemo/HighRecovery.lean#L279)。三阶版本见[三段递推](../Tests/ThirdOrderRecovery.lean#L227)。
 
 <a id="first-order-recovery"></a>
 

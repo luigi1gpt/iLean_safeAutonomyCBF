@@ -4,7 +4,9 @@
 
 每条主库公开具名定理或引理都有独立编号。按下表选择要证明的结论，也可用 Ctrl+F 搜索中文、英文、编号或 Lean 名称。条目中的完整声明名链接到源码对应行，复制名称即可在 Lean 中查询。
 
-**[第 8.2.3.1 节 · 一阶安全恢复](Chapter8Coverage.md#robust8231)**　新增 40 条，全库共 1794 条。查阅[扰动裕量](#foc-163)、[首次到达](#foc-172)、[恢复约束](#foc-181)、[最优解](#foc-184)、[积分目标](#foc-193)和[切换](#foc-197)。见[反例 176](Assumptions.md#recovery-rate-176)、[177](Assumptions.md#recovery-noise-177)、[178](Assumptions.md#recovery-attainment-178)。
+**[第 8.2.3.2 节 · 高阶安全恢复](Chapter8Coverage.md#degree8232)**　新增 38 条，全库共 1832 条。查阅[正阶](#foc-203)、[递推](#foc-211)、[控制能力](#foc-217)、[单段恢复](#foc-223)及[多段时限](#foc-232)。主结论见 [FOC-240](#foc-240)，限制见[反例 179](Assumptions.md#positive-degree-179)及[反例 180](Assumptions.md#recovery-authority-180)。
+
+**[第 8.2.3.1 节 · 一阶安全恢复](Chapter8Coverage.md#robust8231)**　本节 40 条。查阅[扰动裕量](#foc-163)、[首次到达](#foc-172)、[恢复约束](#foc-181)、[最优解](#foc-184)、[积分目标](#foc-193)和[切换](#foc-197)。见[反例 176](Assumptions.md#recovery-rate-176)、[177](Assumptions.md#recovery-noise-177)、[178](Assumptions.md#recovery-attainment-178)。
 
 **[第 8.2.2.3 节 · 联合控制器](Chapter8Coverage.md#rows8223)**　本节 29 条。查阅[共同输入](#foc-134)、[联合 QP](#foc-141)、[积分最优](#foc-149)和[采样保持](#foc-156)。见[反例 174](Assumptions.md#ocbf-hold-174)和[反例 175](Assumptions.md#ocbf-cost-175)。
 
@@ -25633,6 +25635,548 @@ import ILeanSafeAutonomyCBF
 | 数学结论 | 后段闭区间内该行安全值非负。 |
 | Lean 声明 | [`SafeAutonomyCBF.FreeOCP.Tracking.ValidRecovery.safe_after`](../ILeanSafeAutonomyCBF/Synthesis/RecoveryExecution.lean#L90) |
 | 适用限制 | 不保证后段解存在或自动严格为正。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+## 第 8.2.3.2 节 · 正阶与最小性
+
+<a id="foc-203"></a>
+
+### FOC-203 · 正阶的上界
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Upper bound on the positive degree |
+| 来源 | [第 8.2.3.2 节 · 正阶与最小性（项目补充定理）](Chapter8Coverage.md#degree8232) |
+| 数学假设 | 给定阶数 m、各阶值和时刻。 |
+| 数学结论 | 正阶至多为 m。 |
+| Lean 声明 | [`SafeAutonomyCBF.Recovery.positiveDegree_le`](../ILeanSafeAutonomyCBF/Recovery/PositiveDegree.lean#L50) |
+| 适用限制 | 取 m 仅表示较低阶没有严格正值。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-204"></a>
+
+### FOC-204 · 正导数给出正阶上界
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Upper bound from a positive entry |
+| 来源 | [第 8.2.3.2 节 · 正阶与最小性（项目补充定理）](Chapter8Coverage.md#degree8232) |
+| 数学假设 | 某个低于 m 的索引 i 处严格为正。 |
+| 数学结论 | 正阶不超过 i。 |
+| Lean 声明 | [`SafeAutonomyCBF.Recovery.positiveDegree_le_of_pos`](../ILeanSafeAutonomyCBF/Recovery/PositiveDegree.lean#L54) |
+| 适用限制 | 不要求 i 是最小索引。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-205"></a>
+
+### FOC-205 · 正阶之前各项非正
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Nonpositivity below the positive degree |
+| 来源 | [第 8.2.3.2 节 · 正阶与最小性（项目补充定理）](Chapter8Coverage.md#degree8232) |
+| 数学假设 | 给定严格小于当前正阶的索引。 |
+| 数学结论 | 该阶的值非正。 |
+| Lean 声明 | [`SafeAutonomyCBF.Recovery.nonpos_before`](../ILeanSafeAutonomyCBF/Recovery/PositiveDegree.lean#L58) |
+| 适用限制 | 零值也允许。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-206"></a>
+
+### FOC-206 · 低于相对阶时的正阶判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Characterization below the relative degree |
+| 来源 | [第 8.2.3.2 节 · 正阶与最小性（项目补充定理）](Chapter8Coverage.md#degree8232) |
+| 数学假设 | 候选正阶 r 小于 m。 |
+| 数学结论 | 正阶等于 r 当且仅当该阶严格为正且所有更低阶非正。 |
+| Lean 声明 | [`SafeAutonomyCBF.Recovery.positiveDegree_eq_iff`](../ILeanSafeAutonomyCBF/Recovery/PositiveDegree.lean#L62) |
+| 适用限制 | 只检查给定时刻。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-207"></a>
+
+### FOC-207 · 正阶等于相对阶的判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Fallback degree criterion |
+| 来源 | [第 8.2.3.2 节 · 正阶与最小性（项目补充定理）](Chapter8Coverage.md#degree8232) |
+| 数学假设 | 给定 m、各阶值与时刻。 |
+| 数学结论 | 正阶等于 m 当且仅当 0 至 m−1 阶全部非正。 |
+| Lean 声明 | [`SafeAutonomyCBF.Recovery.positiveDegree_eq_top_iff`](../ILeanSafeAutonomyCBF/Recovery/PositiveDegree.lean#L71) |
+| 适用限制 | 不要求第 m 阶严格为正。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-208"></a>
+
+### FOC-208 · 正阶为零的判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Zero positive degree criterion |
+| 来源 | [第 8.2.3.2 节 · 正阶与最小性（项目补充定理）](Chapter8Coverage.md#degree8232) |
+| 数学假设 | 相对阶 m 严格为正。 |
+| 数学结论 | 正阶为零当且仅当安全值严格为正。 |
+| Lean 声明 | [`SafeAutonomyCBF.Recovery.positiveDegree_zero_iff`](../ILeanSafeAutonomyCBF/Recovery/PositiveDegree.lean#L79) |
+| 适用限制 | 触及零边界时正阶一定非零。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-209"></a>
+
+### FOC-209 · 正阶严格下降的存在判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Strict rank comparison by a witness |
+| 来源 | [第 8.2.3.2 节 · 正阶与最小性（项目补充定理）](Chapter8Coverage.md#degree8232) |
+| 数学假设 | 比较阈值 r 不超过 m。 |
+| 数学结论 | 当前正阶小于 r 当且仅当存在低于 r 的严格正值。 |
+| Lean 声明 | [`SafeAutonomyCBF.Recovery.positiveDegree_lt_iff`](../ILeanSafeAutonomyCBF/Recovery/PositiveDegree.lean#L83) |
+| 适用限制 | 不要求恰好下降一级。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-210"></a>
+
+### FOC-210 · 关键行严格正的精确门槛
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Strict threshold for the critical row |
+| 来源 | [第 8.2.3.2 节 · 正阶与最小性（项目补充定理）](Chapter8Coverage.md#degree8232) |
+| 数学假设 | 正阶为 r，以第 r 阶实际值作为关键行斜率。 |
+| 数学结论 | 该行严格为正当且仅当实际值严格超过 ε。 |
+| Lean 声明 | [`SafeAutonomyCBF.Recovery.live_critical_iff`](../ILeanSafeAutonomyCBF/Recovery/PositiveDegree.lean#L92) |
+| 适用限制 | 这是代数判据，认定斜率另需导数相容性。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+## 第 8.2.3.2 节 · 逐时与分段递推
+
+<a id="foc-211"></a>
+
+### FOC-211 · 式 (8.40) 的逐时行
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Instantaneous recursion row |
+| 来源 | [第 8.2.3.2 节 · 逐时与分段递推（项目补充定理）](Chapter8Coverage.md#rows8232) |
+| 数学假设 | 整段逐时递推成立，行号在范围内且时刻属于该段。 |
+| 数学结论 | 该行等于按这一时刻的正阶选取的分支。 |
+| Lean 声明 | [`SafeAutonomyCBF.Recovery.LiveRecursion.at_row`](../ILeanSafeAutonomyCBF/Recovery/Recursion.lean#L39) |
+| 适用限制 | 逐时递推本身要求各低层在段内可导。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-212"></a>
+
+### FOC-212 · 常正阶段与固定递推的相容性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Freezing a constant instantaneous degree |
+| 来源 | [第 8.2.3.2 节 · 逐时与分段递推（项目补充定理）](Chapter8Coverage.md#rows8232) |
+| 数学假设 | 有逐时递推且区间内正阶恒为 r。 |
+| 数学结论 | 得到相同层函数的固定正阶递推。 |
+| Lean 声明 | [`SafeAutonomyCBF.Recovery.LiveRecursion.freeze`](../ILeanSafeAutonomyCBF/Recovery/Recursion.lean#L44) |
+| 适用限制 | 跨正阶跳变点不能直接套用。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-213"></a>
+
+### FOC-213 · 固定关键层以下的导数一致性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Raw derivatives below a frozen rank |
+| 来源 | [第 8.2.3.2 节 · 逐时与分段递推（项目补充定理）](Chapter8Coverage.md#rows8232) |
+| 数学假设 | 固定递推、实际导数链、正长度闭区间，层号小于固定指标 r 且 r 不超过 m。 |
+| 数学结论 | 该层在全段等于同阶实际导数。 |
+| Lean 声明 | [`SafeAutonomyCBF.Recovery.RecursionOn.jet_eq_of_lt`](../ILeanSafeAutonomyCBF/Recovery/Recursion.lean#L65) |
+| 适用限制 | 依赖导数唯一性，包括单侧端点。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-214"></a>
+
+### FOC-214 · 固定关键层的精确值
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Value at the frozen critical row |
+| 来源 | [第 8.2.3.2 节 · 逐时与分段递推（项目补充定理）](Chapter8Coverage.md#rows8232) |
+| 数学假设 | 固定递推、实际导数链、正长度闭区间且 1≤r≤m。 |
+| 数学结论 | 关键层等于第 r 阶实际导数减 ε。 |
+| Lean 声明 | [`SafeAutonomyCBF.Recovery.RecursionOn.critical`](../ILeanSafeAutonomyCBF/Recovery/Recursion.lean#L76) |
+| 适用限制 | 当 r=m 时涉及输入决定的最高阶值。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-215"></a>
+
+### FOC-215 · 重启时关键层的非负条件
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Nonnegative initialization at restart |
+| 来源 | [第 8.2.3.2 节 · 逐时与分段递推（项目补充定理）](Chapter8Coverage.md#rows8232) |
+| 数学假设 | 固定递推、实际导数链、区间长度为正且 1≤r≤m。 |
+| 数学结论 | 起点关键层非负当且仅当第 r 阶起始值至少为 ε。 |
+| Lean 声明 | [`SafeAutonomyCBF.Recovery.RecursionOn.restart_iff`](../ILeanSafeAutonomyCBF/Recovery/Recursion.lean#L86) |
+| 适用限制 | 还应另验其他上层初值。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-216"></a>
+
+### FOC-216 · 上部递推链的非负保持
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Preservation of the initialized upper chain |
+| 来源 | [第 8.2.3.2 节 · 逐时与分段递推（项目补充定理）](Chapter8Coverage.md#rows8232) |
+| 数学假设 | 固定递推，从 r 到 m−1 层初值非负，负值处增益非正，末层全程非负。 |
+| 数学结论 | 从 r 至 m 的每一层在给定区间内非负。 |
+| Lean 声明 | [`SafeAutonomyCBF.Recovery.RecursionOn.tail_nonneg`](../ILeanSafeAutonomyCBF/Recovery/Recursion.lean#L92) |
+| 适用限制 | 更低各层可能仍然越界。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+## 第 8.2.3.2 节 · 输入能力与受扰导数
+
+<a id="foc-217"></a>
+
+### FOC-217 · 最高层范数球下界与行裕量
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Top derivative floor and robust row slack |
+| 来源 | [第 8.2.3.2 节 · 输入能力与受扰导数（项目补充定理）](Chapter8Coverage.md#authority8232) |
+| 数学假设 | 指定末次漂移迭代、状态、输入，扰动球半径非负。 |
+| 数学结论 | 对球内所有扰动达到指定下界当且仅当该行净裕量达到该下界。 |
+| Lean 声明 | [`SafeAutonomyCBF.Recovery.robust_top_iff`](../ILeanSafeAutonomyCBF/Recovery/Authority.lean#L40) |
+| 适用限制 | 代数判据，解释为实际最高阶导数还需低层相容。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-218"></a>
+
+### FOC-218 · 固定输入的最高层正速率判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Positive robust top rate at a fixed input |
+| 来源 | [第 8.2.3.2 节 · 输入能力与受扰导数（项目补充定理）](Chapter8Coverage.md#authority8232) |
+| 数学假设 | 范数半径非负，选定输入。 |
+| 数学结论 | 存在对整个球有效的正速率下界当且仅当该输入的净裕量严格为正。 |
+| Lean 声明 | [`SafeAutonomyCBF.Recovery.positive_top_iff`](../ILeanSafeAutonomyCBF/Recovery/Authority.lean#L48) |
+| 适用限制 | 零裕量不足。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-219"></a>
+
+### FOC-219 · 紧输入集上的正裕量判据
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Positive maximal slack on a compact input set |
+| 来源 | [第 8.2.3.2 节 · 输入能力与受扰导数（项目补充定理）](Chapter8Coverage.md#authority8232) |
+| 数学假设 | 备选输入集非空且紧，扰动半径非负。 |
+| 数学结论 | 存在共同应对所有球内扰动的输入和正下界当且仅当最大行裕量严格为正。 |
+| Lean 声明 | [`SafeAutonomyCBF.Recovery.positive_margin_iff`](../ILeanSafeAutonomyCBF/Recovery/Authority.lean#L56) |
+| 适用限制 | 输入集应包含当前所有保留约束，结论为单点判据。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-220"></a>
+
+### FOC-220 · 多条最高阶约束的共同正下界
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Common robust floor for finitely many highest rows |
+| 来源 | [第 8.2.3.2 节 · 输入能力与受扰导数（项目补充定理）](Chapter8Coverage.md#authority8232) |
+| 数学假设 | 有限非空约束族，同一系统及状态，球半径非负。 |
+| 数学结论 | 存在合法输入和共同正下界当且仅当同一合法输入使每条净裕量为正。 |
+| Lean 声明 | [`SafeAutonomyCBF.Recovery.common_top_iff`](../ILeanSafeAutonomyCBF/Recovery/Authority.lean#L69) |
+| 适用限制 | 各条可使用不同阶数，单独可行不足。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-221"></a>
+
+### FOC-221 · 低层扰动消去时的实际导数链
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Executed jet under lower projection cancellation |
+| 来源 | [第 8.2.3.2 节 · 输入能力与受扰导数（项目补充定理）](Chapter8Coverage.md#authority8232) |
+| 数学假设 | 相对阶证书、给定受扰解、全段留在证书域，所有低层扰动投影为零。 |
+| 数学结论 | 低阶漂移迭代和最高层实际导数组成区间导数链。 |
+| Lean 声明 | [`SafeAutonomyCBF.Recovery.jetOn_of_zero_lower`](../ILeanSafeAutonomyCBF/Recovery/Authority.lean#L94) |
+| 适用限制 | 低层投影消去是充分条件。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-222"></a>
+
+### FOC-222 · 沿所选输入传递最高层速率界
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Transfer of the top floor along an input |
+| 来源 | [第 8.2.3.2 节 · 输入能力与受扰导数（项目补充定理）](Chapter8Coverage.md#authority8232) |
+| 数学假设 | 每时刻实际扰动在指定球内，所选输入的最高层净裕量全段不低于同一常数。 |
+| 数学结论 | 构造的序列在第 m 项满足相同下界。 |
+| Lean 声明 | [`SafeAutonomyCBF.Recovery.jet_top_lower`](../ILeanSafeAutonomyCBF/Recovery/Authority.lean#L115) |
+| 适用限制 | 解释为物理导数还需实际导数链。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+## 第 8.2.3.2 节 · 单阶段定量恢复
+
+<a id="foc-223"></a>
+
+### FOC-223 · 恢复阶段给出固定递推
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Fixed recursion of a certified phase |
+| 来源 | [第 8.2.3.2 节 · 单阶段定量恢复（项目补充定理）](Chapter8Coverage.md#phase8232) |
+| 数学假设 | 有单阶段执行证书。 |
+| 数学结论 | 其层函数与斜率满足阶段内固定指标的式 (8.40)。 |
+| Lean 声明 | [`SafeAutonomyCBF.Recovery.Phase.recursion`](../ILeanSafeAutonomyCBF/Recovery/Phase.lean#L67) |
+| 适用限制 | 正阶仅在重启时重新测量。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-224"></a>
+
+### FOC-224 · 恢复阶段的上部链保持
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Upper layers along a recovery phase |
+| 来源 | [第 8.2.3.2 节 · 单阶段定量恢复（项目补充定理）](Chapter8Coverage.md#phase8232) |
+| 数学假设 | 给定阶段证书，时刻在本段内，索引介于 r 与 m 之间。 |
+| 数学结论 | 对应辅助层非负。 |
+| Lean 声明 | [`SafeAutonomyCBF.Recovery.Phase.preserves`](../ILeanSafeAutonomyCBF/Recovery/Phase.lean#L71) |
+| 适用限制 | 不要求原始安全值非负。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-225"></a>
+
+### FOC-225 · 关键导数的净增长下界
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Net growth from the certified upper chain |
+| 来源 | [第 8.2.3.2 节 · 单阶段定量恢复（项目补充定理）](Chapter8Coverage.md#phase8232) |
+| 数学假设 | 给定正时长恢复阶段及段内时刻。 |
+| 数学结论 | 实际第 r 阶导数至少为该段的正速率 ε。 |
+| Lean 声明 | [`SafeAutonomyCBF.Recovery.Phase.net`](../ILeanSafeAutonomyCBF/Recovery/Phase.lean#L78) |
+| 适用限制 | 末层约束与各个必要初值均由证书提供。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-226"></a>
+
+### FOC-226 · 前一层的实际演化
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Evolution of the preceding derivative |
+| 来源 | [第 8.2.3.2 节 · 单阶段定量恢复（项目补充定理）](Chapter8Coverage.md#phase8232) |
+| 数学假设 | 给定单阶段执行证书。 |
+| 数学结论 | 第 r−1 阶的实际导数为第 r 阶值。 |
+| Lean 声明 | [`SafeAutonomyCBF.Recovery.Phase.previous`](../ILeanSafeAutonomyCBF/Recovery/Phase.lean#L82) |
+| 适用限制 | 只在该阶段上求导。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-227"></a>
+
+### FOC-227 · 恢复阶段的线性增长估计
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Linear growth of the preceding derivative |
+| 来源 | [第 8.2.3.2 节 · 单阶段定量恢复（项目补充定理）](Chapter8Coverage.md#phase8232) |
+| 数学假设 | 给定正时长阶段和区间内时刻。 |
+| 数学结论 | 第 r−1 阶的增量至少等于 ε 乘已经过的时间。 |
+| Lean 声明 | [`SafeAutonomyCBF.Recovery.Phase.estimate`](../ILeanSafeAutonomyCBF/Recovery/Phase.lean#L87) |
+| 适用限制 | 不要求导数额外可积。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-228"></a>
+
+### FOC-228 · 给定目标值的到达保证
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Deadline for a prescribed target |
+| 来源 | [第 8.2.3.2 节 · 单阶段定量恢复（项目补充定理）](Chapter8Coverage.md#phase8232) |
+| 数学假设 | 正时长恢复阶段，时长至少为目标与第 r−1 阶初值之差除以 ε。 |
+| 数学结论 | 该阶终值不低于目标。 |
+| Lean 声明 | [`SafeAutonomyCBF.Recovery.Phase.target`](../ILeanSafeAutonomyCBF/Recovery/Phase.lean#L91) |
+| 适用限制 | 目标若取零，仅保证非负。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-229"></a>
+
+### FOC-229 · 前一层首次到零与穿越
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | First hit and crossing of the preceding derivative |
+| 来源 | [第 8.2.3.2 节 · 单阶段定量恢复（项目补充定理）](Chapter8Coverage.md#phase8232) |
+| 数学假设 | 第 r−1 阶初值为负，阶段覆盖初始缺口除以 ε 的时长。 |
+| 数学结论 | 该阶在期限内首次到零，之前为负，随后在该段内严格为正。 |
+| Lean 声明 | [`SafeAutonomyCBF.Recovery.Phase.hit`](../ILeanSafeAutonomyCBF/Recovery/Phase.lean#L97) |
+| 适用限制 | 最后时刻触零时没有后续段内时刻。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-230"></a>
+
+### FOC-230 · 严格超过零点期限时正阶下降
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Strict degree drop beyond the zero deadline |
+| 来源 | [第 8.2.3.2 节 · 单阶段定量恢复（项目补充定理）](Chapter8Coverage.md#phase8232) |
+| 数学假设 | 阶段时长为正且严格超过第 r−1 阶的零点期限。 |
+| 数学结论 | 终点正阶严格小于固定指标 r。 |
+| Lean 声明 | [`SafeAutonomyCBF.Recovery.Phase.drop`](../ILeanSafeAutonomyCBF/Recovery/Phase.lean#L104) |
+| 适用限制 | 不要求只下降一级。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-231"></a>
+
+### FOC-231 · 正目标同时保证增长和降阶
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Progress at a positive target deadline |
+| 来源 | [第 8.2.3.2 节 · 单阶段定量恢复（项目补充定理）](Chapter8Coverage.md#phase8232) |
+| 数学假设 | 给定固定阶 r 的阶段证书，起始正阶为 r，目标 θ 严格为正，阶段时长至少为目标缺口除以 ε。 |
+| 数学结论 | 区间长度为正，前一阶达到目标，终点正阶小于 r。 |
+| Lean 声明 | [`SafeAutonomyCBF.Recovery.Phase.reach`](../ILeanSafeAutonomyCBF/Recovery/Phase.lean#L113) |
+| 适用限制 | 下一段仍需独立核实新初值和输入能力。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+## 第 8.2.3.2 节 · 多阶段恢复、时限与切换
+
+<a id="foc-232"></a>
+
+### FOC-232 · 低阶数据一致时正阶不变
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Degree agreement below the highest order |
+| 来源 | [第 8.2.3.2 节 · 多阶段恢复、时限与切换（项目补充定理）](Chapter8Coverage.md#finite8232) |
+| 数学假设 | 在给定时刻两组数据的 0 至 m−1 阶一致。 |
+| 数学结论 | 两组正阶相同。 |
+| Lean 声明 | [`SafeAutonomyCBF.Recovery.positiveDegree_congr`](../ILeanSafeAutonomyCBF/Recovery/FiniteTime.lean#L24) |
+| 适用限制 | 允许最高阶单侧值不同。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-233"></a>
+
+### FOC-233 · 同一导数序列的阶段拼接
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Prepending a phase on the same jet |
+| 来源 | [第 8.2.3.2 节 · 多阶段恢复、时限与切换（项目补充定理）](Chapter8Coverage.md#finite8232) |
+| 数学假设 | 给定下一段序列，当前起始正阶匹配，正目标且时长按目标缺口与净速率计算。 |
+| 数学结论 | 前接该阶段后段数增加一，预算加上本段时长。 |
+| Lean 声明 | [`SafeAutonomyCBF.Recovery.Steps.cons`](../ILeanSafeAutonomyCBF/Recovery/FiniteTime.lean#L49) |
+| 适用限制 | 一般构造还允许最高阶单侧值不同。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-234"></a>
+
+### FOC-234 · 多阶段累计时间恒等式
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Elapsed time of a phase sequence |
+| 来源 | [第 8.2.3.2 节 · 多阶段恢复、时限与切换（项目补充定理）](Chapter8Coverage.md#finite8232) |
+| 数学假设 | 给定任意段数的合格阶段序列。 |
+| 数学结论 | 终时不早于初时，二者相差累计预算。 |
+| Lean 声明 | [`SafeAutonomyCBF.Recovery.Steps.elapsed`](../ILeanSafeAutonomyCBF/Recovery/FiniteTime.lean#L58) |
+| 适用限制 | 预算含各段正目标，不等于最短恢复时间。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-235"></a>
+
+### FOC-235 · 段数与终点正阶上界
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Rank and step count bound |
+| 来源 | [第 8.2.3.2 节 · 多阶段恢复、时限与切换（项目补充定理）](Chapter8Coverage.md#finite8232) |
+| 数学假设 | 给定分阶段证书。 |
+| 数学结论 | 终点正阶加段数不超过初始正阶。 |
+| Lean 声明 | [`SafeAutonomyCBF.Recovery.Steps.rank_bound`](../ILeanSafeAutonomyCBF/Recovery/FiniteTime.lean#L65) |
+| 适用限制 | 允许一次下降多级，空序列也适用。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-236"></a>
+
+### FOC-236 · 达到段数上界时严格恢复
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Strict recovery after exhausting the rank bound |
+| 来源 | [第 8.2.3.2 节 · 多阶段恢复、时限与切换（项目补充定理）](Chapter8Coverage.md#finite8232) |
+| 数学假设 | 阶数为正，实际段数至少等于初始正阶。 |
+| 数学结论 | 终点原始安全值严格为正且终时等于初时加累计预算。 |
+| Lean 声明 | [`SafeAutonomyCBF.Recovery.Steps.finish`](../ILeanSafeAutonomyCBF/Recovery/FiniteTime.lean#L78) |
+| 适用限制 | 存在跳阶时可更早停止。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-237"></a>
+
+### FOC-237 · 分段执行的原始输出连续性
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Continuity of the physical output across phases |
+| 来源 | [第 8.2.3.2 节 · 多阶段恢复、时限与切换（项目补充定理）](Chapter8Coverage.md#finite8232) |
+| 数学假设 | 阶数为正，给定阶段序列。 |
+| 数学结论 | 原始输出在整个闭时域连续。 |
+| Lean 声明 | [`SafeAutonomyCBF.Recovery.Steps.continuous`](../ILeanSafeAutonomyCBF/Recovery/FiniteTime.lean#L83) |
+| 适用限制 | 不要求重置的辅助函数跨段连续。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-238"></a>
+
+### FOC-238 · 累计时限内的首次接触
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | First contact before the cumulative deadline |
+| 来源 | [第 8.2.3.2 节 · 多阶段恢复、时限与切换（项目补充定理）](Chapter8Coverage.md#finite8232) |
+| 数学假设 | 合格阶段序列，阶数为正，初值为负，终值严格为正。 |
+| 数学结论 | 存在严格早于累计期限的首个零点，此前始终为负。 |
+| Lean 声明 | [`SafeAutonomyCBF.Recovery.Steps.first_contact`](../ILeanSafeAutonomyCBF/Recovery/FiniteTime.lean#L94) |
+| 适用限制 | 不单凭此结论断言首次触零后不再越界。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-239"></a>
+
+### FOC-239 · 恢复后普通高阶安全链保持
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Safety after restarting the ordinary high-order chain |
+| 来源 | [第 8.2.3.2 节 · 多阶段恢复、时限与切换（项目补充定理）](Chapter8Coverage.md#finite8232) |
+| 数学假设 | 相对阶 m 为正，阶段序列的段数至少为初始正阶，后段第零层接续、各高层初值非负，实际递推导数、增益符号与末行成立。 |
+| 数学结论 | 后段第零层至 m−1 层在给定闭区间内非负。 |
+| Lean 声明 | [`SafeAutonomyCBF.Recovery.Steps.safe_after`](../ILeanSafeAutonomyCBF/Recovery/FiniteTime.lean#L114) |
+| 适用限制 | 不会自动构造后段解或合法反馈。 |
+| 验证状态 | ✅ Lean 4 已验证 |
+
+<a id="foc-240"></a>
+
+### FOC-240 · 从局部可延续性推出多阶段有限时间恢复
+
+| 属性 | 内容 |
+| --- | --- |
+| 英文名称 | Finite-time recovery from local continuation |
+| 来源 | [第 8.2.3.2 节 · 多阶段恢复、时限与切换（项目补充定理）](Chapter8Coverage.md#finite8232) |
+| 数学假设 | 相对阶 m 为正，起点属于重启集合。每个正阶非零且时域充足的重启点都能在 L 内完成下一正目标阶段并回到该集合，L 非负且初始剩余时域覆盖初始正阶乘 L。 |
+| 数学结论 | 存在一组连续阶段，段数不超过初始正阶，累计时长不超过初始正阶乘 L，且终点在给定时域内，终点安全值严格为正。 |
+| Lean 声明 | [`SafeAutonomyCBF.Recovery.recovery_by`](../ILeanSafeAutonomyCBF/Recovery/FiniteTime.lean#L141) |
+| 适用限制 | 针对给定实际导数序列，不要求预先给出终态符号，不承诺任意系统均可延续。 |
 | 验证状态 | ✅ Lean 4 已验证 |
 
 <a id="maintenance"></a>

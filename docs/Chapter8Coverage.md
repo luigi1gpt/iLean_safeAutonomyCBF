@@ -12,7 +12,9 @@
 
 [式 (8.35)–(8.36)](#robust8231) · [首次到达](#deadline8231) · [式 (8.37)](#program8231) · [增长与取到性](#optimum8231) · [式 (8.38)](#cost8231) · [实际执行与切换](#executed8231) · [验收](#verification8231)
 
-本页覆盖第 8.1 节至第 8.2.3.1 节的式 (8.1)–(8.38)，原书印刷第 110–119 页（PDF 第 126–135 页）。沿用第 1 章式 (1.1)–(1.5) 对运行代价、终端代价和过程约束的区分，复用第 2.5 节的控制仿射系统与输入盒。稳定基线为 `v0.7.0`。六个阶段的开发基线依次为 `039bd7a`、`9f9dc97`、`7764a6c`、`fe042a9`、`efc51a8`、`4bfd0c0`。当前止于一阶约束恢复，项目版本仍为 `0.7.0`。
+[正阶与定义 8.1](#degree8232) · [式 (8.39)–(8.40)](#rows8232) · [受限输入](#authority8232) · [固定阶段](#phase8232) · [多阶段与时间上界](#finite8232) · [验收](#verification8232)
+
+本页覆盖第 8.1 节至第 8.2.3.2 节的式 (8.1)–(8.40)，原书印刷第 110–120 页（PDF 第 126–136 页）。沿用第 1 章式 (1.1)–(1.5) 对运行代价、终端代价和过程约束的区分，复用第 2.5 节的控制仿射系统与输入盒。稳定基线为 `v0.7.0`。七个阶段的开发基线依次为 `039bd7a`、`9f9dc97`、`7764a6c`、`fe042a9`、`efc51a8`、`4bfd0c0`、`8a89d1b`。高阶恢复按附条件的定理验收，项目版本仍为 `0.7.0`。
 
 **为何要分两步检查？** 第一步同时选择终时、轨迹和控制。第二步固定参考及其终时，允许实际动力学有扰动，优化的是输入跟踪误差。两步的比较对象和代价都可能不同。即使第一步内部仅做归一化，若分母取决于终时，也需要重新验证最优性。
 
@@ -890,8 +892,128 @@ $$
 - `leanchecker` 内核重放全部通过，逐项比对源文件清单。主库含总入口 301 个模块、示例 142 个、测试 452 个、项目下游 98 个，共 993 个。独立工程另行重放全部 98 个下游模块。
 - 路线生成与一致性检查、文档链接与架构检查、27 项证据脚本测试及 13 项发布检查脚本测试均通过。项目版本和依赖锁文件未改动。
 
+<a id="degree8232"></a>
+
+## 定义 8.1 与式 (8.39) · 正阶
+
+第 8.2.3.2 节，印刷第 119–120 页，PDF 第 135–136 页。设 $m>0$ 为相对阶，沿给定解记 $y_0(t)=b(x(t))$。[`JetOn`](../ILeanSafeAutonomyCBF/Recovery/PositiveDegree.lean) 要求 $y_i$ 在执行区间上的实际导数为 $y_{i+1}$，端点使用区间内导数。定义
+
+$$
+\rho(t)=\min\bigl(\{i\in\mathbb{N}:i<m,\ y_i(t)>0\}\cup\{m\}\bigr).
+$$
+
+- 若 $r<m$，则 $\rho(t)=r$ 当且仅当 $y_r(t)>0$，且所有更低层非正。特别地，$b=0$ 仍未达到正阶零。
+- $\rho(t)=m$ 当且仅当 $m$ 以下各层均非正。此时没有关于 $y_m$ 符号的结论。正阶记录当前轨迹的符号，相对阶描述控制首次出现的阶次。
+- 若关键层减去 $\varepsilon$，严格正要求原值严格大于 $\varepsilon$。等号只给出非负。[边界回归](../Tests/RecoveryPhase.lean#L44)覆盖临界值。
+
+[FOC-203](TheoremIndex.md#foc-203) · [FOC-204](TheoremIndex.md#foc-204) · [FOC-205](TheoremIndex.md#foc-205) · [FOC-206](TheoremIndex.md#foc-206) · [FOC-207](TheoremIndex.md#foc-207) · [FOC-208](TheoremIndex.md#foc-208) · [FOC-209](TheoremIndex.md#foc-209) · [FOC-210](TheoremIndex.md#foc-210)
+
+<a id="rows8232"></a>
+
+## 式 (8.40) · 逐时选阶与固定阶段
+
+令 $\psi_0=y_0$，以 $i=1,\ldots,m$ 编号，导数取自同一执行区间上的 $\psi_{i-1}$。原式的逐时解释取 $r=\rho(t)$，分段修正取 $r=\rho(a)$ 并保持到段末。两者均使用
+
+$$
+\psi_i =
+\begin{cases}
+\dot\psi_{i-1}, & i<r,\\
+\dot\psi_{i-1}-\varepsilon, & i=r,\\
+\dot\psi_{i-1}+\alpha_i(\psi_{i-1}), & i>r .
+\end{cases}
+$$
+
+[`RecursionOn`](../ILeanSafeAutonomyCBF/Recovery/Recursion.lean) 把导数存在性写进条件。Lean 中 `gain (i-1)` 对应 $\alpha_i$。若区间上正阶恒定，逐时递推可以直接转为固定递推。对 $a<d$ 和 $1\le r\le m$，用导数唯一性逐层得到 $\psi_i=y_i$（$i<r$）及 $\psi_r=y_r-\varepsilon$。
+
+原书写的是常数 $\varepsilon>0$ 与 $\mathcal K$ 类增益。逐时模型沿用同一个常数。分段修正允许在新段重新选择常数，并重验全部相关行。保持证明只用到了增益在实际负值处非正这一性质。若所选 $\mathcal K$ 类函数只定义在非负半轴，须说明其在负半轴上的延拓，或另证所需符号条件。仅有正阶不能推出上部初值同时满足。
+
+**[反例 179](Assumptions.md#positive-degree-179)检验切换点。** [双积分器](../Tests/Counterexamples/PositiveDegree.lean#L179)取 $u=1\in[-1,1]$，$x=(t-1)^2/2-1$，$v=t-1$，$b=x$。在 $[0,2]$ 上 $x\le-1/2$，取 $\varepsilon=1$。到 $t=1$ 为止正阶为 2，之后为 1。因此第一行从 $t-1$ 变为 $t-2$。在 1 处取值 0，右极限为 $-1$。即使取恒等增益时切换点外的末行均非负，也[无法建立跨切换点的递推](../Tests/Counterexamples/PositiveDegree.lean#L160)，因为 `LiveRecursion` 要求整段的实际导数。在 $t=3/2$，$v=1/2>0$ 而新行仍为 $-1/2$。这同时说明降阶后要检查新行初值。该轨迹延长后能恢复，反例针对逐时拼接的推理。
+
+[FOC-211](TheoremIndex.md#foc-211) · [FOC-212](TheoremIndex.md#foc-212) · [FOC-213](TheoremIndex.md#foc-213) · [FOC-214](TheoremIndex.md#foc-214) · [FOC-215](TheoremIndex.md#foc-215) · [FOC-216](TheoremIndex.md#foc-216)
+
+<a id="authority8232"></a>
+
+## 最高阶控制能力与扰动
+
+**[反例 180](Assumptions.md#recovery-authority-180)检验恢复是否可行。** 对 $x'=v,\ v'=-1+u$，从 $(-1,0)$ 出发，$0\le u\le1$。输出 $x$ 的相对阶为 2，满输入给出全时静止解。对[每个合法输入和对应的已有解](../Tests/Counterexamples/RecoveryAuthority.lean#L141)，有 $v\le0$、$x\le-1$。即使控制系数非零，最高阶也可能没有严格正的可用增长量。
+
+令 $q=L_f^{m-1}b$。复用[一阶扰动估计](#robust8231)，[`topRow`](../ILeanSafeAutonomyCBF/Recovery/Authority.lean) 在给定状态及输入的裕量为
+
+$$
+\sigma(x,u)= L_f q(x)+L_g q(x)u-\|Dq(x)\|\,W,\qquad W\ge0.
+$$
+
+对完整范数球，存在统一严格正的行下界当且仅当 $\sigma>0$。非空紧输入集上，存在这种输入当且仅当最大裕量严格为正。有限非空约束族需同一个输入使所有裕量严格为正，才可取其最小值。这些是逐状态判据，仍需沿实际选定输入核查整段统一下界。
+
+**扰动补偿与净增长要分别记账。** 若约束施加在标称导数上，令标称要求为 $c$。由完整球判据，最坏情况下只能保证 $c-\|Dq\|W$。仅取 $c\ge\|Dq\|W$ 允许剩余量为零。要得到正速率 $\varepsilon$，可要求标称导数至少为 $\|Dq\|W+\varepsilon$。若已直接证明实际导数下界，则无需再次扣减。下文的 $\varepsilon$ 均指实际净增长下界。
+
+要将该行解释为输出的第 $m$ 阶导数，给定解必须留在相对阶成立的域中。若对 $i+1<m$ 有 $D(L_f^i b)w=0$，则低层导数与漂移迭代一致，可沿解把时变扰动半径下的统一下界传给 $y_m$。只考虑满足这些投影约束的扰动时，完整球判据可能保守。这里给出的是一种充分条件。若低层投影非零，需要另行构造并证明实际导数链，仅有扰动幅值界无法自动给出高阶导数。对于反例 180 的输入上限改为 $U$ 的模型，[准确门槛](../Tests/RecoveryAuthority.lean#L37)为 $U>1+W$。$U=3,W=1$ 时取 $u=3,w=(0,-1)$，有 $x(2)=1$。$W=2$ 时最坏裕量为零。另验[低层投影不消失](../Tests/RecoveryAuthority.lean#L108)时不能直接沿用漂移导数。
+
+[FOC-217](TheoremIndex.md#foc-217) · [FOC-218](TheoremIndex.md#foc-218) · [FOC-219](TheoremIndex.md#foc-219) · [FOC-220](TheoremIndex.md#foc-220) · [FOC-221](TheoremIndex.md#foc-221) · [FOC-222](TheoremIndex.md#foc-222)
+
+<a id="phase8232"></a>
+
+## 修正一 · 每段固定正阶并验证重启条件
+
+在段首选定 $r=\rho(a)>0$ 和常数 $\varepsilon>0$。[`Phase`](../ILeanSafeAutonomyCBF/Recovery/Phase.lean) 要求实际导数链、固定递推、所有 $r\le i<m$ 的初值 $\psi_i(a)\ge0$、各该层在负值处增益非正、全段末行 $\psi_m\ge0$。$r=m$ 时初值条件为空，可用 `Phase.highest` 从最高阶下界直接构造。
+
+只对从 $r$ 开始的上部链复用[高阶不变性](../ILeanSafeAutonomyCBF/HOCBF/Chain.lean)。由 $\psi_r\ge0$ 推出 $y_r\ge\varepsilon$，继而在非退化区间上得到
+
+$$
+y_{r-1}(t)\ge y_{r-1}(a)+\varepsilon(t-a).
+$$
+
+若 $y_{r-1}(a)<0$ 且解覆盖相应时限，则首次触零不晚于 $a-y_{r-1}(a)/\varepsilon$。在零点处仍可能没有降阶。初值等于零时，任意正的段内时长就使该层严格为正。统一选 $\theta>0$，让执行覆盖
+
+$$
+s=a+\frac{\theta-y_{r-1}(a)}{\varepsilon}.
+$$
+
+于是 $y_{r-1}(s)\ge\theta$ 且 $\rho(s)<r$，允许[跳过中间阶](../Tests/RecoveryPhase.lean#L141)。新阶段要按实际正阶重新验证余量、上部初值及可执行性。若下一阶恰为 $r-1>0$，取下一段净速率不超过 $\theta$ 可保证其关键行初值非负，其他行仍需检查。
+
+[FOC-223](TheoremIndex.md#foc-223) · [FOC-224](TheoremIndex.md#foc-224) · [FOC-225](TheoremIndex.md#foc-225) · [FOC-226](TheoremIndex.md#foc-226) · [FOC-227](TheoremIndex.md#foc-227) · [FOC-228](TheoremIndex.md#foc-228) · [FOC-229](TheoremIndex.md#foc-229) · [FOC-230](TheoremIndex.md#foc-230) · [FOC-231](TheoremIndex.md#foc-231)
+
+<a id="finite8232"></a>
+
+## 修正二 · 高相对阶有限时间恢复及时间上界
+
+[`Steps`](../ILeanSafeAutonomyCBF/Recovery/FiniteTime.lean) 把每段证明接到同一物理输出上。所有 $i<m$ 的物理量在各段与公共轨迹一致，允许输入和最高阶导数在段端有[不同的单侧值](../Tests/RecoveryPhase.lean#L162)。辅助行可在下一段重新定义。设第 $k$ 段从 $a_k$ 开始，$a_0=a$，$r_k=\rho(a_k)$。按正目标期限执行 $n$ 段，到达 $d$，则
+
+$$
+B=\sum_{k=0}^{n-1}\frac{\theta_k-y_{r_k-1}(a_k)}{\varepsilon_k},
+\qquad d=a+B,\qquad \rho(d)+n\le\rho(a)\le m .
+$$
+
+**[有限时间恢复定理 FOC-240](TheoremIndex.md#foc-240)** 只要求局部可延续条件。给定 $m>0$、$L\ge0$、起点集 $S$ 和时域上限 $T$。若 $a\in S$、$a+\rho(a)L\le T$，且每个满足 $t\in S$、$r=\rho(t)>0$、$t+rL\le T$ 的重启点都能给出下一段证书，按正目标期限到达 $S$ 中的下一点，耗时至多 $L$，则存在
+
+$$
+n\le \rho(a),\qquad d=a+B\le a+\rho(a)L\le T,\qquad b(x(d))>0.
+$$
+
+证明对正阶作强归纳。正阶为零时立即结束。每完成一段，正阶至少下降 1，剩余的时间预算足以应用归纳假设。`CanAdvance` 无须预先提供完整段数或终点恢复结论。它对给定轨迹提出可执行性要求，单点 QP 可行或单点正裕量都不足以建立它。
+
+若初始输出严格为负，连续性保证存在首次零点 $t_*\in[a,d)$，且此前输出严格为负。正目标期限给出的是严格恢复的上界。恢复后若要使用普通 HOCBF 保持安全，还须将新的第零层与物理量接合，验证高层初值、递推导数、增益符号与末行。[`Steps.safe_after`](TheoremIndex.md#foc-239) 在这些条件及段数足够时保证新链非负。
+
+| 实际轨迹 | 阶段与重启 | 触零与严格恢复 |
+| --- | --- | --- |
+| [二阶独立下游](../integration/Downstream/IntegralDemo/HighRecovery.lean#L74)，沿用反例 179 | 在 $0,3/2,7/2$ 测得 $2\to1\to0$。两段净速率为 $1,1/2$，目标为 $1/2,1/8$。在 $5/4$ 重启太早，到 $3/2$ 有 $v=1/2$ 且 $x=-7/8$。 | [首次触零](../integration/Downstream/IntegralDemo/HighRecovery.lean#L210)为 $1+\sqrt{2}\le13/4$，此时正阶为 1。正目标总期限 $7/2$，取 $L=2$ 的统一界为 4。另证[恢复后保持](../integration/Downstream/IntegralDemo/HighRecovery.lean#L279)。 |
+| [三阶积分器](../Tests/ThirdOrderRecovery.lean#L98)，$x=t^3/6-t-4$，$u=1$ | 在 $0,1,2,7$ 测得 $3\to2\to1\to0$。速率均为 1，目标为 $1,1/2,1/3$。第二段末需另验 $v(2)=1$ 才能按所选速率重启。 | [首次零点](../Tests/ThirdOrderRecovery.lean#L198)在 $(3,4)$，按计划 $x(7)=277/6$，取 $L=5$ 的[统一界](../Tests/ThirdOrderRecovery.lean#L284)为 15。 |
+
+[FOC-232](TheoremIndex.md#foc-232) · [FOC-233](TheoremIndex.md#foc-233) · [FOC-234](TheoremIndex.md#foc-234) · [FOC-235](TheoremIndex.md#foc-235) · [FOC-236](TheoremIndex.md#foc-236) · [FOC-237](TheoremIndex.md#foc-237) · [FOC-238](TheoremIndex.md#foc-238) · [FOC-239](TheoremIndex.md#foc-239) · [FOC-240](TheoremIndex.md#foc-240)
+
+<a id="verification8232"></a>
+
+## 定义 8.1 与式 (8.39)–(8.40) 本地验收
+
+- 稳定基线 `v0.7.0`。开发基线为 [PR #89](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/pull/89) 的合并提交 `8a89d1b`，[主分支验证](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/53145220892)对应一阶恢复。
+- 增加 5 个专题模块、5 个测试模块及 1 个[独立下游案例](LibraryUsage.md#high-recovery)。反例 179、180 分别登记。检查编译后证明的直接依赖，新增的 38 条公开定理与引理均有直接调用，两个反例的汇总声明仅使用标准公理。
+- `lake build`、`lake build Checks`、`lake test` 通过。公理审计覆盖 905 个模块、24,070 个声明（含自动生成项）。定理索引、总入口和历史记录分别核对 1832 条。新增编号 [FOC-203](TheoremIndex.md#foc-203) 至 [FOC-240](TheoremIndex.md#foc-240)，既有条目与类型指纹保留。
+- 项目下游构建通过。另建独立的本地路径依赖工程，逐字节比对 306 个主库源文件和 99 个下游源文件，并核对编译产物清单与 9 个锁定依赖。1832 条公开声明均经 `#check` 和 `#print axioms` 检查。5 条无公理依赖，其余仅使用 `propext`、`Classical.choice`、`Quot.sound`。核实二阶案例 16 处直接调用，并独立编译[使用指南](LibraryUsage.md#high-recovery)中的两个例子。
+- `leanchecker` 内核回放通过，逐项核对模块名与源文件。主库含总入口 306 个模块、示例 142 个、测试 457 个、项目下游 99 个，共 1004 个。独立路径依赖工程另行回放全部 99 个下游模块。
+- 路线生成与一致性检查、文档和架构证据检查、27 项证据脚本测试及 13 项发布检查脚本测试通过。项目版本仍为 `0.7.0`，工具链和依赖锁文件保持不变。
+
 <a id="update"></a>
 
 ## 后续维护
 
-按[入库标准](TheoremAdmission.md#chapter-membership)登记第 8 章的编号、假设、结论、证明及回链。增加结果时，分别注明比较域、终时、权重、尺度和取到性。按[路线 12](BookMap.md#step-12)的整项标准验收，第一、二项已完成。第三项已完成一阶恢复，仍待后续内容齐备后整体验收。
+按[入库标准](TheoremAdmission.md#chapter-membership)登记第 8 章的编号、假设、结论、证明及回链。增加结果时，分别注明比较域、终时、权重、尺度和取到性。[路线 12](BookMap.md#step-12) 三项均已完成。维护恢复结论时，应区分逐时选阶、分段执行、首次触零、严格进入及其后的安全保持。第 8 章系统性只读审查另行开展。

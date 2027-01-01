@@ -1,5 +1,7 @@
 # 数学假设与反例清单
 
+[反例 179 · 正阶切换](#positive-degree-179) · [反例 180 · 最高阶输入受限](#recovery-authority-180) · [分段恢复的补充条件](Chapter8Coverage.md#finite8232)
+
 [反例 176 · 渐近逼近](#recovery-rate-176) · [反例 177 · 扰动抵消](#recovery-noise-177) · [反例 178 · 最优值不取到](#recovery-attainment-178) · [一阶恢复](Chapter8Coverage.md#deadline8231)
 
 [反例 174 · 首个最优输入的保持](#ocbf-hold-174) · [反例 175 · 逐时最优和积分最优](#ocbf-cost-175) · [联合控制器](Chapter8Coverage.md#rows8223)
@@ -5569,3 +5571,50 @@ $$
 | $K\ge4$ | [唯一最优](../Tests/Counterexamples/RecoveryAttainment.lean#L236)为 $u=c=1,\ \delta=0$，此时才达到最大可行速率。 |
 
 加入 $c\ge\varepsilon>0$ 时，[修正问题存在最优解当且仅当](../Tests/Counterexamples/RecoveryAttainment.lean#L160) $\varepsilon\le1$。这些阈值来自本例的参考及代价系数，不能直接套用到其他系统或整段积分优化。
+
+<a id="positive-degree-179"></a>
+
+## 反例 179 · 正阶下降时关键层可为负，逐时递推发生跳变
+
+[反例 179 汇总](../Tests/Counterexamples/PositiveDegree.lean#L179) · [反例 179 源文件](../Tests/Counterexamples/PositiveDegree.lean) · [第 8.2.3.2 节核查](Chapter8Coverage.md#rows8232)
+
+**检验的推断**　原书由定义 8.1 推断当前关键层严格为正，继而使用高阶不变性。式 (8.39) 检查的是原始导数的符号，式 (8.40) 的关键行还要减去 $\varepsilon$。逐时重算正阶会改变递推分支。
+
+令 $\dot x=v,\ \dot v=u,\ u\in[-1,1]$，$b=x$，$\varepsilon=1$。取合法常值输入 $u=1$，初值 $(-1/2,-1)$。已核实[相对阶为 2](../Tests/Counterexamples/PositiveDegree.lean#L30)及[真实执行](../Tests/Counterexamples/PositiveDegree.lean#L58)
+
+$$
+x(t)=\tfrac12(t-1)^2-1,\qquad v(t)=t-1.
+$$
+
+在 $[0,2]$ 上始终有 $x\le-1/2$。令上层增益为恒等函数，以下仅在各段内部计算通常导数。
+
+| 时域 | 正阶 | 第一层 $\psi_1$ | 第二层 $\psi_2$ |
+| --- | --- | --- | --- |
+| $0\le t<1$ | 2 | $t-1$ | $1-1=0$ |
+| $t=1$ | 2 | $0$ | 整个区间内不存在所需导数 |
+| $1<t\le2$ | 1 | $t-2$ | $1+(t-2)=t-1$ |
+
+这给出两个独立的检查点。
+
+1. 在 [$t=3/2$](../Tests/Counterexamples/PositiveDegree.lean#L124) 处，$\rho=1$，速度为 $1/2>0$，但 $\psi_1=-1/2$。在 [$t=2$](../Tests/Counterexamples/PositiveDegree.lean#L131) 处速度恰等于 $\varepsilon$，关键层只达到零。定义 8.1 没有给出所需的严格裕量。
+2. [切换点的值为 0](../Tests/Counterexamples/PositiveDegree.lean#L96)，[右极限为 $-1$](../Tests/Counterexamples/PositiveDegree.lean#L100)，因此不存在右导数。即使[除切换点外末行均非负](../Tests/Counterexamples/PositiveDegree.lean#L138)，仍[不存在整段逐时递推](../Tests/Counterexamples/PositiveDegree.lean#L160)。证明用导数唯一性确定第一层，再用其跳变排除任何满足条件的辅助函数、斜率及增益。
+
+**适用范围**　反例否定上述推理和逐时切换时自动可导的假设。它没有否定这条轨迹稍后恢复的可能性。[同一双积分器的下游正例](LibraryUsage.md#high-recovery)把第一阶段固定到 $3/2$，以 $\varepsilon=1/2$ 重启第二阶段，在 $1+\sqrt2$ 首次到零。分段证书允许重算辅助函数，并各自在所属闭区间内取导数。
+
+<a id="recovery-authority-180"></a>
+
+## 反例 180 · 输入确实出现于二阶导数，仍可能无法取得正加速度
+
+[反例 180 汇总](../Tests/Counterexamples/RecoveryAuthority.lean#L141) · [反例 180 源文件](../Tests/Counterexamples/RecoveryAuthority.lean) · [第 8.2.3.2 节核查](Chapter8Coverage.md#authority8232)
+
+**检验的推断**　当 $\rho=m$ 时，相对阶证书只说明最高阶导数依赖输入。其值能否为正，还受漂移、允许输入和扰动限制。
+
+取 $\dot x=v,\ \dot v=-1+u,\ u\in[0,1]$，$b=x$，从 $(-1,0)$ 出发。[相对阶为 2](../Tests/Counterexamples/RecoveryAuthority.lean#L41)，二阶输入系数为 1。[常值输入 1](../Tests/Counterexamples/RecoveryAuthority.lean#L80) 给出全时静止解，正阶始终为 2，最高阶导数为 0。对于任意允许的控制和已有解，
+
+$$
+\ddot x=-1+u\le0,\qquad v(t)\le0,\qquad x(t)\le-1.
+$$
+
+[不可能性证明](../Tests/Counterexamples/RecoveryAuthority.lean#L105) 对任意有限时域逐层使用导数符号，不依赖某一优化器的选取。即使延长执行时间，也无法使此例恢复。
+
+**修正与边界**　改用输入区间 $[0,U]$，取范数球半径 $W$。对于这个模型的最高层行，[存在正的鲁棒加速度下界当且仅当](../Tests/RecoveryAuthority.lean#L37) $U>1+W$。取 $U=3,W=2$ 时最坏加速度为零，[扰动 $(0,-2)$ 达到等号](../Tests/RecoveryAuthority.lean#L27)。取 $U=3,W=1$、$u=3$、$w=(0,-1)$ 时，[执行](../Tests/RecoveryAuthority.lean#L86)为 $x=-1+t^2/2,\ v=t$，两秒时到达 $(1,2)$。最高层行的结论应用到位置导数链时，还需低层相容性。[同样大小的水平扰动](../Tests/RecoveryAuthority.lean#L108)可使实际位置导数与漂移速度不相等。

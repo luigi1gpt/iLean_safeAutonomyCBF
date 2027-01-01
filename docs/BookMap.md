@@ -347,11 +347,11 @@
 
 ### 12 · 分层最优控制与安全恢复 · 第 8 章
 
-架构阶段 6 · PDF 第 125–136 页 · [第 8 章逐式核查](Chapter8Coverage.md) · 已验收 2 / 3
+架构阶段 6 · PDF 第 125–136 页 · [第 8 章逐式核查](Chapter8Coverage.md) · 已验收 3 / 3
 
 - [x] 承接第 1 章式 (1.1)–(1.5) 与第 8.1 节。建立[极值方程](../ILeanSafeAutonomyCBF/OptimalControl/Hamiltonian.lean)及[双侧变分](../ILeanSafeAutonomyCBF/OptimalControl/TimeVariation.lean)，在[单积分器模型](../ILeanSafeAutonomyCBF/OptimalControl/TripStationarity.lean)上推导自由终时必要条件，区分可行、终时局部最优及全局最优。
 - [x] 在软跟踪与连续硬约束基础上，形式化 [OCBF 联合控制器](../ILeanSafeAutonomyCBF/Synthesis/OCBF.lean)和[采样保持](../ILeanSafeAutonomyCBF/Synthesis/OCBFHold.lean)，验证共同输入、最优性迁移及有条件的多段安全。
-- [ ] 越界后的有限时间恢复。已完成一阶恢复及时间上界，待形式化定义 8.1 及相关高阶恢复条件。
+- [x] 越界后的有限时间恢复。完成[一阶首次到达](Chapter8Coverage.md#deadline8231)、[定义 8.1 与正阶递推](Chapter8Coverage.md#degree8232)和[高阶有限时间恢复条件版](../ILeanSafeAutonomyCBF/Recovery/FiniteTime.lean)，分别核查[重启条件、累计时限与恢复后安全](Chapter8Coverage.md#finite8232)。
 
 **第 8.1 节 · 式 (8.1)–(8.8)**　以下记录第一项的阶段成果及[本地验收](Chapter8Coverage.md#verification)。两步法中的跟踪问题已建模，后续 OCBF 控制律和定义 8.1 的恢复结论仍各自保留验收项。
 
@@ -408,7 +408,15 @@
 | [(8.38)](Chapter8Coverage.md#cost8231) | 固定输入时用满增长率，跨输入仍需比较代价差。严格正约束可能导致最小值不取到。 | [反例 178](Assumptions.md#recovery-attainment-178) · [闭下限修正](Chapter8Coverage.md#optimum8231) |
 | [有限时间恢复](Chapter8Coverage.md#deadline8231) | 越界期间实际导数至少为 $\varepsilon>0$ 且解时长足够时，首次到零所需时间不超过初始缺口除以 $\varepsilon$。另有累计判据及切换后安全条件。 | [临界期限](../Tests/RecoveryDeadline.lean#L30) · [受扰切换](../Tests/RecoveryExecution.lean#L151) · [独立下游](LibraryUsage.md#first-order-recovery) |
 
-本次止于一阶约束。第 8.2.3.2 节和定义 8.1 保留为后续任务。
+**第 8.2.3.2 节 · 定义 8.1 与式 (8.39)–(8.40)**　稳定基线 `v0.7.0`，开发基线为 [PR #89](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/pull/89) 合并提交 `8a89d1b`。[主分支检查](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/53145220892)对应前一阶段。新增结果按[本地验收范围](Chapter8Coverage.md#verification8232)记录。
+
+| 核查对象 | 结论 | 可复核证据 |
+| --- | --- | --- |
+| [正阶与递推](Chapter8Coverage.md#rows8232) | 低层均非正时取相对阶作为缺省值。逐时重算可能让关键辅助函数发生跳变。 | [反例 179](Assumptions.md#positive-degree-179) · [固定阶段](TheoremIndex.md#foc-214) |
+| [受限输入](Chapter8Coverage.md#authority8232) | 非零控制系数不保证正增长。对紧输入集给出最高层正裕量的充要判据，并核对低层扰动投影。 | [反例 180](Assumptions.md#recovery-authority-180) · [鲁棒正例](../Tests/RecoveryAuthority.lean#L86) |
+| [有限时间恢复](Chapter8Coverage.md#finite8232) | 在执行与重启条件下，每段正目标保证严格降阶。每段至多 $L$ 时，恢复耗时不超过初始正阶乘以 $L$。 | [主定理](TheoremIndex.md#foc-240) · [二阶下游](LibraryUsage.md#high-recovery) · [三阶正例](../Tests/ThirdOrderRecovery.lean#L249) |
+
+本路线三项均已验收。第 8 章系统性只读审查另行安排。
 
 <a id="step-13"></a>
 

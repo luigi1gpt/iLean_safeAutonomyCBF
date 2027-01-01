@@ -10,9 +10,17 @@
 
 定理索引按研究问题组织，可按中英文名称、稳定编号或 Lean 声明名检索。常用入口包括[定理 2.1 的状态反馈版](docs/TheoremIndex.md#cbf-001)、[定理 2.2 的状态反馈版](docs/TheoremIndex.md#clf-001)和[交集不变性](docs/TheoremIndex.md#inv-002)。
 
-## 开发进展 · 第 8.2.3.1 节
+## 开发进展 · 第 8.2.3.2 节
 
-**开发版共 300 个专题模块、1794 条公开定理与引理、178 个编号反例。** 新增 [FOC-163](docs/TheoremIndex.md#foc-163) 至 [FOC-202](docs/TheoremIndex.md#foc-202)。稳定版 `v0.7.0` 尚不包含第 8 章接口。
+**开发版共 305 个专题模块、1832 条公开定理与引理、180 个编号反例。** 本次新增 [FOC-203](docs/TheoremIndex.md#foc-203) 至 [FOC-240](docs/TheoremIndex.md#foc-240)。稳定版 `v0.7.0` 尚不包含第 8 章接口。
+
+- [定义 8.1 与式 (8.39)–(8.40)](docs/Chapter8Coverage.md#degree8232) 已形式化。[反例 179](docs/Assumptions.md#positive-degree-179) 显示逐时重算正阶会使辅助函数跳变。[反例 180](docs/Assumptions.md#recovery-authority-180) 显示即使相对阶为 2，受限输入也可能完全无法恢复。
+- [高阶有限时间恢复定理](docs/Chapter8Coverage.md#finite8232) 在每段固定正阶、具有净增长下界且能按新初值继续执行时，给出累计恢复时间界。每段时长至多为 $L$，时域充足时，严格恢复耗时至多为 $\rho(a)L$。首次触零与恢复后的持续安全分别证明。
+- [二阶下游](docs/LibraryUsage.md#high-recovery) 在 $1+\sqrt{2}$ 首次触零，两段正目标期限合计为 $7/2$。[三阶正例](Tests/ThirdOrderRecovery.lean#L227) 检验 $3\to2\to1\to0$。见[本地验收](docs/Chapter8Coverage.md#verification8232)。
+
+### 第 8.2.3.1 节 · 一阶恢复
+
+[PR #89](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/pull/89) 已合入 `8a89d1b`，[主分支验证](https://github.com/luigi1gpt/iLean_safeAutonomyCBF/actions/runs/53145220892)通过。该阶段新增 [FOC-163](docs/TheoremIndex.md#foc-163) 至 [FOC-202](docs/TheoremIndex.md#foc-202)。
 
 - [式 (8.35)–(8.36)](docs/Chapter8Coverage.md#robust8231) 给出两种扰动集上的精确裕量。[式 (8.37)–(8.38)](docs/Chapter8Coverage.md#program8231) 分开检查标称增长、实际导数和恢复段最优性。
 - [反例 176](docs/Assumptions.md#recovery-rate-176) 在无扰动下每时增长最快且整段最优，仍只能渐近逼近边界。[反例 177](docs/Assumptions.md#recovery-noise-177) 验证有界均匀噪声下的失败。[反例 178](docs/Assumptions.md#recovery-attainment-178) 区分最优解存在与最大增长率。
@@ -434,18 +442,18 @@ rev = "v0.7.0"
 
 ## 形式化路线
 
-全书路线已完成 **12 / 15** 项。[第 2 章](docs/Chapter2Coverage.md#decisions)已验收 **19 / 19**，[第 3 章](docs/Chapter3Coverage.md#decisions)已验收 **7 / 7**，[第 4 章](docs/Chapter4Coverage.md)已验收 **3 / 3**，[第 5 章](docs/Chapter5Coverage.md)已完成 **4 / 4**。[第 6 章](docs/Chapter6Coverage.md)已完成 **8 / 8**，其中[定理 6.3](docs/Chapter6Coverage.md#theorem63)按有限步条件版验收，[定理 6.4](docs/Chapter6Coverage.md#racbf-safety)区分主链不变性和物理安全。[理论比较](docs/Chapter6Coverage.md#projection632)与[RACBF 的 ACC 案例](docs/Chapter6Coverage.md#acc633)均已完成。第 6 章只读审查已完成，[整改进度](docs/Chapter6Remediation.md)为 **17 / 17**，[第 7 章](docs/Chapter7Coverage.md)已完成 **7 / 7**，包括模型匹配、触发与重置、[一阶单段安全](docs/Chapter7Coverage.md#robust721)、[高阶单段安全](docs/Chapter7Coverage.md#high-hold)、[单智能体多段安全与时间覆盖](docs/Chapter7Coverage.md#multi-hold)、[多智能体扩展](docs/Chapter7Coverage.md#multi-agent)和[未知车辆动力学 ACC](docs/Chapter7Coverage.md#acc73)。[第 7 章整改](docs/Chapter7Remediation.md)已完成 **18 / 18**。全书路线和审查整改分别计数，[第 4 章整改](docs/Chapter4Remediation.md)为 **15 / 15**，[第 5 章整改](docs/Chapter5Remediation.md)为 **17 / 17**。
+全书路线已完成 **13 / 15** 项。[第 2 章](docs/Chapter2Coverage.md#decisions)已验收 **19 / 19**，[第 3 章](docs/Chapter3Coverage.md#decisions)已验收 **7 / 7**，[第 4 章](docs/Chapter4Coverage.md)已验收 **3 / 3**，[第 5 章](docs/Chapter5Coverage.md)已完成 **4 / 4**。[第 6 章](docs/Chapter6Coverage.md)已完成 **8 / 8**，其中[定理 6.3](docs/Chapter6Coverage.md#theorem63)按有限步条件版验收，[定理 6.4](docs/Chapter6Coverage.md#racbf-safety)区分主链不变性和物理安全。[理论比较](docs/Chapter6Coverage.md#projection632)与[RACBF 的 ACC 案例](docs/Chapter6Coverage.md#acc633)均已完成。第 6 章只读审查已完成，[整改进度](docs/Chapter6Remediation.md)为 **17 / 17**，[第 7 章](docs/Chapter7Coverage.md)已完成 **7 / 7**，包括模型匹配、触发与重置、[一阶单段安全](docs/Chapter7Coverage.md#robust721)、[高阶单段安全](docs/Chapter7Coverage.md#high-hold)、[单智能体多段安全与时间覆盖](docs/Chapter7Coverage.md#multi-hold)、[多智能体扩展](docs/Chapter7Coverage.md#multi-agent)和[未知车辆动力学 ACC](docs/Chapter7Coverage.md#acc73)。[第 7 章整改](docs/Chapter7Remediation.md)已完成 **18 / 18**。全书路线和审查整改分别计数，[第 4 章整改](docs/Chapter4Remediation.md)为 **15 / 15**，[第 5 章整改](docs/Chapter5Remediation.md)为 **17 / 17**。
 
-[第 8 章路线 12](docs/BookMap.md#step-12) 已验收 **2 / 3**。第一项覆盖第 8.1 节与第 8.2.1 节，必要条件的推导范围见[第 8 章核查页](docs/Chapter8Coverage.md#stationarity)。第二项已完成[参考构造与软跟踪](docs/Chapter8Coverage.md#physical822)、[连续时间硬约束](docs/Chapter8Coverage.md#hard8222)、[联合控制器与采样保持](docs/Chapter8Coverage.md#verification8223)。第三项已完成[一阶恢复](docs/Chapter8Coverage.md#verification8231)，仍待整体验收。
+[第 8 章路线 12](docs/BookMap.md#step-12) 已验收 **3 / 3**。第一项覆盖第 8.1 节与第 8.2.1 节，必要条件的推导范围见[第 8 章核查页](docs/Chapter8Coverage.md#stationarity)。第二项已完成[参考构造与软跟踪](docs/Chapter8Coverage.md#physical822)、[连续时间硬约束](docs/Chapter8Coverage.md#hard8222)、[联合控制器与采样保持](docs/Chapter8Coverage.md#verification8223)。第三项已完成[一阶恢复](docs/Chapter8Coverage.md#verification8231)和[高阶恢复条件版](docs/Chapter8Coverage.md#verification8232)。下一项工作为第 8 章系统性只读审查。
 
 <details>
 <summary>展开全书路线。表内“下一步”指首个未完成的理论主题。`v0.7.0` 已覆盖至第 7.3 节。</summary>
 
 <!-- roadmap:start -->
 
-**已完成 12 / 15 项**　每项对应表中一行，按验收清单计数。
+**已完成 13 / 15 项**　每项对应表中一行，按验收清单计数。
 
-**下一步**　[第 12 项 · 分层最优控制与安全恢复](docs/BookMap.md#step-12)　越界后的有限时间恢复。已完成一阶恢复及时间上界，待形式化定义 8.1 及相关高阶恢复条件。
+**下一步**　[第 13 项 · 交通网络与多车协调](docs/BookMap.md#step-13)　定义跟车间距、排序和冲突对象选择，分别检验有无车头时距项时的相对阶。
 
 | 阶段 | 理论内容 | 对应原书 | 当前进度 |
 | --- | --- | --- | --- |
@@ -461,8 +469,8 @@ rev = "v0.7.0"
 | 9a | [学习与可行域认证](docs/BookMap.md#step-9a) | 第 5 章 | ✅ 已完成 |
 | 10 | [自适应控制障碍函数 AdaCBF](docs/BookMap.md#step-10) | 第 6 章 | ✅ 已完成 |
 | 11 | [未知动力学与事件触发](docs/BookMap.md#step-11) | 第 7 章 | ✅ 已完成 |
-| 12 | [分层最优控制与安全恢复](docs/BookMap.md#step-12) | 第 8 章 | 🟡 进行中 2/3 |
-| 13 | [交通网络与多车协调](docs/BookMap.md#step-13) | 第 9 章 | 待开展 0/2 |
+| 12 | [分层最优控制与安全恢复](docs/BookMap.md#step-12) | 第 8 章 | ✅ 已完成 |
+| 13 | [交通网络与多车协调](docs/BookMap.md#step-13) | 第 9 章 | ▶️ 下一步 0/2 |
 | 14 | [机器人与规则约束](docs/BookMap.md#step-14) | 第 10 章 | 待开展 0/4 |
 
 <!-- roadmap:end -->
@@ -497,14 +505,14 @@ rev = "v0.7.0"
 
 [完整架构设计方案](docs/Architecture.md)说明模块依赖和七阶段路线。[v0.7.0](docs/Architecture.md#multi-agent)在共同执行、监测和重置接口之上，用 `Robust.Bounds` 处理输入符号，用 `EventDriven` 连接成对与联合搜索域、事件决策、单段安全、换段衔接与共同时间覆盖。式 (2.20) 的有限时域安全性与[采样执行](docs/Architecture.md#sampled)共用[任意起点的区间安全判据](docs/TheoremIndex.md#cbf-006)。式 (2.21) 的逐点最优性、[连续反馈下的跟踪](docs/Architecture.md#relaxed)和保持期间的安全性各有独立条件。
 
-使用 `import ILeanSafeAutonomyCBF` 即可访问主库的全部公开声明，命名空间为 `SafeAutonomyCBF`。[总入口](ILeanSafeAutonomyCBF.lean)直接公开导入以下 163 个模块，传递覆盖[全部 300 个专题模块](docs/Architecture.md#modules)。第 8.1 节直接导入 `OptimalControl.FreePlanning`、`OptimalControl.Normalization` 和 `OptimalControl.ReferenceTracking`，三者均公开导入共用的 `OptimalControl.Reference`。第 8.2.1 节通过 `OptimalControl.TripBoundary` 公开导出本节全部 7 个模块。软跟踪通过 `OptimalControl.FeedbackReference` 与 `OptimalControl.SoftTracking` 公开导出。硬约束由 `OptimalControl.HardSafety` 与 `OptimalControl.HardFeasibility` 公开导出。联合控制器由 `Synthesis.OCBFContinuous`、`Synthesis.OCBFGeometry`、`Synthesis.OCBFHold` 公开导出。一阶恢复由 `Synthesis.RecoveryExecution` 与 `Synthesis.RecoveryOptimum` 公开导出。
+使用 `import ILeanSafeAutonomyCBF` 即可访问主库的全部公开声明，命名空间为 `SafeAutonomyCBF`。[总入口](ILeanSafeAutonomyCBF.lean)直接公开导入以下 165 个模块，传递覆盖[全部 305 个专题模块](docs/Architecture.md#modules)。第 8.1 节直接导入 `OptimalControl.FreePlanning`、`OptimalControl.Normalization` 和 `OptimalControl.ReferenceTracking`，三者均公开导入共用的 `OptimalControl.Reference`。第 8.2.1 节通过 `OptimalControl.TripBoundary` 公开导出本节全部 7 个模块。软跟踪通过 `OptimalControl.FeedbackReference` 与 `OptimalControl.SoftTracking` 公开导出。硬约束由 `OptimalControl.HardSafety` 与 `OptimalControl.HardFeasibility` 公开导出。联合控制器由 `Synthesis.OCBFContinuous`、`Synthesis.OCBFGeometry`、`Synthesis.OCBFHold` 公开导出。一阶恢复由 `Synthesis.RecoveryExecution` 与 `Synthesis.RecoveryOptimum` 公开导出。高阶恢复由 `Recovery.Authority` 与 `Recovery.FiniteTime` 公开导出。
 
 `EventDriven.GapPositive`、`GapInfimum`、`GapFloor`、`GapFloorProgram` 和 `GapRest` 分别处理正速、下确界、鲁棒行、力约束和零速解。`EventDriven.GapRegular` 处理连续扰动，`EventDriven.GapJump`、`EventDriven.GapResample` 和 `EventDriven.GapSwitch` 连接两侧速率、换力重启与有限段安全。`EventDriven.Compatibility` 与 `EventDriven.HighNetwork` 连接共同物理状态与高阶安全，`EventDriven.PairColumn` 与 `EventDriven.HighPair` 处理成对控制方向及七类事件。`EventDriven.SignBand` 与 `EventDriven.SignSafety` 支持触零后的迟滞重启与选择性符号监测。`EventDriven.HighestTower` 和 `EventDriven.TowerSafety` 将规范递推的最高阶误差系数与真实输出微分联系起来。`EventDriven.SampleGuard`、`EventDriven.SampleWindow` 给出提前阈值、有限检查序列和切换重启条件。`EventDriven.RateDwell` 给出事件 2 的增长界和逐坐标驻留时间估计。`EventDriven.DriftHistory` 区分三种漂移更新规则，给出重启时的速差判据。`EventDriven.ObjectiveTransfer` 提供冻结决策、保持段与原始代价的比较判据。`EventDriven.ModelCLF` 将模型的 CLF 行与沿解导数联系起来。`Dynamics.BoundaryTransfer` 提供受限输入下的边界可行性判据。`EventDriven.Execution` 定义全时物理执行，`EventDriven.FullSafety` 将各段触界证书用于真实解的拼接。`EventDriven.HighUniform` 将监测盒上的统一递推条件用于高阶保持段，`EventDriven.HighFamily` 为依赖输入的递推族提供共同界。`EventDriven.RestartProgram` 将带重启裕量的冻结决策接入定理 7.1 的单段条件版。`RACBF.Gap` 提供二阶双链安全、扰动预算与力界投影。`AdaptiveComparison` 命名空间提供输入投影、轨迹接受、最优执行迁移、维数比较与混合模型。`Synthesis.RelaxationFeasibility` 导出 RACBF 逐点优化和递归定理。`Adaptive.RelaxationTracking` 与 `Adaptive.RelaxationNoise` 处理辅助跟踪和受扰保持。`Adaptive.Relaxation` 和 `Adaptive.RelaxationInput` 导出 RACBF 的安全与联合输入接口。`Synthesis.AdaptiveHoldMargin` 经 `Synthesis.DisturbedHold` 导出鲁棒保持与裕量判据。`Dynamics.LocalGrowth` 提供分时间窗延拓、线性增长和紧集判据。`Adaptive.Existence` 将全时解存在性与两类自适应障碍证书结合。`Synthesis.AdaptiveRetarget` 提供目标迁移与任意切换判据。`Synthesis.AdaptiveProcess` 导出增广过程的联合解、实际输入与物理安全投影。`Synthesis.AdaptiveFeasibility` 导出时变盒、跟踪、目标、冻结程序与递归定理。`Adaptive.Strict` 导出增广系统与严格保持，`Adaptive.ConstantChain` 导出高阶标量选权。`Learning.Replay` 导出第 5.1 节的五个基础模块。`Learning.ScoreEvidence` 提供指定分数的首次取等、执行见证和固定罚权比较。`Learning.Generalization` 提供有限覆盖与原始问题的平移复用。`Learning.TranslatedReplay` 经 `Learning.FeedbackTranslation` 导出增广决策、最优回放及反馈批次的平移判据。`Learning.RegularDepth` 提供单步可靠性判据，经 `Learning.ReplayChoice` 导出选解和标签判据，经 `Learning.Horizon` 导出完整窗口和进展判据，经 `Learning.FeedbackReplay` 导出增广 QP、反馈训练和分类区域。`Learning.StoppingRate` 导出失败率换算、统计报告与停止判据。`Learning.FeedbackGuarantee` 提取实际替换，限定首停保证的范围。`Learning.AugmentedMargin` 用共同输入余量或闭性验证目标域。`Learning.AugmentedHold` 导出增广最优保持的安全证书与存在性定理。`Learning.ScoreDerivative` 和 `Learning.TransverseEvent` 给出网格与连续首触评分的可微条件。`Learning.ReplayDiagnosis` 和 `Learning.SearchPriority` 给出回放诊断和严格运行规则。`Learning.PowerSmooth`、`Learning.PowerChain` 和 `Learning.RowDerivative` 给出幂次判据、逐层正则性和沿解的真实变化率。`Learning.GlobalRestarts` 提供可行初态上的解存在判据和两条全局重启定理。`Learning.ContinuousLabels` 给出连续精确分类的充要条件，`Learning.ClosedRegion` 从正则性证书推出接受域的闭性。`Feasibility.RowBridge` 导出多行物理计划、标量编码和固定时域重启接口。`Constraints.OpposedRows` 给出两条硬约束转向系数相反时的共同可行条件。`SampledData.BrakingLoss` 提供有限步制动下的位移损失公式和界。
 
 `v0.4.0` 比 `v0.3.0` 多 19 个直接导入，分别是 `CBF.Restricted`、`Constraints.SymmetricBox`、`Feasibility.CandidateDomain`、`Feasibility.Comparison`、`Feasibility.FiniteHorizon`、`Feasibility.LowerBound`、`Feasibility.Positive`、`Feasibility.SecondOrder`、`OptimalControl.CostShift`、`OptimalControl.SquaredEffort`、`Optimization.RelaxedInterval`、`SampledData.StoppingMargin`、`SampledData.TrackingError`、`Synthesis.DirectResidual`、`Synthesis.FeasibilityQP`、`Synthesis.HeldEndpoint`、`Synthesis.HeldFeasibility`、`Synthesis.HighOrderFeasibility` 和 `Synthesis.HOCBFMargin`。
 
 <details>
-<summary>展开 163 个模块的导入语句</summary>
+<summary>展开 165 个模块的导入语句</summary>
 
 ```lean
 import ILeanSafeAutonomyCBF.Adaptive.ComparisonTrajectory
@@ -627,6 +635,8 @@ import ILeanSafeAutonomyCBF.OptimalControl.PiecewiseCost
 import ILeanSafeAutonomyCBF.OptimalControl.SquaredEffort
 import ILeanSafeAutonomyCBF.Optimization.RelaxedInterval
 import ILeanSafeAutonomyCBF.Optimization.ScalarInterval
+import ILeanSafeAutonomyCBF.Recovery.Authority
+import ILeanSafeAutonomyCBF.Recovery.FiniteTime
 import ILeanSafeAutonomyCBF.SampledData.BrakingLoss
 import ILeanSafeAutonomyCBF.SampledData.StoppingMargin
 import ILeanSafeAutonomyCBF.SampledData.TrackingError
@@ -758,6 +768,7 @@ python -B scripts/test_evidence.py -v
 | 式 (8.24)–(8.26) 与硬安全 | [反例 172](Tests/Counterexamples/HardSafety.lean#L200) · [反例 173](Tests/DisturbedHOCBF.lean#L124) · [沿解保持](Tests/HardRows.lean#L93) · [标量共同可行](Tests/ScalarIntersection.lean) · [下游边界算例](integration/Downstream/IntegralDemo/HardLimits.lean) |
 | 式 (8.27)–(8.34) 与备注 8.1 | [反例 174](Tests/Counterexamples/OCBFHold.lean#L304) · [反例 175](Tests/Counterexamples/OCBFCost.lean#L321) · [矩阵及调参](Tests/OCBF.lean) · [保持与重启](Tests/OCBFHold.lean) · [独立下游](integration/Downstream/IntegralDemo/JointController.lean) |
 | 式 (8.35)–(8.38) | [反例 176](Tests/Counterexamples/Recovery.lean#L315) · [反例 177](Tests/Counterexamples/RecoveryNoise.lean#L306) · [反例 178](Tests/Counterexamples/RecoveryAttainment.lean#L268) · [扰动](Tests/RecoveryRobust.lean) · [期限](Tests/RecoveryDeadline.lean) · [决策](Tests/RecoveryProgram.lean) · [切换](Tests/RecoveryExecution.lean) |
+| 定义 8.1、式 (8.39)–(8.40) | [反例 179](Tests/Counterexamples/PositiveDegree.lean#L179) · [反例 180](Tests/Counterexamples/RecoveryAuthority.lean#L141) · [输入能力](Tests/RecoveryAuthority.lean) · [重启](Tests/RecoveryPhase.lean) · [三阶恢复](Tests/ThirdOrderRecovery.lean) |
 | 如何从简化问题返回原问题 | [凸性与迁移判据测试](Tests/PlanningTransfer.lean) · [独立下游求优与恢复协态](integration/Downstream/IntegralDemo/FreeExtremal.lean) |
 | 低层递推会改变安全搜索域吗 | [反例 153](Tests/Counterexamples/MovingSearch.lean)核验输入改变时同一候选点的成员关系。[接口回归](Tests/HighUniform.lean)与[独立下游](docs/LibraryUsage.md#high-uniform)检验统一条件的用法。 |
 | 冻结最优指令能否满足严格重启条件 | [输入冲突](Tests/Counterexamples/RestartConflict.lean)与[重启裕量测试](Tests/RestartProgram.lean)核对式 (7.16) 和新速差约束能否由同一指令满足。 |
@@ -883,6 +894,7 @@ python -B scripts/test_evidence.py -v
 | 式 (8.24)–(8.26) · 硬约束 | `FreeOCP.hardInputs`、`Tracking.Execution.physical_of_hardInputs`、`FreeOCP.scalar_hardInputs_iff` | [三族硬约束](ILeanSafeAutonomyCBF/OptimalControl/HardRows.lean) · [调用示例](docs/LibraryUsage.md#hard-limits) |
 | 式 (8.27)–(8.34) · 联合控制器 | `Tracking.JointOptimal`、`Tracking.ocbf`、`Tracking.OCBFRun.safe` | [连续问题](ILeanSafeAutonomyCBF/Synthesis/OCBFContinuous.lean) · [采样执行](ILeanSafeAutonomyCBF/Synthesis/OCBFHold.lean) · [调用示例](docs/LibraryUsage.md#joint-controller) |
 | 式 (8.35)–(8.38) · 一阶恢复 | `Recovery.RobustLower`、`Recovery.Evolves.hit_of_rate`、`Tracking.ValidRecovery.safe_after` | [首次到达](ILeanSafeAutonomyCBF/Recovery/Deadline.lean) · [受扰恢复](ILeanSafeAutonomyCBF/Synthesis/RecoveryExecution.lean) · [调用示例](docs/LibraryUsage.md#first-order-recovery) |
+| 定义 8.1、式 (8.39)–(8.40) · 高阶恢复 | `Recovery.positiveDegree`、`Recovery.Phase.reach`、`Recovery.recovery_by` | [控制能力](ILeanSafeAutonomyCBF/Recovery/Authority.lean) · [时间上界](ILeanSafeAutonomyCBF/Recovery/FiniteTime.lean) · [调用示例](docs/LibraryUsage.md#high-recovery) |
 
 ### 定义中的约定
 

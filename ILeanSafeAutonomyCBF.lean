@@ -120,6 +120,8 @@ public import ILeanSafeAutonomyCBF.OptimalControl.PiecewiseCost
 public import ILeanSafeAutonomyCBF.OptimalControl.SquaredEffort
 public import ILeanSafeAutonomyCBF.Optimization.RelaxedInterval
 public import ILeanSafeAutonomyCBF.Optimization.ScalarInterval
+public import ILeanSafeAutonomyCBF.Recovery.Authority
+public import ILeanSafeAutonomyCBF.Recovery.FiniteTime
 public import ILeanSafeAutonomyCBF.SampledData.BrakingLoss
 public import ILeanSafeAutonomyCBF.SampledData.StoppingMargin
 public import ILeanSafeAutonomyCBF.SampledData.TrackingError

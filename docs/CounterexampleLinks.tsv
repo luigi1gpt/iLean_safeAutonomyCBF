@@ -224,3 +224,7 @@ case	role	path	declaration
 177	module	Tests/Counterexamples/RecoveryNoise.lean	-
 178	main	Tests/Counterexamples/RecoveryAttainment.lean	counterexample178
 178	module	Tests/Counterexamples/RecoveryAttainment.lean	-
+179	main	Tests/Counterexamples/PositiveDegree.lean	counterexample179
+179	module	Tests/Counterexamples/PositiveDegree.lean	-
+180	main	Tests/Counterexamples/RecoveryAuthority.lean	counterexample180
+180	module	Tests/Counterexamples/RecoveryAuthority.lean	-
